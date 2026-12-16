@@ -1,0 +1,45 @@
+{
+  "url": "https://pncp.gov.br/api/consulta/v1/atas",
+  "params": {
+    "dataInicial": "20261201",
+    "dataFinal": "20261201",
+    "pagina": 1,
+    "tamanhoPagina": 10
+  },
+  "status": 200,
+  "segundos": 39.64,
+  "resposta": {
+    "empty": false,
+    "numeroPagina": 1,
+    "paginasRestantes": 49161,
+    "totalPaginas": 49162,
+    "totalRegistros": 491613,
+    "len(data)": 10,
+    "primeiro": {
+      "numeroControlePNCPAta": "45780103000150-1-000001/2023-000001",
+      "numeroAtaRegistroPreco": "PMJ-586",
+      "anoAta": 2023,
+      "numeroControlePNCPCompra": "45780103000150-1-000001/2023",
+      "cancelado": false,
+      "dataCancelamento": null,
+      "dataAssinatura": "2023-06-28",
+      "vigenciaInicio": "2023-06-28",
+      "vigenciaFim": "7203-07-27",
+      "dataPublicacaoPncp": "2023-08-07",
+      "dataInclusao": "2023-08-07",
+      "dataAtualizacao": "2023-08-07",
+      "usuario": "Cijun - Cia. de Informatica de Jundiai",
+      "objetoContratacao": "MEDICAMENTOS (POMADA VIT A + VIT D3 + OXIDO DE ZINCO,SULFAMETOXAZOL 400MG E OUTROS) - RP                                                                                                                                                                  ",
+      "cnpjOrgao": "45780103000150",
+      "nomeOrgao": "MUNICIPIO DE JUNDIAI",
+      "cnpjOrgaoSubrogado": null,
+      "nomeOrgaoSubrogado": null,
+      "codigoUnidadeOrgao": "14",
+      "nomeUnidadeOrgao": "SMPS - Secretaria Municipal de Promoção da Saúde",
+      "codigoUnidadeOrgaoSubrogado": null,
+      "nomeUnidadeOrgaoSubrogado": null,
+      "dataAtualizacaoGlobal": "2023-08-07",
+      "possibilidadeAdesao": null
+    }
+  }
+}

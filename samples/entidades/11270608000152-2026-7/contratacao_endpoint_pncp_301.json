@@ -1,0 +1,12 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/compras/2026/7",
+  "_params": null,
+  "_status": 301,
+  "data": {
+    "timestamp": "2026-12-16T14:09:46.198847056-03:00",
+    "status": "301",
+    "error": "301 MOVED_PERMANENTLY",
+    "message": "Este endpoint foi movido para: https://pncp.gov.br:24063/api/consulta/v1/orgaos/{cnpj}/compras/{ano}/{sequencial}",
+    "path": "/pncp-api/v1/orgaos/11270608000152/compras/2026/7"
+  }
+}

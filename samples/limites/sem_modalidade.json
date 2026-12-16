@@ -1,0 +1,12 @@
+{
+  "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
+  "params": {
+    "dataInicial": "20261201",
+    "dataFinal": "20261205",
+    "uf": "SE",
+    "pagina": 1
+  },
+  "status": 403,
+  "segundos": 4.53,
+  "resposta": ""
+}

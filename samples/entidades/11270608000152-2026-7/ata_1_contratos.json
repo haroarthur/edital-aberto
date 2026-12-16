@@ -1,0 +1,41 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/compras/2026/7/atas/1/contratos",
+  "_params": {
+    "pagina": 1,
+    "tamanhoPagina": 50
+  },
+  "_status": 200,
+  "data": {
+    "data": [
+      {
+        "anoContrato": 2026,
+        "dataAssinatura": "2026-11-18",
+        "dataPublicacaoPncp": "2026-12-10T08:41:27",
+        "dataVigenciaFim": "2027-11-18",
+        "dataVigenciaInicio": "2026-11-18",
+        "frutoAdesao": false,
+        "numeroContratoEmpenho": "07/2026",
+        "numeroControle": "11270608000152-2-000013/2026",
+        "objetoContrato": "[LICITANET] - [LICITANET] - Registro de preços para futura e eventual contratação de empresa especializada para o fornecimento de medicamentos constantes na lista da Câmara de Regulação do Mercado de Medicamentos (CMED), vinculada à ANVISA, com aplicação dos valores do Preço Máximo de Venda ao Governo (PMVG), destinados ao atendimento das necessidades da Assistência Farmacêutica Básica do Município, especialmente no âmbito do programa de concessão de benefícios da Secretaria Municipal da Saúde, contribuindo para a efetividade das ações assistenciais e para a promoção da saúde da população.",
+        "orgaoEntidade": {
+          "cnpj": "11270608000152",
+          "razaoSocial": "FUNDO MUNICIPAL DE SAUDE"
+        },
+        "sequencialContrato": 13,
+        "unidadeExecutora": {
+          "codigo": "616",
+          "nomeUnidade": "FUNDO MUNICIPAL DE SAÚDE DE BOQUIM/SE"
+        },
+        "usuario": {
+          "nome": "Licitanet Licitações Eletrônicas LTDA"
+        },
+        "valorGlobal": 37.1
+      }
+    ],
+    "empty": false,
+    "numeroPagina": 1,
+    "paginasRestantes": 0,
+    "totalPaginas": 1,
+    "totalRegistros": 1
+  }
+}

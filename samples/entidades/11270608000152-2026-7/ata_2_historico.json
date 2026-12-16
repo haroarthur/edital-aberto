@@ -1,0 +1,39 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/compras/2026/7/atas/2/historico",
+  "_params": null,
+  "_status": 200,
+  "data": [
+    {
+      "justificativa": null,
+      "tipoLogManutencao": 0,
+      "categoriaLogManutencao": 7,
+      "logManutencaoDataInclusao": "2026-11-18T13:01:35",
+      "ataSequencial": 2,
+      "categoriaLogManutencaoNome": "Documento de Ata",
+      "compraAno": 2026,
+      "compraOrgaoCnpj": "11270608000152",
+      "compraSequencial": 7,
+      "documentoAtaSequencial": 1,
+      "documentoAtaTipo": "Ata de Registro de Preços",
+      "documentoAtaTitulo": "relatorio_ata_registro_preco_completo5180.pdf",
+      "tipoLogManutencaoNome": "Inclusão",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "justificativa": null,
+      "tipoLogManutencao": 0,
+      "categoriaLogManutencao": 2,
+      "logManutencaoDataInclusao": "2026-11-18T13:01:35",
+      "ataSequencial": 2,
+      "categoriaLogManutencaoNome": "Ata",
+      "compraAno": 2026,
+      "compraOrgaoCnpj": "11270608000152",
+      "compraSequencial": 7,
+      "documentoAtaSequencial": null,
+      "documentoAtaTipo": null,
+      "documentoAtaTitulo": null,
+      "tipoLogManutencaoNome": "Inclusão",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    }
+  ]
+}

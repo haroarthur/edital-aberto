@@ -1,0 +1,770 @@
+[
+  {
+    "id": "0000",
+    "nome": "Natureza Jurídica não informada",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "1015",
+    "nome": "Órgão Público do Poder Executivo Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1023",
+    "nome": "Órgão Público do Poder Executivo Estadual ou do Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1031",
+    "nome": "Órgão Público do Poder Executivo Municipal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1040",
+    "nome": "Órgão Público do Poder Legislativo Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1058",
+    "nome": "Órgão Público do Poder Legislativo Estadual ou do Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1066",
+    "nome": "Órgão Público do Poder Legislativo Municipal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1074",
+    "nome": "Órgão Público do Poder Judiciário Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1082",
+    "nome": "Órgão Público do Poder Judiciário Estadual",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1104",
+    "nome": "Autarquia Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1112",
+    "nome": "Autarquia Estadual ou do Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1120",
+    "nome": "Autarquia Municipal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1139",
+    "nome": "Fundação Pública de Direito Público Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1147",
+    "nome": "Fundação Pública de Direito Público Estadual ou do Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1155",
+    "nome": "Fundação Pública de Direito Público Municipal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1163",
+    "nome": "Órgão Público Autônomo Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1171",
+    "nome": "Órgão Público Autônomo Estadual ou do Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1180",
+    "nome": "Órgão Público Autônomo Municipal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1198",
+    "nome": "Comissão Polinacional",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1210",
+    "nome": "Consórcio Público de Direito Público (Associação Pública)",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1228",
+    "nome": "Consórcio Público de Direito Privado",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1236",
+    "nome": "Estado ou Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1244",
+    "nome": "Município",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1252",
+    "nome": "Fundação Pública de Direito Privado Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1260",
+    "nome": "Fundação Pública de Direito Privado Estadual ou do Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1279",
+    "nome": "Fundação Pública de Direito Privado Municipal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1287",
+    "nome": "Fundo Público da Administração Indireta Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1295",
+    "nome": "Fundo Público da Administração Indireta Estadual ou do Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1309",
+    "nome": "Fundo Público da Administração Indireta Municipal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1317",
+    "nome": "Fundo Público da Administração Direta Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1325",
+    "nome": "Fundo Público da Administração Direta Estadual ou do Distrito Federal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1333",
+    "nome": "Fundo Público da Administração Direta Municipal",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1341",
+    "nome": "União",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "1350",
+    "nome": "Entidade Pública sob o Regime Especial",
+    "descricao": "Esta Natureza Jurídica compreende: O Comitê Gestor do Imposto sobre Bens e Serviços de que trata o Art. 156-B da Constituição Federal de 1988.",
+    "dataInclusao": "2026-09-11T10:44:50",
+    "dataAtualizacao": "2026-09-11T10:44:50",
+    "statusAtivo": true
+  },
+  {
+    "id": "2011",
+    "nome": "Empresa Pública",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "2038",
+    "nome": "Sociedade de Economia Mista",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "2046",
+    "nome": "Sociedade Anônima Aberta",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2054",
+    "nome": "Sociedade Anônima Fechada",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2062",
+    "nome": "Sociedade Empresária Limitada",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2070",
+    "nome": "Sociedade Empresária em Nome Coletivo",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2089",
+    "nome": "Sociedade Empresária em Comandita Simples",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2097",
+    "nome": "Sociedade Empresária em Comandita por Ações",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2100",
+    "nome": "Sociedade Mercantil de Capital e Indústria",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2127",
+    "nome": "Sociedade em Conta de Participação",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2135",
+    "nome": "Empresário (Individual)",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2143",
+    "nome": "Cooperativa",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2151",
+    "nome": "Consórcio de Sociedades",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2160",
+    "nome": "Grupo de Sociedades",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2178",
+    "nome": "Estabelecimento, no Brasil, de Sociedade Estrangeira",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2194",
+    "nome": "Estabelecimento, no Brasil, de Empresa Binacional Argentino-Brasileira",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2216",
+    "nome": "Empresa Domiciliada no Exterior",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2224",
+    "nome": "Clube/Fundo de Investimento",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2232",
+    "nome": "Sociedade Simples Pura",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2240",
+    "nome": "Sociedade Simples Limitada",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2259",
+    "nome": "Sociedade Simples em Nome Coletivo",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2267",
+    "nome": "Sociedade Simples em Comandita Simples",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2025-09-04T16:19:52",
+    "statusAtivo": true
+  },
+  {
+    "id": "2275",
+    "nome": "Empresa Binacional",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "2283",
+    "nome": "Consórcio de Empregadores",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2291",
+    "nome": "Consórcio Simples",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2305",
+    "nome": "Empresa Individual de Responsabilidade Limitada (de Natureza Empresária)",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2313",
+    "nome": "Empresa Individual de Responsabilidade Limitada (de Natureza Simples)",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2321",
+    "nome": "Sociedade Unipessoal de Advocacia",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2330",
+    "nome": "Cooperativas de Consumo",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "2348",
+    "nome": "Empresa Simples de Inovação - Inova Simples",
+    "descricao": null,
+    "dataInclusao": "2022-05-12T17:44:53",
+    "dataAtualizacao": "2022-05-12T17:44:53",
+    "statusAtivo": false
+  },
+  {
+    "id": "2356",
+    "nome": "Investidor Não Residente",
+    "descricao": null,
+    "dataInclusao": "2022-05-12T17:44:53",
+    "dataAtualizacao": "2022-05-12T17:44:53",
+    "statusAtivo": false
+  },
+  {
+    "id": "3034",
+    "nome": "Serviço Notarial e Registral (Cartório)",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": true
+  },
+  {
+    "id": "3069",
+    "nome": "Fundação Privada",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2024-03-22T16:33:13",
+    "statusAtivo": true
+  },
+  {
+    "id": "3077",
+    "nome": "Serviço Social Autônomo",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2024-03-22T16:33:13",
+    "statusAtivo": true
+  },
+  {
+    "id": "3085",
+    "nome": "Condomínio Edilício",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3107",
+    "nome": "Comissão de Conciliação Prévia",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3115",
+    "nome": "Entidade de Mediação e Arbitragem",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3131",
+    "nome": "Entidade Sindical",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3204",
+    "nome": "Estabelecimento, no Brasil, de Fundação ou Associação Estrangeiras",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3212",
+    "nome": "Fundação ou Associação Domiciliada no Exterior",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3220",
+    "nome": "Organização Religiosa",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3239",
+    "nome": "Comunidade Indígena",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3247",
+    "nome": "Fundo Privado",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3255",
+    "nome": "Órgão de Direção Nacional de Partido Político",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3263",
+    "nome": "Órgão de Direção Regional de Partido Político",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3271",
+    "nome": "Órgão de Direção Local de Partido Político",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3280",
+    "nome": "Comitê Financeiro de Partido Político",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3298",
+    "nome": "Frente Plebiscitária ou Referendária",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3301",
+    "nome": "Organização Social (OS)",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "3310",
+    "nome": "Demais Condomínios",
+    "descricao": null,
+    "dataInclusao": "2025-09-04T16:13:21",
+    "dataAtualizacao": "2025-09-04T16:13:21",
+    "statusAtivo": false
+  },
+  {
+    "id": "3328",
+    "nome": "Plano de Benefícios de Previdência Complementar Fechada",
+    "descricao": null,
+    "dataInclusao": "2022-05-12T17:44:53",
+    "dataAtualizacao": "2022-05-12T17:44:53",
+    "statusAtivo": false
+  },
+  {
+    "id": "3999",
+    "nome": "Associação Privada",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2024-03-22T16:33:13",
+    "statusAtivo": true
+  },
+  {
+    "id": "4014",
+    "nome": "Empresa Individual Imobiliária",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "4022",
+    "nome": "Segurado Especial",
+    "descricao": null,
+    "dataInclusao": "2025-09-04T16:13:21",
+    "dataAtualizacao": "2025-09-04T16:13:21",
+    "statusAtivo": false
+  },
+  {
+    "id": "4081",
+    "nome": "Contribuinte Individual",
+    "descricao": null,
+    "dataInclusao": "2025-09-04T16:13:21",
+    "dataAtualizacao": "2025-09-04T16:13:21",
+    "statusAtivo": false
+  },
+  {
+    "id": "4090",
+    "nome": "Candidato a Cargo Político Eletivo",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "4111",
+    "nome": "Leiloeiro",
+    "descricao": null,
+    "dataInclusao": "2025-09-04T16:13:21",
+    "dataAtualizacao": "2025-09-04T16:13:21",
+    "statusAtivo": false
+  },
+  {
+    "id": "4120",
+    "nome": "Produtor Rural (Pessoa Física)",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "5010",
+    "nome": "Organização Internacional",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "5029",
+    "nome": "Representação Diplomática Estrangeira",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "5037",
+    "nome": "Outras Instituições Extraterritoriais",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  },
+  {
+    "id": "8885",
+    "nome": "Natureza Jurídica não informada",
+    "descricao": null,
+    "dataInclusao": "2021-07-29T12:44:48",
+    "dataAtualizacao": "2021-07-29T12:44:48",
+    "statusAtivo": false
+  }
+]

@@ -1,0 +1,706 @@
+{
+  "criterios": "Baixa uma amostra de documentos do recorte e mede: formato, páginas,\ntexto nativo x escaneado e presença de tabelas.\n\nUso: python3 05_documentos.py UF-FILTRO [N=20] [SEMENTE=7]\nRequer pymupdf (scripts/requirements.txt).\nSaída: samples/documentos/<arquivos baixados> e samples/documentos/analise.json.\n\nCritérios por página (heurísticos, documentados em docs/data-discovery.md):\n- nativa: >= 100 caracteres de texto e imagens cobrindo < 50% da página\n- escaneada sem OCR: < 100 caracteres e imagens cobrindo >= 50%\n- escaneada com OCR: >= 100 caracteres e imagens cobrindo >= 50%\n- vazia/outra: o resto\nTabelas: pymupdf Page.find_tables() (detecta tabelas com linhas desenhadas).\n",
+  "resumo": {
+    "documentos": 20,
+    "formatos_baixados": {
+      "pdf": 16,
+      "zip": 4
+    },
+    "bytes_baixados": 39007580,
+    "pdfs_analisados_incluindo_dentro_de_zip": 38,
+    "pdfs_dentro_de_zip": 22,
+    "formatos_dentro_de_zip": {
+      "pdf": 22,
+      "xlsx/xlsm": 2
+    },
+    "pdf_por_classe_dominante": {
+      "nativa": 31,
+      "escaneada_com_ocr": 5,
+      "escaneada_sem_ocr": 2
+    },
+    "paginas_por_classe": {
+      "nativa": 843,
+      "vazia_ou_outra": 1,
+      "escaneada_com_ocr": 59,
+      "escaneada_sem_ocr": 37
+    },
+    "paginas_total": 940,
+    "paginas_por_pdf": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      5,
+      5,
+      6,
+      8,
+      8,
+      8,
+      11,
+      12,
+      13,
+      13,
+      18,
+      19,
+      19,
+      29,
+      32,
+      36,
+      36,
+      40,
+      45,
+      551
+    ],
+    "pdfs_com_tabela_detectada": 26,
+    "tabelas_detectadas_total": 250
+  },
+  "documentos": [
+    {
+      "arquivo_local": "13098736000196-1-000074_2024__1__edital_concorrencia_03.pdf",
+      "origem": "contratacao",
+      "tipo": "Projeto Executivo",
+      "titulo": "edital_concorrencia_03.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13098736000196/compras/2024/74/arquivos/1",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 651692,
+      "paginas": 40,
+      "classes_paginas": {
+        "nativa": 40
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 101323,
+      "tabelas_detectadas": 2,
+      "paginas_com_tabela_verificadas": 40
+    },
+    {
+      "arquivo_local": "06113056000139-1-000017_2026__8__Eventograma_Executivo_Policlinica_Semi_Integrada.pdf",
+      "origem": "contratacao",
+      "tipo": "Outros Documentos",
+      "titulo": "Eventograma_Executivo_Policlinica_Semi_Integrada.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/06113056000139/compras/2026/17/arquivos/8",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 270173,
+      "paginas": 2,
+      "classes_paginas": {
+        "nativa": 1,
+        "vazia_ou_outra": 1
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 886,
+      "tabelas_detectadas": 1,
+      "paginas_com_tabela_verificadas": 2
+    },
+    {
+      "arquivo_local": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip",
+      "origem": "contratacao",
+      "tipo": "Outros Documentos",
+      "titulo": "ANEXO_IV___Planilhas_orcamento.zip",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13128814000158/compras/2026/144/arquivos/9",
+      "status_download": 200,
+      "formato": "zip",
+      "bytes": 11498378,
+      "membros": [
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/APOIO.pdf",
+          "formato": "pdf",
+          "bytes": 42754,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 1012,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 1
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/artorcamento.pdf",
+          "formato": "pdf",
+          "bytes": 454593,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 3154,
+          "tabelas_detectadas": 0,
+          "paginas_com_tabela_verificadas": 1
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/bdicanaç.pdf",
+          "formato": "pdf",
+          "bytes": 162344,
+          "paginas": 3,
+          "classes_paginas": {
+            "nativa": 3
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 5469,
+          "tabelas_detectadas": 3,
+          "paginas_com_tabela_verificadas": 3
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/composiçoesproprias.pdf",
+          "formato": "pdf",
+          "bytes": 197823,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 6453,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 1
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/COMPOSIÇÕES.pdf",
+          "formato": "pdf",
+          "bytes": 3175245,
+          "paginas": 551,
+          "classes_paginas": {
+            "nativa": 551
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 1577369,
+          "tabelas_detectadas": 94,
+          "paginas_com_tabela_verificadas": 60
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/cronogramacanais.pdf",
+          "formato": "pdf",
+          "bytes": 337197,
+          "paginas": 8,
+          "classes_paginas": {
+            "nativa": 8
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 25030,
+          "tabelas_detectadas": 7,
+          "paginas_com_tabela_verificadas": 8
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/CURVA DE INSUMOS.pdf",
+          "formato": "pdf",
+          "bytes": 126686,
+          "paginas": 19,
+          "classes_paginas": {
+            "nativa": 19
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 74937,
+          "tabelas_detectadas": 19,
+          "paginas_com_tabela_verificadas": 19
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/CURVA DE SERVIÇOS.pdf",
+          "formato": "pdf",
+          "bytes": 52563,
+          "paginas": 8,
+          "classes_paginas": {
+            "nativa": 8
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 34056,
+          "tabelas_detectadas": 8,
+          "paginas_com_tabela_verificadas": 8
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/ENC HORISTA.pdf",
+          "formato": "pdf",
+          "bytes": 44283,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 1846,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 1
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/ENC MENSALISTA.pdf",
+          "formato": "pdf",
+          "bytes": 42242,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 1804,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 1
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/EQUIPE DIRIGENTE (1).pdf",
+          "formato": "pdf",
+          "bytes": 43187,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 1316,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 1
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/MANUTENÇAO.pdf",
+          "formato": "pdf",
+          "bytes": 43086,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 1190,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 1
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/PLANILHA CANAL (2) (1).pdf",
+          "formato": "pdf",
+          "bytes": 637740,
+          "paginas": 29,
+          "classes_paginas": {
+            "nativa": 29
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 126518,
+          "tabelas_detectadas": 40,
+          "paginas_com_tabela_verificadas": 29
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/Planilha_Multipla_v3_16 -CANAL 30-09.xlsm",
+          "formato": "xlsx/xlsm",
+          "bytes": 2767822
+        },
+        {
+          "nome": "ANEXO IV - Planilhas orçamento/Referência 06-2026 (3).xlsm",
+          "formato": "xlsx/xlsm",
+          "bytes": 4640179
+        }
+      ]
+    },
+    {
+      "arquivo_local": "13118245000160-1-000029_2026__26__PROC0073288.pdf",
+      "origem": "contratacao",
+      "tipo": "Outros Documentos",
+      "titulo": "PUBLICACAO_DOU_ADJUDICACAO_E_HOMOLOGACAO",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13118245000160/compras/2026/29/arquivos/26",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 194241,
+      "paginas": 1,
+      "classes_paginas": {
+        "nativa": 1
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 11752,
+      "tabelas_detectadas": 0,
+      "paginas_com_tabela_verificadas": 1
+    },
+    {
+      "arquivo_local": "13111679000138-1-000024_2026__24__PARECER_JURIDICO.pdf",
+      "origem": "contratacao",
+      "tipo": "Outros Documentos",
+      "titulo": "PARECER_JURIDICO.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13111679000138/compras/2026/24/arquivos/24",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 893331,
+      "paginas": 3,
+      "classes_paginas": {
+        "escaneada_com_ocr": 3
+      },
+      "classe_dominante": "escaneada_com_ocr",
+      "caracteres": 5716,
+      "tabelas_detectadas": 0,
+      "paginas_com_tabela_verificadas": 3
+    },
+    {
+      "arquivo_local": "13120225000123-2-000162_2025__1__edital76_2025.pdf",
+      "origem": "contrato",
+      "tipo": "Contrato",
+      "titulo": "edital76_2025",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13120225000123/contratos/2025/162/arquivos/1",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 4095742,
+      "paginas": 19,
+      "classes_paginas": {
+        "escaneada_sem_ocr": 19
+      },
+      "classe_dominante": "escaneada_sem_ocr",
+      "caracteres": 0,
+      "tabelas_detectadas": 0,
+      "paginas_com_tabela_verificadas": 19
+    },
+    {
+      "arquivo_local": "13097894000121-1-000023_2026__11__202534_editais_1791475362.zip",
+      "origem": "contratacao",
+      "tipo": "Edital",
+      "titulo": "202534_editais_1791475362.zip",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13097894000121/compras/2026/23/arquivos/11",
+      "status_download": 200,
+      "formato": "zip",
+      "bytes": 1444452,
+      "membros": [
+        {
+          "nome": "IN-PTE.A5-EST-PE-05-R01_assinado.pdf",
+          "formato": "pdf",
+          "bytes": 1999951,
+          "paginas": 1,
+          "classes_paginas": {
+            "escaneada_com_ocr": 1
+          },
+          "classe_dominante": "escaneada_com_ocr",
+          "caracteres": 956,
+          "tabelas_detectadas": 0,
+          "paginas_com_tabela_verificadas": 1
+        }
+      ]
+    },
+    {
+      "arquivo_local": "13113766000124-1-000021_2026__5__205275_editais_1792508121.zip",
+      "origem": "contratacao",
+      "tipo": "Edital",
+      "titulo": "205275_editais_1792508121.zip",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13113766000124/compras/2026/21/arquivos/5",
+      "status_download": 200,
+      "formato": "zip",
+      "bytes": 351109,
+      "membros": [
+        {
+          "nome": "ORC_BDI_QUADRA_ESCURIAL_assinado.pdf",
+          "formato": "pdf",
+          "bytes": 392320,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 1927,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 1
+        }
+      ]
+    },
+    {
+      "arquivo_local": "10728444000100-1-000073_2026__1__ETP_+Hospital+Naval+de+Natal.pdf",
+      "origem": "contratacao",
+      "tipo": "Estudo Técnico Preliminar",
+      "titulo": "ETP_ Hospital Naval de Natal.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/10728444000100/compras/2026/73/arquivos/1",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 101283,
+      "paginas": 5,
+      "classes_paginas": {
+        "nativa": 5
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 9228,
+      "tabelas_detectadas": 2,
+      "paginas_com_tabela_verificadas": 5
+    },
+    {
+      "arquivo_local": "34841267000123-1-000187_2026__5__PROC0130464.pdf",
+      "origem": "contratacao",
+      "tipo": "Anteprojeto",
+      "titulo": "4_PROJETO_BASICO",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/34841267000123/compras/2026/187/arquivos/5",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 153174,
+      "paginas": 5,
+      "classes_paginas": {
+        "nativa": 5
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 8685,
+      "tabelas_detectadas": 0,
+      "paginas_com_tabela_verificadas": 5
+    },
+    {
+      "arquivo_local": "00043711000143-1-000059_2026__4__9%2F2026.pdf",
+      "origem": "contratacao",
+      "tipo": "Mapa de Riscos",
+      "titulo": "9/2026.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/00043711000143/compras/2026/59/arquivos/4",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 69734,
+      "paginas": 2,
+      "classes_paginas": {
+        "nativa": 2
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 2762,
+      "tabelas_detectadas": 1,
+      "paginas_com_tabela_verificadas": 2
+    },
+    {
+      "arquivo_local": "13097050000180-1-000174_2026__2__1.DFD.pdf",
+      "origem": "contratacao",
+      "tipo": "Documento de Formalização da Demanda - DFD",
+      "titulo": "1.DFD.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13097050000180/compras/2026/174/arquivos/2",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 145177,
+      "paginas": 2,
+      "classes_paginas": {
+        "escaneada_com_ocr": 2
+      },
+      "classe_dominante": "escaneada_com_ocr",
+      "caracteres": 3607,
+      "tabelas_detectadas": 0,
+      "paginas_com_tabela_verificadas": 2
+    },
+    {
+      "arquivo_local": "13097050000180-1-000164_2026__4__TR.PDF",
+      "origem": "contratacao",
+      "tipo": "Termo de Referência",
+      "titulo": "TR.PDF",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13097050000180/compras/2026/164/arquivos/4",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 6790257,
+      "paginas": 18,
+      "classes_paginas": {
+        "escaneada_sem_ocr": 18
+      },
+      "classe_dominante": "escaneada_sem_ocr",
+      "caracteres": 0,
+      "tabelas_detectadas": 0,
+      "paginas_com_tabela_verificadas": 18
+    },
+    {
+      "arquivo_local": "13097050000180-1-000174_2026__6__5.PROJETO_BASICO.pdf",
+      "origem": "contratacao",
+      "tipo": "Projeto Básico",
+      "titulo": "5.PROJETO_BASICO.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13097050000180/compras/2026/174/arquivos/6",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 3796468,
+      "paginas": 45,
+      "classes_paginas": {
+        "escaneada_com_ocr": 45
+      },
+      "classe_dominante": "escaneada_com_ocr",
+      "caracteres": 112065,
+      "tabelas_detectadas": 6,
+      "paginas_com_tabela_verificadas": 45
+    },
+    {
+      "arquivo_local": "13107180000157-1-000097_2026-000005__1__DELTA_COMERCIO001.pdf",
+      "origem": "ata",
+      "tipo": "Ata de Registro de Preços",
+      "titulo": "DELTA_COMERCIO001.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13107180000157/compras/2026/97/atas/5/arquivos/1",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 3151522,
+      "paginas": 8,
+      "classes_paginas": {
+        "escaneada_com_ocr": 8
+      },
+      "classe_dominante": "escaneada_com_ocr",
+      "caracteres": 18785,
+      "tabelas_detectadas": 1,
+      "paginas_com_tabela_verificadas": 8
+    },
+    {
+      "arquivo_local": "00399857000126-1-000546_2026__17__Minuta+Contrato.pdf",
+      "origem": "contratacao",
+      "tipo": "Minuta do Contrato",
+      "titulo": "Minuta Contrato.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/00399857000126/compras/2026/546/arquivos/17",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 525421,
+      "paginas": 36,
+      "classes_paginas": {
+        "nativa": 36
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 108113,
+      "tabelas_detectadas": 3,
+      "paginas_com_tabela_verificadas": 36
+    },
+    {
+      "arquivo_local": "10728444000100-1-000073_2026__10__93%2F2026.pdf",
+      "origem": "contratacao",
+      "tipo": "Minuta de Ata de Registro de Preços",
+      "titulo": "93/2026.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/10728444000100/compras/2026/73/arquivos/10",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 164580,
+      "paginas": 12,
+      "classes_paginas": {
+        "nativa": 12
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 32077,
+      "tabelas_detectadas": 7,
+      "paginas_com_tabela_verificadas": 12
+    },
+    {
+      "arquivo_local": "10728444000100-1-000081_2026__2__DISPENSA+361.2026+-+IMPLANTACAO+DO+ESPACO+POLIESPORTIVO+DO+CAMPUS+SOCORRO.zip",
+      "origem": "contratacao",
+      "tipo": "Aviso de Contratação Direta",
+      "titulo": "DISPENSA 361.2026 - IMPLANTACAO DO ESPACO POLIESPORTIVO DO CAMPUS SOCORRO.zip",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/10728444000100/compras/2026/81/arquivos/2",
+      "status_download": 200,
+      "formato": "zip",
+      "bytes": 4629776,
+      "membros": [
+        {
+          "nome": "DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/1. Aviso de Contratação nº 361.2026.pdf",
+          "formato": "pdf",
+          "bytes": 186908,
+          "paginas": 13,
+          "classes_paginas": {
+            "nativa": 13
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 44647,
+          "tabelas_detectadas": 0,
+          "paginas_com_tabela_verificadas": 13
+        },
+        {
+          "nome": "DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/2. ANEXO I – Termo de Referência.pdf",
+          "formato": "pdf",
+          "bytes": 321133,
+          "paginas": 36,
+          "classes_paginas": {
+            "nativa": 36
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 122819,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 36
+        },
+        {
+          "nome": "DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/3. Apêndice do Anexo I – Estudo Técnico Preliminar.pdf",
+          "formato": "pdf",
+          "bytes": 118422,
+          "paginas": 6,
+          "classes_paginas": {
+            "nativa": 6
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 20413,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 6
+        },
+        {
+          "nome": "DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/4. ANEXO II – Minuta de Termo de Contrato.pdf",
+          "formato": "pdf",
+          "bytes": 167550,
+          "paginas": 13,
+          "classes_paginas": {
+            "nativa": 13
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 41935,
+          "tabelas_detectadas": 1,
+          "paginas_com_tabela_verificadas": 13
+        },
+        {
+          "nome": "DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/5. ANEXO III – Memorial Descritivo.pdf",
+          "formato": "pdf",
+          "bytes": 2014532,
+          "paginas": 11,
+          "classes_paginas": {
+            "nativa": 11
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 14532,
+          "tabelas_detectadas": 0,
+          "paginas_com_tabela_verificadas": 11
+        },
+        {
+          "nome": "DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/6. ANEXO IV - Projeto Arquitetônico.pdf",
+          "formato": "pdf",
+          "bytes": 776943,
+          "paginas": 1,
+          "classes_paginas": {
+            "nativa": 1
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 1730,
+          "tabelas_detectadas": 0,
+          "paginas_com_tabela_verificadas": 1
+        },
+        {
+          "nome": "DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/7. ANEXO V - Planilha de Custos e Formação de Preços.pdf",
+          "formato": "pdf",
+          "bytes": 1369879,
+          "paginas": 32,
+          "classes_paginas": {
+            "nativa": 32
+          },
+          "classe_dominante": "nativa",
+          "caracteres": 85520,
+          "tabelas_detectadas": 44,
+          "paginas_com_tabela_verificadas": 32
+        }
+      ]
+    },
+    {
+      "arquivo_local": "26989715000102-1-001563_2026__2__7_AUTORIZACAO_PCT.pdf",
+      "origem": "contratacao",
+      "tipo": "Ato que autoriza a Contratação Direta",
+      "titulo": "7_AUTORIZACAO_PCT.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/26989715000102/compras/2026/1563/arquivos/2",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 57738,
+      "paginas": 1,
+      "classes_paginas": {
+        "nativa": 1
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 1659,
+      "tabelas_detectadas": 0,
+      "paginas_com_tabela_verificadas": 1
+    },
+    {
+      "arquivo_local": "26989715000102-2-002313_2026__1__2026NE000088.pdf",
+      "origem": "contrato",
+      "tipo": "Nota de Empenho",
+      "titulo": "Nota de Empenho",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/26989715000102/contratos/2026/2313/arquivos/1",
+      "status_download": 200,
+      "formato": "pdf",
+      "bytes": 23332,
+      "paginas": 2,
+      "classes_paginas": {
+        "nativa": 2
+      },
+      "classe_dominante": "nativa",
+      "caracteres": 3109,
+      "tabelas_detectadas": 2,
+      "paginas_com_tabela_verificadas": 2
+    }
+  ]
+}

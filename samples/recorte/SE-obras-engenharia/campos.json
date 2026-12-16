@@ -1,0 +1,917 @@
+{
+  "itens_por_contratacao_amostra": {
+    "1": 25,
+    "2": 3,
+    "3": 1,
+    "8": 1
+  },
+  "contratacoes_uf": {
+    "n": 2859,
+    "campos": {
+      "amparoLegal": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "codigo": 4,
+          "descricao": "Leilão: modalidade de licitação para alienação de bens imóveis ou de bens móveis inservíveis ou legalmente apreendidos a quem oferecer o maior lance",
+          "nome": "Lei 14.133/2021, Art. 28, IV"
+        }
+      },
+      "anoCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": 2026
+      },
+      "dataAberturaProposta": {
+        "preenchido_pct": 57.0,
+        "exemplo": "2026-10-26T09:00:00"
+      },
+      "dataAtualizacao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-23T12:38:46"
+      },
+      "dataAtualizacaoGlobal": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-23T12:38:46"
+      },
+      "dataEncerramentoProposta": {
+        "preenchido_pct": 56.9,
+        "exemplo": "2026-10-26T09:00:00"
+      },
+      "dataInclusao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-23T12:38:46"
+      },
+      "dataPublicacaoPncp": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-23T12:38:46"
+      },
+      "emendaParlamentar": {
+        "preenchido_pct": 2.1,
+        "exemplo": false
+      },
+      "fontesOrcamentarias": {
+        "preenchido_pct": 17.3,
+        "exemplo": [
+          {
+            "codigo": 4,
+            "nome": "Federal",
+            "descricao": "Recurso orçamentário federal disponível e devidamente vinculado à despesa que será realizada.",
+            "dataInclusao": "2026-09-17T11:14:49"
+          }
+        ]
+      },
+      "informacaoComplementar": {
+        "preenchido_pct": 38.4,
+        "exemplo": "Os interessados participarão exclusivamente pela internet, por meio do portal www.lucasleiloeiro.com.br e/ou da plataforma www.mgl.com.br"
+      },
+      "justificativaPresencial": {
+        "preenchido_pct": 15.5,
+        "exemplo": "Definição da unidade gestora"
+      },
+      "linkProcessoEletronico": {
+        "preenchido_pct": 15.2,
+        "exemplo": "https://licitacoeseb.6rm.eb.mil.br/home"
+      },
+      "linkSistemaOrigem": {
+        "preenchido_pct": 65.4,
+        "exemplo": "https://licitanet.com.br/sessao/201751"
+      },
+      "modalidadeId": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "modalidadeNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Leilão - Eletrônico"
+      },
+      "modoDisputaId": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "modoDisputaNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Aberto"
+      },
+      "numeroCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": "1"
+      },
+      "numeroControlePNCP": {
+        "preenchido_pct": 100.0,
+        "exemplo": "13161344000124-1-000021/2026"
+      },
+      "objetoCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Alienação dos imóveis pertencentes ao COREN-SE relacionados no Anexo I, no qual deverão constar, para cada lote, a descrição e localização do imóvel, matrícula, valor da avaliação, preço mínimo de alienação/lance inicial e eventuais ônus, gravames, débitos ou pendências conhecidos."
+      },
+      "orgaoEntidade": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "cnpj": "13161344000124",
+          "esferaId": "F",
+          "poderId": "E",
+          "razaoSocial": "CONSELHO REGIONAL DE ENFERMAGEM DE SERGIPE"
+        }
+      },
+      "orgaoSubRogado": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "processo": {
+        "preenchido_pct": 100.0,
+        "exemplo": "20"
+      },
+      "sequencialCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": 21
+      },
+      "situacaoCompraId": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "situacaoCompraNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Divulgada no PNCP"
+      },
+      "srp": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "tipoInstrumentoConvocatorioCodigo": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "tipoInstrumentoConvocatorioNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Edital"
+      },
+      "unidadeOrgao": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "codigoIbge": "2800308",
+          "codigoUnidade": "389342",
+          "municipioNome": "Aracaju",
+          "nomeUnidade": "CONSELHO REGIONAL DE ENFERMAGEM DE SERGIPE",
+          "ufNome": "Sergipe",
+          "ufSigla": "SE"
+        }
+      },
+      "unidadeSubRogada": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "usuarioNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "3Tecnos Tecnologia LTDA"
+      },
+      "valorTotalEstimado": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1.0
+      },
+      "valorTotalHomologado": {
+        "preenchido_pct": 62.0,
+        "exemplo": 489032.77
+      }
+    }
+  },
+  "itens_amostra": {
+    "n": 42,
+    "campos": {
+      "aplicabilidadeMargemPreferenciaAdicional": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "aplicabilidadeMargemPreferenciaNormal": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "catalogo": {
+        "preenchido_pct": 35.7,
+        "exemplo": {
+          "id": 1,
+          "nome": "Catálogo do Compras.gov.br",
+          "descricao": "Catálogo de bens e serviços do Compras.gov.br",
+          "dataInclusao": "2021-12-22T20:10:19",
+          "dataAtualizacao": "2024-11-13T21:21:13",
+          "statusAtivo": true,
+          "url": "https://catalogo.compras.gov.br/cnbs-web/busca"
+        }
+      },
+      "catalogoCodigoItem": {
+        "preenchido_pct": 35.7,
+        "exemplo": "5622"
+      },
+      "categoriaItemCatalogo": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "codigoRegistroImobiliario": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "criterioJulgamentoId": {
+        "preenchido_pct": 100.0,
+        "exemplo": 2
+      },
+      "criterioJulgamentoNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Maior desconto"
+      },
+      "dataAtualizacao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-28T16:33:51"
+      },
+      "dataInclusao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-28T16:33:51"
+      },
+      "descricao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Contratação de EMPRESA DE ENGENHARIA PARA PRESTAÇÃO DE SERVIÇOS, SOB DEMANDA, DE MANUTENÇÃO PREDIAL PREVENTIVA E CORRETIVA, COM FORNECIMENTO DE PEÇAS, EQUIPAMENTOS, MATERIAIS E MÃO DE OBRA, A SEREM EXECUTADOS CONFORME A NECESSIDADE DA EMPRESA MUNICIPAL DE SERVIÇOS URBANOS  EMSURB, mediante emissão de ordens de serviço, nos termos deste TERMO DE REFERÊNCIA, sem obrigatoriedade de execução de quantitativo mínimo, sendo os valores definidos com base nas planilhas de serviços e insumos constantes no ORÇAMENTO DE OBRAS DE SERGIPE  ORSE, conforme as condições estabelecidas neste instrumento.\n\nO valor global para esta contratação é de R 20.526.480,20 (vinte milhões, quinhentos e vinte e seis mil, quatrocentos e oitenta reais e vinte centavos), pelo prazo de 24 (VINTE E QUATRO) MESES, sendo meramente referencial, não implicando obrigatoriedade de contratação integral dos quantitativos estimados."
+      },
+      "exigenciaConteudoNacional": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "imagem": {
+        "preenchido_pct": 100.0,
+        "exemplo": 0
+      },
+      "incentivoProdutivoBasico": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "informacaoComplementar": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "itemCategoriaId": {
+        "preenchido_pct": 100.0,
+        "exemplo": 3
+      },
+      "itemCategoriaNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Não se aplica"
+      },
+      "materialOuServico": {
+        "preenchido_pct": 100.0,
+        "exemplo": "S"
+      },
+      "materialOuServicoNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Serviço"
+      },
+      "ncmNbsCodigo": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "ncmNbsDescricao": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "numeroItem": {
+        "preenchido_pct": 100.0,
+        "exemplo": 8160590
+      },
+      "orcamentoSigiloso": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "patrimonio": {
+        "preenchido_pct": 16.7,
+        "exemplo": "29223"
+      },
+      "percentualMargemPreferenciaAdicional": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "percentualMargemPreferenciaNormal": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "quantidade": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1.0
+      },
+      "situacaoCompraItem": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "situacaoCompraItemNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Em andamento"
+      },
+      "temResultado": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "tipoBeneficio": {
+        "preenchido_pct": 100.0,
+        "exemplo": 4
+      },
+      "tipoBeneficioNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Sem benefício"
+      },
+      "tipoMargemPreferencia": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "unidadeMedida": {
+        "preenchido_pct": 100.0,
+        "exemplo": "UND"
+      },
+      "valorTotal": {
+        "preenchido_pct": 100.0,
+        "exemplo": 0.5
+      },
+      "valorUnitarioEstimado": {
+        "preenchido_pct": 100.0,
+        "exemplo": 0.5
+      }
+    }
+  },
+  "resultados_amostra": {
+    "n": 22,
+    "campos": {
+      "amparoLegalCriterioDesempate": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "amparoLegalMargemPreferencia": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "aplicacaoBeneficioMeEpp": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "aplicacaoCriterioDesempate": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "aplicacaoMargemPreferencia": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "codigoPais": {
+        "preenchido_pct": 100.0,
+        "exemplo": "BRA"
+      },
+      "dataAtualizacao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-01T16:08:22"
+      },
+      "dataCancelamento": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "dataCotacaoMoedaEstrangeira": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "dataInclusao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-01T16:08:22"
+      },
+      "dataResultado": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-10-01"
+      },
+      "indicadorSubcontratacao": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "localidadeExterior": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "localidadeFornecedor": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "moedaEstrangeira": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "motivoCancelamento": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "naturezaJuridicaId": {
+        "preenchido_pct": 59.1,
+        "exemplo": "2062"
+      },
+      "naturezaJuridicaNome": {
+        "preenchido_pct": 59.1,
+        "exemplo": "Sociedade Empresária Limitada"
+      },
+      "niFornecedor": {
+        "preenchido_pct": 100.0,
+        "exemplo": "05976727000122"
+      },
+      "nomeRazaoSocialFornecedor": {
+        "preenchido_pct": 100.0,
+        "exemplo": "ESTRUTURAL - ESTRUTURAS METALICAS E CONSTRUCOES LTDA"
+      },
+      "numeroControlePNCPCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": "00394494000136-1-001099/2026"
+      },
+      "numeroItem": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "ordemClassificacaoSrp": {
+        "preenchido_pct": 90.9,
+        "exemplo": 1
+      },
+      "paisOrigemProdutoServico": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "percentualDesconto": {
+        "preenchido_pct": 100.0,
+        "exemplo": 0.0
+      },
+      "porteFornecedorId": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "porteFornecedorNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "ME"
+      },
+      "quantidadeHomologada": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1.0
+      },
+      "reservaRemanescente": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "codigo": 1,
+          "nome": "Não se aplica"
+        }
+      },
+      "sequencialResultado": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "situacaoCompraItemResultadoId": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "situacaoCompraItemResultadoNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Informado"
+      },
+      "timezoneCotacaoMoedaEstrangeira": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "tipoPessoa": {
+        "preenchido_pct": 100.0,
+        "exemplo": "PJ"
+      },
+      "valorNominalMoedaEstrangeira": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "valorTotalHomologado": {
+        "preenchido_pct": 100.0,
+        "exemplo": 24000.0
+      },
+      "valorUnitarioHomologado": {
+        "preenchido_pct": 100.0,
+        "exemplo": 24000.0
+      }
+    }
+  },
+  "documentos": {
+    "n": 1777,
+    "campos": {
+      "anoCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": 2026
+      },
+      "cnpj": {
+        "preenchido_pct": 100.0,
+        "exemplo": "13098181000182"
+      },
+      "dataPublicacaoPncp": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-09-16T11:25:07"
+      },
+      "sequencialCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": 160
+      },
+      "sequencialDocumento": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "statusAtivo": {
+        "preenchido_pct": 100.0,
+        "exemplo": true
+      },
+      "tipoDocumentoDescricao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Projeto Executivo"
+      },
+      "tipoDocumentoId": {
+        "preenchido_pct": 100.0,
+        "exemplo": 8
+      },
+      "tipoDocumentoNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Projeto Executivo"
+      },
+      "titulo": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Edital_Concorrencia_04_2026.pdf"
+      },
+      "uri": {
+        "preenchido_pct": 100.0,
+        "exemplo": "https://pncp.gov.br/pncp-api/v1/orgaos/13098181000182/compras/2026/160/arquivos/1"
+      },
+      "url": {
+        "preenchido_pct": 100.0,
+        "exemplo": "https://pncp.gov.br/pncp-api/v1/orgaos/13098181000182/compras/2026/160/arquivos/1"
+      }
+    }
+  },
+  "atas": {
+    "n": 16,
+    "campos": {
+      "anoAta": {
+        "preenchido_pct": 100.0,
+        "exemplo": 2026
+      },
+      "cancelado": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "dataAssinatura": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-11-11"
+      },
+      "dataAtualizacao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-11-11T11:56:23"
+      },
+      "dataAtualizacaoGlobal": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-11-11T11:56:23"
+      },
+      "dataCancelamento": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "dataInclusao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-11-11T11:56:23"
+      },
+      "dataPublicacaoPncp": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-11-11T11:56:23"
+      },
+      "dataVigenciaFim": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2027-11-11"
+      },
+      "dataVigenciaInicio": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-11-11"
+      },
+      "informacaoComplementarCompra": {
+        "preenchido_pct": 6.2,
+        "exemplo": "Edital e documentos anexos."
+      },
+      "modalidadeNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Pregão - Eletrônico"
+      },
+      "numeroAtaRegistroPreco": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2"
+      },
+      "numeroControlePNCP": {
+        "preenchido_pct": 100.0,
+        "exemplo": "13097050000180-1-000164/2026-000001"
+      },
+      "objetoCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Registro de preços para a prestação de serviços de reforma de placas de sinalização de trânsito"
+      },
+      "orgaoEntidade": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "cnpj": "13097050000180",
+          "esferaId": "M",
+          "poderId": "N",
+          "razaoSocial": "MUNICIPIO DE ESTANCIA"
+        }
+      },
+      "orgaoSubRogado": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "possibilidadeAdesao": {
+        "preenchido_pct": 100.0,
+        "exemplo": true
+      },
+      "sequencialAta": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "unidadeOrgao": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "codigoIbge": "2802106",
+          "codigoUnidade": "4200",
+          "municipioNome": "Estância",
+          "nomeUnidade": "SMTT - (Estância)",
+          "ufNome": "Sergipe",
+          "ufSigla": "SE"
+        }
+      },
+      "unidadeSubRogada": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "usuarioNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Instituto Municipal de Administração Pública - IMAP"
+      }
+    }
+  },
+  "contratos": {
+    "n": 52,
+    "campos": {
+      "anoContrato": {
+        "preenchido_pct": 100.0,
+        "exemplo": 2026
+      },
+      "categoriaProcesso": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "id": 8,
+          "nome": "Serviços"
+        }
+      },
+      "codigoPaisFornecedor": {
+        "preenchido_pct": 3.8,
+        "exemplo": "BRA"
+      },
+      "dataAssinatura": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-12-10"
+      },
+      "dataAtualizacao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-12-14T10:21:29"
+      },
+      "dataAtualizacaoGlobal": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-12-14T10:21:29"
+      },
+      "dataPublicacaoPncp": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-12-14T10:21:27"
+      },
+      "dataVigenciaFim": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2027-04-12"
+      },
+      "dataVigenciaInicio": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-12-10"
+      },
+      "emendaParlamentar": {
+        "preenchido_pct": 15.4,
+        "exemplo": false
+      },
+      "frutoAdesao": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "identificadorCipi": {
+        "preenchido_pct": 1.9,
+        "exemplo": "36308.28-08"
+      },
+      "informacaoComplementar": {
+        "preenchido_pct": 1.9,
+        "exemplo": "PREGÃO ELETRÔNICO Nº 32/2026"
+      },
+      "niFornecedor": {
+        "preenchido_pct": 100.0,
+        "exemplo": "26777609000165"
+      },
+      "niFornecedorSubContratado": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "nomeFornecedorSubContratado": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "nomeRazaoSocialFornecedor": {
+        "preenchido_pct": 100.0,
+        "exemplo": "PSN ENGENHARIA LIMITADA "
+      },
+      "numeroContratoEmpenho": {
+        "preenchido_pct": 100.0,
+        "exemplo": "256"
+      },
+      "numeroControlePNCP": {
+        "preenchido_pct": 100.0,
+        "exemplo": "13098181000182-2-000208/2026"
+      },
+      "numeroControlePncpAta": {
+        "preenchido_pct": 3.8,
+        "exemplo": "00043711000143-1-000059/2026-000001"
+      },
+      "numeroControlePncpCompra": {
+        "preenchido_pct": 100.0,
+        "exemplo": "13098181000182-1-000160/2026"
+      },
+      "numeroParcelas": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "numeroRetificacao": {
+        "preenchido_pct": 100.0,
+        "exemplo": 0
+      },
+      "objetoContrato": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Execução de Obras Remanescentes de uma Quadra poliesportiva no Povoado Dispensa."
+      },
+      "orgaoEntidade": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "cnpj": "13098181000182",
+          "esferaId": "M",
+          "poderId": "N",
+          "razaoSocial": "MUNICIPIO DE ITABAIANINHA"
+        }
+      },
+      "orgaoParteEnvolvida": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "orgaoSubRogado": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "processo": {
+        "preenchido_pct": 100.0,
+        "exemplo": "256/2026"
+      },
+      "receita": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "sequencialContrato": {
+        "preenchido_pct": 100.0,
+        "exemplo": 208
+      },
+      "temRemanejamento": {
+        "preenchido_pct": 100.0,
+        "exemplo": false
+      },
+      "tipoContrato": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "id": 1,
+          "nome": "Contrato (termo inicial)",
+          "descricao": "Instrumento formal que estabelece o vínculo jurídico inicial entre a Administração Pública e o contratado, definindo direitos, obrigações, prazos e condições de execução.",
+          "statusAtivo": true
+        }
+      },
+      "tipoParteEnvolvida": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "tipoPessoa": {
+        "preenchido_pct": 100.0,
+        "exemplo": "PJ"
+      },
+      "tipoPessoaSubContratada": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "unidadeOrgao": {
+        "preenchido_pct": 100.0,
+        "exemplo": {
+          "codigoIbge": "2803005",
+          "codigoUnidade": "13098181000182",
+          "municipioNome": "Itabaianinha",
+          "nomeUnidade": "PREFEITURA MUNICIPAL DE ITABAIANINHA",
+          "ufNome": "Sergipe",
+          "ufSigla": "SE"
+        }
+      },
+      "unidadeOrgaoParteEnvolvida": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "unidadeSubRogada": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "urlCipi": {
+        "preenchido_pct": 0.0,
+        "exemplo": null
+      },
+      "usuarioNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "3Tecnos Tecnologia LTDA"
+      },
+      "valorAcumulado": {
+        "preenchido_pct": 80.8,
+        "exemplo": 489032.77
+      },
+      "valorGlobal": {
+        "preenchido_pct": 100.0,
+        "exemplo": 489032.77
+      },
+      "valorInicial": {
+        "preenchido_pct": 100.0,
+        "exemplo": 489032.77
+      },
+      "valorParcela": {
+        "preenchido_pct": 100.0,
+        "exemplo": 489032.77
+      }
+    }
+  },
+  "historico": {
+    "n": 4385,
+    "campos": {
+      "categoriaLogManutencao": {
+        "preenchido_pct": 100.0,
+        "exemplo": 1
+      },
+      "categoriaLogManutencaoNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Contratação"
+      },
+      "compraAno": {
+        "preenchido_pct": 100.0,
+        "exemplo": 2026
+      },
+      "compraOrgaoCnpj": {
+        "preenchido_pct": 100.0,
+        "exemplo": "13098181000182"
+      },
+      "compraSequencial": {
+        "preenchido_pct": 100.0,
+        "exemplo": 160
+      },
+      "documentoSequencial": {
+        "preenchido_pct": 43.2,
+        "exemplo": 7
+      },
+      "documentoTipo": {
+        "preenchido_pct": 43.2,
+        "exemplo": "Outros Documentos"
+      },
+      "documentoTitulo": {
+        "preenchido_pct": 43.2,
+        "exemplo": "Apendice_do_Anexo_I__Estudo_Tecnico_Preliminar,_Matriz_de_Risco_e_DFD.zip"
+      },
+      "itemNumero": {
+        "preenchido_pct": 48.4,
+        "exemplo": 1
+      },
+      "itemResultadoNumero": {
+        "preenchido_pct": 14.1,
+        "exemplo": 1
+      },
+      "itemResultadoSequencial": {
+        "preenchido_pct": 14.1,
+        "exemplo": 1
+      },
+      "justificativa": {
+        "preenchido_pct": 17.7,
+        "exemplo": "Modificação"
+      },
+      "logManutencaoDataInclusao": {
+        "preenchido_pct": 100.0,
+        "exemplo": "2026-09-16T11:25:07"
+      },
+      "tipoLogManutencao": {
+        "preenchido_pct": 100.0,
+        "exemplo": 0
+      },
+      "tipoLogManutencaoNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "Inclusão"
+      },
+      "usuarioNome": {
+        "preenchido_pct": 100.0,
+        "exemplo": "3Tecnos Tecnologia LTDA"
+      }
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "contratacoes": 237,
+  "contratacoes_sem_documento": 0,
+  "documentos_listados": 1851,
+  "documentos_ativos": 1851,
+  "documentos_inativos": 0,
+  "documentos_por_origem": {
+    "contratacao": 1777,
+    "contrato": 58,
+    "ata": 16
+  },
+  "documentos_por_contratacao": {
+    "media": 7.5,
+    "max": 73,
+    "distribuicao": {
+      "1": 51,
+      "2": 27,
+      "3": 21,
+      "4": 29,
+      "5": 13,
+      "6": 10,
+      "7": 11,
+      "8": 6,
+      "9": 11,
+      "10": 6,
+      "11": 4,
+      "12": 2,
+      "13": 1,
+      "14": 2,
+      "15": 10,
+      "16": 3,
+      "17": 3,
+      "19": 5,
+      "20": 3,
+      "22": 2,
+      "23": 1,
+      "24": 2,
+      "25": 4,
+      "26": 2,
+      "27": 2,
+      "31": 2,
+      "32": 1,
+      "38": 1,
+      "45": 1,
+      "73": 1
+    }
+  },
+  "tamanho_total_bytes": 4923167797,
+  "tamanho_total_GB": 4.923,
+  "tamanho_por_doc_bytes": {
+    "mediana": 403600,
+    "p90": 9566435,
+    "max": 30656827
+  },
+  "tipos_documento": {
+    "Outros Documentos": {
+      "n": 1175,
+      "pct": 63.5,
+      "MB": 3139.0
+    },
+    "Edital": {
+      "n": 411,
+      "pct": 22.2,
+      "MB": 1285.7
+    },
+    "Projeto Executivo": {
+      "n": 55,
+      "pct": 3.0,
+      "MB": 137.3
+    },
+    "Contrato": {
+      "n": 43,
+      "pct": 2.3,
+      "MB": 90.4
+    },
+    "Estudo Técnico Preliminar": {
+      "n": 30,
+      "pct": 1.6,
+      "MB": 40.9
+    },
+    "Termo de Referência": {
+      "n": 30,
+      "pct": 1.6,
+      "MB": 48.5
+    },
+    "Aviso de Contratação Direta": {
+      "n": 28,
+      "pct": 1.5,
+      "MB": 34.0
+    },
+    "Ato que autoriza a Contratação Direta": {
+      "n": 19,
+      "pct": 1.0,
+      "MB": 59.1
+    },
+    "Ata de Registro de Preços": {
+      "n": 16,
+      "pct": 0.9,
+      "MB": 23.2
+    },
+    "Mapa de Riscos": {
+      "n": 12,
+      "pct": 0.6,
+      "MB": 9.4
+    },
+    "Anteprojeto": {
+      "n": 9,
+      "pct": 0.5,
+      "MB": 1.8
+    },
+    "Documento de Formalização da Demanda - DFD": {
+      "n": 7,
+      "pct": 0.4,
+      "MB": 3.2
+    },
+    "Minuta do Contrato": {
+      "n": 6,
+      "pct": 0.3,
+      "MB": 7.8
+    },
+    "Projeto Básico": {
+      "n": 5,
+      "pct": 0.3,
+      "MB": 42.4
+    },
+    "Nota de Empenho": {
+      "n": 3,
+      "pct": 0.2,
+      "MB": 0.1
+    },
+    "Minuta de Ata de Registro de Preços": {
+      "n": 2,
+      "pct": 0.1,
+      "MB": 0.5
+    }
+  },
+  "extensoes": {
+    ".pdf": 1333,
+    ".zip": 509,
+    ".rar": 4,
+    ".docx": 4,
+    ".xlsx": 1
+  },
+  "content_type_head": {
+    "application/octet-stream": 1851
+  },
+  "extensao_por_plataforma_tipo_edital": {
+    "Licitanet Licitações Eletrônicas LTDA | .zip": 332,
+    "ASJB Consultoria S/C Ltda | .pdf": 36,
+    "Compras.gov.br | .pdf": 13,
+    "Instituto Municipal de Administração Pública - IMAP | .pdf": 7,
+    "Compras.gov.br | .zip": 6,
+    "Licitações-E BB | .pdf": 5,
+    "ECustomize Consultoria em Software S.A | .pdf": 4,
+    "Licitanet Licitações Eletrônicas LTDA | .pdf": 3,
+    "ASJB Consultoria S/C Ltda | .zip": 2,
+    "Bolsa Nacional De Compras - BNC | .pdf": 2,
+    "Compras.gov.br | .rar": 1
+  },
+  "contratacoes_por_qtd_docs_tipo_edital": {
+    "0": 93,
+    "1": 92,
+    "2": 14,
+    "3": 6,
+    "4": 8,
+    "5": 6,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 6,
+    "10": 2,
+    "11": 2,
+    "12": 1,
+    "15": 1,
+    "19": 1,
+    "22": 1,
+    "26": 1
+  },
+  "contratacoes_por_plataforma": {
+    "Licitanet Licitações Eletrônicas LTDA": 75,
+    "3Tecnos Tecnologia LTDA": 53,
+    "ASJB Consultoria S/C Ltda": 52,
+    "Compras.gov.br": 36,
+    "Instituto Municipal de Administração Pública - IMAP": 7,
+    "Licitações-E BB": 5,
+    "ECustomize Consultoria em Software S.A": 3,
+    "Bolsa Nacional De Compras - BNC": 3,
+    "SERGIPE JUSTIÇA ESTADUAL DE SEGUNDA INSTÂNCIA": 3
+  },
+  "situacao_contratacao": {
+    "Divulgada no PNCP": 233,
+    "Suspensa": 3,
+    "Revogada": 1
+  },
+  "historico_eventos": {
+    "Documento de Contratação / Inclusão": 1836,
+    "Item de Contratação / Retificação": 1268,
+    "Resultado de Item de Contratação / Inclusão": 393,
+    "Contratação / Inclusão": 237,
+    "Item de Contratação / Inclusão": 235,
+    "Resultado de Item de Contratação / Retificação": 225,
+    "Contratação / Retificação": 132,
+    "Documento de Contratação / Exclusão": 59
+  },
+  "contratacoes_com_retificacao": 168,
+  "contratacoes_com_exclusao": 16,
+  "historico_com_justificativa": 776,
+  "justificativas_exemplo": [
+    "Modificação",
+    "Atualização da situação com a inclusão do resultado do item",
+    "Atualização da situação com a inclusão do resultado do item",
+    "Modificação",
+    "Atualização da situação com a inclusão do resultado do item",
+    "Atualização da situação com a inclusão do resultado do item",
+    "Alteração do item devido a mudança de situação para Em Andamento",
+    "Atualização da situação com a inclusão do resultado do item",
+    "Atualização da situação do item",
+    "Atualização da situação do item",
+    "atualização do resultado no sistema de compras",
+    "atualização do resultado no sistema de compras",
+    "Atualização da situação do item",
+    "Atualização da situação do item",
+    "atualização do resultado no sistema de compras"
+  ],
+  "contratacoes_com_ata": 10,
+  "atas": 16,
+  "atas_canceladas": 0,
+  "contratacoes_com_contrato": 50,
+  "contratos": 52,
+  "contratos_tipo": {
+    "Contrato (termo inicial)": 46,
+    "Empenho": 6
+  },
+  "contratos_com_retificacao": 0,
+  "termos_de_contrato": 13,
+  "status_endpoints": {
+    "arquivos": {
+      "200": 237
+    },
+    "historico": {
+      "200": 237
+    },
+    "atas": {
+      "204": 227,
+      "200": 10
+    },
+    "contratos": {
+      "200": 50,
+      "404": 187
+    }
+  }
+}

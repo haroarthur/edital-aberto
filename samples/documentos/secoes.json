@@ -1,0 +1,634 @@
+[
+  {
+    "pdf": "13098736000196-1-000074_2024__1__edital_concorrencia_03.pdf",
+    "tipo": "Projeto Executivo",
+    "paginas": 40,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": true,
+      "prazo": true
+    },
+    "titulos_numerados": 21,
+    "exemplos_titulos": [
+      "5. \nDA ABERTURA DA SESSÃO, CLASSIFICAÇÃO DAS PROPOSTAS E FORMULAÇÃO DOS",
+      "3\n \nEDITAL CONCORRÊNCIA",
+      "1. OBJETO",
+      "2. PARTICIPAÇÃO NA LICITAÇÃO",
+      "3. DA APRESENTAÇÃO DAS PROPOSTAS E DOS DOCUMENTOS DE HABILITAÇÃO",
+      "4. DO PREENCHIMENTO DA PROPOSTA"
+    ]
+  },
+  {
+    "pdf": "06113056000139-1-000017_2026__8__Eventograma_Executivo_Policlinica_Semi_Integrada.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 2,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/APOIO.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/artorcamento.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": true,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/bdicanaç.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 3,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/composiçoesproprias.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/COMPOSIÇÕES.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 551,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 4,
+    "exemplos_titulos": [
+      "26\nCÓDIGO",
+      "14\nCÓDIGO",
+      "15\nCÓDIGO",
+      "15\nCÓDIGO"
+    ]
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/cronogramacanais.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 8,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 112,
+    "exemplos_titulos": [
+      "1.\nADMINISTRAÇÃO LOCAL E CANTEIRO",
+      "1.1.\nADMINISTRAÇÃO LOCAL",
+      "1.2.\nCANTEIRO DE OBRAS",
+      "1.3.\nMOBILIZAÇÃO",
+      "1.4.\nDESMOBILIZAÇÃO",
+      "3.1.1.\nSERVIÇOS PRELIMINARES"
+    ]
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/CURVA DE INSUMOS.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 19,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/CURVA DE SERVIÇOS.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 8,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/ENC HORISTA.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/ENC MENSALISTA.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/EQUIPE DIRIGENTE (1).pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/MANUTENÇAO.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13128814000158-1-000144_2026__9__ANEXO_IV___Planilhas_orcamento.zip/ANEXO IV - Planilhas orçamento/PLANILHA CANAL (2) (1).pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 29,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 45,
+    "exemplos_titulos": [
+      "1.\nSINAPI",
+      "1.1.\nSINAPI",
+      "1.2.\nSINAPI",
+      "1.3.\nMOBILIZAÇÃO",
+      "1.4.\nDESMOBILIZAÇÃO",
+      "2.\nSINAPI"
+    ]
+  },
+  {
+    "pdf": "13118245000160-1-000029_2026__26__PROC0073288.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13111679000138-1-000024_2026__24__PARECER_JURIDICO.pdf",
+    "tipo": "Outros Documentos",
+    "paginas": 3,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13120225000123-2-000162_2025__1__edital76_2025.pdf",
+    "tipo": "Contrato",
+    "paginas": 19,
+    "sem_texto": true
+  },
+  {
+    "pdf": "13097894000121-1-000023_2026__11__202534_editais_1791475362.zip/IN-PTE.A5-EST-PE-05-R01_assinado.pdf",
+    "tipo": "Edital",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 1,
+    "exemplos_titulos": [
+      "1\nGUARDA CORPO"
+    ]
+  },
+  {
+    "pdf": "13113766000124-1-000021_2026__5__205275_editais_1792508121.zip/ORC_BDI_QUADRA_ESCURIAL_assinado.pdf",
+    "tipo": "Edital",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "10728444000100-1-000073_2026__1__ETP_+Hospital+Naval+de+Natal.pdf",
+    "tipo": "Estudo Técnico Preliminar",
+    "paginas": 5,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": true,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "34841267000123-1-000187_2026__5__PROC0130464.pdf",
+    "tipo": "Anteprojeto",
+    "paginas": 5,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": true,
+      "pagamento": false,
+      "prazo": true
+    },
+    "titulos_numerados": 11,
+    "exemplos_titulos": [
+      "1. OBJETIVO",
+      "2. CONDIÇÕES DE SERVIÇOS",
+      "3. PRAZO DE EXECUÇÃO",
+      "4. CRITÉRIO PARA SELEÇÃO DAS PROPOSTAS",
+      "5. QUALIFICAÇÃO TÉCNICA",
+      "6. OBRIGAÇÕES DA CONTRATANTE"
+    ]
+  },
+  {
+    "pdf": "00043711000143-1-000059_2026__4__9%2F2026.pdf",
+    "tipo": "Mapa de Riscos",
+    "paginas": 2,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "13097050000180-1-000174_2026__2__1.DFD.pdf",
+    "tipo": "Documento de Formalização da Demanda - DFD",
+    "paginas": 2,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 1,
+    "exemplos_titulos": [
+      "12 \nPR FEITURA DE"
+    ]
+  },
+  {
+    "pdf": "13097050000180-1-000164_2026__4__TR.PDF",
+    "tipo": "Termo de Referência",
+    "paginas": 18,
+    "sem_texto": true
+  },
+  {
+    "pdf": "13097050000180-1-000174_2026__6__5.PROJETO_BASICO.pdf",
+    "tipo": "Projeto Básico",
+    "paginas": 45,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": true,
+      "qualificacao_tecnica": true,
+      "pagamento": true,
+      "prazo": true
+    },
+    "titulos_numerados": 3,
+    "exemplos_titulos": [
+      "92 \nPR FEITOR",
+      "92 \nPR FEITURA DE",
+      "2\nXXXXXX / XXXX"
+    ]
+  },
+  {
+    "pdf": "13107180000157-1-000097_2026-000005__1__DELTA_COMERCIO001.pdf",
+    "tipo": "Ata de Registro de Preços",
+    "paginas": 8,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": true
+    },
+    "titulos_numerados": 3,
+    "exemplos_titulos": [
+      "6. NEGOCIAÇÃO DE PREÇOS REGISTRÂDOS",
+      "7. REMANEJAMENTO DAS QUANTIDADES REGISTRADAS NA ATA DE",
+      "9. DASPENALIDADES"
+    ]
+  },
+  {
+    "pdf": "00399857000126-1-000546_2026__17__Minuta+Contrato.pdf",
+    "tipo": "Minuta do Contrato",
+    "paginas": 36,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": true,
+      "prazo": true
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "10728444000100-1-000073_2026__10__93%2F2026.pdf",
+    "tipo": "Minuta de Ata de Registro de Preços",
+    "paginas": 12,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": true
+    },
+    "titulos_numerados": 13,
+    "exemplos_titulos": [
+      "1. DO OBJETO",
+      "2. DOS PREÇOS, ESPECIFICAÇÕES E QUANTITATIVOS",
+      "30\n \n \nIFS -",
+      "30\n \n \nIFS -",
+      "30\n \n \nIFS -",
+      "5. VALIDADE, FORMALIZAÇÃO DA ATA DE REGISTRO DE PREÇOS E CADASTRO"
+    ]
+  },
+  {
+    "pdf": "10728444000100-1-000081_2026__2__DISPENSA+361.2026+-+IMPLANTACAO+DO+ESPACO+POLIESPORTIVO+DO+CAMPUS+SOCORRO.zip/DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/1. Aviso de Contratação nº 361.2026.pdf",
+    "tipo": "Aviso de Contratação Direta",
+    "paginas": 13,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": true,
+      "prazo": true
+    },
+    "titulos_numerados": 13,
+    "exemplos_titulos": [
+      "1. DO OBJETO",
+      "1.  \nINSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE SERGIPE",
+      "2. DO REGISTRO DE PREÇOS",
+      "3. DA PARTICIPAÇÃO NA DISPENSA ELETRÔNICA",
+      "4. DO INGRESSO NA DISPENSA ELETRÔNICA E DO CADASTRAMENTO DA",
+      "5. DA FASE DE LANCES"
+    ]
+  },
+  {
+    "pdf": "10728444000100-1-000081_2026__2__DISPENSA+361.2026+-+IMPLANTACAO+DO+ESPACO+POLIESPORTIVO+DO+CAMPUS+SOCORRO.zip/DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/2. ANEXO I – Termo de Referência.pdf",
+    "tipo": "Aviso de Contratação Direta",
+    "paginas": 36,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": true,
+      "qualificacao_tecnica": true,
+      "pagamento": true,
+      "prazo": true
+    },
+    "titulos_numerados": 19,
+    "exemplos_titulos": [
+      "1. CONDIÇÕES GERAIS DA CONTRATAÇÃO",
+      "2. FUNDAMENTAÇÃO E DESCRIÇÃO DA NECESSIDADE DA CONTRATAÇÃO",
+      "3. DESCRIÇÃO DA SOLUÇÃO COMO UM TODO CONSIDERADO O CICLO DE VIDA",
+      "4. REQUISITOS DA CONTRATAÇÃO",
+      "5. MODELO DE EXECUÇÃO DO OBJETO",
+      "6. MODELO DE GESTÃO DO CONTRATO"
+    ]
+  },
+  {
+    "pdf": "10728444000100-1-000081_2026__2__DISPENSA+361.2026+-+IMPLANTACAO+DO+ESPACO+POLIESPORTIVO+DO+CAMPUS+SOCORRO.zip/DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/3. Apêndice do Anexo I – Estudo Técnico Preliminar.pdf",
+    "tipo": "Aviso de Contratação Direta",
+    "paginas": 6,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": true
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "10728444000100-1-000081_2026__2__DISPENSA+361.2026+-+IMPLANTACAO+DO+ESPACO+POLIESPORTIVO+DO+CAMPUS+SOCORRO.zip/DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/4. ANEXO II – Minuta de Termo de Contrato.pdf",
+    "tipo": "Aviso de Contratação Direta",
+    "paginas": 13,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": true,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": true
+    },
+    "titulos_numerados": 4,
+    "exemplos_titulos": [
+      "6. CLÁUSULA SEXTA - PAGAMENTO",
+      "7. CLÁUSULA SÉTIMA - REAJUSTE",
+      "8. CLÁUSULA OITAVA - OBRIGAÇÕES DO CONTRATANTE",
+      "9. CLÁUSULA NONA - OBRIGAÇÕES DO CONTRATADO"
+    ]
+  },
+  {
+    "pdf": "10728444000100-1-000081_2026__2__DISPENSA+361.2026+-+IMPLANTACAO+DO+ESPACO+POLIESPORTIVO+DO+CAMPUS+SOCORRO.zip/DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/5. ANEXO III – Memorial Descritivo.pdf",
+    "tipo": "Aviso de Contratação Direta",
+    "paginas": 11,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 5,
+    "exemplos_titulos": [
+      "1. \nOBJETIVO",
+      "2. \nLOCALIZAÇÃO",
+      "3. \nPROPOSTA TÉCNICA",
+      "4. \nDISPOSIÇÕES GERAIS",
+      "5. \nSERVIÇOS"
+    ]
+  },
+  {
+    "pdf": "10728444000100-1-000081_2026__2__DISPENSA+361.2026+-+IMPLANTACAO+DO+ESPACO+POLIESPORTIVO+DO+CAMPUS+SOCORRO.zip/DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/6. ANEXO IV - Projeto Arquitetônico.pdf",
+    "tipo": "Aviso de Contratação Direta",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "10728444000100-1-000081_2026__2__DISPENSA+361.2026+-+IMPLANTACAO+DO+ESPACO+POLIESPORTIVO+DO+CAMPUS+SOCORRO.zip/DISPENSA 361.2026 - IMPLANTAÇÃO DO ESPAÇO POLIESPORTIVO DO CAMPUS SOCORRO/7. ANEXO V - Planilha de Custos e Formação de Preços.pdf",
+    "tipo": "Aviso de Contratação Direta",
+    "paginas": 32,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 2,
+    "exemplos_titulos": [
+      "06 \nI - TRIBUTOS",
+      "01\n \n \nSERVIÇOS PRELIMINARES"
+    ]
+  },
+  {
+    "pdf": "26989715000102-1-001563_2026__2__7_AUTORIZACAO_PCT.pdf",
+    "tipo": "Ato que autoriza a Contratação Direta",
+    "paginas": 1,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  },
+  {
+    "pdf": "26989715000102-2-002313_2026__1__2026NE000088.pdf",
+    "tipo": "Nota de Empenho",
+    "paginas": 2,
+    "sem_texto": false,
+    "secoes": {
+      "objeto": false,
+      "habilitacao_juridica": false,
+      "qualificacao_tecnica": false,
+      "pagamento": false,
+      "prazo": false
+    },
+    "titulos_numerados": 0,
+    "exemplos_titulos": []
+  }
+]

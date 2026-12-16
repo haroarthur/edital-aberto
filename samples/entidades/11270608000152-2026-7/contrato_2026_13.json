@@ -1,0 +1,71 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/contratos/2026/13",
+  "_params": null,
+  "_status": 200,
+  "data": {
+    "anoContrato": 2026,
+    "categoriaProcesso": {
+      "id": 2,
+      "nome": "Compras"
+    },
+    "codigoPaisFornecedor": null,
+    "dataAssinatura": "2026-11-18",
+    "dataAtualizacao": "2026-12-10T08:41:28",
+    "dataAtualizacaoGlobal": "2026-12-10T08:41:28",
+    "dataPublicacaoPncp": "2026-12-10T08:41:27",
+    "dataVigenciaFim": "2027-11-18",
+    "dataVigenciaInicio": "2026-11-18",
+    "emendaParlamentar": null,
+    "frutoAdesao": false,
+    "identificadorCipi": null,
+    "informacaoComplementar": "",
+    "niFornecedor": "09360455000192",
+    "niFornecedorSubContratado": null,
+    "nomeFornecedorSubContratado": null,
+    "nomeRazaoSocialFornecedor": "FARMACIA CARVALHO LTDA",
+    "numeroContratoEmpenho": "07/2026",
+    "numeroControlePNCP": "11270608000152-2-000013/2026",
+    "numeroControlePncpAta": "11270608000152-1-000007/2026-000001",
+    "numeroControlePncpCompra": "11270608000152-1-000007/2026",
+    "numeroParcelas": 1,
+    "numeroRetificacao": 0,
+    "objetoContrato": "[LICITANET] - [LICITANET] - Registro de preços para futura e eventual contratação de empresa especializada para o fornecimento de medicamentos constantes na lista da Câmara de Regulação do Mercado de Medicamentos (CMED), vinculada à ANVISA, com aplicação dos valores do Preço Máximo de Venda ao Governo (PMVG), destinados ao atendimento das necessidades da Assistência Farmacêutica Básica do Município, especialmente no âmbito do programa de concessão de benefícios da Secretaria Municipal da Saúde, contribuindo para a efetividade das ações assistenciais e para a promoção da saúde da população.",
+    "orgaoEntidade": {
+      "cnpj": "11270608000152",
+      "esferaId": "M",
+      "poderId": "E",
+      "razaoSocial": "FUNDO MUNICIPAL DE SAUDE"
+    },
+    "orgaoParteEnvolvida": null,
+    "orgaoSubRogado": null,
+    "processo": "2026.0701.068",
+    "receita": false,
+    "sequencialContrato": 13,
+    "temRemanejamento": false,
+    "tipoContrato": {
+      "id": 1,
+      "nome": "Contrato (termo inicial)",
+      "descricao": "Instrumento formal que estabelece o vínculo jurídico inicial entre a Administração Pública e o contratado, definindo direitos, obrigações, prazos e condições de execução.",
+      "statusAtivo": true
+    },
+    "tipoParteEnvolvida": null,
+    "tipoPessoa": "PJ",
+    "tipoPessoaSubContratada": null,
+    "unidadeOrgao": {
+      "codigoIbge": "2800670",
+      "codigoUnidade": "616",
+      "municipioNome": "Boquim",
+      "nomeUnidade": "FUNDO MUNICIPAL DE SAÚDE DE BOQUIM/SE",
+      "ufNome": "Sergipe",
+      "ufSigla": "SE"
+    },
+    "unidadeOrgaoParteEnvolvida": null,
+    "unidadeSubRogada": null,
+    "urlCipi": null,
+    "usuarioNome": "Licitanet Licitações Eletrônicas LTDA",
+    "valorAcumulado": 0.0,
+    "valorGlobal": 37.1,
+    "valorInicial": 37.1,
+    "valorParcela": 37.1
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "nome": "Material",
+    "descricao": "Bens móveis e insumos destinados ao suprimento de necessidades operacionais ou patrimoniais da Administração Pública.",
+    "dataInclusao": "2021-12-22T20:10:19",
+    "dataAtualizacao": "2026-09-02T16:56:30",
+    "statusAtivo": true
+  },
+  {
+    "id": 2,
+    "nome": "Serviço",
+    "descricao": "Atividades prestadas à Administração Pública para atender a suas necessidades, de natureza contínua ou não, excluídos os serviços de engenharia.",
+    "dataInclusao": "2021-12-22T20:10:19",
+    "dataAtualizacao": "2026-09-02T16:57:50",
+    "statusAtivo": true
+  },
+  {
+    "id": 3,
+    "nome": "Obra",
+    "descricao": "Toda construção, reforma, fabricação, recuperação ou ampliação de bem imóvel promovida por execução direta ou indireta.",
+    "dataInclusao": "2021-12-22T20:10:19",
+    "dataAtualizacao": "2026-09-02T16:57:32",
+    "statusAtivo": true
+  },
+  {
+    "id": 4,
+    "nome": "Serviços de Engenharia",
+    "descricao": "Atividades técnicas que necessitam de habilitação legal de engenheiro ou arquiteto, como manutenção, instalação, montagem ou reparo de bens imóveis e instalações.",
+    "dataInclusao": "2021-12-22T20:10:19",
+    "dataAtualizacao": "2026-09-02T16:58:13",
+    "statusAtivo": true
+  },
+  {
+    "id": 5,
+    "nome": "Soluções de TIC",
+    "descricao": "Conjunto de bens, serviços e recursos de Tecnologia da Informação e Comunicação destinados a prover e integrar infraestrutura, sistemas e ativos tecnológicos.",
+    "dataInclusao": "2021-12-22T20:10:19",
+    "dataAtualizacao": "2026-09-02T16:58:27",
+    "statusAtivo": true
+  },
+  {
+    "id": 6,
+    "nome": "Locação de Imóveis",
+    "descricao": "Contratação destinada ao uso provisório de bens imóveis privados para o atendimento das necessidades da Administração Pública.",
+    "dataInclusao": "2022-02-21T11:40:01",
+    "dataAtualizacao": "2026-09-02T16:58:40",
+    "statusAtivo": true
+  },
+  {
+    "id": 7,
+    "nome": "Alienação/Concessão/Permissão",
+    "descricao": "Procedimentos voltados à transferência de domínio de bens públicos, ou à outorga de uso e exploração de bens ou serviços públicos a terceiros.",
+    "dataInclusao": "2022-02-21T11:40:01",
+    "dataAtualizacao": "2026-09-02T16:58:53",
+    "statusAtivo": true
+  },
+  {
+    "id": 8,
+    "nome": "Obras e Serviços de Engenharia",
+    "descricao": "Intervenções físicas em bens imóveis que envolvem desde construções e ampliações até serviços técnicos especializados regidos por normas de engenharia e arquitetura.",
+    "dataInclusao": "2022-05-12T17:44:53",
+    "dataAtualizacao": "2026-09-02T16:59:04",
+    "statusAtivo": true
+  }
+]

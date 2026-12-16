@@ -1,0 +1,12 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/contratos/2026/13/empenhos",
+  "_params": null,
+  "_status": 404,
+  "data": {
+    "timestamp": "2026-12-16T14:09:32.410657932-03:00",
+    "status": "404",
+    "error": "404 NOT_FOUND",
+    "message": "Nenhum empenho do contrato encontrado.",
+    "path": "/pncp-api/v1/orgaos/11270608000152/contratos/2026/13/empenhos"
+  }
+}

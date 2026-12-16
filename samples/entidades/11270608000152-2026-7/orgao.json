@@ -1,0 +1,23 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152",
+  "_params": null,
+  "_status": 200,
+  "data": {
+    "cnpj": "11270608000152",
+    "codigoNaturezaJuridica": "1333",
+    "dataAtualizacao": "2021-07-28T09:13:50",
+    "dataInclusao": "2021-07-28T09:13:50",
+    "dataSituacaoCadastral": null,
+    "dataValidacao": "2021-07-28T09:13:50",
+    "descricaoNaturezaJuridica": null,
+    "esferaId": "M",
+    "justificativaAtualizacao": null,
+    "motivoSituacaoCadastral": null,
+    "nomeFantasia": null,
+    "poderId": "E",
+    "razaoSocial": "FUNDO MUNICIPAL DE SAUDE",
+    "situacaoCadastral": null,
+    "statusAtivo": true,
+    "validado": true
+  }
+}

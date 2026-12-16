@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "nome": "Informado"
+  },
+  {
+    "id": 2,
+    "nome": "Cancelado"
+  },
+  {
+    "id": 3,
+    "nome": "Informado cadastro de reserva"
+  },
+  {
+    "id": 4,
+    "nome": "Informado remanescente"
+  }
+]

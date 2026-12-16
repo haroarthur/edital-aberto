@@ -1,0 +1,13 @@
+{
+  "url": "https://pncp.gov.br/api/consulta/v1/orgaos/11270608000152/compras/2026/99999",
+  "params": null,
+  "status": 404,
+  "segundos": 0.05,
+  "resposta": {
+    "path": "/pncp-consulta/v1/orgaos/11270608000152/compras/2026/99999",
+    "message": "A contratação informada não está cadastrada.",
+    "error": "404 NOT_FOUND",
+    "timestamp": "2026-12-16T14:18:44.386971655-03:00",
+    "status": "404"
+  }
+}

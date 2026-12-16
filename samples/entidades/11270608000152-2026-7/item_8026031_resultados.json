@@ -1,0 +1,49 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/compras/2026/7/itens/8026031/resultados",
+  "_params": null,
+  "_status": 200,
+  "data": [
+    {
+      "amparoLegalCriterioDesempate": null,
+      "amparoLegalMargemPreferencia": null,
+      "aplicacaoBeneficioMeEpp": false,
+      "aplicacaoCriterioDesempate": false,
+      "aplicacaoMargemPreferencia": false,
+      "codigoPais": "BRA",
+      "dataAtualizacao": "2026-11-18T10:38:19",
+      "dataCancelamento": null,
+      "dataCotacaoMoedaEstrangeira": null,
+      "dataInclusao": "2026-11-18T10:38:19",
+      "dataResultado": "2026-11-18",
+      "indicadorSubcontratacao": false,
+      "localidadeExterior": null,
+      "localidadeFornecedor": null,
+      "moedaEstrangeira": null,
+      "motivoCancelamento": null,
+      "naturezaJuridicaId": null,
+      "naturezaJuridicaNome": null,
+      "niFornecedor": "09360455000192",
+      "nomeRazaoSocialFornecedor": "FARMACIA CARVALHO LTDA",
+      "numeroControlePNCPCompra": "11270608000152-1-000007/2026",
+      "numeroItem": 8026031,
+      "ordemClassificacaoSrp": 1,
+      "paisOrigemProdutoServico": null,
+      "percentualDesconto": 12.0,
+      "porteFornecedorId": 1,
+      "porteFornecedorNome": "ME",
+      "quantidadeHomologada": 1.0,
+      "reservaRemanescente": {
+        "codigo": 1,
+        "nome": "Não se aplica"
+      },
+      "sequencialResultado": 1,
+      "situacaoCompraItemResultadoId": 1,
+      "situacaoCompraItemResultadoNome": "Informado",
+      "timezoneCotacaoMoedaEstrangeira": null,
+      "tipoPessoa": "PJ",
+      "valorNominalMoedaEstrangeira": null,
+      "valorTotalHomologado": 12.0,
+      "valorUnitarioHomologado": 12.0
+    }
+  ]
+}

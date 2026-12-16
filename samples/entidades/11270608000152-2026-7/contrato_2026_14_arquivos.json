@@ -1,0 +1,18 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/contratos/2026/14/arquivos",
+  "_params": null,
+  "_status": 200,
+  "data": [
+    {
+      "uri": "https://pncp.gov.br/pncp-api/v1/orgaos/11270608000152/contratos/2026/14/arquivos/1",
+      "anoCompra": 2026,
+      "cnpj": "11270608000152",
+      "dataPublicacaoPncp": "2026-12-10T08:45:29",
+      "sequencialCompra": 14,
+      "sequencialDocumento": 1,
+      "tipoDocumentoNome": "Contrato",
+      "titulo": "ata_de_rp_n_08_2026_farmacia_do_sertao_17.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/11270608000152/contratos/2026/14/arquivos/1"
+    }
+  ]
+}

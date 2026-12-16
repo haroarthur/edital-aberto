@@ -1,0 +1,42 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/compras/2026/7/atas/2",
+  "_params": null,
+  "_status": 200,
+  "data": {
+    "anoAta": 2026,
+    "cancelado": false,
+    "dataAssinatura": "2026-11-18",
+    "dataAtualizacao": "2026-11-18T13:01:35",
+    "dataAtualizacaoGlobal": "2026-11-18T13:01:35",
+    "dataCancelamento": null,
+    "dataInclusao": "2026-11-18T13:01:35",
+    "dataPublicacaoPncp": "2026-11-18T13:01:35",
+    "dataVigenciaFim": "2027-11-18",
+    "dataVigenciaInicio": "2026-11-18",
+    "informacaoComplementarCompra": "",
+    "modalidadeNome": "Pregão - Eletrônico",
+    "numeroAtaRegistroPreco": "08/2026",
+    "numeroControlePNCP": "11270608000152-1-000007/2026-000002",
+    "numeroControlePncpCompra": "11270608000152-1-000007/2026",
+    "objetoCompra": "[LICITANET] - Registro de preços para futura e eventual contratação de empresa especializada para o fornecimento de medicamentos constantes na lista da Câmara de Regulação do Mercado de Medicamentos (CMED), vinculada à ANVISA, com aplicação dos valores do Preço Máximo de Venda ao Governo (PMVG), destinados ao atendimento das necessidades da Assistência Farmacêutica Básica do Município, especialmente no âmbito do programa de concessão de benefícios da Secretaria Municipal da Saúde, contribuindo para a efetividade das ações assistenciais e para a promoção da saúde da população.",
+    "orgaoEntidade": {
+      "cnpj": "11270608000152",
+      "esferaId": "M",
+      "poderId": "E",
+      "razaoSocial": "FUNDO MUNICIPAL DE SAUDE"
+    },
+    "orgaoSubRogado": null,
+    "possibilidadeAdesao": false,
+    "sequencialAta": 2,
+    "unidadeOrgao": {
+      "codigoIbge": "2800670",
+      "codigoUnidade": "616",
+      "municipioNome": "Boquim",
+      "nomeUnidade": "FUNDO MUNICIPAL DE SAÚDE DE BOQUIM/SE",
+      "ufNome": "Sergipe",
+      "ufSigla": "SE"
+    },
+    "unidadeSubRogada": null,
+    "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+  }
+}

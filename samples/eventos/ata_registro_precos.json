@@ -1,0 +1,91 @@
+{
+  "contratacao_numeroControlePNCP": "13097050000180-1-000164/2026",
+  "ata": {
+    "anoAta": 2026,
+    "cancelado": false,
+    "dataAssinatura": "2026-11-11",
+    "dataAtualizacao": "2026-11-11T11:56:23",
+    "dataAtualizacaoGlobal": "2026-11-11T11:56:23",
+    "dataCancelamento": null,
+    "dataInclusao": "2026-11-11T11:56:23",
+    "dataPublicacaoPncp": "2026-11-11T11:56:23",
+    "dataVigenciaFim": "2027-11-11",
+    "dataVigenciaInicio": "2026-11-11",
+    "informacaoComplementarCompra": null,
+    "modalidadeNome": "Pregão - Eletrônico",
+    "numeroAtaRegistroPreco": "2",
+    "numeroControlePNCP": "13097050000180-1-000164/2026-000001",
+    "objetoCompra": "Registro de preços para a prestação de serviços de reforma de placas de sinalização de trânsito",
+    "orgaoEntidade": {
+      "cnpj": "13097050000180",
+      "esferaId": "M",
+      "poderId": "N",
+      "razaoSocial": "MUNICIPIO DE ESTANCIA"
+    },
+    "orgaoSubRogado": null,
+    "possibilidadeAdesao": true,
+    "sequencialAta": 1,
+    "unidadeOrgao": {
+      "codigoIbge": "2802106",
+      "codigoUnidade": "4200",
+      "municipioNome": "Estância",
+      "nomeUnidade": "SMTT - (Estância)",
+      "ufNome": "Sergipe",
+      "ufSigla": "SE"
+    },
+    "unidadeSubRogada": null,
+    "usuarioNome": "Instituto Municipal de Administração Pública - IMAP"
+  },
+  "arquivos": [
+    {
+      "dataPublicacaoPncp": "2026-11-11T11:56:23",
+      "sequencialDocumento": 1,
+      "tipoDocumentoId": 11,
+      "tipoDocumentoNome": "Ata de Registro de Preços",
+      "titulo": "LICITANET - Ata de Registro de Preço.pdf",
+      "url": "https://pncp.gov.br/pncp-api/v1/orgaos/13097050000180/compras/2026/164/atas/1/arquivos/1"
+    }
+  ],
+  "historico": [
+    {
+      "justificativa": null,
+      "tipoLogManutencao": 0,
+      "categoriaLogManutencao": 7,
+      "logManutencaoDataInclusao": "2026-11-11T11:56:23",
+      "ataSequencial": 1,
+      "categoriaLogManutencaoNome": "Documento de Ata",
+      "compraAno": 2026,
+      "compraOrgaoCnpj": "13097050000180",
+      "compraSequencial": 164,
+      "documentoAtaSequencial": 1,
+      "documentoAtaTipo": "Ata de Registro de Preços",
+      "documentoAtaTitulo": "LICITANET - Ata de Registro de Preço.pdf",
+      "tipoLogManutencaoNome": "Inclusão",
+      "usuarioNome": "Instituto Municipal de Administração Pública - IMAP"
+    },
+    {
+      "justificativa": null,
+      "tipoLogManutencao": 0,
+      "categoriaLogManutencao": 2,
+      "logManutencaoDataInclusao": "2026-11-11T11:56:23",
+      "ataSequencial": 1,
+      "categoriaLogManutencaoNome": "Ata",
+      "compraAno": 2026,
+      "compraOrgaoCnpj": "13097050000180",
+      "compraSequencial": 164,
+      "documentoAtaSequencial": null,
+      "documentoAtaTipo": null,
+      "documentoAtaTitulo": null,
+      "tipoLogManutencaoNome": "Inclusão",
+      "usuarioNome": "Instituto Municipal de Administração Pública - IMAP"
+    }
+  ],
+  "contratos_da_ata": {
+    "data": [],
+    "empty": true,
+    "numeroPagina": 1,
+    "paginasRestantes": -1,
+    "totalPaginas": 0,
+    "totalRegistros": 0
+  }
+}

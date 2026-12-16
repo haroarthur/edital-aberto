@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nome": "Catálogo do Compras.gov.br",
+    "descricao": "Catálogo de bens e serviços do Compras.gov.br",
+    "dataInclusao": "2021-12-22T20:10:19",
+    "dataAtualizacao": "2024-11-13T21:21:13",
+    "statusAtivo": true,
+    "url": "https://catalogo.compras.gov.br/cnbs-web/busca"
+  },
+  {
+    "id": 2,
+    "nome": "Outros",
+    "descricao": "Indicação utilizada para identificar catálogos de bens, serviços ou obras não especificados.",
+    "dataInclusao": "2021-12-22T20:10:19",
+    "dataAtualizacao": "2026-09-02T16:40:44",
+    "statusAtivo": true,
+    "url": null
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "url": "https://pncp.gov.br/api/consulta/v1/contratos",
+  "params": {
+    "dataInicial": "20261201",
+    "dataFinal": "20261201",
+    "pagina": 1,
+    "tamanhoPagina": 500
+  },
+  "status": 200,
+  "segundos": 6.29,
+  "resposta": {
+    "empty": false,
+    "numeroPagina": 1,
+    "paginasRestantes": 18,
+    "totalPaginas": 19,
+    "totalRegistros": 9238,
+    "len(data)": 500,
+    "primeiro": {
+      "anoContrato": 2026,
+      "categoriaProcesso": {
+        "id": 2,
+        "nome": "Compras"
+      },
+      "codigoPaisFornecedor": null,
+      "dataAssinatura": "2026-11-30",
+      "dataAtualizacao": "2026-12-01T00:00:18",
+      "dataAtualizacaoGlobal": "2026-12-01T00:00:18",
+      "dataPublicacaoPncp": "2026-12-01T00:00:18",
+      "dataVigenciaFim": "2027-01-30",
+      "dataVigenciaInicio": "2026-11-30",
+      "emendaParlamentar": null,
+      "frutoAdesao": false,
+      "identificadorCipi": null,
+      "informacaoComplementar": null,
+      "niFornecedor": "19554960000121",
+      "niFornecedorSubContratado": null,
+      "nomeFornecedorSubContratado": null,
+      "nomeRazaoSocialFornecedor": "FULLTECH EQUIPAMENTOS LTDA",
+      "numeroContratoEmpenho": "376",
+      "numeroControlePNCP": "83551549000100-2-000173/2026",
+      "numeroControlePncpAta": "12075748000132-1-000074/2026-000007",
+      "numeroControlePncpCompra": "12075748000132-1-000074/2026",
+      "numeroParcelas": 1,
+      "numeroRetificacao": 0,
+      "objetoContrato": "DELL / PRO MICRO – QCM1250; PROCESSADOR: INTEL CORE ULTRA 5 235T. MEMÓRIA: 16GB DDR5 MICRON. SSD:KIOXIA 512GB M.2 NVME. MONITOR: DELL\nP2425H. ACOMPANHA TECLADO E MOUSE DELL. MICROSOFT WINDOWS 11 64 BITS.",
+      "orgaoEntidade": {
+        "cnpj": "83551549000100",
+        "esferaId": "M",
+        "poderId": "L",
+        "razaoSocial": "BALNEARIO CAMBORIU CAMARA DE VEREADORES"
+      },
+      "orgaoSubRogado": null,
+      "processo": "12075748000132-1-000074/2026-000007",
+      "receita": false,
+      "sequencialContrato": 173,
+      "temRemanejamento": false,
+      "tipoContrato": {
+        "id": 8,
+        "nome": "Outros"
+      },
+      "tipoPessoa": "PJ",
+      "tipoPessoaSubContratada": null,
+      "unidadeOrgao": {
+        "codigoIbge": "4202008",
+        "codigoUnidade": "16",
+        "municipioNome": "Balneário Camboriú",
+        "nomeUnidade": "Câmara de Vereadores de Balneário Camboriú",
+        "ufNome": "Santa Catarina",
+        "ufSigla": "SC"
+      },
+      "unidadeSubRogada": null,
+      "urlCipi": null,
+      "usuarioNome": "Pública Tecnologia Ltda.",
+      "valorAcumulado": null,
+      "valorGlobal": 370110.0,
+      "valorInicial": 370110.0,
+      "valorParcela": 370110.0
+    }
+  }
+}

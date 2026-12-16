@@ -1,0 +1,38 @@
+{
+  "evento_historico": {
+    "justificativa": "Arquivo incorreto enviado anteriormente.",
+    "tipoLogManutencao": 2,
+    "categoriaLogManutencao": 6,
+    "logManutencaoDataInclusao": "2026-09-23T13:06:30",
+    "categoriaLogManutencaoNome": "Documento de Contratação",
+    "compraAno": 2026,
+    "compraOrgaoCnpj": "13104740000110",
+    "compraSequencial": 145,
+    "documentoSequencial": 1,
+    "documentoTipo": "Edital",
+    "documentoTitulo": "202492_editais_1790178262.zip",
+    "itemNumero": null,
+    "itemResultadoNumero": null,
+    "itemResultadoSequencial": null,
+    "tipoLogManutencaoNome": "Exclusão",
+    "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+  },
+  "arquivos_ativos_listados": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "HEAD_arquivos_excluidos": {
+    "url": "https://pncp.gov.br/api/pncp/v1/orgaos/13104740000110/compras/2026/145/arquivos/excluidos/1",
+    "status": 401,
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "HEAD_mesmo_documento_como_ativo": 422
+}

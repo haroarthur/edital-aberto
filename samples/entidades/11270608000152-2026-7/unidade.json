@@ -1,0 +1,35 @@
+{
+  "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/unidades/616",
+  "_params": null,
+  "_status": 200,
+  "data": {
+    "codigoUnidade": "616",
+    "dataAtualizacao": "2024-06-12T12:56:51",
+    "dataInclusao": "2021-10-06T09:15:00",
+    "id": 13670,
+    "justificativaAtualizacao": null,
+    "municipio": {
+      "uf": {
+        "siglaUF": "SE",
+        "nomeUF": "Sergipe",
+        "dataHoraRegistro": "2021-07-28T09:11:47"
+      },
+      "nome": "Boquim",
+      "codigoIbge": "2800670",
+      "dataHoraRegistro": "2021-07-28T09:12:08",
+      "id": 1759
+    },
+    "nomeUnidade": "FUNDO MUNICIPAL DE SAÚDE DE BOQUIM/SE",
+    "orgao": {
+      "cnpj": "11270608000152",
+      "cnpjEnteResponsavel": null,
+      "dataValidacao": "2021-07-28T09:13:50",
+      "esferaId": "M",
+      "id": 7751,
+      "poderId": "E",
+      "razaoSocial": "FUNDO MUNICIPAL DE SAUDE",
+      "validado": true
+    },
+    "statusAtivo": true
+  }
+}

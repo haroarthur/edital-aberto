@@ -1,0 +1,19 @@
+{
+  "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao",
+  "params": {
+    "dataInicial": "2026-12-01",
+    "dataFinal": "20261205",
+    "codigoModalidadeContratacao": 6,
+    "uf": "SE",
+    "pagina": 1
+  },
+  "status": 422,
+  "segundos": 4.49,
+  "resposta": {
+    "path": "/pncp-consulta/v1/contratacoes/publicacao",
+    "message": "Data Inicial inválida, deve estar no formato yyyyMMdd.",
+    "error": "422 UNPROCESSABLE_ENTITY",
+    "timestamp": "2026-12-16T14:17:48.924432383-03:00",
+    "status": "422"
+  }
+}

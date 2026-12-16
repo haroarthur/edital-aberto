@@ -1,0 +1,17 @@
+[
+  {
+    "descricao": null,
+    "id": 1,
+    "nome": "Gerenciadora"
+  },
+  {
+    "descricao": null,
+    "id": 2,
+    "nome": "Participante"
+  },
+  {
+    "descricao": null,
+    "id": 3,
+    "nome": "Não Participante"
+  }
+]

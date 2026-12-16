@@ -1,0 +1,233 @@
+{
+  "resumo": {
+    "estimado<=1 | Compra sem sigilo": 10,
+    "estimado<=1 | Compra totalmente sigilosa": 12,
+    "estimado>1 | Compra sem sigilo": 10
+  },
+  "linhas": [
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13118245000160-1-000032/2026",
+      "valorTotalEstimado": 0.01,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13118245000160-1-000034/2026",
+      "valorTotalEstimado": 0.01,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13118245000160-1-000035/2026",
+      "valorTotalEstimado": 0.01,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13099882000136-1-000048/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13099882000136-1-000049/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "34841267000123-1-000190/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "ASJB Consultoria S/C Ltda"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13101308000175-1-000008/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "34841267000123-1-000192/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "ASJB Consultoria S/C Ltda"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13099882000136-1-000052/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13128780010083-1-000007/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13101308000175-1-000011/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13101308000175-1-000012/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13112875000127-1-000024/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13115910000161-1-000018/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13115910000161-1-000019/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "11429331000168-1-000007/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13115910000161-1-000021/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "15613813000124-1-000016/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "32805400000160-1-000021/2026",
+      "valorTotalEstimado": 0.5,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13018171000190-1-000018/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitações-E BB"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "34841214000102-1-000009/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra totalmente sigilosa",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado<=1",
+      "numeroControlePNCP": "13118245000160-1-000036/2026",
+      "valorTotalEstimado": 0.0,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "ASJB Consultoria S/C Ltda"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "13098181000182-1-000160/2026",
+      "valorTotalEstimado": 575504.69,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "3Tecnos Tecnologia LTDA"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "13112289000182-1-000010/2026",
+      "valorTotalEstimado": 627453.0,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "13118245000160-1-000028/2026",
+      "valorTotalEstimado": 1092422.08,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "ASJB Consultoria S/C Ltda"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "13100680000167-1-000011/2026",
+      "valorTotalEstimado": 1368834.24,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "34841267000123-1-000186/2026",
+      "valorTotalEstimado": 2907457.65,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Licitanet Licitações Eletrônicas LTDA"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "13119961000161-1-000083/2026",
+      "valorTotalEstimado": 269061.29,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "3Tecnos Tecnologia LTDA"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "34841267000123-1-000187/2026",
+      "valorTotalEstimado": 2907457.65,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "ASJB Consultoria S/C Ltda"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "13118245000160-1-000029/2026",
+      "valorTotalEstimado": 4280641.04,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "ASJB Consultoria S/C Ltda"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "00399857000126-1-000310/2026",
+      "valorTotalEstimado": 6996577.48,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "Compras.gov.br"
+    },
+    {
+      "grupo": "estimado>1",
+      "numeroControlePNCP": "34841195000114-1-000058/2026",
+      "valorTotalEstimado": 13909994.89,
+      "orcamentoSigilosoDescricao": "Compra sem sigilo",
+      "usuarioNome": "ASJB Consultoria S/C Ltda"
+    }
+  ]
+}

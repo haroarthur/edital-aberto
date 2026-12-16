@@ -1,0 +1,494 @@
+[
+  {
+    "id": 1,
+    "nome": "Aviso de Contratação Direta",
+    "descricao": "Instrumento de divulgação pública que convoca interessados a apresentarem propostas adicionais nas hipóteses de dispensa de licitação (Lei nº 14.133/2021, art. 75, § 3º).",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:48:33",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 2,
+    "nome": "Edital",
+    "descricao": "Instrumento convocatório que fixa as regras, critérios de julgamento, condições de habilitação e obrigações do processo licitatório (Lei nº 14.133/2021, art. 25).",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:48:46",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 3,
+    "nome": "Minuta do Contrato",
+    "descricao": "Documento contendo as cláusulas e condições essenciais que regerão a contratação entre a Administração Pública e o futuro contratado, tais como objeto, obrigações, prazos, vigência, penalidades e forma de pagamento.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:48:53",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 4,
+    "nome": "Termo de Referência",
+    "descricao": "Documento necessário para a contratação de bens e serviços, contendo os elementos essenciais para caracterizar o objeto, a justificativa da necessidade, os requisitos da contratação, o modelo de execução e os critérios de medição e pagamento.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:49:00",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 5,
+    "nome": "Anteprojeto",
+    "descricao": "Peça técnica com os elementos necessários à caracterização da obra ou serviço de engenharia, demonstrando a viabilidade da proposta e servindo de subsídio para a elaboração do projeto definitivo ou para a licitação sob regime de contratação integrada ou semi-integrada.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:49:07",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 6,
+    "nome": "Projeto Básico",
+    "descricao": "Conjunto de elementos necessários e suficientes para caracterizar e dimensionar a obra ou serviço de engenharia, assegurando a viabilidade técnica, o orçamento detalhado do custo e a definição dos métodos e prazos de execução.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:49:18",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 7,
+    "nome": "Estudo Técnico Preliminar",
+    "descricao": "Documento constitutivo da etapa preparatória do planejamento que caracteriza a necessidade pública, avalia as alternativas de mercado e demonstra a viabilidade técnica e econômica da solução escolhida para fundamentar o Termo de Referência, Anteprojeto ou Projeto Básico.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:49:25",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 8,
+    "nome": "Projeto Executivo",
+    "descricao": "Conjunto dos elementos detalhados necessários à execução completa da obra ou serviço de engenharia, com o nível de precisão necessário para o planejamento e a realização de todas as etapas do empreendimento.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:49:35",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 9,
+    "nome": "Mapa de Riscos",
+    "descricao": "Documento integrante da fase preparatória que consolida a identificação, análise e avaliação dos eventos capazes de impactar a contratação, estabelecendo ações preventivas, de contingência e a responsabilidade por cada risco.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:49:43",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 10,
+    "nome": "Documento de Formalização da Demanda - DFD",
+    "descricao": "Documento inicial pelo qual o setor requisitante formaliza a necessidade de contratação, apresentando a justificativa, a estimativa de quantidade e a fundamentação que dão início à fase de planejamento do processo licitatório.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:49:51",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 11,
+    "nome": "Ata de Registro de Preços",
+    "descricao": "Documento vinculativo e obrigacional com características de compromisso para futura contratação, onde se registram os preços, os fornecedores e as condições a serem praticadas, conforme estabelecido no edital da licitação.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:50:02",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 2,
+      "nome": "Ata de Registro de Preço"
+    }
+  },
+  {
+    "id": 12,
+    "nome": "Contrato",
+    "descricao": "Instrumento jurídico assinado pelas partes que formaliza o vínculo obrigacional entre a Administração Pública e o contratado, definindo os direitos, deveres, condições de execução, prazos, valor, forma de pagamento e penalidades.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:50:13",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 3,
+      "nome": "Contrato/Empenho e Termo de Contrato"
+    }
+  },
+  {
+    "id": 13,
+    "nome": "Termo de Rescisão",
+    "descricao": "Instrumento que formaliza a extinção antecipada do contrato administrativo, estabelecendo os motivos do encerramento, a quitação de haveres e deveres, a apuração de saldo financeiro e as eventuais sanções ou indenizações aplicáveis.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:50:23",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 3,
+      "nome": "Contrato/Empenho e Termo de Contrato"
+    }
+  },
+  {
+    "id": 14,
+    "nome": "Termo Aditivo",
+    "descricao": "Instrumento jurídico utilizado para alterar cláusulas de contrato vigente ou ata de registro de preços, destinado a formalizar prorrogações de prazos, alterações de valor, acréscimos, supressões, reajustes ou modificações técnicas do objeto.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:50:45",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 3,
+      "nome": "Contrato/Empenho e Termo de Contrato"
+    }
+  },
+  {
+    "id": 15,
+    "nome": "Termo de Apostilamento",
+    "descricao": "Registro administrativo formal para anotação de alterações contratuais simples que dispensam termo aditivo, tais como reajustes de preços previstos em contrato, atualizações de dotação orçamentária e ajustes de dados cadastrais.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:50:53",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 3,
+      "nome": "Contrato/Empenho e Termo de Contrato"
+    }
+  },
+  {
+    "id": 16,
+    "nome": "Outros Documentos",
+    "descricao": "Categoria destinada à inclusão e publicação de peças instrutórias, pareceres, anexos, certidões e demais documentos complementares do processo licitatório ou contratual que não possuem um tipo específico no Portal.",
+    "dataInclusao": "2021-07-28T09:11:47",
+    "dataAtualizacao": "2026-09-02T14:51:03",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 4,
+      "nome": "Outros"
+    }
+  },
+  {
+    "id": 17,
+    "nome": "Nota de Empenho",
+    "descricao": "Documento orçamentário que reserva a dotação orçamentária necessária ao pagamento de obrigação assumida pela Administração Pública, especificando o credor, o valor e o objeto da contratação.",
+    "dataInclusao": "2021-12-22T20:10:19",
+    "dataAtualizacao": "2026-09-02T14:51:11",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 3,
+      "nome": "Contrato/Empenho e Termo de Contrato"
+    }
+  },
+  {
+    "id": 18,
+    "nome": "Relatório Final de Contrato",
+    "descricao": "Documento conclusivo da fiscalização contratual que consolida o histórico de execução do objeto, a verificação do cumprimento das obrigações, os valores totais pagos e as ocorrências do contrato para fundamentar seu encerramento definitivo.",
+    "dataInclusao": "2023-08-30T12:08:55",
+    "dataAtualizacao": "2026-09-02T14:51:19",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 3,
+      "nome": "Contrato/Empenho e Termo de Contrato"
+    }
+  },
+  {
+    "id": 19,
+    "nome": "Minuta de Ata de Registro de Preços",
+    "descricao": "Documento integrante dos anexos do edital que apresenta o modelo do instrumento de registro de preços a ser assinado pelos licitantes vencedores, definindo previamente as regras de gestão, adesão, prazos e obrigações da ata.",
+    "dataInclusao": "2023-12-15T14:59:42",
+    "dataAtualizacao": "2026-09-02T14:51:27",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 20,
+    "nome": "Ato que autoriza a Contratação Direta",
+    "descricao": "Ato administrativo emitido pela autoridade competente que ratifica e autoriza a contratação direta por dispensa ou inexigibilidade de licitação, validando a justificativa do preço e a escolha do fornecedor.",
+    "dataInclusao": "2023-12-15T14:59:42",
+    "dataAtualizacao": "2026-09-02T14:51:37",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 21,
+    "nome": "Credenciamento",
+    "descricao": "Procedimento auxiliar de licitação para contratação de todos os interessados previamente cadastrados que preencham os requisitos (Lei nº 14.133/2021, art. 78, I e art. 79).",
+    "dataInclusao": "2026-08-17T17:41:50",
+    "dataAtualizacao": "2026-09-02T09:43:01",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 22,
+    "nome": "Pré-qualificação",
+    "descricao": "Procedimento auxiliar para seleção prévia de licitantes habilitados ou de bens que atendam às exigências técnicas do órgão (Lei nº 14.133/2021, art. 78, II e art. 80).",
+    "dataInclusao": "2026-08-17T17:42:10",
+    "dataAtualizacao": "2026-09-02T09:44:00",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 23,
+    "nome": "Manifestação de Interesse",
+    "descricao": "Procedimento auxiliar para recebimento de propostas, estudos ou pesquisas da iniciativa privada para orientar futuras licitações (Lei nº 14.133/2021, art. 78, III e art. 81).",
+    "dataInclusao": "2026-08-17T17:42:40",
+    "dataAtualizacao": "2026-09-02T09:44:21",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 24,
+    "nome": "Sistema de Registro de Preços (SRP)",
+    "descricao": "Procedimento auxiliar para registro formal de preços visando a contratações futuras e eventuais pela Administração Pública (Lei nº 14.133/2021, art. 78, IV e art. 82).",
+    "dataInclusao": "2026-08-17T17:42:59",
+    "dataAtualizacao": "2026-09-02T09:45:03",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 25,
+    "nome": "Registro Cadastral",
+    "descricao": "Procedimento auxiliar para cadastro unificado de fornecedores no PNCP para fins de habilitação em licitações e contratações (Lei nº 14.133/2021, art. 78, V e art. 87).",
+    "dataInclusao": "2026-08-17T17:43:14",
+    "dataAtualizacao": "2026-09-02T09:45:18",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 26,
+    "nome": "Termo/Ato de Homologação",
+    "descricao": "Documento que formaliza a aprovação do procedimento licitatório e a adjudicação do objeto ao vencedor, nos termos do art. 71, IV, da Lei nº 14.133/2021.",
+    "dataInclusao": "2026-08-21T15:16:25",
+    "dataAtualizacao": "2026-09-02T09:45:27",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 27,
+    "nome": "Ata de realização de sessão pública eletrônica",
+    "descricao": "Registro formal dos atos praticados na sessão pública da licitação, realizada preferencialmente em meio eletrônico (Lei nº 14.133/2021, art. 17, § 2º).",
+    "dataInclusao": "2026-08-21T15:14:30",
+    "dataAtualizacao": "2026-09-02T09:45:54",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 28,
+    "nome": "Ata de realização de sessão pública presencial",
+    "descricao": "Registro dos atos e ocorrências da sessão presencial motivada (Art. 17, § 2º) e gravada em áudio e vídeo (Lei nº 14.133/2021, Art. 17, § 5º).",
+    "dataInclusao": "2026-09-02T09:46:17",
+    "dataAtualizacao": "2026-09-02T09:46:17",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 29,
+    "nome": "Documento de Formalização da Demanda (DFD)",
+    "descricao": "Registro inicial em que a unidade requisitante manifesta e justifica a necessidade da contratação para compor o plano de compras e a IRP (Lei nº 14.133/2021, art. 12, VII e art. 72, I).",
+    "dataInclusao": "2026-09-02T09:47:37",
+    "dataAtualizacao": "2026-09-02T09:47:37",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 30,
+    "nome": "Estudo Técnico Preliminar (ETP)",
+    "descricao": "Documento que caracteriza a necessidade pública, analisa as alternativas de mercado e fundamenta a viabilidade da contratação centralizada ou compartilhada (Lei nº 14.133/2021, art. 18, § 1º).",
+    "dataInclusao": "2026-09-02T09:47:45",
+    "dataAtualizacao": "2026-09-02T09:47:45",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 31,
+    "nome": "Termo de Referência (TR)",
+    "descricao": "Documento que define o objeto, requisitos, estimativas de quantidades globais e individuais, e condições de execução para a IRP (Lei nº 14.133/2021, art. 6º, XXIII e XXV).",
+    "dataInclusao": "2026-09-02T09:47:53",
+    "dataAtualizacao": "2026-09-02T09:47:53",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 32,
+    "nome": "Projeto Básico (PB)",
+    "descricao": "Documento que define o objeto, requisitos, estimativas de quantidades globais e individuais, e condições de execução para a IRP (Lei nº 14.133/2021, art. 6º, XXIII e XXV).",
+    "dataInclusao": "2026-09-02T09:47:58",
+    "dataAtualizacao": "2026-09-02T09:47:58",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 33,
+    "nome": "Mapa de Riscos",
+    "descricao": "Identificação, avaliação e plano de tratamento dos riscos associados ao processo de registro de preços e à consolidação das demandas (Lei nº 14.133/2021, art. 18, X).",
+    "dataInclusao": "2026-09-02T09:48:05",
+    "dataAtualizacao": "2026-09-02T09:48:05",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 34,
+    "nome": "Pesquisa de Preços",
+    "descricao": "Conjunto de documentos que comprova a estimativa do valor de referência ou valor máximo aceitável para a IRP (Lei nº 14.133/2021, art. 23).",
+    "dataInclusao": "2026-09-02T09:48:10",
+    "dataAtualizacao": "2026-09-02T09:48:10",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 35,
+    "nome": "Manifestação de Interesse na IRP",
+    "descricao": "Ato formal pelo qual o órgão participante confirma sua concordância com o TR/PB, informa sua demanda individual e adere à IRP (Lei nº 14.133/2021, art. 86, § 1º).",
+    "dataInclusao": "2026-09-02T09:48:15",
+    "dataAtualizacao": "2026-09-02T09:48:15",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 36,
+    "nome": "Minuta de Edital",
+    "descricao": "Minuta preliminar do edital (Lei nº 14.133/2021, art. 86).",
+    "dataInclusao": "2026-09-02T09:48:20",
+    "dataAtualizacao": "2026-09-02T09:48:20",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 37,
+    "nome": "Documentos complementares da IRP",
+    "descricao": "Justificativas técnicas específicas, autorizações de abertura da IRP e demais despachos instrutórios (Lei nº 14.133/2021, art. 86).",
+    "dataInclusao": "2026-09-02T09:48:25",
+    "dataAtualizacao": "2026-09-02T09:48:25",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 6,
+      "nome": "Intenção de Registro de Preço"
+    }
+  },
+  {
+    "id": 38,
+    "nome": "Extrato das despesas realizadas com cartão de pagamento",
+    "descricao": "Documento que apresenta as despesas realizadas com cartão de pagamento vinculadas à contratação, para divulgação e consulta pública no PNCP.",
+    "dataInclusao": "2026-10-19T14:59:17",
+    "dataAtualizacao": "2026-10-19T14:59:17",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 39,
+    "nome": "Orçamento estimado",
+    "descricao": "Documento que consolida o valor estimado da contratação, com os quantitativos, preços unitários referenciais e valor total, conforme aplicável ao objeto.",
+    "dataInclusao": "2026-10-19T14:59:26",
+    "dataAtualizacao": "2026-10-19T14:59:26",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 40,
+    "nome": "Pesquisa de Preços",
+    "descricao": "Documento que registra as fontes consultadas, os preços coletados, a metodologia e a análise dos dados utilizados para subsidiar a estimativa do valor da contratação.",
+    "dataInclusao": "2026-10-19T14:59:32",
+    "dataAtualizacao": "2026-10-19T14:59:32",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  },
+  {
+    "id": 41,
+    "nome": "Pareceres",
+    "descricao": "Manifestações técnicas ou jurídicas que subsidiam a análise e as decisões da Administração no processo de contratação.",
+    "dataInclusao": "2026-10-19T14:59:40",
+    "dataAtualizacao": "2026-10-19T14:59:40",
+    "statusAtivo": true,
+    "tipoInformacao": {
+      "codigo": 1,
+      "nome": "Contratação"
+    }
+  }
+]

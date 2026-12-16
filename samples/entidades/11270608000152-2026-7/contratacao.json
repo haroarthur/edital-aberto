@@ -1,0 +1,61 @@
+{
+  "_url": "https://pncp.gov.br/api/consulta/v1/orgaos/11270608000152/compras/2026/7",
+  "_params": null,
+  "_status": 200,
+  "data": {
+    "amparoLegal": {
+      "codigo": 1,
+      "descricao": "pregão: modalidade de licitação obrigatória para aquisição de bens e serviços comuns",
+      "nome": "Lei 14.133/2021, Art. 28, I"
+    },
+    "anoCompra": 2026,
+    "dataAberturaProposta": "2026-09-18T13:50:57",
+    "dataAtualizacao": "2026-09-23T09:23:07",
+    "dataAtualizacaoGlobal": "2026-11-26T13:06:16",
+    "dataEncerramentoProposta": "2026-10-02T09:30:00",
+    "dataInclusao": "2026-09-21T10:06:34",
+    "dataPublicacaoPncp": "2026-09-21T10:06:34",
+    "emendaParlamentar": null,
+    "existeResultado": true,
+    "fontesOrcamentarias": [],
+    "informacaoComplementar": "",
+    "justificativaPresencial": "",
+    "linkProcessoEletronico": null,
+    "linkSistemaOrigem": "https://licitanet.com.br/sessao/202050",
+    "modalidadeId": 6,
+    "modalidadeNome": "Pregão - Eletrônico",
+    "modoDisputaId": 1,
+    "modoDisputaNome": "Aberto",
+    "numeroCompra": "04",
+    "numeroControlePNCP": "11270608000152-1-000007/2026",
+    "objetoCompra": "[LICITANET] - Registro de preços para futura e eventual contratação de empresa especializada para o fornecimento de medicamentos constantes na lista da Câmara de Regulação do Mercado de Medicamentos (CMED), vinculada à ANVISA, com aplicação dos valores do Preço Máximo de Venda ao Governo (PMVG), destinados ao atendimento das necessidades da Assistência Farmacêutica Básica do Município, especialmente no âmbito do programa de concessão de benefícios da Secretaria Municipal da Saúde, contribuindo para a efetividade das ações assistenciais e para a promoção da saúde da população.",
+    "orcamentoSigilosoCodigo": 1,
+    "orcamentoSigilosoDescricao": "Compra sem sigilo",
+    "orgaoEntidade": {
+      "cnpj": "11270608000152",
+      "esferaId": "M",
+      "poderId": "E",
+      "razaoSocial": "FUNDO MUNICIPAL DE SAUDE"
+    },
+    "orgaoSubRogado": null,
+    "processo": "2026.0701.068",
+    "sequencialCompra": 7,
+    "situacaoCompraId": 1,
+    "situacaoCompraNome": "Divulgada no PNCP",
+    "srp": true,
+    "tipoInstrumentoConvocatorioCodigo": 1,
+    "tipoInstrumentoConvocatorioNome": "Edital",
+    "unidadeOrgao": {
+      "codigoIbge": "2800670",
+      "codigoUnidade": "616",
+      "municipioNome": "Boquim",
+      "nomeUnidade": "FUNDO MUNICIPAL DE SAÚDE DE BOQUIM/SE",
+      "ufNome": "Sergipe",
+      "ufSigla": "SE"
+    },
+    "unidadeSubRogada": null,
+    "usuarioNome": "Licitanet Licitações Eletrônicas LTDA",
+    "valorTotalEstimado": 71.0,
+    "valorTotalHomologado": 135.1
+  }
+}
