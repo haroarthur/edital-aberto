@@ -14,7 +14,7 @@ Tabelas: `contratacao`, `contratacao_versao` (só quando o hash muda), `item`, `
 
 Sem `--de`, retoma de `proxima_data` em `estado.json`; sem `--ate`, vai até ontem no horário de Brasília.
 As contratações com propostas abertas (`/contratacoes/proposta`) têm histórico e arquivos recoletados uma
-vez por dia (`--sem-abertas` desliga).
+vez por dia (`--sem-abertas` desliga). Só essa listagem decide `aberta`: a que sai dela passa a `aberta=false`.
 
 ## Quando o PNCP cai
 
