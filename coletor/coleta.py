@@ -25,13 +25,13 @@ P = pncp.PNCP + "/v1"
 MODALIDADES = [m["id"] for m in json.loads((pncp.ROOT / "samples/dominios/modalidades.json").read_text())]
 
 
-PAUSA_INICIAL, PAUSA_MAXIMA, PAUSA_TOTAL = 60.0, 1800.0, 6 * 3600.0
+PAUSA_INICIAL, PAUSA_MAXIMA, PAUSA_TOTAL = 60.0, 600.0, 30 * 60.0
 
 
 def esperar_api(chamada, *args, **kw):
     """Chama pncp.get_json ou pncp.fetch; se a API continua em 429, 5xx ou sem rede depois das
-    tentativas de pncp.py (~6 min), pausa e tenta de novo (1 a 30 min) até PAUSA_TOTAL de queda
-    seguida. Só então desiste, com o estado já gravado para a próxima rodada retomar."""
+    tentativas de pncp.py (~6 min), pausa e tenta de novo (1 a 10 min) até PAUSA_TOTAL de queda
+    seguida. Só então desiste e a unidade de coleta vira pendente para a próxima rodada."""
     pausa, parado = PAUSA_INICIAL, 0.0
     while True:
         resposta = chamada(*args, **kw)
@@ -212,15 +212,42 @@ def rodada(a, agora=None):
         totais["detalhadas"] += len(tarefas)
         totais["arquivos_gravados"] += len(armazem.salvar())
 
+    def gravar_estado():
+        estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
+
+    def unidade(rota, ini, fim, m):
+        """Uma janela de uma modalidade: idempotente (o hash pula o que não mudou), então pode ser repetida."""
+        if rota == "proposta":
+            achadas = listar("proposta", {"dataFinal": "20281231"}, [m], a.uf)
+            processar(achadas, set(achadas))
+        else:
+            processar(listar(rota, {"dataInicial": ini, "dataFinal": fim}, [m], a.uf), set())
+
+    def tentar(u):
+        """Falha que sobrou depois das pausas não para a rodada: a unidade fica em `pendentes` para a próxima."""
+        try:
+            unidade(*u)
+            return True
+        except RuntimeError as e:
+            print(f"unidade pendente {u}: {e}", file=sys.stderr, flush=True)
+            return False
+
+    pendentes = [tuple(u) for u in estado.get("pendentes", [])]
+    novas_pendentes = [u for u in pendentes if not tentar(u)]
     # Carga inicial por publicação: /atualizacao de dias antigos estoura o tempo do servidor (500 em ~50 s).
     # A retomada diária por /atualizacao começa no dia anterior ao início da carga, que cobre o que mudou depois.
     for ini, fim in janelas(de, ate):
-        processar(listar(a.rota, {"dataInicial": ini, "dataFinal": fim}, modalidades, a.uf), set())
-        estado.update({"ultima_data": fim, "ultima_rodada": agora})
-        estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
+        for m in modalidades:
+            u = (a.rota, ini, fim, m)
+            if not tentar(u):
+                novas_pendentes.append(u)
+        estado.update({"ultima_data": fim, "ultima_rodada": agora, "pendentes": [list(u) for u in novas_pendentes]})
+        gravar_estado()
     if a.abertas:
-        abertas = listar("proposta", {"dataFinal": "20281231"}, modalidades, a.uf)
-        processar(abertas, set(abertas))
+        for m in modalidades:
+            if not tentar(("proposta", None, None, m)):
+                novas_pendentes.append(("proposta", None, None, m))
+    estado["pendentes"] = [list(u) for u in novas_pendentes]
     estado.update(totais)
     estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
     return estado

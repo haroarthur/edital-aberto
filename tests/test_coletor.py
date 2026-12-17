@@ -92,3 +92,25 @@ def test_queda_alem_do_limite_devolve_o_erro(monkeypatch):
         assert "503" in str(e)
     else:
         raise AssertionError("deveria desistir depois de PAUSA_TOTAL")
+
+
+def test_unidade_que_falha_vira_pendente_e_a_proxima_rodada_refaz(tmp_path, monkeypatch):
+    """Pedido da capitã: queda do PNCP não pode parar a carga nem perder trabalho; a unidade é refeita depois."""
+    caiu = {"valor": True}
+
+    def listar(rota, params, modalidades, uf):
+        if modalidades == [1] and caiu["valor"]:
+            raise RuntimeError("503")
+        return {}
+
+    monkeypatch.setattr(coleta, "listar", listar)
+    args = coleta.argparse.Namespace(saida=str(tmp_path / "d"), estado=str(tmp_path / "e.json"), uf="SE",
+                                     modalidade="1,6", de="20261111", ate="20261117", processos=1,
+                                     rota="publicacao", abertas=False)
+    estado = coleta.rodada(args, AGORA)
+    assert estado["pendentes"] == [["publicacao", "20261111", "20261117", 1]]
+    assert estado["ultima_data"] == "20261117"
+
+    caiu["valor"] = False
+    args.de = None
+    assert coleta.rodada(args, AGORA)["pendentes"] == []
