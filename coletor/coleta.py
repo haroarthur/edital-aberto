@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -24,6 +25,27 @@ P = pncp.PNCP + "/v1"
 MODALIDADES = [m["id"] for m in json.loads((pncp.ROOT / "samples/dominios/modalidades.json").read_text())]
 
 
+PAUSA_INICIAL, PAUSA_MAXIMA, PAUSA_TOTAL = 60.0, 1800.0, 6 * 3600.0
+
+
+def esperar_api(chamada, *args, **kw):
+    """Chama pncp.get_json ou pncp.fetch; se a API continua em 429, 5xx ou sem rede depois das
+    tentativas de pncp.py (~6 min), pausa e tenta de novo (1 a 30 min) até PAUSA_TOTAL de queda
+    seguida. Só então desiste, com o estado já gravado para a próxima rodada retomar."""
+    pausa, parado = PAUSA_INICIAL, 0.0
+    while True:
+        resposta = chamada(*args, **kw)
+        st = resposta[0]
+        if st != 429 and st < 500 and st != -1:
+            return resposta
+        if parado >= PAUSA_TOTAL:
+            return resposta
+        print(f"API indisponível ({st}); pausa de {pausa:.0f}s", file=sys.stderr, flush=True)
+        time.sleep(pausa)
+        parado += pausa
+        pausa = min(pausa * 2, PAUSA_MAXIMA)
+
+
 def lista(d):
     if isinstance(d, list):
         return d
@@ -34,7 +56,7 @@ def paginas(url, params, base=pncp.PNCP, tamanho=50):
     """Percorre uma resposta paginada; 204 e 404 são ausência de dados."""
     pagina = 1
     while True:
-        st, d = pncp.get_json(url, {**params, "pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
+        st, d = esperar_api(pncp.get_json, url, {**params, "pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
         if st in (204, 404) or not d:
             return
         if st != 200:
@@ -46,7 +68,7 @@ def paginas(url, params, base=pncp.PNCP, tamanho=50):
 
 
 def tamanho_head(url):
-    st, h, _ = pncp.fetch(url, method="HEAD", cache=False)
+    st, h, _ = esperar_api(pncp.fetch, url, method="HEAD", cache=False)
     h = {k.lower(): v for k, v in h.items()}
     return int(h["content-length"]) if st == 200 and "content-length" in h else None
 
@@ -55,7 +77,7 @@ def get_lista(url, tamanho=500):
     """Lista simples da API /api/pncp, que pagina em 10 por padrão: pede páginas de 500."""
     saida, pagina = [], 1
     while True:
-        st, d = pncp.get_json(url, {"pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
+        st, d = esperar_api(pncp.get_json, url, {"pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
         if st in (204, 404):
             return saida
         if st != 200:

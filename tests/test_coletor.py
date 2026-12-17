@@ -66,3 +66,29 @@ def test_hash_novo_cria_versao_e_documento_que_some_fica_inativo(tmp_path):
     assert len(docs) == 8
     assert (docs[sumido]["ativo"], docs[sumido]["sumiu_em"]) == (False, "2026-12-17T12:00:00Z")
     assert all(d["ativo"] for s, d in docs.items() if s != sumido)
+
+
+def test_queda_longa_da_api_pausa_e_retoma_sem_parar_a_coleta(monkeypatch):
+    """Pedido da capitã: uma queda longa do PNCP (503 como o de 11/11) pausa e retoma sozinha."""
+    resposta_real = json.loads((ENT / "itens.json").read_text())["data"]
+    chamadas, pausas = [], []
+
+    def api(url, params=None, **kw):
+        chamadas.append(url)
+        return (503, None) if len(chamadas) <= 4 else (200, resposta_real)
+
+    monkeypatch.setattr(coleta.pncp, "get_json", api)
+    monkeypatch.setattr(coleta.time, "sleep", pausas.append)
+    assert len(coleta.get_lista("https://pncp.gov.br/api/pncp/x/itens")) == 4
+    assert pausas == [60.0, 120.0, 240.0, 480.0]
+
+
+def test_queda_alem_do_limite_devolve_o_erro(monkeypatch):
+    monkeypatch.setattr(coleta.pncp, "get_json", lambda *a, **k: (503, None))
+    monkeypatch.setattr(coleta.time, "sleep", lambda s: None)
+    try:
+        coleta.get_lista("https://pncp.gov.br/api/pncp/x/itens")
+    except RuntimeError as e:
+        assert "503" in str(e)
+    else:
+        raise AssertionError("deveria desistir depois de PAUSA_TOTAL")
