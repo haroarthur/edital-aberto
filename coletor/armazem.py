@@ -12,6 +12,7 @@ class Armazem:
         self.raiz = Path(raiz)
         self.dados = {}   # (tabela, mes) -> {pk: linha}
         self.sujos = set()
+        self.gravados = set()   # arquivos gravados nesta execução
 
     def _arquivo(self, tabela, mes):
         return self.raiz / tabela / f"{mes}.parquet"
@@ -51,6 +52,16 @@ class Armazem:
     def existente(self, tabela, mes, chave):
         return self.mes(tabela, mes).get(chave)
 
+    def fechar_abertas(self, modalidade, uf, ainda_abertas):
+        """Marca aberta=false nas contratações gravadas como abertas que saíram da listagem de /proposta."""
+        for arq in sorted((self.raiz / "contratacao").glob("*.parquet")):
+            colunas = pq.read_table(arq, columns=["numero_controle_pncp", "aberta", "modalidade_id", "uf"]).to_pylist()
+            for l in colunas:
+                if (l["aberta"] and l["modalidade_id"] == modalidade and (not uf or l["uf"] == uf)
+                        and l["numero_controle_pncp"] not in ainda_abertas):
+                    linha = self.existente("contratacao", arq.stem, (l["numero_controle_pncp"],))
+                    self.gravar("contratacao", arq.stem, [{**linha, "aberta": False}])
+
     def salvar(self):
         gravados = []
         for tabela, mes in sorted(self.sujos):
@@ -59,5 +70,6 @@ class Armazem:
             arq.parent.mkdir(parents=True, exist_ok=True)
             pq.write_table(pa.Table.from_pylist(linhas), arq, compression="zstd", compression_level=9)
             gravados.append(f"{tabela}/{mes}")
+        self.gravados.update(gravados)
         self.sujos.clear()
         return gravados

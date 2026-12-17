@@ -24,7 +24,7 @@ def amostra(nome):
 def pacote():
     docs = [("contratacao", d, 100 + d["sequencialDocumento"]) for d in amostra("contratacao_arquivos")]
     resultados = [r for i in amostra("itens") if (ENT / f"item_{i['numeroItem']}_resultados.json").exists() for r in amostra(f"item_{i['numeroItem']}_resultados")]
-    return {"c": amostra("contratacao"), "itens": amostra("itens"), "resultados": resultados,
+    return {"c": amostra("contratacao"), "completo": True, "itens": amostra("itens"), "resultados": resultados,
             "atas": amostra("atas")["data"], "historico": amostra("contratacao_historico"),
             "contratos": [(c, []) for c in amostra("contratos_da_contratacao")["data"]], "docs": docs}
 
@@ -133,3 +133,68 @@ def test_pncp_fora_do_ar_para_a_rodada_e_a_proxima_execucao_retoma(tmp_path, mon
     assert (estado["situacao"], estado["proxima_data"]) == ("concluida", "20261118")
     assert listadas == [("20261111", [1]), ("20261111", [6])]
     assert coleta.rodada(args_rodada(tmp_path, de=None), AGORA)["situacao"] == "em dia"
+
+
+class PoolNoProcesso:
+    def __init__(self, n):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def imap_unordered(self, f, tarefas):
+        return map(f, tarefas)
+
+
+def rodada_com_abertas(tmp_path, monkeypatch, por_rota, gravada_aberta=True):
+    """Rodada D+1 de 16/12 sobre a contratação real de samples/ já gravada; devolve o estado e os
+    pedidos de detalhe (completo ou só /historico e /arquivos)."""
+    completo = pacote()
+    completo["docs"] += [("ata:1", d, 200 + d["sequencialDocumento"]) for d in amostra("ata_1_arquivos")]
+    a = Armazem(tmp_path / "d")
+    coleta.aplicar(a, completo, gravada_aberta, AGORA)
+    a.salvar()
+    pedidos = []
+
+    def detalhar(tarefa):
+        c, _, tudo = tarefa
+        pedidos.append(tudo)
+        if tudo:
+            return {**completo, "c": c}
+        so_contratacao = [x for x in completo["docs"] if x[0] == "contratacao"]
+        return {"c": c, "completo": False, "historico": completo["historico"], "docs": so_contratacao}
+
+    monkeypatch.setattr(coleta, "Pool", PoolNoProcesso)
+    monkeypatch.setattr(coleta, "detalhar", detalhar)
+    monkeypatch.setattr(coleta, "listar", lambda rota, params, modalidades, uf: por_rota.get(rota, {}))
+    args = coleta.argparse.Namespace(saida=str(tmp_path / "d"), estado=str(tmp_path / "e.json"), uf="SE",
+                                     modalidade="6", de="20261216", ate="20261216", processos=1,
+                                     rota="atualizacao", abertas="proposta" in por_rota)
+    estado = coleta.rodada(args, "2026-12-17T12:00:00Z")
+    linha = pq.read_table(tmp_path / "d/contratacao/2026-09.parquet").to_pylist()[0]
+    return estado, pedidos, linha
+
+
+def test_atualizacao_de_uma_aberta_nao_a_marca_como_fechada(tmp_path, monkeypatch):
+    """Bug da segunda rodada de SE: a passada por /atualizacao gravava aberta=false e a de /proposta
+    voltava para true, reescrevendo o mês; só /proposta decide se está aberta."""
+    retificada = {**amostra("contratacao"), "situacaoCompraNome": "Suspensa"}
+    estado, pedidos, linha = rodada_com_abertas(tmp_path, monkeypatch, {"atualizacao": {NC: retificada}})
+    assert (linha["aberta"], linha["situacao_nome"], pedidos) == (True, "Suspensa", [True])
+
+
+def test_aberta_sem_mudanca_recoleta_so_historico_e_arquivos_e_nada_e_gravado(tmp_path, monkeypatch):
+    """Plano do PNR-6: /historico e /arquivos das abertas todo dia; segunda rodada grava só o que mudou."""
+    estado, pedidos, linha = rodada_com_abertas(tmp_path, monkeypatch, {"proposta": {NC: amostra("contratacao")}})
+    assert (pedidos, estado["arquivos_gravados"], linha["aberta"]) == ([False], 0, True)
+    docs = pq.read_table(tmp_path / "d/documento/2026-09.parquet").to_pylist()
+    assert {d["dono"] for d in docs} == {"contratacao", "ata:1"} and all(d["ativo"] for d in docs)
+
+
+def test_aberta_que_sai_da_lista_de_proposta_fica_fechada(tmp_path, monkeypatch):
+    """Plano do PNR-6: o índice guarda as contratações abertas; a que encerrou não pode ficar aberta."""
+    estado, pedidos, linha = rodada_com_abertas(tmp_path, monkeypatch, {"proposta": {}})
+    assert (pedidos, linha["aberta"], estado["arquivos_gravados"]) == ([], False, 1)
