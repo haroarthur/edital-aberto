@@ -190,8 +190,10 @@ def rodada(a, agora=None):
         totais["detalhadas"] += len(tarefas)
         totais["arquivos_gravados"] += len(armazem.salvar())
 
+    # Carga inicial por publicação: /atualizacao de dias antigos estoura o tempo do servidor (500 em ~50 s).
+    # A retomada diária por /atualizacao começa no dia anterior ao início da carga, que cobre o que mudou depois.
     for ini, fim in janelas(de, ate):
-        processar(listar("atualizacao", {"dataInicial": ini, "dataFinal": fim}, modalidades, a.uf), set())
+        processar(listar(a.rota, {"dataInicial": ini, "dataFinal": fim}, modalidades, a.uf), set())
         estado.update({"ultima_data": fim, "ultima_rodada": agora})
         estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
     if a.abertas:
@@ -210,6 +212,8 @@ def main():
     p.add_argument("--modalidade", help="ids separados por vírgula; padrão: as 20")
     p.add_argument("--de")
     p.add_argument("--ate")
+    p.add_argument("--rota", choices=["atualizacao", "publicacao"], default="atualizacao",
+                   help="publicacao só para a carga inicial")
     p.add_argument("--processos", type=int, default=4)
     p.add_argument("--sem-abertas", dest="abertas", action="store_false")
     a = p.parse_args()
