@@ -1,0 +1,221 @@
+"""Coletor de metadados do PNCP: carga inicial e rodada diária D+1 para Parquet.
+
+Uso: python3 coleta.py --saida DIR --estado estado.json [--uf SE] [--modalidade 6,8]
+                       [--de AAAAMMDD] [--ate AAAAMMDD] [--processos 4]
+
+Listagem por /contratacoes/atualizacao (publicação sozinha perde retificações), no
+ritmo da API de consulta; detalhes de cada contratação mudada em até N processos,
+cada um a ~1 req/s em /api/pncp. Sem --de, retoma da data guardada em estado.json.
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import pncp  # noqa: E402
+import esquema as es  # noqa: E402
+from armazem import Armazem  # noqa: E402
+
+P = pncp.PNCP + "/v1"
+MODALIDADES = [m["id"] for m in json.loads((pncp.ROOT / "samples/dominios/modalidades.json").read_text())]
+
+
+def lista(d):
+    if isinstance(d, list):
+        return d
+    return d["data"] if isinstance(d, dict) and isinstance(d.get("data"), list) else []
+
+
+def paginas(url, params, base=pncp.PNCP, tamanho=50):
+    """Percorre uma resposta paginada; 204 e 404 são ausência de dados."""
+    pagina = 1
+    while True:
+        st, d = pncp.get_json(url, {**params, "pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
+        if st in (204, 404) or not d:
+            return
+        if st != 200:
+            raise RuntimeError(f"{url} -> {st}")
+        yield from lista(d)
+        if d.get("paginasRestantes", 0) <= 0:
+            return
+        pagina += 1
+
+
+def tamanho_head(url):
+    st, h, _ = pncp.fetch(url, method="HEAD", cache=False)
+    h = {k.lower(): v for k, v in h.items()}
+    return int(h["content-length"]) if st == 200 and "content-length" in h else None
+
+
+def get_lista(url, tamanho=500):
+    """Lista simples da API /api/pncp, que pagina em 10 por padrão: pede páginas de 500."""
+    saida, pagina = [], 1
+    while True:
+        st, d = pncp.get_json(url, {"pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
+        if st in (204, 404):
+            return saida
+        if st != 200:
+            raise RuntimeError(f"{url} -> {st}")
+        saida += lista(d)
+        if len(lista(d)) < tamanho:
+            return saida
+        pagina += 1
+
+
+def docs(url_base, dono, conhecidos):
+    """Documentos de um dono; o tamanho por HEAD só é pedido para URLs ainda sem tamanho."""
+    saida = []
+    for d in get_lista(url_base + "/arquivos"):
+        u = d["url"]
+        saida.append((dono, d, conhecidos[u] if conhecidos.get(u) is not None else tamanho_head(u)))
+    return saida
+
+
+def detalhar(tarefa):
+    """Roda em processo filho: baixa tudo que pertence a uma contratação."""
+    c, conhecidos = tarefa
+    cnpj, ano, seq = c["orgaoEntidade"]["cnpj"], c["anoCompra"], c["sequencialCompra"]
+    compra = f"{P}/orgaos/{cnpj}/compras/{ano}/{seq}"
+    r = {"c": c, "itens": get_lista(compra + "/itens"), "resultados": [], "atas": [], "contratos": [],
+         "historico": get_lista(compra + "/historico"), "docs": docs(compra, "contratacao", conhecidos)}
+    for i in r["itens"]:
+        if i.get("temResultado"):
+            r["resultados"] += get_lista(f"{compra}/itens/{i['numeroItem']}/resultados")
+    for a in paginas(compra + "/atas", {}):
+        r["atas"].append(a)
+        r["docs"] += docs(f"{compra}/atas/{a['sequencialAta']}", f"ata:{a['sequencialAta']}", conhecidos)
+    for ct in paginas(f"{P}/orgaos/{cnpj}/contratos/contratacao/{ano}/{seq}", {}):
+        base = f"{P}/orgaos/{cnpj}/contratos/{ct['anoContrato']}/{ct['sequencialContrato']}"
+        dono = f"contrato:{ct['anoContrato']}/{ct['sequencialContrato']}"
+        termos = get_lista(base + "/termos")
+        r["contratos"].append((ct, termos))
+        r["docs"] += docs(base, dono, conhecidos)
+        for t in termos:
+            r["docs"] += docs(f"{base}/termos/{t['sequencialTermoContrato']}", f"termo:{dono[9:]}/{t['sequencialTermoContrato']}", conhecidos)
+    return r
+
+
+def listar(rota, params, modalidades, uf):
+    achados = {}
+    for m in modalidades:
+        p = {**params, "codigoModalidadeContratacao": m}
+        if uf:
+            p["uf"] = uf
+        for c in paginas(f"{pncp.CONSULTA}/v1/contratacoes/{rota}", p):
+            achados[c["numeroControlePNCP"]] = c
+    return achados
+
+
+def janelas(de, ate, dias=30):
+    ini = dt.datetime.strptime(de, "%Y%m%d").date()
+    fim = dt.datetime.strptime(ate, "%Y%m%d").date()
+    while ini <= fim:
+        f = min(ini + dt.timedelta(days=dias - 1), fim)
+        yield ini.strftime("%Y%m%d"), f.strftime("%Y%m%d")
+        ini = f + dt.timedelta(days=1)
+
+
+def aplicar(armazem, r, aberta, agora):
+    """Grava o resultado da coleta de uma contratação; só o que difere do que já existe."""
+    c = r["c"]
+    nc, m = c["numeroControlePNCP"], es.mes(c.get("dataPublicacaoPncp"))
+    nova = es.linha_contratacao(c, aberta, agora)
+    antiga = armazem.existente("contratacao", m, (nc,))
+    if antiga and antiga["payload_sha256"] == nova["payload_sha256"]:
+        nova["coletado_em"] = antiga["coletado_em"]
+    armazem.gravar("contratacao", m, [nova])
+    armazem.gravar("contratacao_versao", m, [es.linha_versao(c, nova["coletado_em"])])
+    armazem.trocar("item", m, nc, [es.linha_item(nc, i) for i in r["itens"]])
+    armazem.trocar("resultado", m, nc, [es.linha_resultado(nc, x) for x in r["resultados"]])
+    armazem.trocar("ata", m, nc, [es.linha_ata(nc, a) for a in r["atas"]])
+    armazem.trocar("contrato", m, nc, [es.linha_contrato(nc, ct, ts) for ct, ts in r["contratos"]])
+    armazem.trocar("termo", m, nc, [es.linha_termo(nc, ct["numeroControlePNCP"], t) for ct, ts in r["contratos"] for t in ts])
+    armazem.trocar("evento_historico", m, nc, [es.linha_evento(nc, i, e) for i, e in enumerate(
+        sorted(r["historico"], key=lambda e: (e.get("logManutencaoDataInclusao") or "", dumps(e))))])
+    mesclar_documentos(armazem, m, nc, r["docs"], agora)
+
+
+def dumps(o):
+    return es.dump(o)
+
+
+def mesclar_documentos(armazem, m, nc, vistos, agora):
+    """Documento que some de /arquivos vira inativo com sumiu_em; nunca é apagado."""
+    existentes = {(l["dono"], l["sequencial"]): l for l in armazem.linhas("documento", m, nc)}
+    novas, agora_vistos = [], set()
+    for dono, d, tamanho in vistos:
+        nova = es.linha_documento(nc, dono, d, tamanho, agora)
+        antiga = existentes.get((dono, nova["sequencial"]))
+        agora_vistos.add((dono, nova["sequencial"]))
+        if antiga:
+            nova["visto_em"] = antiga["visto_em"] if antiga["ativo"] else agora
+        novas.append(nova)
+    for k, antiga in existentes.items():
+        if k not in agora_vistos:
+            novas.append({**antiga, "ativo": False, "sumiu_em": antiga["sumiu_em"] or agora})
+    armazem.gravar("documento", m, novas)
+
+
+def conhecidos_do_mes(armazem, m, nc):
+    return {l["url"]: l["tamanho"] for l in armazem.linhas("documento", m, nc)}
+
+
+def rodada(a, agora=None):
+    agora = agora or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    estado_arq = Path(a.estado)
+    estado = json.loads(estado_arq.read_text()) if estado_arq.exists() else {}
+    ate = a.ate or (dt.date.today() - dt.timedelta(days=1)).strftime("%Y%m%d")
+    de = a.de or estado.get("ultima_data") or ate
+    modalidades = [int(x) for x in a.modalidade.split(",")] if a.modalidade else MODALIDADES
+    armazem = Armazem(a.saida)
+
+    listadas = {}
+    for ini, fim in janelas(de, ate):
+        listadas.update(listar("atualizacao", {"dataInicial": ini, "dataFinal": fim}, modalidades, a.uf))
+    abertas = set()
+    if a.abertas:
+        for n, c in listar("proposta", {"dataFinal": "20281231"}, modalidades, a.uf).items():
+            abertas.add(n)
+            listadas.setdefault(n, c)
+
+    tarefas = []
+    for n, c in listadas.items():
+        m = es.mes(c.get("dataPublicacaoPncp"))
+        antiga = armazem.existente("contratacao", m, (n,))
+        mudou = not antiga or antiga["payload_sha256"] != es.sha256(c) or antiga["aberta"] != (n in abertas)
+        if mudou or n in abertas:
+            tarefas.append((c, conhecidos_do_mes(armazem, m, n)))
+    with Pool(max(1, min(a.processos, 4))) as pool:
+        for r in pool.imap_unordered(detalhar, tarefas):
+            aplicar(armazem, r, r["c"]["numeroControlePNCP"] in abertas, agora)
+    gravados = armazem.salvar()
+
+    estado.update({"ultima_data": ate, "ultima_rodada": agora,
+                   "listadas": len(listadas), "detalhadas": len(tarefas), "arquivos_gravados": len(gravados)})
+    estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
+    return estado
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--saida", required=True)
+    p.add_argument("--estado", required=True)
+    p.add_argument("--uf")
+    p.add_argument("--modalidade", help="ids separados por vírgula; padrão: as 20")
+    p.add_argument("--de")
+    p.add_argument("--ate")
+    p.add_argument("--processos", type=int, default=4)
+    p.add_argument("--sem-abertas", dest="abertas", action="store_false")
+    a = p.parse_args()
+    for v in (a.de, a.ate):
+        if v and not re.fullmatch(r"\d{8}", v):
+            p.error("datas no formato AAAAMMDD")
+    print(json.dumps(rodada(a), indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,40 @@
+name: coleta-diaria
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+    inputs:
+      uf: {description: "UF (vazio = Brasil)", required: false}
+      de: {description: "AAAAMMDD inicial (vazio = estado)", required: false}
+      ate: {description: "AAAAMMDD final (vazio = ontem)", required: false}
+permissions:
+  contents: write
+concurrency: coleta
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r coletor/requirements.txt huggingface_hub
+      - name: Baixa o dataset atual
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+        run: hf download "${{ vars.HF_DATASET }}" --repo-type dataset --local-dir dados
+      - name: Coleta
+        run: >
+          python coletor/coleta.py --saida dados --estado coletor/estado.json
+          ${{ inputs.uf && format('--uf {0}', inputs.uf) || '' }}
+          ${{ inputs.de && format('--de {0}', inputs.de) || '' }}
+          ${{ inputs.ate && format('--ate {0}', inputs.ate) || '' }}
+      - name: Publica só os arquivos que mudaram
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+        run: hf upload "${{ vars.HF_DATASET }}" dados . --repo-type dataset --exclude ".cache/*"
+      - name: Guarda o estado (mantém o agendamento ativo)
+        run: |
+          git config user.name "coleta-diaria"
+          git config user.email "coleta-diaria@users.noreply.github.com"
+          git add coletor/estado.json
+          git commit -m "chore: estado da coleta" || true
+          git push
