@@ -110,7 +110,7 @@ def listar(rota, params, modalidades, uf):
     return achados
 
 
-def janelas(de, ate, dias=30):
+def janelas(de, ate, dias=7):
     ini = dt.datetime.strptime(de, "%Y%m%d").date()
     fim = dt.datetime.strptime(ate, "%Y%m%d").date()
     while ini <= fim:
@@ -173,29 +173,31 @@ def rodada(a, agora=None):
     modalidades = [int(x) for x in a.modalidade.split(",")] if a.modalidade else MODALIDADES
     armazem = Armazem(a.saida)
 
-    listadas = {}
+    totais = {"listadas": 0, "detalhadas": 0, "arquivos_gravados": 0}
+
+    def processar(listadas, abertas):
+        tarefas = []
+        for n, c in listadas.items():
+            m = es.mes(c.get("dataPublicacaoPncp"))
+            antiga = armazem.existente("contratacao", m, (n,))
+            mudou = not antiga or antiga["payload_sha256"] != es.sha256(c) or antiga["aberta"] != (n in abertas)
+            if mudou or n in abertas:
+                tarefas.append((c, conhecidos_do_mes(armazem, m, n)))
+        with Pool(max(1, min(a.processos, 4))) as pool:
+            for r in pool.imap_unordered(detalhar, tarefas):
+                aplicar(armazem, r, r["c"]["numeroControlePNCP"] in abertas, agora)
+        totais["listadas"] += len(listadas)
+        totais["detalhadas"] += len(tarefas)
+        totais["arquivos_gravados"] += len(armazem.salvar())
+
     for ini, fim in janelas(de, ate):
-        listadas.update(listar("atualizacao", {"dataInicial": ini, "dataFinal": fim}, modalidades, a.uf))
-    abertas = set()
+        processar(listar("atualizacao", {"dataInicial": ini, "dataFinal": fim}, modalidades, a.uf), set())
+        estado.update({"ultima_data": fim, "ultima_rodada": agora})
+        estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
     if a.abertas:
-        for n, c in listar("proposta", {"dataFinal": "20281231"}, modalidades, a.uf).items():
-            abertas.add(n)
-            listadas.setdefault(n, c)
-
-    tarefas = []
-    for n, c in listadas.items():
-        m = es.mes(c.get("dataPublicacaoPncp"))
-        antiga = armazem.existente("contratacao", m, (n,))
-        mudou = not antiga or antiga["payload_sha256"] != es.sha256(c) or antiga["aberta"] != (n in abertas)
-        if mudou or n in abertas:
-            tarefas.append((c, conhecidos_do_mes(armazem, m, n)))
-    with Pool(max(1, min(a.processos, 4))) as pool:
-        for r in pool.imap_unordered(detalhar, tarefas):
-            aplicar(armazem, r, r["c"]["numeroControlePNCP"] in abertas, agora)
-    gravados = armazem.salvar()
-
-    estado.update({"ultima_data": ate, "ultima_rodada": agora,
-                   "listadas": len(listadas), "detalhadas": len(tarefas), "arquivos_gravados": len(gravados)})
+        abertas = listar("proposta", {"dataFinal": "20281231"}, modalidades, a.uf)
+        processar(abertas, set(abertas))
+    estado.update(totais)
     estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
     return estado
 
