@@ -5,16 +5,23 @@ Uso: python3 coleta.py --saida DIR --estado estado.json [--uf SE] [--modalidade 
 
 Listagem por /contratacoes/atualizacao (publicação sozinha perde retificações), no
 ritmo da API de consulta; detalhes de cada contratação mudada em até N processos,
-cada um a ~1 req/s em /api/pncp. Sem --de, retoma da data guardada em estado.json.
+cada um a ~1 req/s em /api/pncp. Sem --de, retoma de `proxima_data` em estado.json.
+
+Quedas do PNCP: pncp.py repete 429, 5xx e falhas de rede por ~6 min. Se ainda assim uma
+unidade (uma janela de uma modalidade) falha, uma chamada de teste em cada API decide:
+API fora do ar -> a rodada para, com o estado gravado, e a próxima execução agendada
+retoma dali; API no ar -> só aquela unidade falha, vai para `pendentes` e é refeita
+primeiro na rodada seguinte.
 """
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import sys
-import time
 from multiprocessing import Pool
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import pncp  # noqa: E402
@@ -23,27 +30,6 @@ from armazem import Armazem  # noqa: E402
 
 P = pncp.PNCP + "/v1"
 MODALIDADES = [m["id"] for m in json.loads((pncp.ROOT / "samples/dominios/modalidades.json").read_text())]
-
-
-PAUSA_INICIAL, PAUSA_MAXIMA, PAUSA_TOTAL = 60.0, 600.0, 30 * 60.0
-
-
-def esperar_api(chamada, *args, **kw):
-    """Chama pncp.get_json ou pncp.fetch; se a API continua em 429, 5xx ou sem rede depois das
-    tentativas de pncp.py (~6 min), pausa e tenta de novo (1 a 10 min) até PAUSA_TOTAL de queda
-    seguida. Só então desiste e a unidade de coleta vira pendente para a próxima rodada."""
-    pausa, parado = PAUSA_INICIAL, 0.0
-    while True:
-        resposta = chamada(*args, **kw)
-        st = resposta[0]
-        if st != 429 and st < 500 and st != -1:
-            return resposta
-        if parado >= PAUSA_TOTAL:
-            return resposta
-        print(f"API indisponível ({st}); pausa de {pausa:.0f}s", file=sys.stderr, flush=True)
-        time.sleep(pausa)
-        parado += pausa
-        pausa = min(pausa * 2, PAUSA_MAXIMA)
 
 
 def lista(d):
@@ -56,7 +42,7 @@ def paginas(url, params, base=pncp.PNCP, tamanho=50):
     """Percorre uma resposta paginada; 204 e 404 são ausência de dados."""
     pagina = 1
     while True:
-        st, d = esperar_api(pncp.get_json, url, {**params, "pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
+        st, d = pncp.get_json(url, {**params, "pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
         if st in (204, 404) or not d:
             return
         if st != 200:
@@ -68,16 +54,27 @@ def paginas(url, params, base=pncp.PNCP, tamanho=50):
 
 
 def tamanho_head(url):
-    st, h, _ = esperar_api(pncp.fetch, url, method="HEAD", cache=False)
+    st, h, _ = pncp.fetch(url, method="HEAD", cache=False)
     h = {k.lower(): v for k, v in h.items()}
     return int(h["content-length"]) if st == 200 and "content-length" in h else None
 
 
-def get_lista(url, tamanho=500):
-    """Lista simples da API /api/pncp, que pagina em 10 por padrão: pede páginas de 500."""
+def get_lista(url):
+    """Lista inteira numa chamada sem parâmetros: assim respondem /historico, /arquivos, /termos e
+    /resultados. /resultados ignora pagina e tamanhoPagina e devolve tudo em toda página."""
+    st, d = pncp.get_json(url, cache=False)
+    if st in (204, 404):
+        return []
+    if st != 200:
+        raise RuntimeError(f"{url} -> {st}")
+    return lista(d)
+
+
+def get_itens(url, tamanho=500):
+    """/itens é a única lista que pagina sem pedir: sem parâmetros devolve só os 10 primeiros."""
     saida, pagina = [], 1
     while True:
-        st, d = esperar_api(pncp.get_json, url, {"pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
+        st, d = pncp.get_json(url, {"pagina": pagina, "tamanhoPagina": tamanho}, cache=False)
         if st in (204, 404):
             return saida
         if st != 200:
@@ -86,6 +83,22 @@ def get_lista(url, tamanho=500):
         if len(lista(d)) < tamanho:
             return saida
         pagina += 1
+
+
+def api_no_ar():
+    """Uma chamada barata em cada API: falso se alguma não responde ou responde 429 ou 5xx."""
+    ontem = (hoje_brasilia() - dt.timedelta(days=1)).strftime("%Y%m%d")
+    testes = [(f"{pncp.CONSULTA}/v1/contratacoes/publicacao", {"dataInicial": ontem, "dataFinal": ontem,
+               "codigoModalidadeContratacao": 1, "pagina": 1, "tamanhoPagina": 10}), (f"{pncp.PNCP}/v1/modalidades", None)]
+    for url, params in testes:
+        st = pncp.fetch(url, params, cache=False, max_retries=1)[0]
+        if st == -1 or st == 429 or st >= 500:
+            return False
+    return True
+
+
+def hoje_brasilia():
+    return dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
 
 
 def docs(url_base, dono, conhecidos):
@@ -102,7 +115,7 @@ def detalhar(tarefa):
     c, conhecidos = tarefa
     cnpj, ano, seq = c["orgaoEntidade"]["cnpj"], c["anoCompra"], c["sequencialCompra"]
     compra = f"{P}/orgaos/{cnpj}/compras/{ano}/{seq}"
-    r = {"c": c, "itens": get_lista(compra + "/itens"), "resultados": [], "atas": [], "contratos": [],
+    r = {"c": c, "itens": get_itens(compra + "/itens"), "resultados": [], "atas": [], "contratos": [],
          "historico": get_lista(compra + "/historico"), "docs": docs(compra, "contratacao", conhecidos)}
     for i in r["itens"]:
         if i.get("temResultado"):
@@ -186,16 +199,33 @@ def conhecidos_do_mes(armazem, m, nc):
     return {l["url"]: l["tamanho"] for l in armazem.linhas("documento", m, nc)}
 
 
+class ApiFora(Exception):
+    pass
+
+
+def plano(a):
+    """O que falta: (estado, de, ate, abertas_feitas, em_dia). Não chama a API."""
+    estado = json.loads(Path(a.estado).read_text()) if Path(a.estado).exists() else {}
+    ate = a.ate or (hoje_brasilia() - dt.timedelta(days=1)).strftime("%Y%m%d")
+    de = a.de or estado.get("proxima_data") or ate
+    abertas_feitas = not a.abertas or estado.get("abertas_ate") == ate
+    return estado, de, ate, abertas_feitas, de > ate and not estado.get("pendentes") and abertas_feitas
+
+
 def rodada(a, agora=None):
     agora = agora or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     estado_arq = Path(a.estado)
-    estado = json.loads(estado_arq.read_text()) if estado_arq.exists() else {}
-    ate = a.ate or (dt.date.today() - dt.timedelta(days=1)).strftime("%Y%m%d")
-    de = a.de or estado.get("ultima_data") or ate
+    estado, de, ate, abertas_feitas, em_dia = plano(a)
+    if em_dia:
+        return {**estado, "situacao": "em dia"}
     modalidades = [int(x) for x in a.modalidade.split(",")] if a.modalidade else MODALIDADES
+    pendentes = [tuple(u) for u in estado.get("pendentes", [])]
     armazem = Armazem(a.saida)
-
     totais = {"listadas": 0, "detalhadas": 0, "arquivos_gravados": 0}
+
+    def gravar_estado(**mudancas):
+        estado.update(mudancas, ultima_rodada=agora, pendentes=[list(u) for u in pendentes])
+        estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
 
     def processar(listadas, abertas):
         tarefas = []
@@ -212,45 +242,38 @@ def rodada(a, agora=None):
         totais["detalhadas"] += len(tarefas)
         totais["arquivos_gravados"] += len(armazem.salvar())
 
-    def gravar_estado():
-        estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
-
     def unidade(rota, ini, fim, m):
-        """Uma janela de uma modalidade: idempotente (o hash pula o que não mudou), então pode ser repetida."""
-        if rota == "proposta":
-            achadas = listar("proposta", {"dataFinal": "20281231"}, [m], a.uf)
-            processar(achadas, set(achadas))
-        else:
-            processar(listar(rota, {"dataInicial": ini, "dataFinal": fim}, [m], a.uf), set())
-
-    def tentar(u):
-        """Falha que sobrou depois das pausas não para a rodada: a unidade fica em `pendentes` para a próxima."""
+        """Uma janela de uma modalidade. Repetir é seguro: o hash pula o que não mudou."""
         try:
-            unidade(*u)
+            if rota == "proposta":
+                achadas = listar("proposta", {"dataFinal": "20281231"}, [m], a.uf)
+                processar(achadas, set(achadas))
+            else:
+                processar(listar(rota, {"dataInicial": ini, "dataFinal": fim}, [m], a.uf), set())
             return True
         except RuntimeError as e:
-            print(f"unidade pendente {u}: {e}", file=sys.stderr, flush=True)
+            armazem.salvar()
+            if not api_no_ar():
+                raise ApiFora(str(e)) from e
+            print(f"unidade pendente {(rota, ini, fim, m)}: {e}", file=sys.stderr, flush=True)
             return False
 
-    pendentes = [tuple(u) for u in estado.get("pendentes", [])]
-    novas_pendentes = [u for u in pendentes if not tentar(u)]
-    # Carga inicial por publicação: /atualizacao de dias antigos estoura o tempo do servidor (500 em ~50 s).
-    # A retomada diária por /atualizacao começa no dia anterior ao início da carga, que cobre o que mudou depois.
-    for ini, fim in janelas(de, ate):
-        for m in modalidades:
-            u = (a.rota, ini, fim, m)
-            if not tentar(u):
-                novas_pendentes.append(u)
-        estado.update({"ultima_data": fim, "ultima_rodada": agora, "pendentes": [list(u) for u in novas_pendentes]})
-        gravar_estado()
-    if a.abertas:
-        for m in modalidades:
-            if not tentar(("proposta", None, None, m)):
-                novas_pendentes.append(("proposta", None, None, m))
-    estado["pendentes"] = [list(u) for u in novas_pendentes]
-    estado.update(totais)
-    estado_arq.write_text(json.dumps(estado, indent=1, sort_keys=True) + "\n")
-    return estado
+    try:
+        pendentes = [u for u in pendentes if not unidade(*u)]
+        # Carga inicial por publicação: /atualizacao de dias antigos estoura o tempo do servidor (500 em ~50 s).
+        for ini, fim in janelas(de, ate):
+            pendentes += [u for u in ((a.rota, ini, fim, m) for m in modalidades) if not unidade(*u)]
+            proxima = dt.datetime.strptime(fim, "%Y%m%d").date() + dt.timedelta(days=1)
+            gravar_estado(proxima_data=proxima.strftime("%Y%m%d"))
+        if not abertas_feitas:
+            pendentes += [u for u in (("proposta", None, None, m) for m in modalidades) if not unidade(*u)]
+            gravar_estado(abertas_ate=ate)
+        situacao = "concluida"
+    except ApiFora as e:
+        situacao = f"parada: PNCP fora do ar ({e}); a próxima execução retoma"
+        print(situacao, file=sys.stderr, flush=True)
+    gravar_estado(proxima_data=estado.get("proxima_data", de), **totais)
+    return {**estado, "situacao": situacao}
 
 
 def main():
@@ -265,10 +288,19 @@ def main():
                    help="publicacao só para a carga inicial")
     p.add_argument("--processos", type=int, default=4)
     p.add_argument("--sem-abertas", dest="abertas", action="store_false")
+    p.add_argument("--verificar", action="store_true",
+                   help="só diz se há trabalho (rodar=true|false), sem chamar a API; vai para $GITHUB_OUTPUT")
     a = p.parse_args()
     for v in (a.de, a.ate):
         if v and not re.fullmatch(r"\d{8}", v):
             p.error("datas no formato AAAAMMDD")
+    if a.verificar:
+        linha = f"rodar={'false' if plano(a)[4] else 'true'}"
+        print(linha)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(linha + "\n")
+        return
     print(json.dumps(rodada(a), indent=1))
 
 

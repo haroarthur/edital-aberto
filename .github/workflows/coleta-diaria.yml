@@ -1,7 +1,9 @@
 name: coleta-diaria
 on:
   schedule:
-    - cron: "0 8 * * *"
+    # De hora em hora: quando a rodada do dia já terminou, o passo "Há trabalho?" encerra sem chamar a API.
+    # Uma rodada parada por queda do PNCP é retomada na hora seguinte, sem runner parado esperando.
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       uf: {description: "UF (vazio = Brasil)", required: false}
@@ -19,19 +21,26 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -r coletor/requirements.txt huggingface_hub
+      - name: Há trabalho?
+        id: verifica
+        run: python coletor/coleta.py --saida dados --estado coletor/estado.json --verificar
       - name: Baixa o dataset atual
+        if: steps.verifica.outputs.rodar == 'true' || github.event_name == 'workflow_dispatch'
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
         run: hf download "${{ vars.HF_DATASET }}" --repo-type dataset --local-dir dados
       - name: Coleta
+        if: steps.verifica.outputs.rodar == 'true' || github.event_name == 'workflow_dispatch'
         run: >
           python coletor/coleta.py --saida dados --estado coletor/estado.json
           ${{ inputs.uf && format('--uf {0}', inputs.uf) || '' }}
           ${{ inputs.de && format('--de {0}', inputs.de) || '' }}
           ${{ inputs.ate && format('--ate {0}', inputs.ate) || '' }}
       - name: Publica só os arquivos que mudaram
+        if: steps.verifica.outputs.rodar == 'true' || github.event_name == 'workflow_dispatch'
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
         run: hf upload "${{ vars.HF_DATASET }}" dados . --repo-type dataset --exclude ".cache/*"
       - name: Guarda o estado (mantém o agendamento ativo)
+        if: steps.verifica.outputs.rodar == 'true' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "coleta-diaria"
           git config user.email "coleta-diaria@users.noreply.github.com"

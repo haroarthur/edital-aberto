@@ -68,49 +68,68 @@ def test_hash_novo_cria_versao_e_documento_que_some_fica_inativo(tmp_path):
     assert all(d["ativo"] for s, d in docs.items() if s != sumido)
 
 
-def test_queda_longa_da_api_pausa_e_retoma_sem_parar_a_coleta(monkeypatch):
-    """Pedido da capitã: uma queda longa do PNCP (503 como o de 11/11) pausa e retoma sozinha."""
-    resposta_real = json.loads((ENT / "itens.json").read_text())["data"]
-    chamadas, pausas = [], []
+def test_resultados_vem_numa_chamada_sem_paginacao(monkeypatch):
+    """Bug: /resultados ignora pagina e devolvia a mesma lista para sempre (1.649 páginas na carga de SE)."""
+    resposta_real = amostra("item_8026031_resultados")
+    chamadas = []
 
     def api(url, params=None, **kw):
-        chamadas.append(url)
-        return (503, None) if len(chamadas) <= 4 else (200, resposta_real)
+        chamadas.append(params)
+        return 200, resposta_real
 
     monkeypatch.setattr(coleta.pncp, "get_json", api)
-    monkeypatch.setattr(coleta.time, "sleep", pausas.append)
-    assert len(coleta.get_lista("https://pncp.gov.br/api/pncp/x/itens")) == 4
-    assert pausas == [60.0, 120.0, 240.0, 480.0]
+    assert coleta.get_lista(f"{coleta.P}/orgaos/11270608000152/compras/2026/7/itens/8026031/resultados") == resposta_real
+    assert chamadas == [None]
 
 
-def test_queda_alem_do_limite_devolve_o_erro(monkeypatch):
-    monkeypatch.setattr(coleta.pncp, "get_json", lambda *a, **k: (503, None))
-    monkeypatch.setattr(coleta.time, "sleep", lambda s: None)
-    try:
-        coleta.get_lista("https://pncp.gov.br/api/pncp/x/itens")
-    except RuntimeError as e:
-        assert "503" in str(e)
-    else:
-        raise AssertionError("deveria desistir depois de PAUSA_TOTAL")
+def args_rodada(tmp_path, de="20261111"):
+    return coleta.argparse.Namespace(saida=str(tmp_path / "d"), estado=str(tmp_path / "e.json"), uf="SE",
+                                     modalidade="1,6", de=de, ate="20261117", processos=1,
+                                     rota="publicacao", abertas=False)
 
 
-def test_unidade_que_falha_vira_pendente_e_a_proxima_rodada_refaz(tmp_path, monkeypatch):
-    """Pedido da capitã: queda do PNCP não pode parar a carga nem perder trabalho; a unidade é refeita depois."""
-    caiu = {"valor": True}
+def test_unidade_que_falha_com_a_api_no_ar_vira_pendente_e_a_proxima_rodada_refaz(tmp_path, monkeypatch):
+    """Pedido da capitã: uma falha isolada não para a carga nem perde trabalho; a unidade é refeita depois."""
+    falha = {"ativa": True}
+    listadas = []
 
     def listar(rota, params, modalidades, uf):
-        if modalidades == [1] and caiu["valor"]:
-            raise RuntimeError("503")
+        if modalidades == [1] and falha["ativa"]:
+            raise RuntimeError("500")
+        listadas.append((params["dataInicial"], modalidades))
         return {}
 
     monkeypatch.setattr(coleta, "listar", listar)
-    args = coleta.argparse.Namespace(saida=str(tmp_path / "d"), estado=str(tmp_path / "e.json"), uf="SE",
-                                     modalidade="1,6", de="20261111", ate="20261117", processos=1,
-                                     rota="publicacao", abertas=False)
-    estado = coleta.rodada(args, AGORA)
+    monkeypatch.setattr(coleta, "api_no_ar", lambda: True)
+    estado = coleta.rodada(args_rodada(tmp_path), AGORA)
     assert estado["pendentes"] == [["publicacao", "20261111", "20261117", 1]]
-    assert estado["ultima_data"] == "20261117"
+    assert estado["proxima_data"] == "20261118"
 
-    caiu["valor"] = False
-    args.de = None
-    assert coleta.rodada(args, AGORA)["pendentes"] == []
+    falha["ativa"] = False
+    listadas.clear()
+    assert coleta.rodada(args_rodada(tmp_path, de=None), AGORA)["pendentes"] == []
+    assert listadas == [("20261111", [1])]
+
+
+def test_pncp_fora_do_ar_para_a_rodada_e_a_proxima_execucao_retoma(tmp_path, monkeypatch):
+    """Pedido da capitã: a queda de 17/12 (503 na API de consulta) não pode parar a carga de vez."""
+    fora = {"ativa": True}
+    listadas = []
+
+    def listar(rota, params, modalidades, uf):
+        if fora["ativa"]:
+            raise RuntimeError("503")
+        listadas.append((params["dataInicial"], modalidades))
+        return {}
+
+    monkeypatch.setattr(coleta, "listar", listar)
+    monkeypatch.setattr(coleta, "api_no_ar", lambda: not fora["ativa"])
+    estado = coleta.rodada(args_rodada(tmp_path), AGORA)
+    assert estado["situacao"].startswith("parada")
+    assert (estado["proxima_data"], estado["pendentes"]) == ("20261111", [])
+
+    fora["ativa"] = False
+    estado = coleta.rodada(args_rodada(tmp_path, de=None), AGORA)
+    assert (estado["situacao"], estado["proxima_data"]) == ("concluida", "20261118")
+    assert listadas == [("20261111", [1]), ("20261111", [6])]
+    assert coleta.rodada(args_rodada(tmp_path, de=None), AGORA)["situacao"] == "em dia"

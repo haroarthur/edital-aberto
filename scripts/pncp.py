@@ -56,10 +56,16 @@ def fetch(url, params=None, method="GET", cache=True, max_retries=8):
             status, headers, body = e.code, dict(e.headers or {}), e.read()
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             status, headers, body = -1, {}, str(e).encode()
-        _log({"t": time.time(), "method": method, "url": url, "status": status,
-              "bytes": len(body), "secs": round(time.monotonic() - t0, 3), "attempt": attempt})
+        entry = {"t": time.time(), "method": method, "url": url, "status": status,
+                 "bytes": len(body), "secs": round(time.monotonic() - t0, 3), "attempt": attempt}
+        if status >= 300 or status == -1:
+            low = {k.lower(): v for k, v in headers.items()}
+            entry["erro"] = {"corpo": body[:300].decode("utf-8", "replace"),
+                             **{k: low[k] for k in ("retry-after", "server", "content-type", "via") if k in low}}
+        _log(entry)
         if status == 429 or status >= 500 or status == -1:
-            time.sleep(wait)
+            retry_after = {k.lower(): v for k, v in headers.items()}.get("retry-after", "")
+            time.sleep(float(retry_after) if retry_after.isdigit() else wait)
             wait = min(wait * 2, 120)
             continue
         break
