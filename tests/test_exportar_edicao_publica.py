@@ -138,7 +138,8 @@ def test_recusa_workflow_mesmo_se_incluido_no_manifesto(edicao):
 def test_recusa_arvore_web_fora_da_lista_e_omissao_de_recurso(edicao):
     """A raiz independente exige a seleção exata de recursos e testes revisados."""
     origem, _, lista, destino = edicao
-    for nome in ("tests/outro.mjs", "src/edital_aberto/catalogo/web/outro.mjs", "scripts/pncp.py"):
+    for nome in ("tests/outro.mjs", "src/edital_aberto/catalogo/web/outro.mjs", "scripts/pncp.py",
+                 "coletor/coleta.py", "coletor/requirements.txt"):
         lista.write_text(linha(nome, GUIA_REVISADO))
         with pytest.raises(ValueError, match="Caminho não permitido"):
             ler_manifesto(lista)

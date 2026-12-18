@@ -6,7 +6,7 @@ A unidade de consulta é uma compra pelo número de controle completo. O comprad
 
 | Módulo em `src/edital_aberto` | Responsabilidade | Contrato |
 | --- | --- | --- |
-| `coleta` | Rotas, paginação, limites, repetição, capturas e reprodução | `Resposta.salva` e `Resposta.consultar` produzem observações com a mesma estrutura. `lote` prepara o envelope. Nunca grava Parquet. |
+| `coleta` | Rotas, paginação, limites, repetição, capturas e reprodução | `Resposta.salva` lê a captura e `Resposta.http` recebe uma resposta já obtida dentro do orçamento de coleta. Ambas produzem as mesmas observações. `lote` prepara o envelope. Nunca grava Parquet. |
 | `historico` | Chaves, vínculos, cobertura, revisões e pendências | `Lote` e protocolo `Estado`. As regras não conhecem a rede, o catálogo ou o banco. |
 | `edicoes` | Único gravador do histórico verificado, manifesto, recibo, restauração e leitura por hash | Aplica as regras à edição anterior. A leitura fixada recompõe índices temporários por aviso e geração, sem confiar no cache de escrita. |
 | `dossie` | Evidência por revisão, cálculo, lacunas e comparação | O protocolo `Edicao` não exige caminhos, SQL ou chamadas ao portal. |
@@ -17,7 +17,7 @@ A unidade de consulta é uma compra pelo número de controle completo. O comprad
 
 ## Contrato JSON 1
 
-Abra `Edicoes(raiz).leitura_verificada(hash)` em um bloco `with`. `dossie(aviso, edicao)` mostra a trajetória completa. `comparar(aviso, de, ate)` usa o hash ancestral `de` e a leitura aberta em `ate`. `verificar(comparacao, acervo)` abre uma leitura nova na edição declarada, resolve os registros e refaz todos os cálculos. Confira também os hashes de partida e chegada com os que esperava receber. A verificação não assina a escolha dessas edições.
+Abra `Edicoes(raiz).leitura_verificada(hash)` em um bloco `with`. `dossie(aviso, edicao)` mostra a trajetória completa. `comparar(aviso, de, ate)` usa o hash ancestral `de` e a leitura aberta em `ate`. `verificar(documento, acervo)` confere tanto o dossiê completo quanto a comparação. Abre uma leitura nova na edição declarada, resolve os registros e refaz todos os cálculos. Confira também os hashes de partida e chegada com os que esperava receber. A verificação não assina a escolha dessas edições.
 
 - `contexto`: versão `schema`, `de` (nulo no dossiê completo), `ate`, cobertura e lacunas por etapa. A falta de uma varredura não significa que um município não teve outras compras.
 - `dossie.registros`: revisões na ordem de geração e de evento. `chave` distingue tipo, dono e chave de origem. Por exemplo, o resultado pertence a `item:8026031`, e o documento 1 de uma ata não é o documento 1 de um contrato. A revisão identifica o registro, sua edição, fonte, SHA-256, observação e campos. Datas de publicação, assinatura e atualização permanecem no registro. A leitura de página não incorpora o texto ou um caminho interno não autorizado.

@@ -7,7 +7,7 @@ import pytest
 
 from edital_aberto.cli import exemplo
 from edital_aberto.coleta.respostas import Resposta
-from edital_aberto.dossie import comparar, verificar
+from edital_aberto.dossie import comparar, dossie, verificar
 from edital_aberto.edicoes import Edicoes
 from edital_aberto.historico import HistoricoInvalido, json_canonico, ler_json
 from test_edicoes import BOQUIM, Rodada, boquim, ler, observar
@@ -62,6 +62,16 @@ def test_sete_termos_nao_substituem_valor_informado_e_correcoes_nao_inventam_cam
     assert correcoes <= {m["revisao"] for m in cumbe["mudancas"] if m["classe"] == "retificacao_informada" and not m["campos"]}
 
 
+def test_verifica_dossie_completo_sem_edicao_de_origem(replay):
+    acervo, _, ate = replay
+    with acervo.leitura_verificada(ate) as leitura:
+        documento = ler_json(json_canonico(dossie(BOQUIM, leitura)))
+    assert verificar(documento, acervo)
+    documento["dossie"]["registros"].pop()
+    with pytest.raises(HistoricoInvalido, match="diverge"):
+        verificar(documento, acervo)
+
+
 def test_comparacao_restaura_e_rejeita_outro_ancestral_campo_ou_calculo(replay, tmp_path):
     acervo, de, ate = replay
     with acervo.leitura_verificada(ate) as leitura:
@@ -109,10 +119,9 @@ def test_mudanca_e_volta_preservam_nulo_ausencia_e_sinal(tmp_path):
         [dict(campo="/" + campo, antes=True, depois=False)], [dict(campo="/" + campo, antes=False, depois=True)]]
 
 
-def test_resposta_http_local_equivale_a_captura_sem_perder_decimais(monkeypatch):
+def test_resposta_http_local_equivale_a_captura_sem_perder_decimais():
     captura = ler("samples/entidades/11270608000152-2026-7/itens.json")
     corpo = json_canonico(captura["data"]).encode()
-    monkeypatch.setattr("edital_aberto.coleta.pncp.fetch", lambda url: (200, {}, corpo))
-    http = Resposta.consultar(captura["_url"], captura["_params"])
+    http = Resposta.http(captura["_url"], captura["_status"], corpo, captura["_params"])
     assert http.observar("item", BOQUIM) == Resposta.salva(captura).observar("item", BOQUIM)
     assert isinstance(http.dados[0]["valorUnitarioEstimado"], Decimal)

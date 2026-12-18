@@ -30,16 +30,17 @@ edital-aberto comparar saida/acervo "$aviso" "$DE" "$ATE" > comparacao.json
 edital-aberto edicoes saida/acervo exportar copia
 edital-aberto edicoes copia restaurar restaurada
 edital-aberto verificar restaurada comparacao.json
+edital-aberto verificar restaurada dossie.json
 ```
 
-Use o arquivo baixado no lugar de `comparacao.json` para conferir a saída do navegador. O verificador refaz a comparação a partir do Parquet e recusa alterações. O SHA-256 detecta mudanças nos bytes. Não autentica a fonte nem assegura que todas as mudanças foram observadas.
+Use o arquivo baixado no lugar de `comparacao.json` para conferir a saída do navegador. O verificador refaz a comparação ou o dossiê completo a partir do Parquet e recusa alterações. O SHA-256 detecta mudanças nos bytes. Não autentica a fonte nem assegura que todas as mudanças foram observadas.
 
 ## Contribuir
 
 Na raiz, com o ambiente ativo e Node.js 22 ou posterior:
 
 ```sh
-python -m pip install '.[testes]'
+python -m pip install -e '.[testes]'
 python -m pytest
 raiz=$(mktemp -d)
 python tests/test_catalogo.py "$raiz/replay"

@@ -49,7 +49,7 @@ Cada lote tem um `id` estável e próprio. Envie `anterior` com o SHA-256 da edi
 | --- | --- | --- |
 | `listas` | `iniciar`, `pagina`, `concluir`, `abandonar` | Varredura comparável completa, sem divergência sem explicação |
 | `compras`, `atas`, `contratos` | `pagina` de atualização e `observar` para sinalizar detalhes | Último dia da janela completa por escopo e etapa |
-| `detalhes` | `observar`, `conjunto`, `retirar`, `detalhado`; única etapa que cria revisões das entidades | Recibo de trabalho e pendências por ID |
+| `detalhes` | `referencia`, `observar`, `conjunto`, `retirar`, `detalhado`; única etapa que cria revisões das entidades | Recibo de trabalho e pendências por ID |
 | `texto` | `pagina` ligada às versões do documento e da compra | Recibo de texto, independente de metadados |
 | `indices` | `marcar` com `nome`, `versao` e `ate_geracao` | Geração verificada já coberta por cada índice |
 
@@ -65,6 +65,7 @@ Relacione `corte` a um mesmo recorte operacional de curto intervalo, não à pro
 ### Alterações, filhos e evidência
 
 - As três rotas de atualização não dependem umas das outras. A operação `pagina` de um feed usa os mesmos campos de paginação, mais `janela`, `escopo`, `inicio`, `fim` (datas ISO inclusivas), `parametros` fixos do recorte e `fonte` sem número da página. Uma janela parcial grava apenas o que já foi visto. O corte só avança na última página válida, sem pular dias desde o último corte do escopo. Use intervalos sobrepostos e amplie a sobreposição quando houver atraso.
+- No replay, `referencia` admite uma compra ainda não cadastrada. Informe `dados` com o `numeroControlePNCP` completo e os campos disponíveis, `fonte` com a origem do registro e `recorte` com o nome da amostra. O acervo guarda a referência com detalhes pendentes. Ela não confirma presença na lista de propostas nem substitui uma revisão da compra.
 - Uma operação `observar` leva `tipo`, `fonte` e `dados` do registro original. O número completo do PNCP identifica compras, atas e contratos. O gravador lê os nomes de campo da Consulta e da Integração sem renomear o conteúdo de origem. Os resultados usam o sequencial no item dono. Para termos, use `dono: "contrato:<controle PNCP completo>"`. Outros filhos recebem `aviso` e o `dono` fornecido pela rota.
 - Os três feeds sinalizam detalhes para compras já admitidas. Cada `sinal_feed` novo em `mudancas` aponta pelo `prova_sha256` ao registro original ou ao hash do vínculo retomado, sem criar uma revisão. Repita a mesma rota de detalhes para comparar os registros de uma entidade. Alternar entre a Consulta e o detalhe não indica mudança.
 - Para uma ata ou um contrato cuja compra ainda não foi admitida, `pendente` guarda vínculo, instantes, rota e hash, não o registro completo. Se uma lista de propostas admitir a compra enquanto o sinal está pendente, o gravador reaproveita o sinal e pede detalhes. Uma varredura completa sem lacunas expira os vínculos ainda pendentes cuja primeira observação antecede o corte da varredura. Uma página isolada, uma varredura com lacunas ou a repetição de um feed não vence esses vínculos. O recibo conta `pendencias_expiradas` e, separadamente, `sem_vinculo` para registros sem ID de compra. Uma admissão posterior ainda pede detalhes. A expiração nunca remove uma compra já admitida.

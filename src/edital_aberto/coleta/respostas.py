@@ -3,7 +3,6 @@ from dataclasses import dataclass
 from urllib.parse import urlencode
 
 from ..historico import Lote, exigir, ler_json
-from . import pncp
 
 
 @dataclass(frozen=True)
@@ -17,10 +16,8 @@ class Resposta:
         return cls(endereco(captura["_url"], captura["_params"]), captura["_status"], captura["data"])
 
     @classmethod
-    def consultar(cls, url, params=None):
-        fonte = endereco(url, params)
-        status, _, corpo = pncp.fetch(fonte)
-        return cls(fonte, status, ler_json(corpo) if status == 200 else None)
+    def http(cls, url, status, corpo, params=None):
+        return cls(endereco(url, params), status, ler_json(corpo) if status == 200 else None)
 
     def observar(self, tipo, aviso, dono="compra"):
         exigir(self.status == 200, f"detalhe não confirmado: HTTP {self.status}")

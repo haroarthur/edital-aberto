@@ -20,7 +20,6 @@ COMPONENTE = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*")
 SUFIXOS = {".json", ".md", ".py", ".toml", ".txt"}
 WEB = {f"src/edital_aberto/catalogo/web/{nome}" for nome in
        ("index.html", "app.mjs", "catalogo.css", "dados.mjs", "historico.mjs")}
-COMPATIBILIDADE = {"coletor/coleta.py", "coletor/edicoes.py", "coletor/catalogo.py", "coletor/requirements.txt"}
 TESTES = {f"tests/{nome}" for nome in ("catalogo.test.mjs", "test_catalogo.py", "test_campos_pncp.py",
           "test_coletor.py", "test_dossie.py", "test_edicoes.py", "test_fronteiras.py", "test_lotes.py")}
 NOMES_DE_SEGREDOS = {"credentials", "secrets", "segredos"}
@@ -54,8 +53,7 @@ def ler_manifesto(manifesto):
             or (caminho.suffix not in SUFIXOS and nome not in WEB | TESTES)
             or (nome.lower().startswith("tests/") and nome not in TESTES)
             or (nome.lower().startswith("src/edital_aberto/catalogo/web/") and nome not in WEB)
-            or nome.lower().startswith("scripts/")
-            or (nome.lower().startswith("coletor/") and nome not in COMPATIBILIDADE)
+            or nome.lower().startswith(("scripts/", "coletor/"))
             or any(p.lower() in DIRETORIOS_EXCLUIDOS for p in partes[:-1])
             or nome.lower().startswith("samples/documentos/")
             or caminho.stem.lower() in NOMES_DE_SEGREDOS

@@ -132,7 +132,8 @@ def comparar(aviso, de: str, ate: Edicao):
 
 
 def verificar(comparacao, acervo):
-    with acervo.leitura_verificada(comparacao["contexto"]["ate"]) as edicao:
-        esperado = comparar(comparacao["dossie"]["aviso"], comparacao["contexto"]["de"], edicao)
+    aviso, ctx = comparacao["dossie"]["aviso"], comparacao["contexto"]
+    with acervo.leitura_verificada(ctx["ate"]) as edicao:
+        esperado = dossie(aviso, edicao) if ctx["de"] is None else comparar(aviso, ctx["de"], edicao)
         exigir(json_canonico(esperado) == json_canonico(comparacao), "comparação diverge do acervo verificado")
     return True

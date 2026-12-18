@@ -26,7 +26,7 @@ vez por dia (`--sem-abertas` desliga). Só essa listagem decide `aberta`: a que 
 ## Quando o PNCP cai
 
 O PNCP às vezes responde 5xx por minutos sem aviso. `edital_aberto.coleta.pncp` repete 429, 5xx e falhas de rede
-por cerca de 6 minutos, respeitando `Retry-After`,. Se uma unidade (uma janela de 7 dias de uma modalidade) ainda falha, o coletor faz
+por cerca de 6 minutos, respeitando `Retry-After`. Se uma unidade (uma janela de 7 dias de uma modalidade) ainda falha, o coletor faz
 uma chamada de teste em cada API:
 
 - API fora do ar: a rodada para com tudo que já foi coletado gravado, e a próxima execução retoma de
