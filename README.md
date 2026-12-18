@@ -16,6 +16,7 @@ python -m pytest
 
 O primeiro comando de verificação mostra as opções do coletor. Os testes usam respostas reais guardadas em `samples/`, incluindo a contratação de Boquim e um contrato com aditivos. Eles gravam Parquet em diretórios temporários, sem chamar o PNCP.
 
+- [Visão do projeto](VISION.md)
 - [Como o coletor funciona](coletor/README.md)
 - [Licença MIT do código original](LICENSE)
 - [Avisos de dependências](DEPENDENCIAS.md)
