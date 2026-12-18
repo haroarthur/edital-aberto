@@ -308,7 +308,8 @@ class Edicoes:
                         {"motivo": l["motivo"], **{k: len(v) for k, v in l.items() if k != "motivo"}}
                         for l in cobertura["lacunas"]]}
                 recibo = dict(lote=lote["id"], etapa=etapa, entrada_sha256=entrada_sha, geracao=geracao,
-                              cursor=lote["cursor"], anterior=ponta, contagens=contagens, sem_vinculo=h.sem_vinculo)
+                              cursor=lote["cursor"], anterior=ponta, contagens=contagens, sem_vinculo=h.sem_vinculo,
+                              pendencias_expiradas=h.pendencias_expiradas)
                 manifesto = dict(schema=VERSAO, geracao=geracao, anterior=ponta, recibo=recibo, etapas=etapas,
                                  cobertura=cobertura, cortes_atualizacoes=cortes,
                                  indices=dict(estado.items("indice")),

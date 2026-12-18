@@ -1,4 +1,4 @@
-"""Aceitação offline do histórico de PNR-19, com a fidelidade da PNR-31 e a cobertura da PNR-18."""
+"""Histórico de PNR-19, fidelidade de PNR-31, cobertura de PNR-18 e sinais revisados em PNR-34."""
 import shutil
 import subprocess
 import sys
@@ -28,6 +28,11 @@ def boquim(arquivo):
     return ler(f"samples/entidades/11270608000152-2026-7/{arquivo}.json")["data"]
 
 
+def contrato_consulta(contrato):
+    campos = ler("samples/limites/contratos_por_data_sem_uf.json")["resposta"]["primeiro"]
+    return {k: v for k, v in contrato.items() if k in campos}
+
+
 def iniciar(nome, corte, modalidades, ufs=()):
     return dict(acao="iniciar", varredura=nome, corte=corte, data_final=HORIZONTE,
                 modalidades=modalidades, ufs=list(ufs))
@@ -44,8 +49,8 @@ def concluir(nome, *vazias):
     return dict(acao="concluir", varredura=nome, vazias_confirmadas=list(vazias))
 
 
-def observar(tipo, dados, **op):
-    return dict(acao="observar", tipo=tipo, dados=dados, fonte=f"/api/pncp/v1/{tipo}", **op)
+def observar(tipo, dados, *, fonte=None, **op):
+    return dict(acao="observar", tipo=tipo, dados=dados, fonte=fonte or f"/api/pncp/v1/{tipo}", **op)
 
 
 class Rodada:
@@ -192,15 +197,35 @@ def test_boquim_vincula_contratos_tardios_e_resultados_sem_regravacao_da_compra(
     r = Rodada(tmp_path)
     compra = boquim("contratacao")
     contrato13, contrato14 = [boquim(f"contrato_2026_{n}") for n in (13, 14)]
-    r.gravar("contrato-sem-compra", "contratos", observar("contrato", contrato13))
+    c13, c14 = map(contrato_consulta, (contrato13, contrato14))
+    campos_compra = ler("samples/recorte/SE-obras-engenharia/campos.json")["contratacoes_uf"]["campos"]
+    consulta = {k: v for k, v in compra.items() if k in campos_compra}
+    ata = boquim("ata_1")
+    campos_ata = ler("samples/limites/atas_por_vigencia.json")["resposta"]["primeiro"]
+    ata_consulta = {k: v for k, v in ata.items() if k in campos_ata}
+    ata_consulta.update(numeroControlePNCPAta=ata["numeroControlePNCP"], numeroControlePNCPCompra=BOQUIM)
+    f13, f14 = (observar("contrato", d, fonte="/api/consulta/v1/contratos/atualizacao") for d in (c13, c14))
+    fa = observar("ata", ata_consulta, fonte="/api/consulta/v1/atas/atualizacao")
+    r.gravar("contrato-sem-compra", "contratos", f13, quando="2026-12-10T14:00:00Z")
     assert not r.catalogo() and len(r.a.inspecionar("pendente")) == 1
-    r.descobrir(compra)
-    r.gravar("pai", "compras", observar("compra", compra))
-    r.gravar("ata", "atas", observar("ata", boquim("ata_1")))
+    r.descobrir(compra, quando="2026-12-11T15:00:00Z")
+    [sinal] = [l for l in r.linhas("mudancas") if l["tipo"] in {"sinal_feed", "contrato"}]
+    assert (sinal["tipo"], sinal["observado_em"]) == ("sinal_feed", "2026-12-10T14:00:00Z")
+    r.gravar("pai", "detalhes", observar("compra", compra))
+    r.gravar("compras-sem-mudanca", "compras", observar("compra", consulta, fonte="/api/consulta/v1/contratacoes/atualizacao"))
+    assert [l["tipo"] for l in r.linhas("mudancas")] == ["sinal_feed"]
+    r.gravar("atas-tardias", "atas", fa)
+    r.gravar("contratos-tardios", "contratos", f13, f14)
+    assert [l["tipo"] for l in r.linhas("mudancas")] == ["sinal_feed"]
+    gatilho = r.catalogo()[BOQUIM]["gatilho_detalhes"]
     resultados = [boquim(f"item_{n}_resultados")[0] for n in (8026031, 8026032, 8026033)]
-    r.gravar("resultados", "detalhes", *(observar("resultado", d) for d in resultados))
-    r.gravar("compras-sem-mudanca", "compras", observar("compra", compra))
-    r.gravar("contratos-tardios", "contratos", observar("contrato", contrato13), observar("contrato", contrato14))
+    r.gravar("enriquecimento", "detalhes", observar("compra", compra), observar("ata", ata),
+             observar("contrato", contrato13), observar("contrato", contrato14),
+             *(observar("resultado", d) for d in resultados), dict(acao="detalhado", aviso=BOQUIM, gatilho=gatilho))
+    r.gravar("sobreposicao-atas", "atas", fa)
+    assert r.linhas("mudancas") == []
+    r.gravar("sobreposicao-contratos", "contratos", f13, f14)
+    assert r.linhas("mudancas") == [] and r.catalogo()[BOQUIM]["detalhes_pendentes"] is False
     linhas = r.linhas("mudancas", inteira=True)
     assert [l["instante_pncp"] for l in linhas if l["tipo"] == "compra"] == ["2026-11-26T13:06:16"]
     contratos = [l for l in linhas if l["tipo"] == "contrato"]
@@ -210,12 +235,13 @@ def test_boquim_vincula_contratos_tardios_e_resultados_sem_regravacao_da_compra(
     ]
     conteudos = {l["sha256"]: ler_json(l["json"]) for l in r.linhas("conteudos", inteira=True)}
     assert [conteudos[l["conteudo_sha256"]] for l in contratos] == [contrato13, contrato14]
+    assert [conteudos[l["conteudo_sha256"]] for l in linhas if l["tipo"] == "ata"] == [ata]
     assert [conteudos[l["conteudo_sha256"]] for l in linhas if l["tipo"] == "resultado"] == resultados
     assert r.catalogo()[BOQUIM]["objeto"] == compra["objetoCompra"]
     assert r.a.inspecionar("pendente") == []
     etapas = r.a.verificar()["etapas"]
     assert {k: v["cursor"] for k, v in etapas.items()} == dict(listas="propostas", compras="compras-sem-mudanca",
-                                                            atas="ata", contratos="contratos-tardios", detalhes="resultados")
+                               atas="sobreposicao-atas", contratos="sobreposicao-contratos", detalhes="enriquecimento")
 
 
 def test_janelas_de_mudancas_resumem_sem_avancar_corte_incompleto(tmp_path):
@@ -256,12 +282,51 @@ def test_feed_de_atas_da_consulta_preserva_o_registro_e_o_vinculo(tmp_path):
     recibo = r.gravar("pagina-atas", "atas", janela)
     [linha] = r.linhas("mudancas")
     assert (linha["tipo"], linha["aviso"], ler_json(linha["chave"])[-1], recibo["sem_vinculo"]) == (
-        "ata", aviso, "45780103000150-1-000001/2023-000001", 0,
+        "sinal_feed", aviso, "45780103000150-1-000001/2023-000001", 0,
     )
-    assert r.a.conteudo(linha["conteudo_sha256"]) == ata
+    assert r.a.inspecionar("entidade", aviso) == []
+    assert r.a.conteudo(linha["prova_sha256"]) == ata
     assert r.a.verificar()["cortes_atualizacoes"][0]["janela"] == "atas-07"
     assert r.gravar("ata-avulsa", "atas", observar("ata", ata))["sem_vinculo"] == 0
     assert r.linhas("mudancas") == []
+
+
+def test_vinculo_sem_compra_expira_sem_publicar_payload_e_admissao_tardia_busca_detalhes(tmp_path):
+    r = Rodada(tmp_path / "origem")
+    contrato = boquim("contrato_2026_13")
+    c13 = contrato_consulta(contrato)
+    inicio, depois, fim = (f"2026-12-{d}T15:00:00Z" for d in (10, 11, 14))
+    r.gravar("aviso-ausente", "contratos", observar("contrato", c13), quando=inicio)
+    [(_, pendente)] = r.a.inspecionar("pendente", BOQUIM)
+    assert pendente["observado_em"] == inicio and r.linhas("conteudos") == []
+    [linha] = r.linhas("estado")
+    assert not {"operacao", "dados"} & ler_json(linha["valor"]).keys()
+    r.gravar("corte-simultaneo", "listas", iniciar("mesmo-corte", inicio, [6]), pagina("mesmo-corte", 6, []),
+             concluir("mesmo-corte", ("BR", 6)), quando=depois)
+    assert r.a.verificar()["recibo"]["pendencias_expiradas"] == 0
+    r.gravar("comparacao-com-lacunas", "listas", iniciar("uf-parcial", depois, [6], ["SE"]),
+             pagina("uf-parcial", 6, []), pagina("uf-parcial", 6, [], uf="SE"),
+             concluir("uf-parcial", ("BR", 6)), quando=depois)
+    r.gravar("sobreposicao", "contratos", observar("contrato", c13), quando=fim)
+    assert r.a.inspecionar("pendente", BOQUIM)[0][1] == pendente
+
+    espelho = tmp_path / "espelho"
+    r.a.exportar(espelho)
+    shutil.rmtree(r.a.raiz)
+    r.a = Edicoes(tmp_path / "vazio")
+    Edicoes(espelho).exportar(r.a.raiz)
+    lote = r.lote("expirou", "listas", [iniciar("corte-posterior", depois, [6]), pagina("corte-posterior", 6, []),
+                                       concluir("corte-posterior", ("BR", 6))], quando=fim)
+    recibo = r.aplicar(lote)
+    assert (recibo["pendencias_expiradas"], recibo["sem_vinculo"]) == (1, 0)
+    assert r.a.publicar(lote) == recibo and r.a.inspecionar("pendente") == []
+    assert r.catalogo() == {}
+    assert r.descobrir(boquim("contratacao"), quando=fim)["pendencias_expiradas"] == 0
+    assert r.catalogo()[BOQUIM]["detalhes_pendentes"] is True
+    assert r.a.inspecionar("entidade", BOQUIM) == []
+    r.gravar("detalhe-pos-admissao", "detalhes", observar("contrato", contrato))
+    [(_, atual)] = r.a.inspecionar("entidade", BOQUIM)
+    assert r.a.conteudo(atual["conteudo_sha256"]) == contrato
 
 
 def test_aditivo_e_correcao_retida_em_ordem_reutilizam_conteudo(tmp_path):
@@ -272,14 +337,14 @@ def test_aditivo_e_correcao_retida_em_ordem_reutilizam_conteudo(tmp_path):
     # A amostra de Pedrinhas só traz o ID e a data da compra, não a antiga página de propostas.
     r.descobrir({"numeroControlePNCP": id_, "modalidadeId": 4, "dataPublicacaoPncp": f["contratacao_dataPublicacaoPncp"]})
     dono = f"contrato:{contrato['numeroControlePNCP']}"
-    r.gravar("inicial", "contratos", observar("contrato", contrato))
+    r.gravar("inicial", "detalhes", observar("contrato", contrato))
     r.gravar("aditivos", "detalhes", *(observar("termo", t, aviso=id_, dono=dono) for t in f["termos"]))
     aditivo = f["termos"][0]
     corrigido = Decimal("2496306.66")
     assert contrato["valorInicial"] + aditivo["valorAcrescido"] == corrigido
     # A troca usa os dois valores observados; a volta testa a ordem, não afirma outra retificação no PNCP.
-    r.gravar("corrigido", "contratos", observar("contrato", {**contrato, "valorGlobal": corrigido}))
-    r.gravar("reversao", "contratos", observar("contrato", contrato))
+    r.gravar("corrigido", "detalhes", observar("contrato", {**contrato, "valorGlobal": corrigido}))
+    r.gravar("reversao", "detalhes", observar("contrato", contrato))
     mudancas = r.linhas("mudancas", inteira=True)
     eventos = [l for l in mudancas if l["tipo"] == "contrato"]
     assert [(l["acao"], l["anterior"]) for l in eventos] == [

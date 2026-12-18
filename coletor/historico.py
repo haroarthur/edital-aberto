@@ -132,11 +132,12 @@ class Historico:
         self.geracao = geracao
         self.etapa = lote["etapa"]
         self.agora = lote["observado_em"]
-        instante(self.agora)
+        self.instante_lote = instante(self.agora)
         self.mudancas = []
         self.conteudos = {}
         self.paginas_lote = {}
         self.sem_vinculo = 0
+        self.pendencias_expiradas = 0
 
     def guardar(self, dados):
         conteudo = json_canonico(dados)
@@ -157,8 +158,7 @@ class Historico:
         self.mudancas.append(linha)
         return id_
 
-    def transicao(self, aviso, chave, fonte, *, dados=None, prova=None, observado=None, arquivo_sha=None,
-                  sobreposicao=False):
+    def transicao(self, aviso, chave, fonte, *, dados=None, prova=None, arquivo_sha=None, sobreposicao=False):
         tipo = chave[0]
         pk = [aviso, *chave]
         anterior = self.estado.get("entidade", pk)
@@ -166,7 +166,7 @@ class Historico:
         data = instante_fonte(dados if ativo else (prova or {}))
         sha = self.guardar(dados) if ativo else None
         if anterior and sobreposicao and mais_antigo(data, anterior["instante_pncp"]):
-            self.emitir(tipo, aviso, chave, "sobreposicao_antiga", fonte, observado=observado,
+            self.emitir(tipo, aviso, chave, "sobreposicao_antiga", fonte,
                         instante_pncp=data, sha=sha, anterior=anterior["revisao"],
                         prova=self.guardar(prova) if prova is not None else None)
             return
@@ -174,31 +174,25 @@ class Historico:
         mesmo_arquivo = (not arquivo_sha or (anterior and (anterior.get("arquivo_sha256") or
                          self.estado.get("arquivo_visto", anterior["revisao"])) == arquivo_sha))
         if anterior and anterior["ativo"] == ativo and mesmo_conteudo and mesmo_arquivo:
-            ultimo = observado or self.agora
-            if instante(ultimo) > instante(anterior["visto_por_ultimo"]):
-                self.estado.put("entidade", pk, {**anterior, "visto_por_ultimo": ultimo}, aviso)
+            if self.instante_lote > instante(anterior["visto_por_ultimo"]):
+                self.estado.put("entidade", pk, {**anterior, "visto_por_ultimo": self.agora}, aviso)
             return
         exigir(ativo or anterior, "retirada sem observação anterior")
         acao = ("retirada" if not ativo else "incluida" if anterior is None else
                 "reativada" if not anterior["ativo"] else "alterada")
-        rev = self.emitir(tipo, aviso, chave, acao, fonte, observado=observado, instante_pncp=data, sha=sha,
+        rev = self.emitir(tipo, aviso, chave, acao, fonte, instante_pncp=data, sha=sha,
                           anterior=anterior["revisao"] if anterior else None, arquivo_sha=arquivo_sha,
                           prova=self.guardar(prova) if prova is not None else None)
         novo = dict(revisao=rev, chave=chave, aviso=aviso, ativo=ativo, fonte=fonte,
-                    visto_primeiro=anterior["visto_primeiro"] if anterior else (observado or self.agora),
-                    visto_por_ultimo=observado or self.agora, instante_pncp=data,
-                    conteudo_sha256=sha)
+                    visto_primeiro=anterior["visto_primeiro"] if anterior else self.agora,
+                    visto_por_ultimo=self.agora, instante_pncp=data, conteudo_sha256=sha)
         if tipo == "documento" and ativo:
             novo.update(arquivo_sha256=arquivo_sha, url=dados.get("url"))
         self.estado.put("entidade", pk, novo, aviso)
         if tipo in {"compra", "documento"} and ativo:
             self.estado.put("revisao", rev, novo, aviso)
         if tipo == "compra" and ativo:
-            self.catalogar(aviso, dados, sha, rev, observado or self.agora)
-        if tipo in {"compra", "ata", "contrato"}:
-            atual = self.estado.get("catalogo", aviso)
-            exigir(atual, "mudança sem compra admitida")
-            self.estado.put("catalogo", aviso, {**atual, "detalhes_pendentes": True, "gatilho_detalhes": rev}, aviso)
+            self.catalogar(aviso, dados, sha, rev, self.agora)
 
     def catalogar(self, aviso, dados, sha, rev, corte):
         atual = self.estado.get("catalogo", aviso)
@@ -250,7 +244,7 @@ class Historico:
             self.estado.put("catalogo", aviso, {**atual, "vista_br": True}, aviso)
         pendentes = sorted(self.estado.items("pendente", aviso), key=lambda x: x[1]["ordem"])
         for pk, pendente in pendentes:
-            self.observar(pendente["tipo"], pendente["operacao"], observado=pendente["observado_em"])
+            self.publicar_sinal(pk, pendente)
             self.estado.delete("pendente", pk, aviso)
 
     def abrir_varredura(self, op):
@@ -363,10 +357,15 @@ class Historico:
                                     so_estados=sorted(estados - nacionais)))
         presentes = {aviso for _, aviso in nacionais | estados}
         if not lacunas:
+            corte = instante(var["corte"])
+            for chave, pendente in self.estado.iterar("pendente"):
+                if instante(pendente["visto_primeiro"]) < corte:
+                    self.estado.delete("pendente", chave, chave[0])
+                    self.pendencias_expiradas += 1
             for aviso, atual in self.estado.iterar("catalogo"):
                 if (atual["listada"] and aviso not in presentes and atual["modalidade_lista"] in var["modalidades"]
                         and (var["ufs"] or atual.get("vista_br"))
-                        and instante(atual["verificada_em"]) < instante(var["corte"])
+                        and instante(atual["verificada_em"]) < corte
                         and (var["data_final"] >= (atual.get("encerramento") or "")[:10])):
                     rev = self.emitir("participacao", aviso, aviso, "saiu", "/contratacoes/proposta",
                                       anterior=atual["mudanca_lista"])
@@ -407,8 +406,7 @@ class Historico:
             chave = [*pk, controle_entidade(tipo, reg)]
             exigir(self.estado.get("id_feed", chave) is None, "ID repetido na janela de atualização")
             self.estado.put("id_feed", chave, True, grupo)
-            self.observar(tipo, {"fonte": op["fonte"], "dados": reg, "sobreposicao": True},
-                          ordem_extra=i)
+            self.observar(tipo, {"fonte": op["fonte"], "dados": reg}, ordem_extra=i)
         self.estado.put("pagina_feed", [*pk, pagina], digest, grupo)
         self.estado.put("janela_feed", pk, {**estado, "proxima": pagina + 1}, grupo)
         if pagina == totais["paginas"]:
@@ -437,7 +435,30 @@ class Historico:
         exigir(op.get("aviso", aviso) == aviso, "registro pertence a outra compra")
         return aviso_valido(aviso)
 
-    def observar(self, tipo, op, *, observado=None, ordem_extra=0):
+    def publicar_sinal(self, pk, sinal, dados=None):
+        aviso, *chave = pk
+        if self.estado.get("sinal_feed", pk) == sinal["sha256"]:
+            return
+        prova = self.guardar(dados if dados is not None else {"sha256_registro": sinal["sha256"], "registro_retido": False})
+        gatilho = self.emitir("sinal_feed", aviso, chave, "detalhar", sinal["fonte"],
+                              observado=sinal["observado_em"], instante_pncp=sinal["instante_pncp"], prova=prova)
+        self.estado.put("sinal_feed", pk, sinal["sha256"], aviso)
+        atual = self.estado.get("catalogo", aviso)
+        self.estado.put("catalogo", aviso, {**atual, "detalhes_pendentes": True, "gatilho_detalhes": gatilho}, aviso)
+
+    def sinalizar(self, pk, dados, fonte, ordem_extra):
+        aviso, tipo, *_ = pk
+        sinal = dict(sha256=hash_json(dados), fonte=fonte, observado_em=self.agora, instante_pncp=instante_fonte(dados))
+        if self.estado.get("catalogo", aviso) is not None:
+            self.publicar_sinal(pk, sinal, dados)
+        elif tipo != "compra":
+            anterior = self.estado.get("pendente", pk)
+            if not anterior or anterior["sha256"] != sinal["sha256"]:
+                primeiro = anterior["visto_primeiro"] if anterior else self.agora
+                self.estado.put("pendente", pk, {**sinal, "visto_primeiro": primeiro,
+                                                 "ordem": [self.geracao, self.posicao, ordem_extra]}, aviso)
+
+    def observar(self, tipo, op, *, ordem_extra=0):
         dados = op["dados"]
         aviso = self.vinculo(tipo, op, dados)
         if aviso is None:
@@ -459,14 +480,11 @@ class Historico:
         arquivo_sha = op.get("sha256_original")
         exigir(arquivo_sha is None or (tipo == "documento" and isinstance(arquivo_sha, str) and SHA.fullmatch(arquivo_sha)),
                "hash de arquivo inválido")
-        if self.estado.get("catalogo", aviso) is None:
-            if self.etapa in {"atas", "contratos"}:
-                ordem = [self.geracao, self.posicao, ordem_extra]
-                pk = [aviso, *ordem]
-                self.estado.put("pendente", pk, dict(tipo=tipo, operacao=op, observado_em=self.agora, ordem=ordem), aviso)
-            return chave
-        self.transicao(aviso, chave, op["fonte"], dados=dados, observado=observado, arquivo_sha=arquivo_sha,
-                       sobreposicao=op.get("sobreposicao", False))
+        if self.etapa in FEEDS:
+            self.sinalizar([aviso, *chave], dados, op["fonte"], ordem_extra)
+        elif self.estado.get("catalogo", aviso) is not None:
+            self.transicao(aviso, chave, op["fonte"], dados=dados, arquivo_sha=arquivo_sha,
+                           sobreposicao=op.get("sobreposicao", False))
         return chave
 
     def conjunto(self, tipo, op):
