@@ -1,12 +1,12 @@
-"""PNR-19 browser-catalog: mesmos avisos e evidências da edição Parquet fixada."""
+"""Contrato do catálogo: mesmas evidências da edição Parquet fixada."""
 import sys
 from pathlib import Path
 
 import pytest
 
 from test_edicoes import Rodada, ler, observar
-from coletor.catalogo import projetar
-from coletor.historico import HistoricoInvalido, hash_json, ler_json
+from edital_aberto.cli import projetar
+from edital_aberto.historico import HistoricoInvalido, hash_json, ler_json
 
 ID_PAGINA = "13118245000160-1-000029/2026"
 
@@ -16,7 +16,7 @@ def replay(raiz):
     registro = next(a for a in fonte if a["numeroControlePNCP"] == ID_PAGINA)
     compra = registro["contratacao"]
     documento = next(d for d in registro["arquivos"] if d["sequencialDocumento"] == 26)
-    pagina = ler("tests/fixtures/pagina_adjudicacao.json")
+    pagina = ler("exemplos/sergipe/pagina_adjudicacao.json")
     r = Rodada(raiz)
     r.descobrir(*(a["contratacao"] for a in fonte))
     metadados = r.gravar("metadados", "detalhes", observar("compra", compra),
@@ -77,14 +77,22 @@ def test_aprovacao_de_texto_e_revogacao_na_revisao_exata(tmp_path):
         p = projetar(origem, edicao, site, aprovacao={"edicao": edicao, "paginas": [] if estado == "retida" else [aprovado]})
         l = next(a for a in avisos(site, p) if a["id"] == ID_PAGINA)
         [pagina] = ler_arquivo(site, l["detalhe"])["paginas"]
-        assert pagina["estado"] == estado
+        resumo = ler_arquivo(site, p["resumo"])
+        assert pagina["estado"] == ("retida" if estado == "disponivel" else estado)
         assert pagina["revisao_documento"] == aprovado["revisao_documento"]
         assert pagina["revisao_compra"] == aprovado["revisao_compra"]
         if estado == "disponivel":
+            [ref] = resumo["permissoes"]
+            lote = ler_arquivo(site, ref)
+            assert lote["edicao"] == edicao
+            [pagina] = lote["linhas"]
             assert pagina["localizador"] == "página 1"
             assert pagina["fonte"].endswith("/compras/2026/29/arquivos/26")
-            assert ler_arquivo(site, pagina["arquivo"])["texto"] == "AVISO DE HOMOLOGAÇÃO CONCORRÊNCIA ELETRÔNICA Nº 8/2026"
+            texto = ler_json((site / "textos" / f"{pagina['arquivo']['sha256']}.json").read_bytes())
+            assert texto["aviso"] == ID_PAGINA and texto["edicao"] == edicao
+            assert texto["texto"] == "AVISO DE HOMOLOGAÇÃO CONCORRÊNCIA ELETRÔNICA Nº 8/2026"
         else:
+            assert not resumo["permissoes"] and not list((site / "textos").iterdir())
             assert "arquivo" not in pagina and "fonte" not in pagina
             assert all(aprovado["dados"]["texto"].encode() not in f.read_bytes() for f in (site / "dados").iterdir())
 
@@ -106,6 +114,58 @@ def test_rejeita_aprovacao_incompativel_e_parte_corrompida(tmp_path):
     with pytest.raises(HistoricoInvalido, match="SHA-256 ou tamanho"):
         projetar(origem, edicao, site)
     assert not site.exists()
+
+
+def test_incremental_reusa_metadados_confere_hash_e_nao_herda_permissao(tmp_path):
+    """Uma nova edição sem mudanças não pode reescrever as partições ou renovar o texto."""
+    from edital_aberto.edicoes import Edicoes
+    from edital_aberto.coleta.respostas import lote
+    origem, site = tmp_path / "acervo", tmp_path / "incremental"
+    edicoes, aprovado = replay(origem)
+    acervo = Edicoes(origem)
+    acervo.restaurar_ponteiro(edicoes["substituida"], edicoes["disponivel"])
+    de, ate = edicoes["metadados"], edicoes["disponivel"]
+    p = projetar(origem, ate, site, de=de, aprovacao=dict(edicao=ate, paginas=[aprovado]))
+    resumo = ler_arquivo(site, p["resumo"])
+    assert list((site / "textos").iterdir())
+    dados = site / "dados"
+    anteriores = {f: (f.stat().st_ino, f.stat().st_mtime_ns) for f in dados.iterdir()}
+    ordem = dict(id="conferencia", observado_em=acervo.verificar()["etapas"]["texto"]["observado_em"])
+    nova = acervo.publicar(lote("indices", ordem, [], anterior=ate))["edicao"]
+    incremental = projetar(origem, nova, site, de=de)
+    assert not list((site / "textos").iterdir())
+    assert ler_arquivo(site, incremental["resumo"])["regioes"] == resumo["regioes"]
+    assert all((f.stat().st_ino, f.stat().st_mtime_ns) == antes for f, antes in anteriores.items())
+    assert incremental["resumo"] == projetar(origem, nova, tmp_path / "integral", de=de)["resumo"]
+    detalhe = avisos(site, incremental)[0]["detalhe"]
+    alvo = dados / f"{detalhe['sha256']}.json"
+    alvo.write_bytes(b"!" + alvo.read_bytes()[1:])
+    with pytest.raises(HistoricoInvalido, match="hash"):
+        projetar(origem, nova, site, de=de)
+
+
+def test_atualizacao_de_um_aviso_preserva_os_outros_e_equivale_ao_integral(tmp_path):
+    origem, site = tmp_path / "acervo", tmp_path / "site"
+    edicoes, _ = replay(origem)
+    de = edicoes["metadados"]
+    p = projetar(origem, edicoes["disponivel"], site, de=de)
+    antes = {l["id"]: l["detalhe"] for l in avisos(site, p)}
+    nova = projetar(origem, edicoes["retirada"], site, de=de)
+    depois = {l["id"]: l["detalhe"] for l in avisos(site, nova)}
+    assert [k for k in antes if antes[k] != depois[k]] == [ID_PAGINA]
+    assert nova["resumo"] == projetar(origem, edicoes["retirada"], tmp_path / "integral", de=de)["resumo"]
+
+
+def test_historico_extenso_reconstroi_todas_as_leituras_em_partes_limitadas(tmp_path):
+    """O limite de 512 KiB não pode truncar os registros de origem."""
+    from edital_aberto.catalogo.objetos import abrir, objeto
+    registros = ler("samples/recorte/SE-obras-engenharia/detalhes_amostra.json")
+    paginas = [ler(f"samples/entidades/11270608000152-2026-7/{nome}.json") for nome in
+               ("itens", "contratacao_historico", "contratacao_arquivos")]
+    historico = [registros, paginas] * 6
+    ref = objeto(tmp_path, historico)
+    assert ref["fragmentado"] and all(f.stat().st_size <= 512 * 1024 for f in tmp_path.iterdir())
+    assert abrir(tmp_path, ref) == historico
 
 
 if __name__ == "__main__":

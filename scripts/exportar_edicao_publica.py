@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess
+import tomllib
 from pathlib import Path, PurePosixPath
 
 
@@ -17,6 +18,11 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 OID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 COMPONENTE = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*")
 SUFIXOS = {".json", ".md", ".py", ".toml", ".txt"}
+WEB = {f"src/edital_aberto/catalogo/web/{nome}" for nome in
+       ("index.html", "app.mjs", "catalogo.css", "dados.mjs", "historico.mjs")}
+COMPATIBILIDADE = {"coletor/coleta.py", "coletor/edicoes.py", "coletor/catalogo.py", "coletor/requirements.txt"}
+TESTES = {f"tests/{nome}" for nome in ("catalogo.test.mjs", "test_catalogo.py", "test_campos_pncp.py",
+          "test_coletor.py", "test_dossie.py", "test_edicoes.py", "test_fronteiras.py", "test_lotes.py")}
 NOMES_DE_SEGREDOS = {"credentials", "secrets", "segredos"}
 DIRETORIOS_EXCLUIDOS = {"data", "dados", "cache", "caches", "__pycache__"} | NOMES_DE_SEGREDOS
 
@@ -45,7 +51,11 @@ def ler_manifesto(manifesto):
             raise ExportacaoRecusada(f"SHA-256 inválido no manifesto, linha {numero}.")
         if nome not in {".gitignore", "LICENSE"} and (
             any(not COMPONENTE.fullmatch(p) or p.endswith(".") for p in partes)
-            or caminho.suffix not in SUFIXOS
+            or (caminho.suffix not in SUFIXOS and nome not in WEB | TESTES)
+            or (nome.lower().startswith("tests/") and nome not in TESTES)
+            or (nome.lower().startswith("src/edital_aberto/catalogo/web/") and nome not in WEB)
+            or nome.lower().startswith("scripts/")
+            or (nome.lower().startswith("coletor/") and nome not in COMPATIBILIDADE)
             or any(p.lower() in DIRETORIOS_EXCLUIDOS for p in partes[:-1])
             or nome.lower().startswith("samples/documentos/")
             or caminho.stem.lower() in NOMES_DE_SEGREDOS
@@ -73,6 +83,12 @@ def ler_arquivos(origem, commit, manifesto, env):
         if registro:
             meta, nome = registro.split(b"\t", 1)
             arvore[nome] = meta.split()
+    inventario = arvore.get(b"edicao-publica.sha256")
+    if inventario:
+        revisado = git(origem, "cat-file", "blob", inventario[2].decode("ascii"), env=env)
+        recebido = "".join(f"{sha}  {nome}\n" for nome, sha in manifesto.items()).encode("ascii")
+        if revisado != recebido:
+            raise ExportacaoRecusada("A lista difere do inventário revisado no commit.")
     arquivos = {}
     for nome, digest in manifesto.items():
         modo, tipo, oid = arvore.get(nome.encode("ascii"), (b"", b"", b""))
@@ -82,6 +98,13 @@ def ler_arquivos(origem, commit, manifesto, env):
         if hashlib.sha256(conteudo).hexdigest() != digest:
             raise ExportacaoRecusada(f"SHA-256 não confere: {nome}. Revise os bytes do commit antes de exportar.")
         arquivos[nome] = conteudo
+    if "pyproject.toml" in arquivos:
+        projeto = tomllib.loads(arquivos["pyproject.toml"].decode())
+        if projeto.get("project", {}).get("name") == "edital-aberto":
+            faltam = (WEB | TESTES | {"samples/dominios/modalidades.json", "exemplos/sergipe/ordem.json",
+                                      "exemplos/sergipe/pagina_adjudicacao.json"}) - arquivos.keys()
+            if faltam:
+                raise ExportacaoRecusada(f"Recurso obrigatório ausente: {min(faltam)}")
     return arquivos
 
 

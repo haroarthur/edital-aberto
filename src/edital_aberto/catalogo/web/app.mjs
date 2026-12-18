@@ -1,3 +1,4 @@
+import {oferecer} from "./historico.mjs";
 import {abrir, arquivoAtualOficial, aviso, filtrar, fonteOficial, pagina, particao, periodos, ponteiro, ponteiroURL} from "./dados.mjs";
 
 const $ = id => document.getElementById(id);
@@ -60,6 +61,8 @@ function limparAviso() {
   selecao++;
   limparTexto();
   $("aviso").hidden = true;
+  $("contexto-aviso").replaceChildren();
+  $("historico").replaceChildren();
   $("revisoes").replaceChildren();
   $("documentos").replaceChildren();
 }
@@ -137,7 +140,7 @@ function limparBusca(status) {
 
 function trocarPartes(refs) {
   $("label-parte").hidden = refs.length < 2;
-  opcoes("parte", "Escolha o arquivo", refs.map((r, i) => [String(i + 1), `${i + 1} de ${refs.length} · ${tamanho(r.bytes)}`]));
+  opcoes("parte", "Escolha o arquivo", refs.map((r, i) => [String(i + 1), `${r.recorte || `${i + 1} de ${refs.length}`} · ${tamanho(r.bytes)}`]));
   if (refs.length === 1) $("parte").value = "1";
 }
 
@@ -213,7 +216,7 @@ function render() {
     botao.setAttribute("aria-label", `Ver histórico de ${l.id}`);
     botao.addEventListener("click", () => mostrarAviso(l));
     item.append(elemento("p", l.id, "identificador"), elemento("h3", l.objeto || "Objeto não informado"),
-      elemento("p", resumoLinha(l)), elemento("p", `${situacoes[l.elegibilidade] ?? "Consulte a situação no PNCP"} · ${l.listada ? "Vista na lista de propostas" : "Fora da última lista comparável"}${l.detalhes_pendentes ? " · Detalhes pendentes" : ""}`, "rotulo"), botao);
+      elemento("p", resumoLinha(l)), elemento("p", `${situacoes[l.elegibilidade] ?? "Consulte a situação no PNCP"} · ${l.listada === null ? "Referência da amostra" : l.listada ? "Vista na lista de propostas" : "Fora da última lista comparável"}${l.detalhes_pendentes ? " · Detalhes pendentes" : ""}`, "rotulo"), botao);
     return item;
   }));
   $("mais").hidden = achadas.length <= mostrar;
@@ -235,6 +238,17 @@ async function mostrarAviso(linha) {
   try {
     const d = await aviso(edicao.p, linha);
     if (vez !== selecao) return;
+    if (d.contexto) {
+      const lacunas = Object.values(d.contexto.lacunas).flat();
+      const escopo = lacunas.join(" ") || (d.contexto.cobertura ? "Consulte o recorte da edição." : "Cobertura não confirmada.");
+      $("contexto-aviso").append(elemento("p", `Edição ${d.contexto.ate.slice(0, 12)} · Última observação: ${d.observado_em}`, "rotulo"),
+        elemento("p", escopo, "rotulo"));
+      oferecer($("historico"), edicao.p, d, mensagem);
+    }
+    if (!d.revisoes.length) {
+      $("status-aviso").textContent = "Sem revisão de detalhe da compra nesta edição.";
+      return;
+    }
     $("status-aviso").textContent = d.paginas.length ? "Escolha uma revisão e abra uma página disponível." : "Não há páginas extraídas disponíveis.";
     const lista = elemento("select");
     const label = elemento("label", "Revisão do aviso");
@@ -244,6 +258,11 @@ async function mostrarAviso(linha) {
     $("revisoes").append(label);
     function revisar() {
       limparTexto();
+      if (d.contexto) {
+        const revisao = d.revisoes.find(r => r.id === lista.value);
+        $("resumo-aviso").replaceChildren(elemento("p", revisao.objeto || "Objeto não informado"),
+          elemento("p", resumoLinha(revisao)));
+      }
       const itens = d.paginas.filter(p => p.revisao_compra === lista.value);
       const ul = elemento("ul", null, "documentos");
       for (const p of itens) {
@@ -257,7 +276,7 @@ async function mostrarAviso(linha) {
         }
         ul.append(li);
       }
-      if (lista.value === linha.revisao) for (const p of d.pendentes) ul.append(elemento("li", `Documento ${p.documento} · Extração pendente · Revisão ${p.revisao_documento}`));
+      if (lista.value === linha.revisao) for (const p of d.pendentes) ul.append(elemento("li", `Documento ${p.documento}${p.dono ? ` · ${p.dono}` : ""} · Extração pendente · Revisão ${p.revisao_documento}`));
       $("documentos").replaceChildren(ul.children.length ? ul : elemento("p", "Nenhuma página registrada para esta revisão."));
     }
     lista.addEventListener("change", revisar);

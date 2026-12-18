@@ -23,7 +23,7 @@ O diretório pai deve existir e estar fora de um repositório Git. Use um diret�
 
 ## Conferir antes do primeiro envio
 
-A PNR-14 é responsável por conferir a edição integrada e pelo primeiro envio autorizado. Use o `main` que reúne a edição de código e o histórico revisado da PNR-25. Esta lista não autoriza publicação nem coleta. A PNR-25 valida a fidelidade dos registros, versões e manifestos de dados; a PNR-10 e a PNR-26 validam a preparação de documentos separadamente.
+A aprovação local do código não autoriza um envio. Após a integração, fixe novamente o commit, o inventário e o destino. Exija uma decisão específica para esses bytes e esse destino. Uma mudança em qualquer um deles exige nova conferência e nova decisão. O exportador permanece fora da distribuição. Ele permite apenas os caminhos revisados da interface e dos testes e compara a seleção com o inventário do commit.
 
 1. Revise de novo a lista para o commit integrado. Exporte para um destino novo. No destino, compare `git ls-tree -r --name-only HEAD` com os caminhos da lista. Confira os hashes da árvore com o mesmo comando usado na revisão, agora com `HEAD` no destino. Nenhum original, cache, segredo ou workflow deve estar na árvore.
 2. No destino, execute:
@@ -38,7 +38,7 @@ A PNR-14 é responsável por conferir a edição integrada e pelo primeiro envio
    ```
 
    Confira que só existe `refs/heads/main`, a linha do commit não tem pai, não há remoto e o `fsck` termina sem erros nem objetos soltos. As duas listas de objetos devem ser idênticas e `.git/objects/info/alternates` deve estar ausente. Compare também os blobs do destino com os IDs de anexos de pesquisa da origem, incluindo os removidos da árvore atual. Para listar os IDs antigos e novos de `samples/documentos/`, use `git log --format= --raw --no-abbrev --no-renames "$commit" -- samples/documentos/` na origem. Nenhum blob de PDF, planilha ou arquivo compactado desse histórico deve aparecer no destino.
-3. Faça `git clone --no-local ../edital-aberto-local ../edital-aberto-teste`, sem configurar remoto de publicação. Instale as dependências em ambiente separado. Com a rede bloqueada, execute `python coletor/coleta.py --help` e todos os testes da edição na cópia. Confira a gravação do objeto, dos nomes de fornecedores e dos registros completos usados no caso Boquim, e o teste de aditivos. Para os módulos que entrarem depois, confira também os testes e o manifesto da PNR-25, sem coletar nem enviar dados nesta verificação.
+3. Faça `git clone --no-local ../edital-aberto-local ../edital-aberto-teste`. Remova o remoto local da cópia. Bloqueie o tráfego externo. Construa a distribuição com `python -m pip wheel --no-deps .`, instale o arquivo `.whl` em ambiente separado e execute o exemplo fora da árvore. Confira os testes Python e Node na cópia, a restauração, o download, a verificação de fontes e o navegador em duas larguras. Não use instalação editável.
 4. Em uma cópia de teste da origem, comite uma alteração em um arquivo listado e repita a exportação com a lista anterior e o novo commit. O comando deve recusar a exportação e não criar o destino. Guarde o commit revisado, a lista usada e os resultados das verificações. Se uma condição falhar, não envie.
 
 O repositório de pesquisa mantém seu histórico e seu bloqueio de push. Um futuro envio só pode partir da raiz independente verificada e com autorização própria. Depois do primeiro envio, mantenha a história pública existente em vez de criar outra raiz a cada edição.

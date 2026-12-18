@@ -14,9 +14,9 @@ Os exemplos abaixo consultam o PNCP e escrevem arquivos locais. Execute-os apena
 
 ```sh
 # Carga inicial pela data de publicação.
-python coletor/coleta.py --saida dados --estado dados/estado.json --uf SE --rota publicacao --de 20260916 --ate 20261215
+edital-aberto mensal --saida dados --estado dados/estado.json --uf SE --rota publicacao --de 20260916 --ate 20261215
 # Consulta por atualização, retomando de estado.json.
-python coletor/coleta.py --saida dados --estado dados/estado.json --uf SE
+edital-aberto mensal --saida dados --estado dados/estado.json --uf SE
 ```
 
 Sem `--de`, retoma de `proxima_data` em `estado.json`; sem `--ate`, vai até ontem no horário de Brasília.
@@ -25,9 +25,8 @@ vez por dia (`--sem-abertas` desliga). Só essa listagem decide `aberta`: a que 
 
 ## Quando o PNCP cai
 
-O PNCP às vezes responde 5xx por minutos sem aviso. `scripts/pncp.py` repete 429, 5xx e falhas de rede
-por cerca de 6 minutos, respeitando `Retry-After`, e registra corpo e cabeçalhos das respostas de erro em
-`data/requests.jsonl`. Se uma unidade (uma janela de 7 dias de uma modalidade) ainda falha, o coletor faz
+O PNCP às vezes responde 5xx por minutos sem aviso. `edital_aberto.coleta.pncp` repete 429, 5xx e falhas de rede
+por cerca de 6 minutos, respeitando `Retry-After`,. Se uma unidade (uma janela de 7 dias de uma modalidade) ainda falha, o coletor faz
 uma chamada de teste em cada API:
 
 - API fora do ar: a rodada para com tudo que já foi coletado gravado, e a próxima execução retoma de

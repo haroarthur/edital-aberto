@@ -1,19 +1,19 @@
 # Histórico observado e edições Parquet
 
-O histórico começa com a primeira varredura de propostas autorizada. Uma compra admitida continua no acervo quando sai da lista. A presença na lista, a situação da compra e a janela de propostas são fatos distintos. A elegibilidade é uma leitura derivada da situação e das datas do PNCP, não uma confirmação de que o órgão ainda aceita propostas.
+Na operação normal, o histórico começa com a primeira varredura de propostas autorizada. Uma compra admitida continua no acervo quando sai da lista. A presença na lista, a situação da compra e a janela de propostas são fatos distintos. A elegibilidade é uma leitura derivada da situação e das datas do PNCP, não uma confirmação de que o órgão ainda aceita propostas.
 
-`coletor.edicoes` recebe respostas já salvas ou normalizadas pelo coletor. Não chama a rede, abre anexos, extrai texto, cria índices nem envia arquivos. A coleta nacional deve integrar este contrato em vez de publicar os arquivos mensais ou o estado do coletor anterior.
+`edital_aberto.edicoes` recebe respostas já salvas ou normalizadas pelo coletor. Não chama a rede, abre anexos, extrai texto, cria índices nem envia arquivos. A coleta nacional deve integrar este contrato em vez de publicar os arquivos mensais ou o estado do coletor anterior.
 
 ## Experimentar sem rede
 
-Da raiz do projeto, com as dependências de `coletor/requirements.txt` instaladas:
+Da raiz do projeto, com `edital-aberto` instalado:
 
 ```sh
 loja=$(mktemp -d)
 python - "$loja/boquim.json" <<'PY'
 import sys
 from pathlib import Path
-from coletor.historico import json_canonico, ler_json
+from edital_aberto.historico import json_canonico, ler_json
 
 origem = Path("samples/entidades/11270608000152-2026-7/contratacao.json")
 compra = ler_json(origem.read_bytes())["data"]
@@ -30,12 +30,12 @@ lote = dict(id=nome, etapa="listas", anterior=None, cursor_anterior=None, cursor
 ])
 Path(sys.argv[1]).write_text(json_canonico(lote), encoding="utf-8")
 PY
-python -m coletor.edicoes "$loja/dados" aplicar "$loja/boquim.json"
-python -m coletor.edicoes "$loja/dados" inspecionar catalogo --grupo '11270608000152-1-000007/2026'
-python -m coletor.edicoes "$loja/dados" verificar
-python -m coletor.edicoes "$loja/dados" exportar "$loja/copia"
-python -m coletor.edicoes "$loja/copia" restaurar "$loja/runner-vazio"
-python -m coletor.edicoes "$loja/runner-vazio" recibo
+python -m edital_aberto.edicoes "$loja/dados" aplicar "$loja/boquim.json"
+python -m edital_aberto.edicoes "$loja/dados" inspecionar catalogo --grupo '11270608000152-1-000007/2026'
+python -m edital_aberto.edicoes "$loja/dados" verificar
+python -m edital_aberto.edicoes "$loja/dados" exportar "$loja/copia"
+python -m edital_aberto.edicoes "$loja/copia" restaurar "$loja/runner-vazio"
+python -m edital_aberto.edicoes "$loja/runner-vazio" recibo
 rm -rf "$loja"
 ```
 
@@ -55,7 +55,7 @@ Cada lote tem um `id` estável e próprio. Envie `anterior` com o SHA-256 da edi
 
 ### Descoberta e reconciliação
 
-1. Informe `varredura`, `corte`, `data_final` (ISO `AAAA-MM-DD`) e todas as `modalidades` do recorte. Para a primeira comparação nacional, informe também as 27 `ufs`, inclusive `DF`. Para uma varredura só nacional, omita `ufs`. Avance o horizonte com `coletor.lotes.horizonte_propostas`; o formato da função é o da API (`AAAAMMDD`). Na primeira varredura autorizada, confirme se a API aceita o horizonte e se ele cobre credenciamentos longos.
+1. Informe `varredura`, `corte`, `data_final` (ISO `AAAA-MM-DD`) e todas as `modalidades` do recorte. Para a primeira comparação nacional, informe também as 27 `ufs`, inclusive `DF`. Para uma varredura só nacional, omita `ufs`. Avance o horizonte com `edital_aberto.coleta.limites.horizonte_propostas`; o formato da função é o da API (`AAAAMMDD`). Na primeira varredura autorizada, confirme se a API aceita o horizonte e se ele cobre credenciamentos longos.
 2. Cada `pagina` inclui a área `uf` (`BR` ou a UF), a `modalidade`, o mesmo `data_final`, a `fonte`, `status_http`, `pagina` de base 1, `tamanho`, `paginas`, `total` e a lista `dados` sem projeção. O `observado_em` da página pode ser anterior ao do lote, desde que não anteceda o corte. Converta só respostas de sucesso; não converta 404, falha ou corpo inesperado em vazio.
 3. O gravador exige páginas em sequência, contagens e tamanho estáveis, ausência de duplicatas e igualdade no replay de uma página. Pode gravar páginas de uma mesma partição em lotes diferentes. Só a partição completa admite os IDs; a compra entra com detalhes pendentes antes de qualquer dependência de texto ou índice.
 4. `concluir` exige todas as partições. Use `vazias_confirmadas: [["BR", 6]]` só depois de verificar um vazio inesperado. A comparação preserva a união. Diferenças, IDs ambíguos e UFs não comparadas aparecem como lacunas e impedem inferir ausências. Uma varredura só nacional não dá baixa a uma compra vista apenas nas UFs na última varredura em que apareceu. Use `abandonar` com `motivo` para um recorte instável e repita em outra varredura. Ausência não apaga a compra nem prova revogação.
@@ -71,7 +71,7 @@ Relacione `corte` a um mesmo recorte operacional de curto intervalo, não à pro
 - `conjunto` é uma lista **inteira e verificada** de filhos de um `tipo`, `aviso` e `dono` na etapa `detalhes`. Forneça `total`, `dados` e `fonte`. Uma consulta avulsa usa `observar` e não permite concluir exclusões. A retirada explícita usa `retirar` com `id_entidade` e `prova`, por exemplo o evento de exclusão. Não marque `detalhado` até terminar o trabalho daquele `gatilho_detalhes`; uma chegada posterior pode mudar a pendência.
 - Registros originais ficam em `conteudos`, não na projeção tipada. Ausente, nulo, vazio e zero continuam distintos, e o JSON de origem mantém campos desconhecidos e valores numéricos decimais. Não entregue o envelope HTTP, o erro ou os cabeçalhos como se fossem campos da entidade. O código não filtra nomes ou demais campos do PNCP.
 - Cada mudança tem `geracao`, `ordem`, `aviso`, `chave`, `observado_em`, `instante_pncp`, `fonte`, `anterior` e hash quando aplicável. A sequência A→B→A tem três mudanças e dois conteúdos. Se o adaptador passar `sobreposicao: true` para uma leitura de detalhe, o gravador distingue uma ocorrência cujo instante de fonte é estritamente anterior à versão corrente. Uma leitura direta sem essa indicação pode confirmar um retorno ao valor anterior.
-- Texto recebe `aviso`, `revisao_compra`, `revisao_documento` e `dados` com `estado`, `parte` (vazia no PDF sem contêiner) e `localizador`. Uma página disponível também exige `sha256_original` e `fonte_original` da revisão. Se os bytes mudarem, grave nova revisão de `documento`, passando o novo `sha256_original` à operação `observar`. Nenhum original entra na edição. Um erro posterior não substitui `ultima_leitura`; o leitor deve olhar o `estado` antes de apresentar o trecho. Uma retirada mantém a citação histórica na revisão exata, sem reatribuir o original. A etapa de preparação decide quando um arquivo de licitante fica apenas como registro; `coletor.edicoes` não processa seus bytes.
+- Texto recebe `aviso`, `revisao_compra`, `revisao_documento` e `dados` com `estado`, `parte` (vazia no PDF sem contêiner) e `localizador`. Uma página disponível também exige `sha256_original` e `fonte_original` da revisão. Se os bytes mudarem, grave nova revisão de `documento`, passando o novo `sha256_original` à operação `observar`. Nenhum original entra na edição. Um erro posterior não substitui `ultima_leitura`; o leitor deve olhar o `estado` antes de apresentar o trecho. Uma retirada mantém a citação histórica na revisão exata, sem reatribuir o original. A etapa de preparação decide quando um arquivo de licitante fica apenas como registro; `edital_aberto.edicoes` não processa seus bytes.
 
 ## Publicação, consumo e recuperação
 

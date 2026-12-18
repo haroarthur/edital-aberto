@@ -1,23 +1,52 @@
 # Edital Aberto
 
-O coletor lê metadados do Portal Nacional de Contratações Públicas (PNCP) e os grava em Parquet. Esta edição de código inclui o coletor, seu cliente da API e os testes. Não inclui um catálogo, uma edição de dados de produção, um leitor de anexos ou automação de coleta e publicação.
+Confira o que mudou em uma contratação do Portal Nacional de Contratações Públicas (PNCP), de onde veio cada valor e quais dados ainda faltam. O catálogo e a linha de comando usam o mesmo dossiê. Esta versão funciona localmente. Não opera uma coleta nacional nem publica arquivos.
 
-## Conferir sem coletar
+## Primeira consulta sem rede
 
-Use Python 3.13 ou posterior em macOS ou Linux. A instalação das dependências pode precisar de internet. Depois de instalar, os dois últimos comandos funcionam sem rede, sem conta e sem credenciais:
+Na raiz da distribuição, use Python 3.13 ou posterior em macOS ou Linux. A instalação pode precisar de acesso ao repositório de pacotes. O exemplo usa apenas respostas salvas e um trecho de página já identificado. Não requer conta, chaves nem uma chamada ao PNCP.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r coletor/requirements.txt
-python coletor/coleta.py --help
-python -m pytest
+python -m pip install .
+edital-aberto exemplo exemplos/sergipe saida
+python -m http.server 8000 --bind 127.0.0.1 --directory saida/site
 ```
 
-O primeiro comando de verificação mostra as opções do coletor. Os testes usam respostas reais guardadas em `samples/`, incluindo a contratação de Boquim e um contrato com aditivos. Eles gravam Parquet em diretórios temporários, sem chamar o PNCP.
+Com a distribuição instalada, `edital-aberto exemplo saida` também funciona fora da árvore de código. O comando mostra os hashes `de` e `ate` das duas edições do replay. A data de observação indica a ordem do ensaio, não a data de captura ou de publicação no PNCP.
 
-- [Visão do projeto](VISION.md)
-- [Como o coletor funciona](coletor/README.md)
-- [Licença MIT do código original](LICENSE)
-- [Avisos de dependências](DEPENDENCIAS.md)
-- [Fonte e termos dos dados do PNCP](DADOS.md)
+1. Abra <http://127.0.0.1:8000>. Escolha `SE`, `09/2026` e o arquivo `Medicamentos`. Busque `Boquim` e abra o histórico de `11270608000152-1-000007/2026`.
+2. Em **O que mudou**, confira os contratos 13 e 14. A compra não mudou. Use **Ver fonte** para conferir o registro e a revisão. Compare o total homologado de R$ 135,10 com R$ 110,00 nos três resultados disponíveis. **O que falta** explica por que não se pode atribuir o saldo ao item 8026034.
+3. Baixe a comparação JSON. Em `Obras e engenharia`, limpe os filtros e procure `4/2026`: há três avisos nesse arquivo e apenas um em Pinhão. Naquele mesmo mês, a compra de Boquim também tem número 04, mas em outro arquivo. Use o ID completo para identificar uma compra.
+4. No arquivo de obras, busque `8/2026` para ler a página 1 do documento 26 de Aracaju. Procure `Cumbe` para conferir retificações sem valores. Para Pedrinhas, escolha `UF não informada`, `11/2026` e o ID `13098736000196-1-000136/2025`. A amostra só traz o ID e a data de publicação da compra. O contrato identifica o município. Os sete termos produzem um cálculo, não uma atualização do valor publicado.
+
+Encerre o servidor com `Ctrl+C`. Um link para a fonte oficial leva ao PNCP e requer rede. Para repetir a comparação sem abrir a fonte, copie os dois hashes indicados pelo exemplo para `DE` e `ATE`:
+
+```sh
+aviso='11270608000152-1-000007/2026'
+edital-aberto dossie saida/acervo "$aviso" "$ATE" > dossie.json
+edital-aberto comparar saida/acervo "$aviso" "$DE" "$ATE" > comparacao.json
+edital-aberto edicoes saida/acervo exportar copia
+edital-aberto edicoes copia restaurar restaurada
+edital-aberto verificar restaurada comparacao.json
+```
+
+Use o arquivo baixado no lugar de `comparacao.json` para conferir a saída do navegador. O verificador refaz a comparação a partir do Parquet e recusa alterações. O SHA-256 detecta mudanças nos bytes. Não autentica a fonte nem assegura que todas as mudanças foram observadas.
+
+## Contribuir
+
+Na raiz, com o ambiente ativo e Node.js 22 ou posterior:
+
+```sh
+python -m pip install '.[testes]'
+python -m pytest
+raiz=$(mktemp -d)
+python tests/test_catalogo.py "$raiz/replay"
+CATALOGO_REPLAY="$raiz/replay" node --test tests/catalogo.test.mjs
+rm -rf "$raiz"
+```
+
+- [Visão](VISION.md) e [arquitetura e contrato do dossiê](docs/arquitetura.md)
+- [Histórico e recuperação](docs/historico.md), [catálogo estático](docs/catalogo.md) e [compatibilidade mensal](docs/mensal.md)
+- [Licença MIT do código](LICENSE), [dependências](DEPENDENCIAS.md) e [termos e origem dos dados](DADOS.md)

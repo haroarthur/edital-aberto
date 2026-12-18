@@ -4,7 +4,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from esquema import TABELAS
+from .esquema import TABELAS
 
 
 class Armazem:

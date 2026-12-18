@@ -1,4 +1,4 @@
-"""Histórico de PNR-19, fidelidade de PNR-31, cobertura de PNR-18 e sinais revisados em PNR-34."""
+"""Contrato de edições: fidelidade, cobertura, sinais e recuperação."""
 import shutil
 import subprocess
 import sys
@@ -8,10 +8,10 @@ from pathlib import Path
 import pyarrow.parquet as pq
 import pytest
 
+from edital_aberto.edicoes import Edicoes
+from edital_aberto.historico import UFS, HistoricoInvalido, json_canonico, ler_json
+
 RAIZ = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ))
-from coletor.edicoes import Edicoes  # noqa: E402
-from coletor.historico import UFS, HistoricoInvalido, json_canonico, ler_json  # noqa: E402
 
 BOQUIM = "11270608000152-1-000007/2026"
 FONTE_LISTA = "https://pncp.gov.br/api/consulta/v1/contratacoes/proposta"
@@ -388,7 +388,7 @@ def test_citacao_de_pagina_permanece_no_documento_e_na_compra_originais(tmp_path
     real = ler("samples/recorte/SE-obras-engenharia/detalhes_amostra.json")[2]
     compra, id_ = real["contratacao"], real["numeroControlePNCP"]
     doc = next(d for d in real["arquivos"] if d["sequencialDocumento"] == 26)
-    leitura = ler("tests/fixtures/pagina_adjudicacao.json")
+    leitura = ler("exemplos/sergipe/pagina_adjudicacao.json")
     r = Rodada(tmp_path)
     r.descobrir(compra)
     r.gravar("metadados", "detalhes", observar("compra", compra), observar("documento", doc, aviso=id_))
@@ -474,7 +474,7 @@ def test_edicao_resiste_a_interrupcao_repeticao_recuo_e_espelho_corrompido(tmp_p
 
 def test_cli_restaura_e_continua_sem_cache_de_runner(tmp_path):
     def cli(raiz, *args):
-        return subprocess.run([sys.executable, "-m", "coletor.edicoes", str(raiz), *map(str, args)], cwd=RAIZ,
+        return subprocess.run([sys.executable, "-m", "edital_aberto.edicoes", str(raiz), *map(str, args)], cwd=RAIZ,
                               capture_output=True, text=True, check=True).stdout
 
     compra = boquim("contratacao")

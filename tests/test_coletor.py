@@ -1,16 +1,15 @@
-"""Contratos de coleta e persistência com respostas reais do PNCP em samples/."""
+"""Compatibilidade do coletor mensal com as respostas reais do PNCP."""
 import copy
 import json
-import sys
 from pathlib import Path
 
 import pyarrow.parquet as pq
 
+from edital_aberto.coleta import rotas
+from edital_aberto.mensal import coleta, esquema
+from edital_aberto.mensal.armazem import Armazem
+
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(RAIZ / "coletor"), str(RAIZ / "scripts")]
-import coleta  # noqa: E402
-import esquema  # noqa: E402
-from armazem import Armazem  # noqa: E402
 
 ENT = RAIZ / "samples/entidades/11270608000152-2026-7"
 AGORA = "2026-12-16T12:00:00Z"
@@ -77,8 +76,8 @@ def test_resultados_vem_numa_chamada_sem_paginacao(monkeypatch):
         chamadas.append(params)
         return 200, resposta_real
 
-    monkeypatch.setattr(coleta.pncp, "get_json", api)
-    assert coleta.get_lista(f"{coleta.P}/orgaos/11270608000152/compras/2026/7/itens/8026031/resultados") == resposta_real
+    monkeypatch.setattr(rotas.pncp, "get_json", api)
+    assert rotas.get_lista(f"{rotas.P}/orgaos/11270608000152/compras/2026/7/itens/8026031/resultados") == resposta_real
     assert chamadas == [None]
 
 

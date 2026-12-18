@@ -1,13 +1,11 @@
-"""Limites de coleta definidos na PNR-18 e nos planos PNR-19 e PNR-31."""
+"""Limites da execução local de coleta."""
 import datetime as dt
 import subprocess
 import sys
-from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from coletor.lotes import FimDoLote, Orcamento, executar_lote, horizonte_propostas  # noqa: E402
+from edital_aberto.coleta.limites import FimDoLote, Orcamento, executar_lote, horizonte_propostas
 
 
 def test_horizonte_avanca_sem_o_ano_fixo_do_coletor_anterior():

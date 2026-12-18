@@ -1,10 +1,10 @@
-// PNR-19 browser-catalog: filtros locais e falhas no consumo da edição Parquet preparada no replay.
+// Contrato do catálogo: filtros locais e leitura de uma edição mesmo durante falhas.
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {test} from "node:test";
 import {join} from "node:path";
-import {abrir, arquivoAtualOficial, aviso, filtrar, pagina, particao, periodos, ponteiro} from "../catalogo/dados.mjs";
+import {abrir, arquivoAtualOficial, aviso, filtrar, pagina, particao, periodos, ponteiro} from "../src/edital_aberto/catalogo/web/dados.mjs";
 
 const raiz = process.env.CATALOGO_REPLAY;
 assert(raiz, "gere o replay com python tests/test_catalogo.py e defina CATALOGO_REPLAY");
@@ -51,7 +51,7 @@ async function edicao(t) {
   const porMes = await periodos(p, refUF, "SE");
   const [ref] = porMes["2026-09"];
   const linhas = await particao(p, ref, "SE", "2026-09");
-  const falhar = (m, arquivo) => { modo = m; alvo = arquivo && `/dados/${arquivo.sha256}.json`; };
+  const falhar = (m, arquivo) => { modo = m; alvo = arquivo && `/${m === "revogar" ? "textos" : "dados"}/${arquivo.sha256}.json`; };
   return {p, url, linhas, refUF, ref, acessos, falhar};
 }
 
@@ -94,4 +94,17 @@ test("confere a edição de novo se a retirada chega durante a leitura", async t
   const [retirada] = (await aviso(novo, linhasNovas.find(l => l.id === ARACAJU))).paginas;
   assert.equal(retirada.estado, "retirada");
   assert.equal(retirada.arquivo, undefined);
+});
+
+test("uma referência verificada não autoriza outro aviso nem outra raiz", async t => {
+  const {p, url, linhas, falhar} = await edicao(t);
+  const linha = linhas.find(l => l.id === ARACAJU);
+  const [registro] = (await aviso(p, linha)).paginas;
+  await assert.rejects(() => aviso(p, {...linha, id: PINHAO}), {tipo: "invalido"});
+  await assert.rejects(() => pagina(p, url, PINHAO, registro), {tipo: "invalido"});
+  falhar("revogar", registro.arquivo);
+  await assert.rejects(() => pagina(p, url, ARACAJU, registro), {tipo: "mudou"});
+  const novo = await ponteiro(url);
+  await abrir(novo);
+  await assert.rejects(() => aviso(novo, linha), {tipo: "invalido"});
 });

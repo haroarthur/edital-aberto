@@ -74,3 +74,21 @@ footer { color: var(--suave); padding: .35rem 0 2rem; font-size: .875rem; }
   .campos, .leitor, .pagina dl { grid-template-columns: minmax(0, 1fr); }
   .pagina dd { margin-bottom: .35rem; }
 }
+#historico:not(:empty) { margin: 1rem 0; }
+#historico > button { color: white; background: var(--marca); }
+.comparacao { margin-top: 1rem; overflow-wrap: anywhere; }
+.comparacao h3 { font-size: 1.15rem; }
+.comparacao summary { padding-block: .35rem; }
+.grupo { border-block-start: 1px solid var(--linha); padding-block: .5rem; }
+.grupo article { padding: .8rem 1rem; border-radius: .6rem; background: var(--fundo); }
+.grupo article + article { margin-top: .5rem; }
+.valores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .75rem; }
+.valores section, .faltas { padding: 1rem; border-radius: .75rem; background: var(--menta); margin-top: .75rem; min-width: 0; }
+.valores .linha { margin-top: .7rem; }
+.faltas { background: var(--aviso); color: var(--alerta); }
+.fonte { font-size: .9rem; }
+.fonte dl { padding: .85rem; background: var(--papel); border-radius: .5rem; }
+.fonte dt { font-weight: 640; }
+.fonte dd { margin: 0 0 .45rem; font: .875rem/1.5 ui-monospace, monospace; }
+.fonte pre { max-height: 24rem; overflow: auto; }
+.documentos li { overflow-wrap: anywhere; }

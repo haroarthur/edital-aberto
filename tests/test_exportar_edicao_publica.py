@@ -1,4 +1,4 @@
-"""O exportador da PNR-31 só leva bytes revisados para uma nova raiz Git."""
+"""O exportador local só leva bytes revisados para uma nova raiz Git."""
 
 import hashlib
 import os
@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
+from scripts.exportar_edicao_publica import ler_manifesto
+
 RAIZ = Path(__file__).resolve().parents[1]
 SCRIPTS = RAIZ / "scripts"
-sys.path.insert(0, str(SCRIPTS))
-from exportar_edicao_publica import ler_manifesto  # noqa: E402
 
 EXPORTADOR = SCRIPTS / "exportar_edicao_publica.py"
 WORKFLOW = ".github/workflows/coleta-diaria.yml"
@@ -64,11 +64,8 @@ def exportar(edicao, *, env=None):
                           capture_output=True, text=True, env=env)
 
 
-def test_manifesto_da_edicao_aceita_o_guia_de_dados(tmp_path):
-    manifesto = tmp_path / "revisado.sha256"
-    manifesto.write_bytes(git(RAIZ, "show", "HEAD:edicao-publica.sha256"))
-
-    assert "DADOS.md" in ler_manifesto(manifesto)
+def test_manifesto_da_edicao_aceita_o_guia_de_dados():
+    assert "DADOS.md" in ler_manifesto(RAIZ / "edicao-publica.sha256")
 
 
 def test_exporta_somente_bytes_revisados_em_raiz_independente(edicao):
@@ -135,4 +132,20 @@ def test_recusa_workflow_mesmo_se_incluido_no_manifesto(edicao):
 
     assert r.returncode != 0
     assert "Caminho não permitido" in r.stderr and WORKFLOW in r.stderr
+    assert not destino.exists()
+
+
+def test_recusa_arvore_web_fora_da_lista_e_omissao_de_recurso(edicao):
+    """A raiz independente exige a seleção exata de recursos e testes revisados."""
+    origem, _, lista, destino = edicao
+    for nome in ("tests/outro.mjs", "src/edital_aberto/catalogo/web/outro.mjs", "scripts/pncp.py"):
+        lista.write_text(linha(nome, GUIA_REVISADO))
+        with pytest.raises(ValueError, match="Caminho não permitido"):
+            ler_manifesto(lista)
+    projeto = (RAIZ / "pyproject.toml").read_bytes()
+    (origem / "pyproject.toml").write_bytes(projeto)
+    lista.write_text(linha("pyproject.toml", projeto))
+    head = commit(origem, "Pacote sem os recursos")
+    resultado = exportar((origem, head, lista, destino))
+    assert resultado.returncode != 0 and "Recurso obrigatório ausente" in resultado.stderr
     assert not destino.exists()

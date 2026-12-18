@@ -1,0 +1,10 @@
+{
+  "referencias": {"id": "referencias-salvas", "observado_em": "2026-12-18T09:00:00-03:00"},
+  "primeira": {"id": "replay-inicial", "observado_em": "2026-12-18T09:01:00-03:00"},
+  "segunda": {"id": "replay-com-vinculos", "observado_em": "2026-12-18T09:02:00-03:00"},
+  "resultados": [8026031, 8026032, 8026033],
+  "atas": [1, 2],
+  "contratos": [13, 14],
+  "aviso_pagina": "13118245000160-1-000029/2026",
+  "documento": 26
+}

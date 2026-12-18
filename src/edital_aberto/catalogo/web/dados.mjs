@@ -67,7 +67,7 @@ export async function ponteiro(url) {
   const consulta = new URL(url);
   consulta.searchParams.set("v", crypto.randomUUID());
   const valor = json(await ler(consulta, 4096));
-  exigir(valor?.schema === 1);
+  exigir([1, 2].includes(valor?.schema));
   if (valor.suspenso === true) throw new Falha("suspenso");
   exigir(Number.isFinite(Date.parse(valor.gerado_em)));
   referencia(valor.manifesto);
@@ -79,22 +79,62 @@ export async function ponteiro(url) {
   return {...valor, base: base.href, chave: `${valor.manifesto.sha256}:${valor.resumo.sha256}:${base.href}`};
 }
 
-export async function arquivo(p, ref) {
+async function bytesVerificados(p, ref, pasta = "dados") {
   referencia(ref);
-  const bytes = await ler(new URL(`dados/${ref.sha256}.json`, p.base), ref.bytes);
+  const bytes = await ler(new URL(`${pasta}/${ref.sha256}.json`, p.base), ref.bytes);
   const sha = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   exigir(bytes.length === ref.bytes && Array.from(sha, b => b.toString(16).padStart(2, "0")).join("") === ref.sha256);
-  return json(bytes);
+  return bytes;
+}
+
+async function textoObjeto(p, ref) {
+  const bytes = await bytesVerificados(p, ref);
+  if (!ref.fragmentado) return new TextDecoder("utf-8", {fatal: true}).decode(bytes);
+  const indice = json(bytes);
+  exigir(indice?.schema === 2 && Array.isArray(indice.partes) && indice.partes.length);
+  const trechos = [];
+  for (const parte of indice.partes) {
+    const trecho = json(await bytesVerificados(p, parte));
+    exigir(typeof trecho === "string");
+    trechos.push(trecho);
+  }
+  return trechos.join("");
+}
+
+export async function arquivo(p, ref) {
+  try { return JSON.parse(await textoObjeto(p, ref)); }
+  catch (e) { throw e instanceof Falha ? e : new Falha("invalido"); }
+}
+
+// Uma referência só vale no ramo em que o leitor a verificou.
+const vinculos = new WeakMap();
+const raizes = new WeakMap();
+function vincular(p, ref, escopo) {
+  vinculos.set(ref, {raiz: p.chave, escopo});
+}
+function conferir(p, ref, escopo) {
+  const origem = vinculos.get(ref);
+  exigir(origem?.raiz === p.chave && origem.escopo === escopo);
 }
 
 export async function abrir(p) {
   const [m, resumo] = await Promise.all([arquivo(p, p.manifesto), arquivo(p, p.resumo)]);
-  exigir(m?.schema === 1 && Number.isInteger(m.geracao) && m.etapas && m.dados && resumo?.schema === 1 &&
+  exigir(m?.schema === 1 && Number.isInteger(m.geracao) && m.etapas && m.dados && resumo?.schema === p.schema &&
     resumo.edicao === p.manifesto.sha256 && resumo.regioes && typeof resumo.regioes === "object" && Number.isInteger(resumo.total));
+  if (p.schema === 2) {
+    const c = resumo.contexto;
+    exigir(c?.schema === 1 && c.ate === p.manifesto.sha256 && (c.de === null || (SHA.test(c.de) && c.de !== c.ate)) &&
+      Array.isArray(resumo.permissoes));
+    for (const ref of resumo.permissoes) {
+      referencia(ref);
+      exigir(ID.test(ref.inicio) && ID.test(ref.fim) && ref.inicio <= ref.fim);
+    }
+    raizes.set(p, resumo);
+  }
   let total = 0;
   for (const [uf, r] of Object.entries(resumo.regioes)) {
     exigir(/^(?:[A-Z]{2}|--)$/.test(uf) && r && Number.isInteger(r.total) && r.total >= 0);
-    if (r.total) referencia(r.periodos);
+    if (r.total) { referencia(r.periodos); vincular(p, r.periodos, uf); }
     else exigir(r.periodos === null);
     total += r.total;
   }
@@ -103,33 +143,58 @@ export async function abrir(p) {
 }
 
 export async function periodos(p, ref, uf) {
+  conferir(p, ref, uf);
   const dado = await arquivo(p, ref);
-  exigir(dado?.edicao === p.manifesto.sha256 && dado.uf === uf && dado.periodos && typeof dado.periodos === "object");
+  exigir((p.schema === 1 ? dado?.edicao === p.manifesto.sha256 : dado?.schema === 2) && dado.uf === uf && dado.periodos && typeof dado.periodos === "object");
   for (const [mes, refs] of Object.entries(dado.periodos)) {
     exigir(/^(?:\d{4}-(?:0[1-9]|1[0-2])|--)$/.test(mes) && Array.isArray(refs) && refs.length > 0);
-    for (const ref of refs) referencia(ref);
+    for (const ref of refs) { referencia(ref); vincular(p, ref, `${uf}/${mes}`); }
   }
   return dado.periodos;
 }
 
 export async function particao(p, ref, uf, mes) {
+  conferir(p, ref, `${uf}/${mes}`);
   const dado = await arquivo(p, ref);
-  exigir(dado?.edicao === p.manifesto.sha256 && Array.isArray(dado.linhas) && dado.linhas.length === ref.linhas &&
+  exigir((p.schema === 1 ? dado?.edicao === p.manifesto.sha256 : dado?.schema === 2 && dado.uf === uf &&
+    dado.mes === mes && dado.recorte === ref.recorte) && Array.isArray(dado.linhas) && dado.linhas.length === ref.linhas &&
     dado.linhas.length <= 500 && dado.linhas.every(l => l && ID.test(l.id) && l.uf === uf &&
       typeof l.publicacao === "string" && (mes === "--" || l.publicacao.startsWith(`${mes}-`))));
   exigir(new Set(dado.linhas.map(l => l.id)).size === dado.linhas.length);
+  for (const l of dado.linhas) if (l.detalhe) vincular(p, l.detalhe, l.id);
   return dado.linhas;
 }
 
 export async function aviso(p, linha) {
+  conferir(p, linha.detalhe, linha.id);
   const d = await arquivo(p, linha.detalhe);
-  exigir(d?.edicao === p.manifesto.sha256 && d.aviso === linha.id && Array.isArray(d.revisoes) &&
+  exigir((p.schema === 1 ? d?.edicao === p.manifesto.sha256 : d?.schema === 2) && d.aviso === linha.id && Array.isArray(d.revisoes) &&
     Array.isArray(d.paginas) && Array.isArray(d.pendentes));
+  if (p.schema === 2) {
+    referencia(d.evidencia);
+    vincular(p, d.evidencia, linha.id);
+    d.contexto = raizes.get(p).contexto;
+    exigir(d.paginas.every(item => item.estado !== "disponivel" && !item.arquivo));
+    if (d.paginas.some(item => item.estado === "retida")) {
+      for (const ref of raizes.get(p).permissoes) {
+        if (linha.id < ref.inicio || linha.id > ref.fim) continue;
+        const lote = await arquivo(p, ref);
+        exigir(lote?.schema === 2 && lote.edicao === p.manifesto.sha256 && lote.linhas?.length === ref.linhas);
+        for (const liberada of lote.linhas.filter(l => l.aviso === linha.id)) {
+          const item = d.paginas.find(i => i.revisao_compra === liberada.revisao_compra &&
+            i.revisao_documento === liberada.revisao_documento && i.leitura === liberada.leitura);
+          exigir(item?.estado === "retida");
+          Object.assign(item, liberada, {estado: "disponivel"});
+        }
+      }
+    }
+  }
   for (const item of d.paginas) {
     exigir(item && SHA.test(item.revisao_documento) && d.revisoes.some(r => r.id === item.revisao_compra) &&
       ["disponivel", "pendente", "ausente", "ilegivel", "substituida", "retirada", "retida"].includes(item.estado));
     if (item.estado === "disponivel") {
       referencia(item.arquivo);
+      vincular(p, item, linha.id);
       exigir(SHA.test(item.leitura) && SHA.test(item.sha256_original) && typeof item.localizador === "string" &&
         typeof item.parte === "string" && typeof item.fonte === "string");
     } else exigir(!item.arquivo);
@@ -138,12 +203,25 @@ export async function aviso(p, linha) {
 }
 
 export async function pagina(p, url, id, registro) {
+  conferir(p, registro, id);
   exigir(registro.estado === "disponivel");
   if ((await ponteiro(url)).chave !== p.chave) throw new Falha("mudou");
-  const d = await arquivo(p, registro.arquivo);
+  const d = p.schema === 1 ? await arquivo(p, registro.arquivo) : json(await bytesVerificados(p, registro.arquivo, "textos"));
+  if (p.schema === 2) exigir(d.revisao_documento === registro.revisao_documento && d.revisao_compra === registro.revisao_compra);
   if ((await ponteiro(url)).chave !== p.chave) throw new Falha("mudou");
   exigir(d?.edicao === p.manifesto.sha256 && d.aviso === id && d.leitura === registro.leitura && typeof d.texto === "string");
   return d.texto;
+}
+
+export async function comparacao(p, detalhe) {
+  conferir(p, detalhe.evidencia, detalhe.aviso);
+  const bruto = await textoObjeto(p, detalhe.evidencia);
+  const dossie = JSON.parse(bruto, (chave, v, ctx) => typeof v === "number" && ctx?.source ? ctx.source : v);
+  exigir(dossie?.aviso === detalhe.aviso && Array.isArray(dossie.registros) && Array.isArray(dossie.mudancas));
+  const contexto = raizes.get(p).contexto;
+  // Preserva os decimais e inteiros do arquivo sem convertê-los em Number no download.
+  const texto = `{"contexto":${JSON.stringify(contexto)},"dossie":${bruto}}\n`;
+  return {contexto, dossie, texto};
 }
 
 const normalizar = v => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
