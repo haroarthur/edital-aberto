@@ -8,10 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from scripts.exportar_edicao_publica import ler_manifesto
-
 RAIZ = Path(__file__).resolve().parents[1]
-EXPORTADOR = RAIZ / "scripts/exportar_edicao_publica.py"
+SCRIPTS = RAIZ / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+from exportar_edicao_publica import ler_manifesto  # noqa: E402
+
+EXPORTADOR = SCRIPTS / "exportar_edicao_publica.py"
 WORKFLOW = ".github/workflows/coleta-diaria.yml"
 AGENDAMENTO = b'name: coleta-diaria\non:\n  schedule:\n    - cron: "17 * * * *"\n'
 GUIA_ANTIGO = "# Coletor de metadados do PNCP\n".encode()
