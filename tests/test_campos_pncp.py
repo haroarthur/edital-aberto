@@ -1,4 +1,4 @@
-"""A edição de código mantém os campos do PNCP usados no caso de Boquim (PNR-31)."""
+"""Requisito da edição de código: preservar os campos de origem do PNCP."""
 
 import json
 

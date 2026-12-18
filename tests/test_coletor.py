@@ -1,4 +1,4 @@
-"""Testes do coletor com respostas reais guardadas em samples/ (intenção: tarefa banco-coleta do PNR-6)."""
+"""Contratos de coleta e persistência com respostas reais do PNCP em samples/."""
 import copy
 import json
 import sys
@@ -89,7 +89,7 @@ def args_rodada(tmp_path, de="20261111"):
 
 
 def test_unidade_que_falha_com_a_api_no_ar_vira_pendente_e_a_proxima_rodada_refaz(tmp_path, monkeypatch):
-    """Pedido da capitã: uma falha isolada não para a carga nem perde trabalho; a unidade é refeita depois."""
+    """Requisito de retomada: se a API está no ar, retomar só as unidades que falharam."""
     falha = {"ativa": True}
     listadas = []
 
@@ -112,7 +112,7 @@ def test_unidade_que_falha_com_a_api_no_ar_vira_pendente_e_a_proxima_rodada_refa
 
 
 def test_pncp_fora_do_ar_para_a_rodada_e_a_proxima_execucao_retoma(tmp_path, monkeypatch):
-    """Pedido da capitã: a queda de 17/12 (503 na API de consulta) não pode parar a carga de vez."""
+    """Regressão de 503 no PNCP: a rodada seguinte retoma da janela interrompida."""
     fora = {"ativa": True}
     listadas = []
 
@@ -187,7 +187,7 @@ def test_atualizacao_de_uma_aberta_nao_a_marca_como_fechada(tmp_path, monkeypatc
 
 
 def test_aberta_sem_mudanca_recoleta_so_historico_e_arquivos_e_nada_e_gravado(tmp_path, monkeypatch):
-    """Plano do PNR-6: /historico e /arquivos das abertas todo dia; segunda rodada grava só o que mudou."""
+    """Requisito do coletor: sem mudança na compra aberta, atualizar apenas histórico e anexos."""
     estado, pedidos, linha = rodada_com_abertas(tmp_path, monkeypatch, {"proposta": {NC: amostra("contratacao")}})
     assert (pedidos, estado["arquivos_gravados"], linha["aberta"]) == ([False], 0, True)
     docs = pq.read_table(tmp_path / "d/documento/2026-09.parquet").to_pylist()
@@ -195,6 +195,6 @@ def test_aberta_sem_mudanca_recoleta_so_historico_e_arquivos_e_nada_e_gravado(tm
 
 
 def test_aberta_que_sai_da_lista_de_proposta_fica_fechada(tmp_path, monkeypatch):
-    """Plano do PNR-6: o índice guarda as contratações abertas; a que encerrou não pode ficar aberta."""
+    """Requisito do coletor: a lista de propostas decide quais compras continuam abertas."""
     estado, pedidos, linha = rodada_com_abertas(tmp_path, monkeypatch, {"proposta": {}})
     assert (pedidos, linha["aberta"], estado["arquivos_gravados"]) == ([], False, 1)

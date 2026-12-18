@@ -11,6 +11,10 @@ import pytest
 RAIZ = Path(__file__).resolve().parents[1]
 EXPORTADOR = RAIZ / "scripts/exportar_edicao_publica.py"
 WORKFLOW = ".github/workflows/coleta-diaria.yml"
+AGENDAMENTO = b'name: coleta-diaria\non:\n  schedule:\n    - cron: "17 * * * *"\n'
+GUIA_ANTIGO = "# Coletor de metadados do PNCP\n".encode()
+GUIA_REVISADO = b"# Edital Aberto\n"
+GUIA_ALTERADO = "# Edital Aberto\n\n## Conferir sem coletar\n".encode()
 
 
 def git(pasta, *args):
@@ -35,19 +39,17 @@ def edicao(tmp_path):
     origem = tmp_path / "pesquisa"
     origem.mkdir()
     git(origem, "init", "--quiet", "--initial-branch=main", "--template=")
-    antigo = (RAIZ / "docs/data-discovery.md").read_bytes()
-    (origem / "README.md").write_bytes(antigo)
+    (origem / "README.md").write_bytes(GUIA_ANTIGO)
     workflow = origem / WORKFLOW
     workflow.parent.mkdir(parents=True)
-    workflow.write_bytes((RAIZ / WORKFLOW).read_bytes())
+    workflow.write_bytes(AGENDAMENTO)
     commit(origem, "Pesquisa e agendamento")
-    revisado = (RAIZ / "README.md").read_bytes()
-    (origem / "README.md").write_bytes(revisado)
+    (origem / "README.md").write_bytes(GUIA_REVISADO)
     head = commit(origem, "Guia da edição de código")
     git(origem, "remote", "add", "origin", "https://example.invalid/edital-aberto")
     git(origem, "remote", "set-url", "--push", "origin", "offline")
     manifesto = tmp_path / "revisado.sha256"
-    manifesto.write_text(linha("README.md", revisado), encoding="ascii")
+    manifesto.write_text(linha("README.md", GUIA_REVISADO), encoding="ascii")
     return origem, head, manifesto, tmp_path / "edicao"
 
 
@@ -58,20 +60,33 @@ def exportar(edicao, *, env=None):
                           capture_output=True, text=True, env=env)
 
 
+def test_manifesto_da_edicao_exporta_o_commit(tmp_path):
+    head = git(RAIZ, "rev-parse", "HEAD").decode().strip()
+    lista = git(RAIZ, "show", f"{head}:edicao-publica.sha256")
+    manifesto = tmp_path / "revisado.sha256"
+    manifesto.write_bytes(lista)
+    destino = tmp_path / "edicao"
+
+    r = exportar((RAIZ, head, manifesto, destino))
+
+    assert r.returncode == 0, r.stderr
+    caminhos = {l.split(b"  ", 1)[1] for l in lista.splitlines()}
+    assert set(git(destino, "ls-tree", "--name-only", "-r", "HEAD").splitlines()) == caminhos
+
+
 def test_exporta_somente_bytes_revisados_em_raiz_independente(edicao):
     origem, head, _, destino = edicao
-    esperado = (origem / "README.md").read_bytes()
-    (origem / "README.md").write_bytes((RAIZ / "coletor/README.md").read_bytes())
+    (origem / "README.md").write_bytes(GUIA_ALTERADO)
     refs = git(origem, "show-ref")
     pushurl = git(origem, "remote", "get-url", "--push", "origin")
-    env = {**os.environ, "GIT_DIR": str(origem / ".git"),
+    env = {**os.environ, "GIT_DIR": str(origem / ".git"), "EMAIL": "pesquisa@example.invalid",
            "GIT_ALTERNATE_OBJECT_DIRECTORIES": str(origem / ".git/objects")}
 
     r = exportar(edicao, env=env)
 
     assert r.returncode == 0, r.stderr
-    assert (destino / "README.md").read_bytes() == esperado
-    assert git(destino, "show", "HEAD:README.md") == esperado
+    assert (destino / "README.md").read_bytes() == GUIA_REVISADO
+    assert git(destino, "show", "HEAD:README.md") == GUIA_REVISADO
     assert git(destino, "ls-tree", "--name-only", "-r", "HEAD") == b"README.md\n"
     assert git(destino, "for-each-ref", "--format=%(refname)") == b"refs/heads/main\n"
     assert len(git(destino, "rev-list", "--parents", "--all").split()) == 1
@@ -79,6 +94,10 @@ def test_exporta_somente_bytes_revisados_em_raiz_independente(edicao):
     objetos = git(destino, "cat-file", "--batch-all-objects", "--batch-check=%(objecttype)")
     assert sorted(objetos.split()) == [b"blob", b"commit", b"tree"]
     assert not (destino / ".git/objects/info/alternates").exists()
+    identidade = b"Edital Aberto <edital-aberto@example.invalid>\n"
+    assert git(destino, "log", "-1", "--format=%an <%ae>%n%cn <%ce>") == identidade * 2
+    for ref in ("HEAD", "refs/heads/main"):
+        assert git(destino, "reflog", "show", "--format=%gn <%ge>", ref) == identidade
     assert git(origem, "show-ref") == refs
     assert git(origem, "remote", "get-url", "--push", "origin") == pushurl
     assert git(origem, "rev-parse", "HEAD").decode().strip() == head
@@ -86,7 +105,7 @@ def test_exporta_somente_bytes_revisados_em_raiz_independente(edicao):
 
 def test_recusa_commit_alterado_sem_revisao_e_nao_cria_destino(edicao):
     origem, _, manifesto, destino = edicao
-    (origem / "README.md").write_bytes((RAIZ / "coletor/README.md").read_bytes())
+    (origem / "README.md").write_bytes(GUIA_ALTERADO)
     alterado = commit(origem, "Mudança não revisada")
 
     r = exportar((origem, alterado, manifesto, destino))
@@ -100,21 +119,20 @@ def test_recusa_destino_existente_sem_sobrescrever(edicao):
     _, _, _, destino = edicao
     destino.mkdir()
     arquivo = destino / "README.md"
-    outra_edicao = (RAIZ / "coletor/README.md").read_bytes()
-    arquivo.write_bytes(outra_edicao)
+    arquivo.write_bytes(GUIA_ANTIGO)
 
     r = exportar(edicao)
 
     assert r.returncode != 0
     assert "O destino já existe" in r.stderr
     assert list(destino.iterdir()) == [arquivo]
-    assert arquivo.read_bytes() == outra_edicao
+    assert arquivo.read_bytes() == GUIA_ANTIGO
 
 
 def test_recusa_workflow_mesmo_se_incluido_no_manifesto(edicao):
-    origem, _, manifesto, destino = edicao
+    _, _, manifesto, destino = edicao
     with manifesto.open("a", encoding="ascii") as f:
-        f.write(linha(WORKFLOW, (origem / WORKFLOW).read_bytes()))
+        f.write(linha(WORKFLOW, AGENDAMENTO))
 
     r = exportar(edicao)
 

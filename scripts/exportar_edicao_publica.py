@@ -17,7 +17,8 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 OID = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 COMPONENTE = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*")
 SUFIXOS = {".json", ".md", ".py", ".toml", ".txt"}
-EXCLUIDOS = {"data", "dados", "cache", "caches", "__pycache__", "credentials", "secrets", "segredos"}
+NOMES_DE_SEGREDOS = {"credentials", "secrets", "segredos"}
+DIRETORIOS_EXCLUIDOS = {"data", "dados", "cache", "caches", "__pycache__"} | NOMES_DE_SEGREDOS
 
 
 def ambiente_git():
@@ -45,9 +46,9 @@ def ler_manifesto(manifesto):
         if nome not in {".gitignore", "LICENSE"} and (
             any(not COMPONENTE.fullmatch(p) or p.endswith(".") for p in partes)
             or caminho.suffix not in SUFIXOS
-            or partes[0].lower() in EXCLUIDOS
+            or any(p.lower() in DIRETORIOS_EXCLUIDOS for p in partes[:-1])
             or nome.lower().startswith("samples/documentos/")
-            or caminho.stem.lower() in EXCLUIDOS
+            or caminho.stem.lower() in NOMES_DE_SEGREDOS
         ):
             raise ExportacaoRecusada(f"Caminho não permitido no manifesto, linha {numero}: {nome!r}.")
         for prefixo in caminho.parents:
@@ -85,6 +86,10 @@ def ler_arquivos(origem, commit, manifesto, env):
 
 
 def criar_raiz(destino, arquivos, env):
+    # A identidade do projeto vale também para as entradas escritas no reflog.
+    identidade = {"GIT_AUTHOR_NAME": "Edital Aberto", "GIT_AUTHOR_EMAIL": "edital-aberto@example.invalid",
+                  "GIT_COMMITTER_NAME": "Edital Aberto", "GIT_COMMITTER_EMAIL": "edital-aberto@example.invalid"}
+    env = {**env, **identidade}
     destino.mkdir()
     try:
         # Template vazio e objetos escritos dos bytes revisados evitam hooks e filtros de checkout.
@@ -99,9 +104,7 @@ def criar_raiz(destino, arquivos, env):
             indice.extend(b"100644 " + oid + b"\t" + nome.encode("ascii") + b"\0")
         git(destino, "update-index", "-z", "--index-info", entrada=indice, env=env)
         arvore = git(destino, "write-tree", env=env).decode().strip()
-        # A raiz pública não deve herdar a identidade Git privada de quem fez a exportação.
-        commit = git(destino, "-c", "user.name=Edital Aberto", "-c", "user.email=edital-aberto@example.invalid",
-                     "commit-tree", arvore, "-m", "Edição pública inicial", env=env).decode().strip()
+        commit = git(destino, "commit-tree", arvore, "-m", "Edição pública inicial", env=env).decode().strip()
         git(destino, "update-ref", "refs/heads/main", commit, env=env)
         return commit
     except BaseException:
