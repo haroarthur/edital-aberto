@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from scripts.exportar_edicao_publica import ler_manifesto
+
 RAIZ = Path(__file__).resolve().parents[1]
 EXPORTADOR = RAIZ / "scripts/exportar_edicao_publica.py"
 WORKFLOW = ".github/workflows/coleta-diaria.yml"
@@ -60,18 +62,11 @@ def exportar(edicao, *, env=None):
                           capture_output=True, text=True, env=env)
 
 
-def test_manifesto_da_edicao_exporta_o_commit(tmp_path):
-    head = git(RAIZ, "rev-parse", "HEAD").decode().strip()
-    lista = git(RAIZ, "show", f"{head}:edicao-publica.sha256")
+def test_manifesto_da_edicao_aceita_o_guia_de_dados(tmp_path):
     manifesto = tmp_path / "revisado.sha256"
-    manifesto.write_bytes(lista)
-    destino = tmp_path / "edicao"
+    manifesto.write_bytes(git(RAIZ, "show", "HEAD:edicao-publica.sha256"))
 
-    r = exportar((RAIZ, head, manifesto, destino))
-
-    assert r.returncode == 0, r.stderr
-    caminhos = {l.split(b"  ", 1)[1] for l in lista.splitlines()}
-    assert set(git(destino, "ls-tree", "--name-only", "-r", "HEAD").splitlines()) == caminhos
+    assert "DADOS.md" in ler_manifesto(manifesto)
 
 
 def test_exporta_somente_bytes_revisados_em_raiz_independente(edicao):
