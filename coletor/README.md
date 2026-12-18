@@ -1,5 +1,8 @@
 # Coletor de metadados do PNCP
 
+Para novos lotes de descoberta, histórico e recuperação, consulte o [contrato de edições verificadas](../docs/historico.md).
+O comando abaixo é o coletor anterior; seu Parquet mensal e seu estado não são uma edição verificada.
+
 Grava Parquet (zstd 9), um arquivo por mês de publicação e tabela, em `<saida>/<tabela>/AAAA-MM.parquet`.
 Tabelas: `contratacao`, `contratacao_versao` (só quando o hash muda), `item`, `resultado`, `ata`, `contrato`
 (`valor_atual_derivado` = valor inicial + termos), `termo`, `evento_historico`, `documento`

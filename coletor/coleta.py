@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import pncp  # noqa: E402
 import esquema as es  # noqa: E402
 from armazem import Armazem  # noqa: E402
+from lotes import horizonte_propostas  # noqa: E402
 
 P = pncp.PNCP + "/v1"
 MODALIDADES = [m["id"] for m in json.loads((pncp.ROOT / "samples/dominios/modalidades.json").read_text())]
@@ -259,7 +260,7 @@ def rodada(a, agora=None):
         """Uma janela de uma modalidade. Repetir é seguro: o hash pula o que não mudou."""
         try:
             if rota == "proposta":
-                achadas = listar("proposta", {"dataFinal": "20281231"}, [m], a.uf)
+                achadas = listar("proposta", {"dataFinal": horizonte_propostas(hoje_brasilia())}, [m], a.uf)
                 processar(achadas, True)
                 armazem.fechar_abertas(m, a.uf, set(achadas))
                 armazem.salvar()
