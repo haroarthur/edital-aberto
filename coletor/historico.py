@@ -73,10 +73,18 @@ def aviso_valido(aviso):
     return aviso
 
 
+def controle_entidade(tipo, dados):
+    principal = dados.get("numeroControlePNCP")
+    consulta = dados.get("numeroControlePNCPAta") if tipo == "ata" else None
+    exigir(not principal or not consulta or principal == consulta, "controles PNCP divergentes na entidade")
+    chave = principal or consulta
+    exigir(isinstance(chave, str) and chave, "entidade sem controle PNCP")
+    return chave
+
+
 def chave_entidade(tipo, dono, dados, id_evento=None):
     if tipo in {"compra", "ata", "contrato"}:
-        chave = dados["numeroControlePNCP"]
-        exigir(isinstance(chave, str) and chave, "entidade sem controle PNCP")
+        chave = controle_entidade(tipo, dados)
     elif tipo == "evento":
         # Alguns históricos do PNCP não fornecem um ID para a linha de manutenção.
         chave = id_evento or hash_json(dados)
@@ -127,6 +135,7 @@ class Historico:
         instante(self.agora)
         self.mudancas = []
         self.conteudos = {}
+        self.paginas_lote = {}
         self.sem_vinculo = 0
 
     def guardar(self, dados):
@@ -224,16 +233,21 @@ class Historico:
         self.catalogar(aviso, dados, sha, None, corte)
         atual = self.estado.get("catalogo", aviso)
         corte_anterior = atual.get("verificada_em")
+        mesma_varredura = atual.get("varredura_lista") == varredura
+        nacional = particao[0] == "BR"
         if (not corte_anterior or instante(corte) >= instante(corte_anterior)) and (
                 not atual["ultima_lista"] or instante(observado) >= instante(atual["ultima_lista"])):
             novo = {**atual, "listada": True, "ultima_lista": observado, "verificada_em": corte,
-                    "modalidade_lista": particao[1], "observacao_lista": visita}
+                    "modalidade_lista": particao[1], "observacao_lista": visita, "varredura_lista": varredura,
+                    "vista_br": nacional or (mesma_varredura and atual["vista_br"])}
             if atual["listada"] is not True:
                 novo["mudanca_lista"] = self.emitir("participacao", aviso, aviso,
                                                     "voltou" if atual["listada"] is False else "entrou", fonte,
                                                     observado=observado, anterior=atual.get("mudanca_lista"), prova=sha)
                 novo.update(detalhes_pendentes=True, gatilho_detalhes=novo["mudanca_lista"])
             self.estado.put("catalogo", aviso, novo, aviso)
+        elif mesma_varredura and nacional and not atual["vista_br"]:
+            self.estado.put("catalogo", aviso, {**atual, "vista_br": True}, aviso)
         pendentes = sorted(self.estado.items("pendente", aviso), key=lambda x: x[1]["ordem"])
         for pk, pendente in pendentes:
             self.observar(pendente["tipo"], pendente["operacao"], observado=pendente["observado_em"])
@@ -285,16 +299,21 @@ class Historico:
         # Cada página verificada pode ser retomada, mas só uma partição íntegra admite os seus IDs.
         self.estado.put("pagina_lista", [*pk, pagina], dict(digest=digest, fonte=fonte,
                         observado_em=observado, conteudos=[self.guardar(d) for d in dados]), nome)
+        self.paginas_lote[(*pk, pagina)] = dados
         part["proxima"] += 1
         self.estado.put("particao", pk, part, nome)
         if pagina == totais["paginas"]:
-            for n in range(1, pagina + 1):
-                anterior = self.estado.get("pagina_lista", [*pk, n])
-                for sha in anterior["conteudos"]:
-                    registro = ler_json(self.conteudos[sha]) if sha in self.conteudos else self.estado.conteudo(sha)
-                    self.proposta(registro, nome, (uf, modalidade), anterior["fonte"],
-                                 anterior["observado_em"], varredura["corte"])
-                self.estado.put("pagina_lista", [*pk, n], {"digest": anterior["digest"]}, nome)
+            chaves = ((*pk, n) for n in range(1, pagina + 1))
+            paginas = [(chave, self.estado.get("pagina_lista", chave)) for chave in chaves]
+            anteriores = self.estado.conteudos(sha for chave, meta in paginas if chave not in self.paginas_lote
+                                               for sha in meta["conteudos"])
+            for chave, meta in paginas:
+                registros = self.paginas_lote.pop(chave, None)
+                if registros is None:
+                    registros = (anteriores[sha] for sha in meta["conteudos"])
+                for registro in registros:
+                    self.proposta(registro, nome, (uf, modalidade), meta["fonte"], meta["observado_em"], varredura["corte"])
+                self.estado.put("pagina_lista", chave, {"digest": meta["digest"]}, nome)
 
     def concluir_varredura(self, op):
         nome = op["varredura"]
@@ -346,6 +365,7 @@ class Historico:
         if not lacunas:
             for aviso, atual in self.estado.iterar("catalogo"):
                 if (atual["listada"] and aviso not in presentes and atual["modalidade_lista"] in var["modalidades"]
+                        and (var["ufs"] or atual.get("vista_br"))
                         and instante(atual["verificada_em"]) < instante(var["corte"])
                         and (var["data_final"] >= (atual.get("encerramento") or "")[:10])):
                     rev = self.emitir("participacao", aviso, aviso, "saiu", "/contratacoes/proposta",
@@ -353,7 +373,7 @@ class Historico:
                     estado = elegibilidade({"situacaoCompraId": atual["situacao"], "dataAberturaProposta": atual["abertura"],
                                             "dataEncerramentoProposta": atual["encerramento"]}, var["corte"])
                     self.estado.put("catalogo", aviso, {**atual, "listada": False, "mudanca_lista": rev,
-                                                        "eligibilidade": estado, "verificada_em": var["corte"],
+                                                        "elegibilidade": estado, "verificada_em": var["corte"],
                                                         "detalhes_pendentes": True, "gatilho_detalhes": rev}, aviso)
             self.estado.put("corte_lista", "BR", {**visto_em, **{str(m): var["corte"] for m in var["modalidades"]}})
         for area, modalidade, total in contagens:
@@ -384,7 +404,7 @@ class Historico:
         exigir(pagina == estado["proxima"], "página anterior de atualização não gravada")
         tipo = FEEDS[self.etapa]
         for i, reg in enumerate(op["dados"]):
-            chave = [*pk, reg["numeroControlePNCP"]]
+            chave = [*pk, controle_entidade(tipo, reg)]
             exigir(self.estado.get("id_feed", chave) is None, "ID repetido na janela de atualização")
             self.estado.put("id_feed", chave, True, grupo)
             self.observar(tipo, {"fonte": op["fonte"], "dados": reg, "sobreposicao": True},
@@ -405,10 +425,13 @@ class Historico:
     def vinculo(self, tipo, op, dados):
         if tipo == "compra":
             aviso = dados["numeroControlePNCP"]
-        elif tipo in {"ata", "contrato"}:
-            aviso = dados["numeroControlePncpCompra"]
-        elif tipo == "resultado":
-            aviso = dados["numeroControlePNCPCompra"]
+        elif tipo in {"ata", "contrato", "resultado"}:
+            integracao = dados.get("numeroControlePncpCompra")
+            consulta = dados.get("numeroControlePNCPCompra")
+            exigir(not integracao or not consulta or integracao == consulta, "vínculos PNCP divergentes na entidade")
+            aviso = integracao or consulta
+            if not aviso and tipo != "resultado" and "aviso" not in op:
+                return None
         else:
             aviso = op["aviso"]
         exigir(op.get("aviso", aviso) == aviso, "registro pertence a outra compra")
@@ -416,11 +439,11 @@ class Historico:
 
     def observar(self, tipo, op, *, observado=None, ordem_extra=0):
         dados = op["dados"]
-        if tipo in {"ata", "contrato"} and not dados.get("numeroControlePncpCompra") and "aviso" not in op:
+        aviso = self.vinculo(tipo, op, dados)
+        if aviso is None:
             exigir(self.etapa in {"atas", "contratos"}, "filho sem vínculo de compra")
             self.sem_vinculo += 1
             return None
-        aviso = self.vinculo(tipo, op, dados)
         dono = op.get("dono", "compra")
         exigir(isinstance(dono, str) and dono, "dono ausente")
         if tipo == "resultado":

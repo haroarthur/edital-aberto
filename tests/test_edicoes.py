@@ -109,12 +109,23 @@ def test_varredura_salva_union_antes_de_detalhes_e_so_infere_ausencia_com_cobert
     assert m["cobertura"]["lacunas"] == [{"motivo": "diferenca_de_listas", "so_estados": 1, "so_nacional": 0}]
 
     dia2 = "2026-12-15T15:00:00Z"
-    r.gravar("ausente", "listas", iniciar("s2", dia2, [4, 6]), pagina("s2", 4, [revogada]),
+    r.gravar("so-nacional", "listas", iniciar("s2", dia2, [4, 6]), pagina("s2", 4, [revogada]),
              pagina("s2", 6, []), concluir("s2", ("BR", 6)), quando=dia2)
-    assert r.catalogo()[BOQUIM]["listada"] is False
-    assert r.catalogo()[BOQUIM]["visto_primeiro"] == PRIMEIRO
-    r.descobrir(compra, nome="voltou", quando=DEPOIS)
+    assert r.catalogo()[BOQUIM]["listada"] is True
+
+    dia3 = "2026-12-16T15:00:00Z"
+    r.gravar("ausente-nos-dois", "listas", iniciar("s3", dia3, [4, 6], UFS),
+             pagina("s3", 4, [revogada]), pagina("s3", 6, []),
+             *(pagina("s3", m, [revogada] if uf == "SE" and m == 4 else [], uf=uf)
+               for uf in sorted(UFS) for m in (4, 6)),
+             concluir("s3", ("BR", 6), ("SE", 6)), quando=dia3)
+    ausente = r.catalogo()[BOQUIM]
+    assert ausente["listada"] is False and ausente["elegibilidade"] == "encerrada"
+    assert ausente["visto_primeiro"] == PRIMEIRO
+    r.gravar("voltou", "listas", iniciar("s4", DEPOIS, [4, 6]), pagina("s4", 4, []),
+             pagina("s4", 6, [compra]), concluir("s4", ("BR", 4)))
     assert r.catalogo()[BOQUIM]["elegibilidade"] == "encerrada"
+    assert r.catalogo()[outra]["listada"] is False
     movimentos = [l for l in r.linhas("mudancas", inteira=True) if l["tipo"] == "participacao" and l["aviso"] == BOQUIM]
     assert [l["acao"] for l in movimentos] == ["entrou", "saiu", "voltou"]
     assert [l["anterior"] for l in movimentos] == [None, movimentos[0]["id"], movimentos[1]["id"]]
@@ -147,6 +158,34 @@ def test_paginacao_instavel_incompleta_ou_http_404_nao_confirma_varredura(tmp_pa
     with pytest.raises(HistoricoInvalido, match="inesperadamente vazia"):
         r.gravar("sem-confirmacao", "listas", concluir("vazia"))
     assert r.catalogo()[outra["numeroControlePNCP"]]["listada"] is True
+
+
+def test_particao_retomada_le_cada_parquet_anterior_uma_vez_sem_reler_pagina_do_lote(tmp_path, monkeypatch):
+    a, b, c, d = [x["contratacao"] for x in ler("samples/recorte/SE-obras-engenharia/detalhes_amostra.json")[:4]]
+    r = Rodada(tmp_path)
+    partes = []
+    for nome, quando, registros in [("antiga-1", PRIMEIRO, [a, b]),
+                                    ("antiga-2", "2026-12-14T15:00:00Z", [c, d])]:
+        r.descobrir(*registros, nome=nome, quando=quando)
+        partes.append(next(x["sha256"] for x in r.a.verificar()["arquivos"] if x["tabela"] == "conteudos"))
+    r.gravar("parte-1", "listas", iniciar("retomar", DEPOIS, [4]),
+             pagina("retomar", 4, [a, c, b], tamanho=3, total=4))
+
+    leituras = []
+    ler_parte = r.a._parte
+
+    def registrar_parte(info):
+        if info["sha256"] in partes:
+            leituras.append(info["sha256"])
+        return ler_parte(info)
+
+    with monkeypatch.context() as m:
+        m.setattr(r.a, "_parte", registrar_parte)
+        r.gravar("parte-2", "listas", pagina("retomar", 4, [d], n=2, tamanho=3, total=4))
+    assert sorted(leituras) == sorted(partes)
+    assert [linha["aviso"] for linha in r.linhas("mudancas") if linha["tipo"] == "lista"] == [
+        x["numeroControlePNCP"] for x in [a, c, b, d]
+    ]
 
 
 def test_boquim_vincula_contratos_tardios_e_resultados_sem_regravacao_da_compra(tmp_path):
@@ -202,6 +241,27 @@ def test_janelas_de_mudancas_resumem_sem_avancar_corte_incompleto(tmp_path):
     gatilho = r.catalogo()[BOQUIM]["gatilho_detalhes"]
     r.gravar("enriquecido", "detalhes", dict(acao="detalhado", aviso=BOQUIM, gatilho=gatilho))
     assert r.catalogo()[BOQUIM]["detalhes_pendentes"] is False
+
+
+def test_feed_de_atas_da_consulta_preserva_o_registro_e_o_vinculo(tmp_path):
+    amostra = ler("samples/limites/atas_por_vigencia.json")
+    ata = amostra["resposta"]["primeiro"]
+    aviso = "45780103000150-1-000001/2023"
+    r = Rodada(tmp_path)
+    # A resposta de atas dá o vínculo, mas não traz a página de propostas da compra.
+    r.descobrir({"numeroControlePNCP": aviso, "modalidadeId": 6})
+    janela = dict(acao="pagina", janela="atas-07", escopo="BR", inicio="2023-08-07", fim="2023-08-07",
+                  pagina=1, tamanho=50, total=1, paginas=1, status_http=amostra["status"], parametros={},
+                  fonte="https://pncp.gov.br/api/consulta/v1/atas/atualizacao", dados=[ata])
+    recibo = r.gravar("pagina-atas", "atas", janela)
+    [linha] = r.linhas("mudancas")
+    assert (linha["tipo"], linha["aviso"], ler_json(linha["chave"])[-1], recibo["sem_vinculo"]) == (
+        "ata", aviso, "45780103000150-1-000001/2023-000001", 0,
+    )
+    assert r.a.conteudo(linha["conteudo_sha256"]) == ata
+    assert r.a.verificar()["cortes_atualizacoes"][0]["janela"] == "atas-07"
+    assert r.gravar("ata-avulsa", "atas", observar("ata", ata))["sem_vinculo"] == 0
+    assert r.linhas("mudancas") == []
 
 
 def test_aditivo_e_correcao_retida_em_ordem_reutilizam_conteudo(tmp_path):

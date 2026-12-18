@@ -7,6 +7,7 @@ import os
 import shutil
 import sqlite3
 import tempfile
+from collections import defaultdict
 from pathlib import Path
 
 import pyarrow as pa
@@ -67,7 +68,6 @@ class Estado:
     def __init__(self, banco, edicoes):
         self.banco = banco
         self.edicoes = edicoes
-        self._conteudos = None
         banco.executescript("""
             CREATE TABLE IF NOT EXISTS estado (
                 tabela TEXT NOT NULL, chave TEXT NOT NULL, grupo TEXT, valor TEXT NOT NULL,
@@ -100,16 +100,29 @@ class Estado:
     def items(self, tabela, grupo=None):
         return list(self.iterar(tabela, grupo))
 
-    def conteudo(self, sha):
-        geracao = self.get("conteudo", sha)
-        if self._conteudos is None or self._conteudos[0] != geracao:
+    def conteudos(self, chaves):
+        por_geracao = defaultdict(set)
+        for sha in set(chaves):
+            geracao = self.get("conteudo", sha)
+            exigir(geracao is not None, "conteúdo sem edição de origem")
+            por_geracao[geracao].add(sha)
+        registros = {}
+        for geracao, procurados in por_geracao.items():
             linha = self.banco.execute("SELECT edicao FROM edicoes WHERE geracao=?", (geracao,)).fetchone()
             exigir(linha, "conteúdo sem edição de origem")
             m = self.edicoes._manifesto(linha[0])
-            info = next(p for p in m["arquivos"] if p["tabela"] == "conteudos")
-            partes = self.edicoes._parte(info).read().to_pylist()
-            self._conteudos = geracao, {p["sha256"]: p["json"] for p in partes}
-        return ler_json(self._conteudos[1][sha])
+            info = next((p for p in m["arquivos"] if p["tabela"] == "conteudos"), None)
+            exigir(info, "edição de origem sem parte de conteúdo")
+            for lote in self.edicoes._parte(info).iter_batches(batch_size=GRUPO_LINHAS):
+                for p in lote.to_pylist():
+                    sha = p["sha256"]
+                    if sha in procurados:
+                        registros[sha] = ler_json(p["json"])
+                        procurados.remove(sha)
+                if not procurados:
+                    break
+            exigir(not procurados, "conteúdo ausente na edição de origem")
+        return registros
 
     def por_lote(self, lote):
         linha = self.banco.execute("SELECT recibo FROM edicoes WHERE lote=?", (lote,)).fetchone()
@@ -327,7 +340,7 @@ class Edicoes:
 
     def conteudo(self, sha):
         with self._leitura() as estado:
-            return estado.conteudo(sha)
+            return estado.conteudos([sha])[sha]
 
     def restaurar_ponteiro(self, esperada, destino):
         with self._bloqueio():
