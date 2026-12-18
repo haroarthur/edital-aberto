@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  --fundo: #f3f6f5;
+  --papel: #fff;
+  --texto: #132b24;
+  --suave: #3d5b50;
+  --linha: #cad9d2;
+  --marca: #064b38;
+  --menta: #e3f2ea;
+  --alerta: #773919;
+  --aviso: #fff0df;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fundo); color: var(--texto); }
+.largura { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+header { background: var(--marca); color: #fff; }
+.marca { min-height: 3.75rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.marca strong { font-size: 1.125rem; letter-spacing: -.02em; }
+.marca span { font-size: .875rem; color: #ddf3e9; }
+.skip { position: absolute; top: .5rem; left: .5rem; padding: .5rem; background: var(--papel); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.intro { padding: clamp(2rem, 5vw, 4rem) 0 1.65rem; }
+.intro > p:last-child { max-width: 58ch; font-size: 1.0625rem; margin-bottom: 0; }
+.chamada { color: var(--marca); font-size: .75rem; font-weight: 750; letter-spacing: .105em; margin: 0 0 .4rem; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2.5rem, 8vw, 4.25rem); font-weight: 780; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); letter-spacing: -.025em; overflow-wrap: anywhere; }
+h3 { font-size: 1.0625rem; overflow-wrap: anywhere; }
+p { margin: .55rem 0; }
+a { color: var(--marca); text-underline-offset: .22em; font-weight: 620; }
+.painel { margin-bottom: 1.1rem; border: 1px solid var(--linha); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); background: var(--papel); }
+.cobertura, .leitor { background: var(--menta); }
+.linha { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+summary { width: fit-content; color: var(--marca); cursor: pointer; font-weight: 650; }
+#aviso-edicao { background: var(--aviso); color: var(--alerta); padding: .65rem .8rem; border-radius: .5rem; }
+#lacunas { margin: .65rem 0 0; padding-inline-start: 1.2rem; }
+.campos { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .8fr); gap: .75rem; margin-top: 1rem; align-items: end; }
+.recorte { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+label { display: grid; font-size: .9rem; gap: .3rem; font-weight: 660; min-width: 0; }
+input, select, button {
+  min-height: 2.75rem; border-radius: .55rem; border: 1px solid #819d90; background: var(--papel);
+  color: var(--texto); padding: .5rem .7rem; font: inherit;
+}
+input, select { width: 100%; min-width: 0; font-size: 1rem; font-weight: 450; }
+:where(button, select, input, a, summary):focus-visible { outline: 3px solid #197353; outline-offset: 3px; }
+:disabled { opacity: .65; cursor: not-allowed; }
+.secundario { cursor: pointer; font-weight: 670; font-size: .9rem; color: var(--marca); }
+.secundario:hover:not(:disabled) { background: var(--menta); }
+#status-busca { padding-top: .35rem; color: var(--suave); }
+.resultados, .documentos { list-style: none; padding: 0; margin: 0; }
+.resultados li, .documentos li { border-top: 1px solid var(--linha); padding: .95rem 0; }
+.resultados li:last-child, .documentos li:last-child { padding-bottom: .15rem; }
+.identificador { margin: 0 0 .3rem; font: .85rem/1.5 ui-monospace, monospace; color: var(--suave); overflow-wrap: anywhere; }
+.rotulo { color: var(--suave); font-size: .9rem; }
+#mais { margin-top: 1rem; }
+#revisoes { margin: .9rem 0; }
+#revisoes select { max-width: 28rem; }
+.pagina { margin-top: 1rem; border-radius: .75rem; background: var(--fundo); padding: 1rem; }
+.pagina dl { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr); gap: .45rem .9rem; font-size: .875rem; }
+.pagina dt { font-weight: 670; }
+.pagina dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
+pre { padding: .9rem; border-radius: .5rem; background: var(--papel); white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 0; }
+pre:empty { display: none; }
+.leitor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .75rem 1.8rem; }
+.leitor p:first-child { margin-top: 0; }
+#edicao-leitor { overflow-wrap: anywhere; }
+footer { color: var(--suave); padding: .35rem 0 2rem; font-size: .875rem; }
+
+@media (max-width: 43rem) {
+  .largura { width: calc(100% - 1.5rem); }
+  .campos, .leitor, .pagina dl { grid-template-columns: minmax(0, 1fr); }
+  .pagina dd { margin-bottom: .35rem; }
+}

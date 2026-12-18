@@ -1,0 +1,97 @@
+// PNR-19 browser-catalog: filtros locais e falhas no consumo da edição Parquet preparada no replay.
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFile} from "node:fs/promises";
+import {test} from "node:test";
+import {join} from "node:path";
+import {abrir, arquivoAtualOficial, aviso, filtrar, pagina, particao, periodos, ponteiro} from "../catalogo/dados.mjs";
+
+const raiz = process.env.CATALOGO_REPLAY;
+assert(raiz, "gere o replay com python tests/test_catalogo.py e defina CATALOGO_REPLAY");
+const PINHAO = "13100680000167-1-000011/2026";
+const ARACAJU = "13118245000160-1-000029/2026";
+const TEXTO = "AVISO DE HOMOLOGAÇÃO CONCORRÊNCIA ELETRÔNICA Nº 8/2026";
+
+async function servidor(t, ler) {
+  const server = createServer(ler);
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  return `http://127.0.0.1:${server.address().port}/`;
+}
+
+async function edicao(t) {
+  let modo = "normal", liberado = "disponivel", alvo;
+  const acessos = [];
+  const base = await servidor(t, async (req, res) => {
+    const nome = new URL(req.url, "http://localhost").pathname;
+    acessos.push(nome);
+    if (modo === "sem-rede") return req.socket.destroy();
+    if (nome === alvo) {
+      if (modo === "ausente") return res.writeHead(404).end();
+      if (modo === "limite") return res.writeHead(429, {"Retry-After": "37"}).end();
+      if (modo === "revogar") liberado = "retirada";
+    }
+    for (const estado of ["disponivel", "retirada"]) {
+      try {
+        const bytes = await readFile(join(raiz, `site-${estado}`, nome));
+        if (nome === alvo && modo === "corrompido") bytes[0] = 123 === bytes[0] ? 91 : 123;
+        return res.end(bytes);
+      } catch (e) { if (e.code !== "ENOENT") throw e; }
+    }
+    res.writeHead(404).end();
+  });
+  const site = await servidor(t, async (_req, res) => {
+    const ativo = JSON.parse(await readFile(join(raiz, `site-${liberado}`, "atual-catalogo.json")));
+    res.end(JSON.stringify({...ativo, base}));
+  });
+  const url = new URL("atual-catalogo.json", site);
+  const p = await ponteiro(url);
+  const {resumo} = await abrir(p);
+  const refUF = resumo.regioes.SE.periodos;
+  const porMes = await periodos(p, refUF, "SE");
+  const [ref] = porMes["2026-09"];
+  const linhas = await particao(p, ref, "SE", "2026-09");
+  const falhar = (m, arquivo) => { modo = m; alvo = arquivo && `/dados/${arquivo.sha256}.json`; };
+  return {p, url, linhas, refUF, ref, acessos, falhar};
+}
+
+test("número de edital não substitui ID exato e os filtros não fazem pedidos", async t => {
+  const {linhas, acessos} = await edicao(t);
+  const antes = acessos.length;
+  const ids = opts => filtrar(linhas, opts).map(l => l.id).sort();
+  assert.deepEqual(ids({termo: "4/2026"}), ["13098181000182-1-000160/2026", PINHAO, "13118245000160-1-000028/2026"]);
+  assert.deepEqual(ids({termo: "4/2026", municipio: "Pinhao"}), [PINHAO]);
+  assert.deepEqual(ids({termo: PINHAO}), [PINHAO]);
+  assert.deepEqual(ids({termo: "quadra", limite: "2026-09-30"}), ["13098181000182-1-000160/2026"]);
+  assert.deepEqual(ids({termo: "municipio de pinhao"}), [PINHAO]);
+  assert.equal(acessos.length, antes);
+});
+
+test("arquivo faltante, alterado ou limitado não vira resultado vazio; a mesma partição recupera", async t => {
+  const {p, ref, falhar} = await edicao(t);
+  const carregar = () => particao(p, ref, "SE", "2026-09");
+  for (const [modo, tipo] of [["ausente", "ausente"], ["corrompido", "invalido"], ["sem-rede", "rede"], ["limite", "limite"]]) {
+    falhar(modo, ref);
+    await assert.rejects(carregar, e => e.tipo === tipo && (modo !== "limite" || e.espera === 37));
+  }
+  falhar("normal");
+  assert.equal((await carregar()).length, 5);
+});
+
+test("confere a edição de novo se a retirada chega durante a leitura", async t => {
+  const {p, url, linhas, falhar} = await edicao(t);
+  const detalhe = await aviso(p, linhas.find(l => l.id === ARACAJU));
+  const [registro] = detalhe.paginas;
+  assert.equal(await pagina(p, url, ARACAJU, registro), TEXTO);
+  assert.equal(arquivoAtualOficial(ARACAJU, registro.fonte), "https://pncp.gov.br/pncp-api/v1/orgaos/13118245000160/compras/2026/29/arquivos/26");
+  assert.equal(arquivoAtualOficial(PINHAO, registro.fonte), null);
+  falhar("revogar", registro.arquivo);
+  await assert.rejects(() => pagina(p, url, ARACAJU, registro), {tipo: "mudou"});
+  const novo = await ponteiro(url);
+  const {resumo} = await abrir(novo);
+  const periodosNovos = await periodos(novo, resumo.regioes.SE.periodos, "SE");
+  const linhasNovas = await particao(novo, periodosNovos["2026-09"][0], "SE", "2026-09");
+  const [retirada] = (await aviso(novo, linhasNovas.find(l => l.id === ARACAJU))).paginas;
+  assert.equal(retirada.estado, "retirada");
+  assert.equal(retirada.arquivo, undefined);
+});

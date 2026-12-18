@@ -75,6 +75,8 @@ Relacione `corte` a um mesmo recorte operacional de curto intervalo, não à pro
 
 ## Publicação, consumo e recuperação
 
+O [catálogo estático opcional](catalogo.md) deriva resumos, partições e páginas autorizadas da mesma edição fixada. O navegador não baixa as partes Parquet.
+
 `atual.json` contém o recibo apontando para um manifesto imutável em `manifestos/<edicao>.json`. Leia-o uma vez por sincronização ou consulta. O manifesto informa o esquema, predecessor, geração, recibo, tamanhos, contagens, hashes, cortes, lacunas, origem e marcas dos índices. Os dados de origem do PNCP não herdam a licença do código. As partes são Parquet Zstandard nível 9 com grupos de até 1.024 linhas e nomes pelo SHA-256. Ausência de arquivo de uma tabela em um manifesto significa que aquele lote não gravou linhas nela.
 
 | Tabela | Leitura |

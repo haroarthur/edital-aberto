@@ -222,8 +222,8 @@ class Edicoes:
             yield
 
     @contextlib.contextmanager
-    def _estado(self, edicao):
-        with contextlib.closing(sqlite3.connect(self.raiz / ".estado.sqlite3")) as banco:
+    def _estado(self, edicao, *, cache=True):
+        with contextlib.closing(sqlite3.connect(self.raiz / ".estado.sqlite3" if cache else "")) as banco:
             estado = Estado(banco, self)
             with banco:
                 cache = estado.ponta()
@@ -334,6 +334,13 @@ class Edicoes:
                 self._partes(self._manifesto(ponta))
             with self._estado(ponta) as estado:
                 yield estado
+
+    @contextlib.contextmanager
+    def leitura_verificada(self, edicao):
+        manifesto = self._manifesto(edicao)
+        # A edição fixada pode não ser a ponta; não troque o cache do coletor.
+        with self._estado(edicao, cache=False) as estado:
+            yield manifesto, estado
 
     def inspecionar(self, tabela, grupo=None):
         with self._leitura() as estado:
