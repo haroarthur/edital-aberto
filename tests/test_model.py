@@ -61,6 +61,38 @@ def test_rebuild_retains_saved_bytes_and_all_paths_have_a_dictionary_entry(tmp_p
         assert tuple(kinds) == ("null", None, "array")
 
 
+def test_live_capture_rebuild_classifies_paths_and_preserves_five_document_inventories(tmp_path):
+    """PNR-53 requires inventory and dictionary coverage for each of the five live controls."""
+    from base64 import b64decode
+    from json import loads
+
+    fixture = ROOT / "tests/fixtures/pncp/live/sergipe-five.jsonl"
+    expected = {}
+    for line in fixture.read_text(encoding="utf-8").splitlines():
+        row = loads(line)
+        capture = row.get("capture", {})
+        if capture.get("endpoint") == "procurement_documents":
+            control = capture["control"]
+            assert control not in expected
+            documents = loads(b64decode(capture["body"]))
+            expected[control] = sorted((doc["sequencialDocumento"], doc["titulo"], doc["url"], row["id"], f"/{i}")
+                                       for i, doc in enumerate(documents))
+    assert set(expected) == {BOQUIM, PEDRINHAS, CUMBE, "13118245000160-1-000029/2026", "13128814000158-1-000144/2026"}
+
+    database = tmp_path / "live.sqlite3"
+    rebuild(fixture, database, fixture=True)
+    statements = (ROOT / "docs/stage-one.sql").read_text(encoding="utf-8").strip().removesuffix(";")
+    with connect(database, readonly=True) as db:
+        missing = list(unclassified(db))
+        assert not missing, [tuple(row) for row in missing]
+        actual = {}
+        for row in db.execute(statements.rsplit(";", 1)[1]):
+            assert row["state"] == "ok"
+            actual.setdefault(row["procurement_control"], []).append(
+                (row["sequencialDocumento"], row["titulo"], row["url"], row["resposta"], row["json_path"]))
+        assert actual == expected
+
+
 def test_same_document_number_does_not_merge_contracts_or_procurements(tmp_path):
     output = example(tmp_path, ROOT / "examples/sergipe")
     with connect(Path(output["banco"]), readonly=True) as db:

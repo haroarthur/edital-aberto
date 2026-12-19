@@ -1,4 +1,11 @@
 scope,path,types,column,sql_type,unit,domain,nullable,meaning
+amendment_documents@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+award_criteria@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+bidding_modes@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+budget_source_codes@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+budget_sources@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+catalogs@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+company_sizes@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 contract,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract,/anoContrato,integer,anoContrato,INTEGER,ano,,não observado,Ano de referência: contrato.
 contract,/categoriaProcesso,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
@@ -116,11 +123,21 @@ contract_amendment,/unidadeSubrogada,null,,,,,sim,Sem interpretação adicional 
 contract_amendment,/valorAcrescido,decimal|integer,valorAcrescido,TEXT,BRL,,não observado,"Acréscimo ou supressão informada pelo termo, com sinal. Decimal em texto sem perda de precisão."
 contract_amendment,/valorGlobal,decimal|integer,valorGlobal,TEXT,BRL,,não observado,Valor global publicado no registro; termos podem informar alterações posteriores. Decimal em texto sem perda de precisão.
 contract_amendment,/valorParcela,decimal|integer,valorParcela,TEXT,BRL,,não observado,Valor informado pela fonte: parcela. Decimal em texto sem perda de precisão.
+contract_amendments@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+contract_commitments@http,,object,,,,,não observado,Objeto de paginação ou de erro devolvido pelo PNCP.
+contract_commitments@http,/error,string,,,,,não observado,Descrição do erro HTTP informado pelo PNCP.
+contract_commitments@http,/message,string,,,,,não observado,Mensagem do PNCP sobre a resposta sem registros.
+contract_commitments@http,/path,string,,,,,não observado,Caminho da requisição informado na resposta de erro.
+contract_commitments@http,/status,string,,,,,não observado,"Código HTTP informado no corpo da resposta de erro, em texto."
+contract_commitments@http,/timestamp,string,,,,,não observado,Instante atribuído pelo PNCP à resposta de erro.
+contract_documents@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 contract_documents@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 contract_documents@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 contract_documents@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 contract_documents@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 contract_documents@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+contract_history@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+contract_types@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 document,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 document,/_head,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 document,/_head/arquivo,string,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
@@ -130,6 +147,7 @@ document,/_head/status,integer,,,,,não observado,Sem interpretação adicional 
 document,/anoCompra,integer,anoCompra,INTEGER,ano,,não observado,Ano de referência: compra.
 document,/cnpj,string,cnpj,TEXT,,,não observado,"CNPJ do órgão, sem pontuação."
 document,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,não observado,"Instante de publicação declarado pelo PNCP, não o da consulta."
+document,/id,integer,,,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 document,/sequencialCompra,integer,sequencialCompra,INTEGER,,,não observado,Sequencial atribuído pela fonte: compra.
 document,/sequencialDocumento,integer,sequencialDocumento,INTEGER,,,não,Sequencial do documento no registro a que pertence.
 document,/statusAtivo,boolean,statusAtivo,INTEGER,,,não observado,Indica se o registro está ativo de acordo com a fonte.
@@ -139,6 +157,7 @@ document,/tipoDocumentoNome,string,tipoDocumentoNome,TEXT,,document_types,não o
 document,/titulo,string,titulo,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 document,/uri,string,uri,TEXT,,,não observado,Caminho de recurso publicado pela fonte.
 document,/url,string,url,TEXT,,,não observado,Endereço publicado pela fonte para este registro.
+document_types@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 domain_code,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 domain_code,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
 domain_code,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
@@ -193,7 +212,7 @@ event,/sequencialTermoContrato,integer|null,sequencialTermoContrato,INTEGER,,,si
 event,/tipoLogManutencao,integer,tipoLogManutencao,INTEGER,,tipoLogManutencaoNome,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 event,/tipoLogManutencaoNome,string,tipoLogManutencaoNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 event,/tituloDocumentoContrato,null|string,tituloDocumentoContrato,TEXT,,,sim,Título informado pela fonte: documento contrato.
-event,/tituloDocumentoTermoContrato,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+event,/tituloDocumentoTermoContrato,null|string,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 event,/usuarioNome,string,usuarioNome,TEXT,,,não observado,Nome do usuário ou sistema que enviou o registro ao PNCP.
 item,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item,/aplicabilidadeMargemPreferenciaAdicional,boolean,aplicabilidadeMargemPreferenciaAdicional,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
@@ -219,7 +238,7 @@ item,/ncmNbsCodigo,null|string,ncmNbsCodigo,TEXT,,,sim,Pendente: confirmar o sig
 item,/ncmNbsDescricao,null|string,ncmNbsDescricao,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 item,/numeroItem,integer,numeroItem,INTEGER,,,não,"Número do item no sistema de origem, não necessariamente consecutivo."
 item,/orcamentoSigiloso,boolean,orcamentoSigiloso,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
-item,/patrimonio,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+item,/patrimonio,null|string,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item,/percentualMargemPreferenciaAdicional,decimal|integer|null,percentualMargemPreferenciaAdicional,TEXT,%,,sim,Pendente: confirmar o significado do campo na documentação da fonte. Decimal em texto sem perda de precisão.
 item,/percentualMargemPreferenciaNormal,decimal|integer|null,percentualMargemPreferenciaNormal,TEXT,%,,sim,Pendente: confirmar o significado do campo na documentação da fonte. Decimal em texto sem perda de precisão.
 item,/quantidade,decimal|integer,quantidade,TEXT,unidadeMedida do item,,não observado,Quantidade do item na unidade de medida declarada. Decimal em texto sem perda de precisão.
@@ -249,7 +268,7 @@ item_result,/localidadeExterior,null,,,,,sim,Sem interpretação adicional nesta
 item_result,/localidadeFornecedor,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item_result,/moedaEstrangeira,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item_result,/motivoCancelamento,null|string,motivoCancelamento,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
-item_result,/naturezaJuridicaId,null,,,,legal_forms,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+item_result,/naturezaJuridicaId,null|string,,,,legal_forms,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item_result,/naturezaJuridicaNome,null|string,naturezaJuridicaNome,TEXT,,legal_forms,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 item_result,/niFornecedor,string,niFornecedor,TEXT,,,não observado,Identificação do fornecedor conforme o tipo de pessoa.
 item_result,/nomeRazaoSocialFornecedor,string,nomeRazaoSocialFornecedor,TEXT,,,não observado,Nome ou razão social do fornecedor.
@@ -272,11 +291,13 @@ item_result,/tipoPessoa,string,tipoPessoa,TEXT,,PF/PJ,não observado,"Código da
 item_result,/valorNominalMoedaEstrangeira,decimal|integer|null,valorNominalMoedaEstrangeira,TEXT,,,sim,Valor informado pela fonte: nominal moeda estrangeira. Decimal em texto sem perda de precisão.
 item_result,/valorTotalHomologado,decimal|integer,valorTotalHomologado,TEXT,BRL,,não observado,Valor homologado informado pela fonte; não é a soma de resultados capturados. Decimal em texto sem perda de precisão.
 item_result,/valorUnitarioHomologado,decimal|integer,valorUnitarioHomologado,TEXT,BRL,,não observado,Valor informado pela fonte: unitario homologado. Decimal em texto sem perda de precisão.
+item_results@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 item_results@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 item_results@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 item_results@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 item_results@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 item_results@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+items@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 items@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 items@saved,/_params,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 items@saved,/_params/pagina,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
@@ -284,14 +305,18 @@ items@saved,/_params/tamanhoPagina,integer,,,,,não observado,Pendente: preserva
 items@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 items@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 items@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+legal_bases@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+legal_forms@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+modalities@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+notice_types@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 organization,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 organization,/cnpj,string,cnpj,TEXT,,,não,"CNPJ do órgão, sem pontuação."
 organization,/cnpjEnteResponsavel,null|string,cnpjEnteResponsavel,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
-organization,/codigoNaturezaJuridica,string,codigoNaturezaJuridica,TEXT,,legal_forms,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+organization,/codigoNaturezaJuridica,null|string,codigoNaturezaJuridica,TEXT,,legal_forms,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 organization,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
 organization,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
 organization,/dataSituacaoCadastral,null|string,dataSituacaoCadastral,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: situacao cadastral.
-organization,/dataValidacao,string,dataValidacao,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: validacao.
+organization,/dataValidacao,null|string,dataValidacao,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: validacao.
 organization,/descricaoNaturezaJuridica,null|string,descricaoNaturezaJuridica,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 organization,/esferaId,string,esferaId,TEXT,,M/E/F/D,não observado,Esfera administrativa em que o órgão atua.
 organization,/id,integer,id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
@@ -310,6 +335,8 @@ page_excerpt,/localizador,string,localizador,TEXT,,,não,Referência de localiza
 page_excerpt,/parte,string,parte,TEXT,,,não observado,Parte do arquivo a que pertence a leitura.
 page_excerpt,/sha256_original,string,sha256_original,TEXT,,SHA-256,não observado,SHA-256 do documento original lido.
 page_excerpt,/texto,string,texto,TEXT,,,não observado,Trecho lido e guardado no exemplo; não é o documento integral.
+party_types@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+plan_item_categories@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 price_record,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 price_record,/anoAta,integer,anoAta,INTEGER,ano,,não observado,Ano de referência: ata.
 price_record,/cancelado,boolean,cancelado,INTEGER,,,não observado,"Indica cancelamento na fonte, não ausência de captura."
@@ -348,11 +375,27 @@ price_record@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto
 price_record@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 price_record@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 price_record@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+price_record_contracts@http,,object,,,,,não observado,Objeto de paginação ou de erro devolvido pelo PNCP.
+price_record_contracts@http,/data,array,,,,,não observado,Registros devolvidos na página.
+price_record_contracts@http,/empty,boolean,,,,,não observado,Indica se a página não contém registros.
+price_record_contracts@http,/numeroPagina,integer,,,,,não observado,Número da página devolvida.
+price_record_contracts@http,/paginasRestantes,integer,,,,,não observado,Quantidade de páginas ainda não devolvidas.
+price_record_contracts@http,/totalPaginas,integer,,,,,não observado,Quantidade total de páginas informada pelo PNCP.
+price_record_contracts@http,/totalRegistros,integer,,,,,não observado,Quantidade total de registros informada pelo PNCP.
+price_record_documents@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 price_record_documents@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 price_record_documents@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 price_record_documents@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 price_record_documents@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 price_record_documents@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+price_record_history@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
+price_records@http,,object,,,,,não observado,Objeto de paginação ou de erro devolvido pelo PNCP.
+price_records@http,/data,array,,,,,não observado,Registros devolvidos na página.
+price_records@http,/empty,boolean,,,,,não observado,Indica se a página não contém registros.
+price_records@http,/numeroPagina,integer,,,,,não observado,Número da página devolvida.
+price_records@http,/paginasRestantes,integer,,,,,não observado,Quantidade de páginas ainda não devolvidas.
+price_records@http,/totalPaginas,integer,,,,,não observado,Quantidade total de páginas informada pelo PNCP.
+price_records@http,/totalRegistros,integer,,,,,não observado,Quantidade total de registros informada pelo PNCP.
 procurement,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 procurement,/amparoLegal,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 procurement,/amparoLegal/codigo,integer,amparoLegal_codigo,INTEGER,,legal_bases,não observado,Código atribuído pelo PNCP.
@@ -406,21 +449,36 @@ procurement,/unidadeOrgao/ufSigla,string,unidadeOrgao_ufSigla,TEXT,,IBGE UF,não
 procurement,/unidadeSubRogada,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 procurement,/usuarioNome,string,usuarioNome,TEXT,,,não observado,Nome do usuário ou sistema que enviou o registro ao PNCP.
 procurement,/valorTotalEstimado,decimal|integer,valorTotalEstimado,TEXT,BRL,,não observado,Valor informado pela fonte: total estimado. Decimal em texto sem perda de precisão.
-procurement,/valorTotalHomologado,decimal|integer,valorTotalHomologado,TEXT,BRL,,não observado,Valor homologado informado pela fonte; não é a soma de resultados capturados. Decimal em texto sem perda de precisão.
+procurement,/valorTotalHomologado,decimal|integer|null,valorTotalHomologado,TEXT,BRL,,sim,Valor homologado informado pela fonte; não é a soma de resultados capturados. Decimal em texto sem perda de precisão.
 procurement@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_contracts@http,,object,,,,,não observado,Objeto de paginação ou de erro devolvido pelo PNCP.
+procurement_contracts@http,/data,array,,,,,não observado,Registros devolvidos na página.
+procurement_contracts@http,/empty,boolean,,,,,não observado,Indica se a página não contém registros.
+procurement_contracts@http,/error,string,,,,,não observado,Descrição do erro HTTP informado pelo PNCP.
+procurement_contracts@http,/message,string,,,,,não observado,Mensagem do PNCP sobre a resposta sem registros.
+procurement_contracts@http,/numeroPagina,integer,,,,,não observado,Número da página devolvida.
+procurement_contracts@http,/paginasRestantes,integer,,,,,não observado,Quantidade de páginas ainda não devolvidas.
+procurement_contracts@http,/path,string,,,,,não observado,Caminho da requisição informado na resposta de erro.
+procurement_contracts@http,/status,string,,,,,não observado,"Código HTTP informado no corpo da resposta de erro, em texto."
+procurement_contracts@http,/timestamp,string,,,,,não observado,Instante atribuído pelo PNCP à resposta de erro.
+procurement_contracts@http,/totalPaginas,integer,,,,,não observado,Quantidade total de páginas informada pelo PNCP.
+procurement_contracts@http,/totalRegistros,integer,,,,,não observado,Quantidade total de registros informada pelo PNCP.
+procurement_documents@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 procurement_documents@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_documents@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_documents@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_documents@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_documents@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_history@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 procurement_history@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_history@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_history@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_history@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_history@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+result_statuses@http,,array,,,,,não observado,Lista de registros devolvida pelo PNCP.
 sergipe_contract@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/arquivos_do_primeiro_termo,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/arquivos_do_primeiro_termo/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
@@ -770,7 +828,7 @@ unit,/nomeUnidade,string,nomeUnidade,TEXT,,,não observado,Nome atribuído pela 
 unit,/orgao,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 unit,/orgao/cnpj,string,orgao_cnpj,TEXT,,,não observado,"CNPJ do órgão, sem pontuação."
 unit,/orgao/cnpjEnteResponsavel,null|string,orgao_cnpjEnteResponsavel,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
-unit,/orgao/dataValidacao,string,orgao_dataValidacao,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: validacao.
+unit,/orgao/dataValidacao,null|string,orgao_dataValidacao,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: validacao.
 unit,/orgao/esferaId,string,orgao_esferaId,TEXT,,M/E/F/D,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 unit,/orgao/id,integer,orgao_id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
 unit,/orgao/poderId,string,orgao_poderId,TEXT,,E/L/J,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
