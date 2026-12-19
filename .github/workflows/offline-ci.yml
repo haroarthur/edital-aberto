@@ -1,0 +1,42 @@
+name: Offline CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python and Node catalog tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+      - name: Set up Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '22'
+      - name: Build and install the package with test dependencies
+        run: python -m pip install '.[test]'
+      - name: Run pytest
+        run: python -m pytest
+      - name: Run the Node catalog tests against the fixture replay
+        run: |
+          replay_dir=$(mktemp -d)
+          trap 'rm -rf "$replay_dir"' EXIT
+          python tests/test_catalog.py "$replay_dir/replay"
+          CATALOG_REPLAY="$replay_dir/replay" node --test tests/catalog.test.mjs
