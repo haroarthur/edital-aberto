@@ -1,5 +1,6 @@
 """Adapt relational revisions and provenance to the Portuguese catalog JSON."""
 import datetime as dt
+import re
 from dataclasses import dataclass
 
 from ..model.database import require_schema
@@ -120,10 +121,17 @@ class Snapshot:
                     lacunas=missing))
 
 
+def public_locator(locator):
+    # Free-text locators can name internal files before the reading is approved.
+    return locator if re.fullmatch(r"(?:página|bloco) [1-9][0-9]*", locator) else None
+
+
 def record_key(kind, scope, key):
     owner = read_json(scope)
     if kind in {"item", "item_result", "contract_amendment", "document"}:
         key = int(key)
+    elif kind == "page_excerpt":
+        key = public_locator(key)
     owner_path = "/".join(f"{KINDS[part]}:{number}" for part, number in zip(owner[::2], owner[1::2], strict=True))
     return [KINDS[kind], owner_path or "compra", key]
 
@@ -145,7 +153,7 @@ def pages_for(excerpts, records, active):
         citation = (digest, purchase["revisao"], data["localizador"], data.get("parte"))
         pages[citation] = dict(documento=number, dono="compra", revisao_documento=digest, revisao_compra=purchase["revisao"],
                                revisao=row["id"], estado=state, leitura=row["content_sha256"],
-                               localizador=data["localizador"], sha256_original=data.get("sha256_original"))
+                               localizador=public_locator(data["localizador"]), sha256_original=data.get("sha256_original"))
     pending = [dict(documento=key[-1], dono=key[1], revisao_documento=r["revisao"]) for key, r in active.items()
                if key[0] == "documento" and r["revisao"] not in covered]
     return list(pages.values()), pending

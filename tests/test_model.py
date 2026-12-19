@@ -211,16 +211,24 @@ def test_interrupted_batch_is_visible_in_the_catalog_and_rebuild(tmp_path, monke
     from edital_aberto.catalog.history import Snapshot
     from edital_aberto.pipeline import run
 
-    database, rebuilt = tmp_path / "interrupted.sqlite3", tmp_path / "rebuilt.sqlite3"
+    output = example(tmp_path / "archive", ROOT / "examples/sergipe")
+    database, rebuilt = Path(output["banco"]), tmp_path / "rebuilt.sqlite3"
 
     def interrupt(self, control):
         raise KeyboardInterrupt
 
     monkeypatch.setattr(run.Ingestion, "procurement", interrupt)
     with pytest.raises(KeyboardInterrupt):
-        run.ingest(database, [BOQUIM], budget=500)
+        run.ingest(database, [BOQUIM, PEDRINHAS, CUMBE, "13118245000160-1-000029/2026", "13128814000158-1-000144/2026"], budget=500)
     rebuild(database, rebuilt)
     with connect(rebuilt, readonly=True) as db:
-        assert db.execute("SELECT completed FROM observation_batch").fetchone()[0] == 0
         notes = Snapshot(db).context(None)["lacunas"]["observações"]
         assert "Lote interrompido: nem todas as consultas previstas foram feitas." in notes
+        query = (ROOT / "docs/stage-one.sql").read_text(encoding="utf-8").rsplit(";", 2)[-2]
+        rows = [dict(row) for row in db.execute(query)]
+        assert len({r["procurement_control"] for r in rows if r["lote_concluido"] == 0}) == 5
+        [missing] = [r for r in rows if r["procurement_control"] == BOQUIM and r["lote_concluido"] == 0]
+        assert (missing["state"], missing["status"], missing["resposta"], missing["sequencialDocumento"]) == (
+            "unrecorded", None, None, None)
+        assert any(r["procurement_control"] == BOQUIM and r["lote_concluido"] == 1 and r["sequencialDocumento"] == 1
+                   for r in rows)

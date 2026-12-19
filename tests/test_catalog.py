@@ -73,6 +73,34 @@ def test_page_release_and_revocation_match_the_exact_revision(catalog, tmp_path)
     assert not list((withheld / "textos").iterdir())
 
 
+def test_public_catalog_withholds_free_text_page_locator(catalog, tmp_path):
+    from edital_aberto.model.load import materialize
+    from edital_aberto.pncp.identifiers import canonical_json
+    from edital_aberto.raw.store import Capture, add_batch, add_capture, finish_batch
+
+    database, _, _, _ = catalog
+    page = read_json((SAMPLE / "award_page.json").read_bytes())
+    order = read_json((SAMPLE / "order.json").read_bytes())
+    locator = "homologacao/parecer-interno.pdf, página 1"
+    body = canonical_json(dict(page, localizador=locator)).encode()
+    observed = order["segunda"]["observado_em"]
+    with connect(database) as db:
+        batch = add_batch(db, "leitura-interna", observed)
+        add_capture(db, batch, Capture(None, observed, "saved", body, hints={"source": "sergipe_page", "observations": [dict(
+            endpoint=None, table="page_excerpt", path="", control=PAGE_NOTICE, owner=("document", 26), representation="excerpt")]}))
+        finish_batch(db, batch)
+        materialize(db)
+        edition = Snapshot(db).edition
+        assert db.execute("SELECT localizador FROM page_excerpt WHERE localizador=?", (locator,)).fetchone()[0] == locator
+    site = tmp_path / "public"
+    notice = detail(site, project_catalog(database, edition, site))
+    public_pages = notice["paginas"]
+    evidence = read_ref(site, notice["evidencia"])
+    assert [p.get("localizador") for p in public_pages] == ["página 1", None]
+    assert [p["localizador"] for p in evidence["paginas"]] == ["página 1", None]
+    assert [r["chave"][-1] for r in evidence["registros"] if r["tipo"] == "pagina"] == ["página 1", None]
+
+
 def test_rejects_approval_for_another_snapshot_and_corrupt_catalog_object(catalog, tmp_path):
     database, site, before, after = catalog
     with pytest.raises(InvalidObservation, match="outra edição"):

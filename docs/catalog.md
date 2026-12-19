@@ -24,7 +24,7 @@ edital-aberto catalogo BANCO_SQLITE DIRETORIO --ate SHA_DE_DESTINO --de SHA_DE_O
 
 O catálogo usa o corte mais recente sem `--ate`. Use um diretório novo ao migrar de outra fonte. Não execute dois gravadores no mesmo diretório. Sem `--de`, o site exibe o histórico inteiro até o corte.
 
-Sem `--aprovacao`, o catálogo omite todo texto de páginas. O JSON de aprovação tem `edicao` (SHA-256) e `paginas` (lista). Cada entrada contém `aviso`, `revisao_compra`, `revisao_documento`, `leitura` (SHA-256 do registro de página), `origem: "orgao"` e `dados` (registro de página aprovado na íntegra). A ferramenta compara o hash do registro com o histórico verificado e só usa seu campo `texto`. A aprovação é uma classificação anterior, não uma detecção automática pelo catálogo. Não inclua arquivos de licitantes nem seus caminhos internos. Não passe uma seleção não revisada. A edição original não sofre alteração.
+Sem `--aprovacao`, o catálogo omite todo texto de páginas. O histórico público exibe localizadores no formato `página N` ou `bloco N`, mas não exibe localizadores livres. O JSON de aprovação tem `edicao` (SHA-256) e `paginas` (lista). Cada entrada contém `aviso`, `revisao_compra`, `revisao_documento`, `leitura` (SHA-256 do registro de página), `origem: "orgao"` e `dados` (registro de página aprovado na íntegra). A ferramenta compara o hash do registro com o histórico verificado e só usa seu campo `texto`. A aprovação é uma classificação anterior, não uma detecção automática pelo catálogo. Não inclua arquivos de licitantes nem seus caminhos internos. Não passe uma seleção não revisada. A edição original não sofre alteração.
 
 ## Contrato dos arquivos
 
