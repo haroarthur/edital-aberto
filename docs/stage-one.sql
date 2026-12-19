@@ -1,14 +1,18 @@
--- Boquim: soma dos resultados presentes, não estimativa para itens sem resultado.
-SELECT p.numeroControlePNCP, p.valorTotalHomologado AS publicado_centavos,
-       COUNT(r.revision_id) AS resultados, SUM(r.valorTotalHomologado) AS observado_centavos
+-- Boquim: valor publicado exato e soma aproximada só dos resultados presentes.
+SELECT p.numeroControlePNCP, p.valorTotalHomologado AS publicado_brl,
+       COUNT(r.revision_id) AS resultados, SUM(r.valorTotalHomologado) AS observado_brl_aproximado
 FROM current_procurement p
 LEFT JOIN current_item_result r ON r.procurement_control=p.procurement_control
 WHERE p.procurement_control='11270608000152-1-000007/2026'
 GROUP BY p.revision_id;
+SELECT numeroItem, sequencialResultado, valorTotalHomologado, raw_response_id, json_path
+FROM current_item_result
+WHERE procurement_control='11270608000152-1-000007/2026'
+ORDER BY numeroItem, sequencialResultado;
 
--- Pedrinhas: valor publicado e termos são fontes diferentes.
+-- Pedrinhas: valores publicados exatos e soma aproximada dos acréscimos.
 SELECT c.numeroControlePNCP, c.valorInicial, c.valorGlobal,
-       COUNT(t.revision_id) AS termos, SUM(t.valorAcrescido) AS acrescimo_centavos
+       COUNT(t.revision_id) AS termos, SUM(t.valorAcrescido) AS acrescimo_brl_aproximado
 FROM current_contract c LEFT JOIN current_contract_amendment t ON t.parent_id=c.entity_id
 WHERE c.procurement_control='13098736000196-1-000136/2025'
 GROUP BY c.revision_id;

@@ -1,6 +1,9 @@
 """PNR-53: snapshot the real procurement observations without losing provenance."""
+from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
+
+import pytest
 
 from edital_aberto.cli import example
 from edital_aberto.model.database import connect
@@ -16,19 +19,21 @@ CUMBE = "13112289000182-1-000010/2026"
 
 def test_sql_answers_the_three_reference_questions(tmp_path):
     output = example(tmp_path, ROOT / "examples/sergipe")
+    statements = (ROOT / "docs/stage-one.sql").read_text(encoding="utf-8").strip().removesuffix(";")
+    boquim, results, pedrinhas, amendments, cumbe, _ = statements.split(";")
     with connect(Path(output["banco"]), readonly=True) as db:
-        total = db.execute("""SELECT valorTotalHomologado,
-            (SELECT SUM(valorTotalHomologado) FROM current_item_result WHERE procurement_control=p.procurement_control),
-            (SELECT COUNT(*) FROM current_item_result WHERE procurement_control=p.procurement_control)
-            FROM current_procurement p WHERE p.procurement_control=?""", (BOQUIM,)).fetchone()
-        assert tuple(total) == (13510, 11000, 3)
-        contract = db.execute("""SELECT c.numeroControlePNCP, c.valorGlobal, c.valorInicial, COUNT(*), SUM(a.valorAcrescido)
-            FROM current_contract c JOIN current_contract_amendment a ON a.parent_id=c.entity_id
-            WHERE c.procurement_control=? GROUP BY c.numeroControlePNCP""", (PEDRINHAS,)).fetchone()
-        assert tuple(contract) == ("13098736000196-2-000072/2025", 232364864, 232364864, 7, 17265802)
-        events = db.execute("""SELECT categoriaLogManutencaoNome, COUNT(*) FROM current_event
-            WHERE procurement_control=? AND tipoLogManutencaoNome='Retificação' GROUP BY 1 ORDER BY 1""", (CUMBE,))
-        assert [tuple(row) for row in events] == [("Contratação", 3), ("Item de Contratação", 5)]
+        total = db.execute(boquim).fetchone()
+        assert tuple(total) == (BOQUIM, "135.1", 3, pytest.approx(110.0, rel=0, abs=1e-8))
+        amounts = [row["valorTotalHomologado"] for row in db.execute(results)]
+        assert amounts == ["12.0", "49.0", "49.0"]
+        contract = db.execute(pedrinhas).fetchone()
+        assert tuple(contract) == ("13098736000196-2-000072/2025", "2323648.64", "2323648.64", 7,
+                                   pytest.approx(172658.02, rel=0, abs=1e-8))
+        terms = [row["valorAcrescido"] for row in db.execute(amendments)]
+        assert terms == ["172658.02", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0"]
+        assert Decimal(contract["valorInicial"]) + sum(map(Decimal, terms)) == Decimal("2496306.66")
+        events = [row["categoriaLogManutencaoNome"] for row in db.execute(cumbe)]
+        assert sorted(events) == ["Contratação"] * 3 + ["Item de Contratação"] * 5
 
 
 def test_rebuild_retains_saved_bytes_and_all_paths_have_a_dictionary_entry(tmp_path):
@@ -97,7 +102,7 @@ def test_capture_cutoff_records_calls_not_made_without_inventing_a_response(tmp_
         rows = db.execute("""SELECT s.state,r.status,r.body,r.sha256 FROM response_state s
             JOIN raw_response r ON r.id=s.raw_response_id WHERE s.endpoint IN ('procurement','items') ORDER BY r.id""")
         assert [tuple(row) for row in rows] == [("ok", 200, body, sha256(body).hexdigest()), ("not_made", None, None, None)]
-        assert db.execute("SELECT valorTotalHomologado FROM current_procurement").fetchone()[0] == 13510
+        assert db.execute("SELECT numeroControlePNCP FROM current_procurement").fetchone()[0] == BOQUIM
 
 
 def test_http_empty_and_failed_are_classified_by_the_declared_endpoint():

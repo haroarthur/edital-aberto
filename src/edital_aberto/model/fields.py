@@ -76,15 +76,7 @@ def sql_value(field, record):
         return None
     if value is None or json_type(value) not in field.types.split("|"):
         return None
-    if field.unit == "centavo":
-        numerator, denominator = Decimal(value).as_integer_ratio()
-        cents, remainder = divmod(numerator * 100, denominator)
-        if remainder or not -(2**63) <= cents < 2**63:
-            raise ValueError(f"{field.column}: preço não cabe em centavos SQLite sem arredondar")
-        return cents
-    if isinstance(value, Decimal):
-        return str(value)
-    return value
+    return str(value) if field.sql_type == "TEXT" and type(value) in (Decimal, int) else value
 
 
 def unclassified(db):

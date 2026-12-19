@@ -63,8 +63,8 @@ contract,/usuario,object,,,,,não observado,Sem interpretação adicional nesta 
 contract,/usuario/nome,string,usuario_nome,TEXT,,,não observado,Nome divulgado pela fonte.
 contract,/usuarioNome,string,usuarioNome,TEXT,,,não observado,Nome do usuário ou sistema que enviou o registro ao PNCP.
 contract,/valorAcumulado,decimal|integer,valorAcumulado,TEXT,BRL,,não observado,Valor informado pela fonte: acumulado. Decimal em texto sem perda de precisão.
-contract,/valorGlobal,decimal|integer,valorGlobal,INTEGER,centavo,,não observado,Valor global publicado no registro; termos podem informar alterações posteriores. A coluna armazena centavos exatos.
-contract,/valorInicial,decimal|integer,valorInicial,INTEGER,centavo,,não observado,"Valor inicial informado no contrato, antes dos termos. A coluna armazena centavos exatos."
+contract,/valorGlobal,decimal|integer,valorGlobal,TEXT,BRL,,não observado,Valor global publicado no registro; termos podem informar alterações posteriores. Decimal em texto sem perda de precisão.
+contract,/valorInicial,decimal|integer,valorInicial,TEXT,BRL,,não observado,"Valor inicial informado no contrato, antes dos termos. Decimal em texto sem perda de precisão."
 contract,/valorParcela,decimal|integer,valorParcela,TEXT,BRL,,não observado,Valor informado pela fonte: parcela. Decimal em texto sem perda de precisão.
 contract@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 contract@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
@@ -113,8 +113,8 @@ contract_amendment,/unidade/nomeUnidade,string,unidade_nomeUnidade,TEXT,,,não o
 contract_amendment,/unidade/ufNome,string,unidade_ufNome,TEXT,,,não observado,Nome da UF da unidade.
 contract_amendment,/unidade/ufSigla,string,unidade_ufSigla,TEXT,,IBGE UF,não observado,Sigla da UF da unidade.
 contract_amendment,/unidadeSubrogada,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract_amendment,/valorAcrescido,decimal|integer,valorAcrescido,INTEGER,centavo,,não observado,"Acréscimo ou supressão informada pelo termo, com sinal. A coluna armazena centavos exatos."
-contract_amendment,/valorGlobal,decimal|integer,valorGlobal,INTEGER,centavo,,não observado,Valor global publicado no registro; termos podem informar alterações posteriores. A coluna armazena centavos exatos.
+contract_amendment,/valorAcrescido,decimal|integer,valorAcrescido,TEXT,BRL,,não observado,"Acréscimo ou supressão informada pelo termo, com sinal. Decimal em texto sem perda de precisão."
+contract_amendment,/valorGlobal,decimal|integer,valorGlobal,TEXT,BRL,,não observado,Valor global publicado no registro; termos podem informar alterações posteriores. Decimal em texto sem perda de precisão.
 contract_amendment,/valorParcela,decimal|integer,valorParcela,TEXT,BRL,,não observado,Valor informado pela fonte: parcela. Decimal em texto sem perda de precisão.
 contract_documents@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 contract_documents@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
@@ -270,7 +270,7 @@ item_result,/situacaoCompraItemResultadoNome,string,situacaoCompraItemResultadoN
 item_result,/timezoneCotacaoMoedaEstrangeira,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item_result,/tipoPessoa,string,tipoPessoa,TEXT,,PF/PJ,não observado,"Código da categoria de pessoa do fornecedor, conforme o domínio PNCP."
 item_result,/valorNominalMoedaEstrangeira,decimal|integer|null,valorNominalMoedaEstrangeira,TEXT,,,sim,Valor informado pela fonte: nominal moeda estrangeira. Decimal em texto sem perda de precisão.
-item_result,/valorTotalHomologado,decimal|integer,valorTotalHomologado,INTEGER,centavo,,não observado,Valor homologado informado pela fonte; não é a soma de resultados capturados. A coluna armazena centavos exatos.
+item_result,/valorTotalHomologado,decimal|integer,valorTotalHomologado,TEXT,BRL,,não observado,Valor homologado informado pela fonte; não é a soma de resultados capturados. Decimal em texto sem perda de precisão.
 item_result,/valorUnitarioHomologado,decimal|integer,valorUnitarioHomologado,TEXT,BRL,,não observado,Valor informado pela fonte: unitario homologado. Decimal em texto sem perda de precisão.
 item_results@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 item_results@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
@@ -406,7 +406,7 @@ procurement,/unidadeOrgao/ufSigla,string,unidadeOrgao_ufSigla,TEXT,,IBGE UF,não
 procurement,/unidadeSubRogada,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 procurement,/usuarioNome,string,usuarioNome,TEXT,,,não observado,Nome do usuário ou sistema que enviou o registro ao PNCP.
 procurement,/valorTotalEstimado,decimal|integer,valorTotalEstimado,TEXT,BRL,,não observado,Valor informado pela fonte: total estimado. Decimal em texto sem perda de precisão.
-procurement,/valorTotalHomologado,decimal|integer,valorTotalHomologado,INTEGER,centavo,,não observado,Valor homologado informado pela fonte; não é a soma de resultados capturados. A coluna armazena centavos exatos.
+procurement,/valorTotalHomologado,decimal|integer,valorTotalHomologado,TEXT,BRL,,não observado,Valor homologado informado pela fonte; não é a soma de resultados capturados. Decimal em texto sem perda de precisão.
 procurement@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.

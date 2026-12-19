@@ -23,10 +23,9 @@ O [dicionário de campos](../src/edital_aberto/model/fields.csv) informa tabela 
 | Padrão | Representação |
 | --- | --- |
 | Coluna PNCP | Mesmo nome da fonte. Campo aninhado concatena os nomes com `_`, como `orgaoEntidade_cnpj`. |
-| Valores da comparação | `valorTotalHomologado`, `valorInicial`, `valorGlobal` e `valorAcrescido` são centavos exatos; a regra não arredonda. |
-| Demais números decimais | `TEXT` decimal para não perder precisão de valores unitários, quantidades ou percentuais. |
+| Valores e demais números decimais | `TEXT` decimal preserva a precisão de valores em reais, quantidades e percentuais. As colunas não armazenam centavos inteiros. |
 | Data e booleano | Data ou instante ISO conforme publicado (sem forçar fuso para o horário de origem); booleanos em `INTEGER` como 0 ou 1. |
 
 Uma coluna SQL `NULL` não distingue campo ausente de valor JSON nulo. Em `source_json`, `json_type(source_json,'$.campo')` devolve SQL `NULL` para ausente e o texto `null` para um valor JSON nulo. Uma lista `[]` ainda tem tipo `array`. `response_state` separa sucesso, vazio confirmado, campo estrutural ausente, nulo, falha, resposta inválida e chamada não feita. O status HTTP e o motivo continuam separados. Um 404 só significa lista vazia em uma rota que declara a mensagem específica; ausência ou erro em outro contexto não implica exclusão.
 
-Consulte os exemplos de SQL em [`stage-one.sql`](stage-one.sql). Eles mantêm os valores publicados separados das somas feitas sobre os registros disponíveis. No inventário, `unrecorded` indica que não há captura para o controle no último lote. Isso não confirma uma lista vazia nem equivale a `not_made`, que tem uma captura com o motivo. O término do lote não garante que todas as chamadas deram certo. O catálogo e o modelo são locais. A origem e os [termos dos dados](../DATA.md) não mudam com o formato.
+Consulte os exemplos de SQL em [`stage-one.sql`](stage-one.sql). `SUM()` do SQLite pode converter texto decimal em ponto flutuante. Por isso os exemplos chamam essas somas de aproximadas. Para somar com exatidão, leia os valores em texto e use aritmética decimal, como o catálogo faz nas comparações. No inventário, `unrecorded` indica que não há captura para o controle no último lote. Isso não confirma uma lista vazia nem equivale a `not_made`, que tem uma captura com o motivo. O término do lote não garante que todas as chamadas deram certo. O catálogo e o modelo são locais. A origem e os [termos dos dados](../DATA.md) não mudam com o formato.
