@@ -156,8 +156,8 @@ export async function periodos(p, ref, uf) {
 export async function particao(p, ref, uf, mes) {
   conferir(p, ref, `${uf}/${mes}`);
   const dado = await arquivo(p, ref);
-  exigir((p.schema === 1 ? dado?.edicao === p.manifesto.sha256 : dado?.schema === 2 && dado.uf === uf &&
-    dado.mes === mes && dado.recorte === ref.recorte) && Array.isArray(dado.linhas) && dado.linhas.length === ref.linhas &&
+  exigir((p.schema === 1 ? dado?.edicao === p.manifesto.sha256 : dado?.schema === 2 && dado.uf === uf && dado.mes === mes) &&
+    Array.isArray(dado.linhas) && dado.linhas.length === ref.linhas &&
     dado.linhas.length <= 500 && dado.linhas.every(l => l && ID.test(l.id) && l.uf === uf &&
       typeof l.publicacao === "string" && (mes === "--" || l.publicacao.startsWith(`${mes}-`))));
   exigir(new Set(dado.linhas.map(l => l.id)).size === dado.linhas.length);

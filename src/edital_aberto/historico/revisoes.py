@@ -103,8 +103,7 @@ class Historico(Cobertura):
         sha = self.guardar(dados)
         entrada = self.emitir("referencia", aviso, aviso, "admitido", op["fonte"], sha=sha)
         self.estado.put("catalogo", aviso, dict(aviso=aviso, visto_primeiro=self.agora,
-            listada=None, ultima_lista=None, detalhes_pendentes=True, gatilho_detalhes=entrada,
-            recorte=op["recorte"]), aviso)
+            listada=None, ultima_lista=None, detalhes_pendentes=True, gatilho_detalhes=entrada), aviso)
         self.catalogar(aviso, dados, sha, None, self.agora)
 
     def proposta(self, dados, varredura, particao, fonte, observado, corte):

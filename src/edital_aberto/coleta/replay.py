@@ -19,12 +19,12 @@ def sergipe(pasta):
     def captura(nome):
         return Resposta.salva(ler_json((dados / f"entidades/11270608000152-2026-7/{nome}.json").read_bytes()))
 
-    def admitir(compra, fonte, recorte):
-        inicio.append(dict(acao="referencia", dados=compra, fonte=fonte, recorte=recorte))
+    def admitir(compra, fonte):
+        inicio.append(dict(acao="referencia", dados=compra, fonte=fonte))
         return compra["numeroControlePNCP"]
 
     compra = captura("contratacao")
-    aviso = admitir(compra.dados, compra.fonte, "Medicamentos")
+    aviso = admitir(compra.dados, compra.fonte)
     inicio.extend(compra.observar("compra", aviso))
     for tipo, nome in (("item", "itens"), ("evento", "contratacao_historico"), ("documento", "contratacao_arquivos")):
         inicio.extend(captura(nome).observar(tipo, aviso))
@@ -44,7 +44,7 @@ def sergipe(pasta):
     publicacao = f"{CONSULTA}/v1/contratacoes/publicacao"
     for obra in obras:
         compra = obra["contratacao"]
-        aviso = admitir(compra, publicacao, "Obras e engenharia")
+        aviso = admitir(compra, publicacao)
         exigir(aviso == obra["numeroControlePNCP"], "obra de outro aviso")
         # A captura de obras guarda a linha da listagem, não uma consulta individual da compra.
         orgao = compra["orgaoEntidade"]["cnpj"]
@@ -58,7 +58,7 @@ def sergipe(pasta):
     pedrinhas = ler_json((dados / "eventos/contrato_com_termos.json").read_bytes())
     contrato = pedrinhas["contrato"]
     aviso = admitir(dict(numeroControlePNCP=pedrinhas["contratacao_numeroControlePNCP"],
-                         dataPublicacaoPncp=pedrinhas["contratacao_dataPublicacaoPncp"]), publicacao, "Obras e engenharia")
+                         dataPublicacaoPncp=pedrinhas["contratacao_dataPublicacaoPncp"]), publicacao)
     orgao = contrato["orgaoEntidade"]["cnpj"]
     base = f"{PNCP}/v1/orgaos/{orgao}/contratos"
     sequencial, ano = aviso.split("-1-")[1].split("/")

@@ -2,6 +2,8 @@
 
 A unidade de consulta é uma compra pelo número de controle completo. O comprador pode publicar um contrato sem alterar a compra. Por isso o histórico acompanha também as entidades vinculadas, e a comparação não é uma diferença entre duas linhas da compra.
 
+O [modelo de dados e metadados](modelo-de-dados.md) define as chaves, os dois instantes de cada mudança e os critérios de partição.
+
 ## Limites do pacote
 
 | Módulo em `src/edital_aberto` | Responsabilidade | Contrato |

@@ -55,11 +55,13 @@ async function edicao(t) {
   return {p, url, linhas, refUF, ref, acessos, falhar};
 }
 
-test("número de edital não substitui ID exato e os filtros não fazem pedidos", async t => {
+test("o exemplo reúne temas diferentes na mesma UF e mês e filtra o arquivo sem novos pedidos", async t => {
   const {linhas, acessos} = await edicao(t);
   const antes = acessos.length;
   const ids = opts => filtrar(linhas, opts).map(l => l.id).sort();
-  assert.deepEqual(ids({termo: "4/2026"}), ["13098181000182-1-000160/2026", PINHAO, "13118245000160-1-000028/2026"]);
+  assert.deepEqual(ids({termo: "4/2026"}), [
+    "11270608000152-1-000007/2026", "13098181000182-1-000160/2026", PINHAO, "13118245000160-1-000028/2026",
+  ]);
   assert.deepEqual(ids({termo: "4/2026", municipio: "Pinhao"}), [PINHAO]);
   assert.deepEqual(ids({termo: PINHAO}), [PINHAO]);
   assert.deepEqual(ids({termo: "quadra", limite: "2026-09-30"}), ["13098181000182-1-000160/2026"]);
@@ -68,14 +70,14 @@ test("número de edital não substitui ID exato e os filtros não fazem pedidos"
 });
 
 test("arquivo faltante, alterado ou limitado não vira resultado vazio; a mesma partição recupera", async t => {
-  const {p, ref, falhar} = await edicao(t);
+  const {p, ref, linhas, falhar} = await edicao(t);
   const carregar = () => particao(p, ref, "SE", "2026-09");
   for (const [modo, tipo] of [["ausente", "ausente"], ["corrompido", "invalido"], ["sem-rede", "rede"], ["limite", "limite"]]) {
     falhar(modo, ref);
     await assert.rejects(carregar, e => e.tipo === tipo && (modo !== "limite" || e.espera === 37));
   }
   falhar("normal");
-  assert.equal((await carregar()).length, 5);
+  assert.deepEqual(await carregar(), linhas);
 });
 
 test("confere a edição de novo se a retirada chega durante a leitura", async t => {

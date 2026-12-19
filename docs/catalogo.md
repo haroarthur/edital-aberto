@@ -6,7 +6,7 @@ O catálogo mostra o recorte, a data da edição e as lacunas reportadas. Uma UF
 
 ## Conferir localmente
 
-Com a distribuição instalada conforme o [guia de primeira consulta](../README.md), use os cinco avisos salvos de Sergipe e o trecho de homologação de referência. O replay é local, não é uma extração nova e não autoriza a publicação da amostra.
+Com a distribuição instalada conforme o [guia de primeira consulta](../README.md), use o mesmo exemplo de Sergipe e o trecho de homologação de referência. O replay é local, não é uma extração nova e não autoriza a publicação da amostra.
 
 ```sh
 raiz=$(mktemp -d)
@@ -14,7 +14,7 @@ python tests/test_catalogo.py "$raiz/replay"
 python -m http.server --bind 127.0.0.1 --directory "$raiz/replay/site-disponivel" 8000
 ```
 
-Abra `http://127.0.0.1:8000`, selecione `SE` e `09/2026`, busque `4/2026` e filtre `Pinhão`. Para conferir a página, limpe o município, busque `8/2026`, abra seu histórico e escolha `Ler página`. Encerre o servidor. Com Node.js 22 ou posterior, execute `CATALOGO_REPLAY="$raiz/replay" node --test tests/catalogo.test.mjs` para conferir o consumo dos arquivos e as falhas de rede. Remova o diretório temporário após o teste.
+Abra `http://127.0.0.1:8000`, selecione `SE` e `09/2026`, busque `4/2026` e confira os quatro avisos, incluindo o de Boquim. Filtre `Pinhão` para ver um só aviso. Para conferir a página, limpe o município, busque `8/2026`, abra seu histórico e escolha `Ler página`. Encerre o servidor. Com Node.js 22 ou posterior, execute `CATALOGO_REPLAY="$raiz/replay" node --test tests/catalogo.test.mjs` para conferir o consumo dos arquivos e as falhas de rede. Remova o diretório temporário após o teste.
 
 Para preparar uma edição própria sem rede:
 
@@ -28,7 +28,7 @@ Sem `--aprovacao`, o catálogo omite todo texto de páginas. O JSON de aprovaç�
 
 ## Contrato dos arquivos
 
-O leitor aceita as versões estáticas 1 e 2. Para migrar da versão 1, gere a versão 2 em uma pasta nova. O formato do Parquet não muda.
+O leitor aceita as versões estáticas 1 e 2. Para migrar da versão 1, gere a versão 2 em uma pasta nova. O formato do Parquet não muda. Só a UF e o mês de publicação definem a partição. Se o conteúdo exceder o limite de tamanho ou de avisos, escolha uma parte numerada. O tema não separa os avisos em arquivos.
 
 1. Na versão 2, `atual-catalogo.json` aponta para dois objetos: o manifesto original, com seu SHA-256, e um resumo derivado que contém esse mesmo SHA-256. Este ponteiro mutável é a raiz de confiança do site. Um SHA-256 detecta corrupção; não autentica quem alterou o ponteiro. Sirva-o por HTTPS com revalidação comprovada.
 2. Os nomes de `dados/` e `textos/` são hashes do conteúdo. A raiz liga ao manifesto o contexto da comparação, a árvore de diretórios e as liberações de páginas. Os arquivos de metadados incluem o escopo, não o hash da edição corrente. Uma atualização consulta a última geração que tocou cada aviso e conserva os objetos sem mudanças. Uma permissão só vale para a edição explicitamente indicada. Sem nova aprovação, o gerador remove o texto da pasta servida. Cada referência contém o tamanho exato, até 512 KiB de JSON descomprimido. O catálogo baixa, após seleção, apenas o diretório de meses da UF, um arquivo de até 500 avisos e, sob demanda, os detalhes e a página selecionados. O tamanho e o hash são verificados antes de ler o JSON. O leitor só busca a comparação quando solicitada. Objetos de histórico grandes se dividem em trechos de JSON ordenados, cada um com tamanho e hash próprios. Um registro que excede o limite de uma linha de listagem, uma página ou uma raiz excessiva interrompe a preparação antes de trocar o ponteiro. O manifesto original é o mesmo do leitor; o navegador não segue as referências Parquet nem baixa índices nacionais.

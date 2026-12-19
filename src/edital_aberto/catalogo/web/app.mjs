@@ -140,7 +140,7 @@ function limparBusca(status) {
 
 function trocarPartes(refs) {
   $("label-parte").hidden = refs.length < 2;
-  opcoes("parte", "Escolha o arquivo", refs.map((r, i) => [String(i + 1), `${r.recorte || `${i + 1} de ${refs.length}`} · ${tamanho(r.bytes)}`]));
+  opcoes("parte", "Escolha o arquivo", refs.map((r, i) => [String(i + 1), `${i + 1} de ${refs.length} · ${tamanho(r.bytes)}`]));
   if (refs.length === 1) $("parte").value = "1";
 }
 

@@ -16,10 +16,10 @@ python -m http.server 8000 --bind 127.0.0.1 --directory saida/site
 
 Com a distribuição instalada, `edital-aberto exemplo saida` também funciona fora da árvore de código. O comando mostra os hashes `de` e `ate` das duas edições do replay. A data de observação indica a ordem do ensaio, não a data de captura ou de publicação no PNCP.
 
-1. Abra <http://127.0.0.1:8000>. Escolha `SE`, `09/2026` e o arquivo `Medicamentos`. Busque `Boquim` e abra o histórico de `11270608000152-1-000007/2026`.
+1. Abra <http://127.0.0.1:8000>. Escolha `SE` e `09/2026`. Busque `Boquim` e abra o histórico de `11270608000152-1-000007/2026`.
 2. Em **O que mudou**, confira os contratos 13 e 14. A compra não mudou. Use **Ver fonte** para conferir o registro e a revisão. Compare o total homologado de R$ 135,10 com R$ 110,00 nos três resultados disponíveis. **O que falta** explica por que não se pode atribuir o saldo ao item 8026034.
-3. Baixe a comparação JSON. Em `Obras e engenharia`, limpe os filtros e procure `4/2026`: há três avisos nesse arquivo e apenas um em Pinhão. Naquele mesmo mês, a compra de Boquim também tem número 04, mas em outro arquivo. Use o ID completo para identificar uma compra.
-4. No arquivo de obras, busque `8/2026` para ler a página 1 do documento 26 de Aracaju. Procure `Cumbe` para conferir retificações sem valores. Para Pedrinhas, escolha `UF não informada`, `11/2026` e o ID `13098736000196-1-000136/2025`. A amostra só traz o ID e a data de publicação da compra. O contrato identifica o município. Os sete termos produzem um cálculo, não uma atualização do valor publicado.
+3. Baixe a comparação JSON. Limpe os filtros e procure `4/2026`. Há quatro avisos, incluindo a compra de Boquim com número 04. Filtre pelo município `Pinhão` para ver apenas um. Use o ID completo para identificar uma compra.
+4. Limpe o município e busque `8/2026` para ler a página 1 do documento 26 de Aracaju. Procure `Cumbe` para conferir retificações sem valores. Para Pedrinhas, escolha `UF não informada`, `11/2026` e o ID `13098736000196-1-000136/2025`. A amostra só traz o ID e a data de publicação da compra. O contrato identifica o município. Os sete termos produzem um cálculo, não uma atualização do valor publicado.
 
 Encerre o servidor com `Ctrl+C`. Um link para a fonte oficial leva ao PNCP e requer rede. Para repetir a comparação sem abrir a fonte, copie os dois hashes indicados pelo exemplo para `DE` e `ATE`:
 

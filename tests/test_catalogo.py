@@ -5,10 +5,12 @@ from pathlib import Path
 import pytest
 
 from test_edicoes import Rodada, ler, observar
-from edital_aberto.cli import projetar
+from edital_aberto.cli import exemplo, projetar
 from edital_aberto.historico import HistoricoInvalido, hash_json, ler_json
 
 ID_PAGINA = "13118245000160-1-000029/2026"
+SEM_ARQUIVOS = dict(acao="conjunto", tipo="documento", aviso=ID_PAGINA, dono="compra",
+                    dados=[], total=0, fonte="/arquivos")
 
 
 def replay(raiz):
@@ -30,8 +32,7 @@ def replay(raiz):
         falha = dict(estado=estado, parte=pagina["parte"], localizador=pagina["localizador"])
         resultados[estado] = r.gravar(estado, "texto", {**texto, "dados": falha})["edicao"]
     r.gravar("restaurado", "texto", texto)
-    resultados["retirada"] = r.gravar("sem-arquivo", "detalhes", dict(acao="conjunto", tipo="documento",
-        aviso=ID_PAGINA, dono="compra", dados=[], total=0, fonte="/arquivos"))["edicao"]
+    resultados["retirada"] = r.gravar("sem-arquivo", "detalhes", SEM_ARQUIVOS)["edicao"]
     resultados["substituida"] = r.gravar("reativada", "detalhes", observar("documento", documento, aviso=ID_PAGINA))["edicao"]
     return resultados, dict(**citacao, leitura=hash_json(pagina), origem="orgao", dados=pagina)
 
@@ -171,7 +172,10 @@ def test_historico_extenso_reconstroi_todas_as_leituras_em_partes_limitadas(tmp_
 if __name__ == "__main__":
     raiz = Path(sys.argv[1])
     raiz.mkdir()
-    edicoes, aprovado = replay(raiz / "parquet")
-    for estado in ("disponivel", "retirada"):
-        edicao = edicoes[estado]
-        projetar(raiz / "parquet", edicao, raiz / f"site-{estado}", aprovacao={"edicao": edicao, "paginas": [aprovado]})
+    dados = exemplo(raiz)
+    (raiz / "site").rename(raiz / "site-disponivel")
+    r = Rodada(raiz / "acervo")
+    r.edicao = dados["ate"]
+    r.cursores["detalhes"] = r.a.verificar()["etapas"]["detalhes"]["cursor"]
+    retirada = r.gravar("sem-arquivo", "detalhes", SEM_ARQUIVOS)
+    projetar(r.a.raiz, retirada["edicao"], raiz / "site-retirada", de=dados["de"])

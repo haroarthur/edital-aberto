@@ -11,7 +11,6 @@ class Aviso:
     id: str
     uf: str
     mes: str
-    recorte: str
     ultima: int
     alteracao: int
     tamanho: int
@@ -23,13 +22,13 @@ def escopo(r):
         mes = dt.date.fromisoformat((r["data_publicacao"] or "")[:10]).isoformat()[:7]
     except ValueError:
         mes = "--"
-    return r["uf"] if r["uf"] in UFS else "--", mes, r.get("recorte", "")
+    return r["uf"] if r["uf"] in UFS else "--", mes
 
 
 def listar(edicao: Edicao):
     campos = ("objeto", "orgao", "municipio", "encerramento", "numero_compra", "elegibilidade", "listada", "detalhes_pendentes")
     for aviso, r, geracao, alteracao, tamanho in edicao.listar(escopo):
-        uf, mes, recorte = escopo(r)
+        uf, mes = escopo(r)
         resumo = dict({c: r[c] for c in campos}, id=aviso, uf=uf, publicacao=r["data_publicacao"] or "",
                       revisao=r["revisao_compra"])
-        yield Aviso(aviso, uf, mes, recorte, geracao, alteracao, tamanho, resumo)
+        yield Aviso(aviso, uf, mes, geracao, alteracao, tamanho, resumo)

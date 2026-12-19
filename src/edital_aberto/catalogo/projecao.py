@@ -68,7 +68,6 @@ def linhas(dados, edicao, de, geracao, grupo, velhas):
 
 def atualizar(dados, edicao, de, geracao, chave, grupo, refs):
     primeiro = next(grupo)
-    refs = [r for r in refs if r["recorte"] == chave["recorte"]]
     velhas = linhas_anteriores(dados, chave, refs)
     fluxo = linhas(dados, edicao, de, geracao, chain([primeiro], grupo), velhas)
     # Uma mudança de UF pode tirar um aviso do grupo sem tocar os demais.
@@ -76,7 +75,7 @@ def atualizar(dados, edicao, de, geracao, chave, grupo, refs):
         for _ in fluxo:
             pass
         return refs
-    return [dict(r, recorte=chave["recorte"]) for r in fatias(dados, chave, fluxo)]
+    return list(fatias(dados, chave, fluxo))
 
 
 def gerar(edicao: Edicao, destino, *, de=None, aprovacao=None, base="./"):
@@ -105,10 +104,10 @@ def construir(edicao, destino, de, aprovacao, base, ctx, anteriores, geracao):
         anteriores_uf = abrir(dados, ref) if ref else None
         if anteriores_uf:
             exigir(anteriores_uf["schema"] == 2 and anteriores_uf["uf"] == uf, "diretório de outra UF")
-        for (mes, recorte), conjunto in groupby(grupo, lambda item: (item.mes, item.recorte)):
-            chave = dict(uf=uf, mes=mes, recorte=recorte)
+        for mes, conjunto in groupby(grupo, lambda item: item.mes):
+            chave = dict(uf=uf, mes=mes)
             refs = anteriores_uf["periodos"].get(mes, []) if anteriores_uf else []
-            meses.setdefault(mes, []).extend(atualizar(dados, edicao, de, geracao, chave, conjunto, refs))
+            meses[mes] = atualizar(dados, edicao, de, geracao, chave, conjunto, refs)
         total = sum(r["linhas"] for refs in meses.values() for r in refs)
         if anteriores_uf and meses == anteriores_uf["periodos"]:
             regioes[uf] = anteriores[uf]
