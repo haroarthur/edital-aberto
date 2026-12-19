@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from edital_aberto.historico import json_canonico, ler_json
 
-origem = Path("samples/entidades/11270608000152-2026-7/contratacao.json")
+origem = Path("examples/sergipe/captures/boquim/procurement.json")
 compra = ler_json(origem.read_bytes())["data"]
 corte = "2026-12-18T12:00:00-03:00"
 horizonte = "2029-12-20"

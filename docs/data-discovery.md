@@ -16,8 +16,8 @@ Os caminhos citados são relativos à raiz do repositório.
 
 ## Conferir as capturas
 
-As respostas congeladas em `samples/` e os anexos em `tests/fixtures/documents/`
-registram a exploração. Os scripts de pesquisa foram removidos e permanecem no
+As respostas congeladas em `examples/sergipe/captures/` e `tests/fixtures/pncp/`
+registram a exploração, junto com os anexos em `tests/fixtures/documents/`. Os scripts de pesquisa foram removidos e permanecem no
 histórico do Git. Para repetir a consulta local a partir das respostas salvas, siga o
 [exemplo sem rede](../README.md#primeira-consulta-sem-rede).
 
@@ -32,7 +32,7 @@ A API não tem filtro por tipo de objeto **[V]**. O único campo parecido é
 a exploração aplicou uma expressão regular sobre `objetoCompra`, depois de
 remover ruído ("mão de obra", "reforma tributária", "Secretaria de Obras") e de
 excluir cursos, inscrições, licenças e transporte. Os padrões exatos estão em
-`samples/recorte/SE-obras-engenharia/resumo_listagem.json`.
+`tests/fixtures/pncp/scopes/se-engineering/listing_summary.json`.
 
 Li 40 objetos sorteados entre os filtrados (semente 11), e 8 não eram obra nem
 serviço de engenharia: fornecimento de água, reforma de poltronas, compra de
@@ -43,10 +43,11 @@ medi quantas obras o filtro deixou de fora.
 
 ## 1. Entidades e como se relacionam
 
-Exemplo completo em `samples/entidades/11270608000152-2026-7/`. É uma
-contratação de SE escolhida por ter todos os vínculos: itens, resultados, ata e
-contratos. O objeto dela é medicamentos, não obras. Para obras, há exemplos de
-contrato com termos e de ata em `samples/eventos/`.
+As capturas de Boquim estão em `examples/sergipe/captures/boquim/` e
+`tests/fixtures/pncp/entities/11270608000152-2026-7/`. A contratação tem vínculos
+com itens, resultados, ata e contratos. O objeto dela é medicamentos, não obras.
+Para obras, veja `examples/sergipe/captures/contract_with_amendments.json` e
+`tests/fixtures/pncp/events/price_record.json`.
 
 ```
 Órgão (CNPJ 11270608000152, FUNDO MUNICIPAL DE SAUDE, esfera M, poder E)
@@ -89,7 +90,7 @@ O que foi verificado:
 - **Plataforma de origem [V].** Toda contratação diz qual sistema a publicou
   (`usuarioNome`). No recorte filtrado: Licitanet 75, 3Tecnos 53, ASJB 52,
   Compras.gov.br 36 e outras.
-- **Tabelas de domínio [V].** Estão em `samples/dominios/`: 20 modalidades, 41
+- **Tabelas de domínio [V].** Estão em `tests/fixtures/pncp/domains/`: 20 modalidades, 41
   tipos de documento, 192 amparos legais, 12 tipos de contrato e outras. O
   manual de consulta lista só 13 modalidades **[M]**, e a API devolve 20 **[V]**.
 
@@ -97,7 +98,7 @@ O que foi verificado:
 
 ## 2. Campos estruturados e o que só aparece nos documentos
 
-Preenchimento medido em `samples/recorte/SE-obras-engenharia/campos.json`:
+Preenchimento medido em `tests/fixtures/pncp/scopes/se-engineering/fields.json`:
 
 | Entidade | Registros medidos | Campos |
 |---|---|---|
@@ -149,7 +150,7 @@ Preenchimento medido em `samples/recorte/SE-obras-engenharia/campos.json`:
 - **Valor estimado de placeholder.** O `valorTotalEstimado` vem ≤ R$ 1 em 22 de
   237 contratações do recorte. Pelo detalhe, 12 delas são "Compra totalmente
   sigilosa" e 10 são "Compra sem sigilo", ou seja, valor de placeholder.
-  Evidência: `samples/recorte/SE-obras-engenharia/valor_estimado_baixo.json`.
+  Evidência: `tests/fixtures/pncp/scopes/se-engineering/low_estimated_value.json`.
 - **Obra vem como um item só.** Numa amostra de 30 contratações filtradas, 25
   têm 1 item, com descrição igual ao objeto, quantidade 1 e o valor total da
   obra. As outras: 3 com 2 itens, 1 com 3 e 1 com 8.
@@ -182,7 +183,7 @@ anterior nem posterior. Ver a seção 6.
 ## 3. Tipos de documento e proporção
 
 Documentos ativos das 237 contratações, contando os da contratação, das atas e
-dos contratos. Evidência: `samples/recorte/SE-obras-engenharia/estatisticas.json`.
+dos contratos. Evidência: `tests/fixtures/pncp/scopes/se-engineering/statistics.json`.
 
 | Tipo informado pela API | Docs | % | MB |
 |---|---:|---:|---:|
@@ -235,7 +236,7 @@ O que foi verificado:
 
 A exploração usou a semente 7. A amostra dá 1 vaga a cada tipo presente e
 reparte o resto pelo volume de cada tipo. Os arquivos reais e a análise estão
-em `tests/fixtures/documents/` (`analise.json` e `secoes.json`). ZIPs foram abertos e
+em `tests/fixtures/documents/` (`analysis.json` e `sections.json`). ZIPs foram abertos e
 os PDFs de dentro analisados. Os 20 documentos somam 38 PDFs: 16 baixados direto
 e 22 de dentro de ZIPs.
 
@@ -317,7 +318,8 @@ inferência, e não fiz.
 
 ## 6. Retificações, cancelamentos e contratos ou atas posteriores
 
-Exemplos reais em `samples/eventos/`.
+Exemplos reais em `tests/fixtures/pncp/events/` e no
+`examples/sergipe/captures/contract_with_amendments.json`.
 
 ### Situação da contratação [V]
 
@@ -385,7 +387,7 @@ ata podem vir vazios mesmo com a ata vigente (`ata_registro_precos.json`).
 
 ## 7. Limitações vistas na prática
 
-Respostas brutas em `samples/limites/`.
+Respostas brutas em `tests/fixtures/pncp/limits/`.
 
 1. **Limite de requisições [V].** A API de consulta (`/api/consulta`) devolve
    429 com uma página HTML ("Limite de requisições excedido") acima de cerca de

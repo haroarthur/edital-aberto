@@ -22,8 +22,9 @@ as dependências para `historico` e `dossie` são explícitas.
 
 `cli.py` liga o replay ao acervo e ao catálogo. Os comandos `exemplo`, `catalogo`,
 `dossie`, `comparar`, `edicoes` e `verificar` continuam locais. A distribuição inclui os
-recursos `edital_aberto.raw.captures` e `edital_aberto.examples` e os arquivos do navegador.
-Os anexos de teste ficam em `tests/fixtures/documents/`, fora do pacote instalado.
+recursos de `edital_aberto.examples` e os arquivos do navegador. As capturas não usadas
+pelo exemplo ficam em `tests/fixtures/pncp/` e os anexos, em `tests/fixtures/documents/`,
+ambos fora do pacote instalado.
 
 ## Contrato JSON 1
 

@@ -11,10 +11,10 @@ Com a distribuição instalada conforme o [guia de primeira consulta](../README.
 ```sh
 raiz=$(mktemp -d)
 python tests/test_catalog.py "$raiz/replay"
-python -m http.server --bind 127.0.0.1 --directory "$raiz/replay/site-disponivel" 8000
+python -m http.server --bind 127.0.0.1 --directory "$raiz/replay/site-released" 8000
 ```
 
-Abra `http://127.0.0.1:8000`, selecione `SE` e `09/2026`, busque `4/2026` e confira os quatro avisos, incluindo o de Boquim. Filtre `Pinhão` para ver um só aviso. Para conferir a página, limpe o município, busque `8/2026`, abra seu histórico e escolha `Ler página`. Encerre o servidor. Com Node.js 22 ou posterior, execute `CATALOGO_REPLAY="$raiz/replay" node --test tests/catalog.test.mjs` para conferir o consumo dos arquivos e as falhas de rede. Remova o diretório temporário após o teste.
+Abra `http://127.0.0.1:8000`, selecione `SE` e `09/2026`, busque `4/2026` e confira os quatro avisos, incluindo o de Boquim. Filtre `Pinhão` para ver um só aviso. Para conferir a página, limpe o município, busque `8/2026`, abra seu histórico e escolha `Ler página`. Encerre o servidor. Com Node.js 22 ou posterior, execute `CATALOG_REPLAY="$raiz/replay" node --test tests/catalog.test.mjs` para conferir o consumo dos arquivos e as falhas de rede. Remova o diretório temporário após o teste.
 
 Para preparar uma edição própria sem rede:
 

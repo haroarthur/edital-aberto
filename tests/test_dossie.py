@@ -28,7 +28,7 @@ def test_dossie_reconcilia_contratos_resultados_e_documentos_sem_inventar_o_quar
     registros = {r["revisao"]: r for r in d["registros"]}
     mudancas = [registros[m["revisao"]] for m in d["mudancas"]]
     assert [r["tipo"] for r in mudancas] == ["contrato", "documento", "contrato", "documento"]
-    assert [c["dados"] for c in mudancas[::2]] == [boquim(f"contrato_2026_{n}") for n in (13, 14)]
+    assert [c["dados"] for c in mudancas[::2]] == [boquim(f"contract_2026_{n}") for n in (13, 14)]
     for c in mudancas[::2]:
         assert c["observado_em"] != c["dados"]["dataPublicacaoPncp"]
         assert c["edicao"] == ate
@@ -75,7 +75,7 @@ def test_comparacao_restaura_e_rejeita_outro_ancestral_campo_ou_calculo(replay, 
     acervo, de, ate = replay
     with acervo.leitura_verificada(ate) as leitura:
         comparacao = comparar(BOQUIM, de, leitura)
-        outra = Rodada(tmp_path / "outra").descobrir(boquim("contratacao"))["edicao"]
+        outra = Rodada(tmp_path / "outra").descobrir(boquim("procurement"))["edicao"]
         with pytest.raises(HistoricoInvalido, match="ancestral"):
             comparar(BOQUIM, outra, leitura)
     acervo.exportar(tmp_path / "copia")
@@ -95,15 +95,15 @@ def test_troca_de_documentos_numero_um_entre_donos_e_recusada(replay):
     r.edicao = ate
     r.cursores["detalhes"] = acervo.verificar()["etapas"]["detalhes"]["cursor"]
     for i, j in [(1, 2), (2, 1)]:
-        dono = "ata:" + boquim(f"ata_{i}")["numeroControlePNCP"]
-        doc = boquim(f"ata_{j}_arquivos")[0]
+        dono = "ata:" + boquim(f"price_record_{i}")["numeroControlePNCP"]
+        doc = boquim(f"price_record_{j}_documents")[0]
         with pytest.raises(HistoricoInvalido, match="outro dono"):
             r.gravar("troca", "detalhes", observar("documento", doc, dono=dono, aviso=BOQUIM))
 
 
 def test_mudanca_e_volta_preservam_nulo_ausencia_e_sinal(tmp_path):
     r = Rodada(tmp_path)
-    compra = boquim("contratacao")
+    compra = boquim("procurement")
     r.descobrir(compra)
     de = r.gravar("original", "detalhes", observar("compra", compra))["edicao"]
     campo = next(k for k, v in compra.items() if v is None)

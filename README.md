@@ -46,7 +46,7 @@ python -m pip install -e '.[test]'
 python -m pytest
 raiz=$(mktemp -d)
 python tests/test_catalog.py "$raiz/replay"
-CATALOGO_REPLAY="$raiz/replay" node --test tests/catalog.test.mjs
+CATALOG_REPLAY="$raiz/replay" node --test tests/catalog.test.mjs
 rm -rf "$raiz"
 ```
 

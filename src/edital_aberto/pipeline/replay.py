@@ -1,6 +1,4 @@
 """Replay the Sergipe captures. Observation times order the replay, not the original capture."""
-from importlib.resources import files
-
 from ..historico import Lote
 from ..pncp.endpoints import (CONTRACT_AMENDMENTS, PROCUREMENT_CONTRACTS, PROCUREMENT_DOCUMENTS,
                               PROCUREMENT_HISTORY, PUBLICATIONS)
@@ -25,38 +23,38 @@ def batch(stage, observation, operations, *, previous=None, previous_cursor=None
 
 
 def sergipe(folder):
-    captures = files("edital_aberto.raw.captures")
+    captures = folder / "captures"
     order = read_json((folder / "order.json").read_bytes())
     page = read_json((folder / "award_page.json").read_bytes())
     require(hash_json(page) == PAGE_DIGEST, "trecho diferente da página de referência")
     initial, later = [], []
 
     def capture(name):
-        path = captures / f"entidades/11270608000152-2026-7/{name}.json"
+        path = captures / f"boquim/{name}.json"
         return Response.from_capture(read_json(path.read_bytes()))
 
     def admit(procurement, source):
         initial.append(dict(acao="referencia", dados=procurement, fonte=source))
         return procurement["numeroControlePNCP"]
 
-    procurement = capture("contratacao")
+    procurement = capture("procurement")
     notice = admit(procurement.data, procurement.source)
     initial.extend(detail_observations(procurement, "compra", notice))
-    for kind, name in (("item", "itens"), ("evento", "contratacao_historico"), ("documento", "contratacao_arquivos")):
+    for kind, name in (("item", "items"), ("evento", "procurement_history"), ("documento", "procurement_documents")):
         initial.extend(detail_observations(capture(name), kind, notice))
     for item in order["resultados"]:
-        initial.extend(detail_observations(capture(f"item_{item}_resultados"), "resultado", notice, f"item:{item}"))
+        initial.extend(detail_observations(capture(f"item_{item}_results"), "resultado", notice, f"item:{item}"))
     for kind, names, operations in (
-        ("ata", [f"ata_{i}" for i in order["atas"]], initial),
-        ("contrato", [f"contrato_2026_{i}" for i in order["contratos"]], later),
+        ("ata", [f"price_record_{i}" for i in order["atas"]], initial),
+        ("contrato", [f"contract_2026_{i}" for i in order["contratos"]], later),
     ):
         for name in names:
             response = capture(name)
             operations.extend(detail_observations(response, kind, notice))
             owner = f"{kind}:{response.data['numeroControlePNCP']}"
-            operations.extend(detail_observations(capture(f"{name}_arquivos"), "documento", notice, owner))
+            operations.extend(detail_observations(capture(f"{name}_documents"), "documento", notice, owner))
 
-    works = read_json((captures / "recorte/SE-obras-engenharia/detalhes_amostra.json").read_bytes())
+    works = read_json((captures / "detail_sample.json").read_bytes())
     publications = PUBLICATIONS.url()
     for work in works:
         procurement = work["contratacao"]
@@ -73,7 +71,7 @@ def sergipe(folder):
         response = Response(PROCUREMENT_HISTORY.url(**identity), work["status"]["historico"], work["historico"])
         later.extend(detail_observations(response, "evento", notice))
 
-    pedrinhas = read_json((captures / "eventos/contrato_com_termos.json").read_bytes())
+    pedrinhas = read_json((captures / "contract_with_amendments.json").read_bytes())
     contract = pedrinhas["contrato"]
     notice = admit(dict(numeroControlePNCP=pedrinhas["contratacao_numeroControlePNCP"],
                         dataPublicacaoPncp=pedrinhas["contratacao_dataPublicacaoPncp"]), publications)

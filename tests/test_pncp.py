@@ -11,12 +11,14 @@ from edital_aberto.pncp.identifiers import control_parts, hash_json
 from edital_aberto.raw.responses import Response
 
 
-BOQUIM = Path(__file__).resolve().parents[1] / "samples/entidades/11270608000152-2026-7"
+ROOT = Path(__file__).resolve().parents[1]
+BOQUIM = ROOT / "examples/sergipe/captures/boquim"
+BOQUIM_DISCOVERY = ROOT / "tests/fixtures/pncp/entities/11270608000152-2026-7"
 IDENTIFIERS = {"cnpj": "11270608000152", "year": 2026, "sequence": 7}
 
 
-def capture(name):
-    text = (BOQUIM / f"{name}.json").read_text()
+def capture(path):
+    text = path.read_text()
     envelope = json.loads(text, parse_float=Decimal)
     body = text.partition('  "data": ')[2].rstrip().removesuffix("}").rstrip().encode()
     return envelope, body
@@ -24,9 +26,9 @@ def capture(name):
 
 def test_endpoint_declarations_distinguish_item_and_result_pagination():
     """The Boquim result endpoint ignores pagination, unlike the item listing."""
-    items, _ = capture("itens")
-    results, _ = capture("item_8026031_resultados")
-    contracts, _ = capture("contratos_da_contratacao")
+    items, _ = capture(BOQUIM / "items.json")
+    results, _ = capture(BOQUIM / "item_8026031_results.json")
+    contracts, _ = capture(BOQUIM_DISCOVERY / "procurement_contracts.json")
     assert endpoints.ITEMS.url(**IDENTIFIERS) == items["_url"]
     assert endpoints.ITEMS.pagination == endpoints.Pagination("array", 500)
     assert endpoints.ITEM_RESULTS.url(**IDENTIFIERS, item=8026031) == results["_url"]
@@ -37,7 +39,7 @@ def test_endpoint_declarations_distinguish_item_and_result_pagination():
 
 def test_frozen_and_http_responses_retain_pncp_values_and_digest():
     """The offline replay keeps the recorded source, decimals and established digest."""
-    items, body = capture("itens")
+    items, body = capture(BOQUIM / "items.json")
     response = Response.from_http(items["_url"], items["_status"], body, items["_params"])
     assert response == Response.from_capture(items)
     assert response.source == (
@@ -51,7 +53,7 @@ def test_frozen_and_http_responses_retain_pncp_values_and_digest():
 
 def test_client_paces_and_retries_a_consultation_before_returning_the_capture(monkeypatch):
     """Keep consultation pacing and backoff for 429 and 5xx without calling the PNCP."""
-    procurement, body = capture("contratacao")
+    procurement, body = capture(BOQUIM / "procurement.json")
     requests = []
     start = 1000.0
     now = [start]

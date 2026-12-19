@@ -6,9 +6,9 @@ import {test} from "node:test";
 import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 
-const raiz = process.env.CATALOGO_REPLAY;
-assert(raiz, "gere o replay com python tests/test_catalog.py e defina CATALOGO_REPLAY");
-const site = pathToFileURL(join(raiz, "site-disponivel", "/"));
+const raiz = process.env.CATALOG_REPLAY;
+assert(raiz, "gere o replay com python tests/test_catalog.py e defina CATALOG_REPLAY");
+const site = pathToFileURL(join(raiz, "site-released", "/"));
 const {openCatalog, currentOfficialFile, readNotice, readComparison, filterNotices, officialNoticeUrl, readPage, readPartition, readPeriods, readPointer} =
   await import(new URL("data.mjs", site));
 const {changeDates, noticeHeading} = await import(new URL("history.mjs", site));
@@ -23,7 +23,7 @@ async function servidor(t, ler) {
   return `http://127.0.0.1:${server.address().port}/`;
 }
 
-async function edicao(t, liberado = "disponivel") {
+async function edicao(t, liberado = "released") {
   let modo = "normal", alvo;
   const acessos = [];
   const base = await servidor(t, async (req, res) => {
@@ -33,9 +33,9 @@ async function edicao(t, liberado = "disponivel") {
     if (nome === alvo) {
       if (modo === "ausente") return res.writeHead(404).end();
       if (modo === "limite") return res.writeHead(429, {"Retry-After": "37"}).end();
-      if (modo === "revogar") liberado = "retirada";
+      if (modo === "revogar") liberado = "withdrawn";
     }
-    for (const estado of ["disponivel", "retirada"]) {
+    for (const estado of ["released", "withdrawn"]) {
       try {
         const bytes = await readFile(join(raiz, `site-${estado}`, nome));
         if (nome === alvo && modo === "corrompido") bytes[0] = 123 === bytes[0] ? 91 : 123;
@@ -128,7 +128,7 @@ test("uma referência verificada não autoriza outro aviso nem outra raiz", asyn
 });
 
 test("o cabeçalho e a mudança mostram a observação em Brasília sem deslocar a publicação do PNCP", async t => {
-  const {p, linhas} = await edicao(t, "retirada");
+  const {p, linhas} = await edicao(t, "withdrawn");
   const detalhe = await readNotice(p, linhas.find(l => l.id === ARACAJU));
   const {dossie} = await readComparison(p, detalhe);
   const retirada = dossie.registros.find(r => r.acao === "retirada");
