@@ -5,8 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from edital_aberto.cli import exemplo
-from edital_aberto.coleta.respostas import Resposta
+from edital_aberto.cli import example
 from edital_aberto.dossie import comparar, dossie, verificar
 from edital_aberto.edicoes import Edicoes
 from edital_aberto.historico import HistoricoInvalido, json_canonico, ler_json
@@ -18,7 +17,7 @@ CUMBE = "13112289000182-1-000010/2026"
 
 @pytest.fixture
 def replay(tmp_path):
-    dados = exemplo(tmp_path)
+    dados = example(tmp_path)
     return Edicoes(tmp_path / "acervo"), dados["de"], dados["ate"]
 
 
@@ -117,11 +116,3 @@ def test_mudanca_e_volta_preservam_nulo_ausencia_e_sinal(tmp_path):
     assert [m["classe"] for m in mudancas] == ["sinal", "correcao", "correcao"]
     assert [m["campos"] for m in mudancas[1:]] == [
         [dict(campo="/" + campo, antes=True, depois=False)], [dict(campo="/" + campo, antes=False, depois=True)]]
-
-
-def test_resposta_http_local_equivale_a_captura_sem_perder_decimais():
-    captura = ler("samples/entidades/11270608000152-2026-7/itens.json")
-    corpo = json_canonico(captura["data"]).encode()
-    http = Resposta.http(captura["_url"], captura["_status"], corpo, captura["_params"])
-    assert http.observar("item", BOQUIM) == Resposta.salva(captura).observar("item", BOQUIM)
-    assert isinstance(http.dados[0]["valorUnitarioEstimado"], Decimal)

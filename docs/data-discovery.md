@@ -14,34 +14,22 @@ tipo de objeto = obras e serviços de engenharia.
 
 Os caminhos citados são relativos à raiz do repositório.
 
-## Como reproduzir
+## Conferir as capturas
 
-```sh
-pip install -r scripts/requirements.txt      # só pymupdf, usado em 05 e 12
-cd scripts
-python3 01_entidades.py                        # árvore completa de uma contratação
-python3 02_dominios.py                         # tabelas de domínio
-python3 03_recorte.py SE 20260916 20261215 obras-engenharia
-python3 04_detalhes.py SE-obras-engenharia     # documentos (HEAD), histórico, atas, contratos
-python3 05_documentos.py SE-obras-engenharia 20 7
-python3 06_campos.py SE-obras-engenharia 30
-python3 07_limites.py; python3 08_paginacao.py
-python3 09_estatisticas.py SE-obras-engenharia
-python3 10_eventos.py SE-obras-engenharia
-python3 11_valor_sigiloso.py SE-obras-engenharia
-python3 12_secoes.py
-```
+As respostas congeladas em `samples/` e os anexos em `tests/fixtures/documents/`
+registram a exploração. Os scripts de pesquisa não fazem parte da distribuição atual.
+Para repetir a consulta local a partir das respostas salvas, siga o
+[exemplo sem rede](../README.md#primeira-consulta-sem-rede).
 
-`scripts/pncp.py` guarda cada resposta em `data/cache/`, que fica fora do git.
-Ele registra cada chamada em `data/requests.jsonl` e espaça as chamadas: 4,5 s
-na API de consulta e 1 s na API `/api/pncp`. Respostas 429 e 5xx são repetidas
-com espera crescente.
+A exploração espaçou as chamadas em 4,5 s na API de consulta e 1 s na API
+`/api/pncp`. O [cliente PNCP](../src/edital_aberto/pncp/client.py) mantém esses
+intervalos e repete respostas 429 e 5xx com espera.
 
 ### Como o tipo de objeto foi filtrado
 
 A API não tem filtro por tipo de objeto **[V]**. O único campo parecido é
 `materialOuServico`, e ele fica no item, não na contratação. Por isso
-`03_recorte.py` aplica uma expressão regular sobre `objetoCompra`, depois de
+a exploração aplicou uma expressão regular sobre `objetoCompra`, depois de
 remover ruído ("mão de obra", "reforma tributária", "Secretaria de Obras") e de
 excluir cursos, inscrições, licenças e transporte. Os padrões exatos estão em
 `samples/recorte/SE-obras-engenharia/resumo_listagem.json`.
@@ -182,7 +170,7 @@ Na amostra, as informações abaixo estavam nos PDFs e não têm campo na API:
 - obrigações das partes, penalidades e pareceres jurídicos.
 
 O endereço exato da obra também só aparece no texto: a API só traz município e
-IBGE da unidade. Exemplos estão em `samples/documentos/`. Que isso valha para
+IBGE da unidade. Exemplos estão em `tests/fixtures/documents/`. Que isso valha para
 todo o recorte é uma inferência **[I]**, apoiada no fato de que 25 de 30 obras
 têm um item só.
 
@@ -247,11 +235,11 @@ O que foi verificado:
 
 Script `05_documentos.py`, semente 7. A amostra dá 1 vaga a cada tipo presente
 e reparte o resto pelo volume de cada tipo. Os arquivos reais e a análise estão
-em `samples/documentos/` (`analise.json` e `secoes.json`). ZIPs foram abertos e
+em `tests/fixtures/documents/` (`analise.json` e `secoes.json`). ZIPs foram abertos e
 os PDFs de dentro analisados. Os 20 documentos somam 38 PDFs: 16 baixados direto
 e 22 de dentro de ZIPs.
 
-**Critério por página** (heurística, documentada no script):
+**Critério por página** (heurística da exploração):
 
 | Classe | Texto extraível | Imagens na página |
 |---|---|---|

@@ -56,7 +56,7 @@ Nada nesta visão limita a inteligência que trabalha sobre o acervo: modelo pod
 O que ajuda quem disputa a ir além de saber - alerta, análise de concorrentes e de seus sócios, indicação das licitações que cabem para ele, apoio no preparo da proposta - é bem-vindo como camada sobre o acervo, e o acervo continua inteiro e utilizável sem ela.
 O projeto usa o que for preciso para a consulta funcionar bem, e nada além disso: cada componente novo entra dizendo o que entrega que os que já existem não entregam, porque é a simplicidade que deixa o projeto ser entendido e copiado.
 O repositório é também uma demonstração de que um acervo nacional, vivo e consultável por agentes de IA, se faz de forma simples e funcional, e por isso precisa continuar legível por quem chega de fora.
-Fala português, com o vocabulário de quem licita, do nome das tabelas às mensagens de commit.
+Fala português com quem lê, com o vocabulário de quem licita, dos documentos às mensagens de commit. O código, as pastas, os arquivos e as tabelas usam inglês; as colunas mantêm o nome que o PNCP dá a cada campo, e o dicionário de campos explica o sentido de cada uma.
 
 ## Escopo
 

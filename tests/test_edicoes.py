@@ -429,7 +429,7 @@ def test_citacao_de_pagina_permanece_no_documento_e_na_compra_originais(tmp_path
     real = ler("samples/recorte/SE-obras-engenharia/detalhes_amostra.json")[2]
     compra, id_ = real["contratacao"], real["numeroControlePNCP"]
     doc = next(d for d in real["arquivos"] if d["sequencialDocumento"] == 26)
-    leitura = ler("exemplos/sergipe/pagina_adjudicacao.json")
+    leitura = ler("examples/sergipe/award_page.json")
     r = Rodada(tmp_path)
     r.descobrir(compra)
     r.gravar("metadados", "detalhes", observar("compra", compra), observar("documento", doc, aviso=id_))
