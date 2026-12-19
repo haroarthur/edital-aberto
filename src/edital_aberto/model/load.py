@@ -138,12 +138,14 @@ def project(db, row, capture):
     if capture.origin == "not_made":
         state(db, raw_id, "", capture.endpoint, capture.control, "not_made", capture.hints["reason"])
         return
+    transport_error = capture.hints.get("transport_error", ())
+    reason = "; ".join(f"{error['type']}: {error['message']}" for error in transport_error) or None
     try:
         payload = read_json(capture.body) if capture.body or capture.status == 200 else None
     except (ValueError, UnicodeError):
         status = "failed" if capture.status is not None and capture.status != 200 else "invalid"
         state(db, raw_id, "", capture.endpoint, capture.control, status,
-              "O corpo não é JSON; os bytes originais estão disponíveis.")
+              reason or "O corpo não é JSON; os bytes originais estão disponíveis.")
         return
     default = {"endpoint": capture.endpoint, "path": "", "control": capture.control, "status": capture.status,
                "url": capture.url, "owner": capture.hints.get("owner", ()),
@@ -165,7 +167,7 @@ def project(db, row, capture):
             if "shape" in obs:
                 route = replace(route, shape=obs["shape"])
             result, records, _ = payload_rows(route, obs["status"], data)
-            state(db, raw_id, root, route.name, control, result)
+            state(db, raw_id, root, route.name, control, result, reason if result == "failed" else None)
             table = obs.get("table", route.table)
         else:
             table, records = obs["table"], (("", data),)

@@ -8,7 +8,7 @@ from edital_aberto.cli import example
 from edital_aberto.model.database import connect
 from edital_aberto.model.fields import unclassified
 from edital_aberto.pncp.identifiers import read_json
-from edital_aberto.pipeline.run import rebuild
+from edital_aberto.pipeline.run import freeze, rebuild
 
 ROOT = Path(__file__).resolve().parents[1]
 BOQUIM = "11270608000152-1-000007/2026"
@@ -38,8 +38,14 @@ def test_rebuild_retains_saved_bytes_and_all_paths_have_a_dictionary_entry(tmp_p
     output = example(tmp_path / "original", ROOT / "examples/sergipe")
     database, rebuilt = Path(output["banco"]), tmp_path / "rebuilt.sqlite3"
     rebuild(database, rebuilt)
-    with connect(database, readonly=True) as original, connect(rebuilt, readonly=True) as copy:
-        assert list(original.iterdump()) == list(copy.iterdump())
+    fixture = tmp_path / "raw.jsonl"
+    with fixture.open("w", encoding="utf-8") as stream:
+        freeze(database, stream)
+    rebuilt_fixture = tmp_path / "rebuilt-fixture.sqlite3"
+    rebuild(fixture, rebuilt_fixture, fixture=True)
+    with (connect(database, readonly=True) as original, connect(rebuilt, readonly=True) as copy,
+          connect(rebuilt_fixture, readonly=True) as from_fixture):
+        assert list(original.iterdump()) == list(copy.iterdump()) == list(from_fixture.iterdump())
         assert not list(copy.execute("PRAGMA foreign_key_check"))
         assert not list(unclassified(copy))
         captured = ROOT / "examples/sergipe/captures/boquim/items.json"
@@ -101,6 +107,56 @@ def test_capture_cutoff_records_calls_not_made_without_inventing_a_response(tmp_
             JOIN raw_response r ON r.id=s.raw_response_id WHERE s.endpoint IN ('procurement','items') ORDER BY r.id""")
         assert [tuple(row) for row in rows] == [("ok", 200, body, sha256(body).hexdigest()), ("not_made", None, None, None)]
         assert db.execute("SELECT numeroControlePNCP FROM current_procurement").fetchone()[0] == BOQUIM
+
+
+def test_tls_failure_records_the_exception_and_cause_on_each_attempt(tmp_path, monkeypatch):
+    from socketserver import BaseRequestHandler, TCPServer
+    from ssl import SSL_ERROR_SSL
+    from threading import Thread
+    from types import SimpleNamespace
+
+    from edital_aberto.model.database import initialize
+    from edital_aberto.model.load import materialize
+    from edital_aberto.pipeline.run import Ingestion, control_route
+    from edital_aberto.pncp import client, endpoints
+    from edital_aberto.raw.store import add_batch
+
+    class PlaintextService(BaseRequestHandler):
+        def handle(self):
+            self.request.recv(4096)
+            self.request.sendall(b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+
+    database, fixture, rebuilt = (tmp_path / name for name in ("failed.sqlite3", "raw.jsonl", "rebuilt.sqlite3"))
+    with TCPServer(("127.0.0.1", 0), PlaintextService) as server, connect(database) as db:
+        host = f"https://127.0.0.1:{server.server_address[1]}"
+        original_url = endpoints.Endpoint.url
+        monkeypatch.setattr(endpoints.Endpoint, "url", lambda self, **route:
+                            original_url(self, **route).replace("https://pncp.gov.br", host))
+        monkeypatch.setattr(client, "time", SimpleNamespace(monotonic=lambda: 1000, sleep=lambda _: None))
+        monkeypatch.setattr(client, "_last", {})
+        initialize(db)
+        observed = "2026-12-18T09:00:00-03:00"
+        batch = add_batch(db, "transporte-local", observed)
+        worker = Thread(target=server.serve_forever)
+        worker.start()
+        try:
+            list(Ingestion(db, batch, 3).walk(endpoints.PROCUREMENT, control_route("compra", BOQUIM), control=BOQUIM))
+        finally:
+            server.shutdown()
+            worker.join()
+        materialize(db)
+    with fixture.open("w", encoding="utf-8") as stream:
+        freeze(database, stream)
+    rebuild(fixture, rebuilt, fixture=True)
+    with connect(rebuilt, readonly=True) as db:
+        rows = db.execute("""SELECT r.status, r.body, r.hints_json, s.state, s.reason
+            FROM raw_response r JOIN response_state s ON s.raw_response_id=r.id ORDER BY r.id""").fetchall()
+        assert [(row["status"], row["body"], row["state"]) for row in rows] == [(-1, b"", "failed")] * 3
+        for row in rows:
+            wrapper, cause = read_json(row["hints_json"])["transport_error"]
+            assert (wrapper["type"], cause["type"], cause["errno"]) == ("URLError", "SSLError", SSL_ERROR_SSL)
+            assert "WRONG_VERSION_NUMBER" in cause["message"]
+            assert "SSLError" in row["reason"]
 
 
 def test_http_empty_and_failed_are_classified_by_the_declared_endpoint():

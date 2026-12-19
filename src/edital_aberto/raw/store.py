@@ -81,19 +81,19 @@ class Capture:
         return capture
 
 
-def add_batch(db, label, observed_at, note="", completed=0):
-    return db.execute("INSERT INTO observation_batch(label, observed_at, note, completed) VALUES (?,?,?,?)",
-                      (label, observed_at, note, completed)).lastrowid
+def add_batch(db, label, observed_at, note="", completed=0, *, batch_id=None):
+    return db.execute("INSERT INTO observation_batch(id, label, observed_at, note, completed) VALUES (?,?,?,?,?)",
+                      (batch_id, label, observed_at, note, completed)).lastrowid
 
 
 def finish_batch(db, batch):
     db.execute("UPDATE observation_batch SET completed=1 WHERE id=?", (batch,))
 
 
-def add_capture(db, batch, capture):
-    return db.execute("""INSERT INTO raw_response(batch_id,endpoint,procurement_control,url,parameters_json,
-        route_json,headers_json,status,observed_at,sha256,body,origin,hints_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-        (batch, capture.endpoint, capture.control, capture.url, canonical_json(capture.parameters),
+def add_capture(db, batch, capture, *, capture_id=None):
+    return db.execute("""INSERT INTO raw_response(id,batch_id,endpoint,procurement_control,url,parameters_json,
+        route_json,headers_json,status,observed_at,sha256,body,origin,hints_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (capture_id, batch, capture.endpoint, capture.control, capture.url, canonical_json(capture.parameters),
          canonical_json(capture.route), canonical_json(capture.headers), capture.status, capture.observed_at,
          capture.sha256, capture.body, capture.origin, canonical_json(capture.hints))).lastrowid
 
@@ -108,11 +108,9 @@ def read_capture(row):
 
 def export_fixture(db, stream):
     for batch in db.execute("SELECT * FROM observation_batch ORDER BY id"):
-        metadata = dict(batch)
-        metadata.pop("id")
-        print(canonical_json({"batch": metadata}), file=stream)
+        print(canonical_json({"batch": dict(batch)}), file=stream)
         for row in db.execute("SELECT * FROM raw_response WHERE batch_id=? ORDER BY id", (batch["id"],)):
-            print(canonical_json(read_capture(row).fixture()), file=stream)
+            print(canonical_json(read_capture(row).fixture() | {"id": row["id"]}), file=stream)
 
 
 def import_fixture(db, stream):
@@ -120,7 +118,9 @@ def import_fixture(db, stream):
     for line in stream:
         row = read_json(line)
         if "batch" in row:
-            batch = add_batch(db, **row["batch"])
+            metadata = row["batch"]
+            batch = add_batch(db, metadata["label"], metadata["observed_at"], metadata.get("note", ""),
+                              metadata.get("completed", 0), batch_id=metadata.get("id"))
         else:
             require(batch is not None, "captura sem lote de observação")
-            add_capture(db, batch, Capture.from_fixture(row))
+            add_capture(db, batch, Capture.from_fixture(row), capture_id=row.get("id"))

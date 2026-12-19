@@ -10,7 +10,7 @@ edital-aberto congelar origem.sqlite3 > capturas.jsonl
 edital-aberto reconstruir capturas.jsonl destino-das-capturas.sqlite3 --capturas
 ```
 
-O destino não pode existir. Se o esquema mudar, reconstrua o banco antes de usá-lo com a versão nova. A reconstrução usa somente lotes e capturas, valida o SHA-256 dos bytes e materializa as tabelas novamente em ordem. A saída congelada guarda os bytes em Base64; ela não reformata o corpo JSON. O hash identifica bytes, mas não autentica a origem.
+O destino não pode existir. Se o esquema mudar, reconstrua o banco antes de usá-lo com a versão nova. A reconstrução usa somente lotes e capturas, valida o SHA-256 dos bytes e materializa as tabelas novamente em ordem. A saída congelada preserva os identificadores dos lotes e das capturas. Ela guarda os bytes em Base64 sem reformatar o corpo JSON. O hash identifica bytes, mas não autentica a origem.
 
 Uma tentativa HTTP com erro não apaga a última revisão válida. Uma resposta inválida fica no bruto sem impedir a projeção de outras respostas. O catálogo informa quando o lote foi interrompido. Um resultado vazio também não prova retirada. Para distinguir uma ausência no corpo de uma chamada que falhou ou não ocorreu, consulte os exemplos no [modelo de dados](data-model.md).
 

@@ -49,11 +49,14 @@ class Ingestion:
                 self.take_slot()
                 started_at = now()
 
-            def record(requested_url, status, headers, body):
+            def record(requested_url, status, headers, body, transport_error):
                 public_headers = {key: value for key, value in headers.items()
                                   if key.lower() in {"content-type", "content-length", "date", "location", "retry-after"}}
+                attempt = hints | {"requested_at": started_at}
+                if transport_error:
+                    attempt["transport_error"] = transport_error
                 add_capture(self.db, self.batch, Capture(endpoint.name, now(), "http", body, status, control,
-                            requested_url, parameters, route, public_headers, hints | {"requested_at": started_at}))
+                            requested_url, parameters, route, public_headers, attempt))
                 self.db.commit()
 
             try:
