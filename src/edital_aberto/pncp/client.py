@@ -1,4 +1,5 @@
 import http.client
+import ssl
 import time
 import urllib.error
 import urllib.parse
@@ -22,17 +23,13 @@ def request_url(url, params):
 
 
 def error_chain(error):
-    chain, seen = [], set()
+    seen = set()
     while error is not None and error not in seen:
         seen.add(error)
-        detail = {"type": type(error).__name__, "message": str(error)}
-        if (number := getattr(error, "errno", None)) is not None:
-            detail["errno"] = number
-        chain.append(detail)
+        yield error
         reason = error.reason if isinstance(error, urllib.error.URLError) else None
         error = (error.__cause__ or (reason if isinstance(reason, BaseException) else None)
                  or (None if error.__suppress_context__ else error.__context__))
-    return chain
 
 
 def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None, on_attempt=None):
@@ -48,6 +45,7 @@ def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None,
         _last[base] = time.monotonic()
         req = urllib.request.Request(url, method=method, headers={"Accept": "*/*", "User-Agent": "edital-aberto/0.1"})
         transport_error = None
+        certificate_error = None
         try:
             try:
                 response = _NO_REDIRECT.open(req, timeout=120)
@@ -58,9 +56,18 @@ def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None,
         except (OSError, http.client.HTTPException) as error:
             status, headers = -1, {}
             body = error.partial if isinstance(error, http.client.IncompleteRead) else b""
-            transport_error = error_chain(error)
+            transport_error = []
+            for cause in error_chain(error):
+                detail = {"type": type(cause).__name__, "message": str(cause)}
+                if (number := getattr(cause, "errno", None)) is not None:
+                    detail["errno"] = number
+                transport_error.append(detail)
+                if isinstance(cause, ssl.SSLCertVerificationError):
+                    certificate_error = cause
         if on_attempt:
             on_attempt(url, status, headers, body, transport_error)
+        if certificate_error is not None:
+            raise certificate_error
         if attempt + 1 < max_retries and (status == 429 or status >= 500 or status == -1):
             retry_after = {k.lower(): v for k, v in headers.items()}.get("retry-after", "")
             time.sleep(float(retry_after) if retry_after.isdigit() else wait)

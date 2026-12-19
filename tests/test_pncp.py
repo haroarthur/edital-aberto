@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from threading import Thread
 from types import SimpleNamespace
+from urllib.parse import urlsplit
 
 from edital_aberto.pncp import client, endpoints
 from edital_aberto.pncp.identifiers import control_parts, hash_json, read_json
@@ -25,15 +26,17 @@ def capture(path):
 
 
 def test_endpoint_declarations_distinguish_item_and_result_pagination():
-    """The Boquim result endpoint ignores pagination, unlike the item listing."""
-    items, _ = capture(BOQUIM / "items.json")
-    results, _ = capture(BOQUIM / "item_8026031_results.json")
-    contracts, _ = capture(BOQUIM_DISCOVERY / "procurement_contracts.json")
-    assert endpoints.ITEMS.url(**IDENTIFIERS) == items["_url"]
+    """The live origin can change without changing the routes or pagination recorded for Boquim."""
+    for route, params, file in (
+        (endpoints.PROCUREMENT, IDENTIFIERS, BOQUIM / "procurement.json"),
+        (endpoints.ITEMS, IDENTIFIERS, BOQUIM / "items.json"),
+        (endpoints.ITEM_RESULTS, IDENTIFIERS | {"item": 8026031}, BOQUIM / "item_8026031_results.json"),
+        (endpoints.PROCUREMENT_CONTRACTS, IDENTIFIERS, BOQUIM_DISCOVERY / "procurement_contracts.json"),
+    ):
+        recorded, _ = capture(file)
+        assert route.url(**params) == endpoints.PNCP_ORIGIN + urlsplit(recorded["_url"]).path
     assert endpoints.ITEMS.parameters(2) == {"pagina": 2, "tamanhoPagina": 10}
-    assert endpoints.ITEM_RESULTS.url(**IDENTIFIERS, item=8026031) == results["_url"]
     assert endpoints.ITEM_RESULTS.pagination is None
-    assert endpoints.PROCUREMENT_CONTRACTS.url(**IDENTIFIERS) == contracts["_url"]
     assert endpoints.PROCUREMENT_CONTRACTS.pagination == endpoints.Pagination("envelope", 50)
 
 
@@ -82,7 +85,7 @@ def test_client_paces_and_retries_a_consultation_before_returning_the_capture(mo
     with HTTPServer(("127.0.0.1", 0), Consultation) as server:
         host = f"http://127.0.0.1:{server.server_port}"
         path = "/api/consulta/v1/orgaos/11270608000152/compras/2026/7"
-        monkeypatch.setattr(client, "INTERVALS", {client.CONSULTATION.replace("https://pncp.gov.br", host):
+        monkeypatch.setattr(client, "INTERVALS", {client.CONSULTATION.replace(endpoints.PNCP_ORIGIN, host):
                                                   client.INTERVALS[client.CONSULTATION]})
         worker = Thread(target=server.serve_forever)
         worker.start()

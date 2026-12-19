@@ -94,7 +94,7 @@ def test_capture_cutoff_records_calls_not_made_without_inventing_a_response(tmp_
         worker = Thread(target=server.serve_forever)
         worker.start()
         monkeypatch.setattr(endpoints.Endpoint, "url", lambda endpoint, **route:
-            original_url(endpoint, **route).replace("https://pncp.gov.br", f"http://127.0.0.1:{server.server_port}"))
+            original_url(endpoint, **route).replace(endpoints.PNCP_ORIGIN, f"http://127.0.0.1:{server.server_port}"))
         try:
             receipt = ingest(database, [BOQUIM], budget=1)
         finally:
@@ -131,7 +131,7 @@ def test_tls_failure_records_the_exception_and_cause_on_each_attempt(tmp_path, m
         host = f"https://127.0.0.1:{server.server_address[1]}"
         original_url = endpoints.Endpoint.url
         monkeypatch.setattr(endpoints.Endpoint, "url", lambda self, **route:
-                            original_url(self, **route).replace("https://pncp.gov.br", host))
+                            original_url(self, **route).replace(endpoints.PNCP_ORIGIN, host))
         monkeypatch.setattr(client, "time", SimpleNamespace(monotonic=lambda: 1000, sleep=lambda _: None))
         monkeypatch.setattr(client, "_last", {})
         initialize(db)
@@ -157,6 +157,55 @@ def test_tls_failure_records_the_exception_and_cause_on_each_attempt(tmp_path, m
             assert (wrapper["type"], cause["type"], cause["errno"]) == ("URLError", "SSLError", SSL_ERROR_SSL)
             assert "WRONG_VERSION_NUMBER" in cause["message"]
             assert "SSLError" in row["reason"]
+
+
+def test_ingest_stops_at_the_first_certificate_verification_failure(tmp_path, monkeypatch, capsys):
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from ssl import PROTOCOL_TLS_SERVER, SSLContext
+    from subprocess import run
+    from threading import Thread
+    from types import SimpleNamespace
+    from urllib.request import build_opener
+
+    from edital_aberto.cli import main
+    from edital_aberto.pncp import client, endpoints
+
+    # Trust the disposable certificate so that only its hostname is rejected.
+    certificate, key = tmp_path / "localhost.pem", tmp_path / "localhost-key.pem"
+    run(["openssl", "req", "-new", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+         "-nodes", "-days", "1", "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost",
+         "-out", str(certificate), "-keyout", str(key)], check=True, capture_output=True)
+    context = SSLContext(PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(certificate, key)
+    monkeypatch.setenv("SSL_CERT_FILE", str(certificate))
+    monkeypatch.setattr(client, "_NO_REDIRECT", build_opener(client.NoRedirect()))
+    monkeypatch.setattr(client, "time", SimpleNamespace(monotonic=lambda: 1000, sleep=lambda _: None))
+    monkeypatch.setattr(client, "_last", {})
+    database = tmp_path / "ingestion.sqlite3"
+    with HTTPServer(("127.0.0.1", 0), BaseHTTPRequestHandler) as server:
+        server.socket = context.wrap_socket(server.socket, server_side=True)
+        host = f"https://127.0.0.1:{server.server_port}"
+        original_url = endpoints.Endpoint.url
+        monkeypatch.setattr(endpoints.Endpoint, "url", lambda self, **route:
+                            original_url(self, **route).replace(endpoints.PNCP_ORIGIN, host))
+        worker = Thread(target=server.serve_forever)
+        worker.start()
+        try:
+            with pytest.raises(SystemExit) as stopped:
+                main(["ingerir", str(database), BOQUIM, PEDRINHAS])
+        finally:
+            server.shutdown()
+            worker.join()
+    assert stopped.value.code == 1
+    assert "certificate verify failed" in capsys.readouterr().err
+    with connect(database, readonly=True) as db:
+        rows = db.execute("""SELECT r.endpoint, r.procurement_control, r.status, s.state, s.reason, b.completed
+            FROM raw_response r JOIN response_state s ON s.raw_response_id=r.id
+            JOIN observation_batch b ON b.id=r.batch_id""").fetchall()
+        assert [tuple(row)[:4] for row in rows] == [("procurement", BOQUIM, -1, "failed")]
+        assert "SSLCertVerificationError" in rows[0]["reason"]
+        assert "IP address mismatch" in rows[0]["reason"]
+        assert rows[0]["completed"] == 0
 
 
 def test_http_empty_and_failed_are_classified_by_the_declared_endpoint():

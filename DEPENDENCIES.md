@@ -8,6 +8,7 @@ O Edital Aberto não distribui cópias das dependências. O arquivo `pyproject.t
 | [SQLite](https://sqlite.org/) (via `sqlite3` do Python) | Armazenar capturas, observações e o modelo local | Domínio público |
 | [Node.js](https://nodejs.org/) | Testes do leitor estático, sem pacotes adicionais | MIT e avisos da distribuição |
 | [pytest](https://pypi.org/project/pytest/) | Executar testes | MIT |
+| [OpenSSL](https://www.openssl.org/) | Gerar um certificado temporário para o teste TLS local | Apache-2.0 nas versões atuais |
 | [iniconfig](https://pypi.org/project/iniconfig/) e [pluggy](https://pypi.org/project/pluggy/) | Dependências do pytest | MIT |
 | [packaging](https://pypi.org/project/packaging/) | Dependência do pytest | Apache-2.0 ou BSD-2-Clause |
 | [Pygments](https://pypi.org/project/Pygments/) | Dependência de versões recentes do pytest | BSD-2-Clause |

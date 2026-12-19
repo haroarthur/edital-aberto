@@ -34,6 +34,8 @@ A reconstrução lê os lotes, as capturas e seus hashes. Ela não lê as tabela
 
 `ingerir` faz consultas reais. Informe um ou mais controles completos. O limite padrão é 499 tentativas por comando. Use `--limite` para alterar o teto. O cliente espera entre chamadas e não baixa o conteúdo dos documentos. Uma resposta indisponível não apaga registros anteriores. O comando informa o número de tentativas e as classes de resposta. Um erro, uma resposta inválida ou uma consulta não feita volta com código diferente de zero, sem apagar as capturas salvas.
 
+O cliente usa `https://www.pncp.gov.br` enquanto o certificado da origem sem `www` não cobre `pncp.gov.br`. Se a verificação do certificado falhar, o comando registra a tentativa e encerra sem fazer novas chamadas. A verificação TLS permanece ativa.
+
 ```sh
 edital-aberto ingerir consulta.sqlite3 '11270608000152-1-000007/2026' --limite 120
 edital-aberto congelar consulta.sqlite3 > capturas.jsonl
@@ -46,7 +48,7 @@ Veja o [esquema e o dicionário](docs/data-model.md) para interpretar valores e 
 
 ## Contribuir
 
-Com o ambiente ativo e Node.js 22 ou posterior:
+Com o ambiente ativo, o comando `openssl` disponível e Node.js 22 ou posterior:
 
 ```sh
 python -m pip install -e '.[test]'

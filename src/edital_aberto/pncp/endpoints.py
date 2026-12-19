@@ -4,8 +4,9 @@ from string import Formatter
 from typing import Literal
 from urllib.parse import quote
 
-CONSULTATION = "https://pncp.gov.br/api/consulta"
-PNCP = "https://pncp.gov.br/api/pncp"
+PNCP_ORIGIN = "https://www.pncp.gov.br"
+CONSULTATION = f"{PNCP_ORIGIN}/api/consulta"
+PNCP = f"{PNCP_ORIGIN}/api/pncp"
 INTERVALS = {CONSULTATION: 4.5, PNCP: 1.0}
 
 
