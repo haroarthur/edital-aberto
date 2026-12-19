@@ -14,6 +14,7 @@ import pyarrow.parquet as pq
 from ..historico import ETAPAS, SHA, Historico, Lote, exigir, hash_json, json_canonico, ler_json
 from .estado import GRUPO_LINHAS, Estado
 from .leitura import Leitura
+from .metadados import pacote
 
 VERSAO = 1
 MAX_ENTRADA = 64 * 1024 * 1024
@@ -268,8 +269,9 @@ class Edicoes:
             self._trocar_ponteiro(recibo)
             return recibo
 
-    def exportar(self, destino):
-        edicao = self._ponta()
+    def exportar(self, destino, *, edicao=None, restaurar=False):
+        if edicao is None:
+            edicao = self._ponta()
         exigir(edicao, "nenhuma edição para exportar")
         destino = Path(destino).resolve()
         exigir(not destino.exists() and self.raiz.resolve() not in destino.parents, "destino deve ser novo e independente")
@@ -286,9 +288,19 @@ class Edicoes:
                         with saida.open("rb") as arquivo:
                             os.fsync(arquivo.fileno())
                         sincronizar_diretorio(saida.parent)
-            m = Edicoes(copia).verificar(edicao)
+            acervo = Edicoes(copia)
+            if restaurar:
+                m = acervo.verificar(edicao)
+            else:
+                with acervo.leitura_verificada(edicao) as leitura:
+                    m = leitura.manifesto
+                    arquivos = leitura.descritores(cadeia=True)
+                    pacote_dados = pacote(leitura, acervo._cadeia(edicao), ESQUEMAS)
+                    arquivos["datapackage.json"] = json_canonico(pacote_dados).encode()
+                for nome, dados in arquivos.items():
+                    gravar_bytes(copia / nome, dados)
             recibo = {**m["recibo"], "edicao": edicao}
-            Edicoes(copia)._trocar_ponteiro(recibo)
+            acervo._trocar_ponteiro(recibo)
             for pasta in (copia / "partes", copia):
                 if pasta.exists():
                     sincronizar_diretorio(pasta)

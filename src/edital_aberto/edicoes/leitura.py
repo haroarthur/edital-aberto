@@ -2,6 +2,7 @@
 import hashlib
 
 from ..historico import exigir, instante, json_canonico, ler_json
+from .metadados import acervo, descritores, versao
 
 
 class Leitura:
@@ -41,6 +42,16 @@ class Leitura:
                         tocados.add(linha["grupo"])
                 self.banco.executemany("INSERT OR REPLACE INTO tocados VALUES (?, ?)",
                                        ((aviso, geracao) for aviso in tocados))
+
+    def descritores(self, *, cadeia=False):
+        avisos = self.banco.execute("""SELECT json_extract(valor, '$.uf'), json_extract(valor, '$.data_publicacao')
+                                       FROM estado WHERE tabela='catalogo'""")
+        dataset = acervo(self.edicao, self.manifesto, avisos)
+        if cadeia and self.manifesto["anterior"]:
+            anteriores = self.banco.execute("""SELECT edicao, lag(edicao) OVER (ORDER BY geracao)
+                                               FROM edicoes WHERE edicao != ? ORDER BY geracao""", (self.edicao,))
+            dataset["@included"] = [versao(e, anterior) for e, anterior in anteriores]
+        return descritores(dataset)
 
     def geracao(self, edicao):
         linha = self.banco.execute("SELECT geracao FROM edicoes WHERE edicao=?", (edicao,)).fetchone()

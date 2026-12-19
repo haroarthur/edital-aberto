@@ -27,13 +27,15 @@ Encerre o servidor com `Ctrl+C`. Um link para a fonte oficial leva ao PNCP e req
 aviso='11270608000152-1-000007/2026'
 edital-aberto dossie saida/acervo "$aviso" "$ATE" > dossie.json
 edital-aberto comparar saida/acervo "$aviso" "$DE" "$ATE" > comparacao.json
-edital-aberto edicoes saida/acervo exportar copia
+edital-aberto edicoes saida/acervo exportar copia --edicao "$ATE"
 edital-aberto edicoes copia restaurar restaurada
 edital-aberto verificar restaurada comparacao.json
 edital-aberto verificar restaurada dossie.json
 ```
 
 Use o arquivo baixado no lugar de `comparacao.json` para conferir a saída do navegador. O verificador refaz a comparação ou o dossiê completo a partir do Parquet e recusa alterações. O SHA-256 detecta mudanças nos bytes. Não autentica a fonte nem assegura que todas as mudanças foram observadas.
+
+A cópia contém `datapackage.json` para ler as partes Parquet, `dataset.jsonld` para identificar a edição e dois esquemas JSON. O catálogo inclui a mesma descrição no HTML, sem baixar o histórico. Veja [como usar os metadados](docs/modelo-de-dados.md#descritores-de-uma-edição).
 
 ## Contribuir
 

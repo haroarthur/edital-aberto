@@ -17,7 +17,9 @@ def main(argv=None):
     modos.add_parser("verificar").add_argument("--edicao")
     modos.add_parser("recibo")
     modos.add_parser("conteudo").add_argument("sha256")
-    modos.add_parser("exportar").add_argument("destino", type=Path)
+    exportar = modos.add_parser("exportar", help="copiar uma edição verificada com seus metadados")
+    exportar.add_argument("destino", type=Path)
+    exportar.add_argument("--edicao", help="SHA-256 do manifesto (padrão: edição atual)")
     modos.add_parser("restaurar").add_argument("destino", type=Path)
     rollback = modos.add_parser("recuar")
     rollback.add_argument("esperada")
@@ -42,8 +44,10 @@ def main(argv=None):
             saida = edicoes.inspecionar(args.tabela, args.grupo)
         elif args.modo == "conteudo":
             saida = edicoes.conteudo(args.sha256)
+        elif args.modo == "exportar":
+            saida = edicoes.exportar(args.destino, edicao=args.edicao)
         else:
-            saida = edicoes.exportar(args.destino)
+            saida = edicoes.exportar(args.destino, restaurar=True)
     except (OSError, ValueError, TypeError, KeyError, pa.ArrowException, sqlite3.Error) as exc:
         parser.exit(1, f"edição não confirmada: {exc if isinstance(exc, HistoricoInvalido) else type(exc).__name__}\n")
     print(json_canonico(saida))

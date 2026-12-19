@@ -21,7 +21,8 @@ SUFIXOS = {".json", ".md", ".py", ".toml", ".txt"}
 WEB = {f"src/edital_aberto/catalogo/web/{nome}" for nome in
        ("index.html", "app.mjs", "catalogo.css", "dados.mjs", "historico.mjs")}
 TESTES = {f"tests/{nome}" for nome in ("catalogo.test.mjs", "test_catalogo.py", "test_campos_pncp.py",
-          "test_coletor.py", "test_dossie.py", "test_edicoes.py", "test_fronteiras.py", "test_lotes.py")}
+          "test_coletor.py", "test_dossie.py", "test_edicoes.py", "test_fronteiras.py", "test_lotes.py",
+          "test_metadados.py")}
 NOMES_DE_SEGREDOS = {"credentials", "secrets", "segredos"}
 DIRETORIOS_EXCLUIDOS = {"data", "dados", "cache", "caches", "__pycache__"} | NOMES_DE_SEGREDOS
 

@@ -4,6 +4,7 @@ import tempfile
 from importlib.resources import files
 from itertools import chain, groupby
 from pathlib import Path
+from typing import Protocol
 
 from ..dossie import Edicao, comparar, contexto, dossie
 from ..dossie.listagem import listar
@@ -78,7 +79,11 @@ def atualizar(dados, edicao, de, geracao, chave, grupo, refs):
     return list(fatias(dados, chave, fluxo))
 
 
-def gerar(edicao: Edicao, destino, *, de=None, aprovacao=None, base="./"):
+class EdicaoCatalogo(Edicao, Protocol):
+    def descritores(self) -> dict[str, bytes]: ...
+
+
+def gerar(edicao: EdicaoCatalogo, destino, *, de=None, aprovacao=None, base="./"):
     ctx = contexto(edicao, de)
     anteriores, geracao = anterior(destino, edicao, de)
     # Uma geração interrompida não deve deixar um site novo sem a raiz.
@@ -117,9 +122,13 @@ def construir(edicao, destino, de, aprovacao, base, ctx, anteriores, geracao):
         permissoes=permissoes, total=sum(r["total"] for r in regioes.values())))
     web = files(__package__) / "web"
     padrao = json_canonico(f"^{AVISO.pattern}$")
-    recursos = {"identidade.mjs": f"export const AVISO = new RegExp({padrao});\n".encode()}
+    recursos = edicao.descritores()
+    recursos["identidade.mjs"] = f"export const AVISO = new RegExp({padrao});\n".encode()
     for nome in ("index.html", "catalogo.css", "app.mjs", "dados.mjs", "historico.mjs"):
         recursos[nome] = (web / nome).read_bytes()
+    # O analisador HTML reconhece </script> até dentro de uma string JSON.
+    seguro = recursos["dataset.jsonld"].replace(b"<", b"\\u003c")
+    recursos["index.html"] = recursos["index.html"].replace(b"<!-- dataset -->", seguro)
     for nome, conteudo in recursos.items():
         caminho = destino / nome
         if not caminho.exists() or caminho.read_bytes() != conteudo:
