@@ -1,4 +1,4 @@
-import {formatDay, dateTime, noticeHeading, observationTime, offerComparison} from "./history.mjs";
+import {formatDay, dateTime, documentLabel, noticeHeading, observationTime, offerComparison} from "./history.mjs";
 import {openCatalog, currentOfficialFile, readNotice, filterNotices, officialNoticeUrl, readPage, readPartition, readPeriods, readPointer, POINTER_PATH} from "./data.mjs";
 
 const $ = id => document.getElementById(id);
@@ -277,7 +277,7 @@ async function showNotice(row) {
         }
         ul.append(li);
       }
-      if (list.value === row.revisao) for (const p of d.pendentes) ul.append(element("li", `Documento ${p.documento}${p.dono ? ` · ${p.dono}` : ""} · Extração pendente · Revisão ${p.revisao_documento}`));
+      if (list.value === row.revisao) for (const p of d.pendentes) ul.append(element("li", `${documentLabel(p.documento, p.dono)} · Extração pendente · Revisão ${p.revisao_documento}`));
       $("documents").replaceChildren(ul.children.length ? ul : element("p", "Nenhuma página registrada para esta revisão."));
     }
     list.addEventListener("change", selectRevision);

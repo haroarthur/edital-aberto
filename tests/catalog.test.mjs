@@ -11,7 +11,7 @@ assert(raiz, "gere o replay com python tests/test_catalog.py e defina CATALOG_RE
 const site = pathToFileURL(join(raiz, "site-released", "/"));
 const {openCatalog, currentOfficialFile, readNotice, readComparison, filterNotices, officialNoticeUrl, readPage, readPartition, readPeriods, readPointer} =
   await import(new URL("data.mjs", site));
-const {changeDates, noticeHeading} = await import(new URL("history.mjs", site));
+const {changeDates, documentLabel, noticeHeading} = await import(new URL("history.mjs", site));
 const PINHAO = "13100680000167-1-000011/2026";
 const ARACAJU = "13118245000160-1-000029/2026";
 const TEXTO = "AVISO DE HOMOLOGAÇÃO CONCORRÊNCIA ELETRÔNICA Nº 8/2026";
@@ -125,6 +125,15 @@ test("uma referência verificada não autoriza outro aviso nem outra raiz", asyn
   const novo = await readPointer(url);
   await openCatalog(novo);
   await assert.rejects(() => readNotice(novo, linha), {kind: "invalido"});
+});
+
+test("o rótulo do documento separa o contrato e o termo sem alterar o ano do controle", async () => {
+  const fixture = new URL("../examples/sergipe/captures/contract_with_amendments.json", import.meta.url);
+  const saved = JSON.parse(await readFile(fixture, "utf8"));
+  const term = saved.termos[0].sequencialTermoContrato;
+  const document = saved.arquivos_do_primeiro_termo[0].sequencialDocumento;
+  const owner = `contrato:${saved.contrato.numeroControlePNCP}/termo:${term}`;
+  assert.equal(documentLabel(document, owner), "Documento 1 · contrato 13098736000196-2-000072/2025 · termo 1");
 });
 
 test("o cabeçalho e a mudança mostram a observação em Brasília sem deslocar a publicação do PNCP", async t => {
