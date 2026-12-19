@@ -4,7 +4,8 @@ import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {test} from "node:test";
 import {join} from "node:path";
-import {abrir, arquivoAtualOficial, aviso, filtrar, pagina, particao, periodos, ponteiro} from "../src/edital_aberto/catalogo/web/dados.mjs";
+import {abrir, arquivoAtualOficial, aviso, comparacao, filtrar, pagina, particao, periodos, ponteiro} from "../src/edital_aberto/catalogo/web/dados.mjs";
+import {datasMudanca, identificacao} from "../src/edital_aberto/catalogo/web/historico.mjs";
 
 const raiz = process.env.CATALOGO_REPLAY;
 assert(raiz, "gere o replay com python tests/test_catalogo.py e defina CATALOGO_REPLAY");
@@ -19,8 +20,8 @@ async function servidor(t, ler) {
   return `http://127.0.0.1:${server.address().port}/`;
 }
 
-async function edicao(t) {
-  let modo = "normal", liberado = "disponivel", alvo;
+async function edicao(t, liberado = "disponivel") {
+  let modo = "normal", alvo;
   const acessos = [];
   const base = await servidor(t, async (req, res) => {
     const nome = new URL(req.url, "http://localhost").pathname;
@@ -109,4 +110,19 @@ test("uma referência verificada não autoriza outro aviso nem outra raiz", asyn
   const novo = await ponteiro(url);
   await abrir(novo);
   await assert.rejects(() => aviso(novo, linha), {tipo: "invalido"});
+});
+
+test("o cabeçalho e a mudança mostram a observação em Brasília sem deslocar a publicação do PNCP", async t => {
+  const {p, linhas} = await edicao(t, "retirada");
+  const detalhe = await aviso(p, linhas.find(l => l.id === ARACAJU));
+  const {dossie} = await comparacao(p, detalhe);
+  const retirada = dossie.registros.find(r => r.acao === "retirada");
+  const boquim = await aviso(p, linhas.find(l => l.municipio === "Boquim"));
+  const contrato = (await comparacao(p, boquim)).dossie.registros.find(r => r.tipo === "contrato");
+  const hora = "18/12/2026, 12:00 (Brasília)";
+  assert.deepEqual([identificacao(detalhe), datasMudanca(retirada), datasMudanca(contrato)], [
+    `Edição ${p.manifesto.sha256.slice(0, 12)} · Última observação: ${hora}`,
+    `Data da fonte não informada · Observação: ${hora}`,
+    "Publicação: 10/12/2026, 08:41 · Observação: 18/12/2026, 09:02 (Brasília)",
+  ]);
 });

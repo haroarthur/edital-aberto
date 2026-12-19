@@ -37,7 +37,8 @@ def exemplo(destino, pasta=None):
 
 
 def catalogo(argv=None):
-    parser = argparse.ArgumentParser(description="Gere ou atualize um catálogo estático verificado.")
+    parser = argparse.ArgumentParser(prog="edital-aberto catalogo",
+                                     description="Gere ou atualize um catálogo estático verificado.")
     parser.add_argument("origem", type=Path)
     parser.add_argument("edicao", help="SHA-256 do manifesto de destino")
     parser.add_argument("destino", type=Path)
@@ -55,8 +56,12 @@ def main():
     demo = modos.add_parser("exemplo", help="reproduzir as capturas de Sergipe sem rede")
     demo.add_argument("pasta", type=Path, nargs="?", help="padrão: exemplo instalado")
     demo.add_argument("destino", type=Path)
-    for nome in ("comparar", "dossie", "verificar"):
-        p = modos.add_parser(nome)
+    for nome, ajuda in (
+        ("comparar", "comparar um aviso entre duas edições"),
+        ("dossie", "consultar o histórico de um aviso até uma edição"),
+        ("verificar", "conferir um dossiê ou uma comparação com o acervo"),
+    ):
+        p = modos.add_parser(nome, help=ajuda)
         p.add_argument("acervo", type=Path)
         if nome == "verificar":
             p.add_argument("comparacao", type=Path)
@@ -67,9 +72,14 @@ def main():
             p.add_argument("ate", help="SHA-256 do manifesto de destino")
     from .edicoes.comandos import main as edicoes
     from .mensal.coleta import main as mensal
-    comandos = dict(mensal=mensal, edicoes=edicoes, catalogo=catalogo)
-    for nome in comandos:
-        modos.add_parser(nome, add_help=False)
+    comandos = {}
+    for nome, executar, ajuda in (
+        ("mensal", mensal, "coletar os dados mensais em Parquet"),
+        ("edicoes", edicoes, "aplicar lotes, verificar e restaurar edições"),
+        ("catalogo", catalogo, "gerar ou atualizar o catálogo estático"),
+    ):
+        comandos[nome] = executar
+        modos.add_parser(nome, add_help=False, help=ajuda)
     try:
         if len(sys.argv) > 1 and sys.argv[1] in comandos:
             return comandos[sys.argv[1]](sys.argv[2:])

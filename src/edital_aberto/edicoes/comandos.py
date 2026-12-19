@@ -10,7 +10,7 @@ from .parquet import Edicoes, MAX_ENTRADA
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="edital-aberto edicoes", description=__doc__)
     parser.add_argument("raiz", type=Path)
     modos = parser.add_subparsers(dest="modo", required=True)
     modos.add_parser("aplicar").add_argument("lote", type=Path)

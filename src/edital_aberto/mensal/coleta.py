@@ -167,7 +167,7 @@ def rodada(a, agora=None):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(prog="edital-aberto mensal", description=__doc__)
     p.add_argument("--saida", required=True)
     p.add_argument("--estado", required=True)
     p.add_argument("--uf")

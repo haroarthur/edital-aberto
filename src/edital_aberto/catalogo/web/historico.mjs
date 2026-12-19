@@ -19,6 +19,34 @@ function criar(tag, texto, classe) {
   return el;
 }
 
+const local = {dateStyle: "short", timeZone: "America/Sao_Paulo"};
+export const horario = new Intl.DateTimeFormat("pt-BR", {...local, timeStyle: "short"});
+const calendario = new Intl.DateTimeFormat("pt-BR", local);
+export const dia = s => s?.slice(0, 10).split("-").reverse().join("/") || "não informado";
+
+function dataFonte(iso) {
+  const hora = iso.split("T")[1];
+  return hora ? `${dia(iso)}, ${hora.slice(0, 5)}` : dia(iso);
+}
+
+export function observacao(iso, comHora = true) {
+  // Sem fuso, o acervo já usa Brasília. Date.parse usaria o fuso do navegador.
+  const temFuso = /(?:Z|[+-]\d{2}:?\d{2})$/.test(iso);
+  if (!comHora) return temFuso ? calendario.format(Date.parse(iso)) : dia(iso);
+  return `${temFuso ? horario.format(Date.parse(iso)) : dataFonte(iso)} (Brasília)`;
+}
+
+export function identificacao(d) {
+  return `Edição ${d.contexto.ate.slice(0, 12)} · Última observação: ${observacao(d.observado_em)}`;
+}
+
+export function datasMudanca(r) {
+  const publicacao = r.dados?.dataPublicacaoPncp;
+  const data = publicacao || r.instante_pncp;
+  const origem = data ? `${publicacao ? "Publicação" : "PNCP"}: ${dataFonte(data)}` : "Data da fonte não informada";
+  return `${origem} · Observação: ${observacao(r.observado_em)}`;
+}
+
 function nome(r) {
   const [tipo, dono, numero] = r.chave;
   const dados = r.dados;
@@ -127,9 +155,7 @@ function mostrar(alvo, {contexto, dossie: d, texto}) {
       const informado = d.informados.find(v => v.revisao === m.revisao);
       if (informado) linha.append(criar("strong", informado.exibicao));
       item.append(linha);
-      const data = r.dados?.dataPublicacaoPncp;
-      const origem = data ? `Publicação: ${data}` : r.instante_pncp ? `PNCP: ${r.instante_pncp}` : "Data da fonte não informada";
-      item.append(criar("p", `${origem} · Observação: ${r.observado_em}`, "rotulo"));
+      item.append(criar("p", datasMudanca(r), "rotulo"));
       const campos = m.campos.map(c => c.campo);
       if (informado) campos.push(informado.campo);
       if (m.campos.length) {

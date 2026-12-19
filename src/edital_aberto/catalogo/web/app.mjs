@@ -1,10 +1,9 @@
-import {oferecer} from "./historico.mjs";
+import {dia, horario, identificacao, observacao, oferecer} from "./historico.mjs";
 import {abrir, arquivoAtualOficial, aviso, filtrar, fonteOficial, pagina, particao, periodos, ponteiro, ponteiroURL} from "./dados.mjs";
 
 const $ = id => document.getElementById(id);
 const url = new URL(ponteiroURL, location.href);
 const formato = new Intl.NumberFormat("pt-BR");
-const horario = new Intl.DateTimeFormat("pt-BR", {dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo"});
 const mensagens = {
   rede: "Não foi possível acessar os arquivos. Verifique a conexão e tente novamente.",
   ausente: "O arquivo não está disponível nesta edição.",
@@ -19,7 +18,6 @@ const situacoes = {elegivel: "Elegível no corte", encerrada: "Prazo encerrado n
 const lacunas = {ids_ambiguos: "IDs ambíguos nas listas", uf_desconhecida_ou_divergente: "UF ausente ou divergente",
   ufs_nao_comparadas: "UFs não comparadas", diferenca_de_listas: "Diferenças entre as listas nacional e estaduais"};
 const tamanho = n => n < 1024 ? `${formato.format(n)} B` : `${formato.format(Math.round(n / 1024))} KiB`;
-const dia = s => s?.slice(0, 10).split("-").reverse().join("/") || "não informado";
 const ufNome = uf => uf === "--" ? "UF não informada" : uf;
 const mesNome = mes => mes === "--" ? "Sem data de publicação" : mes.split("-").reverse().join("/");
 
@@ -241,7 +239,7 @@ async function mostrarAviso(linha) {
     if (d.contexto) {
       const lacunas = Object.values(d.contexto.lacunas).flat();
       const escopo = lacunas.join(" ") || (d.contexto.cobertura ? "Consulte o recorte da edição." : "Cobertura não confirmada.");
-      $("contexto-aviso").append(elemento("p", `Edição ${d.contexto.ate.slice(0, 12)} · Última observação: ${d.observado_em}`, "rotulo"),
+      $("contexto-aviso").append(elemento("p", identificacao(d), "rotulo"),
         elemento("p", escopo, "rotulo"));
       oferecer($("historico"), edicao.p, d, mensagem);
     }
@@ -253,7 +251,10 @@ async function mostrarAviso(linha) {
     const lista = elemento("select");
     const label = elemento("label", "Revisão do aviso");
     label.append(lista);
-    d.revisoes.forEach(r => lista.add(new Option(`${r.id === linha.revisao ? "Atual" : "Histórica"} · ${dia(r.observado_em)} · ${r.id.slice(0, 12)}`, r.id)));
+    for (const r of d.revisoes) {
+      const tipo = r.id === linha.revisao ? "Atual" : "Histórica";
+      lista.add(new Option(`${tipo} · ${observacao(r.observado_em, false)} · ${r.id.slice(0, 12)}`, r.id));
+    }
     if (linha.revisao && d.revisoes.some(r => r.id === linha.revisao)) lista.value = linha.revisao;
     $("revisoes").append(label);
     function revisar() {

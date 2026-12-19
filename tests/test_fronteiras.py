@@ -2,7 +2,10 @@
 import ast
 import importlib
 import importlib.util
+import subprocess
 from pathlib import Path
+
+import pytest
 
 import edital_aberto
 
@@ -38,3 +41,12 @@ def test_fronteiras_do_pacote_instalado():
                         assert origem not in {"pyarrow", "sqlite3"}, (nome, modulo)
                     if camada in {"historico", "dossie"}:
                         assert origem not in {"socket", "http", "urllib", "requests", "pathlib", "argparse"}, (nome, modulo)
+
+
+@pytest.mark.parametrize("nome", ["mensal", "edicoes", "catalogo"])
+def test_ajuda_do_comando_instalado_inclui_o_subcomando_na_chamada(nome):
+    """A chamada sem o subcomando faz o analisador principal rejeitar os argumentos."""
+    ajuda = subprocess.check_output(["edital-aberto", nome, "--help"], text=True)
+    assert f"edital-aberto {nome} " in ajuda.splitlines()[0]
+    principal = subprocess.check_output(["edital-aberto", "--help"], text=True)
+    assert any(linha.strip().startswith(nome + " ") for linha in principal.splitlines())
