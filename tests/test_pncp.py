@@ -1,4 +1,4 @@
-"""Stage 0 keeps the PNCP contracts exercised by real Boquim captures."""
+"""PNCP transport and data contracts exercised with Boquim captures."""
 import json
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, HTTPServer

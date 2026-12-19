@@ -1,4 +1,4 @@
-"""Routes and response shapes used by the PNCP collector."""
+"""PNCP routes and their pagination declared as data."""
 from dataclasses import dataclass
 from typing import Literal
 

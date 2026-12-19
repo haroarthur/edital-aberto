@@ -17,8 +17,8 @@ Os caminhos citados são relativos à raiz do repositório.
 ## Conferir as capturas
 
 As respostas congeladas em `samples/` e os anexos em `tests/fixtures/documents/`
-registram a exploração. Os scripts de pesquisa não fazem parte da distribuição atual.
-Para repetir a consulta local a partir das respostas salvas, siga o
+registram a exploração. Os scripts de pesquisa foram removidos e permanecem no
+histórico do Git. Para repetir a consulta local a partir das respostas salvas, siga o
 [exemplo sem rede](../README.md#primeira-consulta-sem-rede).
 
 A exploração espaçou as chamadas em 4,5 s na API de consulta e 1 s na API
@@ -233,8 +233,8 @@ O que foi verificado:
 
 ## 4. Amostra de 20 documentos
 
-Script `05_documentos.py`, semente 7. A amostra dá 1 vaga a cada tipo presente
-e reparte o resto pelo volume de cada tipo. Os arquivos reais e a análise estão
+A exploração usou a semente 7. A amostra dá 1 vaga a cada tipo presente e
+reparte o resto pelo volume de cada tipo. Os arquivos reais e a análise estão
 em `tests/fixtures/documents/` (`analise.json` e `secoes.json`). ZIPs foram abertos e
 os PDFs de dentro analisados. Os 20 documentos somam 38 PDFs: 16 baixados direto
 e 22 de dentro de ZIPs.
@@ -273,7 +273,7 @@ dentro de páginas escaneadas não são detectadas. As tabelas aparecem sobretud
 em planilhas orçamentárias, curvas ABC, cronogramas, minutas de ata e contrato,
 e notas de empenho.
 
-**Seções típicas de edital [V].** Medido em `12_secoes.py` sobre os 36 PDFs com
+**Seções típicas de edital [V].** A exploração mediu as seções nos 36 PDFs com
 texto:
 
 | Seção | PDFs |

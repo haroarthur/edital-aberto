@@ -35,7 +35,7 @@ def imported_modules(tree, package):
 
 
 def test_installed_layers_only_import_earlier_layers():
-    """Stage 0: an installed core layer cannot import any later layer."""
+    """An installed core layer cannot import a later layer."""
     root = Path(edital_aberto.__file__).parent
     layers = set(CORE_ORDER) | LEGACY_IMPORTS.keys()
     for layer in sorted(layers):
@@ -63,7 +63,7 @@ def test_installed_layers_only_import_earlier_layers():
 
 @pytest.mark.parametrize("name", ["edicoes", "catalogo"])
 def test_preserved_cli_help_names_its_subcommand(name, monkeypatch, capsys):
-    """Stage 0 preserves the existing edition and catalog commands."""
+    """Subcommand help shows the invocation a user can run."""
     monkeypatch.setattr(sys, "argv", ["edital-aberto", name, "--help"])
     with pytest.raises(SystemExit) as result:
         cli.main()
@@ -72,7 +72,7 @@ def test_preserved_cli_help_names_its_subcommand(name, monkeypatch, capsys):
 
 
 def test_monthly_collector_is_not_a_cli_command(monkeypatch, capsys):
-    """Stage 0 removes the old monthly collector from the installed CLI."""
+    """Reject the retired collector without hiding the catalog or examples."""
     monkeypatch.setattr(sys, "argv", ["edital-aberto", "mensal"])
     with pytest.raises(SystemExit) as result:
         cli.main()
