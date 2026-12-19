@@ -2,12 +2,13 @@
 import ast
 import importlib
 import importlib.util
-import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 import edital_aberto
+from edital_aberto import cli
 
 
 def test_fronteiras_do_pacote_instalado():
@@ -44,9 +45,14 @@ def test_fronteiras_do_pacote_instalado():
 
 
 @pytest.mark.parametrize("nome", ["mensal", "edicoes", "catalogo"])
-def test_ajuda_do_comando_instalado_inclui_o_subcomando_na_chamada(nome):
+def test_ajuda_do_comando_instalado_inclui_o_subcomando_na_chamada(nome, monkeypatch, capsys):
     """A chamada sem o subcomando faz o analisador principal rejeitar os argumentos."""
-    ajuda = subprocess.check_output(["edital-aberto", nome, "--help"], text=True)
-    assert f"edital-aberto {nome} " in ajuda.splitlines()[0]
-    principal = subprocess.check_output(["edital-aberto", "--help"], text=True)
-    assert any(linha.strip().startswith(nome + " ") for linha in principal.splitlines())
+    def ajuda(*args):
+        monkeypatch.setattr(sys, "argv", ["edital-aberto", *args, "--help"])
+        with pytest.raises(SystemExit) as saida:
+            cli.main()
+        assert saida.value.code == 0
+        return capsys.readouterr().out.splitlines()
+
+    assert f"edital-aberto {nome} " in ajuda(nome)[0]
+    assert any(linha.strip().startswith(nome + " ") for linha in ajuda())
