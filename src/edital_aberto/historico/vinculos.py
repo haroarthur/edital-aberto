@@ -1,16 +1,11 @@
-import re
-
-from .identidade import aviso_valido, exigir
+from .identidade import aviso_valido, compra_vinculada, exigir, partes_controle
 
 
 def vinculo(tipo, op, dados):
     if tipo == "compra":
         aviso = dados["numeroControlePNCP"]
     elif tipo in {"ata", "contrato", "resultado"}:
-        integracao = dados.get("numeroControlePncpCompra")
-        consulta = dados.get("numeroControlePNCPCompra")
-        exigir(not integracao or not consulta or integracao == consulta, "vínculos PNCP divergentes na entidade")
-        aviso = integracao or consulta
+        aviso = compra_vinculada(dados)
         if not aviso and tipo != "resultado" and "aviso" not in op:
             return None
     else:
@@ -25,8 +20,7 @@ def conferir_dono(estado, aviso, tipo, dono, dados, fonte):
         exigir(origem == aviso, "evento pertence a outra compra")
     if tipo not in {"termo", "documento"}:
         return
-    cnpj, _, numero = aviso.split("-")
-    seq, ano = numero.split("/")
+    cnpj, seq, ano = partes_controle("compra", aviso)
     caminho = f"/orgaos/{cnpj}/compras/{ano}/{int(seq)}"
     if dono != "compra":
         classe, _, controle = dono.partition(":")
@@ -34,12 +28,11 @@ def conferir_dono(estado, aviso, tipo, dono, dados, fonte):
                and estado.get("entidade", [aviso, classe, "compra", controle]),
                "filho exige o dono da mesma compra")
         if classe == "ata":
-            exigir(re.fullmatch(re.escape(aviso) + r"-\d+", controle), "ata de outra compra")
-            caminho += f"/atas/{int(controle.split('-')[-1])}"
+            *_, ata = partes_controle(classe, controle, aviso=aviso)
+            caminho += f"/atas/{int(ata)}"
         else:
-            grupo = re.fullmatch(r"(\d{14})-2-(\d+)/(\d{4})", controle)
-            exigir(grupo, "número do contrato inválido")
-            caminho = f"/orgaos/{grupo[1]}/contratos/{grupo[3]}/{int(grupo[2])}"
+            orgao, contrato, ano_contrato = partes_controle(classe, controle)
+            caminho = f"/orgaos/{orgao}/contratos/{ano_contrato}/{int(contrato)}"
     if tipo == "termo":
         exigir(dono.startswith("contrato:"), "termo exige o contrato dono da mesma compra")
         if "/orgaos/" in fonte:

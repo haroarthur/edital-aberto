@@ -193,6 +193,47 @@ def test_particao_retomada_le_cada_parquet_anterior_uma_vez_sem_reler_pagina_do_
     ]
 
 
+def test_cnpj_alfanumerico_na_lista_e_nos_donos_dos_documentos(tmp_path):
+    """Modelo de dados: um CNPJ com letras não pode interromper a varredura de propostas."""
+    def captura(nome):
+        texto = (RAIZ / f"samples/entidades/11270608000152-2026-7/{nome}.json").read_text()
+        return ler_json(texto.replace("11270608000152", "00000000E08G12"))["data"]
+
+    compra = captura("contratacao")
+    aviso = compra["numeroControlePNCP"]
+    r = Rodada(tmp_path)
+    r.descobrir(boquim("contratacao"), compra)
+    assert set(r.catalogo()) == {BOQUIM, aviso}
+
+    operacoes = [observar("compra", compra)]
+    for tipo, nome in (("ata", "ata_1"), ("contrato", "contrato_2026_13")):
+        dados = captura(nome)
+        dono = f"{tipo}:{dados['numeroControlePNCP']}"
+        operacoes.append(observar(tipo, dados))
+        operacoes.extend(observar("documento", d, aviso=aviso, dono=dono) for d in captura(nome + "_arquivos"))
+    r.gravar("vinculos", "detalhes", *operacoes)
+    linhas = r.linhas("mudancas")
+    assert {l["aviso"] for l in linhas} == {aviso}
+    assert [r.a.conteudo(l["conteudo_sha256"]) for l in linhas] == [op["dados"] for op in operacoes]
+    assert [ler_json(l["chave"])[1] for l in linhas if l["tipo"] == "documento"] == [
+        f"ata:{aviso}-000001", "contrato:00000000E08G12-2-000013/2026"]
+
+
+def test_controles_malformados_nao_viram_chaves():
+    """Modelo de dados: só as 12 primeiras posições do CNPJ admitem letras maiúsculas."""
+    from edital_aberto.historico.identidade import controle_entidade
+
+    for tipo, nome in (("compra", "contratacao"), ("ata", "ata_1"), ("contrato", "contrato_2026_13")):
+        registro = boquim(nome)
+        controle = registro["numeroControlePNCP"]
+        for cnpj in ("00000000e08G12", "00000000E08GA2", "00000000E08G1Z", "00000000E08G1", "00000000E08G１２"):
+            with pytest.raises(HistoricoInvalido):
+                controle_entidade(tipo, {**registro, "numeroControlePNCP": cnpj + controle[14:]})
+        for invalido in (controle[:-1], controle + "\n", controle.replace("-0000", "-A000")):
+            with pytest.raises(HistoricoInvalido):
+                controle_entidade(tipo, {**registro, "numeroControlePNCP": invalido})
+
+
 def test_boquim_vincula_contratos_tardios_e_resultados_sem_regravacao_da_compra(tmp_path):
     r = Rodada(tmp_path)
     compra = boquim("contratacao")

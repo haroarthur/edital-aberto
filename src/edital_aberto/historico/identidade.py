@@ -8,7 +8,13 @@ from zoneinfo import ZoneInfo
 
 BRASILIA = ZoneInfo("America/Sao_Paulo")
 UFS = frozenset("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split())
-AVISO = re.compile(r"[0-9]{14}-1-[0-9]{6}/[0-9]{4}")
+CONTROLE = r"([A-Z0-9]{12}[0-9]{2})-%d-([0-9]{6})/([0-9]{4})"
+AVISO = re.compile(CONTROLE % 1)
+CONTROLES = {
+    "compra": AVISO,
+    "ata": re.compile(AVISO.pattern + r"-([0-9]{6})"),
+    "contrato": re.compile(CONTROLE % 2),
+}
 SHA = re.compile(r"[0-9a-f]{64}")
 ETAPAS = frozenset({"listas", "compras", "atas", "contratos", "detalhes", "texto", "indices"})
 TIPOS = {
@@ -68,9 +74,24 @@ def mais_antigo(a, b):
     return False
 
 
+def partes_controle(tipo, numero, *, aviso=None):
+    grupo = isinstance(numero, str) and CONTROLES[tipo].fullmatch(numero)
+    exigir(grupo, "use o número de controle completo da compra" if tipo == "compra" else f"controle PNCP inválido: {tipo}")
+    if tipo == "ata" and aviso:
+        exigir(numero.rpartition("-")[0] == aviso, "ata de outra compra")
+    return grupo.groups()
+
+
 def aviso_valido(aviso):
-    exigir(isinstance(aviso, str) and AVISO.fullmatch(aviso), "use o número de controle completo da compra")
+    partes_controle("compra", aviso)
     return aviso
+
+
+def compra_vinculada(dados):
+    integracao = dados.get("numeroControlePncpCompra")
+    consulta = dados.get("numeroControlePNCPCompra")
+    exigir(not integracao or not consulta or integracao == consulta, "vínculos PNCP divergentes na entidade")
+    return integracao or consulta
 
 
 def controle_entidade(tipo, dados):
@@ -78,7 +99,7 @@ def controle_entidade(tipo, dados):
     consulta = dados.get("numeroControlePNCPAta") if tipo == "ata" else None
     exigir(not principal or not consulta or principal == consulta, "controles PNCP divergentes na entidade")
     chave = principal or consulta
-    exigir(isinstance(chave, str) and chave, "entidade sem controle PNCP")
+    partes_controle(tipo, chave, aviso=compra_vinculada(dados) if tipo == "ata" else None)
     return chave
 
 

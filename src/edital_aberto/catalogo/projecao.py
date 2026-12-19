@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..dossie import Edicao, comparar, contexto, dossie
 from ..dossie.listagem import listar
-from ..historico import UFS, exigir, json_canonico, ler_json
+from ..historico import AVISO, UFS, exigir, json_canonico, ler_json
 from .objetos import abrir, arquivo, fatias, ler, objeto, trocar
 from .permissoes import liberar
 
@@ -115,8 +115,12 @@ def construir(edicao, destino, de, aprovacao, base, ctx, anteriores, geracao):
             regioes[uf] = dict(total=total, periodos=objeto(dados, dict(schema=2, uf=uf, periodos=meses)))
     resumo = arquivo(dados, dict(schema=2, edicao=edicao.edicao, contexto=ctx, regioes=regioes,
         permissoes=permissoes, total=sum(r["total"] for r in regioes.values())))
+    web = files(__package__) / "web"
+    padrao = json_canonico(f"^{AVISO.pattern}$")
+    recursos = {"identidade.mjs": f"export const AVISO = new RegExp({padrao});\n".encode()}
     for nome in ("index.html", "catalogo.css", "app.mjs", "dados.mjs", "historico.mjs"):
-        conteudo = (files(__package__) / "web" / nome).read_bytes()
+        recursos[nome] = (web / nome).read_bytes()
+    for nome, conteudo in recursos.items():
         caminho = destino / nome
         if not caminho.exists() or caminho.read_bytes() != conteudo:
             trocar(caminho, conteudo)

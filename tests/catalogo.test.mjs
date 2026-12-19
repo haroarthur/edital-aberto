@@ -4,11 +4,14 @@ import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {test} from "node:test";
 import {join} from "node:path";
-import {abrir, arquivoAtualOficial, aviso, comparacao, filtrar, pagina, particao, periodos, ponteiro} from "../src/edital_aberto/catalogo/web/dados.mjs";
-import {datasMudanca, identificacao} from "../src/edital_aberto/catalogo/web/historico.mjs";
+import {pathToFileURL} from "node:url";
 
 const raiz = process.env.CATALOGO_REPLAY;
 assert(raiz, "gere o replay com python tests/test_catalogo.py e defina CATALOGO_REPLAY");
+const site = pathToFileURL(join(raiz, "site-disponivel", "/"));
+const {abrir, arquivoAtualOficial, aviso, comparacao, filtrar, fonteOficial, pagina, particao, periodos, ponteiro} =
+  await import(new URL("dados.mjs", site));
+const {datasMudanca, identificacao} = await import(new URL("historico.mjs", site));
 const PINHAO = "13100680000167-1-000011/2026";
 const ARACAJU = "13118245000160-1-000029/2026";
 const TEXTO = "AVISO DE HOMOLOGAÇÃO CONCORRÊNCIA ELETRÔNICA Nº 8/2026";
@@ -68,6 +71,18 @@ test("o exemplo reúne temas diferentes na mesma UF e mês e filtra o arquivo se
   assert.deepEqual(ids({termo: "quadra", limite: "2026-09-30"}), ["13098181000182-1-000160/2026"]);
   assert.deepEqual(ids({termo: "municipio de pinhao"}), [PINHAO]);
   assert.equal(acessos.length, antes);
+});
+
+test("o ID completo com CNPJ alfanumérico identifica a compra de Boquim e sua fonte oficial", async t => {
+  const {linhas} = await edicao(t);
+  const boquim = linhas.find(l => l.municipio === "Boquim");
+  const id = boquim.id.replace("11270608000152", "00000000E08G12");
+  assert.equal(fonteOficial(id), "https://pncp.gov.br/app/editais/00000000E08G12/2026/7");
+  assert.deepEqual(filtrar([...linhas, {...boquim, id}], {termo: id}).map(l => l.id), [id]);
+  for (const invalido of [id.toLowerCase(), id.replace("G12", "GA2"), id.replace("G12", "G1A"),
+    id.replace("-1-", "-2-"), id.slice(1), id + "\n", [id]]) {
+    assert.throws(() => fonteOficial(invalido), {tipo: "invalido"});
+  }
 });
 
 test("arquivo faltante, alterado ou limitado não vira resultado vazio; a mesma partição recupera", async t => {

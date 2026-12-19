@@ -1,5 +1,7 @@
+import {AVISO} from "./identidade.mjs";
+
 const SHA = /^[a-f0-9]{64}$/;
-const ID = /^\d{14}-1-\d{6}\/\d{4}$/;
+const controle = id => typeof id === "string" && AVISO.exec(id);
 const LIMITE = 512 * 1024;
 export const ponteiroURL = "atual-catalogo.json";
 
@@ -127,7 +129,7 @@ export async function abrir(p) {
       Array.isArray(resumo.permissoes));
     for (const ref of resumo.permissoes) {
       referencia(ref);
-      exigir(ID.test(ref.inicio) && ID.test(ref.fim) && ref.inicio <= ref.fim);
+      exigir(controle(ref.inicio) && controle(ref.fim) && ref.inicio <= ref.fim);
     }
     raizes.set(p, resumo);
   }
@@ -158,7 +160,7 @@ export async function particao(p, ref, uf, mes) {
   const dado = await arquivo(p, ref);
   exigir((p.schema === 1 ? dado?.edicao === p.manifesto.sha256 : dado?.schema === 2 && dado.uf === uf && dado.mes === mes) &&
     Array.isArray(dado.linhas) && dado.linhas.length === ref.linhas &&
-    dado.linhas.length <= 500 && dado.linhas.every(l => l && ID.test(l.id) && l.uf === uf &&
+    dado.linhas.length <= 500 && dado.linhas.every(l => l && controle(l.id) && l.uf === uf &&
       typeof l.publicacao === "string" && (mes === "--" || l.publicacao.startsWith(`${mes}-`))));
   exigir(new Set(dado.linhas.map(l => l.id)).size === dado.linhas.length);
   for (const l of dado.linhas) if (l.detalhe) vincular(p, l.detalhe, l.id);
@@ -228,19 +230,20 @@ const normalizar = v => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "").
 
 export function filtrar(linhas, {termo = "", municipio = "", limite = ""} = {}) {
   const q = normalizar(termo);
+  const id = controle(String(termo ?? "").trim());
   const cidade = normalizar(municipio);
   const numero = /^(\d+)\s*\/\s*(\d{4})$/.exec(q);
   const semZeros = s => s.replace(/^0+(?=\d)/, "");
   return linhas.filter(l => (!limite || (l.encerramento && l.encerramento.slice(0, 10) <= limite)) &&
-    normalizar(l.municipio).includes(cidade) && (!q || (ID.test(q) ? l.id === q : numero ?
+    normalizar(l.municipio).includes(cidade) && (!q || (id ? l.id === id[0] : numero ?
       semZeros(String(l.numero_compra)) === semZeros(numero[1]) && l.id.endsWith(`/${numero[2]}`) :
       [l.objeto, l.orgao, l.municipio, l.id].some(campo => normalizar(campo).includes(q)))));
 }
 
 export function fonteOficial(id) {
-  exigir(ID.test(id));
-  const [cnpj, , resto] = id.split("-");
-  const [seq, ano] = resto.split("/");
+  const partes = controle(id);
+  exigir(partes);
+  const [, cnpj, seq, ano] = partes;
   return `https://pncp.gov.br/app/editais/${cnpj}/${ano}/${Number(seq)}`;
 }
 

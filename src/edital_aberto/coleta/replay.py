@@ -1,7 +1,7 @@
 """Reprodução local. Os instantes descrevem a ordem do ensaio, não a captura."""
 from importlib.resources import files
 
-from ..historico import exigir, hash_json, ler_json
+from ..historico import exigir, hash_json, ler_json, partes_controle
 from .pncp import CONSULTA, PNCP
 from .respostas import Resposta
 
@@ -61,7 +61,7 @@ def sergipe(pasta):
                          dataPublicacaoPncp=pedrinhas["contratacao_dataPublicacaoPncp"]), publicacao)
     orgao = contrato["orgaoEntidade"]["cnpj"]
     base = f"{PNCP}/v1/orgaos/{orgao}/contratos"
-    sequencial, ano = aviso.split("-1-")[1].split("/")
+    _, sequencial, ano = partes_controle("compra", aviso)
     rota = f"{base}/contratacao/{ano}/{int(sequencial)}"
     inicio.extend(Resposta(rota, 200, contrato).observar("contrato", aviso))
     termos = f"{base}/{contrato['anoContrato']}/{contrato['sequencialContrato']}/termos"
