@@ -1,4 +1,4 @@
-"""PNR-53: snapshot the real procurement observations without losing provenance."""
+"""Procurement observations retain their provenance across SQLite rebuilds."""
 from hashlib import sha256
 from pathlib import Path
 
@@ -62,7 +62,7 @@ def test_rebuild_retains_saved_bytes_and_all_paths_have_a_dictionary_entry(tmp_p
 
 
 def test_live_capture_rebuild_classifies_paths_and_preserves_five_document_inventories(tmp_path):
-    """PNR-53 requires inventory and dictionary coverage for each of the five live controls."""
+    """The documented SQL inventories must agree with the original PNCP responses."""
     from base64 import b64decode
     from json import loads
 

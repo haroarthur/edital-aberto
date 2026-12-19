@@ -1,4 +1,4 @@
-"""PNR-53: keep the browser on the same Sergipe journey after the SQLite migration."""
+"""The offline Sergipe catalog keeps its history and sources when replayed from SQLite."""
 import sys
 from pathlib import Path
 
