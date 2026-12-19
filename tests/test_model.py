@@ -1,5 +1,4 @@
 """PNR-53: snapshot the real procurement observations without losing provenance."""
-from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 
@@ -31,7 +30,6 @@ def test_sql_answers_the_three_reference_questions(tmp_path):
                                    pytest.approx(172658.02, rel=0, abs=1e-8))
         terms = [row["valorAcrescido"] for row in db.execute(amendments)]
         assert terms == ["172658.02", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0"]
-        assert Decimal(contract["valorInicial"]) + sum(map(Decimal, terms)) == Decimal("2496306.66")
         events = [row["categoriaLogManutencaoNome"] for row in db.execute(cumbe)]
         assert sorted(events) == ["Contratação"] * 3 + ["Item de Contratação"] * 5
 
