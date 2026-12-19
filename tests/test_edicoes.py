@@ -12,6 +12,7 @@ from edital_aberto.edicoes import Edicoes
 from edital_aberto.historico import UFS, HistoricoInvalido, json_canonico, ler_json
 
 RAIZ = Path(__file__).resolve().parents[1]
+CAPTURAS_BOQUIM = "examples/sergipe/captures/boquim"
 
 BOQUIM = "11270608000152-1-000007/2026"
 FONTE_LISTA = "https://pncp.gov.br/api/consulta/v1/contratacoes/proposta"
@@ -25,11 +26,11 @@ def ler(caminho):
 
 
 def boquim(arquivo):
-    return ler(f"samples/entidades/11270608000152-2026-7/{arquivo}.json")["data"]
+    return ler(f"{CAPTURAS_BOQUIM}/{arquivo}.json")["data"]
 
 
 def contrato_consulta(contrato):
-    campos = ler("samples/limites/contratos_por_data_sem_uf.json")["resposta"]["primeiro"]
+    campos = ler("tests/fixtures/pncp/limits/contracts_by_date_without_state.json")["resposta"]["primeiro"]
     return {k: v for k, v in contrato.items() if k in campos}
 
 
@@ -95,8 +96,8 @@ class Rodada:
 
 
 def test_varredura_salva_union_antes_de_detalhes_e_so_infere_ausencia_com_cobertura(tmp_path):
-    compra = boquim("contratacao")
-    revogada = ler("samples/eventos/contratacao_revogada.json")["contratacao"]
+    compra = boquim("procurement")
+    revogada = ler("tests/fixtures/pncp/events/revoked_procurement.json")["contratacao"]
     outra = revogada["numeroControlePNCP"]
     r = Rodada(tmp_path)
     r.gravar("compara", "listas", iniciar("br-estados", PRIMEIRO, [4, 6], UFS),
@@ -137,7 +138,7 @@ def test_varredura_salva_union_antes_de_detalhes_e_so_infere_ausencia_com_cobert
 
 
 def test_paginacao_instavel_incompleta_ou_http_404_nao_confirma_varredura(tmp_path):
-    uma, outra = [x["contratacao"] for x in ler("samples/recorte/SE-obras-engenharia/detalhes_amostra.json")[:2]]
+    uma, outra = [x["contratacao"] for x in ler("examples/sergipe/captures/detail_sample.json")[:2]]
     r = Rodada(tmp_path)
     r.descobrir(uma)
     primeiro = "2026-12-16T15:00:00Z"
@@ -166,7 +167,7 @@ def test_paginacao_instavel_incompleta_ou_http_404_nao_confirma_varredura(tmp_pa
 
 
 def test_particao_retomada_le_cada_parquet_anterior_uma_vez_sem_reler_pagina_do_lote(tmp_path, monkeypatch):
-    a, b, c, d = [x["contratacao"] for x in ler("samples/recorte/SE-obras-engenharia/detalhes_amostra.json")[:4]]
+    a, b, c, d = [x["contratacao"] for x in ler("examples/sergipe/captures/detail_sample.json")[:4]]
     r = Rodada(tmp_path)
     partes = []
     for nome, quando, registros in [("antiga-1", PRIMEIRO, [a, b]),
@@ -196,21 +197,21 @@ def test_particao_retomada_le_cada_parquet_anterior_uma_vez_sem_reler_pagina_do_
 def test_cnpj_alfanumerico_na_lista_e_nos_donos_dos_documentos(tmp_path):
     """Modelo de dados: um CNPJ com letras não pode interromper a varredura de propostas."""
     def captura(nome):
-        texto = (RAIZ / f"samples/entidades/11270608000152-2026-7/{nome}.json").read_text()
+        texto = (RAIZ / f"{CAPTURAS_BOQUIM}/{nome}.json").read_text()
         return ler_json(texto.replace("11270608000152", "00000000E08G12"))["data"]
 
-    compra = captura("contratacao")
+    compra = captura("procurement")
     aviso = compra["numeroControlePNCP"]
     r = Rodada(tmp_path)
-    r.descobrir(boquim("contratacao"), compra)
+    r.descobrir(boquim("procurement"), compra)
     assert set(r.catalogo()) == {BOQUIM, aviso}
 
     operacoes = [observar("compra", compra)]
-    for tipo, nome in (("ata", "ata_1"), ("contrato", "contrato_2026_13")):
+    for tipo, nome in (("ata", "price_record_1"), ("contrato", "contract_2026_13")):
         dados = captura(nome)
         dono = f"{tipo}:{dados['numeroControlePNCP']}"
         operacoes.append(observar(tipo, dados))
-        operacoes.extend(observar("documento", d, aviso=aviso, dono=dono) for d in captura(nome + "_arquivos"))
+        operacoes.extend(observar("documento", d, aviso=aviso, dono=dono) for d in captura(nome + "_documents"))
     r.gravar("vinculos", "detalhes", *operacoes)
     linhas = r.linhas("mudancas")
     assert {l["aviso"] for l in linhas} == {aviso}
@@ -223,7 +224,7 @@ def test_controles_malformados_nao_viram_chaves():
     """Modelo de dados: só as 12 primeiras posições do CNPJ admitem letras maiúsculas."""
     from edital_aberto.historico.identidade import controle_entidade
 
-    for tipo, nome in (("compra", "contratacao"), ("ata", "ata_1"), ("contrato", "contrato_2026_13")):
+    for tipo, nome in (("compra", "procurement"), ("ata", "price_record_1"), ("contrato", "contract_2026_13")):
         registro = boquim(nome)
         controle = registro["numeroControlePNCP"]
         for cnpj in ("00000000e08G12", "00000000E08GA2", "00000000E08G1Z", "00000000E08G1", "00000000E08G１２"):
@@ -236,13 +237,13 @@ def test_controles_malformados_nao_viram_chaves():
 
 def test_boquim_vincula_contratos_tardios_e_resultados_sem_regravacao_da_compra(tmp_path):
     r = Rodada(tmp_path)
-    compra = boquim("contratacao")
-    contrato13, contrato14 = [boquim(f"contrato_2026_{n}") for n in (13, 14)]
+    compra = boquim("procurement")
+    contrato13, contrato14 = [boquim(f"contract_2026_{n}") for n in (13, 14)]
     c13, c14 = map(contrato_consulta, (contrato13, contrato14))
-    campos_compra = ler("samples/recorte/SE-obras-engenharia/campos.json")["contratacoes_uf"]["campos"]
+    campos_compra = ler("tests/fixtures/pncp/scopes/se-engineering/fields.json")["contratacoes_uf"]["campos"]
     consulta = {k: v for k, v in compra.items() if k in campos_compra}
-    ata = boquim("ata_1")
-    campos_ata = ler("samples/limites/atas_por_vigencia.json")["resposta"]["primeiro"]
+    ata = boquim("price_record_1")
+    campos_ata = ler("tests/fixtures/pncp/limits/price_records_by_validity.json")["resposta"]["primeiro"]
     ata_consulta = {k: v for k, v in ata.items() if k in campos_ata}
     ata_consulta.update(numeroControlePNCPAta=ata["numeroControlePNCP"], numeroControlePNCPCompra=BOQUIM)
     f13, f14 = (observar("contrato", d, fonte="/api/consulta/v1/contratos/atualizacao") for d in (c13, c14))
@@ -259,7 +260,7 @@ def test_boquim_vincula_contratos_tardios_e_resultados_sem_regravacao_da_compra(
     r.gravar("contratos-tardios", "contratos", f13, f14)
     assert [l["tipo"] for l in r.linhas("mudancas")] == ["sinal_feed"]
     gatilho = r.catalogo()[BOQUIM]["gatilho_detalhes"]
-    resultados = [boquim(f"item_{n}_resultados")[0] for n in (8026031, 8026032, 8026033)]
+    resultados = [boquim(f"item_{n}_results")[0] for n in (8026031, 8026032, 8026033)]
     r.gravar("enriquecimento", "detalhes", observar("compra", compra), observar("ata", ata),
              observar("contrato", contrato13), observar("contrato", contrato14),
              *(observar("resultado", d) for d in resultados), dict(acao="detalhado", aviso=BOQUIM, gatilho=gatilho))
@@ -287,8 +288,8 @@ def test_boquim_vincula_contratos_tardios_e_resultados_sem_regravacao_da_compra(
 
 def test_janelas_de_mudancas_resumem_sem_avancar_corte_incompleto(tmp_path):
     r = Rodada(tmp_path)
-    r.descobrir(boquim("contratacao"))
-    c13, c14 = (boquim(f"contrato_2026_{n}") for n in (13, 14))
+    r.descobrir(boquim("procurement"))
+    c13, c14 = (boquim(f"contract_2026_{n}") for n in (13, 14))
     janela = dict(acao="pagina", janela="contratos-10", escopo="BR", inicio="2026-12-10", fim="2026-12-10",
                   tamanho=1, total=2, paginas=2, status_http=200, parametros={},
                   fonte="https://pncp.gov.br/api/consulta/v1/contratos/atualizacao")
@@ -311,7 +312,7 @@ def test_janelas_de_mudancas_resumem_sem_avancar_corte_incompleto(tmp_path):
 
 
 def test_feed_de_atas_da_consulta_preserva_o_registro_e_o_vinculo(tmp_path):
-    amostra = ler("samples/limites/atas_por_vigencia.json")
+    amostra = ler("tests/fixtures/pncp/limits/price_records_by_validity.json")
     ata = amostra["resposta"]["primeiro"]
     aviso = "45780103000150-1-000001/2023"
     r = Rodada(tmp_path)
@@ -334,7 +335,7 @@ def test_feed_de_atas_da_consulta_preserva_o_registro_e_o_vinculo(tmp_path):
 
 def test_vinculo_sem_compra_expira_sem_publicar_payload_e_admissao_tardia_busca_detalhes(tmp_path):
     r = Rodada(tmp_path / "origem")
-    contrato = boquim("contrato_2026_13")
+    contrato = boquim("contract_2026_13")
     c13 = contrato_consulta(contrato)
     inicio, depois, fim = (f"2026-12-{d}T15:00:00Z" for d in (10, 11, 14))
     r.gravar("aviso-ausente", "contratos", observar("contrato", c13), quando=inicio)
@@ -362,7 +363,7 @@ def test_vinculo_sem_compra_expira_sem_publicar_payload_e_admissao_tardia_busca_
     assert (recibo["pendencias_expiradas"], recibo["sem_vinculo"]) == (1, 0)
     assert r.a.publicar(lote) == recibo and r.a.inspecionar("pendente") == []
     assert r.catalogo() == {}
-    assert r.descobrir(boquim("contratacao"), quando=fim)["pendencias_expiradas"] == 0
+    assert r.descobrir(boquim("procurement"), quando=fim)["pendencias_expiradas"] == 0
     assert r.catalogo()[BOQUIM]["detalhes_pendentes"] is True
     assert r.a.inspecionar("entidade", BOQUIM) == []
     r.gravar("detalhe-pos-admissao", "detalhes", observar("contrato", contrato))
@@ -371,7 +372,7 @@ def test_vinculo_sem_compra_expira_sem_publicar_payload_e_admissao_tardia_busca_
 
 
 def test_aditivo_e_correcao_retida_em_ordem_reutilizam_conteudo(tmp_path):
-    f = ler("samples/eventos/contrato_com_termos.json")
+    f = ler("examples/sergipe/captures/contract_with_amendments.json")
     contrato = f["contrato"]
     id_ = f["contratacao_numeroControlePNCP"]
     r = Rodada(tmp_path)
@@ -400,7 +401,7 @@ def test_aditivo_e_correcao_retida_em_ordem_reutilizam_conteudo(tmp_path):
 
 
 def test_retirada_real_preserva_prova_e_reativacao_tem_outra_revisao(tmp_path):
-    f = ler("samples/eventos/documento_excluido.json")
+    f = ler("tests/fixtures/pncp/events/deleted_document.json")
     evento = f["evento_historico"]
     id_ = "13104740000110-1-000145/2026"
     r = Rodada(tmp_path)
@@ -426,10 +427,10 @@ def test_retirada_real_preserva_prova_e_reativacao_tem_outra_revisao(tmp_path):
 
 
 def test_citacao_de_pagina_permanece_no_documento_e_na_compra_originais(tmp_path):
-    real = ler("samples/recorte/SE-obras-engenharia/detalhes_amostra.json")[2]
+    real = ler("examples/sergipe/captures/detail_sample.json")[2]
     compra, id_ = real["contratacao"], real["numeroControlePNCP"]
     doc = next(d for d in real["arquivos"] if d["sequencialDocumento"] == 26)
-    leitura = ler("exemplos/sergipe/pagina_adjudicacao.json")
+    leitura = ler("examples/sergipe/award_page.json")
     r = Rodada(tmp_path)
     r.descobrir(compra)
     r.gravar("metadados", "detalhes", observar("compra", compra), observar("documento", doc, aviso=id_))
@@ -456,7 +457,7 @@ def test_citacao_de_pagina_permanece_no_documento_e_na_compra_originais(tmp_path
 
 def test_edicao_resiste_a_interrupcao_repeticao_recuo_e_espelho_corrompido(tmp_path, monkeypatch):
     r = Rodada(tmp_path / "primario")
-    compra = boquim("contratacao")
+    compra = boquim("procurement")
     inicial = r.descobrir(compra)
     lote = r.lote("pai", "compras", [observar("compra", compra)])
     publicar = r.a._trocar_ponteiro
@@ -518,7 +519,7 @@ def test_cli_restaura_e_continua_sem_cache_de_runner(tmp_path):
         return subprocess.run([sys.executable, "-m", "edital_aberto.edicoes", str(raiz), *map(str, args)], cwd=RAIZ,
                               capture_output=True, text=True, check=True).stdout
 
-    compra = boquim("contratacao")
+    compra = boquim("procurement")
     original = tmp_path / "original"
     r = Rodada(original)
     lote = r.lote("inicial", "listas", [iniciar("br", PRIMEIRO, [6]), pagina("br", 6, [compra]), concluir("br")])

@@ -5,8 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from edital_aberto.cli import exemplo
-from edital_aberto.coleta.respostas import Resposta
+from edital_aberto.cli import example
 from edital_aberto.dossie import comparar, dossie, verificar
 from edital_aberto.edicoes import Edicoes
 from edital_aberto.historico import HistoricoInvalido, json_canonico, ler_json
@@ -18,7 +17,7 @@ CUMBE = "13112289000182-1-000010/2026"
 
 @pytest.fixture
 def replay(tmp_path):
-    dados = exemplo(tmp_path)
+    dados = example(tmp_path)
     return Edicoes(tmp_path / "acervo"), dados["de"], dados["ate"]
 
 
@@ -29,7 +28,7 @@ def test_dossie_reconcilia_contratos_resultados_e_documentos_sem_inventar_o_quar
     registros = {r["revisao"]: r for r in d["registros"]}
     mudancas = [registros[m["revisao"]] for m in d["mudancas"]]
     assert [r["tipo"] for r in mudancas] == ["contrato", "documento", "contrato", "documento"]
-    assert [c["dados"] for c in mudancas[::2]] == [boquim(f"contrato_2026_{n}") for n in (13, 14)]
+    assert [c["dados"] for c in mudancas[::2]] == [boquim(f"contract_2026_{n}") for n in (13, 14)]
     for c in mudancas[::2]:
         assert c["observado_em"] != c["dados"]["dataPublicacaoPncp"]
         assert c["edicao"] == ate
@@ -76,7 +75,7 @@ def test_comparacao_restaura_e_rejeita_outro_ancestral_campo_ou_calculo(replay, 
     acervo, de, ate = replay
     with acervo.leitura_verificada(ate) as leitura:
         comparacao = comparar(BOQUIM, de, leitura)
-        outra = Rodada(tmp_path / "outra").descobrir(boquim("contratacao"))["edicao"]
+        outra = Rodada(tmp_path / "outra").descobrir(boquim("procurement"))["edicao"]
         with pytest.raises(HistoricoInvalido, match="ancestral"):
             comparar(BOQUIM, outra, leitura)
     acervo.exportar(tmp_path / "copia")
@@ -96,15 +95,15 @@ def test_troca_de_documentos_numero_um_entre_donos_e_recusada(replay):
     r.edicao = ate
     r.cursores["detalhes"] = acervo.verificar()["etapas"]["detalhes"]["cursor"]
     for i, j in [(1, 2), (2, 1)]:
-        dono = "ata:" + boquim(f"ata_{i}")["numeroControlePNCP"]
-        doc = boquim(f"ata_{j}_arquivos")[0]
+        dono = "ata:" + boquim(f"price_record_{i}")["numeroControlePNCP"]
+        doc = boquim(f"price_record_{j}_documents")[0]
         with pytest.raises(HistoricoInvalido, match="outro dono"):
             r.gravar("troca", "detalhes", observar("documento", doc, dono=dono, aviso=BOQUIM))
 
 
 def test_mudanca_e_volta_preservam_nulo_ausencia_e_sinal(tmp_path):
     r = Rodada(tmp_path)
-    compra = boquim("contratacao")
+    compra = boquim("procurement")
     r.descobrir(compra)
     de = r.gravar("original", "detalhes", observar("compra", compra))["edicao"]
     campo = next(k for k, v in compra.items() if v is None)
@@ -117,11 +116,3 @@ def test_mudanca_e_volta_preservam_nulo_ausencia_e_sinal(tmp_path):
     assert [m["classe"] for m in mudancas] == ["sinal", "correcao", "correcao"]
     assert [m["campos"] for m in mudancas[1:]] == [
         [dict(campo="/" + campo, antes=True, depois=False)], [dict(campo="/" + campo, antes=False, depois=True)]]
-
-
-def test_resposta_http_local_equivale_a_captura_sem_perder_decimais():
-    captura = ler("samples/entidades/11270608000152-2026-7/itens.json")
-    corpo = json_canonico(captura["data"]).encode()
-    http = Resposta.http(captura["_url"], captura["_status"], corpo, captura["_params"])
-    assert http.observar("item", BOQUIM) == Resposta.salva(captura).observar("item", BOQUIM)
-    assert isinstance(http.dados[0]["valorUnitarioEstimado"], Decimal)

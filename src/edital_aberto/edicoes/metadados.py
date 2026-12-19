@@ -86,7 +86,8 @@ def acervo(edicao, manifesto, avisos):
 
 
 def descritores(dataset):
-    termos = distribution("edital-aberto").read_text("licenses/DADOS.md")
+    # O descritor 1 publica DADOS.md mesmo com o novo nome na distribuição.
+    termos = distribution("edital-aberto").read_text("licenses/DATA.md")
     exigir(termos, "termos dos dados ausentes na instalação")
     return {"dataset.jsonld": json_canonico(dataset).encode(), "DADOS.md": termos.encode(),
             "dossie-1.schema.json": json_canonico(DOSSIE).encode(),

@@ -10,7 +10,7 @@ Na raiz da distribuição, use Python 3.13 ou posterior em macOS ou Linux. A ins
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
-edital-aberto exemplo exemplos/sergipe saida
+edital-aberto exemplo examples/sergipe saida
 python -m http.server 8000 --bind 127.0.0.1 --directory saida/site
 ```
 
@@ -35,21 +35,21 @@ edital-aberto verificar restaurada dossie.json
 
 Use o arquivo baixado no lugar de `comparacao.json` para conferir a saída do navegador. O verificador refaz a comparação ou o dossiê completo a partir do Parquet e recusa alterações. O SHA-256 detecta mudanças nos bytes. Não autentica a fonte nem assegura que todas as mudanças foram observadas.
 
-A cópia contém `datapackage.json` para ler as partes Parquet, `dataset.jsonld` para identificar a edição e dois esquemas JSON. O catálogo inclui a mesma descrição no HTML, sem baixar o histórico. Veja [como usar os metadados](docs/modelo-de-dados.md#descritores-de-uma-edição).
+A cópia contém `datapackage.json` para ler as partes Parquet, `dataset.jsonld` para identificar a edição e dois esquemas JSON. O catálogo inclui a mesma descrição no HTML, sem baixar o histórico. Veja [como usar os metadados](docs/data-model.md#descritores-de-uma-edição).
 
 ## Contribuir
 
 Na raiz, com o ambiente ativo e Node.js 22 ou posterior:
 
 ```sh
-python -m pip install -e '.[testes]'
+python -m pip install -e '.[test]'
 python -m pytest
 raiz=$(mktemp -d)
-python tests/test_catalogo.py "$raiz/replay"
-CATALOGO_REPLAY="$raiz/replay" node --test tests/catalogo.test.mjs
+python tests/test_catalog.py "$raiz/replay"
+CATALOG_REPLAY="$raiz/replay" node --test tests/catalog.test.mjs
 rm -rf "$raiz"
 ```
 
-- [Visão](VISION.md) e [arquitetura e contrato do dossiê](docs/arquitetura.md)
-- [Histórico e recuperação](docs/historico.md), [catálogo estático](docs/catalogo.md) e [compatibilidade mensal](docs/mensal.md)
-- [Licença MIT do código](LICENSE), [dependências](DEPENDENCIAS.md) e [termos e origem dos dados](DADOS.md)
+- [Visão](VISION.md) e [arquitetura e contrato do dossiê](docs/architecture.md)
+- [Histórico e recuperação](docs/history.md) e [catálogo estático](docs/catalog.md)
+- [Licença MIT do código](LICENSE), [dependências](DEPENDENCIES.md) e [termos e origem dos dados](DATA.md)

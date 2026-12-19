@@ -6,8 +6,8 @@ import pyarrow.parquet as pq
 import pytest
 from jsonschema import Draft202012Validator
 
-from edital_aberto.cli import exemplo, projetar
-from edital_aberto.coleta.replay import sergipe as capturas
+from edital_aberto.cli import example, project_catalog
+from edital_aberto.pipeline.replay import sergipe as capturas
 from edital_aberto.dossie import comparar, dossie
 from edital_aberto.edicoes import Edicoes
 from edital_aberto.historico import ler_json
@@ -16,7 +16,7 @@ from test_edicoes import RAIZ, Rodada
 
 @pytest.fixture
 def sergipe(tmp_path):
-    ids = exemplo(tmp_path)
+    ids = example(tmp_path)
     return Edicoes(tmp_path / "acervo"), ids["de"], ids["ate"]
 
 
@@ -64,7 +64,7 @@ def test_dataset_liga_edicoes_e_separa_termos_da_licenca_do_codigo(sergipe, tmp_
     assert dados["dcat:version"] == ate and dados["dcat:inSeries"]["@type"] == "dcat:DatasetSeries"
     assert set(dados["@type"]) == {"Dataset", "dcat:Dataset"}
     assert dados["dct:source"]["@id"] == "https://pncp.gov.br/"
-    assert (destino / dados["dct:rights"]["@id"]).read_bytes() == (RAIZ / "DADOS.md").read_bytes()
+    assert (destino / dados["dct:rights"]["@id"]).read_bytes() == (RAIZ / "DATA.md").read_bytes()
     assert "license" not in dados and "dct:license" not in dados
     assert dados["dct:relation"]["@type"] == "SoftwareSourceCode"
     assert dados["dct:relation"]["license"]["@id"] == "https://spdx.org/licenses/MIT.html"
@@ -73,13 +73,13 @@ def test_dataset_liga_edicoes_e_separa_termos_da_licenca_do_codigo(sergipe, tmp_
     html = (tmp_path / "site/index.html").read_text()
     [embutido] = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     assert ler_json(embutido) == dados
-    projetar(acervo.raiz, primeira["dcat:version"], tmp_path / "inicial")
+    project_catalog(acervo.raiz, primeira["dcat:version"], tmp_path / "inicial")
     inicio = ler_json((tmp_path / "inicial/dataset.jsonld").read_bytes())
     assert inicio["@id"] == primeira["@id"] and "dcat:previousVersion" not in inicio
 
 
 def test_cobertura_nao_atribui_uf_ao_aviso_sem_detalhe_nem_antecipa_a_proxima_edicao(tmp_path):
-    _, inicio, _, _ = capturas(RAIZ / "exemplos/sergipe")
+    _, inicio, _, _ = capturas(RAIZ / "examples/sergipe")
     referencias = [op for op in inicio if op["acao"] == "referencia"]
     pedrinhas = next(op for op in referencias if "unidadeOrgao" not in op["dados"])
     boquim = next(op for op in referencias if op["dados"].get("unidadeOrgao", {}).get("municipioNome") == "Boquim")
@@ -87,11 +87,11 @@ def test_cobertura_nao_atribui_uf_ao_aviso_sem_detalhe_nem_antecipa_a_proxima_ed
     antes = r.gravar("pedrinhas", "detalhes", pedrinhas)["edicao"]
     depois = r.gravar("boquim", "detalhes", boquim)["edicao"]
     site = tmp_path / "site"
-    projetar(r.a.raiz, antes, site)
+    project_catalog(r.a.raiz, antes, site)
     dados = ler_json((site / "dataset.jsonld").read_bytes())
     assert "spatialCoverage" not in dados and "dct:spatial" not in dados
     assert dados["temporalCoverage"] == "2026-11-03/2026-11-03"
-    projetar(r.a.raiz, depois, site)
+    project_catalog(r.a.raiz, depois, site)
     dados = ler_json((site / "dataset.jsonld").read_bytes())
     assert dados["dct:spatial"][0]["dct:identifier"] == "BR-SE"
     assert dados["dct:temporal"]["dcat:startDate"]["@value"] == "2026-09-21"

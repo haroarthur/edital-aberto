@@ -9,28 +9,26 @@ description = "Histórico verificável de contratações do PNCP"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
-license-files = ["LICENSE", "DADOS.md", "DEPENDENCIAS.md"]
+license-files = ["LICENSE", "DATA.md", "DEPENDENCIES.md"]
 dependencies = ["pyarrow>=17"]
 
 [project.optional-dependencies]
-testes = ["pytest>=8", "jsonschema>=4.18"]
+test = ["pytest>=8", "jsonschema>=4.18"]
 
 [project.scripts]
 edital-aberto = "edital_aberto.cli:main"
 
 [tool.setuptools]
 include-package-data = false
-package-dir = {"" = "src", "edital_aberto.capturas" = "samples", "edital_aberto.exemplos" = "exemplos"}
-packages = ["edital_aberto", "edital_aberto.coleta", "edital_aberto.historico", "edital_aberto.edicoes", "edital_aberto.dossie", "edital_aberto.catalogo", "edital_aberto.mensal", "edital_aberto.capturas", "edital_aberto.exemplos"]
+package-dir = {"" = "src", "edital_aberto.examples" = "examples"}
+packages = [
+  "edital_aberto", "edital_aberto.pncp", "edital_aberto.raw", "edital_aberto.model",
+  "edital_aberto.pipeline", "edital_aberto.historico", "edital_aberto.edicoes",
+  "edital_aberto.dossie", "edital_aberto.catalog", "edital_aberto.examples",
+]
 
 [tool.setuptools.package-data]
-"edital_aberto.catalogo" = ["web/index.html", "web/catalogo.css", "web/app.mjs", "web/dados.mjs", "web/historico.mjs"]
-"edital_aberto.exemplos" = ["sergipe/ordem.json", "sergipe/pagina_adjudicacao.json"]
-"edital_aberto.capturas" = [
-  "dominios/modalidades.json", "eventos/contrato_com_termos.json", "recorte/SE-obras-engenharia/detalhes_amostra.json",
-  "entidades/11270608000152-2026-7/contratacao.json", "entidades/11270608000152-2026-7/contratacao_arquivos.json",
-  "entidades/11270608000152-2026-7/contratacao_historico.json", "entidades/11270608000152-2026-7/itens.json",
-  "entidades/11270608000152-2026-7/item_802603[123]_resultados.json",
-  "entidades/11270608000152-2026-7/ata_[12].json", "entidades/11270608000152-2026-7/ata_[12]_arquivos.json",
-  "entidades/11270608000152-2026-7/contrato_2026_1[34].json", "entidades/11270608000152-2026-7/contrato_2026_1[34]_arquivos.json"
+"edital_aberto.catalog" = ["web/index.html", "web/catalog.css", "web/app.mjs", "web/data.mjs", "web/history.mjs"]
+"edital_aberto.examples" = [
+  "sergipe/order.json", "sergipe/award_page.json", "sergipe/captures/*.json", "sergipe/captures/boquim/*.json",
 ]

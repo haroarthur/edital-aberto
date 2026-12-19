@@ -14,37 +14,25 @@ tipo de objeto = obras e serviços de engenharia.
 
 Os caminhos citados são relativos à raiz do repositório.
 
-## Como reproduzir
+## Conferir as capturas
 
-```sh
-pip install -r scripts/requirements.txt      # só pymupdf, usado em 05 e 12
-cd scripts
-python3 01_entidades.py                        # árvore completa de uma contratação
-python3 02_dominios.py                         # tabelas de domínio
-python3 03_recorte.py SE 20260916 20261215 obras-engenharia
-python3 04_detalhes.py SE-obras-engenharia     # documentos (HEAD), histórico, atas, contratos
-python3 05_documentos.py SE-obras-engenharia 20 7
-python3 06_campos.py SE-obras-engenharia 30
-python3 07_limites.py; python3 08_paginacao.py
-python3 09_estatisticas.py SE-obras-engenharia
-python3 10_eventos.py SE-obras-engenharia
-python3 11_valor_sigiloso.py SE-obras-engenharia
-python3 12_secoes.py
-```
+As respostas congeladas em `examples/sergipe/captures/` e `tests/fixtures/pncp/`
+registram a exploração, junto com os anexos em `tests/fixtures/documents/`. Os scripts de pesquisa foram removidos e permanecem no
+histórico do Git. Para repetir a consulta local a partir das respostas salvas, siga o
+[exemplo sem rede](../README.md#primeira-consulta-sem-rede).
 
-`scripts/pncp.py` guarda cada resposta em `data/cache/`, que fica fora do git.
-Ele registra cada chamada em `data/requests.jsonl` e espaça as chamadas: 4,5 s
-na API de consulta e 1 s na API `/api/pncp`. Respostas 429 e 5xx são repetidas
-com espera crescente.
+A exploração espaçou as chamadas em 4,5 s na API de consulta e 1 s na API
+`/api/pncp`. O [cliente PNCP](../src/edital_aberto/pncp/client.py) mantém esses
+intervalos e repete respostas 429 e 5xx com espera.
 
 ### Como o tipo de objeto foi filtrado
 
 A API não tem filtro por tipo de objeto **[V]**. O único campo parecido é
 `materialOuServico`, e ele fica no item, não na contratação. Por isso
-`03_recorte.py` aplica uma expressão regular sobre `objetoCompra`, depois de
+a exploração aplicou uma expressão regular sobre `objetoCompra`, depois de
 remover ruído ("mão de obra", "reforma tributária", "Secretaria de Obras") e de
 excluir cursos, inscrições, licenças e transporte. Os padrões exatos estão em
-`samples/recorte/SE-obras-engenharia/resumo_listagem.json`.
+`tests/fixtures/pncp/scopes/se-engineering/listing_summary.json`.
 
 Li 40 objetos sorteados entre os filtrados (semente 11), e 8 não eram obra nem
 serviço de engenharia: fornecimento de água, reforma de poltronas, compra de
@@ -55,10 +43,11 @@ medi quantas obras o filtro deixou de fora.
 
 ## 1. Entidades e como se relacionam
 
-Exemplo completo em `samples/entidades/11270608000152-2026-7/`. É uma
-contratação de SE escolhida por ter todos os vínculos: itens, resultados, ata e
-contratos. O objeto dela é medicamentos, não obras. Para obras, há exemplos de
-contrato com termos e de ata em `samples/eventos/`.
+As capturas de Boquim estão em `examples/sergipe/captures/boquim/` e
+`tests/fixtures/pncp/entities/11270608000152-2026-7/`. A contratação tem vínculos
+com itens, resultados, ata e contratos. O objeto dela é medicamentos, não obras.
+Para obras, veja `examples/sergipe/captures/contract_with_amendments.json` e
+`tests/fixtures/pncp/events/price_record.json`.
 
 ```
 Órgão (CNPJ 11270608000152, FUNDO MUNICIPAL DE SAUDE, esfera M, poder E)
@@ -91,7 +80,8 @@ O que foi verificado:
 - **Ligação de volta [V].** O contrato aponta para a contratação
   (`numeroControlePncpCompra`) e, quando nasce de ata, também para a ata
   (`numeroControlePncpAta`). O resultado do item aponta para a contratação
-  (`numeroControlePNCPCompra`). Ver `contrato_2026_13.json` e `item_*_resultados.json`.
+  (`numeroControlePNCPCompra`). Veja `contract_2026_13.json` e `item_*_results.json`
+  em [`examples/sergipe/captures/boquim/`](../examples/sergipe/captures/boquim/).
 - **Numeração dos itens [V].** O `numeroItem` nem sempre é 1..n. No exemplo ele
   vai de 8026031 a 8026034, porque o número vem do sistema de origem.
 - **Ano diferente da publicação [V].** O `anoCompra` pode ser diferente do ano
@@ -101,7 +91,7 @@ O que foi verificado:
 - **Plataforma de origem [V].** Toda contratação diz qual sistema a publicou
   (`usuarioNome`). No recorte filtrado: Licitanet 75, 3Tecnos 53, ASJB 52,
   Compras.gov.br 36 e outras.
-- **Tabelas de domínio [V].** Estão em `samples/dominios/`: 20 modalidades, 41
+- **Tabelas de domínio [V].** Estão em `tests/fixtures/pncp/domains/`: 20 modalidades, 41
   tipos de documento, 192 amparos legais, 12 tipos de contrato e outras. O
   manual de consulta lista só 13 modalidades **[M]**, e a API devolve 20 **[V]**.
 
@@ -109,7 +99,7 @@ O que foi verificado:
 
 ## 2. Campos estruturados e o que só aparece nos documentos
 
-Preenchimento medido em `samples/recorte/SE-obras-engenharia/campos.json`:
+Preenchimento medido em `tests/fixtures/pncp/scopes/se-engineering/fields.json`:
 
 | Entidade | Registros medidos | Campos |
 |---|---|---|
@@ -161,7 +151,7 @@ Preenchimento medido em `samples/recorte/SE-obras-engenharia/campos.json`:
 - **Valor estimado de placeholder.** O `valorTotalEstimado` vem ≤ R$ 1 em 22 de
   237 contratações do recorte. Pelo detalhe, 12 delas são "Compra totalmente
   sigilosa" e 10 são "Compra sem sigilo", ou seja, valor de placeholder.
-  Evidência: `samples/recorte/SE-obras-engenharia/valor_estimado_baixo.json`.
+  Evidência: `tests/fixtures/pncp/scopes/se-engineering/low_estimated_value.json`.
 - **Obra vem como um item só.** Numa amostra de 30 contratações filtradas, 25
   têm 1 item, com descrição igual ao objeto, quantidade 1 e o valor total da
   obra. As outras: 3 com 2 itens, 1 com 3 e 1 com 8.
@@ -182,7 +172,7 @@ Na amostra, as informações abaixo estavam nos PDFs e não têm campo na API:
 - obrigações das partes, penalidades e pareceres jurídicos.
 
 O endereço exato da obra também só aparece no texto: a API só traz município e
-IBGE da unidade. Exemplos estão em `samples/documentos/`. Que isso valha para
+IBGE da unidade. Exemplos estão em `tests/fixtures/documents/`. Que isso valha para
 todo o recorte é uma inferência **[I]**, apoiada no fato de que 25 de 30 obras
 têm um item só.
 
@@ -194,7 +184,7 @@ anterior nem posterior. Ver a seção 6.
 ## 3. Tipos de documento e proporção
 
 Documentos ativos das 237 contratações, contando os da contratação, das atas e
-dos contratos. Evidência: `samples/recorte/SE-obras-engenharia/estatisticas.json`.
+dos contratos. Evidência: `tests/fixtures/pncp/scopes/se-engineering/statistics.json`.
 
 | Tipo informado pela API | Docs | % | MB |
 |---|---:|---:|---:|
@@ -245,13 +235,13 @@ O que foi verificado:
 
 ## 4. Amostra de 20 documentos
 
-Script `05_documentos.py`, semente 7. A amostra dá 1 vaga a cada tipo presente
-e reparte o resto pelo volume de cada tipo. Os arquivos reais e a análise estão
-em `samples/documentos/` (`analise.json` e `secoes.json`). ZIPs foram abertos e
+A exploração usou a semente 7. A amostra dá 1 vaga a cada tipo presente e
+reparte o resto pelo volume de cada tipo. Os arquivos reais e a análise estão
+em `tests/fixtures/documents/` (`analysis.json` e `sections.json`). ZIPs foram abertos e
 os PDFs de dentro analisados. Os 20 documentos somam 38 PDFs: 16 baixados direto
 e 22 de dentro de ZIPs.
 
-**Critério por página** (heurística, documentada no script):
+**Critério por página** (heurística da exploração):
 
 | Classe | Texto extraível | Imagens na página |
 |---|---|---|
@@ -285,7 +275,7 @@ dentro de páginas escaneadas não são detectadas. As tabelas aparecem sobretud
 em planilhas orçamentárias, curvas ABC, cronogramas, minutas de ata e contrato,
 e notas de empenho.
 
-**Seções típicas de edital [V].** Medido em `12_secoes.py` sobre os 36 PDFs com
+**Seções típicas de edital [V].** A exploração mediu as seções nos 36 PDFs com
 texto:
 
 | Seção | PDFs |
@@ -329,7 +319,8 @@ inferência, e não fiz.
 
 ## 6. Retificações, cancelamentos e contratos ou atas posteriores
 
-Exemplos reais em `samples/eventos/`.
+Exemplos reais em `tests/fixtures/pncp/events/` e no
+`examples/sergipe/captures/contract_with_amendments.json`.
 
 ### Situação da contratação [V]
 
@@ -339,8 +330,8 @@ divulgadas, 1 revogada e 3 suspensas.
 
 A contratação revogada `13101308000175-1-000008/2026` não tem documento de
 revogação nem justificativa. O histórico só mostra "Contratação / Retificação"
-em 11/11/2026 (`contratacao_revogada.json`). A data e o motivo da revogação não
-aparecem em campo próprio.
+em 11/11/2026 ([`revoked_procurement.json`](../tests/fixtures/pncp/events/revoked_procurement.json)).
+A data e o motivo da revogação não aparecem em campo próprio.
 
 ### Histórico [V]
 
@@ -383,21 +374,23 @@ O contrato é uma entidade própria (`CNPJ-2-SEQ/ANO`), ligada pela
 O exemplo `13098736000196-2-000072/2025` tem 7 termos: 2 apostilamentos e 5
 aditivos de prazo. Mesmo depois de um apostilamento com `valorAcrescido` de
 R$ 172.658,02, o contrato continua com `valorInicial` = `valorGlobal` =
-`valorAcumulado` = R$ 2.323.648,64 (`contrato_com_termos.json`). Para saber o
-valor atual, os termos precisam ser lidos.
+`valorAcumulado` = R$ 2.323.648,64
+([`contract_with_amendments.json`](../examples/sergipe/captures/contract_with_amendments.json)).
+Para saber o valor atual, os termos precisam ser lidos.
 
 ### Atas [V]
 
 A ata é ligada à contratação pelo número. Exemplo:
 `13097050000180-1-000164/2026-000001`, com vigência de 11/11/2026 a 11/11/2027.
 O campo `cancelado` fica false em todas as 16 atas do recorte. Os contratos da
-ata podem vir vazios mesmo com a ata vigente (`ata_registro_precos.json`).
+ata podem vir vazios mesmo com a ata vigente
+([`price_record.json`](../tests/fixtures/pncp/events/price_record.json)).
 
 ---
 
 ## 7. Limitações vistas na prática
 
-Respostas brutas em `samples/limites/`.
+Respostas brutas em `tests/fixtures/pncp/limits/`.
 
 1. **Limite de requisições [V].** A API de consulta (`/api/consulta`) devolve
    429 com uma página HTML ("Limite de requisições excedido") acima de cerca de
@@ -438,7 +431,7 @@ Respostas brutas em `samples/limites/`.
     na API de consulta. O filtro precisa ser feito por conta própria, e o meu
     tem cerca de 80% de precisão (ver "Como o tipo de objeto foi filtrado").
 11. **Paginação estável [V].** Ler a mesma consulta duas vezes (156 registros)
-    deu o mesmo conjunto na mesma ordem, sem repetição (`paginacao.json`).
+    deu o mesmo conjunto na mesma ordem, sem repetição (`pagination.json`).
 12. **Site do manual [V].** `pncp.gov.br/manual` derruba a conexão de clientes
     sem User-Agent de navegador. Com User-Agent de navegador, abre.
 

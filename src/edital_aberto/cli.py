@@ -4,95 +4,93 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
-from .coleta.replay import LACUNA, PAGINA, sergipe
-from .coleta.respostas import lote
+from .catalog.projection import generate
 from .dossie import comparar, dossie, verificar
 from .edicoes import Edicoes
-from .historico import json_canonico, ler_json
+from .pncp.identifiers import canonical_json, read_json
+from .pipeline.replay import COVERAGE_GAP, PAGE_DIGEST, batch, sergipe
 
 
-def projetar(origem, edicao, destino, **opcoes):
-    from .catalogo.projecao import gerar
-    with Edicoes(origem).leitura_verificada(edicao) as leitura:
-        return gerar(leitura, destino, **opcoes)
+def project_catalog(source, edition, destination, **options):
+    with Edicoes(source).leitura_verificada(edition) as reader:
+        return generate(reader, destination, **options)
 
 
-def exemplo(destino, pasta=None):
-    ordem, inicio, depois, pagina = sergipe(pasta or files("edital_aberto.exemplos") / "sergipe")
-    acervo = Edicoes(destino / "acervo")
-    base = acervo.publicar(lote("detalhes", ordem["referencias"], inicio, lacunas=[LACUNA]))
-    aviso = ordem["aviso_pagina"]
-    with acervo.leitura_verificada(base["edicao"]) as leitura:
-        ficha = dossie(aviso, leitura)["dossie"]
-        [doc] = ficha["pendentes"]
-        citacao = dict(aviso=aviso, revisao_compra=ficha["revisao_compra"],
-                       revisao_documento=doc["revisao_documento"], dados=pagina)
-    de = acervo.publicar(lote("texto", ordem["primeira"], [dict(acao="pagina", **citacao)],
-                              anterior=base["edicao"]))["edicao"]
-    ate = acervo.publicar(lote("detalhes", ordem["segunda"], depois, anterior=de,
-                               cursor_anterior=base["cursor"], lacunas=[LACUNA]))["edicao"]
-    aprovacao = dict(edicao=ate, paginas=[dict(citacao, leitura=PAGINA, origem="orgao")])
-    projetar(acervo.raiz, ate, destino / "site", de=de, aprovacao=aprovacao)
-    return dict(de=de, ate=ate, site=str(destino / "site"))
+def example(destination, folder=None):
+    order, initial, later, page = sergipe(folder or files("edital_aberto.examples") / "sergipe")
+    archive = Edicoes(destination / "acervo")
+    base = archive.publicar(batch("detalhes", order["referencias"], initial, gaps=[COVERAGE_GAP]))
+    notice = order["aviso_pagina"]
+    with archive.leitura_verificada(base["edicao"]) as reader:
+        dossier = dossie(notice, reader)["dossie"]
+        [document] = dossier["pendentes"]
+        citation = dict(aviso=notice, revisao_compra=dossier["revisao_compra"],
+                        revisao_documento=document["revisao_documento"], dados=page)
+    before = archive.publicar(batch("texto", order["primeira"], [dict(acao="pagina", **citation)],
+                                    previous=base["edicao"]))["edicao"]
+    after = archive.publicar(batch("detalhes", order["segunda"], later, previous=before,
+                                   previous_cursor=base["cursor"], gaps=[COVERAGE_GAP]))["edicao"]
+    approval = dict(edicao=after, paginas=[dict(citation, leitura=PAGE_DIGEST, origem="orgao")])
+    project_catalog(archive.raiz, after, destination / "site", before=before, approval=approval)
+    return dict(de=before, ate=after, site=str(destination / "site"))
 
 
-def catalogo(argv=None):
+def catalog(argv=None):
     parser = argparse.ArgumentParser(prog="edital-aberto catalogo",
                                      description="Gere ou atualize um catálogo estático verificado.")
-    parser.add_argument("origem", type=Path)
-    parser.add_argument("edicao", help="SHA-256 do manifesto de destino")
-    parser.add_argument("destino", type=Path)
-    parser.add_argument("--de", help="SHA-256 do manifesto ancestral para comparação")
-    parser.add_argument("--aprovacao", type=Path, help="JSON de páginas liberadas para esta edição")
+    parser.add_argument("source", metavar="origem", type=Path)
+    parser.add_argument("edition", metavar="edicao", help="SHA-256 do manifesto de destino")
+    parser.add_argument("destination", metavar="destino", type=Path)
+    parser.add_argument("--de", dest="before", metavar="DE", help="SHA-256 do manifesto ancestral para comparação")
+    parser.add_argument("--aprovacao", dest="approval", metavar="APROVACAO", type=Path,
+                        help="JSON de páginas liberadas para esta edição")
     parser.add_argument("--base", default="./")
     args = parser.parse_args(argv)
-    projetar(args.origem, args.edicao, args.destino, base=args.base, de=args.de,
-             aprovacao=ler_json(args.aprovacao.read_bytes()) if args.aprovacao else None)
+    project_catalog(args.source, args.edition, args.destination, base=args.base, before=args.before,
+                    approval=read_json(args.approval.read_bytes()) if args.approval else None)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    modos = parser.add_subparsers(dest="modo", required=True)
-    demo = modos.add_parser("exemplo", help="reproduzir as capturas de Sergipe sem rede")
-    demo.add_argument("pasta", type=Path, nargs="?", help="padrão: exemplo instalado")
-    demo.add_argument("destino", type=Path)
-    for nome, ajuda in (
+    modes = parser.add_subparsers(dest="mode", required=True)
+    demo = modes.add_parser("exemplo", help="reproduzir as capturas de Sergipe sem rede")
+    demo.add_argument("folder", metavar="pasta", type=Path, nargs="?", help="padrão: exemplo instalado")
+    demo.add_argument("destination", metavar="destino", type=Path)
+    for name, help_text in (
         ("comparar", "comparar um aviso entre duas edições"),
         ("dossie", "consultar o histórico de um aviso até uma edição"),
         ("verificar", "conferir um dossiê ou uma comparação com o acervo"),
     ):
-        p = modos.add_parser(nome, help=ajuda)
-        p.add_argument("acervo", type=Path)
-        if nome == "verificar":
-            p.add_argument("comparacao", type=Path)
+        command = modes.add_parser(name, help=help_text)
+        command.add_argument("archive", metavar="acervo", type=Path)
+        if name == "verificar":
+            command.add_argument("comparison", metavar="comparacao", type=Path)
         else:
-            p.add_argument("aviso", help="número de controle completo da compra")
-            if nome == "comparar":
-                p.add_argument("de", help="SHA-256 do manifesto ancestral")
-            p.add_argument("ate", help="SHA-256 do manifesto de destino")
-    from .edicoes.comandos import main as edicoes
-    from .mensal.coleta import main as mensal
-    comandos = {}
-    for nome, executar, ajuda in (
-        ("mensal", mensal, "coletar os dados mensais em Parquet"),
-        ("edicoes", edicoes, "aplicar lotes, verificar e restaurar edições"),
-        ("catalogo", catalogo, "gerar ou atualizar o catálogo estático"),
+            command.add_argument("notice", metavar="aviso", help="número de controle completo da compra")
+            if name == "comparar":
+                command.add_argument("before", metavar="de", help="SHA-256 do manifesto ancestral")
+            command.add_argument("after", metavar="ate", help="SHA-256 do manifesto de destino")
+    from .edicoes.comandos import main as editions
+    commands = {}
+    for name, command, help_text in (
+        ("edicoes", editions, "aplicar lotes, verificar e restaurar edições"),
+        ("catalogo", catalog, "gerar ou atualizar o catálogo estático"),
     ):
-        comandos[nome] = executar
-        modos.add_parser(nome, add_help=False, help=ajuda)
+        commands[name] = command
+        modes.add_parser(name, add_help=False, help=help_text)
     try:
-        if len(sys.argv) > 1 and sys.argv[1] in comandos:
-            return comandos[sys.argv[1]](sys.argv[2:])
+        if len(sys.argv) > 1 and sys.argv[1] in commands:
+            return commands[sys.argv[1]](sys.argv[2:])
         args = parser.parse_args()
-        if args.modo == "exemplo":
-            saida = exemplo(args.destino, args.pasta)
-        elif args.modo == "verificar":
-            dados = ler_json(args.comparacao.read_bytes())
-            verificar(dados, Edicoes(args.acervo))
-            saida = dict(verificada=True, aviso=dados["dossie"]["aviso"], **dados["contexto"])
+        if args.mode == "exemplo":
+            output = example(args.destination, args.folder)
+        elif args.mode == "verificar":
+            data = read_json(args.comparison.read_bytes())
+            verificar(data, Edicoes(args.archive))
+            output = dict(verificada=True, aviso=data["dossie"]["aviso"], **data["contexto"])
         else:
-            with Edicoes(args.acervo).leitura_verificada(args.ate) as leitura:
-                saida = comparar(args.aviso, args.de, leitura) if args.modo == "comparar" else dossie(args.aviso, leitura)
-    except (ValueError, OSError, KeyError, TypeError) as erro:
-        parser.exit(1, f"Não foi possível confirmar: {erro}\n")
-    print(json_canonico(saida))
+            with Edicoes(args.archive).leitura_verificada(args.after) as reader:
+                output = comparar(args.notice, args.before, reader) if args.mode == "comparar" else dossie(args.notice, reader)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        parser.exit(1, f"Não foi possível confirmar: {error}\n")
+    print(canonical_json(output))
