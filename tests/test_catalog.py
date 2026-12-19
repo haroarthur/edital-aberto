@@ -118,6 +118,130 @@ def test_large_history_round_trips_in_size_limited_parts(tmp_path):
     assert read_object(tmp_path, ref) == history
 
 
+@pytest.mark.parametrize("change,message", [("origin", "documentos do órgão"), ("reading", "difere da leitura")])
+def test_rejects_non_agency_and_altered_page_approval(catalog, tmp_path, change, message):
+    database, _, _, edition = catalog
+    page = read_json((SAMPLE / "award_page.json").read_bytes())
+    with connect(database, readonly=True) as db:
+        [citation] = Snapshot(db).comparison(PAGE_NOTICE)["dossie"]["paginas"]
+    request = dict(citation, aviso=PAGE_NOTICE, origem="orgao", dados=page)
+    altered = dict(origem="licitante") if change == "origin" else dict(dados=dict(page, localizador="página 2"))
+    with pytest.raises(InvalidObservation, match=message):
+        project_catalog(database, edition, tmp_path / "rejected", approval={"edicao": edition, "paginas": [request | altered]})
+
+
+@pytest.mark.parametrize("outcome", ["ilegivel", "ausente", "pendente", "substituida"])
+def test_unavailable_or_superseded_page_never_gets_a_download(catalog, tmp_path, outcome):
+    from edital_aberto.model.load import materialize
+    from edital_aberto.pncp.identifiers import canonical_json
+    from edital_aberto.raw.store import Capture, add_batch, add_capture, finish_batch
+
+    database, _, _, approved_edition = catalog
+    page = read_json((SAMPLE / "award_page.json").read_bytes())
+    order = read_json((SAMPLE / "order.json").read_bytes())
+    with connect(database) as db:
+        approved = Snapshot(db, approved_edition)
+        [citation] = approved.comparison(PAGE_NOTICE)["dossie"]["paginas"]
+        before = dict(citation, aviso=PAGE_NOTICE, origem="orgao", dados=page)
+        observed = order["segunda"]["observado_em"]
+        batch = add_batch(db, f"revisão-{outcome}", observed)
+        if outcome == "substituida":
+            path = SAMPLE / "captures/detail_sample.json"
+            body = path.read_bytes()
+            works = read_json(body)
+            position, work = next((i, w) for i, w in enumerate(works) if w["numeroControlePNCP"] == PAGE_NOTICE)
+            index, record = next((i, d) for i, d in enumerate(work["arquivos"]) if d["sequencialDocumento"] == 26)
+            select = [field for field in record if field != "_head"]
+            add_capture(db, batch, Capture("procurement_documents", observed, "saved", body, work["status"]["arquivos"],
+                PAGE_NOTICE, hints={"source": "sergipe_procurements", "observations": [dict(
+                path=f"/{position}/arquivos/{index}", shape="object", select_fields=select)]}))
+        else:
+            # Keep the real page's identity while exercising each recorded reading outcome.
+            body = canonical_json(dict(estado=outcome, parte=page["parte"], localizador=page["localizador"])).encode()
+            add_capture(db, batch, Capture(None, observed, "saved", body, hints={"source": "sergipe_page", "observations": [dict(
+                endpoint=None, table="page_excerpt", path="", control=PAGE_NOTICE, owner=("document", 26), representation="excerpt")]}))
+        finish_batch(db, batch)
+        materialize(db)
+        edition = Snapshot(db).edition
+    site = tmp_path / f"site-{outcome}"
+    result = project_catalog(database, edition, site, approval={"edicao": edition, "paginas": [before]})
+    [reading] = detail(site, result)["paginas"]
+    assert reading["estado"] == outcome
+    assert reading["revisao_documento"] == citation["revisao_documento"]
+    assert not read_ref(site, result["resumo"])["permissoes"]
+    assert not list((site / "textos").iterdir())
+
+
+def test_comparison_keeps_seven_terms_separate_from_reported_amount_and_rectification(catalog):
+    from decimal import Decimal
+
+    # This assertion belongs to the catalog comparison, not the SQL sum.
+    database, _, before, after = catalog
+    with connect(database, readonly=True) as db:
+        snapshot = Snapshot(db, after)
+        contract = snapshot.comparison("13098736000196-1-000136/2025", before)["dossie"]
+        cumbe = snapshot.comparison("13112289000182-1-000010/2026", before)["dossie"]
+        terms = [r for r in contract["registros"] if r["tipo"] == "termo"]
+        assert [change["revisao"] for change in contract["mudancas"]] == [term["revisao"] for term in terms]
+        assert [term["chave"][-1] for term in terms] == list(range(1, 8))
+        assert contract["informados"][0]["valor"] == Decimal("2323648.64")
+        assert contract["calculados"][0]["valor"] == Decimal("2496306.66")
+        gaps = {gap["revisao"] for gap in cumbe["lacunas"] if gap.get("categoria") == "Contratação"}
+        assert len(gaps) == 3
+        assert gaps <= {change["revisao"] for change in cumbe["mudancas"]
+                         if change["classe"] == "retificacao_informada" and not change["campos"]}
+
+
+def test_a_b_a_keeps_null_distinct_from_absent_in_each_reversal(tmp_path):
+    from edital_aberto.model.database import initialize
+    from edital_aberto.model.load import materialize
+    from edital_aberto.raw.store import Capture, add_batch, add_capture, finish_batch
+
+    detail_capture = SAMPLE / "captures/boquim/contract_2026_13.json"
+    linked_capture = ROOT / "tests/fixtures/pncp/entities/11270608000152-2026-7/price_record_1_contracts.json"
+    order = read_json((SAMPLE / "order.json").read_bytes())
+    control = "11270608000152-1-000007/2026"
+    sources = [(detail_capture, "/data"), (linked_capture, "/data/data/0"), (detail_capture, "/data")]
+    with connect(tmp_path / "reversal.sqlite3") as db:
+        initialize(db)
+        for key, (source, path) in zip(("referencias", "primeira", "segunda"), sources, strict=True):
+            phase = order[key]
+            batch = add_batch(db, phase["id"], phase["observado_em"])
+            body = source.read_bytes()
+            source_record = read_json(body)
+            # Exercise one revision stream with two real payload shapes, without claiming these were a historical reversal.
+            add_capture(db, batch, Capture("contract", phase["observado_em"], "saved", body, source_record["_status"],
+                    control, source_record["_url"], hints={"observations": [dict(path=path)]}))
+            finish_batch(db, batch)
+        materialize(db)
+        snapshot = Snapshot(db)
+        result = snapshot.comparison(control, snapshot.editions[1])["dossie"]
+        assert [change["classe"] for change in result["mudancas"]] == ["correcao", "correcao"]
+        assert [field for change in result["mudancas"] for field in change["campos"]
+                if field["campo"] == "/codigoPaisFornecedor"] == [
+            dict(campo="/codigoPaisFornecedor", antes=True, depois=False),
+            dict(campo="/codigoPaisFornecedor", antes=False, depois=True),
+        ]
+        first, second, third = result["registros"]
+        assert first["dados"]["codigoPaisFornecedor"] is third["dados"]["codigoPaisFornecedor"] is None
+        assert "codigoPaisFornecedor" not in second["dados"]
+        assert first["sha256"] == third["sha256"] and first["revisao"] != third["revisao"]
+        assert [second["anterior"], third["anterior"]] == [first["revisao"], second["revisao"]]
+
+
+def test_amendment_document_owner_includes_its_contract():
+    from edital_aberto.catalog.history import record_key
+    from edital_aberto.pncp.identifiers import canonical_json
+
+    contracts = ("11270608000152-2-000013/2026", "11270608000152-2-000014/2026")
+    keys = [record_key("document", canonical_json(["contract", contract, "contract_amendment", 1]), "1")
+            for contract in contracts]
+    assert keys == [
+        ["documento", "contrato:11270608000152-2-000013/2026/termo:1", 1],
+        ["documento", "contrato:11270608000152-2-000014/2026/termo:1", 1],
+    ]
+
+
 if __name__ == "__main__":
     root = Path(sys.argv[1])
     data = example(root)

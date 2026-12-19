@@ -35,14 +35,15 @@ CREATE TABLE IF NOT EXISTS record_observation (
     PRIMARY KEY (raw_response_id, json_path, revision_id)
 ) STRICT;
 CREATE TABLE IF NOT EXISTS response_state (
+    id INTEGER PRIMARY KEY,
     raw_response_id INTEGER NOT NULL REFERENCES raw_response(id),
     json_path TEXT NOT NULL,
     endpoint TEXT REFERENCES endpoint(name),
     procurement_control TEXT,
     state TEXT NOT NULL CHECK (state IN ('ok', 'empty', 'failed', 'invalid', 'absent', 'null', 'not_made')),
-    reason TEXT,
-    PRIMARY KEY (raw_response_id, json_path, endpoint)
+    reason TEXT
 ) STRICT;
+CREATE UNIQUE INDEX IF NOT EXISTS state_scope ON response_state(raw_response_id, json_path, COALESCE(endpoint,''));
 CREATE TABLE IF NOT EXISTS projected_capture (
     raw_response_id INTEGER PRIMARY KEY REFERENCES raw_response(id)
 ) STRICT;

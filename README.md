@@ -32,7 +32,7 @@ A reconstrução lê os lotes, as capturas e seus hashes. Ela não lê as tabela
 
 ## Consultar uma contratação na API pública
 
-`ingerir` faz consultas reais. Informe um ou mais controles completos. O limite padrão é 499 tentativas por comando, com espera entre chamadas e sem baixar o conteúdo dos documentos. Uma resposta indisponível não apaga registros anteriores. O comando informa o número de tentativas e as classes de resposta. Um erro, uma resposta inválida ou uma consulta não feita volta com código diferente de zero, sem apagar as capturas salvas.
+`ingerir` faz consultas reais. Informe um ou mais controles completos. O limite padrão é 499 tentativas por comando. Use `--limite` para alterar o teto. O cliente espera entre chamadas e não baixa o conteúdo dos documentos. Uma resposta indisponível não apaga registros anteriores. O comando informa o número de tentativas e as classes de resposta. Um erro, uma resposta inválida ou uma consulta não feita volta com código diferente de zero, sem apagar as capturas salvas.
 
 ```sh
 edital-aberto ingerir consulta.sqlite3 '11270608000152-1-000007/2026' --limite 120

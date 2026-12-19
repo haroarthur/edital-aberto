@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from importlib.resources import files
 
 from ..pncp.endpoints import REGISTRY
-from ..pncp.identifiers import canonical_json
+from ..pncp.identifiers import canonical_json, hash_json, require
 from ..raw.store import SCHEMA as RAW_SCHEMA
 from .fields import columns, dictionary, quote
 
@@ -25,8 +25,30 @@ def connect(path, *, readonly=False):
         db.close()
 
 
+def schema_definition():
+    package = files(__package__)
+    schema = RAW_SCHEMA + package.joinpath("schema.sql").read_text(encoding="utf-8")
+    dictionary_source = package.joinpath("fields.csv").read_text(encoding="utf-8")
+    version = hash_json([schema, dictionary_source, {name: route.metadata() for name, route in REGISTRY.items()}])
+    return schema, version
+
+
+def require_schema(db, expected=None):
+    exists = db.execute("SELECT 1 FROM sqlite_schema WHERE name='model_schema'").fetchone()
+    version = db.execute("SELECT version FROM model_schema").fetchone() if exists else None
+    require(version and version[0] == (expected or schema_definition()[1]),
+            "esquema SQLite diferente desta versão; use edital-aberto reconstruir")
+
+
 def initialize(db):
-    db.executescript(RAW_SCHEMA + (files(__package__) / "schema.sql").read_text())
+    schema, version = schema_definition()
+    existing = db.execute("SELECT 1 FROM sqlite_schema WHERE name='raw_response'").fetchone()
+    if existing:
+        require_schema(db, expected=version)
+        return
+    db.executescript("BEGIN;\n" + schema)
+    db.execute("CREATE TABLE model_schema(version TEXT PRIMARY KEY) STRICT")
+    db.execute("INSERT INTO model_schema VALUES (?)", (version,))
     for endpoint in REGISTRY.values():
         metadata = endpoint.metadata()
         db.execute("INSERT OR IGNORE INTO endpoint VALUES (?,?,?,?,?,?,?,?,?,?,?)", (

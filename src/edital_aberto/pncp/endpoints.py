@@ -115,7 +115,6 @@ DOMAINS = tuple(endpoint(name, "/" + path, "array", "domain_code", empty=(204,))
     ("party_types", "tipos-parte-envolvida"), ("result_statuses", "situacoes-compra-item-resultado"),
     ("plan_item_categories", "categoriaItemPcas"),
 ))
-MODALITIES = REGISTRY["modalities"]
 
 
 def payload_rows(endpoint, status, payload):

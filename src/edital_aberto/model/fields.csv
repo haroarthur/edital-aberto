@@ -1,541 +1,541 @@
 scope,path,types,column,sql_type,unit,domain,nullable,meaning
-contract,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/anoContrato,integer,anoContrato,INTEGER,ano,,sim,Ano de referência: contrato.
-contract,/categoriaProcesso,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/categoriaProcesso/id,integer,categoriaProcesso_id,INTEGER,,,sim,Identificador interno atribuído pelo PNCP.
-contract,/categoriaProcesso/nome,string,categoriaProcesso_nome,TEXT,,,sim,Nome divulgado pela fonte.
-contract,/codigoPaisFornecedor,null|string,codigoPaisFornecedor,TEXT,,,sim,Campo informado pelo PNCP: código pais fornecedor.
-contract,/dataAssinatura,string,dataAssinatura,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: assinatura.
-contract,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
-contract,/dataAtualizacaoGlobal,string,dataAtualizacaoGlobal,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização global declarado pelo PNCP, não o da consulta."
-contract,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,sim,"Instante de publicação declarado pelo PNCP, não o da consulta."
-contract,/dataVigenciaFim,string,dataVigenciaFim,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: vigência fim.
-contract,/dataVigenciaInicio,string,dataVigenciaInicio,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: vigência inicio.
+contract,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract,/anoContrato,integer,anoContrato,INTEGER,ano,,não observado,Ano de referência: contrato.
+contract,/categoriaProcesso,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract,/categoriaProcesso/id,integer,categoriaProcesso_id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
+contract,/categoriaProcesso/nome,string,categoriaProcesso_nome,TEXT,,,não observado,Nome divulgado pela fonte.
+contract,/codigoPaisFornecedor,null|string,codigoPaisFornecedor,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/dataAssinatura,string,dataAssinatura,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: assinatura.
+contract,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
+contract,/dataAtualizacaoGlobal,string,dataAtualizacaoGlobal,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização global declarado pelo PNCP, não o da consulta."
+contract,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,não observado,"Instante de publicação declarado pelo PNCP, não o da consulta."
+contract,/dataVigenciaFim,string,dataVigenciaFim,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: vigência fim.
+contract,/dataVigenciaInicio,string,dataVigenciaInicio,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: vigência inicio.
 contract,/emendaParlamentar,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/frutoAdesao,boolean,frutoAdesao,INTEGER,,,sim,Indica que o contrato decorre de adesão à ata.
+contract,/frutoAdesao,boolean,frutoAdesao,INTEGER,,,não observado,Indica que o contrato decorre de adesão à ata.
 contract,/identificadorCipi,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/informacaoComplementar,null|string,informacaoComplementar,TEXT,,,sim,Campo informado pelo PNCP: informação complementar.
-contract,/niFornecedor,string,niFornecedor,TEXT,,,sim,Identificação do fornecedor conforme o tipo de pessoa.
-contract,/niFornecedorSubContratado,null|string,niFornecedorSubContratado,TEXT,,,sim,Campo informado pelo PNCP: ni fornecedor sub contratado.
+contract,/informacaoComplementar,null|string,informacaoComplementar,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/niFornecedor,string,niFornecedor,TEXT,,,não observado,Identificação do fornecedor conforme o tipo de pessoa.
+contract,/niFornecedorSubContratado,null|string,niFornecedorSubContratado,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 contract,/nomeFornecedorSubContratado,null|string,nomeFornecedorSubContratado,TEXT,,,sim,Nome atribuído pela fonte: fornecedor sub contratado.
-contract,/nomeRazaoSocialFornecedor,string,nomeRazaoSocialFornecedor,TEXT,,,sim,Nome ou razão social do fornecedor.
-contract,/numeroContratoEmpenho,string,numeroContratoEmpenho,TEXT,,,sim,"Identificação do contrato ou empenho no órgão, não é uma chave."
-contract,/numeroControle,string,numeroControle,TEXT,,,sim,Controle PNCP na representação resumida do vínculo.
-contract,/numeroControlePNCP,string,numeroControlePNCP,TEXT,,,sim,Identificador de controle atribuído pelo PNCP à entidade.
+contract,/nomeRazaoSocialFornecedor,string,nomeRazaoSocialFornecedor,TEXT,,,não observado,Nome ou razão social do fornecedor.
+contract,/numeroContratoEmpenho,string,numeroContratoEmpenho,TEXT,,,não observado,"Identificação do contrato ou empenho no órgão, não é uma chave."
+contract,/numeroControle,string,numeroControle,TEXT,,,não observado,Controle PNCP na representação resumida do vínculo.
+contract,/numeroControlePNCP,string,numeroControlePNCP,TEXT,,,não observado,Identificador de controle atribuído pelo PNCP à entidade.
 contract,/numeroControlePncpAta,null|string,numeroControlePncpAta,TEXT,,,sim,Controle PNCP da ata vinculada ao contrato.
-contract,/numeroControlePncpCompra,string,numeroControlePncpCompra,TEXT,,,sim,Controle PNCP da compra vinculada.
-contract,/numeroParcelas,integer,numeroParcelas,INTEGER,,,sim,Campo informado pelo PNCP: número parcelas.
-contract,/numeroRetificacao,integer,numeroRetificacao,INTEGER,,,sim,Campo informado pelo PNCP: número retificação.
-contract,/objetoContrato,string,objetoContrato,TEXT,,,sim,Objeto descrito pelo órgão: contrato.
-contract,/orgaoEntidade,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/orgaoEntidade/cnpj,string,orgaoEntidade_cnpj,TEXT,,,sim,"CNPJ do órgão, sem pontuação."
-contract,/orgaoEntidade/esferaId,string,orgaoEntidade_esferaId,TEXT,,M/E/F/D,sim,Campo informado pelo PNCP: esfera id.
-contract,/orgaoEntidade/poderId,string,orgaoEntidade_poderId,TEXT,,E/L/J,sim,Campo informado pelo PNCP: poder id.
-contract,/orgaoEntidade/razaoSocial,string,orgaoEntidade_razaoSocial,TEXT,,,sim,Razão social declarada do órgão.
+contract,/numeroControlePncpCompra,string,numeroControlePncpCompra,TEXT,,,não observado,Controle PNCP da compra vinculada.
+contract,/numeroParcelas,integer,numeroParcelas,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/numeroRetificacao,integer,numeroRetificacao,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/objetoContrato,string,objetoContrato,TEXT,,,não observado,Objeto descrito pelo órgão: contrato.
+contract,/orgaoEntidade,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract,/orgaoEntidade/cnpj,string,orgaoEntidade_cnpj,TEXT,,,não observado,"CNPJ do órgão, sem pontuação."
+contract,/orgaoEntidade/esferaId,string,orgaoEntidade_esferaId,TEXT,,M/E/F/D,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/orgaoEntidade/poderId,string,orgaoEntidade_poderId,TEXT,,E/L/J,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/orgaoEntidade/razaoSocial,string,orgaoEntidade_razaoSocial,TEXT,,,não observado,Razão social declarada do órgão.
 contract,/orgaoParteEnvolvida,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract,/orgaoSubRogado,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/processo,string,processo,TEXT,,,sim,Identificação do processo no órgão.
-contract,/receita,boolean,receita,INTEGER,,,sim,Indica se o contrato é de receita.
-contract,/sequencialContrato,integer,sequencialContrato,INTEGER,,,sim,Sequencial atribuído pela fonte: contrato.
-contract,/temRemanejamento,boolean,temRemanejamento,INTEGER,,,sim,Campo informado pelo PNCP: tem remanejamento.
-contract,/tipoContrato,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/tipoContrato/descricao,string,tipoContrato_descricao,TEXT,,,sim,Campo informado pelo PNCP: descrição.
-contract,/tipoContrato/id,integer,tipoContrato_id,INTEGER,,contract_types,sim,Identificador interno atribuído pelo PNCP.
-contract,/tipoContrato/nome,string,tipoContrato_nome,TEXT,,contract_types,sim,Nome divulgado pela fonte.
-contract,/tipoContrato/statusAtivo,boolean,tipoContrato_statusAtivo,INTEGER,,,sim,Indica se o registro está ativo de acordo com a fonte.
+contract,/processo,string,processo,TEXT,,,não observado,Identificação do processo no órgão.
+contract,/receita,boolean,receita,INTEGER,,,não observado,Indica se o contrato é de receita.
+contract,/sequencialContrato,integer,sequencialContrato,INTEGER,,,não observado,Sequencial atribuído pela fonte: contrato.
+contract,/temRemanejamento,boolean,temRemanejamento,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/tipoContrato,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract,/tipoContrato/descricao,string,tipoContrato_descricao,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/tipoContrato/id,integer,tipoContrato_id,INTEGER,,contract_types,não observado,Identificador interno atribuído pelo PNCP.
+contract,/tipoContrato/nome,string,tipoContrato_nome,TEXT,,contract_types,não observado,Nome divulgado pela fonte.
+contract,/tipoContrato/statusAtivo,boolean,tipoContrato_statusAtivo,INTEGER,,,não observado,Indica se o registro está ativo de acordo com a fonte.
 contract,/tipoParteEnvolvida,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/tipoPessoa,string,tipoPessoa,TEXT,,PF/PJ,sim,"Código da categoria de pessoa do fornecedor, conforme o domínio PNCP."
-contract,/tipoPessoaSubContratada,null|string,tipoPessoaSubContratada,TEXT,,,sim,Campo informado pelo PNCP: tipo pessoa sub contratada.
-contract,/unidadeExecutora,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/unidadeExecutora/codigo,string,unidadeExecutora_codigo,TEXT,,,sim,Código atribuído pelo PNCP.
-contract,/unidadeExecutora/nomeUnidade,string,unidadeExecutora_nomeUnidade,TEXT,,,sim,Nome atribuído pela fonte: unidade.
-contract,/unidadeOrgao,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/unidadeOrgao/codigoIbge,string,unidadeOrgao_codigoIbge,TEXT,,IBGE,sim,Código IBGE do município da unidade.
-contract,/unidadeOrgao/codigoUnidade,string,unidadeOrgao_codigoUnidade,TEXT,,,sim,Código da unidade no âmbito do órgão.
-contract,/unidadeOrgao/municipioNome,string,unidadeOrgao_municipioNome,TEXT,,,sim,Nome do município da unidade.
-contract,/unidadeOrgao/nomeUnidade,string,unidadeOrgao_nomeUnidade,TEXT,,,sim,Nome atribuído pela fonte: unidade.
-contract,/unidadeOrgao/ufNome,string,unidadeOrgao_ufNome,TEXT,,,sim,Nome da UF da unidade.
-contract,/unidadeOrgao/ufSigla,string,unidadeOrgao_ufSigla,TEXT,,IBGE UF,sim,Sigla da UF da unidade.
+contract,/tipoPessoa,string,tipoPessoa,TEXT,,PF/PJ,não observado,"Código da categoria de pessoa do fornecedor, conforme o domínio PNCP."
+contract,/tipoPessoaSubContratada,null|string,tipoPessoaSubContratada,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+contract,/unidadeExecutora,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract,/unidadeExecutora/codigo,string,unidadeExecutora_codigo,TEXT,,,não observado,Código atribuído pelo PNCP.
+contract,/unidadeExecutora/nomeUnidade,string,unidadeExecutora_nomeUnidade,TEXT,,,não observado,Nome atribuído pela fonte: unidade.
+contract,/unidadeOrgao,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract,/unidadeOrgao/codigoIbge,string,unidadeOrgao_codigoIbge,TEXT,,IBGE,não observado,Código IBGE do município da unidade.
+contract,/unidadeOrgao/codigoUnidade,string,unidadeOrgao_codigoUnidade,TEXT,,,não observado,Código da unidade no âmbito do órgão.
+contract,/unidadeOrgao/municipioNome,string,unidadeOrgao_municipioNome,TEXT,,,não observado,Nome do município da unidade.
+contract,/unidadeOrgao/nomeUnidade,string,unidadeOrgao_nomeUnidade,TEXT,,,não observado,Nome atribuído pela fonte: unidade.
+contract,/unidadeOrgao/ufNome,string,unidadeOrgao_ufNome,TEXT,,,não observado,Nome da UF da unidade.
+contract,/unidadeOrgao/ufSigla,string,unidadeOrgao_ufSigla,TEXT,,IBGE UF,não observado,Sigla da UF da unidade.
 contract,/unidadeOrgaoParteEnvolvida,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract,/unidadeSubRogada,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract,/urlCipi,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/usuario,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract,/usuario/nome,string,usuario_nome,TEXT,,,sim,Nome divulgado pela fonte.
-contract,/usuarioNome,string,usuarioNome,TEXT,,,sim,Nome do usuário ou sistema que enviou o registro ao PNCP.
-contract,/valorAcumulado,decimal|integer,valorAcumulado,TEXT,BRL,,sim,Valor informado pela fonte: acumulado. Decimal em texto sem perda de precisão.
-contract,/valorGlobal,decimal|integer,valorGlobal,INTEGER,centavo,,sim,Valor global publicado no registro; termos podem informar alterações posteriores. A coluna armazena centavos exatos.
-contract,/valorInicial,decimal|integer,valorInicial,INTEGER,centavo,,sim,"Valor inicial informado no contrato, antes dos termos. A coluna armazena centavos exatos."
-contract,/valorParcela,decimal|integer,valorParcela,TEXT,BRL,,sim,Valor informado pela fonte: parcela. Decimal em texto sem perda de precisão.
-contract@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+contract,/usuario,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract,/usuario/nome,string,usuario_nome,TEXT,,,não observado,Nome divulgado pela fonte.
+contract,/usuarioNome,string,usuarioNome,TEXT,,,não observado,Nome do usuário ou sistema que enviou o registro ao PNCP.
+contract,/valorAcumulado,decimal|integer,valorAcumulado,TEXT,BRL,,não observado,Valor informado pela fonte: acumulado. Decimal em texto sem perda de precisão.
+contract,/valorGlobal,decimal|integer,valorGlobal,INTEGER,centavo,,não observado,Valor global publicado no registro; termos podem informar alterações posteriores. A coluna armazena centavos exatos.
+contract,/valorInicial,decimal|integer,valorInicial,INTEGER,centavo,,não observado,"Valor inicial informado no contrato, antes dos termos. A coluna armazena centavos exatos."
+contract,/valorParcela,decimal|integer,valorParcela,TEXT,BRL,,não observado,Valor informado pela fonte: parcela. Decimal em texto sem perda de precisão.
+contract@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 contract@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-contract@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-contract@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-contract_amendment,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract_amendment,/dataAssinatura,string,dataAssinatura,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: assinatura.
-contract_amendment,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
-contract_amendment,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante de inclusão declarado pelo PNCP, não o da consulta."
-contract_amendment,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,sim,"Instante de publicação declarado pelo PNCP, não o da consulta."
-contract_amendment,/dataVigenciaFim,string,dataVigenciaFim,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: vigência fim.
-contract_amendment,/dataVigenciaInicio,string,dataVigenciaInicio,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: vigência inicio.
+contract@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+contract@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+contract_amendment,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract_amendment,/dataAssinatura,string,dataAssinatura,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: assinatura.
+contract_amendment,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
+contract_amendment,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
+contract_amendment,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,não observado,"Instante de publicação declarado pelo PNCP, não o da consulta."
+contract_amendment,/dataVigenciaFim,string,dataVigenciaFim,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: vigência fim.
+contract_amendment,/dataVigenciaInicio,string,dataVigenciaInicio,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: vigência inicio.
 contract_amendment,/fornecedor,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract_amendment,/fornecedorSubContratado,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract_amendment,/fundamentoLegal,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract_amendment,/informacaoComplementar,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract_amendment,/informativoObservacao,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 contract_amendment,/niFornecedor,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract_amendment,/niFornecedorSubContratado,null|string,niFornecedorSubContratado,TEXT,,,sim,Campo informado pelo PNCP: ni fornecedor sub contratado.
+contract_amendment,/niFornecedorSubContratado,null|string,niFornecedorSubContratado,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 contract_amendment,/nomeFornecedorSubContratado,null|string,nomeFornecedorSubContratado,TEXT,,,sim,Nome atribuído pela fonte: fornecedor sub contratado.
 contract_amendment,/nomeRazaoSocialFornecedor,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract_amendment,/numeroParcelas,integer,numeroParcelas,INTEGER,,,sim,Campo informado pelo PNCP: número parcelas.
-contract_amendment,/numeroTermoContrato,string,numeroTermoContrato,TEXT,,,sim,"Identificação do termo no órgão, não é uma chave."
-contract_amendment,/objetoTermoContrato,string,objetoTermoContrato,TEXT,,,sim,Objeto descrito pelo órgão: termo contrato.
-contract_amendment,/orgaoEntidade,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract_amendment,/orgaoEntidade/cnpj,string,orgaoEntidade_cnpj,TEXT,,,sim,"CNPJ do órgão, sem pontuação."
-contract_amendment,/orgaoEntidade/esferaId,string,orgaoEntidade_esferaId,TEXT,,M/E/F/D,sim,Campo informado pelo PNCP: esfera id.
-contract_amendment,/orgaoEntidade/poderId,string,orgaoEntidade_poderId,TEXT,,E/L/J,sim,Campo informado pelo PNCP: poder id.
-contract_amendment,/orgaoEntidade/razaoSocial,string,orgaoEntidade_razaoSocial,TEXT,,,sim,Razão social declarada do órgão.
+contract_amendment,/numeroParcelas,integer,numeroParcelas,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract_amendment,/numeroTermoContrato,string,numeroTermoContrato,TEXT,,,não observado,"Identificação do termo no órgão, não é uma chave."
+contract_amendment,/objetoTermoContrato,string,objetoTermoContrato,TEXT,,,não observado,Objeto descrito pelo órgão: termo contrato.
+contract_amendment,/orgaoEntidade,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract_amendment,/orgaoEntidade/cnpj,string,orgaoEntidade_cnpj,TEXT,,,não observado,"CNPJ do órgão, sem pontuação."
+contract_amendment,/orgaoEntidade/esferaId,string,orgaoEntidade_esferaId,TEXT,,M/E/F/D,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract_amendment,/orgaoEntidade/poderId,string,orgaoEntidade_poderId,TEXT,,E/L/J,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract_amendment,/orgaoEntidade/razaoSocial,string,orgaoEntidade_razaoSocial,TEXT,,,não observado,Razão social declarada do órgão.
 contract_amendment,/orgaoSubrogado,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract_amendment,/prazoAditadoDias,integer,prazoAditadoDias,INTEGER,dia,,sim,Campo informado pelo PNCP: prazo aditado dias.
-contract_amendment,/processo,string,processo,TEXT,,,sim,Identificação do processo no órgão.
-contract_amendment,/qualificacaoAcrescimoSupressao,boolean,qualificacaoAcrescimoSupressao,INTEGER,,,sim,Indica se o termo afeta: acrescimo supressao.
-contract_amendment,/qualificacaoFornecedor,boolean,qualificacaoFornecedor,INTEGER,,,sim,Indica se o termo afeta: fornecedor.
-contract_amendment,/qualificacaoReajuste,boolean,qualificacaoReajuste,INTEGER,,,sim,Indica se o termo afeta: reajuste.
-contract_amendment,/qualificacaoVigencia,boolean,qualificacaoVigencia,INTEGER,,,sim,Indica se o termo afeta: vigência.
-contract_amendment,/sequencialTermoContrato,integer,sequencialTermoContrato,INTEGER,,,sim,Sequencial do termo no contrato vinculado.
-contract_amendment,/tipoPessoa,string,tipoPessoa,TEXT,,PF/PJ,sim,"Código da categoria de pessoa do fornecedor, conforme o domínio PNCP."
-contract_amendment,/tipoPessoaSubContratada,null|string,tipoPessoaSubContratada,TEXT,,,sim,Campo informado pelo PNCP: tipo pessoa sub contratada.
-contract_amendment,/tipoTermoContratoNome,string,tipoTermoContratoNome,TEXT,,,sim,Campo informado pelo PNCP: tipo termo contrato nome.
-contract_amendment,/unidade,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract_amendment,/unidade/codigoIbge,string,unidade_codigoIbge,TEXT,,IBGE,sim,Código IBGE do município da unidade.
-contract_amendment,/unidade/codigoUnidade,string,unidade_codigoUnidade,TEXT,,,sim,Código da unidade no âmbito do órgão.
-contract_amendment,/unidade/municipioNome,string,unidade_municipioNome,TEXT,,,sim,Nome do município da unidade.
-contract_amendment,/unidade/nomeUnidade,string,unidade_nomeUnidade,TEXT,,,sim,Nome atribuído pela fonte: unidade.
-contract_amendment,/unidade/ufNome,string,unidade_ufNome,TEXT,,,sim,Nome da UF da unidade.
-contract_amendment,/unidade/ufSigla,string,unidade_ufSigla,TEXT,,IBGE UF,sim,Sigla da UF da unidade.
+contract_amendment,/prazoAditadoDias,integer,prazoAditadoDias,INTEGER,dia,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract_amendment,/processo,string,processo,TEXT,,,não observado,Identificação do processo no órgão.
+contract_amendment,/qualificacaoAcrescimoSupressao,boolean,qualificacaoAcrescimoSupressao,INTEGER,,,não observado,Indica se o termo afeta: acrescimo supressao.
+contract_amendment,/qualificacaoFornecedor,boolean,qualificacaoFornecedor,INTEGER,,,não observado,Indica se o termo afeta: fornecedor.
+contract_amendment,/qualificacaoReajuste,boolean,qualificacaoReajuste,INTEGER,,,não observado,Indica se o termo afeta: reajuste.
+contract_amendment,/qualificacaoVigencia,boolean,qualificacaoVigencia,INTEGER,,,não observado,Indica se o termo afeta: vigência.
+contract_amendment,/sequencialTermoContrato,integer,sequencialTermoContrato,INTEGER,,,não,Sequencial do termo no contrato vinculado.
+contract_amendment,/tipoPessoa,string,tipoPessoa,TEXT,,PF/PJ,não observado,"Código da categoria de pessoa do fornecedor, conforme o domínio PNCP."
+contract_amendment,/tipoPessoaSubContratada,null|string,tipoPessoaSubContratada,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+contract_amendment,/tipoTermoContratoNome,string,tipoTermoContratoNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+contract_amendment,/unidade,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+contract_amendment,/unidade/codigoIbge,string,unidade_codigoIbge,TEXT,,IBGE,não observado,Código IBGE do município da unidade.
+contract_amendment,/unidade/codigoUnidade,string,unidade_codigoUnidade,TEXT,,,não observado,Código da unidade no âmbito do órgão.
+contract_amendment,/unidade/municipioNome,string,unidade_municipioNome,TEXT,,,não observado,Nome do município da unidade.
+contract_amendment,/unidade/nomeUnidade,string,unidade_nomeUnidade,TEXT,,,não observado,Nome atribuído pela fonte: unidade.
+contract_amendment,/unidade/ufNome,string,unidade_ufNome,TEXT,,,não observado,Nome da UF da unidade.
+contract_amendment,/unidade/ufSigla,string,unidade_ufSigla,TEXT,,IBGE UF,não observado,Sigla da UF da unidade.
 contract_amendment,/unidadeSubrogada,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-contract_amendment,/valorAcrescido,decimal|integer,valorAcrescido,INTEGER,centavo,,sim,"Acréscimo ou supressão informada pelo termo, com sinal. A coluna armazena centavos exatos."
-contract_amendment,/valorGlobal,decimal|integer,valorGlobal,INTEGER,centavo,,sim,Valor global publicado no registro; termos podem informar alterações posteriores. A coluna armazena centavos exatos.
-contract_amendment,/valorParcela,decimal|integer,valorParcela,TEXT,BRL,,sim,Valor informado pela fonte: parcela. Decimal em texto sem perda de precisão.
-contract_documents@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+contract_amendment,/valorAcrescido,decimal|integer,valorAcrescido,INTEGER,centavo,,não observado,"Acréscimo ou supressão informada pelo termo, com sinal. A coluna armazena centavos exatos."
+contract_amendment,/valorGlobal,decimal|integer,valorGlobal,INTEGER,centavo,,não observado,Valor global publicado no registro; termos podem informar alterações posteriores. A coluna armazena centavos exatos.
+contract_amendment,/valorParcela,decimal|integer,valorParcela,TEXT,BRL,,não observado,Valor informado pela fonte: parcela. Decimal em texto sem perda de precisão.
+contract_documents@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 contract_documents@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-contract_documents@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-contract_documents@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-contract_documents@saved,/data,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-document,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-document,/_head,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-document,/_head/arquivo,string,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-document,/_head/bytes,integer,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-document,/_head/content_type,string,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-document,/_head/status,integer,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-document,/anoCompra,integer,anoCompra,INTEGER,ano,,sim,Ano de referência: compra.
-document,/cnpj,string,cnpj,TEXT,,,sim,"CNPJ do órgão, sem pontuação."
-document,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,sim,"Instante de publicação declarado pelo PNCP, não o da consulta."
-document,/sequencialCompra,integer,sequencialCompra,INTEGER,,,sim,Sequencial atribuído pela fonte: compra.
-document,/sequencialDocumento,integer,sequencialDocumento,INTEGER,,,sim,Sequencial do documento no registro a que pertence.
-document,/statusAtivo,boolean,statusAtivo,INTEGER,,,sim,Indica se o registro está ativo de acordo com a fonte.
-document,/tipoDocumentoDescricao,string,tipoDocumentoDescricao,TEXT,,,sim,Campo informado pelo PNCP: tipo documento descrição.
-document,/tipoDocumentoId,integer,tipoDocumentoId,INTEGER,,document_types,sim,Campo informado pelo PNCP: tipo documento id.
-document,/tipoDocumentoNome,string,tipoDocumentoNome,TEXT,,document_types,sim,Campo informado pelo PNCP: tipo documento nome.
-document,/titulo,string,titulo,TEXT,,,sim,Campo informado pelo PNCP: titulo.
-document,/uri,string,uri,TEXT,,,sim,Caminho de recurso publicado pela fonte.
-document,/url,string,url,TEXT,,,sim,Endereço publicado pela fonte para este registro.
-domain_code,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-domain_code,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
-domain_code,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante de inclusão declarado pelo PNCP, não o da consulta."
-domain_code,/descricao,null|string,descricao,TEXT,,,sim,Campo informado pelo PNCP: descrição.
-domain_code,/id,integer|string,id,TEXT,,,sim,Identificador interno atribuído pelo PNCP.
-domain_code,/irp,boolean,irp,INTEGER,,,sim,Campo informado pelo PNCP: irp.
-domain_code,/nome,string,nome,TEXT,,,sim,Nome divulgado pela fonte.
+contract_documents@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+contract_documents@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+contract_documents@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+document,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+document,/_head,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+document,/_head/arquivo,string,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+document,/_head/bytes,integer,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+document,/_head/content_type,string,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+document,/_head/status,integer,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+document,/anoCompra,integer,anoCompra,INTEGER,ano,,não observado,Ano de referência: compra.
+document,/cnpj,string,cnpj,TEXT,,,não observado,"CNPJ do órgão, sem pontuação."
+document,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,não observado,"Instante de publicação declarado pelo PNCP, não o da consulta."
+document,/sequencialCompra,integer,sequencialCompra,INTEGER,,,não observado,Sequencial atribuído pela fonte: compra.
+document,/sequencialDocumento,integer,sequencialDocumento,INTEGER,,,não,Sequencial do documento no registro a que pertence.
+document,/statusAtivo,boolean,statusAtivo,INTEGER,,,não observado,Indica se o registro está ativo de acordo com a fonte.
+document,/tipoDocumentoDescricao,string,tipoDocumentoDescricao,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+document,/tipoDocumentoId,integer,tipoDocumentoId,INTEGER,,document_types,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+document,/tipoDocumentoNome,string,tipoDocumentoNome,TEXT,,document_types,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+document,/titulo,string,titulo,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+document,/uri,string,uri,TEXT,,,não observado,Caminho de recurso publicado pela fonte.
+document,/url,string,url,TEXT,,,não observado,Endereço publicado pela fonte para este registro.
+domain_code,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+domain_code,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
+domain_code,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
+domain_code,/descricao,null|string,descricao,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+domain_code,/id,integer|string,id,TEXT,,,não observado,Identificador interno atribuído pelo PNCP.
+domain_code,/irp,boolean,irp,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+domain_code,/nome,string,nome,TEXT,,,não observado,Nome divulgado pela fonte.
 domain_code,/normativoBase,null|object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-domain_code,/normativoBase/descricao,string,normativoBase_descricao,TEXT,,,sim,Campo informado pelo PNCP: descrição.
-domain_code,/normativoBase/id,integer,normativoBase_id,INTEGER,,,sim,Identificador interno atribuído pelo PNCP.
-domain_code,/normativoBase/nome,string,normativoBase_nome,TEXT,,,sim,Nome divulgado pela fonte.
-domain_code,/normativoBase/statusAtivo,boolean,normativoBase_statusAtivo,INTEGER,,,sim,Indica se o registro está ativo de acordo com a fonte.
-domain_code,/obrigatoriedadeDataAberturaPropostaNome,string,obrigatoriedadeDataAberturaPropostaNome,TEXT,,,sim,Campo informado pelo PNCP: obrigatoriedade data abertura proposta nome.
-domain_code,/obrigatoriedadeDataEncerramentoPropostaNome,string,obrigatoriedadeDataEncerramentoPropostaNome,TEXT,,,sim,Campo informado pelo PNCP: obrigatoriedade data encerramento proposta nome.
-domain_code,/statusAtivo,boolean,statusAtivo,INTEGER,,,sim,Indica se o registro está ativo de acordo com a fonte.
-domain_code,/tipoAmparoLegal,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-domain_code,/tipoAmparoLegal/descricao,string,tipoAmparoLegal_descricao,TEXT,,,sim,Campo informado pelo PNCP: descrição.
-domain_code,/tipoAmparoLegal/id,integer,tipoAmparoLegal_id,INTEGER,,,sim,Identificador interno atribuído pelo PNCP.
-domain_code,/tipoAmparoLegal/nome,string,tipoAmparoLegal_nome,TEXT,,,sim,Nome divulgado pela fonte.
-domain_code,/tipoAmparoLegal/statusAtivo,boolean,tipoAmparoLegal_statusAtivo,INTEGER,,,sim,Indica se o registro está ativo de acordo com a fonte.
-domain_code,/tipoInformacao,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-domain_code,/tipoInformacao/codigo,integer,tipoInformacao_codigo,INTEGER,,,sim,Código atribuído pelo PNCP.
-domain_code,/tipoInformacao/nome,string,tipoInformacao_nome,TEXT,,,sim,Nome divulgado pela fonte.
+domain_code,/normativoBase/descricao,string,normativoBase_descricao,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+domain_code,/normativoBase/id,integer,normativoBase_id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
+domain_code,/normativoBase/nome,string,normativoBase_nome,TEXT,,,não observado,Nome divulgado pela fonte.
+domain_code,/normativoBase/statusAtivo,boolean,normativoBase_statusAtivo,INTEGER,,,não observado,Indica se o registro está ativo de acordo com a fonte.
+domain_code,/obrigatoriedadeDataAberturaPropostaNome,string,obrigatoriedadeDataAberturaPropostaNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+domain_code,/obrigatoriedadeDataEncerramentoPropostaNome,string,obrigatoriedadeDataEncerramentoPropostaNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+domain_code,/statusAtivo,boolean,statusAtivo,INTEGER,,,não observado,Indica se o registro está ativo de acordo com a fonte.
+domain_code,/tipoAmparoLegal,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+domain_code,/tipoAmparoLegal/descricao,string,tipoAmparoLegal_descricao,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+domain_code,/tipoAmparoLegal/id,integer,tipoAmparoLegal_id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
+domain_code,/tipoAmparoLegal/nome,string,tipoAmparoLegal_nome,TEXT,,,não observado,Nome divulgado pela fonte.
+domain_code,/tipoAmparoLegal/statusAtivo,boolean,tipoAmparoLegal_statusAtivo,INTEGER,,,não observado,Indica se o registro está ativo de acordo com a fonte.
+domain_code,/tipoInformacao,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+domain_code,/tipoInformacao/codigo,integer,tipoInformacao_codigo,INTEGER,,,não observado,Código atribuído pelo PNCP.
+domain_code,/tipoInformacao/nome,string,tipoInformacao_nome,TEXT,,,não observado,Nome divulgado pela fonte.
 domain_code,/url,null|string,url,TEXT,,,sim,Endereço publicado pela fonte para este registro.
-event,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-event,/ataSequencial,integer,ataSequencial,INTEGER,,,sim,Campo informado pelo PNCP: ata sequencial.
-event,/categoriaLogManutencao,integer,categoriaLogManutencao,INTEGER,,categoriaLogManutencaoNome,sim,Campo informado pelo PNCP: categoria log manutencao.
-event,/categoriaLogManutencaoNome,string,categoriaLogManutencaoNome,TEXT,,,sim,Campo informado pelo PNCP: categoria log manutencao nome.
-event,/compraAno,integer,compraAno,INTEGER,,,sim,Campo informado pelo PNCP: compra ano.
-event,/compraOrgaoCnpj,string,compraOrgaoCnpj,TEXT,,,sim,Campo informado pelo PNCP: compra órgão cnpj.
-event,/compraSequencial,integer,compraSequencial,INTEGER,,,sim,Campo informado pelo PNCP: compra sequencial.
-event,/contratoAno,integer,contratoAno,INTEGER,,,sim,Campo informado pelo PNCP: contrato ano.
-event,/contratoOrgaoCnpj,string,contratoOrgaoCnpj,TEXT,,,sim,Campo informado pelo PNCP: contrato órgão cnpj.
-event,/contratoSequencial,integer,contratoSequencial,INTEGER,,,sim,Campo informado pelo PNCP: contrato sequencial.
-event,/documentoAtaSequencial,integer|null,documentoAtaSequencial,INTEGER,,,sim,Campo informado pelo PNCP: documento ata sequencial.
-event,/documentoAtaTipo,null|string,documentoAtaTipo,TEXT,,,sim,Campo informado pelo PNCP: documento ata tipo.
-event,/documentoAtaTitulo,null|string,documentoAtaTitulo,TEXT,,,sim,Campo informado pelo PNCP: documento ata titulo.
-event,/documentoSequencial,integer|null,documentoSequencial,INTEGER,,,sim,Campo informado pelo PNCP: documento sequencial.
-event,/documentoTipo,null|string,documentoTipo,TEXT,,,sim,Campo informado pelo PNCP: documento tipo.
-event,/documentoTitulo,null|string,documentoTitulo,TEXT,,,sim,Campo informado pelo PNCP: documento titulo.
-event,/itemNumero,integer|null,itemNumero,INTEGER,,,sim,Campo informado pelo PNCP: item número.
-event,/itemResultadoNumero,integer|null,itemResultadoNumero,INTEGER,,,sim,Campo informado pelo PNCP: item resultado número.
-event,/itemResultadoSequencial,integer|null,itemResultadoSequencial,INTEGER,,,sim,Campo informado pelo PNCP: item resultado sequencial.
+event,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+event,/ataSequencial,integer,ataSequencial,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/categoriaLogManutencao,integer,categoriaLogManutencao,INTEGER,,categoriaLogManutencaoNome,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/categoriaLogManutencaoNome,string,categoriaLogManutencaoNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/compraAno,integer,compraAno,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/compraOrgaoCnpj,string,compraOrgaoCnpj,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/compraSequencial,integer,compraSequencial,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/contratoAno,integer,contratoAno,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/contratoOrgaoCnpj,string,contratoOrgaoCnpj,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/contratoSequencial,integer,contratoSequencial,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/documentoAtaSequencial,integer|null,documentoAtaSequencial,INTEGER,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/documentoAtaTipo,null|string,documentoAtaTipo,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/documentoAtaTitulo,null|string,documentoAtaTitulo,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/documentoSequencial,integer|null,documentoSequencial,INTEGER,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/documentoTipo,null|string,documentoTipo,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/documentoTitulo,null|string,documentoTitulo,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/itemNumero,integer|null,itemNumero,INTEGER,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/itemResultadoNumero,integer|null,itemResultadoNumero,INTEGER,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/itemResultadoSequencial,integer|null,itemResultadoSequencial,INTEGER,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 event,/justificativa,null|string,justificativa,TEXT,,,sim,Justificativa de manutenção fornecida pelo autor do evento.
-event,/logManutencaoDataInclusao,string,logManutencaoDataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante em que o evento foi registrado no PNCP, não o da consulta."
+event,/logManutencaoDataInclusao,string,logManutencaoDataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante em que o evento foi registrado no PNCP, não o da consulta."
 event,/numeroTermoContrato,null|string,numeroTermoContrato,TEXT,,,sim,"Identificação do termo no órgão, não é uma chave."
 event,/sequencialDocumentoContrato,integer|null,sequencialDocumentoContrato,INTEGER,,,sim,Sequencial atribuído pela fonte: documento contrato.
 event,/sequencialDocumentoTermoContrato,integer|null,sequencialDocumentoTermoContrato,INTEGER,,,sim,Sequencial atribuído pela fonte: documento termo contrato.
 event,/sequencialEmpenho,integer|null,sequencialEmpenho,INTEGER,,,sim,Sequencial atribuído pela fonte: empenho.
 event,/sequencialInstrumentoCobranca,integer|null,sequencialInstrumentoCobranca,INTEGER,,,sim,Sequencial atribuído pela fonte: instrumento cobranca.
 event,/sequencialTermoContrato,integer|null,sequencialTermoContrato,INTEGER,,,sim,Sequencial do termo no contrato vinculado.
-event,/tipoLogManutencao,integer,tipoLogManutencao,INTEGER,,tipoLogManutencaoNome,sim,Campo informado pelo PNCP: tipo log manutencao.
-event,/tipoLogManutencaoNome,string,tipoLogManutencaoNome,TEXT,,,sim,Campo informado pelo PNCP: tipo log manutencao nome.
+event,/tipoLogManutencao,integer,tipoLogManutencao,INTEGER,,tipoLogManutencaoNome,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+event,/tipoLogManutencaoNome,string,tipoLogManutencaoNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 event,/tituloDocumentoContrato,null|string,tituloDocumentoContrato,TEXT,,,sim,Título informado pela fonte: documento contrato.
 event,/tituloDocumentoTermoContrato,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-event,/usuarioNome,string,usuarioNome,TEXT,,,sim,Nome do usuário ou sistema que enviou o registro ao PNCP.
-item,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item,/aplicabilidadeMargemPreferenciaAdicional,boolean,aplicabilidadeMargemPreferenciaAdicional,INTEGER,,,sim,Campo informado pelo PNCP: aplicabilidade margem preferência adicional.
-item,/aplicabilidadeMargemPreferenciaNormal,boolean,aplicabilidadeMargemPreferenciaNormal,INTEGER,,,sim,Campo informado pelo PNCP: aplicabilidade margem preferência normal.
+event,/usuarioNome,string,usuarioNome,TEXT,,,não observado,Nome do usuário ou sistema que enviou o registro ao PNCP.
+item,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+item,/aplicabilidadeMargemPreferenciaAdicional,boolean,aplicabilidadeMargemPreferenciaAdicional,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/aplicabilidadeMargemPreferenciaNormal,boolean,aplicabilidadeMargemPreferenciaNormal,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 item,/catalogo,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item,/catalogoCodigoItem,null|string,catalogoCodigoItem,TEXT,,,sim,Campo informado pelo PNCP: catalogo código item.
+item,/catalogoCodigoItem,null|string,catalogoCodigoItem,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 item,/categoriaItemCatalogo,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item,/codigoRegistroImobiliario,null|string,codigoRegistroImobiliario,TEXT,,,sim,Campo informado pelo PNCP: código registro imobiliario.
-item,/criterioJulgamentoId,integer,criterioJulgamentoId,INTEGER,,award_criteria,sim,Campo informado pelo PNCP: critério julgamento id.
-item,/criterioJulgamentoNome,string,criterioJulgamentoNome,TEXT,,award_criteria,sim,Campo informado pelo PNCP: critério julgamento nome.
-item,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
-item,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante de inclusão declarado pelo PNCP, não o da consulta."
-item,/descricao,string,descricao,TEXT,,,sim,Campo informado pelo PNCP: descrição.
-item,/exigenciaConteudoNacional,boolean,exigenciaConteudoNacional,INTEGER,,,sim,Campo informado pelo PNCP: exigência conteúdo nacional.
-item,/imagem,integer,imagem,INTEGER,,,sim,Campo informado pelo PNCP: imagem.
-item,/incentivoProdutivoBasico,boolean,incentivoProdutivoBasico,INTEGER,,,sim,Campo informado pelo PNCP: incentivo produtivo básico.
+item,/codigoRegistroImobiliario,null|string,codigoRegistroImobiliario,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/criterioJulgamentoId,integer,criterioJulgamentoId,INTEGER,,award_criteria,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/criterioJulgamentoNome,string,criterioJulgamentoNome,TEXT,,award_criteria,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
+item,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
+item,/descricao,string,descricao,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/exigenciaConteudoNacional,boolean,exigenciaConteudoNacional,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/imagem,integer,imagem,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/incentivoProdutivoBasico,boolean,incentivoProdutivoBasico,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 item,/informacaoComplementar,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item,/itemCategoriaId,integer,itemCategoriaId,INTEGER,,itemCategoriaNome,sim,Campo informado pelo PNCP: item categoria id.
-item,/itemCategoriaNome,string,itemCategoriaNome,TEXT,,,sim,Campo informado pelo PNCP: item categoria nome.
-item,/materialOuServico,string,materialOuServico,TEXT,,M/S,sim,Campo informado pelo PNCP: material ou servico.
-item,/materialOuServicoNome,string,materialOuServicoNome,TEXT,,,sim,Campo informado pelo PNCP: material ou servico nome.
-item,/ncmNbsCodigo,null|string,ncmNbsCodigo,TEXT,,,sim,Campo informado pelo PNCP: ncm nbs código.
-item,/ncmNbsDescricao,null|string,ncmNbsDescricao,TEXT,,,sim,Campo informado pelo PNCP: ncm nbs descrição.
-item,/numeroItem,integer,numeroItem,INTEGER,,,sim,"Número do item no sistema de origem, não necessariamente consecutivo."
-item,/orcamentoSigiloso,boolean,orcamentoSigiloso,INTEGER,,,sim,Campo informado pelo PNCP: orçamento sigiloso.
+item,/itemCategoriaId,integer,itemCategoriaId,INTEGER,,itemCategoriaNome,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/itemCategoriaNome,string,itemCategoriaNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/materialOuServico,string,materialOuServico,TEXT,,M/S,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/materialOuServicoNome,string,materialOuServicoNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/ncmNbsCodigo,null|string,ncmNbsCodigo,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/ncmNbsDescricao,null|string,ncmNbsDescricao,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/numeroItem,integer,numeroItem,INTEGER,,,não,"Número do item no sistema de origem, não necessariamente consecutivo."
+item,/orcamentoSigiloso,boolean,orcamentoSigiloso,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 item,/patrimonio,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item,/percentualMargemPreferenciaAdicional,decimal|integer|null,percentualMargemPreferenciaAdicional,TEXT,%,,sim,Campo informado pelo PNCP: percentual margem preferência adicional. Decimal em texto sem perda de precisão.
-item,/percentualMargemPreferenciaNormal,decimal|integer|null,percentualMargemPreferenciaNormal,TEXT,%,,sim,Campo informado pelo PNCP: percentual margem preferência normal. Decimal em texto sem perda de precisão.
-item,/quantidade,decimal|integer,quantidade,TEXT,unidadeMedida do item,,sim,Quantidade do item na unidade de medida declarada. Decimal em texto sem perda de precisão.
-item,/situacaoCompraItem,integer,situacaoCompraItem,INTEGER,,situacaoCompraItemNome,sim,Código da situação do item.
-item,/situacaoCompraItemNome,string,situacaoCompraItemNome,TEXT,,,sim,Campo informado pelo PNCP: situacao compra item nome.
-item,/temResultado,boolean,temResultado,INTEGER,,,sim,Indicação do PNCP de que o item tem resultado.
-item,/tipoBeneficio,integer,tipoBeneficio,INTEGER,,tipoBeneficioNome,sim,Campo informado pelo PNCP: tipo benefício.
-item,/tipoBeneficioNome,string,tipoBeneficioNome,TEXT,,,sim,Campo informado pelo PNCP: tipo benefício nome.
+item,/percentualMargemPreferenciaAdicional,decimal|integer|null,percentualMargemPreferenciaAdicional,TEXT,%,,sim,Pendente: confirmar o significado do campo na documentação da fonte. Decimal em texto sem perda de precisão.
+item,/percentualMargemPreferenciaNormal,decimal|integer|null,percentualMargemPreferenciaNormal,TEXT,%,,sim,Pendente: confirmar o significado do campo na documentação da fonte. Decimal em texto sem perda de precisão.
+item,/quantidade,decimal|integer,quantidade,TEXT,unidadeMedida do item,,não observado,Quantidade do item na unidade de medida declarada. Decimal em texto sem perda de precisão.
+item,/situacaoCompraItem,integer,situacaoCompraItem,INTEGER,,situacaoCompraItemNome,não observado,Código da situação do item.
+item,/situacaoCompraItemNome,string,situacaoCompraItemNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item,/temResultado,boolean,temResultado,INTEGER,,,não observado,Indicação do PNCP de que o item tem resultado.
+item,/tipoBeneficio,integer,tipoBeneficio,INTEGER,,tipoBeneficioNome,não observado,Código do benefício aplicado ao item.
+item,/tipoBeneficioNome,string,tipoBeneficioNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 item,/tipoMargemPreferencia,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item,/unidadeMedida,string,unidadeMedida,TEXT,,,sim,Unidade de medida informada para a quantidade do item.
-item,/valorTotal,decimal|integer,valorTotal,TEXT,BRL,,sim,Valor informado pela fonte: total. Decimal em texto sem perda de precisão.
-item,/valorUnitarioEstimado,decimal|integer,valorUnitarioEstimado,TEXT,BRL,,sim,Valor informado pela fonte: unitario estimado. Decimal em texto sem perda de precisão.
-item_result,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+item,/unidadeMedida,string,unidadeMedida,TEXT,,,não observado,Unidade de medida informada para a quantidade do item.
+item,/valorTotal,decimal|integer,valorTotal,TEXT,BRL,,não observado,Valor informado pela fonte: total. Decimal em texto sem perda de precisão.
+item,/valorUnitarioEstimado,decimal|integer,valorUnitarioEstimado,TEXT,BRL,,não observado,Valor informado pela fonte: unitario estimado. Decimal em texto sem perda de precisão.
+item_result,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item_result,/amparoLegalCriterioDesempate,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item_result,/amparoLegalMargemPreferencia,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item_result,/aplicacaoBeneficioMeEpp,boolean,aplicacaoBeneficioMeEpp,INTEGER,,,sim,Campo informado pelo PNCP: aplicação benefício me epp.
-item_result,/aplicacaoCriterioDesempate,boolean,aplicacaoCriterioDesempate,INTEGER,,,sim,Campo informado pelo PNCP: aplicação critério desempate.
-item_result,/aplicacaoMargemPreferencia,boolean,aplicacaoMargemPreferencia,INTEGER,,,sim,Campo informado pelo PNCP: aplicação margem preferência.
-item_result,/codigoPais,string,codigoPais,TEXT,,,sim,Campo informado pelo PNCP: código pais.
-item_result,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
+item_result,/aplicacaoBeneficioMeEpp,boolean,aplicacaoBeneficioMeEpp,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item_result,/aplicacaoCriterioDesempate,boolean,aplicacaoCriterioDesempate,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item_result,/aplicacaoMargemPreferencia,boolean,aplicacaoMargemPreferencia,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item_result,/codigoPais,string,codigoPais,TEXT,,,não observado,Código do país declarado para o fornecedor.
+item_result,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
 item_result,/dataCancelamento,null|string,dataCancelamento,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: cancelamento.
 item_result,/dataCotacaoMoedaEstrangeira,null|string,dataCotacaoMoedaEstrangeira,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: cotação moeda estrangeira.
-item_result,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante de inclusão declarado pelo PNCP, não o da consulta."
-item_result,/dataResultado,string,dataResultado,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: resultado.
-item_result,/indicadorSubcontratacao,boolean,indicadorSubcontratacao,INTEGER,,,sim,Campo informado pelo PNCP: indicador subcontratacao.
+item_result,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
+item_result,/dataResultado,string,dataResultado,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: resultado.
+item_result,/indicadorSubcontratacao,boolean,indicadorSubcontratacao,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 item_result,/localidadeExterior,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item_result,/localidadeFornecedor,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 item_result,/moedaEstrangeira,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item_result,/motivoCancelamento,null|string,motivoCancelamento,TEXT,,,sim,Campo informado pelo PNCP: motivo cancelamento.
+item_result,/motivoCancelamento,null|string,motivoCancelamento,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 item_result,/naturezaJuridicaId,null,,,,legal_forms,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item_result,/naturezaJuridicaNome,null|string,naturezaJuridicaNome,TEXT,,legal_forms,sim,Campo informado pelo PNCP: natureza jurídica nome.
-item_result,/niFornecedor,string,niFornecedor,TEXT,,,sim,Identificação do fornecedor conforme o tipo de pessoa.
-item_result,/nomeRazaoSocialFornecedor,string,nomeRazaoSocialFornecedor,TEXT,,,sim,Nome ou razão social do fornecedor.
-item_result,/numeroControlePNCPCompra,string,numeroControlePNCPCompra,TEXT,,,sim,Controle PNCP da compra vinculada.
-item_result,/numeroItem,integer,numeroItem,INTEGER,,,sim,"Número do item no sistema de origem, não necessariamente consecutivo."
-item_result,/ordemClassificacaoSrp,integer,ordemClassificacaoSrp,INTEGER,,,sim,Campo informado pelo PNCP: ordem classificação srp.
+item_result,/naturezaJuridicaNome,null|string,naturezaJuridicaNome,TEXT,,legal_forms,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+item_result,/niFornecedor,string,niFornecedor,TEXT,,,não observado,Identificação do fornecedor conforme o tipo de pessoa.
+item_result,/nomeRazaoSocialFornecedor,string,nomeRazaoSocialFornecedor,TEXT,,,não observado,Nome ou razão social do fornecedor.
+item_result,/numeroControlePNCPCompra,string,numeroControlePNCPCompra,TEXT,,,não observado,Controle PNCP da compra vinculada.
+item_result,/numeroItem,integer,numeroItem,INTEGER,,,não observado,"Número do item no sistema de origem, não necessariamente consecutivo."
+item_result,/ordemClassificacaoSrp,integer,ordemClassificacaoSrp,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 item_result,/paisOrigemProdutoServico,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item_result,/percentualDesconto,decimal|integer,percentualDesconto,TEXT,%,,sim,Percentual de desconto informado para o resultado. Decimal em texto sem perda de precisão.
-item_result,/porteFornecedorId,integer,porteFornecedorId,INTEGER,,company_sizes,sim,Campo informado pelo PNCP: porte fornecedor id.
-item_result,/porteFornecedorNome,string,porteFornecedorNome,TEXT,,company_sizes,sim,Campo informado pelo PNCP: porte fornecedor nome.
-item_result,/quantidadeHomologada,decimal|integer,quantidadeHomologada,TEXT,unidadeMedida do item,,sim,Quantidade homologada na unidade de medida do item vinculado. Decimal em texto sem perda de precisão.
-item_result,/reservaRemanescente,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item_result,/reservaRemanescente/codigo,integer,reservaRemanescente_codigo,INTEGER,,,sim,Código atribuído pelo PNCP.
-item_result,/reservaRemanescente/nome,string,reservaRemanescente_nome,TEXT,,,sim,Nome divulgado pela fonte.
-item_result,/sequencialResultado,integer,sequencialResultado,INTEGER,,,sim,Sequencial do resultado dentro do item vinculado.
-item_result,/situacaoCompraItemResultadoId,integer,situacaoCompraItemResultadoId,INTEGER,,result_statuses,sim,Campo informado pelo PNCP: situacao compra item resultado id.
-item_result,/situacaoCompraItemResultadoNome,string,situacaoCompraItemResultadoNome,TEXT,,result_statuses,sim,Campo informado pelo PNCP: situacao compra item resultado nome.
+item_result,/percentualDesconto,decimal|integer,percentualDesconto,TEXT,%,,não observado,Percentual de desconto informado para o resultado. Decimal em texto sem perda de precisão.
+item_result,/porteFornecedorId,integer,porteFornecedorId,INTEGER,,company_sizes,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item_result,/porteFornecedorNome,string,porteFornecedorNome,TEXT,,company_sizes,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item_result,/quantidadeHomologada,decimal|integer,quantidadeHomologada,TEXT,unidadeMedida do item,,não observado,Quantidade homologada na unidade de medida do item vinculado. Decimal em texto sem perda de precisão.
+item_result,/reservaRemanescente,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+item_result,/reservaRemanescente/codigo,integer,reservaRemanescente_codigo,INTEGER,,,não observado,Código atribuído pelo PNCP.
+item_result,/reservaRemanescente/nome,string,reservaRemanescente_nome,TEXT,,,não observado,Nome divulgado pela fonte.
+item_result,/sequencialResultado,integer,sequencialResultado,INTEGER,,,não,Sequencial do resultado dentro do item vinculado.
+item_result,/situacaoCompraItemResultadoId,integer,situacaoCompraItemResultadoId,INTEGER,,result_statuses,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+item_result,/situacaoCompraItemResultadoNome,string,situacaoCompraItemResultadoNome,TEXT,,result_statuses,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
 item_result,/timezoneCotacaoMoedaEstrangeira,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-item_result,/tipoPessoa,string,tipoPessoa,TEXT,,PF/PJ,sim,"Código da categoria de pessoa do fornecedor, conforme o domínio PNCP."
+item_result,/tipoPessoa,string,tipoPessoa,TEXT,,PF/PJ,não observado,"Código da categoria de pessoa do fornecedor, conforme o domínio PNCP."
 item_result,/valorNominalMoedaEstrangeira,decimal|integer|null,valorNominalMoedaEstrangeira,TEXT,,,sim,Valor informado pela fonte: nominal moeda estrangeira. Decimal em texto sem perda de precisão.
-item_result,/valorTotalHomologado,decimal|integer,valorTotalHomologado,INTEGER,centavo,,sim,Valor homologado informado pela fonte; não é a soma de resultados capturados. A coluna armazena centavos exatos.
-item_result,/valorUnitarioHomologado,decimal|integer,valorUnitarioHomologado,TEXT,BRL,,sim,Valor informado pela fonte: unitario homologado. Decimal em texto sem perda de precisão.
-item_results@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+item_result,/valorTotalHomologado,decimal|integer,valorTotalHomologado,INTEGER,centavo,,não observado,Valor homologado informado pela fonte; não é a soma de resultados capturados. A coluna armazena centavos exatos.
+item_result,/valorUnitarioHomologado,decimal|integer,valorUnitarioHomologado,TEXT,BRL,,não observado,Valor informado pela fonte: unitario homologado. Decimal em texto sem perda de precisão.
+item_results@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 item_results@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-item_results@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-item_results@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-item_results@saved,/data,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-items@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-items@saved,/_params,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-items@saved,/_params/pagina,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-items@saved,/_params/tamanhoPagina,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-items@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-items@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-items@saved,/data,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-organization,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-organization,/cnpj,string,cnpj,TEXT,,,sim,"CNPJ do órgão, sem pontuação."
-organization,/cnpjEnteResponsavel,null|string,cnpjEnteResponsavel,TEXT,,,sim,Campo informado pelo PNCP: cnpj ente responsavel.
-organization,/codigoNaturezaJuridica,string,codigoNaturezaJuridica,TEXT,,legal_forms,sim,Campo informado pelo PNCP: código natureza jurídica.
-organization,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
-organization,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante de inclusão declarado pelo PNCP, não o da consulta."
+item_results@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+item_results@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+item_results@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+items@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+items@saved,/_params,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+items@saved,/_params/pagina,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+items@saved,/_params/tamanhoPagina,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+items@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+items@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+items@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+organization,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+organization,/cnpj,string,cnpj,TEXT,,,não,"CNPJ do órgão, sem pontuação."
+organization,/cnpjEnteResponsavel,null|string,cnpjEnteResponsavel,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+organization,/codigoNaturezaJuridica,string,codigoNaturezaJuridica,TEXT,,legal_forms,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+organization,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
+organization,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
 organization,/dataSituacaoCadastral,null|string,dataSituacaoCadastral,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: situacao cadastral.
-organization,/dataValidacao,string,dataValidacao,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: validacao.
-organization,/descricaoNaturezaJuridica,null|string,descricaoNaturezaJuridica,TEXT,,,sim,Campo informado pelo PNCP: descrição natureza jurídica.
-organization,/esferaId,string,esferaId,TEXT,,M/E/F/D,sim,Campo informado pelo PNCP: esfera id.
-organization,/id,integer,id,INTEGER,,,sim,Identificador interno atribuído pelo PNCP.
-organization,/justificativaAtualizacao,null|string,justificativaAtualizacao,TEXT,,,sim,Campo informado pelo PNCP: justificativa atualização.
+organization,/dataValidacao,string,dataValidacao,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: validacao.
+organization,/descricaoNaturezaJuridica,null|string,descricaoNaturezaJuridica,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+organization,/esferaId,string,esferaId,TEXT,,M/E/F/D,não observado,Esfera administrativa em que o órgão atua.
+organization,/id,integer,id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
+organization,/justificativaAtualizacao,null|string,justificativaAtualizacao,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 organization,/motivoSituacaoCadastral,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
 organization,/nomeFantasia,null|string,nomeFantasia,TEXT,,,sim,Nome atribuído pela fonte: fantasia.
-organization,/poderId,string,poderId,TEXT,,E/L/J,sim,Campo informado pelo PNCP: poder id.
-organization,/razaoSocial,string,razaoSocial,TEXT,,,sim,Razão social declarada do órgão.
+organization,/poderId,string,poderId,TEXT,,E/L/J,não observado,Poder a que pertence o órgão.
+organization,/razaoSocial,string,razaoSocial,TEXT,,,não observado,Razão social declarada do órgão.
 organization,/situacaoCadastral,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-organization,/statusAtivo,boolean,statusAtivo,INTEGER,,,sim,Indica se o registro está ativo de acordo com a fonte.
-organization,/validado,boolean,validado,INTEGER,,,sim,Campo informado pelo PNCP: validado.
-page_excerpt,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-page_excerpt,/estado,string,estado,TEXT,,,sim,Estado da leitura da página.
-page_excerpt,/fonte_original,string,fonte_original,TEXT,,URL,sim,Endereço do documento oficial de que veio o trecho.
-page_excerpt,/localizador,string,localizador,TEXT,,,sim,Referência de localização do trecho salvo.
-page_excerpt,/parte,string,parte,TEXT,,,sim,Parte do arquivo a que pertence a leitura.
-page_excerpt,/sha256_original,string,sha256_original,TEXT,,SHA-256,sim,SHA-256 do documento original lido.
-page_excerpt,/texto,string,texto,TEXT,,,sim,Trecho lido e guardado no exemplo; não é o documento integral.
-price_record,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-price_record,/anoAta,integer,anoAta,INTEGER,ano,,sim,Ano de referência: ata.
-price_record,/cancelado,boolean,cancelado,INTEGER,,,sim,"Indica cancelamento na fonte, não ausência de captura."
-price_record,/dataAssinatura,string,dataAssinatura,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: assinatura.
-price_record,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
-price_record,/dataAtualizacaoGlobal,string,dataAtualizacaoGlobal,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização global declarado pelo PNCP, não o da consulta."
+organization,/statusAtivo,boolean,statusAtivo,INTEGER,,,não observado,Indica se o registro está ativo de acordo com a fonte.
+organization,/validado,boolean,validado,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+page_excerpt,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+page_excerpt,/estado,string,estado,TEXT,,,não observado,Estado da leitura da página.
+page_excerpt,/fonte_original,string,fonte_original,TEXT,,URL,não observado,Endereço do documento oficial de que veio o trecho.
+page_excerpt,/localizador,string,localizador,TEXT,,,não,Referência de localização do trecho salvo.
+page_excerpt,/parte,string,parte,TEXT,,,não observado,Parte do arquivo a que pertence a leitura.
+page_excerpt,/sha256_original,string,sha256_original,TEXT,,SHA-256,não observado,SHA-256 do documento original lido.
+page_excerpt,/texto,string,texto,TEXT,,,não observado,Trecho lido e guardado no exemplo; não é o documento integral.
+price_record,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+price_record,/anoAta,integer,anoAta,INTEGER,ano,,não observado,Ano de referência: ata.
+price_record,/cancelado,boolean,cancelado,INTEGER,,,não observado,"Indica cancelamento na fonte, não ausência de captura."
+price_record,/dataAssinatura,string,dataAssinatura,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: assinatura.
+price_record,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
+price_record,/dataAtualizacaoGlobal,string,dataAtualizacaoGlobal,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização global declarado pelo PNCP, não o da consulta."
 price_record,/dataCancelamento,null|string,dataCancelamento,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: cancelamento.
-price_record,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante de inclusão declarado pelo PNCP, não o da consulta."
-price_record,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,sim,"Instante de publicação declarado pelo PNCP, não o da consulta."
-price_record,/dataVigenciaFim,string,dataVigenciaFim,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: vigência fim.
-price_record,/dataVigenciaInicio,string,dataVigenciaInicio,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: vigência inicio.
-price_record,/informacaoComplementarCompra,string,informacaoComplementarCompra,TEXT,,,sim,Campo informado pelo PNCP: informação complementar compra.
-price_record,/modalidadeNome,string,modalidadeNome,TEXT,,modalities,sim,Campo informado pelo PNCP: modalidade nome.
-price_record,/numeroAtaRegistroPreco,string,numeroAtaRegistroPreco,TEXT,,,sim,"Identificação da ata no órgão, não é uma chave."
-price_record,/numeroControlePNCP,string,numeroControlePNCP,TEXT,,,sim,Identificador de controle atribuído pelo PNCP à entidade.
-price_record,/numeroControlePncpCompra,string,numeroControlePncpCompra,TEXT,,,sim,Controle PNCP da compra vinculada.
-price_record,/objetoCompra,string,objetoCompra,TEXT,,,sim,Objeto descrito pelo órgão: compra.
-price_record,/orgaoEntidade,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-price_record,/orgaoEntidade/cnpj,string,orgaoEntidade_cnpj,TEXT,,,sim,"CNPJ do órgão, sem pontuação."
-price_record,/orgaoEntidade/esferaId,string,orgaoEntidade_esferaId,TEXT,,M/E/F/D,sim,Campo informado pelo PNCP: esfera id.
-price_record,/orgaoEntidade/poderId,string,orgaoEntidade_poderId,TEXT,,E/L/J,sim,Campo informado pelo PNCP: poder id.
-price_record,/orgaoEntidade/razaoSocial,string,orgaoEntidade_razaoSocial,TEXT,,,sim,Razão social declarada do órgão.
+price_record,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
+price_record,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,não observado,"Instante de publicação declarado pelo PNCP, não o da consulta."
+price_record,/dataVigenciaFim,string,dataVigenciaFim,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: vigência fim.
+price_record,/dataVigenciaInicio,string,dataVigenciaInicio,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: vigência inicio.
+price_record,/informacaoComplementarCompra,string,informacaoComplementarCompra,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+price_record,/modalidadeNome,string,modalidadeNome,TEXT,,modalities,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+price_record,/numeroAtaRegistroPreco,string,numeroAtaRegistroPreco,TEXT,,,não observado,"Identificação da ata no órgão, não é uma chave."
+price_record,/numeroControlePNCP,string,numeroControlePNCP,TEXT,,,não observado,Identificador de controle atribuído pelo PNCP à entidade.
+price_record,/numeroControlePncpCompra,string,numeroControlePncpCompra,TEXT,,,não observado,Controle PNCP da compra vinculada.
+price_record,/objetoCompra,string,objetoCompra,TEXT,,,não observado,Objeto descrito pelo órgão: compra.
+price_record,/orgaoEntidade,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+price_record,/orgaoEntidade/cnpj,string,orgaoEntidade_cnpj,TEXT,,,não observado,"CNPJ do órgão, sem pontuação."
+price_record,/orgaoEntidade/esferaId,string,orgaoEntidade_esferaId,TEXT,,M/E/F/D,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+price_record,/orgaoEntidade/poderId,string,orgaoEntidade_poderId,TEXT,,E/L/J,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+price_record,/orgaoEntidade/razaoSocial,string,orgaoEntidade_razaoSocial,TEXT,,,não observado,Razão social declarada do órgão.
 price_record,/orgaoSubRogado,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-price_record,/possibilidadeAdesao,boolean,possibilidadeAdesao,INTEGER,,,sim,Campo informado pelo PNCP: possibilidade adesão.
-price_record,/sequencialAta,integer,sequencialAta,INTEGER,,,sim,Sequencial atribuído pela fonte: ata.
-price_record,/unidadeOrgao,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-price_record,/unidadeOrgao/codigoIbge,string,unidadeOrgao_codigoIbge,TEXT,,IBGE,sim,Código IBGE do município da unidade.
-price_record,/unidadeOrgao/codigoUnidade,string,unidadeOrgao_codigoUnidade,TEXT,,,sim,Código da unidade no âmbito do órgão.
-price_record,/unidadeOrgao/municipioNome,string,unidadeOrgao_municipioNome,TEXT,,,sim,Nome do município da unidade.
-price_record,/unidadeOrgao/nomeUnidade,string,unidadeOrgao_nomeUnidade,TEXT,,,sim,Nome atribuído pela fonte: unidade.
-price_record,/unidadeOrgao/ufNome,string,unidadeOrgao_ufNome,TEXT,,,sim,Nome da UF da unidade.
-price_record,/unidadeOrgao/ufSigla,string,unidadeOrgao_ufSigla,TEXT,,IBGE UF,sim,Sigla da UF da unidade.
+price_record,/possibilidadeAdesao,boolean,possibilidadeAdesao,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+price_record,/sequencialAta,integer,sequencialAta,INTEGER,,,não observado,Sequencial atribuído pela fonte: ata.
+price_record,/unidadeOrgao,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+price_record,/unidadeOrgao/codigoIbge,string,unidadeOrgao_codigoIbge,TEXT,,IBGE,não observado,Código IBGE do município da unidade.
+price_record,/unidadeOrgao/codigoUnidade,string,unidadeOrgao_codigoUnidade,TEXT,,,não observado,Código da unidade no âmbito do órgão.
+price_record,/unidadeOrgao/municipioNome,string,unidadeOrgao_municipioNome,TEXT,,,não observado,Nome do município da unidade.
+price_record,/unidadeOrgao/nomeUnidade,string,unidadeOrgao_nomeUnidade,TEXT,,,não observado,Nome atribuído pela fonte: unidade.
+price_record,/unidadeOrgao/ufNome,string,unidadeOrgao_ufNome,TEXT,,,não observado,Nome da UF da unidade.
+price_record,/unidadeOrgao/ufSigla,string,unidadeOrgao_ufSigla,TEXT,,IBGE UF,não observado,Sigla da UF da unidade.
 price_record,/unidadeSubRogada,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-price_record,/usuarioNome,string,usuarioNome,TEXT,,,sim,Nome do usuário ou sistema que enviou o registro ao PNCP.
-price_record@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+price_record,/usuarioNome,string,usuarioNome,TEXT,,,não observado,Nome do usuário ou sistema que enviou o registro ao PNCP.
+price_record@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 price_record@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-price_record@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-price_record@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-price_record_documents@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+price_record@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+price_record@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+price_record_documents@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 price_record_documents@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-price_record_documents@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-price_record_documents@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-price_record_documents@saved,/data,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-procurement,/amparoLegal,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-procurement,/amparoLegal/codigo,integer,amparoLegal_codigo,INTEGER,,legal_bases,sim,Código atribuído pelo PNCP.
-procurement,/amparoLegal/descricao,string,amparoLegal_descricao,TEXT,,,sim,Campo informado pelo PNCP: descrição.
-procurement,/amparoLegal/nome,string,amparoLegal_nome,TEXT,,legal_bases,sim,Nome divulgado pela fonte.
-procurement,/anoCompra,integer,anoCompra,INTEGER,ano,,sim,Ano de referência: compra.
-procurement,/contratacao_dataPublicacaoPncp,string,contratacao_dataPublicacaoPncp,TEXT,,,sim,Data de publicação da contratação citada no exemplo salvo.
-procurement,/contratacao_numeroControlePNCP,string,contratacao_numeroControlePNCP,TEXT,,,sim,Controle da contratação associada ao contrato no exemplo salvo.
-procurement,/dataAberturaProposta,string,dataAberturaProposta,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: abertura proposta.
-procurement,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
-procurement,/dataAtualizacaoGlobal,string,dataAtualizacaoGlobal,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização global declarado pelo PNCP, não o da consulta."
-procurement,/dataEncerramentoProposta,string,dataEncerramentoProposta,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: encerramento proposta.
-procurement,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante de inclusão declarado pelo PNCP, não o da consulta."
-procurement,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,sim,"Instante de publicação declarado pelo PNCP, não o da consulta."
+price_record_documents@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+price_record_documents@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+price_record_documents@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+procurement,/amparoLegal,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+procurement,/amparoLegal/codigo,integer,amparoLegal_codigo,INTEGER,,legal_bases,não observado,Código atribuído pelo PNCP.
+procurement,/amparoLegal/descricao,string,amparoLegal_descricao,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/amparoLegal/nome,string,amparoLegal_nome,TEXT,,legal_bases,não observado,Nome divulgado pela fonte.
+procurement,/anoCompra,integer,anoCompra,INTEGER,ano,,não observado,Ano de referência: compra.
+procurement,/contratacao_dataPublicacaoPncp,string,contratacao_dataPublicacaoPncp,TEXT,,,não observado,Data de publicação da contratação citada no exemplo salvo.
+procurement,/contratacao_numeroControlePNCP,string,contratacao_numeroControlePNCP,TEXT,,,não observado,Controle da contratação associada ao contrato no exemplo salvo.
+procurement,/dataAberturaProposta,string,dataAberturaProposta,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: abertura proposta.
+procurement,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
+procurement,/dataAtualizacaoGlobal,string,dataAtualizacaoGlobal,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização global declarado pelo PNCP, não o da consulta."
+procurement,/dataEncerramentoProposta,string,dataEncerramentoProposta,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: encerramento proposta.
+procurement,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
+procurement,/dataPublicacaoPncp,string,dataPublicacaoPncp,TEXT,,data ou instante ISO 8601,não observado,"Instante de publicação declarado pelo PNCP, não o da consulta."
 procurement,/emendaParlamentar,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-procurement,/existeResultado,boolean,existeResultado,INTEGER,,,sim,Indicação do PNCP de que a compra tem resultado.
-procurement,/fontesOrcamentarias,array,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-procurement,/informacaoComplementar,string,informacaoComplementar,TEXT,,,sim,Campo informado pelo PNCP: informação complementar.
-procurement,/justificativaPresencial,null|string,justificativaPresencial,TEXT,,,sim,Campo informado pelo PNCP: justificativa presencial.
+procurement,/existeResultado,boolean,existeResultado,INTEGER,,,não observado,Indicação do PNCP de que a compra tem resultado.
+procurement,/fontesOrcamentarias,array,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+procurement,/informacaoComplementar,string,informacaoComplementar,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/justificativaPresencial,null|string,justificativaPresencial,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
 procurement,/linkProcessoEletronico,null|string,linkProcessoEletronico,TEXT,,,sim,Endereço publicado para o processo eletrônico.
 procurement,/linkSistemaOrigem,null|string,linkSistemaOrigem,TEXT,,,sim,Endereço publicado para a compra no sistema de origem.
-procurement,/modalidadeId,integer,modalidadeId,INTEGER,,modalities,sim,Campo informado pelo PNCP: modalidade id.
-procurement,/modalidadeNome,string,modalidadeNome,TEXT,,modalities,sim,Campo informado pelo PNCP: modalidade nome.
-procurement,/modoDisputaId,integer,modoDisputaId,INTEGER,,bidding_modes,sim,Campo informado pelo PNCP: modo disputa id.
-procurement,/modoDisputaNome,string,modoDisputaNome,TEXT,,bidding_modes,sim,Campo informado pelo PNCP: modo disputa nome.
-procurement,/numeroCompra,string,numeroCompra,TEXT,,,sim,"Número de exibição da compra no órgão, não é uma chave."
-procurement,/numeroControlePNCP,string,numeroControlePNCP,TEXT,,,sim,Identificador de controle atribuído pelo PNCP à entidade.
-procurement,/objetoCompra,string,objetoCompra,TEXT,,,sim,Objeto descrito pelo órgão: compra.
-procurement,/orcamentoSigilosoCodigo,integer,orcamentoSigilosoCodigo,INTEGER,,orcamentoSigilosoDescricao,sim,Campo informado pelo PNCP: orçamento sigiloso código.
-procurement,/orcamentoSigilosoDescricao,string,orcamentoSigilosoDescricao,TEXT,,,sim,Campo informado pelo PNCP: orçamento sigiloso descrição.
-procurement,/orgaoEntidade,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-procurement,/orgaoEntidade/cnpj,string,orgaoEntidade_cnpj,TEXT,,,sim,"CNPJ do órgão, sem pontuação."
-procurement,/orgaoEntidade/esferaId,string,orgaoEntidade_esferaId,TEXT,,M/E/F/D,sim,Campo informado pelo PNCP: esfera id.
-procurement,/orgaoEntidade/poderId,string,orgaoEntidade_poderId,TEXT,,E/L/J,sim,Campo informado pelo PNCP: poder id.
-procurement,/orgaoEntidade/razaoSocial,string,orgaoEntidade_razaoSocial,TEXT,,,sim,Razão social declarada do órgão.
+procurement,/modalidadeId,integer,modalidadeId,INTEGER,,modalities,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/modalidadeNome,string,modalidadeNome,TEXT,,modalities,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/modoDisputaId,integer,modoDisputaId,INTEGER,,bidding_modes,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/modoDisputaNome,string,modoDisputaNome,TEXT,,bidding_modes,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/numeroCompra,string,numeroCompra,TEXT,,,não observado,"Número de exibição da compra no órgão, não é uma chave."
+procurement,/numeroControlePNCP,string,numeroControlePNCP,TEXT,,,não observado,Identificador de controle atribuído pelo PNCP à entidade.
+procurement,/objetoCompra,string,objetoCompra,TEXT,,,não observado,Objeto descrito pelo órgão: compra.
+procurement,/orcamentoSigilosoCodigo,integer,orcamentoSigilosoCodigo,INTEGER,,orcamentoSigilosoDescricao,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/orcamentoSigilosoDescricao,string,orcamentoSigilosoDescricao,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/orgaoEntidade,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+procurement,/orgaoEntidade/cnpj,string,orgaoEntidade_cnpj,TEXT,,,não observado,"CNPJ do órgão, sem pontuação."
+procurement,/orgaoEntidade/esferaId,string,orgaoEntidade_esferaId,TEXT,,M/E/F/D,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/orgaoEntidade/poderId,string,orgaoEntidade_poderId,TEXT,,E/L/J,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/orgaoEntidade/razaoSocial,string,orgaoEntidade_razaoSocial,TEXT,,,não observado,Razão social declarada do órgão.
 procurement,/orgaoSubRogado,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-procurement,/processo,string,processo,TEXT,,,sim,Identificação do processo no órgão.
-procurement,/sequencialCompra,integer,sequencialCompra,INTEGER,,,sim,Sequencial atribuído pela fonte: compra.
-procurement,/situacaoCompraId,integer,situacaoCompraId,INTEGER,,situacaoCompraNome,sim,Campo informado pelo PNCP: situacao compra id.
-procurement,/situacaoCompraNome,string,situacaoCompraNome,TEXT,,,sim,Campo informado pelo PNCP: situacao compra nome.
-procurement,/srp,boolean,srp,INTEGER,,,sim,Indica adoção do sistema de registro de preços.
-procurement,/tipoInstrumentoConvocatorioCodigo,integer,tipoInstrumentoConvocatorioCodigo,INTEGER,,notice_types,sim,Campo informado pelo PNCP: tipo instrumento convocatorio código.
-procurement,/tipoInstrumentoConvocatorioNome,string,tipoInstrumentoConvocatorioNome,TEXT,,notice_types,sim,Campo informado pelo PNCP: tipo instrumento convocatorio nome.
-procurement,/unidadeOrgao,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-procurement,/unidadeOrgao/codigoIbge,string,unidadeOrgao_codigoIbge,TEXT,,IBGE,sim,Código IBGE do município da unidade.
-procurement,/unidadeOrgao/codigoUnidade,string,unidadeOrgao_codigoUnidade,TEXT,,,sim,Código da unidade no âmbito do órgão.
-procurement,/unidadeOrgao/municipioNome,string,unidadeOrgao_municipioNome,TEXT,,,sim,Nome do município da unidade.
-procurement,/unidadeOrgao/nomeUnidade,string,unidadeOrgao_nomeUnidade,TEXT,,,sim,Nome atribuído pela fonte: unidade.
-procurement,/unidadeOrgao/ufNome,string,unidadeOrgao_ufNome,TEXT,,,sim,Nome da UF da unidade.
-procurement,/unidadeOrgao/ufSigla,string,unidadeOrgao_ufSigla,TEXT,,IBGE UF,sim,Sigla da UF da unidade.
+procurement,/processo,string,processo,TEXT,,,não observado,Identificação do processo no órgão.
+procurement,/sequencialCompra,integer,sequencialCompra,INTEGER,,,não observado,Sequencial atribuído pela fonte: compra.
+procurement,/situacaoCompraId,integer,situacaoCompraId,INTEGER,,situacaoCompraNome,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/situacaoCompraNome,string,situacaoCompraNome,TEXT,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/srp,boolean,srp,INTEGER,,,não observado,Indica adoção do sistema de registro de preços.
+procurement,/tipoInstrumentoConvocatorioCodigo,integer,tipoInstrumentoConvocatorioCodigo,INTEGER,,notice_types,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/tipoInstrumentoConvocatorioNome,string,tipoInstrumentoConvocatorioNome,TEXT,,notice_types,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+procurement,/unidadeOrgao,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+procurement,/unidadeOrgao/codigoIbge,string,unidadeOrgao_codigoIbge,TEXT,,IBGE,não observado,Código IBGE do município da unidade.
+procurement,/unidadeOrgao/codigoUnidade,string,unidadeOrgao_codigoUnidade,TEXT,,,não observado,Código da unidade no âmbito do órgão.
+procurement,/unidadeOrgao/municipioNome,string,unidadeOrgao_municipioNome,TEXT,,,não observado,Nome do município da unidade.
+procurement,/unidadeOrgao/nomeUnidade,string,unidadeOrgao_nomeUnidade,TEXT,,,não observado,Nome atribuído pela fonte: unidade.
+procurement,/unidadeOrgao/ufNome,string,unidadeOrgao_ufNome,TEXT,,,não observado,Nome da UF da unidade.
+procurement,/unidadeOrgao/ufSigla,string,unidadeOrgao_ufSigla,TEXT,,IBGE UF,não observado,Sigla da UF da unidade.
 procurement,/unidadeSubRogada,null,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-procurement,/usuarioNome,string,usuarioNome,TEXT,,,sim,Nome do usuário ou sistema que enviou o registro ao PNCP.
-procurement,/valorTotalEstimado,decimal|integer,valorTotalEstimado,TEXT,BRL,,sim,Valor informado pela fonte: total estimado. Decimal em texto sem perda de precisão.
-procurement,/valorTotalHomologado,decimal|integer,valorTotalHomologado,INTEGER,centavo,,sim,Valor homologado informado pela fonte; não é a soma de resultados capturados. A coluna armazena centavos exatos.
-procurement@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement,/usuarioNome,string,usuarioNome,TEXT,,,não observado,Nome do usuário ou sistema que enviou o registro ao PNCP.
+procurement,/valorTotalEstimado,decimal|integer,valorTotalEstimado,TEXT,BRL,,não observado,Valor informado pela fonte: total estimado. Decimal em texto sem perda de precisão.
+procurement,/valorTotalHomologado,decimal|integer,valorTotalHomologado,INTEGER,centavo,,não observado,Valor homologado informado pela fonte; não é a soma de resultados capturados. A coluna armazena centavos exatos.
+procurement@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement_documents@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_documents@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_documents@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement_documents@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement_documents@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement_documents@saved,/data,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement_history@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_documents@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_documents@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_documents@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_history@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 procurement_history@saved,/_params,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement_history@saved,/_status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement_history@saved,/_url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-procurement_history@saved,/data,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/anoCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/cnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/id,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/sequencialCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/sequencialDocumento,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/tipoDocumentoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/titulo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/uri,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/arquivos_do_primeiro_termo/*/url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contratacao_dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contratacao_numeroControlePNCP,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/anoContrato,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/categoriaProcesso,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/categoriaProcesso/id,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/categoriaProcesso/nome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_history@saved,/_status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_history@saved,/_url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+procurement_history@saved,/data,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/anoCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/cnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/id,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/sequencialCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/sequencialDocumento,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/tipoDocumentoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/titulo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/uri,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/arquivos_do_primeiro_termo/*/url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contratacao_dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contratacao_numeroControlePNCP,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/anoContrato,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/categoriaProcesso,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/categoriaProcesso/id,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/categoriaProcesso/nome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/codigoPaisFornecedor,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/dataAssinatura,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/dataAtualizacao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/dataAtualizacaoGlobal,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/dataVigenciaFim,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/dataVigenciaInicio,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/dataAssinatura,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/dataAtualizacao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/dataAtualizacaoGlobal,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/dataVigenciaFim,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/dataVigenciaInicio,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/emendaParlamentar,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/frutoAdesao,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/frutoAdesao,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/identificadorCipi,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/informacaoComplementar,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/niFornecedor,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/niFornecedor,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/niFornecedorSubContratado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/nomeFornecedorSubContratado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/nomeRazaoSocialFornecedor,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/numeroContratoEmpenho,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/numeroControlePNCP,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/nomeRazaoSocialFornecedor,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/numeroContratoEmpenho,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/numeroControlePNCP,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/numeroControlePncpAta,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/numeroControlePncpCompra,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/numeroParcelas,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/numeroRetificacao,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/objetoContrato,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/orgaoEntidade,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/orgaoEntidade/cnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/orgaoEntidade/esferaId,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/orgaoEntidade/poderId,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/orgaoEntidade/razaoSocial,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/numeroControlePncpCompra,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/numeroParcelas,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/numeroRetificacao,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/objetoContrato,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/orgaoEntidade,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/orgaoEntidade/cnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/orgaoEntidade/esferaId,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/orgaoEntidade/poderId,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/orgaoEntidade/razaoSocial,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/orgaoParteEnvolvida,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/orgaoSubRogado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/processo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/receita,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/sequencialContrato,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/temRemanejamento,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/tipoContrato,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/tipoContrato/descricao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/tipoContrato/id,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/tipoContrato/nome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/tipoContrato/statusAtivo,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/processo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/receita,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/sequencialContrato,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/temRemanejamento,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/tipoContrato,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/tipoContrato/descricao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/tipoContrato/id,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/tipoContrato/nome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/tipoContrato/statusAtivo,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/tipoParteEnvolvida,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/tipoPessoa,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/tipoPessoa,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/tipoPessoaSubContratada,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/unidadeOrgao,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/unidadeOrgao/codigoIbge,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/unidadeOrgao/codigoUnidade,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/unidadeOrgao/municipioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/unidadeOrgao/nomeUnidade,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/unidadeOrgao/ufNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/unidadeOrgao/ufSigla,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/unidadeOrgao,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/unidadeOrgao/codigoIbge,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/unidadeOrgao/codigoUnidade,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/unidadeOrgao/municipioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/unidadeOrgao/nomeUnidade,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/unidadeOrgao/ufNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/unidadeOrgao/ufSigla,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/unidadeOrgaoParteEnvolvida,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/unidadeSubRogada,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato/urlCipi,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/usuarioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/valorAcumulado,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/valorGlobal,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/valorInicial,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato/valorParcela,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/anoCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/cnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/sequencialCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/sequencialDocumento,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/tipoDocumentoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/titulo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/uri,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_arquivos/*/url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/categoriaLogManutencao,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/categoriaLogManutencaoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/contratoAno,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/contratoOrgaoCnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/contratoSequencial,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/usuarioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/valorAcumulado,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/valorGlobal,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/valorInicial,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato/valorParcela,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/anoCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/cnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/sequencialCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/sequencialDocumento,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/tipoDocumentoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/titulo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/uri,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_arquivos/*/url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/categoriaLogManutencao,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/categoriaLogManutencaoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/contratoAno,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/contratoOrgaoCnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/contratoSequencial,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/justificativa,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/logManutencaoDataInclusao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/logManutencaoDataInclusao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/numeroTermoContrato,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/sequencialDocumentoContrato,integer|null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/sequencialDocumentoTermoContrato,integer|null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/sequencialEmpenho,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/sequencialInstrumentoCobranca,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/sequencialTermoContrato,integer|null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/tipoLogManutencao,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/tipoLogManutencaoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/tipoLogManutencao,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/tipoLogManutencaoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/tituloDocumentoContrato,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/contrato_historico/*/tituloDocumentoTermoContrato,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/contrato_historico/*/usuarioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/dataAssinatura,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/dataAtualizacao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/dataInclusao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/dataVigenciaFim,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/dataVigenciaInicio,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/contrato_historico/*/usuarioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/dataAssinatura,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/dataAtualizacao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/dataInclusao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/dataVigenciaFim,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/dataVigenciaInicio,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/termos/*/fornecedor,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/termos/*/fornecedorSubContratado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/termos/*/fundamentoLegal,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
@@ -545,193 +545,193 @@ sergipe_contract@saved,/termos/*/niFornecedor,null,,,,,sim,Pendente: preservado 
 sergipe_contract@saved,/termos/*/niFornecedorSubContratado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/termos/*/nomeFornecedorSubContratado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/termos/*/nomeRazaoSocialFornecedor,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/numeroParcelas,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/numeroTermoContrato,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/objetoTermoContrato,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/orgaoEntidade,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/orgaoEntidade/cnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/orgaoEntidade/esferaId,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/orgaoEntidade/poderId,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/orgaoEntidade/razaoSocial,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/numeroParcelas,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/numeroTermoContrato,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/objetoTermoContrato,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/orgaoEntidade,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/orgaoEntidade/cnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/orgaoEntidade/esferaId,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/orgaoEntidade/poderId,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/orgaoEntidade/razaoSocial,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/termos/*/orgaoSubrogado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/prazoAditadoDias,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/processo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/qualificacaoAcrescimoSupressao,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/qualificacaoFornecedor,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/qualificacaoReajuste,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/qualificacaoVigencia,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/sequencialTermoContrato,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/tipoPessoa,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/prazoAditadoDias,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/processo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/qualificacaoAcrescimoSupressao,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/qualificacaoFornecedor,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/qualificacaoReajuste,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/qualificacaoVigencia,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/sequencialTermoContrato,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/tipoPessoa,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/termos/*/tipoPessoaSubContratada,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/tipoTermoContratoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/unidade,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/unidade/codigoIbge,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/unidade/codigoUnidade,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/unidade/municipioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/unidade/nomeUnidade,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/unidade/ufNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/unidade/ufSigla,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/tipoTermoContratoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/unidade,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/unidade/codigoIbge,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/unidade/codigoUnidade,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/unidade/municipioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/unidade/nomeUnidade,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/unidade/ufNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/unidade/ufSigla,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_contract@saved,/termos/*/unidadeSubrogada,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/valorAcrescido,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/valorGlobal,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_contract@saved,/termos/*/valorParcela,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/_head,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/_head/arquivo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/_head/bytes,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/_head/content_type,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/_head/status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/anoCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/cnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/sequencialCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/sequencialDocumento,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/statusAtivo,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/tipoDocumentoDescricao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/tipoDocumentoId,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/tipoDocumentoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/titulo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/uri,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/arquivos/*/url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/atas,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/amparoLegal,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/amparoLegal/codigo,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/amparoLegal/descricao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/amparoLegal/nome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/anoCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/dataAberturaProposta,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/dataAtualizacao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/dataAtualizacaoGlobal,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/dataEncerramentoProposta,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/dataInclusao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/valorAcrescido,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/valorGlobal,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_contract@saved,/termos/*/valorParcela,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/_head,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/_head/arquivo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/_head/bytes,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/_head/content_type,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/_head/status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/anoCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/cnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/sequencialCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/sequencialDocumento,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/statusAtivo,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/tipoDocumentoDescricao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/tipoDocumentoId,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/tipoDocumentoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/titulo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/uri,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/arquivos/*/url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/atas,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/amparoLegal,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/amparoLegal/codigo,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/amparoLegal/descricao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/amparoLegal/nome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/anoCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/dataAberturaProposta,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/dataAtualizacao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/dataAtualizacaoGlobal,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/dataEncerramentoProposta,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/dataInclusao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratacao/emendaParlamentar,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/fontesOrcamentarias,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/informacaoComplementar,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/fontesOrcamentarias,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/informacaoComplementar,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratacao/justificativaPresencial,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratacao/linkProcessoEletronico,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratacao/linkSistemaOrigem,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/modalidadeId,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/modalidadeNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/modoDisputaId,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/modoDisputaNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/numeroCompra,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/numeroControlePNCP,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/objetoCompra,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/orgaoEntidade,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/orgaoEntidade/cnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/orgaoEntidade/esferaId,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/orgaoEntidade/poderId,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/orgaoEntidade/razaoSocial,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/modalidadeId,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/modalidadeNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/modoDisputaId,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/modoDisputaNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/numeroCompra,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/numeroControlePNCP,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/objetoCompra,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/orgaoEntidade,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/orgaoEntidade/cnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/orgaoEntidade/esferaId,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/orgaoEntidade/poderId,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/orgaoEntidade/razaoSocial,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratacao/orgaoSubRogado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/processo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/sequencialCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/situacaoCompraId,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/situacaoCompraNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/srp,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/tipoInstrumentoConvocatorioCodigo,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/tipoInstrumentoConvocatorioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/unidadeOrgao,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/unidadeOrgao/codigoIbge,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/unidadeOrgao/codigoUnidade,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/unidadeOrgao/municipioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/unidadeOrgao/nomeUnidade,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/unidadeOrgao/ufNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/unidadeOrgao/ufSigla,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/processo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/sequencialCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/situacaoCompraId,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/situacaoCompraNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/srp,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/tipoInstrumentoConvocatorioCodigo,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/tipoInstrumentoConvocatorioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/unidadeOrgao,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/unidadeOrgao/codigoIbge,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/unidadeOrgao/codigoUnidade,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/unidadeOrgao/municipioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/unidadeOrgao/nomeUnidade,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/unidadeOrgao/ufNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/unidadeOrgao/ufSigla,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratacao/unidadeSubRogada,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/usuarioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/valorTotalEstimado,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratacao/valorTotalHomologado,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head/arquivo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head/bytes,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head/content_type,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head/status,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/anoCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/cnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/sequencialCompra,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/sequencialDocumento,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/tipoDocumentoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/titulo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/uri,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_arquivos/*/url,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/_termos,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/anoContrato,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/categoriaProcesso,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/categoriaProcesso/id,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/categoriaProcesso/nome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/usuarioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/valorTotalEstimado,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratacao/valorTotalHomologado,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head/arquivo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head/bytes,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head/content_type,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/_head/status,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/anoCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/cnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/sequencialCompra,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/sequencialDocumento,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/tipoDocumentoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/titulo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/uri,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_arquivos/*/url,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/_termos,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/anoContrato,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/categoriaProcesso,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/categoriaProcesso/id,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/categoriaProcesso/nome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/codigoPaisFornecedor,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/dataAssinatura,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/dataAtualizacao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/dataAtualizacaoGlobal,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/dataPublicacaoPncp,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/dataVigenciaFim,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/dataVigenciaInicio,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/dataAssinatura,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/dataAtualizacao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/dataAtualizacaoGlobal,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/dataPublicacaoPncp,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/dataVigenciaFim,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/dataVigenciaInicio,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/emendaParlamentar,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/frutoAdesao,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/frutoAdesao,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/identificadorCipi,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/informacaoComplementar,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/niFornecedor,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/niFornecedor,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/niFornecedorSubContratado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/nomeFornecedorSubContratado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/nomeRazaoSocialFornecedor,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/numeroContratoEmpenho,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/numeroControlePNCP,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/nomeRazaoSocialFornecedor,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/numeroContratoEmpenho,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/numeroControlePNCP,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/numeroControlePncpAta,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/numeroControlePncpCompra,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/numeroParcelas,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/numeroRetificacao,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/objetoContrato,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/orgaoEntidade,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/orgaoEntidade/cnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/orgaoEntidade/esferaId,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/orgaoEntidade/poderId,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/orgaoEntidade/razaoSocial,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/numeroControlePncpCompra,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/numeroParcelas,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/numeroRetificacao,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/objetoContrato,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/orgaoEntidade,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/orgaoEntidade/cnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/orgaoEntidade/esferaId,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/orgaoEntidade/poderId,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/orgaoEntidade/razaoSocial,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/orgaoParteEnvolvida,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/orgaoSubRogado,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/processo,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/receita,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/sequencialContrato,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/temRemanejamento,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/tipoContrato,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/tipoContrato/descricao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/tipoContrato/id,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/tipoContrato/nome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/tipoContrato/statusAtivo,boolean,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/processo,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/receita,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/sequencialContrato,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/temRemanejamento,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/tipoContrato,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/tipoContrato/descricao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/tipoContrato/id,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/tipoContrato/nome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/tipoContrato/statusAtivo,boolean,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/tipoParteEnvolvida,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/tipoPessoa,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/tipoPessoa,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/tipoPessoaSubContratada,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/unidadeOrgao,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/codigoIbge,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/codigoUnidade,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/municipioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/nomeUnidade,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/ufNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/ufSigla,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/unidadeOrgao,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/codigoIbge,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/codigoUnidade,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/municipioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/nomeUnidade,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/ufNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/unidadeOrgao/ufSigla,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/unidadeOrgaoParteEnvolvida,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/unidadeSubRogada,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/contratos/*/urlCipi,null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/usuarioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/valorAcumulado,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/valorGlobal,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/valorInicial,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/contratos/*/valorParcela,decimal,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico,array,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/categoriaLogManutencao,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/categoriaLogManutencaoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/compraAno,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/compraOrgaoCnpj,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/compraSequencial,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/usuarioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/valorAcumulado,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/valorGlobal,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/valorInicial,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/contratos/*/valorParcela,decimal,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico,array,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*/categoriaLogManutencao,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*/categoriaLogManutencaoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*/compraAno,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*/compraOrgaoCnpj,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*/compraSequencial,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/historico/*/documentoSequencial,integer|null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/historico/*/documentoTipo,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/historico/*/documentoTitulo,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
@@ -739,43 +739,43 @@ sergipe_procurements@saved,/*/historico/*/itemNumero,integer|null,,,,,sim,Penden
 sergipe_procurements@saved,/*/historico/*/itemResultadoNumero,integer|null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/historico/*/itemResultadoSequencial,integer|null,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
 sergipe_procurements@saved,/*/historico/*/justificativa,null|string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/logManutencaoDataInclusao,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/tipoLogManutencao,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/tipoLogManutencaoNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/historico/*/usuarioNome,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/numeroControlePNCP,string,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/status,object,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/status/arquivos,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/status/atas,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/status/contratos,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-sergipe_procurements@saved,/*/status/historico,integer,,,,,sim,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
-unit,,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-unit,/codigoIbge,string,codigoIbge,TEXT,,IBGE,sim,Código IBGE do município da unidade.
-unit,/codigoUnidade,string,codigoUnidade,TEXT,,,sim,Código da unidade no âmbito do órgão.
-unit,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,sim,"Instante de atualização declarado pelo PNCP, não o da consulta."
-unit,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,sim,"Instante de inclusão declarado pelo PNCP, não o da consulta."
-unit,/id,integer,id,INTEGER,,,sim,Identificador interno atribuído pelo PNCP.
-unit,/justificativaAtualizacao,null|string,justificativaAtualizacao,TEXT,,,sim,Campo informado pelo PNCP: justificativa atualização.
-unit,/municipio,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-unit,/municipio/codigoIbge,string,municipio_codigoIbge,TEXT,,IBGE,sim,Código IBGE do município da unidade.
-unit,/municipio/dataHoraRegistro,string,municipio_dataHoraRegistro,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: hora registro.
-unit,/municipio/id,integer,municipio_id,INTEGER,,,sim,Identificador interno atribuído pelo PNCP.
-unit,/municipio/nome,string,municipio_nome,TEXT,,,sim,Nome divulgado pela fonte.
-unit,/municipio/uf,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-unit,/municipio/uf/dataHoraRegistro,string,municipio_uf_dataHoraRegistro,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: hora registro.
-unit,/municipio/uf/nomeUF,string,municipio_uf_nomeUF,TEXT,,,sim,Nome atribuído pela fonte: uf.
-unit,/municipio/uf/siglaUF,string,municipio_uf_siglaUF,TEXT,,IBGE UF,sim,Campo informado pelo PNCP: sigla uf.
-unit,/municipioNome,string,municipioNome,TEXT,,,sim,Nome do município da unidade.
-unit,/nomeUnidade,string,nomeUnidade,TEXT,,,sim,Nome atribuído pela fonte: unidade.
-unit,/orgao,object,,,,,sim,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
-unit,/orgao/cnpj,string,orgao_cnpj,TEXT,,,sim,"CNPJ do órgão, sem pontuação."
-unit,/orgao/cnpjEnteResponsavel,null|string,orgao_cnpjEnteResponsavel,TEXT,,,sim,Campo informado pelo PNCP: cnpj ente responsavel.
-unit,/orgao/dataValidacao,string,orgao_dataValidacao,TEXT,,data ou instante ISO 8601,sim,Data ou instante informado para: validacao.
-unit,/orgao/esferaId,string,orgao_esferaId,TEXT,,M/E/F/D,sim,Campo informado pelo PNCP: esfera id.
-unit,/orgao/id,integer,orgao_id,INTEGER,,,sim,Identificador interno atribuído pelo PNCP.
-unit,/orgao/poderId,string,orgao_poderId,TEXT,,E/L/J,sim,Campo informado pelo PNCP: poder id.
-unit,/orgao/razaoSocial,string,orgao_razaoSocial,TEXT,,,sim,Razão social declarada do órgão.
-unit,/orgao/validado,boolean,orgao_validado,INTEGER,,,sim,Campo informado pelo PNCP: validado.
-unit,/statusAtivo,boolean,statusAtivo,INTEGER,,,sim,Indica se o registro está ativo de acordo com a fonte.
-unit,/ufNome,string,ufNome,TEXT,,,sim,Nome da UF da unidade.
-unit,/ufSigla,string,ufSigla,TEXT,,IBGE UF,sim,Sigla da UF da unidade.
+sergipe_procurements@saved,/*/historico/*/logManutencaoDataInclusao,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*/tipoLogManutencao,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*/tipoLogManutencaoNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/historico/*/usuarioNome,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/numeroControlePNCP,string,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/status,object,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/status/arquivos,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/status/atas,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/status/contratos,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+sergipe_procurements@saved,/*/status/historico,integer,,,,,não observado,Pendente: preservado no JSON bruto; não projetado em coluna nesta versão.
+unit,,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+unit,/codigoIbge,string,codigoIbge,TEXT,,IBGE,não observado,Código IBGE do município da unidade.
+unit,/codigoUnidade,string,codigoUnidade,TEXT,,,não,Código da unidade no âmbito do órgão.
+unit,/dataAtualizacao,string,dataAtualizacao,TEXT,,data ou instante ISO 8601,não observado,"Instante de atualização declarado pelo PNCP, não o da consulta."
+unit,/dataInclusao,string,dataInclusao,TEXT,,data ou instante ISO 8601,não observado,"Instante de inclusão declarado pelo PNCP, não o da consulta."
+unit,/id,integer,id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
+unit,/justificativaAtualizacao,null|string,justificativaAtualizacao,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+unit,/municipio,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+unit,/municipio/codigoIbge,string,municipio_codigoIbge,TEXT,,IBGE,não observado,Código IBGE do município da unidade.
+unit,/municipio/dataHoraRegistro,string,municipio_dataHoraRegistro,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: hora registro.
+unit,/municipio/id,integer,municipio_id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
+unit,/municipio/nome,string,municipio_nome,TEXT,,,não observado,Nome divulgado pela fonte.
+unit,/municipio/uf,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+unit,/municipio/uf/dataHoraRegistro,string,municipio_uf_dataHoraRegistro,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: hora registro.
+unit,/municipio/uf/nomeUF,string,municipio_uf_nomeUF,TEXT,,,não observado,Nome atribuído pela fonte: uf.
+unit,/municipio/uf/siglaUF,string,municipio_uf_siglaUF,TEXT,,IBGE UF,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+unit,/municipioNome,string,municipioNome,TEXT,,,não observado,Nome do município da unidade.
+unit,/nomeUnidade,string,nomeUnidade,TEXT,,,não observado,Nome atribuído pela fonte: unidade.
+unit,/orgao,object,,,,,não observado,Sem interpretação adicional nesta versão; consultar o JSON da fonte.
+unit,/orgao/cnpj,string,orgao_cnpj,TEXT,,,não observado,"CNPJ do órgão, sem pontuação."
+unit,/orgao/cnpjEnteResponsavel,null|string,orgao_cnpjEnteResponsavel,TEXT,,,sim,Pendente: confirmar o significado do campo na documentação da fonte.
+unit,/orgao/dataValidacao,string,orgao_dataValidacao,TEXT,,data ou instante ISO 8601,não observado,Data ou instante informado para: validacao.
+unit,/orgao/esferaId,string,orgao_esferaId,TEXT,,M/E/F/D,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+unit,/orgao/id,integer,orgao_id,INTEGER,,,não observado,Identificador interno atribuído pelo PNCP.
+unit,/orgao/poderId,string,orgao_poderId,TEXT,,E/L/J,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+unit,/orgao/razaoSocial,string,orgao_razaoSocial,TEXT,,,não observado,Razão social declarada do órgão.
+unit,/orgao/validado,boolean,orgao_validado,INTEGER,,,não observado,Pendente: confirmar o significado do campo na documentação da fonte.
+unit,/statusAtivo,boolean,statusAtivo,INTEGER,,,não observado,Indica se o registro está ativo de acordo com a fonte.
+unit,/ufNome,string,ufNome,TEXT,,,não observado,Nome da UF da unidade.
+unit,/ufSigla,string,ufSigla,TEXT,,IBGE UF,não observado,Sigla da UF da unidade.

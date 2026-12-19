@@ -129,21 +129,21 @@ def related_records(db, batch, raw_id, table, record, path, endpoint, url, revis
 
 
 def state(db, raw_id, root, endpoint, control, status, reason=None):
-    db.execute("INSERT INTO response_state VALUES (?,?,?,?,?,?)", (raw_id, root, endpoint, control, status, reason))
+    db.execute("""INSERT INTO response_state(raw_response_id,json_path,endpoint,procurement_control,state,reason)
+        VALUES (?,?,?,?,?,?)""", (raw_id, root, endpoint, control, status, reason))
 
 
-def project(db, row):
+def project(db, row, capture):
     raw_id, batch = row["id"], row["batch_id"]
-    capture = read_capture(row)
     if capture.origin == "not_made":
         state(db, raw_id, "", capture.endpoint, capture.control, "not_made", capture.hints["reason"])
         return
     try:
         payload = read_json(capture.body) if capture.body or capture.status == 200 else None
     except (ValueError, UnicodeError):
-        if capture.endpoint:
-            state(db, raw_id, "", capture.endpoint, capture.control, "invalid" if capture.status == 200 else "failed",
-                  "O corpo não é JSON; os bytes originais estão disponíveis.")
+        status = "failed" if capture.status is not None and capture.status != 200 else "invalid"
+        state(db, raw_id, "", capture.endpoint, capture.control, status,
+              "O corpo não é JSON; os bytes originais estão disponíveis.")
         return
     default = {"endpoint": capture.endpoint, "path": "", "control": capture.control, "status": capture.status,
                "url": capture.url, "owner": capture.hints.get("owner", ()),
@@ -153,9 +153,12 @@ def project(db, row):
     for hint in observations:
         obs = default | hint
         root, control, url = obs["path"], obs["control"], obs["url"]
-        data = resolve(payload, root)
-        if "select_fields" in obs:
-            data = {key: data[key] for key in obs["select_fields"]}
+        try:
+            data = resolve(payload, root)
+            if "select_fields" in obs:
+                data = {key: data[key] for key in obs["select_fields"]}
+        except (TypeError, IndexError, KeyError) as error:
+            raise ValueError(f"Fragmento não encontrado em {root}") from error
         name = obs["endpoint"]
         if name:
             route = REGISTRY[name]
@@ -173,9 +176,11 @@ def project(db, row):
             if table == "organization":
                 control = None
             if table == "unit":
-                cnpj = capture.route["cnpj"]
+                cnpj = capture.route.get("cnpj")
+                unit = record.get("codigoUnidade")
+                require(cnpj and unit, "unidade PNCP sem CNPJ de origem ou codigoUnidade")
                 organization_id = identity(db, "organization", cnpj, None)
-                entity = identity(db, "unit", record["codigoUnidade"], None, owner=(cnpj,), parent=organization_id)
+                entity = identity(db, "unit", unit, None, owner=(cnpj,), parent=organization_id)
                 revision = save_version(db, batch, raw_id, table, entity, obs["representation"], record, path, url)
                 models = [(table, record, path, revision)]
             else:
@@ -186,6 +191,11 @@ def project(db, row):
             for target, item, pointer, _ in models:
                 for relative, kind in paths(item):
                     locations.setdefault((normalize(pointer) + relative, kind), set()).add((target, relative))
+    if capture.body:
+        inventory(db, capture, payload, locations)
+
+
+def inventory(db, capture, payload, locations):
     endpoint = capture.endpoint or capture.hints.get("source", "saved_fragment")
     db.executemany("INSERT OR IGNORE INTO observed_path VALUES (?,?,?,?,?,?)",
                    ((endpoint, capture.origin, pointer, kind, target, relative) for pointer, kind in paths(payload)
@@ -193,10 +203,22 @@ def project(db, row):
 
 
 def materialize(db):
+    if not db.in_transaction:
+        db.execute("BEGIN")
     ids = [row[0] for row in db.execute("""SELECT r.id FROM raw_response r
         LEFT JOIN projected_capture p ON p.raw_response_id=r.id
         WHERE p.raw_response_id IS NULL ORDER BY r.batch_id,r.id""")]
     for raw_id in ids:
         row = db.execute("SELECT * FROM raw_response WHERE id=?", (raw_id,)).fetchone()
-        project(db, row)
+        capture = read_capture(row)
+        db.execute("SAVEPOINT response_projection")
+        try:
+            project(db, row, capture)
+        except ValueError as error:
+            db.execute("ROLLBACK TO response_projection")
+            state(db, raw_id, "", capture.endpoint, capture.control, "invalid", str(error))
+            if capture.body:
+                inventory(db, capture, read_json(capture.body), {})
+        finally:
+            db.execute("RELEASE response_projection")
         db.execute("INSERT INTO projected_capture VALUES (?)", (raw_id,))

@@ -42,7 +42,7 @@ def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None,
                 status, headers, body = response.status, dict(response.headers or {}), response.read()
         except http.client.IncompleteRead as error:
             status, headers, body = -1, {}, error.partial
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (OSError, http.client.HTTPException):
             status, headers, body = -1, {}, b""
         if on_attempt:
             on_attempt(url, status, headers, body)

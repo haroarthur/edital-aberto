@@ -4,7 +4,7 @@ from ..model.load import materialize
 from ..pncp import endpoints as e
 from ..pncp.client import request_url
 from ..pncp.identifiers import hash_json, read_json, require
-from ..raw.store import Capture, add_batch, add_capture
+from ..raw.store import Capture, add_batch, add_capture, finish_batch
 from .run import control_route
 
 PAGE_DIGEST = "302cb2ca9c7905afcd2b084373174bbd9f4ad4dc759ccb19a5abbde7563a5f60"
@@ -85,5 +85,7 @@ def replay(database, folder):
         fragment(before, citation, "sergipe_page", [dict(endpoint=None, table="page_excerpt", path="",
                   control=order["aviso_pagina"], owner=("document", order["documento"]), representation="excerpt",
                   url=page["fonte_original"])])
+        for batch in (initial, before, after):
+            finish_batch(db, batch)
         materialize(db)
         return before, after

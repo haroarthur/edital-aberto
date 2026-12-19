@@ -44,9 +44,12 @@ def snapshots(db):
             (batch,))]
         controls = db.execute("""SELECT COUNT(DISTINCT procurement_control) FROM entity e
             JOIN revision r ON r.entity_id=e.id WHERE r.batch_id<=?""", (batch,)).fetchone()[0]
+        missing = [row["note"]] if row["note"] else []
+        if not row["completed"]:
+            missing.append("Lote interrompido: nem todas as consultas previstas foram feitas.")
         manifest = dict(schema=1, geracao=batch, anterior=previous,
                         cobertura=dict(ufs=[], ids=controls, consulta_propostas=[]),
-                        etapas={"observações": dict(observado_em=row["observed_at"], lacunas=[row["note"]] if row["note"] else [])},
+                        etapas={"observações": dict(observado_em=row["observed_at"], lacunas=missing)},
                         dados=dict(tipo="SQLite", capturas_sha256=hash_json(receipts)))
         previous = hash_json(manifest)
         yield previous, manifest

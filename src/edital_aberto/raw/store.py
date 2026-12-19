@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS observation_batch (
     id INTEGER PRIMARY KEY,
     label TEXT NOT NULL UNIQUE,
     observed_at TEXT NOT NULL,
-    note TEXT NOT NULL
+    note TEXT NOT NULL,
+    completed INTEGER NOT NULL DEFAULT 0 CHECK (completed IN (0,1))
 ) STRICT;
 CREATE TABLE IF NOT EXISTS raw_response (
     id INTEGER PRIMARY KEY,
@@ -80,9 +81,13 @@ class Capture:
         return capture
 
 
-def add_batch(db, label, observed_at, note=""):
-    return db.execute("INSERT INTO observation_batch(label, observed_at, note) VALUES (?,?,?)",
-                      (label, observed_at, note)).lastrowid
+def add_batch(db, label, observed_at, note="", completed=0):
+    return db.execute("INSERT INTO observation_batch(label, observed_at, note, completed) VALUES (?,?,?,?)",
+                      (label, observed_at, note, completed)).lastrowid
+
+
+def finish_batch(db, batch):
+    db.execute("UPDATE observation_batch SET completed=1 WHERE id=?", (batch,))
 
 
 def add_capture(db, batch, capture):
@@ -103,7 +108,9 @@ def read_capture(row):
 
 def export_fixture(db, stream):
     for batch in db.execute("SELECT * FROM observation_batch ORDER BY id"):
-        print(canonical_json({"batch": {k: batch[k] for k in ("label", "observed_at", "note")}}), file=stream)
+        metadata = dict(batch)
+        metadata.pop("id")
+        print(canonical_json({"batch": metadata}), file=stream)
         for row in db.execute("SELECT * FROM raw_response WHERE batch_id=? ORDER BY id", (batch["id"],)):
             print(canonical_json(read_capture(row).fixture()), file=stream)
 

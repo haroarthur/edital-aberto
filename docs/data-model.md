@@ -18,7 +18,7 @@ Use `current_*` para a última revisão de cada identidade. Detalhe prevalece so
 
 ## Campos e proveniência
 
-O [dicionário de campos](../src/edital_aberto/model/fields.csv) informa tabela ou origem, caminho, tipos JSON, coluna e tipo SQLite, unidade, domínio, nulabilidade e significado. `*` representa uma posição de lista no dicionário. Na captura de uma linha, o ponteiro JSON usa o índice real. Campo sem coluna fica pendente: a leitura original continua no JSON bruto. Caminhos que aparecem em uma captura futura sem entrada ainda exigem classificação, não descarte.
+O [dicionário de campos](../src/edital_aberto/model/fields.csv) informa tabela ou origem, caminho, tipos JSON, coluna e tipo SQLite, unidade, domínio, nulabilidade e significado. `*` representa uma posição de lista no dicionário. Na captura de uma linha, o ponteiro JSON usa o índice real. Campo sem coluna ou com significado pendente precisa de classificação adicional. A leitura original continua no JSON bruto. `não observado` indica que as capturas classificadas não contêm nulo. `não` indica um campo exigido para identificar a linha. Caminhos que aparecem em uma captura futura sem entrada ainda exigem classificação, não descarte.
 
 | Padrão | Representação |
 | --- | --- |

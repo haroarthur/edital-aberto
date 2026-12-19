@@ -6,9 +6,9 @@ from ..model.database import connect, initialize
 from ..model.load import materialize
 from ..pncp import client, endpoints as e
 from ..pncp.identifiers import control_parts, read_json, require
-from ..raw.store import Capture, add_batch, add_capture, export_fixture, import_fixture
+from ..raw.store import Capture, add_batch, add_capture, export_fixture, finish_batch, import_fixture
 
-MAX_CALLS = 499
+DEFAULT_CALL_LIMIT = 499
 
 
 def now():
@@ -137,8 +137,8 @@ class Ingestion:
             list(self.walk(e.UNIT, organization | {"unit": unit}))
 
 
-def ingest(database, controls, *, budget=MAX_CALLS):
-    require(0 < budget <= MAX_CALLS, f"limite deve estar entre 1 e {MAX_CALLS}")
+def ingest(database, controls, *, budget=DEFAULT_CALL_LIMIT):
+    require(budget > 0, "limite de chamadas deve ser positivo")
     require(controls and len(set(controls)) == len(controls), "informe controles distintos")
     for control in controls:
         control_parts("compra", control)
@@ -154,8 +154,10 @@ def ingest(database, controls, *, budget=MAX_CALLS):
                 ingestion.procurement(control)
             for domain in e.DOMAINS:
                 list(ingestion.walk(domain, {}))
+            finish_batch(db, batch)
         finally:
             materialize(db)
+            db.commit()
         states = dict(db.execute("""SELECT state, COUNT(*) FROM response_state s JOIN raw_response r
             ON r.id=s.raw_response_id WHERE r.batch_id=? GROUP BY state""", (batch,)))
         return dict(lote=batch, chamadas=ingestion.calls, respostas=states, controles=list(controls))
@@ -176,7 +178,10 @@ def rebuild(source, destination, *, fixture=False):
         else:
             with connect(source, readonly=True) as db:
                 db.execute("BEGIN")
-                for table in ("observation_batch", "raw_response"):
-                    for row in db.execute(f"SELECT * FROM {table} ORDER BY id"):
-                        output.execute(f"INSERT INTO {table} VALUES ({','.join('?' for _ in row)})", tuple(row))
+                for row in db.execute("SELECT * FROM observation_batch ORDER BY id"):
+                    batch = dict(row)
+                    output.execute("INSERT INTO observation_batch VALUES (?,?,?,?,?)", (batch["id"], batch["label"],
+                        batch["observed_at"], batch["note"], batch.get("completed", 0)))
+                for row in db.execute("SELECT * FROM raw_response ORDER BY id"):
+                    output.execute(f"INSERT INTO raw_response VALUES ({','.join('?' for _ in row)})", tuple(row))
         materialize(output)

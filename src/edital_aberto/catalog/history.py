@@ -2,6 +2,7 @@
 import datetime as dt
 from dataclasses import dataclass
 
+from ..model.database import require_schema
 from ..model.queries import current, gaps, revisions, snapshots
 from ..pncp.identifiers import UFS, read_json, require, source_timestamp, validate_procurement
 from .evidence import differences, summarize
@@ -22,6 +23,7 @@ class Notice:
 
 class Snapshot:
     def __init__(self, db, edition=None):
+        require_schema(db)
         self.db = db
         self.manifests = dict(snapshots(db))
         require(self.manifests, "nenhuma observação no banco")
@@ -122,11 +124,12 @@ def record_key(kind, scope, key):
     owner = read_json(scope)
     if kind in {"item", "item_result", "contract_amendment", "document"}:
         key = int(key)
-    return [KINDS[kind], f"{KINDS[owner[-2]]}:{owner[-1]}" if owner else "compra", key]
+    owner_path = "/".join(f"{KINDS[part]}:{number}" for part, number in zip(owner[::2], owner[1::2], strict=True))
+    return [KINDS[kind], owner_path or "compra", key]
 
 
 def pages_for(excerpts, records, active):
-    pages, covered = [], set()
+    pages, covered = {}, set()
     for row, data in excerpts:
         _, number = read_json(row["scope"])
         eligible = [r for r in records if r["geracao"] <= row["batch_id"]]
@@ -139,9 +142,10 @@ def pages_for(excerpts, records, active):
         state = data["estado"]
         if active[tuple(document["chave"])]["revisao"] != digest:
             state = "substituida"
-        pages.append(dict(documento=number, dono="compra", revisao_documento=digest, revisao_compra=purchase["revisao"],
-                          revisao=row["id"], estado=state, leitura=row["content_sha256"],
-                          localizador=data["localizador"], sha256_original=data.get("sha256_original")))
+        citation = (digest, purchase["revisao"], data["localizador"], data.get("parte"))
+        pages[citation] = dict(documento=number, dono="compra", revisao_documento=digest, revisao_compra=purchase["revisao"],
+                               revisao=row["id"], estado=state, leitura=row["content_sha256"],
+                               localizador=data["localizador"], sha256_original=data.get("sha256_original"))
     pending = [dict(documento=key[-1], dono=key[1], revisao_documento=r["revisao"]) for key, r in active.items()
                if key[0] == "documento" and r["revisao"] not in covered]
-    return pages, pending
+    return list(pages.values()), pending

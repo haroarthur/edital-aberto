@@ -10,7 +10,7 @@ from .catalog.projection import generate
 from .model.database import connect
 from .pncp.identifiers import canonical_json, read_json, require
 from .pipeline.replay import replay
-from .pipeline.run import MAX_CALLS, freeze, ingest, rebuild
+from .pipeline.run import DEFAULT_CALL_LIMIT, freeze, ingest, rebuild
 
 
 def project_catalog(source, edition, destination, **options):
@@ -47,7 +47,7 @@ def main(argv=None):
     live = modes.add_parser("ingerir", help="consultar a API pública e guardar as respostas em SQLite")
     live.add_argument("source", metavar="banco", type=Path)
     live.add_argument("controls", metavar="controle", nargs="+")
-    live.add_argument("--limite", type=int, default=MAX_CALLS, help="teto de chamadas incluindo novas tentativas")
+    live.add_argument("--limite", type=int, default=DEFAULT_CALL_LIMIT, help="teto de chamadas incluindo novas tentativas")
     capture = modes.add_parser("congelar", help="gravar um fluxo JSONL de capturas brutas na saída padrão")
     capture.add_argument("source", metavar="banco", type=Path)
     recreate = modes.add_parser("reconstruir", help="materializar um novo banco a partir das capturas brutas")
@@ -84,6 +84,8 @@ def main(argv=None):
         else:
             with connect(args.source, readonly=True) as db:
                 output = Snapshot(db, args.after).comparison(args.control, args.before)
+    except KeyboardInterrupt:
+        parser.exit(130, "Consulta interrompida. As respostas já gravadas permanecem no banco.\n")
     except (ValueError, OSError, KeyError, TypeError, sqlite3.Error) as error:
         parser.exit(1, f"Não foi possível concluir: {error}\n")
     print(canonical_json(output))

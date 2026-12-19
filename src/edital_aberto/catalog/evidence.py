@@ -1,80 +1,80 @@
-"""Fatos referenciados por revisão e ponteiro JSON (RFC 6901)."""
+"""Explain a catalog comparison with revision and field references."""
 from decimal import Decimal, localcontext
 
+from ..model.fields import pointer_piece
 from ..pncp.identifiers import canonical_json
 
 
-def differences(antes, depois, caminho=""):
-    if isinstance(antes, dict) and isinstance(depois, dict):
-        for campo in sorted(antes.keys() | depois.keys()):
-            local = caminho + "/" + campo.replace("~", "~0").replace("/", "~1")
-            if campo not in antes or campo not in depois:
-                yield dict(campo=local, antes=campo in antes, depois=campo in depois)
+def differences(before, after, path=""):
+    if isinstance(before, dict) and isinstance(after, dict):
+        for field in sorted(before.keys() | after.keys()):
+            pointer = path + "/" + pointer_piece(field)
+            if field not in before or field not in after:
+                yield dict(campo=pointer, antes=field in before, depois=field in after)
             else:
-                yield from differences(antes[campo], depois[campo], local)
-    elif canonical_json(antes) != canonical_json(depois):
-        yield dict(campo=caminho, antes=True, depois=True)
+                yield from differences(before[field], after[field], pointer)
+    elif canonical_json(before) != canonical_json(after):
+        yield dict(campo=path, antes=True, depois=True)
 
 
-def cite(registro, campo):
-    return dict(revisao=registro["revisao"], campo="/" + campo)
+def cite(record, field):
+    return dict(revisao=record["revisao"], campo="/" + pointer_piece(field))
 
 
-def money(valor):
-    return "R$ " + format(valor, ",.2f").translate(str.maketrans(",.", ".,"))
+def money(value):
+    return "R$ " + format(value, ",.2f").translate(str.maketrans(",.", ".,"))
 
 
-def calculation(nome, regra, entradas):
-    valores = [Decimal(r["dados"][campo]) for r, campo in entradas]
+def calculation(name, rule, inputs):
+    values = [Decimal(record["dados"][field]) for record, field in inputs]
     with localcontext() as ctx:
-        # Alinhar todos os expoentes antes de somar, mesmo com centavos e valores muito grandes.
-        ctx.prec = max(v.adjusted() for v in valores) - min(v.as_tuple().exponent for v in valores) + len(str(len(valores))) + 1
-        soma = sum(valores, Decimal(0))
-    return dict(nome=nome, regra=regra, valor=soma, exibicao=money(soma),
-                entradas=[cite(r, campo) for r, campo in entradas])
+        # Align every decimal place before adding, even when values differ widely in magnitude.
+        ctx.prec = max(v.adjusted() for v in values) - min(v.as_tuple().exponent for v in values) + len(str(len(values))) + 1
+        total = sum(values, Decimal(0))
+    return dict(nome=name, regra=rule, valor=total, exibicao=money(total),
+                entradas=[cite(record, field) for record, field in inputs])
 
 
-def summarize(ativos):
-    informados, calculados, lacunas = [], [], []
-    resultados, contratos, termos = [], [], {}
-    for r in ativos.values():
-        tipo, dono, numero = r["chave"]
-        dados = r["dados"]
-        if tipo in {"compra", "contrato"}:
-            campo = "valorGlobal" if tipo == "contrato" else "valorTotalHomologado"
-            if (valor := dados.get(campo)) is not None:
-                nome = (f"Contrato {dados.get('sequencialContrato', numero)}" if tipo == "contrato"
+def summarize(active):
+    reported, calculated, gaps = [], [], []
+    results, contracts, amendments = [], [], {}
+    for record in active.values():
+        kind, owner, ordinal = record["chave"]
+        data = record["dados"]
+        if kind in {"compra", "contrato"}:
+            field = "valorGlobal" if kind == "contrato" else "valorTotalHomologado"
+            if (value := data.get(field)) is not None:
+                name = (f"Contrato {data.get('sequencialContrato', ordinal)}" if kind == "contrato"
                         else "Total homologado da compra")
-                informados.append(dict(nome=nome, valor=valor, exibicao=money(valor), **cite(r, campo)))
-            if tipo == "contrato":
-                contratos.append(r)
-        elif tipo == "resultado":
-            if dados.get("valorTotalHomologado") is not None:
-                resultados.append((r, "valorTotalHomologado"))
+                reported.append(dict(nome=name, valor=value, exibicao=money(value), **cite(record, field)))
+            if kind == "contrato":
+                contracts.append(record)
+        elif kind == "resultado":
+            if data.get("valorTotalHomologado") is not None:
+                results.append((record, "valorTotalHomologado"))
             else:
-                lacunas.append(dict(motivo=f"Resultado de {dono} sem valor homologado.", revisao=r["revisao"]))
-        elif tipo == "termo":
-            termos.setdefault(dono, []).append(r)
-        elif tipo == "evento":
-            item, seq = dados.get("itemNumero"), dados.get("itemResultadoSequencial")
-            if item and seq and ("resultado", f"item:{item}", seq) not in ativos:
-                lacunas.append(dict(motivo=f"Item {item}: o evento consta no PNCP, mas falta o resultado {seq}. "
-                                    "Preço e fornecedor desconhecidos.", **cite(r, "itemResultadoSequencial")))
-            if dados.get("tipoLogManutencaoNome") == "Retificação":
-                alvo = dados["categoriaLogManutencaoNome"]
-                lacunas.append(dict(motivo=f"Retificação de {alvo}: valores anterior e posterior desconhecidos.",
-                                    categoria=alvo, **cite(r, "tipoLogManutencaoNome")))
-    if resultados:
-        calculados.append(calculation(f"{len(resultados)} resultados com valor", "Soma dos valores homologados capturados, não da compra inteira.", resultados))
-    for contrato in contratos:
-        controle = contrato["chave"][2]
-        if not (lista := termos.get("contrato:" + controle)):
+                gaps.append(dict(motivo=f"Resultado de {owner} sem valor homologado.", revisao=record["revisao"]))
+        elif kind == "termo":
+            amendments.setdefault(owner, []).append(record)
+        elif kind == "evento":
+            item, sequence = data.get("itemNumero"), data.get("itemResultadoSequencial")
+            if item and sequence and ("resultado", f"item:{item}", sequence) not in active:
+                gaps.append(dict(motivo=f"Item {item}: o evento consta no PNCP, mas falta o resultado {sequence}. "
+                                    "Preço e fornecedor desconhecidos.", **cite(record, "itemResultadoSequencial")))
+            if data.get("tipoLogManutencaoNome") == "Retificação":
+                category = data["categoriaLogManutencaoNome"]
+                gaps.append(dict(motivo=f"Retificação de {category}: valores anterior e posterior desconhecidos.",
+                                 categoria=category, **cite(record, "tipoLogManutencaoNome")))
+    if results:
+        calculated.append(calculation(f"{len(results)} resultados com valor",
+            "Soma dos valores homologados capturados, não da compra inteira.", results))
+    for contract in contracts:
+        control = contract["chave"][2]
+        if not (terms := amendments.get("contrato:" + control)):
             continue
-        entradas = [(contrato, "valorInicial")]
-        for t in lista:
-            if t["dados"].get("valorAcrescido") is not None:
-                entradas.append((t, "valorAcrescido"))
-        if contrato["dados"].get("valorInicial") is not None and len(entradas) > 1:
-            calculados.append(calculation(f"Contrato {controle} · {len(lista)} termos",
-                "Valor inicial mais os acréscimos e supressões com sinal registrados nos termos.", entradas))
-    return informados, calculados, lacunas
+        inputs = [(contract, "valorInicial")]
+        inputs.extend((term, "valorAcrescido") for term in terms if term["dados"].get("valorAcrescido") is not None)
+        if contract["dados"].get("valorInicial") is not None and len(inputs) > 1:
+            calculated.append(calculation(f"Contrato {control} · {len(terms)} termos",
+                "Valor inicial mais os acréscimos e supressões com sinal registrados nos termos.", inputs))
+    return reported, calculated, gaps

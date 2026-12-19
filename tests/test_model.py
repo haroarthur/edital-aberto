@@ -140,3 +140,87 @@ def test_repeated_saved_response_adds_evidence_without_another_revision(tmp_path
             FROM record_observation o JOIN revision r ON r.id=o.revision_id JOIN entity e ON e.id=r.entity_id
             WHERE e.kind='procurement' AND e.procurement_control=?""", (BOQUIM,)).fetchone()
         assert tuple(row) == (2, 1, 2)
+
+
+def test_invalid_link_is_kept_as_a_gap_without_blocking_later_captures(tmp_path):
+    from edital_aberto.model.database import initialize
+    from edital_aberto.model.load import materialize
+    from edital_aberto.raw.store import Capture, add_batch, add_capture
+
+    folder = ROOT / "examples/sergipe/captures/boquim"
+    with connect(tmp_path / "archive.sqlite3") as db:
+        initialize(db)
+        morning = "2026-12-18T09:00:00-03:00"
+        batch = add_batch(db, "referencias-salvas", morning)
+        for name, endpoint, control in (("contract_2026_13", "contract", PEDRINHAS),
+                                        ("procurement", "procurement", BOQUIM)):
+            body = (folder / f"{name}.json").read_bytes()
+            saved = read_json(body)
+            add_capture(db, batch, Capture(endpoint, morning, "saved", body, saved["_status"], control, saved["_url"],
+                                          hints={"observations": [{"path": "/data"}]}))
+        materialize(db)
+        materialize(db)
+        got = db.execute("SELECT state,reason FROM response_state ORDER BY id").fetchall()
+        assert [tuple(row) for row in got] == [("invalid", "vínculo com outra compra"), ("ok", None)]
+        assert db.execute("SELECT numeroControlePNCP FROM current_procurement").fetchone()[0] == BOQUIM
+        assert db.execute("SELECT COUNT(*) FROM current_contract").fetchone()[0] == 0
+
+
+def test_bodiless_capture_does_not_claim_to_contain_json_null(tmp_path):
+    from edital_aberto.model.database import initialize
+    from edital_aberto.model.load import materialize
+    from edital_aberto.raw.store import Capture, add_batch, add_capture
+
+    saved = read_json((ROOT / "tests/fixtures/pncp/limits/page_past_end.json").read_bytes())
+    with connect(tmp_path / "archive.sqlite3") as db:
+        initialize(db)
+        observed = "2026-12-16T14:18:44-03:00"
+        batch = add_batch(db, "pesquisa-de-paginacao", observed)
+        add_capture(db, batch, Capture("publications", observed, "http", saved["resposta"].encode(), saved["status"],
+                                      url=saved["url"], parameters=saved["params"]))
+        materialize(db)
+        assert db.execute("SELECT state FROM response_state").fetchone()[0] == "empty"
+        assert db.execute("SELECT COUNT(*) FROM observed_path").fetchone()[0] == 0
+
+
+def test_schema_change_rejects_stale_database_but_raw_rebuild_still_works(tmp_path, monkeypatch):
+    import pytest
+
+    from edital_aberto.model import database as storage
+    from edital_aberto.pncp.identifiers import InvalidObservation
+
+    output = example(tmp_path / "from", ROOT / "examples/sergipe")
+    database, rebuilt = Path(output["banco"]), tmp_path / "rebuilt.sqlite3"
+    original_route = storage.REGISTRY["items"]
+    from dataclasses import replace
+    changed = replace(original_route, empty_meaning="Sem itens nesta página; não prova exclusão da compra.")
+    monkeypatch.setitem(storage.REGISTRY, "items", changed)
+    with connect(database) as db, pytest.raises(InvalidObservation, match="use edital-aberto reconstruir"):
+        storage.initialize(db)
+    rebuild(database, rebuilt)
+    with connect(rebuilt) as db:
+        storage.require_schema(db)
+        assert db.execute("SELECT empty_meaning FROM endpoint WHERE name='items'").fetchone()[0] == (
+            "Sem itens nesta página; não prova exclusão da compra.")
+        assert db.execute("SELECT COUNT(*) FROM current_item WHERE procurement_control=?", (BOQUIM,)).fetchone()[0] == 4
+
+
+def test_interrupted_batch_is_visible_in_the_catalog_and_rebuild(tmp_path, monkeypatch):
+    import pytest
+
+    from edital_aberto.catalog.history import Snapshot
+    from edital_aberto.pipeline import run
+
+    database, rebuilt = tmp_path / "interrupted.sqlite3", tmp_path / "rebuilt.sqlite3"
+
+    def interrupt(self, control):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(run.Ingestion, "procurement", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        run.ingest(database, [BOQUIM], budget=500)
+    rebuild(database, rebuilt)
+    with connect(rebuilt, readonly=True) as db:
+        assert db.execute("SELECT completed FROM observation_batch").fetchone()[0] == 0
+        notes = Snapshot(db).context(None)["lacunas"]["observações"]
+        assert "Lote interrompido: nem todas as consultas previstas foram feitas." in notes
