@@ -80,7 +80,8 @@ O que foi verificado:
 - **Ligação de volta [V].** O contrato aponta para a contratação
   (`numeroControlePncpCompra`) e, quando nasce de ata, também para a ata
   (`numeroControlePncpAta`). O resultado do item aponta para a contratação
-  (`numeroControlePNCPCompra`). Ver `contrato_2026_13.json` e `item_*_resultados.json`.
+  (`numeroControlePNCPCompra`). Veja `contract_2026_13.json` e `item_*_results.json`
+  em [`examples/sergipe/captures/boquim/`](../examples/sergipe/captures/boquim/).
 - **Numeração dos itens [V].** O `numeroItem` nem sempre é 1..n. No exemplo ele
   vai de 8026031 a 8026034, porque o número vem do sistema de origem.
 - **Ano diferente da publicação [V].** O `anoCompra` pode ser diferente do ano
@@ -329,8 +330,8 @@ divulgadas, 1 revogada e 3 suspensas.
 
 A contratação revogada `13101308000175-1-000008/2026` não tem documento de
 revogação nem justificativa. O histórico só mostra "Contratação / Retificação"
-em 11/11/2026 (`contratacao_revogada.json`). A data e o motivo da revogação não
-aparecem em campo próprio.
+em 11/11/2026 ([`revoked_procurement.json`](../tests/fixtures/pncp/events/revoked_procurement.json)).
+A data e o motivo da revogação não aparecem em campo próprio.
 
 ### Histórico [V]
 
@@ -373,15 +374,17 @@ O contrato é uma entidade própria (`CNPJ-2-SEQ/ANO`), ligada pela
 O exemplo `13098736000196-2-000072/2025` tem 7 termos: 2 apostilamentos e 5
 aditivos de prazo. Mesmo depois de um apostilamento com `valorAcrescido` de
 R$ 172.658,02, o contrato continua com `valorInicial` = `valorGlobal` =
-`valorAcumulado` = R$ 2.323.648,64 (`contrato_com_termos.json`). Para saber o
-valor atual, os termos precisam ser lidos.
+`valorAcumulado` = R$ 2.323.648,64
+([`contract_with_amendments.json`](../examples/sergipe/captures/contract_with_amendments.json)).
+Para saber o valor atual, os termos precisam ser lidos.
 
 ### Atas [V]
 
 A ata é ligada à contratação pelo número. Exemplo:
 `13097050000180-1-000164/2026-000001`, com vigência de 11/11/2026 a 11/11/2027.
 O campo `cancelado` fica false em todas as 16 atas do recorte. Os contratos da
-ata podem vir vazios mesmo com a ata vigente (`ata_registro_precos.json`).
+ata podem vir vazios mesmo com a ata vigente
+([`price_record.json`](../tests/fixtures/pncp/events/price_record.json)).
 
 ---
 
@@ -428,7 +431,7 @@ Respostas brutas em `tests/fixtures/pncp/limits/`.
     na API de consulta. O filtro precisa ser feito por conta própria, e o meu
     tem cerca de 80% de precisão (ver "Como o tipo de objeto foi filtrado").
 11. **Paginação estável [V].** Ler a mesma consulta duas vezes (156 registros)
-    deu o mesmo conjunto na mesma ordem, sem repetição (`paginacao.json`).
+    deu o mesmo conjunto na mesma ordem, sem repetição (`pagination.json`).
 12. **Site do manual [V].** `pncp.gov.br/manual` derruba a conexão de clientes
     sem User-Agent de navegador. Com User-Agent de navegador, abre.
 
