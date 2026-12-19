@@ -1,96 +1,96 @@
-"""Edital Aberto: consulte e verifique o histórico do PNCP."""
+"""Edital Aberto: ingira e consulte o histórico do PNCP em SQLite."""
 import argparse
+import sqlite3
 import sys
 from importlib.resources import files
 from pathlib import Path
 
+from .catalog.history import Snapshot
 from .catalog.projection import generate
-from .dossie import comparar, dossie, verificar
-from .edicoes import Edicoes
-from .pncp.identifiers import canonical_json, read_json
-from .pipeline.replay import COVERAGE_GAP, PAGE_DIGEST, batch, sergipe
+from .model.database import connect
+from .pncp.identifiers import canonical_json, read_json, require
+from .pipeline.replay import replay
+from .pipeline.run import MAX_CALLS, freeze, ingest, rebuild
 
 
 def project_catalog(source, edition, destination, **options):
-    with Edicoes(source).leitura_verificada(edition) as reader:
-        return generate(reader, destination, **options)
+    with connect(source, readonly=True) as db:
+        db.execute("BEGIN")
+        return generate(Snapshot(db, edition), destination, **options)
 
 
 def example(destination, folder=None):
-    order, initial, later, page = sergipe(folder or files("edital_aberto.examples") / "sergipe")
-    archive = Edicoes(destination / "acervo")
-    base = archive.publicar(batch("detalhes", order["referencias"], initial, gaps=[COVERAGE_GAP]))
+    folder = folder or files("edital_aberto.examples") / "sergipe"
+    destination.mkdir(parents=True, exist_ok=True)
+    database = destination / "acervo.sqlite3"
+    require(not database.exists(), "use um destino sem acervo.sqlite3 para repetir o exemplo")
+    before, after = replay(database, folder)
+    order = read_json((folder / "order.json").read_bytes())
+    page = read_json((folder / "award_page.json").read_bytes())
     notice = order["aviso_pagina"]
-    with archive.leitura_verificada(base["edicao"]) as reader:
-        dossier = dossie(notice, reader)["dossie"]
-        [document] = dossier["pendentes"]
-        citation = dict(aviso=notice, revisao_compra=dossier["revisao_compra"],
-                        revisao_documento=document["revisao_documento"], dados=page)
-    before = archive.publicar(batch("texto", order["primeira"], [dict(acao="pagina", **citation)],
-                                    previous=base["edicao"]))["edicao"]
-    after = archive.publicar(batch("detalhes", order["segunda"], later, previous=before,
-                                   previous_cursor=base["cursor"], gaps=[COVERAGE_GAP]))["edicao"]
-    approval = dict(edicao=after, paginas=[dict(citation, leitura=PAGE_DIGEST, origem="orgao")])
-    project_catalog(archive.raiz, after, destination / "site", before=before, approval=approval)
-    return dict(de=before, ate=after, site=str(destination / "site"))
+    with connect(database, readonly=True) as db:
+        snapshot = Snapshot(db)
+        de, ate = snapshot.editions[before], snapshot.editions[after]
+        [citation] = snapshot.comparison(notice)["dossie"]["paginas"]
+    approved = dict(citation, aviso=notice, origem="orgao", dados=page)
+    site = destination / "site"
+    project_catalog(database, ate, site, before=de, approval=dict(edicao=ate, paginas=[approved]))
+    return dict(de=de, ate=ate, banco=str(database), site=str(site))
 
 
-def catalog(argv=None):
-    parser = argparse.ArgumentParser(prog="edital-aberto catalogo",
-                                     description="Gere ou atualize um catálogo estático verificado.")
-    parser.add_argument("source", metavar="origem", type=Path)
-    parser.add_argument("edition", metavar="edicao", help="SHA-256 do manifesto de destino")
-    parser.add_argument("destination", metavar="destino", type=Path)
-    parser.add_argument("--de", dest="before", metavar="DE", help="SHA-256 do manifesto ancestral para comparação")
-    parser.add_argument("--aprovacao", dest="approval", metavar="APROVACAO", type=Path,
-                        help="JSON de páginas liberadas para esta edição")
-    parser.add_argument("--base", default="./")
-    args = parser.parse_args(argv)
-    project_catalog(args.source, args.edition, args.destination, base=args.base, before=args.before,
-                    approval=read_json(args.approval.read_bytes()) if args.approval else None)
-
-
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
     demo = modes.add_parser("exemplo", help="reproduzir as capturas de Sergipe sem rede")
     demo.add_argument("folder", metavar="pasta", type=Path, nargs="?", help="padrão: exemplo instalado")
     demo.add_argument("destination", metavar="destino", type=Path)
-    for name, help_text in (
-        ("comparar", "comparar um aviso entre duas edições"),
-        ("dossie", "consultar o histórico de um aviso até uma edição"),
-        ("verificar", "conferir um dossiê ou uma comparação com o acervo"),
-    ):
-        command = modes.add_parser(name, help=help_text)
-        command.add_argument("archive", metavar="acervo", type=Path)
-        if name == "verificar":
-            command.add_argument("comparison", metavar="comparacao", type=Path)
-        else:
-            command.add_argument("notice", metavar="aviso", help="número de controle completo da compra")
-            if name == "comparar":
-                command.add_argument("before", metavar="de", help="SHA-256 do manifesto ancestral")
-            command.add_argument("after", metavar="ate", help="SHA-256 do manifesto de destino")
-    from .edicoes.comandos import main as editions
-    commands = {}
-    for name, command, help_text in (
-        ("edicoes", editions, "aplicar lotes, verificar e restaurar edições"),
-        ("catalogo", catalog, "gerar ou atualizar o catálogo estático"),
-    ):
-        commands[name] = command
-        modes.add_parser(name, add_help=False, help=help_text)
+    live = modes.add_parser("ingerir", help="consultar a API pública e guardar as respostas em SQLite")
+    live.add_argument("source", metavar="banco", type=Path)
+    live.add_argument("controls", metavar="controle", nargs="+")
+    live.add_argument("--limite", type=int, default=MAX_CALLS, help="teto de chamadas incluindo novas tentativas")
+    capture = modes.add_parser("congelar", help="gravar um fluxo JSONL de capturas brutas na saída padrão")
+    capture.add_argument("source", metavar="banco", type=Path)
+    recreate = modes.add_parser("reconstruir", help="materializar um novo banco a partir das capturas brutas")
+    recreate.add_argument("source", metavar="origem", type=Path)
+    recreate.add_argument("destination", metavar="destino", type=Path)
+    recreate.add_argument("--capturas", action="store_true", help="ler a origem como JSONL de capturas")
+    catalog = modes.add_parser("catalogo", help="gerar o catálogo estático a partir do SQLite")
+    catalog.add_argument("source", metavar="banco", type=Path)
+    catalog.add_argument("destination", metavar="destino", type=Path)
+    catalog.add_argument("--ate", help="edição de destino; por padrão, a mais recente")
+    catalog.add_argument("--de", help="edição de partida para a comparação")
+    catalog.add_argument("--aprovacao", type=Path, help="JSON de páginas liberadas para esta edição")
+    catalog.add_argument("--base", default="./")
+    compare = modes.add_parser("comparar", help="comparar o histórico de um aviso em SQLite")
+    compare.add_argument("source", metavar="banco", type=Path)
+    compare.add_argument("control", metavar="controle")
+    compare.add_argument("before", metavar="de")
+    compare.add_argument("after", metavar="ate")
+    args = parser.parse_args(argv)
     try:
-        if len(sys.argv) > 1 and sys.argv[1] in commands:
-            return commands[sys.argv[1]](sys.argv[2:])
-        args = parser.parse_args()
         if args.mode == "exemplo":
             output = example(args.destination, args.folder)
-        elif args.mode == "verificar":
-            data = read_json(args.comparison.read_bytes())
-            verificar(data, Edicoes(args.archive))
-            output = dict(verificada=True, aviso=data["dossie"]["aviso"], **data["contexto"])
+        elif args.mode == "ingerir":
+            output = ingest(args.source, args.controls, budget=args.limite)
+        elif args.mode == "congelar":
+            freeze(args.source, sys.stdout)
+            return 0
+        elif args.mode == "reconstruir":
+            rebuild(args.source, args.destination, fixture=args.capturas)
+            output = dict(banco=str(args.destination))
+        elif args.mode == "catalogo":
+            output = project_catalog(args.source, args.ate, args.destination, before=args.de, base=args.base,
+                approval=read_json(args.aprovacao.read_bytes()) if args.aprovacao else None)
         else:
-            with Edicoes(args.archive).leitura_verificada(args.after) as reader:
-                output = comparar(args.notice, args.before, reader) if args.mode == "comparar" else dossie(args.notice, reader)
-    except (ValueError, OSError, KeyError, TypeError) as error:
-        parser.exit(1, f"Não foi possível confirmar: {error}\n")
+            with connect(args.source, readonly=True) as db:
+                output = Snapshot(db, args.after).comparison(args.control, args.before)
+    except (ValueError, OSError, KeyError, TypeError, sqlite3.Error) as error:
+        parser.exit(1, f"Não foi possível concluir: {error}\n")
     print(canonical_json(output))
+    if args.mode == "ingerir" and set(output["respostas"]) - {"ok", "empty"}:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

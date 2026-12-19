@@ -10,10 +10,10 @@ readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
 license-files = ["LICENSE", "DATA.md", "DEPENDENCIES.md"]
-dependencies = ["pyarrow>=17"]
+dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest>=8", "jsonschema>=4.18"]
+test = ["pytest>=8"]
 
 [project.scripts]
 edital-aberto = "edital_aberto.cli:main"
@@ -23,11 +23,11 @@ include-package-data = false
 package-dir = {"" = "src", "edital_aberto.examples" = "examples"}
 packages = [
   "edital_aberto", "edital_aberto.pncp", "edital_aberto.raw", "edital_aberto.model",
-  "edital_aberto.pipeline", "edital_aberto.historico", "edital_aberto.edicoes",
-  "edital_aberto.dossie", "edital_aberto.catalog", "edital_aberto.examples",
+  "edital_aberto.pipeline", "edital_aberto.catalog", "edital_aberto.examples",
 ]
 
 [tool.setuptools.package-data]
+"edital_aberto.model" = ["schema.sql", "fields.csv"]
 "edital_aberto.catalog" = ["web/index.html", "web/catalog.css", "web/app.mjs", "web/data.mjs", "web/history.mjs"]
 "edital_aberto.examples" = [
   "sergipe/order.json", "sergipe/award_page.json", "sergipe/captures/*.json", "sergipe/captures/boquim/*.json",

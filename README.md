@@ -1,10 +1,10 @@
 # Edital Aberto
 
-Confira o que mudou em uma contratação do Portal Nacional de Contratações Públicas (PNCP), de onde veio cada valor e quais dados ainda faltam. O catálogo e a linha de comando usam o mesmo dossiê. Esta versão funciona localmente. Não opera uma coleta nacional nem publica arquivos.
+Confira o que mudou em uma contratação do Portal Nacional de Contratações Públicas (PNCP), de onde veio cada valor e quais dados ainda faltam. O catálogo consulta o modelo local SQLite. Esta versão não opera uma coleta nacional nem publica arquivos.
 
 ## Primeira consulta sem rede
 
-Na raiz da distribuição, use Python 3.13 ou posterior em macOS ou Linux. A instalação pode precisar de acesso ao repositório de pacotes. O exemplo usa apenas respostas salvas e um trecho de página já identificado. Não requer conta, chaves nem uma chamada ao PNCP.
+Use Python 3.13 ou posterior em macOS ou Linux. A instalação pode precisar de rede. O exemplo usa somente respostas salvas e um trecho de página já identificado. Não requer conta, chave nem consulta ao PNCP.
 
 ```sh
 python3 -m venv .venv
@@ -14,32 +14,39 @@ edital-aberto exemplo examples/sergipe saida
 python -m http.server 8000 --bind 127.0.0.1 --directory saida/site
 ```
 
-Com a distribuição instalada, `edital-aberto exemplo saida` também funciona fora da árvore de código. O comando mostra os hashes `de` e `ate` das duas edições do replay. A data de observação indica a ordem do ensaio, não a data de captura ou de publicação no PNCP.
+Com o pacote instalado, `edital-aberto exemplo saida` também funciona fora do repositório. Use um destino novo ao repetir o exemplo. O comando grava `saida/acervo.sqlite3` e informa `de` e `ate`, os hashes que identificam os cortes de observação do catálogo. As datas de observação indicam a ordem do ensaio, não a data de publicação no PNCP.
 
 1. Abra <http://127.0.0.1:8000>. Escolha `SE` e `09/2026`. Busque `Boquim` e abra o histórico de `11270608000152-1-000007/2026`.
-2. Em **O que mudou**, confira os contratos 13 e 14. A compra não mudou. Use **Ver fonte** para conferir o registro e a revisão. Compare o total homologado de R$ 135,10 com R$ 110,00 nos três resultados disponíveis. **O que falta** explica por que não se pode atribuir o saldo ao item 8026034.
-3. Baixe a comparação JSON. Limpe os filtros e procure `4/2026`. Há quatro avisos, incluindo a compra de Boquim com número 04. Filtre pelo município `Pinhão` para ver apenas um. Use o ID completo para identificar uma compra.
-4. Limpe o município e busque `8/2026` para ler a página 1 do documento 26 de Aracaju. Procure `Cumbe` para conferir retificações sem valores. Para Pedrinhas, escolha `UF não informada`, `11/2026` e o ID `13098736000196-1-000136/2025`. A amostra só traz o ID e a data de publicação da compra. O contrato identifica o município. Os sete termos produzem um cálculo, não uma atualização do valor publicado.
+2. Em **O que mudou**, confira os contratos 13 e 14. **Ver fonte** mostra o registro, a revisão, a captura e o caminho JSON. Compare R$ 135,10 informados com R$ 110,00 nos três resultados disponíveis. **O que falta** explica por que não se pode atribuir a diferença ao item 8026034.
+3. Baixe a comparação JSON. Busque `4/2026` para ver quatro avisos. Use `Pinhão` no filtro de município para ver só um. Use o controle completo para identificar uma compra.
+4. Limpe o filtro de município. Busque `8/2026` para abrir a página 1 do documento 26 de Aracaju. Procure `Cumbe` para conferir retificações sem valores. Para Pedrinhas, escolha `UF não informada`, `11/2026` e `13098736000196-1-000136/2025`. A amostra só traz a referência da compra, o contrato e sete termos. O cálculo não altera o valor publicado.
 
-Encerre o servidor com `Ctrl+C`. Um link para a fonte oficial leva ao PNCP e requer rede. Para repetir a comparação sem abrir a fonte, copie os dois hashes indicados pelo exemplo para `DE` e `ATE`:
+Encerre o servidor com `Ctrl+C`. Os links oficiais levam ao PNCP e exigem rede. Copie os hashes do exemplo para `DE` e `ATE` para repetir a comparação local:
 
 ```sh
-aviso='11270608000152-1-000007/2026'
-edital-aberto dossie saida/acervo "$aviso" "$ATE" > dossie.json
-edital-aberto comparar saida/acervo "$aviso" "$DE" "$ATE" > comparacao.json
-edital-aberto edicoes saida/acervo exportar copia --edicao "$ATE"
-edital-aberto edicoes copia restaurar restaurada
-edital-aberto verificar restaurada comparacao.json
-edital-aberto verificar restaurada dossie.json
+edital-aberto comparar saida/acervo.sqlite3 '11270608000152-1-000007/2026' "$DE" "$ATE"
+edital-aberto reconstruir saida/acervo.sqlite3 outra.sqlite3
 ```
 
-Use o arquivo baixado no lugar de `comparacao.json` para conferir a saída do navegador. O verificador refaz a comparação ou o dossiê completo a partir do Parquet e recusa alterações. O SHA-256 detecta mudanças nos bytes. Não autentica a fonte nem assegura que todas as mudanças foram observadas.
+A reconstrução lê os lotes, as capturas e seus hashes. Ela não lê as tabelas derivadas nem chama o PNCP. A exportação Parquet e o verificador antigo não fazem parte desta versão.
 
-A cópia contém `datapackage.json` para ler as partes Parquet, `dataset.jsonld` para identificar a edição e dois esquemas JSON. O catálogo inclui a mesma descrição no HTML, sem baixar o histórico. Veja [como usar os metadados](docs/data-model.md#descritores-de-uma-edição).
+## Consultar uma contratação na API pública
+
+`ingerir` faz consultas reais. Informe um ou mais controles completos. O limite padrão é 499 tentativas por comando, com espera entre chamadas e sem baixar o conteúdo dos documentos. Uma resposta indisponível não apaga registros anteriores. O comando informa o número de tentativas e as classes de resposta. Um erro, uma resposta inválida ou uma consulta não feita volta com código diferente de zero, sem apagar as capturas salvas.
+
+```sh
+edital-aberto ingerir consulta.sqlite3 '11270608000152-1-000007/2026' --limite 120
+edital-aberto congelar consulta.sqlite3 > capturas.jsonl
+edital-aberto reconstruir capturas.jsonl restaurada.sqlite3 --capturas
+sqlite3 -header consulta.sqlite3 < docs/stage-one.sql
+edital-aberto catalogo consulta.sqlite3 site-consulta
+```
+
+Veja o [esquema e o dicionário](docs/data-model.md) para interpretar valores e lacunas antes de comparar as consultas.
 
 ## Contribuir
 
-Na raiz, com o ambiente ativo e Node.js 22 ou posterior:
+Com o ambiente ativo e Node.js 22 ou posterior:
 
 ```sh
 python -m pip install -e '.[test]'
@@ -50,6 +57,6 @@ CATALOG_REPLAY="$raiz/replay" node --test tests/catalog.test.mjs
 rm -rf "$raiz"
 ```
 
-- [Visão](VISION.md) e [arquitetura e contrato do dossiê](docs/architecture.md)
-- [Histórico e recuperação](docs/history.md) e [catálogo estático](docs/catalog.md)
+- [Visão](VISION.md) e [arquitetura do pacote](docs/architecture.md)
+- [Histórico observado](docs/history.md) e [catálogo estático](docs/catalog.md)
 - [Licença MIT do código](LICENSE), [dependências](DEPENDENCIES.md) e [termos e origem dos dados](DATA.md)

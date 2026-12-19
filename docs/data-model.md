@@ -1,23 +1,32 @@
-# Modelo de dados e metadados
+# Modelo SQLite e dicionário de campos
 
-1. **Identidade.** Cada registro usa a chave do próprio PNCP sob o seu dono: tipo, dono e chave de origem. A compra é a raiz, pelo número de controle completo. A ata acrescenta seu sequencial ao número da compra; o contrato tem número próprio com o marcador 2 e se liga pelo `numeroControlePncpCompra`. Item, resultado, termo e documento usam o sequencial no dono; o evento do histórico usa o hash do conteúdo. O CNPJ tem 14 caracteres, e os 12 primeiros podem ser letras. Número de exibição, rótulo e nome de arquivo nunca são chaves.
+## Tabelas e chaves
 
-2. **Fato e tempo.** O registro do PNCP é guardado como veio, endereçado por SHA-256. Cada mudança é uma linha do histórico com dois relógios: o instante do PNCP e o instante da observação. Revisão é o conteúdo novo de um registro; edição é o retrato imutável do acervo inteiro, ligado à anterior pelo hash.
+O banco usa tabelas `STRICT` e ativa chaves estrangeiras em cada conexão do pacote. Consultas externas que escrevem no banco devem ativar `PRAGMA foreign_keys = ON`. O fluxo normal grava respostas por meio da CLI, não por escritas SQL manuais.
 
-3. **Dedução é vista.** O que o PNCP não declara, como elegibilidade, totais, tema e comparação, deriva de uma edição fixada. Leva regra e entradas, pode ser refeito e nunca vira fato de origem nem fronteira de arquivo.
+| Tabela | Uma linha representa |
+| --- | --- |
+| `endpoint` | O contrato de uma rota HTTP: base, caminho, parâmetros, paginação, formato e significado de resposta vazia. A mesma declaração alimenta o cliente. |
+| `observation_batch`, `raw_response` | Um lote de observação, e cada tentativa, amostra salva ou chamada não feita. A captura inclui URL, parâmetros, status, data de observação, SHA-256 e bytes. |
+| `procurement_identity`, `entity`, `entity_link` | Um controle PNCP mesmo quando falta o detalhe, a identidade estável de um registro e seus vínculos, com chaves estrangeiras. A chave de origem é local ao dono e ao controle. |
+| `revision`, `record_observation` | Uma versão de conteúdo por identidade e representação, e cada posição de captura que dá evidência a ela. Uma observação idêntica não cria outra versão; uma reversão após uma mudança cria. |
+| `organization`, `unit`, `procurement`, `item`, `item_result`, `price_record`, `contract`, `contract_amendment`, `document`, `event`, `domain_code` | Uma revisão tipada de cada registro do PNCP. Cada revisão aponta para os bytes e o ponteiro JSON que a originaram. |
+| `page_excerpt` | Uma leitura já salva no exemplo. A ingestão não abre anexos para preencher esta tabela. |
+| `response_state`, `observed_path`, `field_dictionary` | O estado de cada consulta, os caminhos e tipos presentes no conteúdo e o dicionário distribuído no pacote. |
 
-4. **Partição.** Um arquivo só se divide por valor que sai de um campo do PNCP, é único por aviso e não muda quando os dados crescem ou as regras mudam. Hoje são a UF de `unidadeOrgao.ufSigla` e o mês de `dataPublicacaoPncp`. A divisão por tamanho é paginação, não partição.
+Use `current_*` para a última revisão de cada identidade. Detalhe prevalece sobre referência ou resumo vinculado, sem apagar as outras representações. Consulte `revision` para ver as versões e `record_observation` para ver as repetições. Por exemplo, documentos com sequencial 1 pertencem a vários registros: junte `current_document.parent_id` com a entidade do contrato ou da ata, não só o número do documento.
 
-5. **Metadados.** Descreva quatro níveis: o acervo, a edição, os arquivos e tabelas, e a citação de cada registro. Cada formato tem versão própria.
+## Campos e proveniência
 
-## Descritores de uma edição
+O [dicionário de campos](../src/edital_aberto/model/fields.csv) informa tabela ou origem, caminho, tipos JSON, coluna e tipo SQLite, unidade, domínio, nulabilidade e significado. `*` representa uma posição de lista no dicionário. Na captura de uma linha, o ponteiro JSON usa o índice real. Campo sem coluna fica pendente: a leitura original continua no JSON bruto. Caminhos que aparecem em uma captura futura sem entrada ainda exigem classificação, não descarte.
 
-Depois do [exemplo de Sergipe](../README.md), use `edital-aberto edicoes saida/acervo exportar copia --edicao "$ATE"` com uma pasta nova. Para consultar a edição anterior, troque `ATE` por `DE` e escolha outra pasta. Sem `--edicao`, o exportador lê o ponteiro atual uma vez. A cópia inclui apenas a cadeia até a edição escolhida. O exportador confere a cópia antes de entregar os arquivos.
+| Padrão | Representação |
+| --- | --- |
+| Coluna PNCP | Mesmo nome da fonte. Campo aninhado concatena os nomes com `_`, como `orgaoEntidade_cnpj`. |
+| Valores da comparação | `valorTotalHomologado`, `valorInicial`, `valorGlobal` e `valorAcrescido` são centavos exatos; a regra não arredonda. |
+| Demais números decimais | `TEXT` decimal para não perder precisão de valores unitários, quantidades ou percentuais. |
+| Data e booleano | Data ou instante ISO conforme publicado (sem forçar fuso para o horário de origem); booleanos em `INTEGER` como 0 ou 1. |
 
-- `datapackage.json` segue o [Data Package 2](https://datapackage.org/standard/data-package/). `id` é o SHA-256 do manifesto escolhido. `version` identifica o formato do descritor do Edital Aberto. Cada recurso representa uma parte Parquet e informa a tabela, a geração, a edição de origem, `versaoParquet`, o caminho relativo, o tamanho em bytes e `hash` com prefixo `sha256:`. O [Table Schema](https://datapackage.org/standard/table-schema/) descreve as colunas e a chave **da parte**. Leia `estado` em ordem crescente de geração: cada linha substitui ou remove o valor anterior da mesma chave. O campo `conteudos.json` é texto, não uma seleção de campos do PNCP.
-- `dataset.jsonld` descreve a edição como [Dataset](https://schema.org/Dataset) de uma série [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/). `dct:conformsTo` identifica o descritor 1. O hash da edição identifica a versão do acervo. Cada `dcat:previousVersion` aponta para o identificador da edição anterior. A primeira não tem esse campo. A exportação inclui os nós ancestrais em `@included`. A distribuição mantém os termos em `DATA.md`; a exportação conserva o nome `DADOS.md` do descritor 1. Só o nó do código indica a licença MIT.
-- `dossie-1.schema.json` descreve o [dossiê e a comparação](architecture.md#contrato-json-1). `catalogo-2.schema.json` descreve o [ponteiro e os objetos estáticos](catalog.md#contrato-dos-arquivos), inclusive a evidência do dossiê. Cada `$id` identifica o formato e sua versão. Os dois seguem JSON Schema 2020-12 e resolvem as referências internamente. Validar a estrutura não confirma hashes, vínculos ou cálculos. Para isso use `edital-aberto verificar`.
+Uma coluna SQL `NULL` não distingue campo ausente de valor JSON nulo. Em `source_json`, `json_type(source_json,'$.campo')` devolve SQL `NULL` para ausente e o texto `null` para um valor JSON nulo. Uma lista `[]` ainda tem tipo `array`. `response_state` separa sucesso, vazio confirmado, campo estrutural ausente, nulo, falha, resposta inválida e chamada não feita. O status HTTP e o motivo continuam separados. Um 404 só significa lista vazia em uma rota que declara a mensagem específica; ausência ou erro em outro contexto não implica exclusão.
 
-O catálogo grava os mesmos esquemas, os termos e a descrição da edição em sua raiz. O HTML incorpora o JSON-LD com o vínculo imediato, sem carregar todos os ancestrais nem as partes Parquet. A cobertura usa as UFs conhecidas e as datas mínima e máxima de publicação das compras, não as datas dos contratos ou do replay. Sem UF ou data válida, o descritor omite a respectiva cobertura. Uma UF desconhecida não elimina o aviso. O intervalo não garante uma coleta completa.
-
-Os descritores são vistas da edição, não entradas para a próxima coleta. `restaurar` confere o histórico e cria uma pasta de trabalho sem essas vistas. Para atualizar os descritores depois de um novo lote, exporte a nova edição e gere novamente o catálogo.
+Consulte os exemplos de SQL em [`stage-one.sql`](stage-one.sql). Eles mantêm os valores publicados separados das somas feitas sobre os registros disponíveis. O catálogo e o modelo são locais. A origem e os [termos dos dados](../DATA.md) não mudam com o formato.
