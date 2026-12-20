@@ -11,7 +11,7 @@ assert(raiz, "gere o replay com python tests/test_catalog.py e defina CATALOG_RE
 const site = pathToFileURL(join(raiz, "site-released", "/"));
 const {openCatalog, currentOfficialFile, readNotice, readComparison, filterNotices, officialNoticeUrl, readPage, readPartition, readPeriods, readPointer} =
   await import(new URL("data.mjs", site));
-const {changeDates, noticeHeading} = await import(new URL("history.mjs", site));
+const {changeDates, documentLabel, noticeHeading} = await import(new URL("history.mjs", site));
 const PINHAO = "13100680000167-1-000011/2026";
 const ARACAJU = "13118245000160-1-000029/2026";
 const TEXTO = "AVISO DE HOMOLOGAÇÃO CONCORRÊNCIA ELETRÔNICA Nº 8/2026";
@@ -33,9 +33,9 @@ async function edicao(t, liberado = "released") {
     if (nome === alvo) {
       if (modo === "ausente") return res.writeHead(404).end();
       if (modo === "limite") return res.writeHead(429, {"Retry-After": "37"}).end();
-      if (modo === "revogar") liberado = "withdrawn";
+      if (modo === "revogar") liberado = "withheld";
     }
-    for (const estado of ["released", "withdrawn"]) {
+    for (const estado of ["released", "withheld"]) {
       try {
         const bytes = await readFile(join(raiz, `site-${estado}`, nome));
         if (nome === alvo && modo === "corrompido") bytes[0] = 123 === bytes[0] ? 91 : 123;
@@ -96,7 +96,7 @@ test("arquivo faltante, alterado ou limitado não vira resultado vazio; a mesma 
   assert.deepEqual(await carregar(), linhas);
 });
 
-test("confere a edição de novo se a retirada chega durante a leitura", async t => {
+test("confere a edição de novo se a autorização muda durante a leitura", async t => {
   const {p, url, linhas, falhar} = await edicao(t);
   const detalhe = await readNotice(p, linhas.find(l => l.id === ARACAJU));
   const [registro] = detalhe.paginas;
@@ -109,9 +109,9 @@ test("confere a edição de novo se a retirada chega durante a leitura", async t
   const {resumo} = await openCatalog(novo);
   const periodosNovos = await readPeriods(novo, resumo.regioes.SE.periodos, "SE");
   const linhasNovas = await readPartition(novo, periodosNovos["2026-09"][0], "SE", "2026-09");
-  const [retirada] = (await readNotice(novo, linhasNovas.find(l => l.id === ARACAJU))).paginas;
-  assert.equal(retirada.estado, "retirada");
-  assert.equal(retirada.arquivo, undefined);
+  const [retida] = (await readNotice(novo, linhasNovas.find(l => l.id === ARACAJU))).paginas;
+  assert.equal(retida.estado, "retida");
+  assert.equal(retida.arquivo, undefined);
 });
 
 test("uma referência verificada não autoriza outro aviso nem outra raiz", async t => {
@@ -127,17 +127,26 @@ test("uma referência verificada não autoriza outro aviso nem outra raiz", asyn
   await assert.rejects(() => readNotice(novo, linha), {kind: "invalido"});
 });
 
+test("o rótulo do documento separa o contrato e o termo sem alterar o ano do controle", async () => {
+  const fixture = new URL("../examples/sergipe/captures/contract_with_amendments.json", import.meta.url);
+  const saved = JSON.parse(await readFile(fixture, "utf8"));
+  const term = saved.termos[0].sequencialTermoContrato;
+  const document = saved.arquivos_do_primeiro_termo[0].sequencialDocumento;
+  const owner = `contrato:${saved.contrato.numeroControlePNCP}/termo:${term}`;
+  assert.equal(documentLabel(document, owner), "Documento 1 · contrato 13098736000196-2-000072/2025 · termo 1");
+});
+
 test("o cabeçalho e a mudança mostram a observação em Brasília sem deslocar a publicação do PNCP", async t => {
-  const {p, linhas} = await edicao(t, "withdrawn");
+  const {p, linhas} = await edicao(t, "withheld");
   const detalhe = await readNotice(p, linhas.find(l => l.id === ARACAJU));
   const {dossie} = await readComparison(p, detalhe);
-  const retirada = dossie.registros.find(r => r.acao === "retirada");
+  const evento = dossie.registros.find(r => r.tipo === "evento");
   const boquim = await readNotice(p, linhas.find(l => l.municipio === "Boquim"));
   const contrato = (await readComparison(p, boquim)).dossie.registros.find(r => r.tipo === "contrato");
-  const hora = "18/12/2026, 12:00 (Brasília)";
-  assert.deepEqual([noticeHeading(detalhe), changeDates(retirada), changeDates(contrato)], [
+  const hora = "18/12/2026, 09:02 (Brasília)";
+  assert.deepEqual([noticeHeading(detalhe), changeDates(evento), changeDates(contrato)], [
     `Edição ${p.manifesto.sha256.slice(0, 12)} · Última observação: ${hora}`,
-    `Data da fonte não informada · Observação: ${hora}`,
+    `PNCP: 17/09/2026, 10:55 · Observação: ${hora}`,
     "Publicação: 10/12/2026, 08:41 · Observação: 18/12/2026, 09:02 (Brasília)",
   ]);
 });

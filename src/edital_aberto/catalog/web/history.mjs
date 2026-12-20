@@ -47,6 +47,11 @@ export function changeDates(r) {
   return `${origin} · Observação: ${observationTime(r.observado_em)}`;
 }
 
+export function documentLabel(number, owner) {
+  const scope = owner?.replace(/\/(?=[a-z]+:)/g, " · ").replaceAll(":", " ");
+  return `Documento ${number}${scope ? ` · ${scope}` : ""}`;
+}
+
 function name(r) {
   const [kind, owner, number] = r.chave;
   const data = r.dados;
@@ -57,7 +62,7 @@ function name(r) {
   if (kind === "contrato") return `Contrato ${data?.sequencialContrato ?? number}`;
   if (kind === "evento") return `${data?.tipoLogManutencaoNome} · ${data?.categoriaLogManutencaoNome}`;
   if (kind === "termo") return `Termo ${number} · ${data?.numeroTermoContrato ?? "sem rótulo"}`;
-  if (kind === "documento") return `Documento ${number} · ${owner.replace(":", " ")}`;
+  if (kind === "documento") return documentLabel(number, owner);
   if (kind === "resultado") return `Resultado ${number} · ${owner}`;
   return `${kind === "ata" ? "Ata" : "Item"} ${number}`;
 }
@@ -89,6 +94,11 @@ function sourceDetails(r, fields = []) {
   row("Edição", r.edicao);
   row("Revisão", r.revisao);
   if (r.sha256) row("SHA-256 do registro", r.sha256);
+  if (r.resposta) {
+    row("Captura", `${r.resposta.id} · ${r.resposta.origem === "saved" ? "amostra salva" : "resposta HTTP"}`);
+    row("Caminho JSON", r.resposta.caminho || "(raiz)");
+    row("SHA-256 da captura", r.resposta.sha256);
+  }
   panel.append(dl);
   if (r.dados) {
     const whole = create("details");

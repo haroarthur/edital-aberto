@@ -1,22 +1,38 @@
+import http.client
+import ssl
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
-CONSULTATION = "https://pncp.gov.br/api/consulta"
-PNCP = "https://pncp.gov.br/api/pncp"
+from .endpoints import CONSULTATION, INTERVALS, PNCP
 
-# The consultation API returned 429 above roughly 15 requests per minute;
-# /api/pncp sustained one request per second in the same measurements.
-INTERVALS = {CONSULTATION: 4.5, PNCP: 1.0}
 _last = {}
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_NO_REDIRECT = urllib.request.build_opener(NoRedirect())
 
 
 def request_url(url, params):
     return url + ("?" + urllib.parse.urlencode(params) if params else "")
 
 
-def fetch(url, params=None, method="GET", max_retries=8):
+def error_chain(error):
+    seen = set()
+    while error is not None and error not in seen:
+        seen.add(error)
+        yield error
+        reason = error.reason if isinstance(error, urllib.error.URLError) else None
+        error = (error.__cause__ or (reason if isinstance(reason, BaseException) else None)
+                 or (None if error.__suppress_context__ else error.__context__))
+
+
+def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None, on_attempt=None):
     url = request_url(url, params)
     wait = 5.0
     for attempt in range(max_retries):
@@ -24,16 +40,35 @@ def fetch(url, params=None, method="GET", max_retries=8):
         delay = INTERVALS[base] - (time.monotonic() - _last.get(base, 0.0))
         if delay > 0:
             time.sleep(delay)
+        if before_attempt:
+            before_attempt()
         _last[base] = time.monotonic()
         req = urllib.request.Request(url, method=method, headers={"Accept": "*/*", "User-Agent": "edital-aberto/0.1"})
+        transport_error = None
+        certificate_error = None
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                status, headers, body = r.status, dict(r.headers), r.read()
-        except urllib.error.HTTPError as e:
-            status, headers, body = e.code, dict(e.headers or {}), e.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-            status, headers, body = -1, {}, str(e).encode()
-        if status == 429 or status >= 500 or status == -1:
+            try:
+                response = _NO_REDIRECT.open(req, timeout=120)
+            except urllib.error.HTTPError as error:
+                response = error
+            with response:
+                status, headers, body = response.status, dict(response.headers or {}), response.read()
+        except (OSError, http.client.HTTPException) as error:
+            status, headers = -1, {}
+            body = error.partial if isinstance(error, http.client.IncompleteRead) else b""
+            transport_error = []
+            for cause in error_chain(error):
+                detail = {"type": type(cause).__name__, "message": str(cause)}
+                if (number := getattr(cause, "errno", None)) is not None:
+                    detail["errno"] = number
+                transport_error.append(detail)
+                if isinstance(cause, ssl.SSLCertVerificationError):
+                    certificate_error = cause
+        if on_attempt:
+            on_attempt(url, status, headers, body, transport_error)
+        if certificate_error is not None:
+            raise certificate_error
+        if attempt + 1 < max_retries and (status == 429 or status >= 500 or status == -1):
             retry_after = {k.lower(): v for k, v in headers.items()}.get("retry-after", "")
             time.sleep(float(retry_after) if retry_after.isdigit() else wait)
             wait = min(wait * 2, 120)
