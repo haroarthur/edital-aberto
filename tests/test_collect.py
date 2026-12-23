@@ -285,28 +285,31 @@ def test_an_open_tender_pushed_onto_a_page_already_read_is_not_missing(tmp_path,
     assert (tuple(asked(moved, "historico")) in pncp.details()) == first
 
 
-@pytest.mark.parametrize("first", [False, True])
-def test_the_open_list_ends_while_tenders_keep_entering(tmp_path, captures, first):
+@pytest.mark.parametrize("first, withheld", [(False, 0), (True, 0), (True, 1)])
+def test_the_open_list_ends_while_tenders_keep_entering(tmp_path, captures, first, withheld):
     """A simulated national day: in working hours a tender always enters during a reading, and the first list never ended."""
-    rows, pncp = open_rows(captures), Pncp(captures)
-    gone, rows = rows[0], rows[1:]
+    pncp, rows = Pncp(captures), sorted(open_rows(captures), key=lambda row: row["dataEncerramentoProposta"], reverse=True)
+    # The last of these closes at 08:30, between the two readings.
+    gone, late, rows = rows[0], rows[1:-60], rows[-60:]
     if not first:
         at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
-        tables(tmp_path, *told([gone] + rows[:60]))
-    midnight = datetime(2026, 12, 23)
-    for n, row in enumerate(rows[60:]):
-        opens = (midnight + timedelta(hours=8, minutes=12 + 10 * n)).isoformat()
-        rows[60 + n] = row | dict(dataPublicacaoPncp=opens, dataAberturaProposta=opens)
+        tables(tmp_path, *told([gone] + rows))
+    for n, row in enumerate(late):
+        # Some enter when they are published, and others, published before, when they open.
+        entered = "dataAberturaProposta" if n % 2 else "dataPublicacaoPncp"
+        rows.append(row | {entered: (datetime(2026, 12, 23, 8, 12) + timedelta(minutes=10 * n)).isoformat()})
     pncp.now = NOW + timedelta(hours=5)
 
     def shown(page):
         pncp.now += timedelta(minutes=10)
-        clock = (pncp.now - timedelta(hours=3)).replace(tzinfo=None).isoformat()
-        return [row for row in rows if row["dataAberturaProposta"] <= clock < row["dataEncerramentoProposta"]]
+        clock = pncp.now.astimezone(collection.BRAZIL).replace(tzinfo=None).isoformat()
+        # What PNCP withholds is in the total, and another row comes in its place.
+        return [rows[n - withheld] if n == 30 else row for n, row in enumerate(rows)
+                if max(row["dataPublicacaoPncp"], row["dataAberturaProposta"]) <= clock < row["dataEncerramentoProposta"]]
 
     pncp.show(OPEN_LIST, shown)
     result = run(tmp_path, pncp)["comparisons"]["open"]
-    assert (result["traversed"], result["verified"], result["missing"]) == (True, True, 0 if first else 1)
+    assert (result["verified"], result["difference"], result["missing"]) == (not withheld, -withheld, 0 if first else 1)
     # Two whole readings, each after the first page that tells how many there are.
     assert [query["pagina"] for path, query in pncp.calls if path == OPEN_LIST] == ["1", "2", "1"] * 2
 
