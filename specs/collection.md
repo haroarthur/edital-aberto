@@ -112,3 +112,9 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 - Interrompida em qualquer ponto, a coleta retoma sem perder registro (teste com respostas gravadas).
 - Uma leitura que falha ou vem pela metade não altera o que já estava guardado nem vira exclusão.
 - Apagados as tabelas e o estado, o registro sozinho traz as mesmas respostas.
+
+## Limites da implementação
+
+- Enquanto as tabelas derivadas não ficam disponíveis, a coleta mantém no estado um resumo das linhas comparadas. Sem o estado, recompõe o resumo lendo Parquet. Não grava uma tabela própria.
+- A comparação mensal de atas permanece sem cobertura. Cancelamento, erro e falta em uma lista não provam exclusão.
+- `collect` usa uma conexão por vez. Os números de ritmo sustentado e de uso em produção continuam sem medida.

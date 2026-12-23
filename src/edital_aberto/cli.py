@@ -1,7 +1,11 @@
 """Edital Aberto: ferramentas de linha de comando."""
 import argparse
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from .collect import collect
+from .collection_record import join_day
+from .collection_source import BRAZIL
 from .pncp.identifiers import canonical_json
 
 
@@ -44,14 +48,35 @@ def main(argv=None):
     source.add_argument("--offline-files", type=Path, help="ler cópias locais, sem rede")
     docs.add_argument("--reread", action="store_true", help="acrescentar uma leitura dos arquivos fracos")
     docs.add_argument("--seconds", type=int, help="tempo para iniciar leituras, em segundos")
+    collection = modes.add_parser("collect", help="coletar listas fechadas e alterações do PNCP")
+    collection.add_argument("directory", type=Path, metavar="pasta")
+    collection.add_argument("--since", type=date.fromisoformat, required=True, help="primeiro dia do acervo (AAAA-MM-DD)")
+    collection.add_argument("--day", type=date.fromisoformat, help="último dia fechado a coletar (padrão: ontem em Brasília)")
+    collection.add_argument("--seconds", type=int, required=True, help="tempo disponível, em segundos")
+    join = modes.add_parser("join-day", help="juntar as respostas de um dia fechado em Parquet")
+    join.add_argument("directory", type=Path, metavar="pasta")
+    join.add_argument("day", type=date.fromisoformat, metavar="dia")
     args = parser.parse_args(argv)
     try:
-        output = documents(args)
+        if args.mode == "collect":
+            day = args.day or datetime.now(BRAZIL).date() - timedelta(days=1)
+            output = collect(args.directory, day, args.since, args.seconds)
+        elif args.mode == "join-day":
+            if args.day >= datetime.now(BRAZIL).date():
+                raise ValueError("só é possível juntar um dia fechado")
+            output = {"arquivo": str(join_day(args.directory, args.day))}
+        else:
+            output = documents(args)
     except KeyboardInterrupt:
         parser.exit(130, "Consulta interrompida.\n")
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f"Não foi possível concluir: {error}\n")
     print(canonical_json(output))
+    if args.mode == "collect":
+        if output["certificate"]:
+            return 1
+        if output["stop"] == "keyboard_interrupt":
+            return 130
     return 0
 
 
