@@ -13,7 +13,8 @@ license-files = ["LICENSE", "DATA.md", "DEPENDENCIES.md"]
 dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+documents = ["pypdfium2>=5.16,<6", "Pillow>=11", "pyarrow>=20", "libarchive-c>=5.3", "defusedxml>=0.7", "openpyxl>=3.1", "xlrd>=2"]
+test = ["pytest>=8", "edital-aberto[documents]"]
 
 [project.scripts]
 edital-aberto = "edital_aberto.cli:main"
@@ -23,7 +24,7 @@ include-package-data = false
 package-dir = {"" = "src", "edital_aberto.examples" = "examples"}
 packages = [
   "edital_aberto", "edital_aberto.pncp", "edital_aberto.raw", "edital_aberto.model",
-  "edital_aberto.pipeline", "edital_aberto.catalog", "edital_aberto.examples",
+  "edital_aberto.documents", "edital_aberto.pipeline", "edital_aberto.catalog", "edital_aberto.examples",
 ]
 
 [tool.setuptools.package-data]

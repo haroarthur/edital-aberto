@@ -14,3 +14,15 @@ O Edital Aberto não distribui cópias das dependências. O arquivo `pyproject.t
 | [Pygments](https://pypi.org/project/Pygments/) | Dependência de versões recentes do pytest | BSD-2-Clause |
 
 O cliente `edital_aberto.pncp.client` usa a biblioteca padrão do Python. A licença MIT deste projeto não substitui as licenças do Python ou de seus pacotes.
+
+O extra `documents` acrescenta leitores instalados separadamente:
+
+| Pacote | Uso | Licença da distribuição |
+| --- | --- | --- |
+| [pypdfium2](https://pypi.org/project/pypdfium2/) | Texto e imagem das páginas PDF | Apache-2.0 ou BSD-3-Clause; PDFium e componentes com avisos próprios |
+| [Pillow](https://pypi.org/project/pillow/) | Imagem enviada ao OCR | HPND |
+| [Apache Arrow](https://pypi.org/project/pyarrow/) | Ler respostas em Parquet | Apache-2.0 |
+| [libarchive-c](https://pypi.org/project/libarchive-c/) e [libarchive](https://www.libarchive.org/) | Abrir compactados | CC0-1.0 e BSD-2-Clause |
+| [defusedxml](https://pypi.org/project/defusedxml/) | Ler XML dos documentos de escritório | PSF-2.0 |
+| [openpyxl](https://pypi.org/project/openpyxl/) e [xlrd](https://pypi.org/project/xlrd/) | Ler XLSX e XLS | MIT e BSD-3-Clause |
+| [Tesseract](https://github.com/tesseract-ocr/tesseract) e [dados de idioma](https://github.com/tesseract-ocr/tessdata_fast) | OCR de páginas sem texto | Apache-2.0 |

@@ -60,6 +60,6 @@ rm -rf "$raiz"
 ```
 
 - [Visão](VISION.md) e [arquitetura do pacote](docs/architecture.md)
-- Especificações do que ainda será construído: [produto](specs/product.md), [arquitetura](specs/architecture.md) e [coleta e registro](specs/collection.md)
+- Especificações do que ainda será construído: [produto](specs/product.md), [arquitetura](specs/architecture.md) e [coleta e registro](specs/collection.md) e [documentos](specs/documents.md)
 - [Histórico observado](docs/history.md) e [catálogo estático](docs/catalog.md)
 - [Licença MIT do código](LICENSE), [dependências](DEPENDENCIES.md) e [termos e origem dos dados](DATA.md)
