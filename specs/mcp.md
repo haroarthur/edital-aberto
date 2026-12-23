@@ -4,7 +4,7 @@ Atende à busca e à consulta estruturada de [produto.md](product.md#capacidades
 
 ## Tabelas
 
-`tables destino --day responses/AAAA/MM/DD.parquet` lê só a resposta do dia. Usa o número de controle da compra no corpo, o endereço da rota ou o vínculo conhecido do contrato. O registro continua com as cinco colunas de [collection.md](collection.md#registro). `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem. Os oito tipos de registro, e as lacunas, saem em arquivos Parquet separados por dia. Cada linha mantém o conteúdo e a origem PNCP. O banco de trabalho é derivado e não é publicado.
+`tables destino --day responses/AAAA/MM/DD.parquet` lê só a resposta do dia. Usa o número de controle da compra no corpo, o endereço da rota ou o vínculo conhecido do contrato. O registro continua com as cinco colunas de [collection.md](collection.md#registro). `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem. Os oito tipos de registro, e as lacunas, saem em arquivos Parquet separados por dia. Só entram compras com janela de proposta válida a partir do primeiro dia do registro; uma compra já observada continua no acervo. Cada linha mantém o conteúdo e a origem PNCP. O banco de trabalho é derivado e não é publicado.
 
 `public/` contém um arquivo de abertas por UF, mudanças por dia e UF e um arquivo por contratação, endereçado pelo controle. Uma repetição atualiza a verificação sem aparecer como retificação quando o conteúdo permanece igual. Uma falha não substitui o último conteúdo observado. O primeiro valor observado não prova qual era o anterior.
 

@@ -71,7 +71,8 @@ def apply_day(db, root, path):
             # The day is immutable. Re-emit the same day after a partial publication.
             db.execute('INSERT INTO daily_rows SELECT kind,purchase,entity,url,seen_at,data,previous FROM daily WHERE day = ?', [day])
         else:
-            db.execute(files(__package__).joinpath('day.sql').read_text(encoding='utf-8'), [str(path)])
+            first = db.execute('SELECT min(day) FROM days').fetchone()[0] or day
+            db.execute(files(__package__).joinpath('day.sql').read_text(encoding='utf-8'), [str(path), first])
             db.execute(f"""INSERT INTO daily_rows
                 SELECT i.*, r.data AS previous FROM incoming i LEFT JOIN current_rows r
                 ON r.kind=i.kind AND r.purchase IS NOT DISTINCT FROM i.purchase AND r.entity=i.entity
@@ -80,6 +81,7 @@ def apply_day(db, root, path):
                 QUALIFY row_number() OVER (PARTITION BY i.kind, i.purchase, i.entity
                     ORDER BY i.seen_at DESC, i.url DESC, i.data DESC NULLS LAST) = 1""")
             db.execute('DROP TABLE incoming')
+            db.execute('DELETE FROM daily')
             db.execute('''INSERT INTO daily SELECT ?, * FROM daily_rows''', [day])
             db.execute('''DELETE FROM current_rows r USING daily_rows d
                 WHERE r.kind=d.kind AND r.purchase IS NOT DISTINCT FROM d.purchase AND r.entity=d.entity''')

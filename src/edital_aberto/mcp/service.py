@@ -5,6 +5,7 @@ import sqlite3
 import tempfile
 import time
 import unicodedata
+from contextlib import closing
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
@@ -25,7 +26,7 @@ def citation(control):
     return f'https://pncp.gov.br/app/editais/{cnpj}/{year}/{int(sequence)}'
 
 
-def words(value):
+def terms(value):
     folded = unicodedata.normalize('NFKD', value or '').casefold()
     return re.findall(r'\w+', ''.join(c for c in folded if not unicodedata.combining(c)))
 
@@ -57,7 +58,7 @@ def envelope(control, rows, *, answer):
 
 
 def restricted_query(rows, sql):
-    with sqlite3.connect(':memory:') as db:
+    with closing(sqlite3.connect(':memory:', autocommit=True)) as db:
         for kind in TABLES:
             db.execute(f'CREATE TABLE {kind} (purchase TEXT, entity TEXT, url TEXT, seen_at TEXT, data TEXT)')
             db.executemany(f'INSERT INTO {kind} VALUES (?, ?, ?, ?, ?)',
@@ -93,11 +94,12 @@ class Catalog:
         invalid = set(states) - UFS
         if not states or invalid:
             raise ValueError('informe siglas de estados do Brasil')
-        parsed = urlsplit(source)
-        if parsed.scheme not in ('', 'https') or parsed.query or parsed.fragment:
-            raise ValueError('use um endereço HTTPS ou uma pasta local de derivados')
-        self.source = source.rstrip('/')
-        self.remote = parsed.scheme == 'https'
+        self.remote = '://' in source
+        if self.remote:
+            parsed = urlsplit(source)
+            if parsed.scheme != 'https' or not parsed.netloc or parsed.query or parsed.fragment:
+                raise ValueError('use um endereço HTTPS sem parâmetros ou uma pasta local de derivados')
+        self.source = source.rstrip('/') if self.remote else source
         self.states = sorted(set(states))
         self.loaded = None
         self.open_rows = []
@@ -149,11 +151,11 @@ class Catalog:
         return dict(estados=self.states, escopo='abertas', lacunas=list(gaps.values()),
                     ultima_verificacao=max((r['seen_at'] for r in rows if r['kind'] == 'purchase'), default=None))
 
-    def search(self, words_: str, uf: str | None = None, municipio: str | None = None,
+    def search(self, words: str, uf: str | None = None, municipio: str | None = None,
                cnpj: str | None = None, modalidade: int | None = None, prazo_ate: str | None = None,
                valor_minimo: float | None = None, valor_maximo: float | None = None,
                beneficio: int | None = None, limit: int = 30):
-        needles = set(words(words_))
+        needles = set(terms(words))
         if not needles or not 1 <= limit <= 100 or uf is not None and uf not in self.states:
             raise ValueError('informe palavras, um estado escolhido e limite entre 1 e 100')
         deadline = date.fromisoformat(prazo_ate) if prazo_ate else None
@@ -168,7 +170,7 @@ class Catalog:
             unit = data.get('unidadeOrgao') or {}
             org = data.get('orgaoEntidade') or {}
             value = data.get('valorTotalEstimado')
-            if (uf and unit.get('ufSigla') != uf or municipio and words(municipio) != words(unit.get('municipioNome'))
+            if (uf and unit.get('ufSigla') != uf or municipio and terms(municipio) != terms(unit.get('municipioNome'))
                     or cnpj and org.get('cnpj') != cnpj or modalidade is not None and data.get('modalidadeId') != modalidade
                     or deadline and date.fromisoformat(data['dataEncerramentoProposta'][:10]) > deadline
                     or valor_minimo is not None and (value is None or value <= 0 or value < valor_minimo)
@@ -181,8 +183,8 @@ class Catalog:
             fragments = [dict(campo='objetoCompra', texto=title, origem=tender['url'])]
             fragments.extend(dict(campo='descricao', texto=item.get('descricao'), numeroItem=item.get('numeroItem'),
                                   origem=r['url']) for r in items if (item := json.loads(r['data'])))
-            found = [f for f in fragments if needles.intersection(words(f['texto']))]
-            if needles <= {word for f in found for word in words(f['texto'])}:
+            found = [f for f in fragments if needles.intersection(terms(f['texto']))]
+            if needles <= {word for f in found for word in terms(f['texto'])}:
                 hits.append(envelope(control, records + gaps, answer=dict(objetoCompra=title,
                     dataEncerramentoProposta=data.get('dataEncerramentoProposta'), valorTotalEstimado=value,
                     correspondencias=found)))

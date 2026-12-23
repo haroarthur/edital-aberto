@@ -44,7 +44,14 @@ WITH decoded AS (
     UNION ALL SELECT control, linked FROM keyed WHERE kind = 'contract' AND linked IS NOT NULL
 ), link_map AS (
     SELECT control, min(purchase) AS purchase FROM links GROUP BY control HAVING count(DISTINCT purchase) = 1
-)
+), admitted AS (
+    SELECT purchase FROM current_rows WHERE kind = 'purchase'
+    UNION SELECT control FROM keyed WHERE kind = 'purchase' AND (
+        route = 'procurement' OR try_cast(payload->>'dataEncerramentoProposta' AS TIMESTAMP) >
+            greatest(?::DATE, try_cast(payload->>'dataPublicacaoPncp' AS TIMESTAMP))
+            AND try_cast(payload->>'dataPublicacaoPncp' AS TIMESTAMP) IS NOT NULL)
+), projected AS (
+
 SELECT kind, CASE WHEN kind = 'purchase' THEN k.control ELSE coalesce(linked, l.purchase) END AS purchase,
        CASE kind
            WHEN 'purchase' THEN k.control
@@ -58,6 +65,8 @@ SELECT kind, CASE WHEN kind = 'purchase' THEN k.control ELSE coalesce(linked, l.
        END AS entity,
        url, seen_at, data
 FROM keyed k LEFT JOIN link_map l ON l.control = k.path_contract
+)
+SELECT * FROM projected WHERE purchase IN (SELECT purchase FROM admitted)
 UNION ALL
 SELECT 'gap', coalesce(path_purchase, l.purchase), url, url, seen_at,
        CASE WHEN status = 404 AND contains(path, '/contratos/contratacao/')
