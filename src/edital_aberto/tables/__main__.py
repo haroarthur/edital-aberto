@@ -27,10 +27,10 @@ def sql(name):
     return files(__package__).joinpath(name).read_text(encoding='utf-8')
 
 
-def load(db, table, columns, paths, extra):
-    """Read published files into a table, or create it empty on the first day."""
-    db.execute(f'CREATE TABLE {table} AS SELECT * EXCLUDE (filename), {extra} FROM {read_files(paths)}' if paths else
-               f'CREATE TABLE {table} ({columns})')
+def load(db, kind, name, columns, paths, extra):
+    """Name the rows of published files, or an empty table on the first day."""
+    db.execute(f'CREATE {kind} {name} AS SELECT * EXCLUDE (filename), {extra} FROM {read_files(paths)}' if paths else
+               f'CREATE TABLE {name} ({columns})')
 
 
 def write(db, root, select, path, value):
@@ -58,10 +58,11 @@ def add_day(root, archive, path, differences):
     with TemporaryDirectory(dir=root, prefix='.dia-') as scratch, duckdb.connect(f'{scratch}/day.duckdb', config=LIMITS) as db:
         db.execute("SET TimeZone = 'UTC'")
         db.execute(CURRENT_ROWS)
-        load(db, 'index_before', INDEX + ', month VARCHAR',
+        # Every month of the index is read, and only the rows of the records named today are kept.
+        load(db, 'VIEW', 'index_before', INDEX + ', month VARCHAR',
              archive.files(index_file(folder, part) for folder in before['index'] for part in PARTS),
              r"regexp_extract(filename, '([0-9-]{10})[/\\][0-9]{2}\.parquet$', 1) AS month")
-        load(db, 'open_before', ROWS + ', uf VARCHAR',
+        load(db, 'TABLE', 'open_before', ROWS + ', uf VARCHAR',
              archive.files(open_file(before['last_day'], uf) for uf in sorted(UFS) if before['last_day']),
              r"regexp_extract(filename, '([A-Z]{2})\.parquet$', 1) AS uf")
         first = before['first_day'] or db.execute("""SELECT coalesce(min(strptime(regexp_extract(url, 'dataInicial=([0-9]{8})', 1), '%Y%m%d')::DATE), ?)::VARCHAR
@@ -84,8 +85,9 @@ def add_day(root, archive, path, differences):
         folder = f'index/{day}'
         month = [f for f in before['index'] if f[:13] == folder[:13]]
         for part in PARTS:
-            write(db, root, f"""SELECT * FROM (FROM index_rows UNION ALL SELECT * EXCLUDE (month) FROM index_before
-                ANTI JOIN index_rows USING (control) WHERE month = '{month[0][6:] if month else ''}') WHERE control[13:14] = ? ORDER BY control""",
+            earlier = read_files(archive.files(index_file(f, part) for f in month))
+            write(db, root, 'SELECT * FROM (FROM index_rows WHERE control[13:14] = ?' + (
+                f' UNION ALL SELECT * EXCLUDE (filename) FROM {earlier} ANTI JOIN index_rows USING (control)' if month else '') + ') ORDER BY control',
                   index_file(folder, part), part)
         catalog = dict(build=before['build'] or uuid4().hex, first_day=first, last_day=str(day), days=[*before['days'], str(day)],
                        index=[folder, *(f for f in before['index'] if f not in month)], gaps=list_gaps(db, before['gaps']), differences=differences)
