@@ -13,7 +13,7 @@ import duckdb
 from edital_aberto.pncp.identifiers import UFS
 from edital_aberto.tables.archive import CATALOG, CURRENT_ROWS, Archive, index_file, open_file, open_folder, read_files, table_file
 
-EMPTY = dict(build=None, first_day=None, last_day=None, days=[], index=[], gaps=[])
+EMPTY = dict(build=None, first_day=None, last_day=None, days=[], index=[], gaps=[], differences=None)
 INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
     opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR,
     history_at TIMESTAMPTZ, days DATE[]"""
@@ -50,7 +50,7 @@ def list_gaps(db, before):
     return [gap for url, gap in gaps.items() if url not in answered]
 
 
-def add_day(root, archive, path):
+def add_day(root, archive, path, differences):
     day = date(int(path.parent.parent.name), int(path.parent.name), int(path.stem))
     before = archive.catalog() if archive.remote or (archive.folder / CATALOG).exists() else EMPTY
     if before['last_day'] and str(day) <= before['last_day']:
@@ -88,7 +88,7 @@ def add_day(root, archive, path):
                 ANTI JOIN index_rows USING (control) WHERE month = '{month[0][6:] if month else ''}') WHERE control[13:14] = ? ORDER BY control""",
                   index_file(folder, part), part)
         catalog = dict(build=before['build'] or uuid4().hex, first_day=first, last_day=str(day), days=[*before['days'], str(day)],
-                       index=[folder, *(f for f in before['index'] if f not in month)], gaps=list_gaps(db, before['gaps']))
+                       index=[folder, *(f for f in before['index'] if f not in month)], gaps=list_gaps(db, before['gaps']), differences=differences)
     draft = root / '.catalog.json'
     draft.write_text(json.dumps(catalog, ensure_ascii=False), encoding='utf-8')
     draft.replace(root / CATALOG)
@@ -96,10 +96,10 @@ def add_day(root, archive, path):
         shutil.rmtree(root / old, ignore_errors=True)
 
 
-def build(root, paths, published=None):
+def build(root, paths, published=None, differences=None):
     root.mkdir(parents=True, exist_ok=True)
     for path in paths:
-        add_day(root, Archive(published or root), path)
+        add_day(root, Archive(published or root), path, differences)
 
 
 def main():
@@ -109,13 +109,15 @@ def main():
     source.add_argument('--day', type=Path, help='responses/AAAA/MM/DD.parquet')
     source.add_argument('--rebuild', type=Path, help='pasta responses; destino vazio')
     parser.add_argument('--published', help='endereço ou pasta das tabelas até a véspera; sem isso, o próprio destino')
+    parser.add_argument('--report', type=Path, help='resultado da coleta desse dia, em JSON')
     args = parser.parse_args()
-    if args.rebuild and (args.published or (args.destination / CATALOG).exists()):
-        parser.error('para refazer, use um destino novo e nenhuma tabela publicada')
+    if args.rebuild and (args.published or args.report or (args.destination / CATALOG).exists()):
+        parser.error('para refazer, use um destino novo e nenhuma tabela publicada nem resultado de coleta')
     paths = [args.day] if args.day else sorted(args.rebuild.glob('*/*/*.parquet'))
     if not paths:
         parser.error('nenhum dia no registro')
-    build(args.destination, paths, args.published)
+    build(args.destination, paths, args.published,
+          json.loads(args.report.read_bytes())['gaps']['differences'] if args.report else None)
 
 
 if __name__ == '__main__':

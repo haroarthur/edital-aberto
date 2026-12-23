@@ -16,11 +16,11 @@ compared AS (
            CASE WHEN t.kind = 'gap' OR t.kind = 'event' AND t.data IS NULL THEN false
                 WHEN t.kind = 'event' THEN k.history_at IS NULL
                     OR try_cast(t.data->>'logManutencaoDataInclusao' AS TIMESTAMP) > k.history_at AT TIME ZONE 'America/Sao_Paulo'
-                WHEN t.scope <> 'part' THEN k.control IS NULL OR k.gone IS NOT NULL OR t.scope <> 'list' OR k.digest IS NULL
-                    OR md5_number_lower(t.data) <> k.digest
+                WHEN t.scope <> 'part' THEN k.gone IS NOT NULL OR t.data IS NULL OR coalesce(r.digest <> k.digest, true)
                 WHEN NOT n.known OR f.purchase IS NOT NULL THEN t.data IS DISTINCT FROM b.data AND t.entity IS NOT NULL
-                ELSE t.kind IN ('result', 'amendment') END AS changed
+                ELSE t.kind IN ('result', 'amendment', 'commitment') END AS changed
     FROM today t JOIN tenders n USING (purchase) LEFT JOIN known k ON k.control = t.owner LEFT JOIN followed f USING (purchase)
+    LEFT JOIN records r ON r.control = t.owner
     LEFT JOIN before b ON b.kind = t.kind AND b.purchase = t.purchase AND b.entity = t.entity
 )
 SELECT kind, purchase, entity, url, seen_at, data, if(changed, previous, NULL) AS previous, changed
@@ -34,12 +34,16 @@ WHERE b.kind NOT IN ('purchase', 'contract', 'price_record', 'gap')
 
 -- The newest facts of each record the day touched; what the day did not say is carried forward.
 CREATE TABLE index_rows AS
-WITH histories AS (
-    SELECT owner, max(seen_at) AS history_at FROM answers WHERE kind = 'event' AND outcome IN ('read', 'empty') GROUP BY owner
+WITH histories AS (  -- read whole: from the first page to one that is not full, and only as new as the first
+    SELECT owner, max(began) AS history_at FROM (
+        SELECT owner, coalesce(len(found), 0) < coalesce(try_cast(regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER), 2147483647) AS ends,
+               max(CASE WHEN coalesce(try_cast(regexp_extract(url, '[?&]pagina=([0-9]+)', 1) AS INTEGER), 1) = 1 THEN seen_at END)
+                   OVER (PARTITION BY owner ORDER BY seen_at) AS began
+        FROM answers WHERE kind = 'event' AND outcome IN ('read', 'empty')) WHERE ends GROUP BY owner
 ), deletions AS (  -- the record's own last event: category 1 is the tender, 2 the price record, 3 the contract; type 2 deletes
     SELECT owner, max_by((data->>'tipoLogManutencao') = '2', data->>'logManutencaoDataInclusao') AS deleted,
            max(data->>'logManutencaoDataInclusao')::TIMESTAMP AT TIME ZONE 'America/Sao_Paulo' AS at
-    FROM objects WHERE kind = 'event'
+    FROM objects WHERE kind = 'event' AND owner IN (SELECT owner FROM histories WHERE history_at IS NOT NULL)
       AND (data->>'categoriaLogManutencao') = CASE WHEN length(owner) > 28 THEN '2' WHEN owner[16] = '2' THEN '3' ELSE '1' END
     GROUP BY owner
 ), absences AS (SELECT owner, max(seen_at) AS at FROM answers WHERE outcome = 'absent' GROUP BY owner),
@@ -50,7 +54,7 @@ touched AS (
     SELECT t.*, d.at AS deleted_at, a.at AS absent_at,
            CASE WHEN d.deleted THEN 'history'
                 WHEN a.at > coalesce(r.seen_at, '-infinity') THEN if(k.gone_by = 'history', 'history', 'address')
-                WHEN r.scope = 'list' THEN NULL
+                WHEN r.digest IS NOT NULL THEN NULL
                 WHEN r.scope = 'own' AND k.digest IS NOT NULL THEN 'list'
                 WHEN r.control IS NULL THEN k.gone_by END AS reason
     FROM touched t LEFT JOIN known k USING (control) LEFT JOIN records r USING (control)

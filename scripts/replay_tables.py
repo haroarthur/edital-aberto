@@ -23,9 +23,9 @@ def prepare(captures, output):
             day = at.astimezone(ZoneInfo('America/Sao_Paulo')).date()
             body = capture['body']
             days[day].append((capture['endpoint'], capture['url'], at, capture['status'],
-                              base64.b64decode(body).decode('utf-8') if body is not None else None))
+                              base64.b64decode(body) if body is not None else None))
     with duckdb.connect() as db:
-        db.execute('CREATE TABLE responses (route VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, status INTEGER, body VARCHAR)')
+        db.execute('CREATE TABLE responses (route VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, status INTEGER, body BLOB)')
         for day, rows in sorted(days.items()):
             path = output / 'responses' / day.strftime('%Y/%m/%d.parquet')
             path.parent.mkdir(parents=True, exist_ok=True)

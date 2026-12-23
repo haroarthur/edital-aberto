@@ -11,37 +11,43 @@ CREATE TABLE routes AS FROM (VALUES
     ('procurement', 'purchase', 'own'), ('contract', 'contract', 'own'), ('price_record', 'price_record', 'own'),
     ('procurement_contracts', 'contract', 'linked'), ('price_records', 'price_record', 'linked'),
     ('items', 'item', 'part'), ('item_results', 'result', 'part'), ('contract_amendments', 'amendment', 'part'),
+    ('contract_commitments', 'commitment', 'part'),
     ('procurement_documents', 'document', 'part'), ('price_record_documents', 'document', 'part'),
     ('contract_documents', 'document', 'part'), ('amendment_documents', 'document', 'part'),
     ('procurement_history', 'event', 'part'), ('price_record_history', 'event', 'part'),
     ('contract_history', 'event', 'part')) routes(route, kind, scope);
 
+-- An answer in another shape than its address gives is a failure, never proof that the rows are gone. A list page
+-- without a body only had no news. PNCP's 404, 410 and 422 are final: the collector does not ask again.
 CREATE TABLE answers AS
 WITH decoded AS (
-    SELECT kind, scope, url, split_part(url, '?', 1) AS path, seen_at::TIMESTAMPTZ AS seen_at, status,
-           body IS NOT NULL AS has_body,
-           try_cast(CASE WHEN typeof(body) = 'BLOB' THEN try(decode(body::BLOB)) ELSE body::VARCHAR END AS JSON) AS body,
+    SELECT kind, scope, url, split_part(url, '?', 1) AS path, seen_at::TIMESTAMPTZ AS seen_at, status, body IS NULL AS bare,
+           -- In DuckDB 1.5.0, try(decode()) under a filter may give another row's text, and a decode() that replaces
+           -- bytes changes its argument, so it receives a copy.
+           try_cast(CASE WHEN encode(decode(body || ''::BLOB, 'replace')) = body THEN decode(body) END AS JSON) AS body,
            regexp_extract(url, '/orgaos/([^/]+)/(compras|contratos/contratacao|contratos)/([0-9]{4})/([0-9]+)(?:/atas/([0-9]+))?',
                           ['cnpj', 'area', 'year', 'sequence', 'record']) AS address
     FROM read_parquet(getvariable('answers_file')) JOIN routes USING (route)
+), shaped AS (
+    SELECT *, CASE scope WHEN 'part' THEN if(json_type(body) = 'ARRAY', body->'$[*]', NULL)
+                         WHEN 'own' THEN if(json_type(body) = 'OBJECT', [body], NULL)
+                         ELSE if(json_type(body->'data') = 'ARRAY', body->'$.data[*]', NULL) END AS found
+    FROM decoded
 )
-SELECT * EXCLUDE (address), CASE WHEN address.cnpj <> '' THEN
+SELECT kind, scope, url, path, seen_at, status, found, CASE WHEN address.cnpj <> '' THEN
            address.cnpj || if(address.area = 'contratos', '-2-', '-1-') || lpad(address.sequence, 6, '0') || '/' || address.year
            || if(address.record <> '', '-' || lpad(address.record, 6, '0'), '') END AS owner,
-       CASE WHEN status = 204 OR status = 404 AND scope = 'linked' AND starts_with(lower(body->>'message'), 'não há contrato') THEN 'empty'
-            WHEN status = 200 AND (body IS NOT NULL OR NOT has_body) THEN 'read'
-            WHEN status IN (404, 410) AND scope = 'own' THEN 'absent'
+       CASE WHEN status = 200 AND if(found IS NULL, bare AND scope = 'list', len(list_filter(found, lambda row: json_type(row) <> 'OBJECT')) = 0) THEN 'read'
+            WHEN status = 204 AND scope <> 'own' OR status IN (404, 410, 422) AND scope = 'part' AND kind <> 'event'
+                OR status = 404 AND scope = 'linked' AND starts_with(lower(body->>'message'), 'não há contrato') THEN 'empty'
+            WHEN status IN (404, 410, 422) AND scope = 'own' THEN 'absent'
             ELSE 'failed' END AS outcome
-FROM decoded;
+FROM shaped;
 
 CREATE TABLE objects AS
-WITH listed AS (
-    SELECT kind, scope, url, path, seen_at, owner,
-           CASE WHEN json_type(body) = 'ARRAY' THEN body->'$[*]' WHEN json_type(body->'data') = 'ARRAY' THEN body->'$.data[*]'
-                WHEN scope = 'own' THEN [body] ELSE [] END AS found
-    FROM answers WHERE outcome = 'read'
-), one AS (SELECT * EXCLUDE (found), unnest(found) AS object, generate_subscripts(found, 1) AS position FROM listed)
-SELECT * EXCLUDE (object), json(object) AS data FROM one WHERE json_type(object) = 'OBJECT';
+WITH one AS (SELECT kind, scope, url, path, seen_at, owner, unnest(found) AS object, generate_subscripts(found, 1) AS position
+             FROM answers WHERE outcome = 'read')
+SELECT * EXCLUDE (object), json(object) AS data FROM one;
 
 -- One row for each tender, contract or price record named today.
 CREATE TABLE records AS
@@ -53,7 +59,7 @@ WITH named AS (
 SELECT kind, scope, control, url, seen_at, data::VARCHAR AS data,
        CASE WHEN kind <> 'purchase' THEN coalesce(data->>'numeroControlePNCPCompra', data->>'numeroControlePncpCompra', left(owner, 28)) END AS purchase,
        data->>'$.unidadeOrgao.ufSigla' AS uf,
-       CASE WHEN scope = 'list' THEN md5_number_lower(data::VARCHAR) END AS digest,
+       arg_max(CASE WHEN scope = 'list' THEN md5_number_lower(data::VARCHAR) END, seen_at) OVER (PARTITION BY kind, control) AS digest,
        try_cast(data->>'dataPublicacaoPncp' AS TIMESTAMP) AS publication,
        try_cast(data->>'dataAberturaProposta' AS TIMESTAMP) AS opening,
        try_cast(data->>'dataEncerramentoProposta' AS TIMESTAMP) AS deadline,
@@ -87,6 +93,7 @@ SELECT kind, scope, purchase, CASE kind
            WHEN 'result' THEN (data->>'numeroItem') || '/' || (data->>'sequencialResultado')
            WHEN 'document' THEN regexp_extract(path, '/(orgaos/.*)$', 1) || '/' || (data->>'sequencialDocumento')
            WHEN 'amendment' THEN owner || '/' || (data->>'sequencialTermoContrato')
+           WHEN 'commitment' THEN owner || '/' || position  -- no recorded contract had one, so its own number is not known
            ELSE position::VARCHAR END, owner, url, seen_at, data::VARCHAR
 FROM objects JOIN owners USING (owner) WHERE scope = 'part'
 UNION ALL  -- an address that answered with nothing still replaces what it brought before; a history always leaves this row

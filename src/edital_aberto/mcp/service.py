@@ -10,7 +10,7 @@ from edital_aberto.pncp.identifiers import CONTROL_PATTERNS, UFS, control_parts
 from edital_aberto.tables.archive import CURRENT_ROWS, Archive, index_file, open_file, read_files, table_file
 
 BRASILIA = ZoneInfo('America/Sao_Paulo')
-KINDS = ('purchase', 'item', 'result', 'document', 'contract', 'price_record', 'amendment', 'event')
+KINDS = ('purchase', 'item', 'result', 'document', 'contract', 'price_record', 'amendment', 'commitment', 'event')
 SETTINGS = dict(TimeZone=BRASILIA.key, threads=4, memory_limit='1GB', temp_directory='', preserve_insertion_order=False,
                 python_enable_replacements=False, autoload_known_extensions=False, autoinstall_known_extensions=False,
                 allow_community_extensions=False)
@@ -123,9 +123,11 @@ class Reader:
     def coverage(self, states, **facts):
         """What an answer stands on. PNCP list pages that never answered may hide a tender of any state."""
         late = self.now().astimezone(BRASILIA).date() - date.fromisoformat(self.catalog['last_day'])
-        gaps = self.catalog['gaps']
+        gaps, short = self.catalog['gaps'], self.catalog['differences']
         return dict(estados='BR' if len(states) == len(UFS) else states, primeiro_dia=self.catalog['first_day'], ultimo_dia=self.catalog['last_day'],
-                    dias_de_atraso=max(late.days - 1, 0), **facts, listas_sem_resposta=dict(total=len(gaps), primeiras=gaps[:3]))
+                    dias_de_atraso=max(late.days - 1, 0), **facts, listas_sem_resposta=dict(total=len(gaps), primeiras=gaps[:3]),
+                    listas_incompletas=None if short is None else dict(total=len(short), primeiras=[
+                        dict(lista=one['list'], informados=one['total'], lidos=one['distinct']) for one in short[:3]]))
 
     def show_open(self, states):
         """Name the rows of the tenders open at this moment, one view for each kind."""

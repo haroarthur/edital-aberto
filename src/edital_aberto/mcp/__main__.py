@@ -32,7 +32,7 @@ TOOLS = {
                        '2 subcontratação de ME/EPP, 3 cota reservada para ME/EPP, 4 sem benefício, 5 não se aplica.'),
                    limit=LIMIT, offset=OFFSET), ['words']),
     'get_tender': ('Abre uma contratação do acervo, aberta ou encerrada, de qualquer estado: dados, itens, resultados, arquivos, contratos, '
-                   'atas, termos, histórico e o que mudou, de quê para quê.', dict(
+                   'atas, termos, empenhos, histórico e o que mudou, de quê para quê.', dict(
                        control=CONTROL,
                        tabela=TEXT | dict(enum=[*KINDS, 'mudanca'], description='Traz só essa tabela. Sem ela, todas, nessa ordem.'),
                        offset=OFFSET), ['control']),
@@ -43,7 +43,7 @@ TOOLS = {
                              'e estado: uma semana do país inteiro. Repita o mesmo ao continuar.'),
                          uf=STATE, limit=LIMIT, offset=OFFSET), ['since']),
     'query': ('Executa um SELECT do DuckDB sobre as licitações que ainda recebem ou vão receber propostas. Tabelas: purchase, item, result, '
-              'document, contract, price_record, amendment e gap. Colunas de todas: purchase (número de controle), entity, url, seen_at e data, '
+              'document, contract, price_record, amendment, commitment e gap. Colunas de todas: purchase (número de controle), entity, url, seen_at e data, '
               "o JSON do PNCP. Exemplo: SELECT data->>'modalidadeNome' AS modalidade, count(*) AS n FROM purchase GROUP BY ALL ORDER BY n DESC. "
               "Veja os campos com SELECT json_keys(data) FROM item LIMIT 1 e compare assim: (data->>'tipoBeneficio') = '1'. "
               f'Devolve até 100 linhas, em até {SECONDS} segundos.', dict(sql=TEXT), ['sql']),
