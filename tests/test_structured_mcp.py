@@ -423,15 +423,28 @@ def test_history_counts_only_when_read_to_its_last_page(food):
 
 
 def test_commitments_of_a_contract_are_followed(sergipe, tmp_path):
-    """The collector reads this address when a history names it. PNCP had no commitment to show for any recorded contract."""
-    [saved] = [capture for line in SERGIPE.read_text().splitlines() for capture in [json.loads(line).get('capture') or {}]
-               if capture.get('url', '').endswith('/contratos/2026/13/empenhos')]
+    """The collector reads this address when a history names it. It comes in pages that say how many are left, and
+    a list that was not read to its last page removes nothing."""
+    [none] = [capture for line in SERGIPE.read_text().splitlines() for capture in [json.loads(line).get('capture') or {}]
+              if capture.get('url', '').endswith('/contratos/2026/13/empenhos')]
+    [row] = (saved := json.loads(json.loads((LIVE / 'contract-commitments.json').read_bytes())['body']))['data']
+
+    def page(number, left):
+        return none['endpoint'], none['url'] + ('' if number == 1 else f'?pagina={number}'), 200, json.dumps(saved | dict(
+            data=[row | dict(sequencialEmpenho=number)], numeroPagina=number, paginasRestantes=left))
+
+    failed = none['endpoint'], none['url'] + '?pagina=2', 503, None
     shutil.copytree(sergipe[0] / 'published', tmp_path / 'published')
-    for day, status, body, gaps in (('2026-12-23', 503, None, [('commitment', 503)]),
-                                    ('2026-12-24', saved['status'], b64decode(saved['body']).decode(), [])):
-        folder = publish(tmp_path, day, (saved['endpoint'], saved['url'], status, body))
+    for day, answers, commitments, gaps in (
+            ('2026-12-23', [page(1, 1), failed], [], [200, 503]),
+            ('2026-12-24', [page(1, 1), page(2, 0)], [1, 2], []),
+            ('2026-12-25', [page(1, 1), failed], [1, 2], [200, 503]),
+            ('2026-12-26', [page(1, 0)], [1], []),
+            ('2026-12-27', [(none['endpoint'], none['url'], none['status'], b64decode(none['body']).decode())], [], [])):
+        folder = publish(tmp_path, day, *answers)
         tender = reader(folder).ask('get_tender', dict(control=BOQUIM))
-        assert [(gap['tabela'], gap['status']) for gap in tender['lacunas'] if gap['tabela'] == 'commitment'] == gaps
+        assert [r['campo']['sequencialEmpenho'] for r in tender['dados'] if r['tabela'] == 'commitment'] == commitments, day
+        assert sorted(gap['status'] for gap in tender['lacunas'] if gap['tabela'] == 'commitment') == gaps, day
 
 
 def test_lists_read_short_are_named_in_every_answer(food, monkeypatch):

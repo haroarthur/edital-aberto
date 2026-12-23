@@ -4,7 +4,8 @@
 -- 'list' brings records of many tenders, 'own' is one record's address, 'linked' lists the records of one
 -- tender, and a 'part' address belongs whole to the record named in it. The contracts of one price record are
 -- left out: that list repeats 14 of the 44 fields, and the full contract already names its price record.
-CREATE TABLE routes AS FROM (VALUES
+-- A 'paged' answer brings its records in data; any other part is a plain list.
+CREATE TABLE routes AS SELECT *, scope IN ('list', 'linked') OR kind = 'commitment' AS paged FROM (VALUES
     ('updates', 'purchase', 'list'), ('publications', 'purchase', 'list'), ('open_proposals', 'purchase', 'list'),
     ('contract_updates', 'contract', 'list'), ('contract_publications', 'contract', 'list'),
     ('price_record_updates', 'price_record', 'list'),
@@ -20,7 +21,7 @@ CREATE TABLE routes AS FROM (VALUES
 -- Whole bodies stay in this table alone. A day's largest answers bring up to 500 records each, and a step that
 -- both reads a body and lists its records holds several copies of thousands of them in memory at once.
 CREATE TABLE bodies AS
-SELECT kind, scope, url, seen_at::TIMESTAMPTZ AS seen_at, status, body IS NULL AS bare,
+SELECT kind, scope, paged, url, seen_at::TIMESTAMPTZ AS seen_at, status, body IS NULL AS bare,
        -- In DuckDB 1.5.0, try(decode()) under a filter may give another row's text, and a decode() that replaces
        -- bytes changes its argument, so it receives a copy.
        CASE WHEN encode(decode(body || ''::BLOB, 'replace')) = body THEN decode(body) END AS body
@@ -31,28 +32,34 @@ FROM read_parquet(getvariable('answers_file')) JOIN routes USING (route);
 CREATE TABLE answers AS
 WITH shaped AS (
     SELECT rowid AS answer, *, split_part(url, '?', 1) AS path,
-           CASE WHEN json_valid(body) THEN CASE scope WHEN 'part' THEN json_type(body, '$[*]') WHEN 'own' THEN [json_type(body)]
-                                                      ELSE json_type(body, '$.data[*]') END END AS types,
+           CASE WHEN json_valid(body) THEN CASE WHEN paged THEN json_type(body, '$.data[*]') WHEN scope = 'part' THEN json_type(body, '$[*]')
+                                                ELSE [json_type(body)] END END AS types,
            regexp_extract(url, '/orgaos/([^/]+)/(compras|contratos/contratacao|contratos)/([0-9]{4})/([0-9]+)(?:/atas/([0-9]+))?',
                           ['cnpj', 'area', 'year', 'sequence', 'record']) AS address
     FROM bodies
 )
-SELECT answer, kind, scope, url, path, seen_at, status, len(types) AS found, CASE WHEN address.cnpj <> '' THEN
+SELECT answer, kind, scope, url, path, seen_at, status, len(types) AS found,
+       CASE WHEN kind = 'commitment' AND types IS NOT NULL THEN try_cast(body->>'$.paginasRestantes' AS INTEGER) END AS remaining,
+       CASE WHEN address.cnpj <> '' THEN
            address.cnpj || if(address.area = 'contratos', '-2-', '-1-') || lpad(address.sequence, 6, '0') || '/' || address.year
            || if(address.record <> '', '-' || lpad(address.record, 6, '0'), '') END AS owner,
        CASE WHEN status = 200 AND CASE WHEN types IS NULL THEN bare AND scope = 'list'
-                                       WHEN types = [] THEN coalesce(json_type(body, if(scope = 'part', '$', '$.data')) = 'ARRAY', false)
+                                       WHEN types = [] THEN coalesce(json_type(body, if(paged, '$.data', '$')) = 'ARRAY', false)
                                        ELSE len(list_filter(types, lambda type: type <> 'OBJECT')) = 0 END THEN 'read'
             WHEN status = 204 AND scope <> 'own' OR status IN (404, 410, 422) AND scope = 'part' AND kind <> 'event'
-                OR scope = 'linked' AND starts_with(lower(CASE WHEN status = 404 AND types IS NOT NULL THEN body->>'$.message' END), 'não há contrato') THEN 'empty'
+                OR scope = 'linked' AND starts_with(lower(
+                    CASE WHEN status = 404 AND types IS NOT NULL THEN body->>'$.message' END), 'não há contrato') THEN 'empty'
             WHEN status IN (404, 410, 422) AND scope = 'own' THEN 'absent'
             ELSE 'failed' END AS outcome
 FROM shaped;
+-- The commitments of a contract count once their last page is read: until then, the earlier ones stay.
+UPDATE answers SET outcome = 'failed' WHERE kind = 'commitment' AND outcome = 'read' AND seen_at > coalesce(
+    (SELECT max(l.seen_at) FROM answers l WHERE l.path = answers.path AND l.outcome = 'read' AND l.remaining = 0), '-infinity');
 
 CREATE TABLE objects AS
 WITH listed AS (
-    SELECT a.kind, a.scope, a.url, path, a.seen_at, owner, CASE a.scope
-               WHEN 'part' THEN body->'$[*]' WHEN 'own' THEN [json(body)] ELSE body->'$.data[*]' END AS found
+    SELECT a.kind, a.scope, a.url, path, a.seen_at, owner,
+           CASE WHEN paged THEN body->'$.data[*]' WHEN a.scope = 'part' THEN body->'$[*]' ELSE [json(body)] END AS found
     FROM bodies b JOIN answers a ON a.answer = b.rowid WHERE outcome = 'read'
 )
 SELECT * EXCLUDE (found), unnest(found) AS data, generate_subscripts(found, 1) AS position FROM listed;
@@ -102,7 +109,7 @@ SELECT kind, scope, purchase, CASE kind
            WHEN 'result' THEN (data->>'numeroItem') || '/' || (data->>'sequencialResultado')
            WHEN 'document' THEN regexp_extract(path, '/(orgaos/.*)$', 1) || '/' || (data->>'sequencialDocumento')
            WHEN 'amendment' THEN owner || '/' || (data->>'sequencialTermoContrato')
-           WHEN 'commitment' THEN owner || '/' || position  -- no recorded contract had one, so its own number is not known
+           WHEN 'commitment' THEN owner || '/' || (data->>'sequencialEmpenho')
            ELSE position::VARCHAR END, owner, url, seen_at, data::VARCHAR
 FROM objects JOIN owners USING (owner) WHERE scope = 'part'
 UNION ALL  -- an address that answered with nothing still replaces what it brought before; a history always leaves this row

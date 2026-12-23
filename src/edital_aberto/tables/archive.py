@@ -41,7 +41,8 @@ WHERE data IS NOT NULL AND (kind = 'event' OR kind <> 'gap' AND r.seen_at = p.se
     FROM readings e WHERE e.path = p.path AND e.page < p.page AND e.ends AND e.seen_at > p.seen_at))
 UNION ALL
 SELECT kind, purchase, entity, url, p.seen_at, data FROM pages p LEFT JOIN readings r USING (path, page)
-WHERE kind = 'gap' AND p.seen_at > coalesce(r.seen_at, '-infinity')
+WHERE kind = 'gap' AND p.seen_at > coalesce(r.seen_at, '-infinity') AND NOT EXISTS (
+    FROM readings e WHERE e.path = p.path AND e.page < p.page AND e.ends AND e.seen_at > p.seen_at)
 QUALIFY row_number() OVER (PARTITION BY url ORDER BY p.seen_at DESC) = 1"""
 
 

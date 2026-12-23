@@ -1,0 +1,5 @@
+{
+ "_url": "https://pncp.gov.br/api/pncp/v1/orgaos/29406625000130/contratos/2026/136/empenhos",
+ "_status": 200,
+ "body": "{\"data\":[{\"ano\":2026,\"cnpj\":\"29406625000130\",\"codigoEmenda\":null,\"codigoNaturezaDespesa\":\"449052\",\"dataAtualizacao\":\"2026-12-22T15:24:26\",\"dataConsultaEmenda\":null,\"dataEmissaoEmpenho\":\"2026-09-14T00:00:00\",\"dataInclusao\":\"2026-12-22T15:24:26\",\"dataSituacaoEmpenho\":\"2026-12-22T15:24:26\",\"fonteEmenda\":null,\"jsonResponseEmenda\":null,\"niCredorFornecedor\":\"21613975000165\",\"nomeCredorFornecedor\":\"TECNOBLU COMERCIO DE REFRIGERACAO LTDA\",\"numeroEmpenho\":\"2026NE001293\",\"numeroPlanoInterno\":null,\"sequencialContrato\":136,\"sequencialEmpenho\":1,\"situacaoEmpenhoId\":1,\"situacaoEmpenhoNome\":\"Empenhado\",\"statusResponseEmenda\":null,\"tipoPessoa\":\"PJ\",\"valorSubItem\":null,\"valorTotal\":34194.0000}],\"empty\":false,\"numeroPagina\":1,\"paginasRestantes\":0,\"totalPaginas\":1,\"totalRegistros\":1}"
+}
