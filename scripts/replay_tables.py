@@ -40,7 +40,7 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--captures', type=Path, default=Path('tests/fixtures/pncp/live/sergipe-five.jsonl'))
     args = parser.parse_args()
-    build(args.output / 'derived', list(prepare(args.captures, args.output)))
+    build(args.output / 'derived' / 'public', list(prepare(args.captures, args.output)))
 
 
 if __name__ == '__main__':

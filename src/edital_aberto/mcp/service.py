@@ -1,243 +1,263 @@
-"""Structured retrieval from the published Parquet derivatives."""
+"""Answers about tenders, read straight from the published tables."""
 import json
-import re
-import sqlite3
-import tempfile
-import time
-import unicodedata
-from contextlib import closing
 from datetime import date, datetime, timedelta
-from pathlib import Path, PureWindowsPath
-from urllib.error import HTTPError
-from urllib.parse import urlsplit
-from urllib.request import urlopen
+from threading import Timer
 from zoneinfo import ZoneInfo
 
 import duckdb
 
-from edital_aberto.pncp.identifiers import UFS, control_parts
+from edital_aberto.pncp.identifiers import CONTROL_PATTERNS, UFS, control_parts
+from edital_aberto.tables.archive import CURRENT_ROWS, Archive, index_file, open_file, read_files, table_file
 
-TABLES = ('purchase', 'item', 'result', 'document', 'event', 'contract', 'price_record', 'amendment')
-FUNCTIONS = frozenset('abs avg coalesce count date datetime glob ifnull instr json_array_length json_extract json_type length like lower ltrim max min nullif replace round rtrim strftime substr sum total trim typeof upper'.split())
+BRASILIA = ZoneInfo('America/Sao_Paulo')
+KINDS = ('purchase', 'item', 'result', 'document', 'contract', 'price_record', 'amendment', 'event')
+SETTINGS = dict(TimeZone=BRASILIA.key, threads=4, memory_limit='1GB', temp_directory='', preserve_insertion_order=False,
+                python_enable_replacements=False, autoload_known_extensions=False, autoinstall_known_extensions=False,
+                allow_community_extensions=False)
+ANSWER = 40_000  # characters, about 10,000 tokens: assistants cut or refuse longer tool answers
+FILES = 200  # one per state and day: a week of the whole country, about 150 MB, or six months of one state
+SECONDS = 20
+
+# The words must be in the title, or in one same item with the title completing them, and that item is the one
+# the benefit is asked of. A value up to 1 real is a placeholder, so it neither passes nor fails a value filter.
+# Each item is judged before the join, so that only the ones with a word keep their content in memory.
+SEARCH = r"""CREATE OR REPLACE TEMP TABLE found AS
+WITH tender AS (
+    SELECT *, strip_accents(lower(data->>'objetoCompra')) AS text, (data->>'valorTotalEstimado')::DOUBLE AS value
+    FROM purchase
+    WHERE ($municipio IS NULL OR strip_accents(lower(data->>'$.unidadeOrgao.municipioNome')) = strip_accents(lower($municipio)))
+      AND ($cnpj IS NULL OR (data->>'$.orgaoEntidade.cnpj') = upper(regexp_replace($cnpj, '\W', '', 'g')))
+      AND ($modalidade IS NULL OR (data->>'modalidadeId')::INTEGER = $modalidade)
+      AND ($prazo_ate IS NULL OR (data->>'dataEncerramentoProposta')::DATE <= $prazo_ate::DATE)
+), title AS (SELECT purchase, <words in text> AS words FROM tender),
+described AS (
+    SELECT *, strip_accents(lower(data->>'descricao')) AS text, coalesce((data->>'orcamentoSigiloso')::BOOLEAN, false) AS secret,
+           $beneficio IS NULL OR coalesce((data->>'tipoBeneficio')::INTEGER = $beneficio, false) AS benefited
+    FROM item
+), judged AS (
+    SELECT purchase, secret, benefited, <words in text> AS words, CASE WHEN benefited AND list_bool_or(<words in text>)
+           THEN {'number': (data->>'numeroItem')::INTEGER, 'data': data, 'seen_at': seen_at::VARCHAR} END AS hit
+    FROM described
+), matched AS (
+    SELECT purchase, bool_or(benefited) AS benefited, bool_or(secret) AS secret, list(hit ORDER BY hit.number)
+           FILTER (hit IS NOT NULL AND list_bool_and(list_transform(list_zip(i.words, t.words), lambda pair: pair[1] OR pair[2]))) AS items
+    FROM judged i JOIN title t USING (purchase) GROUP BY purchase
+)
+SELECT t.*, secret, items, list_bool_and(words) AND ($beneficio IS NULL OR coalesce(benefited, false)) AS titled,
+       CASE WHEN $valor_minimo IS NULL AND $valor_maximo IS NULL THEN true
+            WHEN value > 1 THEN value >= coalesce($valor_minimo, 0) AND value <= coalesce($valor_maximo, 'infinity'::DOUBLE)
+            END AS valued
+FROM tender t JOIN title USING (purchase) LEFT JOIN matched USING (purchase) WHERE titled OR items IS NOT NULL"""
+
+GONE = dict(history='excluída do PNCP, segundo o histórico do próprio PNCP',
+            address='o endereço no PNCP deixou de responder', list='saiu das listas do PNCP, sem explicação no histórico')
 
 
-def citation(control):
-    cnpj, sequence, year = control_parts('compra', control)
-    return f'https://pncp.gov.br/app/editais/{cnpj}/{year}/{int(sequence)}'
-
-
-def terms(value):
-    folded = unicodedata.normalize('NFKD', value or '').casefold()
-    return re.findall(r'\w+', ''.join(c for c in folded if not unicodedata.combining(c)))
-
-
-def tender_path(control):
-    cnpj, sequence, year = control_parts('compra', control)
-    return f'tender/{cnpj}/{year}/{sequence}.parquet'
-
-
-def entry(row):
-    return dict(tabela=row['kind'], campo=json.loads(row['data']) if row['data'] is not None else None,
-                origem=row['url'], visto_em=row['seen_at'])
-
-
-def group(rows):
-    result = {}
+def fit(rows, offset, total):
+    """The rows that fit in one answer, and where the next one starts."""
+    size = kept = 0
     for row in rows:
-        if row['purchase'] is not None:
-            result.setdefault(row['purchase'], []).append(row)
-    return result
+        size += len(json.dumps(row, ensure_ascii=False))
+        if kept and size > ANSWER:
+            break
+        kept += 1
+    return rows[:kept], offset + kept if kept and offset + kept < total else None
 
 
-def envelope(control, rows, *, answer):
-    relevant = [r for r in rows if r['purchase'] in (None, control)]
-    return dict(numeroControlePNCP=control, enderecoPNCP=citation(control),
-                ultima_verificacao=max((r['seen_at'] for r in relevant if r['kind'] != 'gap'), default=None),
-                lacunas=[entry(r) for r in relevant if r['kind'] == 'gap' and r['data'] is not None],
-                dados=answer)
+def head(control, seen_at):
+    cnpj, sequence, year = control_parts('compra', control)
+    return dict(numeroControlePNCP=control, enderecoPNCP=f'https://pncp.gov.br/app/editais/{cnpj}/{year}/{int(sequence)}',
+                ultima_verificacao=seen_at)
 
 
-def restricted_query(rows, sql):
-    with closing(sqlite3.connect(':memory:', autocommit=True)) as db:
-        for kind in TABLES:
-            db.execute(f'CREATE TABLE {kind} (purchase TEXT, entity TEXT, url TEXT, seen_at TEXT, data TEXT)')
-            db.executemany(f'INSERT INTO {kind} VALUES (?, ?, ?, ?, ?)',
-                           ((r['purchase'], r['entity'], r['url'], r['seen_at'], r['data'])
-                            for r in rows if r['kind'] == kind))
-        db.execute('PRAGMA query_only = ON')
-        db.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, 16_384)
-        db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 4_000_000)
-        deadline = time.monotonic() + 2
-        db.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
-
-        def authorize(action, table, arg, database, _trigger):
-            ok = (action == sqlite3.SQLITE_SELECT
-                  or action == sqlite3.SQLITE_READ and database in (None, 'main') and table in TABLES
-                  or action == sqlite3.SQLITE_FUNCTION and arg in FUNCTIONS)
-            return sqlite3.SQLITE_OK if ok else sqlite3.SQLITE_DENY
-
-        db.set_authorizer(authorize)
-        cursor = db.execute(sql)
-        names = [r[0] for r in cursor.description]
-        if 'purchase' not in names or len(set(names)) != len(names):
-            raise ValueError('inclua a coluna purchase e use nomes distintos para as colunas')
-        result = cursor.fetchmany(101)
-        if len(result) > 100:
-            raise ValueError('a consulta devolveu mais de 100 linhas; restrinja o resultado')
-        if any(isinstance(value, bytes) for row in result for value in row):
-            raise ValueError('a consulta deve devolver valores JSON, não dados binários')
-        return [dict(zip(names, r)) for r in result]
+def summary(data, secret=None):
+    unit, value = data.get('unidadeOrgao') or {}, data.get('valorTotalEstimado')
+    return dict(objetoCompra=data.get('objetoCompra'), orgao=(data.get('orgaoEntidade') or {}).get('razaoSocial'),
+                municipio=unit.get('municipioNome'), uf=unit.get('ufSigla'), modalidade=data.get('modalidadeNome'),
+                situacao=data.get('situacaoCompraNome'), dataAberturaProposta=data.get('dataAberturaProposta'),
+                dataEncerramentoProposta=data.get('dataEncerramentoProposta'),
+                valorTotalEstimado=value if value and value > 1 else 'sigiloso' if secret else 'simbólico' if value else 'não informado',
+                **(dict(itens_com_valor_sigiloso=True) if secret else {}))
 
 
-class Catalog:
-    def __init__(self, source, states):
-        invalid = set(states) - UFS
-        if not states or invalid:
-            raise ValueError('informe siglas de estados do Brasil')
-        parsed = None if PureWindowsPath(source).is_absolute() else urlsplit(source)
-        self.remote = bool(parsed and parsed.scheme)
-        if self.remote and (parsed.scheme != 'https' or not parsed.netloc or parsed.query or parsed.fragment):
-            raise ValueError('use um endereço HTTPS sem parâmetros ou uma pasta local de derivados')
-        self.source = source.rstrip('/') if self.remote else source
-        self.states = sorted(set(states))
-        self.loaded = None
-        self.open_rows = []
+def change(kind, entity, url, seen_at, data, previous):
+    """What a row says now, what left, or each field from what to what."""
+    new, old = (json.loads(text) if text else None for text in (data, previous))
+    said = (dict(retirado=old) if new is None else dict(novo=summary(new) if kind == 'purchase' else new) if old is None else
+            dict(mudou={k: dict(antes=old[k], depois=v) for k, v in new.items() if k in old and old[k] != v}))
+    return dict(tabela=kind, registro=entity, **said, origem=url, visto_em=seen_at)
 
-    @staticmethod
-    def today():
-        return datetime.now(ZoneInfo('America/Sao_Paulo')).date()
 
-    def read(self, path, *, optional=False):
-        if not self.remote:
+class Reader:
+    def __init__(self, source, states, now=lambda: datetime.now(BRASILIA)):
+        chosen = {state.strip().upper() for state in states.split(',')}
+        self.states = sorted(UFS if chosen == {'BR'} else chosen)
+        if not UFS.issuperset(self.states):
+            raise ValueError('informe siglas de estados, ou BR para o país inteiro')
+        self.archive, self.now, self.catalog = Archive(source), now, None
+        self.db = duckdb.connect()
+        # The order matters: the last two lines close the disk and the network, then forbid changing any of it.
+        for name, value in (SETTINGS | dict(allowed_directories=[str(self.archive.folder)])).items():
+            self.db.execute(f'SET {name} = ?', [value])
+        self.db.execute(CURRENT_ROWS)
+        self.db.execute('SET enable_external_access = false')
+        self.db.execute('SET lock_configuration = true')
+
+    def ask(self, tool, arguments):
+        """Answer from the edition published now. A missing file means that a newer edition has just replaced it."""
+        for last_try in (False, True):
             try:
-                return (Path(self.source) / path).read_bytes()
-            except FileNotFoundError:
-                if optional:
-                    return None
-                raise
-        try:
-            with urlopen(f'{self.source}/{path}', timeout=30) as response:
-                if urlsplit(response.url).scheme != 'https':
-                    raise ValueError('o acervo redirecionou para um endereço sem HTTPS')
-                return response.read()
-        except HTTPError as error:
-            if optional and error.code == 404:
-                return None
-            raise
+                self.renew()
+                return getattr(self, tool)(**arguments)
+            except FileNotFoundError as error:
+                if last_try:
+                    raise ValueError(f'falta no acervo publicado o arquivo {error}') from error
 
-    def rows(self, path, *, optional=False):
-        content = self.read(path, optional=optional)
-        if content is None:
-            return None
-        with tempfile.TemporaryDirectory() as tmp, duckdb.connect(config={'autoload_known_extensions': False,
-                                                                        'autoinstall_known_extensions': False}) as db:
-            local = Path(tmp) / 'data.parquet'
-            local.write_bytes(content)
-            db.execute("SET TimeZone = 'UTC'")
-            cursor = db.execute('SELECT * REPLACE (seen_at::VARCHAR AS seen_at) FROM read_parquet(?)', [str(local)])
-            names = [column[0] for column in cursor.description]
-            return [dict(zip(names, row)) for row in cursor.fetchall()]
+    def renew(self):
+        before, self.catalog = self.catalog, self.archive.catalog()
+        if before and before['last_day'] != self.catalog['last_day']:
+            for folder in {f"open/{before['last_day']}", *before['index']} - {*self.catalog['index']}:
+                self.archive.forget(folder)
+        self.db.execute('SET VARIABLE now = ?', [self.now().astimezone(BRASILIA).replace(tzinfo=None)])
 
-    def opens(self):
-        today = self.today()
-        if self.loaded != today:
-            self.open_rows = [row for uf in self.states for row in self.rows(f'open/{uf}.parquet')]
-            self.loaded = today
-        return self.open_rows
+    def chosen(self, uf):
+        if uf is not None and uf not in self.states:
+            raise ValueError(f"escolha um dos estados desta instalação: {', '.join(self.states)}")
+        return [uf] if uf else self.states
 
-    def coverage(self, rows):
-        gaps = {r['url']: entry(r) for r in rows if r['kind'] == 'gap' and r['data'] is not None}
-        return dict(estados=self.states, escopo='abertas', lacunas=list(gaps.values()),
-                    ultima_verificacao=max((r['seen_at'] for r in rows if r['kind'] == 'purchase'), default=None))
+    def coverage(self, states, **facts):
+        """What an answer stands on. PNCP list pages that never answered may hide a tender of any state."""
+        late = self.now().astimezone(BRASILIA).date() - date.fromisoformat(self.catalog['last_day'])
+        gaps = self.catalog['gaps']
+        return dict(estados='BR' if len(states) == len(UFS) else states, primeiro_dia=self.catalog['first_day'], ultimo_dia=self.catalog['last_day'],
+                    dias_de_atraso=max(late.days - 1, 0), **facts, listas_sem_resposta=dict(total=len(gaps), primeiras=gaps[:3]))
 
-    def search(self, words: str, uf: str | None = None, municipio: str | None = None,
-               cnpj: str | None = None, modalidade: int | None = None, prazo_ate: str | None = None,
-               valor_minimo: float | None = None, valor_maximo: float | None = None,
-               beneficio: int | None = None, limit: int = 30):
-        needles = set(terms(words))
-        if not needles or not 1 <= limit <= 100 or uf is not None and uf not in self.states:
-            raise ValueError('informe palavras, um estado escolhido e limite entre 1 e 100')
-        deadline = date.fromisoformat(prazo_ate) if prazo_ate else None
-        rows = self.opens()
-        gaps = [r for r in rows if r['kind'] == 'gap' and r['purchase'] is None]
-        hits = []
-        for control, records in group(rows).items():
-            tender = next((r for r in records if r['kind'] == 'purchase'), None)
-            if tender is None:
-                continue
-            data = json.loads(tender['data'])
-            unit = data.get('unidadeOrgao') or {}
-            org = data.get('orgaoEntidade') or {}
-            value = data.get('valorTotalEstimado')
-            if (uf and unit.get('ufSigla') != uf or municipio and terms(municipio) != terms(unit.get('municipioNome'))
-                    or cnpj and org.get('cnpj') != cnpj or modalidade is not None and data.get('modalidadeId') != modalidade
-                    or deadline and date.fromisoformat(data['dataEncerramentoProposta'][:10]) > deadline
-                    or valor_minimo is not None and (value is None or value <= 0 or value < valor_minimo)
-                    or valor_maximo is not None and (value is None or value <= 0 or value > valor_maximo)):
-                continue
-            items = [r for r in records if r['kind'] == 'item']
-            if beneficio is not None and not any(json.loads(r['data']).get('tipoBeneficio') == beneficio for r in items):
-                continue
-            title = data.get('objetoCompra')
-            fragments = [dict(campo='objetoCompra', texto=title, origem=tender['url'])]
-            fragments.extend(dict(campo='descricao', texto=item.get('descricao'), numeroItem=item.get('numeroItem'),
-                                  origem=r['url']) for r in items if (item := json.loads(r['data'])))
-            found = [f for f in fragments if needles.intersection(terms(f['texto']))]
-            if needles <= {word for f in found for word in terms(f['texto'])}:
-                hits.append(envelope(control, records + gaps, answer=dict(objetoCompra=title,
-                    dataEncerramentoProposta=data.get('dataEncerramentoProposta'), valorTotalEstimado=value,
-                    correspondencias=found)))
-        return dict(resultados=hits[:limit], total=len(hits), cobertura=self.coverage(rows))
+    def show_open(self, states):
+        """Name the rows of the tenders open at this moment, one view for each kind."""
+        rows = read_files(self.archive.files(open_file(self.catalog['last_day'], uf) for uf in states))
+        self.db.execute(f"""CREATE OR REPLACE TABLE open_now AS SELECT purchase FROM {rows}
+            WHERE kind = 'purchase' AND (data->>'dataEncerramentoProposta')::TIMESTAMP > getvariable('now')""")
+        for kind in (*KINDS[:-1], 'gap'):
+            self.db.execute(f"""CREATE OR REPLACE VIEW {kind} AS SELECT purchase, entity, url, seen_at, data
+                FROM {rows} WHERE kind = '{kind}' AND purchase IN (SELECT purchase FROM open_now)""")
+        total, oldest, unread = self.db.execute("""SELECT count(*), min(seen_at)::VARCHAR,
+            count(*) FILTER (purchase NOT IN (SELECT purchase FROM item)) FROM purchase""").fetchone()
+        return self.coverage(states, escopo='licitações que ainda recebem ou vão receber propostas', licitacoes=total,
+                             sem_itens_lidos=unread, verificacao_mais_antiga=oldest)
 
-    def get_tender(self, control: str):
-        rows = self.opens()
-        records = [r for r in rows if r['purchase'] == control]
-        if records:
-            records += [r for r in rows if r['kind'] == 'gap' and r['purchase'] is None]
-        else:
-            records = self.rows(tender_path(control), optional=True)
-        if not records:
-            return envelope(control, rows, answer=None)
-        return envelope(control, records, answer=[entry(r) for r in records if r['kind'] != 'gap'])
+    def search(self, words, uf=None, municipio=None, cnpj=None, modalidade=None, prazo_ate=None, valor_minimo=None,
+               valor_maximo=None, beneficio=None, limit=20, offset=0):
+        [needles] = self.db.execute(r"SELECT list_distinct(regexp_extract_all(strip_accents(lower(?)), '[a-z0-9]+'))", [words]).fetchone()
+        if not needles:
+            raise ValueError('informe ao menos uma palavra')
+        coverage = self.show_open(self.chosen(uf))
+        words_in_text = '[' + ', '.join(rf"coalesce(regexp_matches(text, '\b{word}\b'), false)" for word in needles) + ']'
+        self.db.execute(SEARCH.replace('<words in text>', words_in_text), dict(
+            municipio=municipio, cnpj=cnpj, modalidade=modalidade, prazo_ate=prazo_ate, beneficio=beneficio,
+            valor_minimo=valor_minimo, valor_maximo=valor_maximo))
+        total, unpriced = self.db.execute('SELECT count(*) FILTER (valued), count(*) FILTER (valued IS NULL) FROM found').fetchone()
+        rows = self.db.execute("""SELECT purchase, seen_at::VARCHAR, data, url, secret, titled, coalesce(len(items), 0), items[:5],
+                (SELECT list({'data': g.data, 'url': g.url, 'seen_at': g.seen_at::VARCHAR}) FROM gap g WHERE g.purchase = f.purchase)
+            FROM found f WHERE valued ORDER BY data->>'dataEncerramentoProposta', purchase LIMIT ? OFFSET ?""", [limit, offset]).fetchall()
+        hits = [dict(**head(control, seen_at), **summary(json.loads(data), secret), origem=url, palavras_no_objeto=titled,
+                     itens_com_as_palavras=count, primeiros_itens=[
+                         dict({k: record.get(k) for k in ('numeroItem', 'descricao', 'quantidade', 'unidadeMedida', 'valorUnitarioEstimado',
+                                                          'orcamentoSigiloso', 'tipoBeneficioNome')}, visto_em=i['seen_at'])
+                         for i in items or [] for record in [json.loads(i['data'])]],
+                     lacunas=[dict(json.loads(g['data']), origem=g['url'], visto_em=g['seen_at']) for g in gaps or []])
+                for control, seen_at, data, url, secret, titled, count, items, gaps in rows]
+        hits, following = fit(hits, offset, total)
+        return dict(resultados=hits, total=total, proximo_offset=following, cobertura=coverage,
+                    **(dict(fora_por_nao_ter_valor=unpriced) if unpriced else {}))
 
-    def list_changes(self, since: str, limit: int = 100, until: str | None = None):
-        start = date.fromisoformat(since)
-        if not 1 <= limit <= 100:
-            raise ValueError('limite entre 1 e 100')
-        catalog = json.loads(self.read('catalog.json'))
-        first = date.fromisoformat(catalog['first_day'])
-        end = min(date.fromisoformat(catalog['last_day']), date.fromisoformat(until) if until else date.max)
-        hits, gaps, checked = [], [], []
-        current = end
-        while current >= max(first, start):
-            daily = []
-            for uf in self.states:
-                records = self.rows(f'changes/{current}/{uf}.parquet', optional=True)
-                if records is None:
-                    gaps.append(dict(estado=uf, dia=str(current), motivo='dia sem arquivo publicado'))
-                else:
-                    daily.extend(records)
-            global_gaps = [r for r in daily if r['kind'] == 'gap' and r['purchase'] is None]
-            gaps.extend(entry(r) for r in {r['url']: r for r in global_gaps if r['data'] is not None}.values())
-            checked.append(str(current))
-            for control, records in group(daily).items():
-                changes = [dict(entry(r), antes=json.loads(r['previous']) if r['previous'] else None)
-                           for r in records if r['kind'] != 'gap']
-                if changes:
-                    hits.append(envelope(control, records + global_gaps, answer=changes))
-            current -= timedelta(days=1)
-            if len(hits) >= limit:
+    def get_tender(self, control, tabela=None, offset=0):
+        year, known = int(control_parts('compra', control)[2]), None
+        # A number belongs to the year of the notice or to the next one, so no older month can hold it.
+        for folder in self.catalog['index']:
+            if int(folder[6:10]) < year - 1:
                 break
-        return dict(resultados=hits, cobertura=dict(estados=self.states, dias=checked, lacunas=gaps,
-                    primeiro_dia=catalog['first_day'], ultimo_dia=catalog['last_day']),
-                    proximo_ate=str(current) if current >= max(first, start) else None)
+            known = self.db.execute("""SELECT uf, days::VARCHAR[], greatest(seen_at, history_at)::VARCHAR, gone_by, gone::VARCHAR,
+                    gone IS NULL AND status = 1 AND deadline > getvariable('now')
+                FROM read_parquet(?) WHERE control = ?""", [self.archive.file(index_file(folder, control[12:14])), control]).fetchone()
+            if known:
+                break
+        if not known:
+            return dict(**head(control, None), encontrada=False, dados=[], aviso='Não está no acervo, que guarda só licitações vistas '
+                        'abertas desde o primeiro dia. Isso não prova que não exista no PNCP.', cobertura=self.coverage(UFS))
+        uf, days, seen_at, gone_by, gone, is_open = known
+        self.db.execute(f"""CREATE OR REPLACE TEMP TABLE seen AS SELECT * EXCLUDE (filename)
+            FROM {read_files(self.archive.files(table_file(day, uf) for day in days))} WHERE purchase = ?""", [control])
+        current = self.db.execute("""SELECT kind, entity, url, seen_at::VARCHAR, data FROM current_rows('seen')
+            ORDER BY kind, url, try_cast(entity AS INTEGER), entity""").fetchall()
+        changes = self.db.execute("""SELECT kind, entity, url, seen_at::VARCHAR, data, previous FROM seen
+            WHERE changed AND previous IS NOT NULL ORDER BY seen_at DESC, kind, entity""").fetchall()
+        rows = [dict(tabela=kind, campo=json.loads(data), origem=url, visto_em=at)
+                for wanted in KINDS for kind, _, url, at, data in current if kind == wanted]
+        rows += [dict(tabela='mudanca', campo=change(*row)) for row in changes]
+        totals = {}
+        for row in rows:
+            totals[row['tabela']] = totals.get(row['tabela'], 0) + 1
+        purchase = next((row['campo'] for row in rows if row['tabela'] == 'purchase'), None)
+        secret = any(row['campo'].get('orcamentoSigiloso') for row in rows if row['tabela'] == 'item')
+        rows = [row for row in rows if tabela in (None, row['tabela'])]
+        page, following = fit(rows[offset:], offset, len(rows))
+        seen_at = max(at for at in (seen_at, *(row[3] for row in current + changes)) if at)
+        return dict(**head(control, seen_at), encontrada=True, aberta=is_open, **(summary(purchase, secret) if purchase else {}),
+                    **(dict(fora_do_pncp=dict(motivo=GONE[gone_by], desde=gone)) if gone_by else {}),
+                    lacunas=[dict(json.loads(data), origem=url, visto_em=at) for kind, _, url, at, data in current if kind == 'gap'],
+                    linhas_por_tabela=totals, dados=page, proximo_offset=following, cobertura=self.coverage([uf], dias_lidos=days))
 
-    def query(self, sql: str):
-        rows = self.opens()
-        by_purchase = group(rows)
-        gaps = [r for r in rows if r['purchase'] is None]
-        found = restricted_query(rows, sql)
-        if any(not isinstance(row['purchase'], str) or row['purchase'] not in by_purchase for row in found):
-            raise ValueError('purchase deve identificar uma contratação no conjunto consultado')
-        return dict(resultados=[envelope(row['purchase'], by_purchase[row['purchase']] + gaps, answer=row)
-                                for row in found], cobertura=self.coverage(rows))
+    def list_changes(self, since, until=None, uf=None, limit=20, offset=0):
+        states, days = self.chosen(uf), self.catalog['days']
+        start, end = max(date.fromisoformat(since), date.fromisoformat(days[0])), date.fromisoformat(until or days[-1])
+        end = min(end, date.fromisoformat(days[-1]))
+        if ((end - start).days + 1) * len(states) > FILES:
+            raise ValueError(f'peça até {FILES // len(states)} dias por vez, com since e until, ou um só estado em uf')
+        asked = [str(start + timedelta(n)) for n in range((end - start).days + 1)]
+        published = [day for day in asked if day in days]
+        coverage = self.coverage(states, desde=str(start), ate=str(end), dias_sem_dados=[day for day in asked if day not in published])
+        if not published:
+            return dict(resultados=[], total=0, proximo_offset=None, cobertura=coverage)
+        rows = f"""(SELECT *, regexp_extract(filename, '([0-9-]{{10}})[/\\\\][A-Z]{{2}}\\.parquet$', 1) AS day
+            FROM {read_files(self.archive.files(table_file(day, state) for day in published for state in states))} WHERE changed)"""
+        # A new deadline, a suspension, a revocation, an annulment or a deletion comes first; tenders never seen before, last.
+        self.db.execute(f"""CREATE OR REPLACE TEMP TABLE ranked AS
+            SELECT day, purchase, max(seen_at)::VARCHAR AS seen_at, histogram(kind) AS totals,
+                   bool_or(kind = 'purchase' AND previous IS NULL AND data IS NOT NULL) AS new,
+                   CASE WHEN bool_or(kind = 'event' AND (data->>'tipoLogManutencao') = '2' OR kind = 'purchase' AND previous IS NOT NULL
+                            AND ((data->>'situacaoCompraId') IS DISTINCT FROM (previous->>'situacaoCompraId')
+                              OR (data->>'dataEncerramentoProposta') IS DISTINCT FROM (previous->>'dataEncerramentoProposta'))) THEN 0
+                        WHEN new THEN 2 ELSE 1 END AS rank
+            FROM {rows} GROUP BY day, purchase""")
+        total = self.db.execute('SELECT count(*) FROM ranked').fetchone()[0]
+        entries = {(day, control): dict(**head(control, seen_at), dia=day, mudancas_por_tabela=totals, primeiras_mudancas=[])
+                   for day, control, seen_at, totals in self.db.execute("""SELECT day, purchase, seen_at, totals FROM ranked
+                       ORDER BY rank, day DESC, purchase LIMIT ? OFFSET ?""", [limit, offset]).fetchall()}
+        for day, control, *row in self.db.execute(f"""SELECT day, purchase, kind, entity, url, r.seen_at::VARCHAR, data, previous
+                FROM {rows} r JOIN ranked USING (day, purchase)
+                WHERE purchase IN (SELECT unnest(?)) AND (kind = 'purchase' OR NOT new)
+                QUALIFY row_number() OVER (PARTITION BY day, purchase ORDER BY kind <> 'purchase', kind <> 'event', kind, entity) <= 10
+                ORDER BY kind <> 'purchase', kind <> 'event', kind, entity""", [[control for _, control in entries]]).fetchall():
+            if (day, control) in entries:
+                entries[day, control]['primeiras_mudancas'].append(change(*row))
+        page, following = fit([*entries.values()], offset, total)
+        return dict(resultados=page, total=total, proximo_offset=following, cobertura=coverage)
+
+    def query(self, sql):
+        coverage = self.show_open(self.states)
+        [*statements] = self.db.extract_statements(f'SELECT to_json(t)::VARCHAR FROM (\n{sql.strip().rstrip(";")}\n) t LIMIT 101')
+        if [s.type for s in statements] != [duckdb.StatementType.SELECT]:
+            raise ValueError('envie um único SELECT')
+        timer = Timer(SECONDS, self.db.interrupt)
+        timer.start()
+        try:
+            rows = [json.loads(text, parse_constant=lambda _: None) for (text,) in self.db.execute(statements[0]).fetchall()]
+        except duckdb.InterruptException as error:
+            raise ValueError(f'a consulta passou de {SECONDS} segundos; restrinja-a') from error
+        finally:
+            timer.cancel()
+        page, _ = fit(rows[:100], 0, len(rows))
+        named = {m[0] for m in CONTROL_PATTERNS['compra'].finditer(json.dumps(page))}
+        return dict(linhas=page, cortado=len(page) < len(rows), aviso='Cada linha resulta do SELECT sobre todas as licitações da cobertura. '
+                    'Um total não pertence a uma contratação; os endereços abaixo são só dos números que aparecem nas linhas.',
+                    enderecos={control: head(control, None)['enderecoPNCP'] for control in sorted(named)}, cobertura=coverage)

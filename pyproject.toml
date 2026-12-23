@@ -32,7 +32,7 @@ packages = [
 ]
 
 [tool.setuptools.package-data]
-"edital_aberto.tables" = ["day.sql"]
+"edital_aberto.tables" = ["answers.sql", "day.sql"]
 "edital_aberto.model" = ["schema.sql", "fields.csv"]
 "edital_aberto.catalog" = ["web/index.html", "web/catalog.css", "web/app.mjs", "web/data.mjs", "web/history.mjs"]
 "edital_aberto.examples" = [

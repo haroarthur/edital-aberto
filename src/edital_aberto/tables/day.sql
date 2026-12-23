@@ -1,77 +1,79 @@
-CREATE TEMP TABLE incoming AS
-WITH decoded AS (
-    SELECT route, url, seen_at::TIMESTAMPTZ AS seen_at, status,
-           try_cast(CASE WHEN typeof(body) = 'BLOB' THEN try(decode(body::BLOB)) ELSE body::VARCHAR END AS JSON) AS body,
-           body IS NOT NULL AS has_body, split_part(url, '?', 1) AS path
-    FROM read_parquet(?)
-), classified AS (
-    SELECT *, CASE
-        WHEN route IN ('procurement', 'publications', 'updates', 'open_proposals')
-            OR regexp_matches(path, '/contratacoes/(publicacao|atualizacao|proposta)$') THEN 'purchase'
-        WHEN ends_with(path, '/historico') THEN 'event'
-        WHEN ends_with(path, '/arquivos') THEN 'document'
-        WHEN ends_with(path, '/resultados') THEN 'result'
-        WHEN ends_with(path, '/itens') THEN 'item'
-        WHEN ends_with(path, '/termos') THEN 'amendment'
-        WHEN route IN ('contract', 'procurement_contracts', 'price_record_contracts')
-            OR regexp_matches(path, '/contratos(/atualizacao|(/contratacao)?/[0-9]+/[0-9]+)?$') THEN 'contract'
-        WHEN route IN ('price_record', 'price_records')
-            OR regexp_matches(path, '/atas(/atualizacao|/vigencia|/[0-9]+)?$') THEN 'price_record'
-    END AS kind,
-    nullif(regexp_extract(path, '/orgaos/([^/]+)/(?:compras|contratos/contratacao)/([0-9]{4})/([0-9]+)(/|$)', 1), '')
-       || '-1-' || lpad(regexp_extract(path, '/(?:compras|contratos/contratacao)/[0-9]{4}/([0-9]+)', 1), 6, '0')
-       || '/' || regexp_extract(path, '/(?:compras|contratos/contratacao)/([0-9]{4})/', 1) AS path_purchase,
-    nullif(regexp_extract(path, '/orgaos/([^/]+)/contratos/([0-9]{4})/([0-9]+)(/|$)', 1), '')
-       || '-2-' || lpad(regexp_extract(path, '/contratos/[0-9]{4}/([0-9]+)', 1), 6, '0')
-       || '/' || regexp_extract(path, '/contratos/([0-9]{4})/', 1) AS path_contract
-    FROM decoded
-), expanded AS (
-    SELECT c.*, j.value AS payload
-    FROM classified c, LATERAL json_each(CASE
-        WHEN json_type(body) = 'ARRAY' THEN body
-        WHEN json_type(body->'data') = 'ARRAY' THEN body->'data'
-        WHEN json_type(body) = 'OBJECT' AND kind IN ('purchase','contract','price_record')
-             AND NOT json_exists(body, '$.data') THEN json_array(body)
-        ELSE '[]'::JSON END) j
-    WHERE status = 200 AND kind IS NOT NULL AND json_type(j.value) = 'OBJECT'
-), keyed AS (
-    SELECT *, coalesce(payload->>'numeroControlePNCP', payload->>'numeroControlePncp', payload->>'numeroControlePNCPAta') AS control,
-           coalesce(payload->>'numeroControlePNCPCompra', payload->>'numeroControlePncpCompra', path_purchase) AS linked,
-           json(payload)::VARCHAR AS data
-    FROM expanded
-), links AS (
-    SELECT entity AS control, purchase FROM current_rows WHERE kind = 'contract'
-    UNION ALL SELECT control, linked FROM keyed WHERE kind = 'contract' AND linked IS NOT NULL
-), link_map AS (
-    SELECT control, min(purchase) AS purchase FROM links GROUP BY control HAVING count(DISTINCT purchase) = 1
-), admitted AS (
-    SELECT purchase FROM current_rows WHERE kind = 'purchase'
-    UNION SELECT control FROM keyed WHERE kind = 'purchase' AND (
-        route = 'procurement' OR try_cast(payload->>'dataEncerramentoProposta' AS TIMESTAMP) >
-            greatest(?::DATE, try_cast(payload->>'dataPublicacaoPncp' AS TIMESTAMP))
-            AND try_cast(payload->>'dataPublicacaoPncp' AS TIMESTAMP) IS NOT NULL)
-), projected AS (
+-- What the day changed: its rows, the new index rows and the new open tenders.
+-- Given: the tables of answers.sql, with before complete, and the variables day and next_day.
 
-SELECT kind, CASE WHEN kind = 'purchase' THEN k.control ELSE coalesce(linked, l.purchase) END AS purchase,
-       CASE kind
-           WHEN 'purchase' THEN k.control
-           WHEN 'contract' THEN k.control
-           WHEN 'price_record' THEN coalesce(k.control, linked || '-' || lpad(payload->>'sequencialAta', 6, '0'))
-           WHEN 'item' THEN payload->>'numeroItem'
-           WHEN 'result' THEN (payload->>'numeroItem') || '/' || (payload->>'sequencialResultado')
-           WHEN 'document' THEN regexp_extract(path, '/(orgaos/.*)$', 1) || '/' || (payload->>'sequencialDocumento')
-           WHEN 'amendment' THEN path_contract || '/' || (payload->>'sequencialTermoContrato')
-           WHEN 'event' THEN data
-       END AS entity,
-       url, seen_at, data
-FROM keyed k LEFT JOIN link_map l ON l.control = k.path_contract
+CREATE VIEW both_days AS SELECT kind, purchase, entity, url, seen_at, data FROM before
+UNION ALL SELECT kind, purchase, entity, url, seen_at, data FROM today WHERE kind <> 'event' OR data IS NULL;
+CREATE TABLE state AS FROM current_rows('both_days');
+
+-- A row changed when its content is not what the archive had. A list record is compared by digest, because its
+-- own address answers in another shape. Each history repeats the old events. A closed tender's earlier items
+-- and documents are not at hand: its history says which of them changed.
+CREATE TABLE day_rows AS
+WITH followed AS (SELECT DISTINCT purchase FROM before),
+compared AS (
+    SELECT t.*, coalesce(b.data, CASE WHEN t.kind = 'purchase' AND k.control IS NOT NULL THEN json_object(
+               'dataEncerramentoProposta', strftime(k.deadline, '%Y-%m-%dT%H:%M:%S'), 'situacaoCompraId', k.status)::VARCHAR END) AS previous,
+           CASE WHEN t.kind = 'gap' OR t.kind = 'event' AND t.data IS NULL THEN false
+                WHEN t.kind = 'event' THEN k.history_at IS NULL
+                    OR try_cast(t.data->>'logManutencaoDataInclusao' AS TIMESTAMP) > k.history_at AT TIME ZONE 'America/Sao_Paulo'
+                WHEN t.scope <> 'part' THEN k.control IS NULL OR k.gone IS NOT NULL OR t.scope <> 'list' OR k.digest IS NULL
+                    OR md5_number_lower(t.data) <> k.digest
+                WHEN NOT n.known OR f.purchase IS NOT NULL THEN t.data IS DISTINCT FROM b.data AND t.entity IS NOT NULL
+                ELSE t.kind IN ('result', 'amendment') END AS changed
+    FROM today t JOIN tenders n USING (purchase) LEFT JOIN known k ON k.control = t.owner LEFT JOIN followed f USING (purchase)
+    LEFT JOIN before b ON b.kind = t.kind AND b.purchase = t.purchase AND b.entity = t.entity
 )
-SELECT * FROM projected WHERE purchase IN (SELECT purchase FROM admitted)
-UNION ALL
-SELECT 'gap', coalesce(path_purchase, l.purchase), url, url, seen_at,
-       CASE WHEN status = 404 AND contains(path, '/contratos/contratacao/')
-            AND starts_with(lower(body->>'message'), 'não há contrato') THEN NULL
-       WHEN status = 200 AND has_body AND body IS NULL THEN json_object('status', status, 'motivo', 'JSON inválido')::VARCHAR
-       WHEN status IS NULL OR status NOT IN (200, 204) THEN json_object('status', status)::VARCHAR END
-FROM classified c LEFT JOIN link_map l ON l.control = c.path_contract
-WHERE kind IS NOT NULL
+SELECT kind, purchase, entity, url, seen_at, data, if(changed, previous, NULL) AS previous, changed
+FROM compared WHERE changed OR scope = 'part' AND (kind <> 'event' OR data IS NULL)
+UNION ALL  -- a part that left the address where it was
+SELECT b.kind, b.purchase, b.entity, b.url, r.seen_at, NULL, b.data, true
+FROM before b JOIN (SELECT split_part(url, '?', 1) AS path, max(seen_at) AS seen_at FROM today WHERE kind <> 'gap' GROUP BY path) r
+    ON r.path = split_part(b.url, '?', 1)
+WHERE b.kind NOT IN ('purchase', 'contract', 'price_record', 'gap')
+  AND NOT EXISTS (FROM state s WHERE s.kind = b.kind AND s.purchase = b.purchase AND s.entity = b.entity);
+
+-- The newest facts of each record the day touched; what the day did not say is carried forward.
+CREATE TABLE index_rows AS
+WITH histories AS (
+    SELECT owner, max(seen_at) AS history_at FROM answers WHERE kind = 'event' AND outcome IN ('read', 'empty') GROUP BY owner
+), deletions AS (  -- the record's own last event: category 1 is the tender, 2 the price record, 3 the contract; type 2 deletes
+    SELECT owner, max_by((data->>'tipoLogManutencao') = '2', data->>'logManutencaoDataInclusao') AS deleted,
+           max(data->>'logManutencaoDataInclusao')::TIMESTAMP AT TIME ZONE 'America/Sao_Paulo' AS at
+    FROM objects WHERE kind = 'event'
+      AND (data->>'categoriaLogManutencao') = CASE WHEN length(owner) > 28 THEN '2' WHEN owner[16] = '2' THEN '3' ELSE '1' END
+    GROUP BY owner
+), absences AS (SELECT owner, max(seen_at) AS at FROM answers WHERE outcome = 'absent' GROUP BY owner),
+touched AS (
+    SELECT purchase AS control, NULL AS parent FROM today UNION SELECT owner, purchase FROM today WHERE owner <> purchase
+    UNION SELECT control, purchase FROM records WHERE purchase IN (SELECT purchase FROM tenders)
+), settled AS (
+    SELECT t.*, d.at AS deleted_at, a.at AS absent_at,
+           CASE WHEN d.deleted THEN 'history'
+                WHEN a.at > coalesce(r.seen_at, '-infinity') THEN if(k.gone_by = 'history', 'history', 'address')
+                WHEN r.scope = 'list' THEN NULL
+                WHEN r.scope = 'own' AND k.digest IS NOT NULL THEN 'list'
+                WHEN r.control IS NULL THEN k.gone_by END AS reason
+    FROM touched t LEFT JOIN known k USING (control) LEFT JOIN records r USING (control)
+    LEFT JOIN deletions d ON d.owner = t.control LEFT JOIN absences a ON a.owner = t.control
+)
+SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, absent_at) AS seen_at,
+       coalesce(r.digest, k.digest) AS digest, coalesce(r.publication, k.publication) AS publication,
+       coalesce(r.opening, k.opening) AS opening, coalesce(r.deadline, k.deadline) AS deadline,
+       coalesce(r.mode, k.mode) AS mode, coalesce(r.status, k.status) AS status,
+       if(reason = k.gone_by, k.gone, CASE reason WHEN 'history' THEN deleted_at WHEN 'address' THEN absent_at WHEN 'list' THEN r.seen_at END) AS gone,
+       reason AS gone_by, greatest(k.history_at, h.history_at) AS history_at,
+       CASE WHEN t.parent IS NULL THEN if(t.control IN (SELECT purchase FROM day_rows),
+            list_append(coalesce(k.days, []), getvariable('day')), k.days) END AS days
+FROM settled t JOIN tenders n ON n.purchase = coalesce(t.parent, t.control)
+LEFT JOIN known k USING (control) LEFT JOIN records r USING (control) LEFT JOIN histories h ON h.owner = t.control;
+
+-- Histories stay in the daily rows: no question about open tenders reads them, and they would weigh on each download.
+CREATE TABLE open_rows AS
+WITH rows AS (
+    SELECT * FROM open_before ANTI JOIN today USING (purchase)
+    UNION ALL SELECT s.*, uf FROM state s JOIN tenders USING (purchase)
+    ANTI JOIN (FROM index_rows WHERE gone_by IN ('history', 'address')) g ON g.control = s.purchase
+)
+SELECT r.* FROM rows r SEMI JOIN (
+    SELECT purchase FROM rows WHERE kind = 'purchase' AND (data->>'situacaoCompraId') = '1'
+      AND try_cast(data->>'dataEncerramentoProposta' AS TIMESTAMP) > getvariable('next_day')) USING (purchase);

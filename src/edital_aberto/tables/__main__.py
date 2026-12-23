@@ -1,109 +1,104 @@
-"""Compile the PNCP record into Parquet tables and local MCP downloads."""
+"""Turn one day of the PNCP record into the published tables, reading only what that day touched."""
 import argparse
 import json
+import shutil
 from datetime import date, timedelta
 from importlib.resources import files
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import duckdb
 
 from edital_aberto.pncp.identifiers import UFS
+from edital_aberto.tables.archive import CATALOG, CURRENT_ROWS, Archive, index_file, open_file, read_files, table_file
 
-KINDS = ('purchase', 'item', 'result', 'document', 'event', 'contract', 'price_record', 'amendment', 'gap')
-COLUMNS = 'kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, data VARCHAR'
-CONTROL = r'[A-Z0-9]{12}[0-9]{2}-1-[0-9]{6}/[0-9]{4}'
-ORDER = 'kind, purchase, entity, seen_at, url, data'
-
-
-def export(db, path, select, args=()):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    scratch = path.with_suffix('.tmp')
-    db.execute(f'COPY ({select}) TO ? (FORMAT PARQUET, COMPRESSION ZSTD)', [str(scratch), *args])
-    scratch.replace(path)
+EMPTY = dict(first_day=None, last_day=None, days=[], index=[], gaps=[])
+INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
+    opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR,
+    history_at TIMESTAMPTZ, days DATE[]"""
+ROWS = 'kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, data VARCHAR'
+# Within the free GitHub machine: 4 processors, 16 GB of memory, 14 GB of disk.
+LIMITS = dict(threads=4, memory_limit='4GB', max_temp_directory_size='8GB', preserve_insertion_order=False)
+PARTS = [f'{n:02}' for n in range(100)]
 
 
-def publish(db, root, day):
-    output = root / 'public'
-    for kind in KINDS:
-        export(db, root / 'daily' / day.isoformat() / f'{kind}.parquet',
-               f'SELECT * FROM daily_rows WHERE kind = ? ORDER BY {ORDER}', [kind])
-    db.execute("""CREATE TEMP TABLE states AS
-        SELECT purchase, upper(json_extract_string(data, '$.unidadeOrgao.ufSigla')) AS uf,
-               try_cast(json_extract_string(data, '$.dataEncerramentoProposta') AS TIMESTAMP) AS deadline,
-               try_cast(json_extract_string(data, '$.dataAberturaProposta') AS TIMESTAMP) AS opening,
-               json_extract_string(data, '$.situacaoCompraId') AS status
-        FROM current_rows WHERE kind = 'purchase'""")
-    next_day = day + timedelta(days=1)
-    for uf in sorted(UFS):
-        export(db, output / 'open' / f'{uf}.parquet', f"""
-            SELECT r.* FROM current_rows r LEFT JOIN states s USING (purchase)
-            WHERE (s.uf = ? AND s.deadline >= ? AND s.opening <= ? AND s.status IS NOT DISTINCT FROM '1')
-               OR (r.kind = 'gap' AND r.purchase IS NULL)
-            ORDER BY {ORDER}""", [uf, next_day, next_day])
-        export(db, output / 'changes' / day.isoformat() / f'{uf}.parquet', f"""
-            SELECT c.* FROM daily_rows c LEFT JOIN states s USING (purchase)
-            WHERE (s.uf = ? OR (c.kind = 'gap' AND c.purchase IS NULL))
-              AND (c.kind = 'gap' OR c.data IS DISTINCT FROM c.previous)
-            ORDER BY {ORDER}""", [uf])
-    for (purchase,) in db.execute('SELECT DISTINCT purchase FROM daily_rows WHERE purchase IS NOT NULL').fetchall():
-        cnpj, _, tail = purchase.split('-')
-        sequence, year = tail.split('/')
-        export(db, output / 'tender' / cnpj / year / f'{sequence}.parquet',
-               f'''SELECT * FROM current_rows WHERE purchase = ?
-                   OR (kind = 'gap' AND purchase IS NULL) ORDER BY {ORDER}''', [purchase])
-    manifest = output / 'catalog.json'
-    scratch = manifest.with_suffix('.tmp')
-    scratch.write_text(json.dumps(dict(first_day=db.execute('SELECT min(day)::VARCHAR FROM days').fetchone()[0],
-                                      last_day=day.isoformat())))
-    scratch.replace(manifest)
-    db.execute('DROP TABLE states')
+def sql(name):
+    return files(__package__).joinpath(name).read_text(encoding='utf-8')
 
 
-def apply_day(db, root, path):
+def load(db, table, columns, paths, extra):
+    """Read published files into a table, or create it empty on the first day."""
+    db.execute(f'CREATE TABLE {table} AS SELECT * EXCLUDE (filename), {extra} FROM {read_files(paths)}' if paths else
+               f'CREATE TABLE {table} ({columns})')
+
+
+def write(db, root, select, path, value):
+    target = root / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # A reader holds one group of rows in memory for each processor; the default of 122,880 takes more than 1 GB.
+    db.execute(f'COPY ({select}) TO ? (FORMAT PARQUET, COMPRESSION ZSTD, COMPRESSION_LEVEL 9, ROW_GROUP_SIZE 20480)',
+               [str(target), value])
+
+
+def list_gaps(db, before):
+    """List pages with no answer yet. They belong to no tender, so the catalog names them."""
+    answered = {url for (url,) in db.execute("SELECT url FROM answers WHERE scope = 'list' AND outcome <> 'failed'").fetchall()}
+    failed = db.execute("""SELECT url, max(seen_at)::VARCHAR, arg_max(status, seen_at) FROM answers
+        WHERE scope = 'list' AND outcome = 'failed' GROUP BY url ORDER BY url""").fetchall()
+    gaps = {gap['url']: gap for gap in before} | {url: dict(url=url, visto_em=at, status=status) for url, at, status in failed}
+    return [gap for url, gap in gaps.items() if url not in answered]
+
+
+def add_day(root, archive, path):
     day = date(int(path.parent.parent.name), int(path.parent.name), int(path.stem))
-    last = db.execute('SELECT max(day) FROM days').fetchone()[0]
-    if last is not None and day < last:
-        raise ValueError('dias do registro fora de ordem; refaça as tabelas')
-    db.execute('BEGIN')
-    try:
-        db.execute('''CREATE TEMP TABLE daily_rows AS SELECT *, NULL::VARCHAR AS previous FROM current_rows WHERE false''')
-        if last == day:
-            # The day is immutable. Re-emit the same day after a partial publication.
-            db.execute('INSERT INTO daily_rows SELECT kind,purchase,entity,url,seen_at,data,previous FROM daily WHERE day = ?', [day])
-        else:
-            first = db.execute('SELECT min(day) FROM days').fetchone()[0] or day
-            db.execute(files(__package__).joinpath('day.sql').read_text(encoding='utf-8'), [str(path), first])
-            db.execute(f"""INSERT INTO daily_rows
-                SELECT i.*, r.data AS previous FROM incoming i LEFT JOIN current_rows r
-                ON r.kind=i.kind AND r.purchase IS NOT DISTINCT FROM i.purchase AND r.entity=i.entity
-                WHERE i.entity IS NOT NULL AND (
-                    regexp_full_match(i.purchase, '{CONTROL}') OR (i.kind = 'gap' AND i.purchase IS NULL))
-                QUALIFY row_number() OVER (PARTITION BY i.kind, i.purchase, i.entity
-                    ORDER BY i.seen_at DESC, i.url DESC, i.data DESC NULLS LAST) = 1""")
-            db.execute('DROP TABLE incoming')
-            db.execute('DELETE FROM daily')
-            db.execute('''INSERT INTO daily SELECT ?, * FROM daily_rows''', [day])
-            db.execute('''DELETE FROM current_rows r USING daily_rows d
-                WHERE r.kind=d.kind AND r.purchase IS NOT DISTINCT FROM d.purchase AND r.entity=d.entity''')
-            db.execute("INSERT INTO current_rows SELECT * EXCLUDE (previous) FROM daily_rows WHERE kind <> 'gap' OR data IS NOT NULL")
-            db.execute('INSERT INTO days VALUES (?)', [day])
-        publish(db, root, day)
-        db.execute('DROP TABLE daily_rows')
-        db.execute('COMMIT')
-    except BaseException:
-        db.execute('ROLLBACK')
-        raise
-
-
-def build(root, paths):
-    root.mkdir(parents=True, exist_ok=True)
-    with duckdb.connect(str(root / 'tables.duckdb')) as db:
+    before = archive.catalog() if archive.remote or (archive.folder / CATALOG).exists() else EMPTY
+    if before['last_day'] and str(day) <= before['last_day']:
+        raise ValueError('esse dia, ou um posterior, já está nas tabelas; para refazer, use um destino novo')
+    with TemporaryDirectory(dir=root, prefix='.dia-') as scratch, duckdb.connect(f'{scratch}/day.duckdb', config=LIMITS) as db:
         db.execute("SET TimeZone = 'UTC'")
-        db.execute(f'CREATE TABLE IF NOT EXISTS current_rows ({COLUMNS})')
-        db.execute(f'CREATE TABLE IF NOT EXISTS daily (day DATE, {COLUMNS}, previous VARCHAR)')
-        db.execute('CREATE TABLE IF NOT EXISTS days (day DATE PRIMARY KEY)')
-        for path in paths:
-            apply_day(db, root, path)
+        db.execute(CURRENT_ROWS)
+        load(db, 'index_before', INDEX + ', month VARCHAR',
+             archive.files(index_file(folder, part) for folder in before['index'] for part in PARTS),
+             r"regexp_extract(filename, '([0-9-]{10})[/\\][0-9]{2}\.parquet$', 1) AS month")
+        load(db, 'open_before', ROWS + ', uf VARCHAR',
+             archive.files(open_file(before['last_day'], uf) for uf in sorted(UFS) if before['last_day']),
+             r"regexp_extract(filename, '([A-Z]{2})\.parquet$', 1) AS uf")
+        first = before['first_day'] or db.execute("""SELECT coalesce(min(strptime(regexp_extract(url, 'dataInicial=([0-9]{8})', 1), '%Y%m%d')::DATE), ?)::VARCHAR
+            FROM read_parquet(?) WHERE route = 'updates'""", [day, str(path)]).fetchone()[0]
+        for name, value in dict(answers_file=str(path), first_day=first, day=day, next_day=day + timedelta(days=1)).items():
+            db.execute(f'SET VARIABLE {name} = ?', [value])
+        db.execute(sql('answers.sql'))
+        reopened = db.execute("""SELECT DISTINCT k.uf, unnest(k.days)::VARCHAR FROM known k JOIN records r USING (control)
+            WHERE k.purchase IS NULL AND r.status = 1 AND r.deadline > getvariable('next_day')
+              AND control NOT IN (SELECT purchase FROM before)""").fetchall()
+        if reopened:
+            db.execute(f"""CREATE TABLE older AS SELECT * FROM {read_files(archive.files(table_file(d, uf) for uf, d in reopened))}
+                WHERE (kind <> 'event' OR data IS NULL) AND purchase IN (SELECT purchase FROM today) AND purchase NOT IN (SELECT purchase FROM before)""")
+            db.execute("INSERT INTO before FROM current_rows('older')")
+        db.execute(sql('day.sql'))
+        for uf in sorted(UFS):
+            write(db, root, """SELECT d.* FROM day_rows d JOIN tenders USING (purchase) WHERE uf = ?
+                ORDER BY kind, purchase, url, seen_at, entity""", table_file(day, uf), uf)
+            write(db, root, 'SELECT * EXCLUDE (uf) FROM open_rows WHERE uf = ? ORDER BY kind, purchase, url, seen_at, entity', open_file(day, uf), uf)
+        folder = f'index/{day}'
+        month = [f for f in before['index'] if f[:13] == folder[:13]]
+        for part in PARTS:
+            write(db, root, f"""SELECT * FROM (FROM index_rows UNION ALL SELECT * EXCLUDE (month) FROM index_before
+                ANTI JOIN index_rows USING (control) WHERE month = '{month[0][6:] if month else ''}') WHERE control[13:14] = ? ORDER BY control""",
+                  index_file(folder, part), part)
+        catalog = dict(first_day=first, last_day=str(day), days=[*before['days'], str(day)],
+                       index=[folder, *(f for f in before['index'] if f not in month)], gaps=list_gaps(db, before['gaps']))
+    draft = root / '.catalog.json'
+    draft.write_text(json.dumps(catalog, ensure_ascii=False), encoding='utf-8')
+    draft.replace(root / CATALOG)
+    for old in [*month, f"open/{before['last_day']}"]:
+        shutil.rmtree(root / old, ignore_errors=True)
+
+
+def build(root, paths, published=None):
+    root.mkdir(parents=True, exist_ok=True)
+    for path in paths:
+        add_day(root, Archive(published or root), path)
 
 
 def main():
@@ -112,13 +107,14 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--day', type=Path, help='responses/AAAA/MM/DD.parquet')
     source.add_argument('--rebuild', type=Path, help='pasta responses; destino vazio')
+    parser.add_argument('--published', help='endereço ou pasta das tabelas até a véspera; sem isso, o próprio destino')
     args = parser.parse_args()
-    if args.rebuild and (args.destination / 'tables.duckdb').exists():
-        parser.error('use um destino novo para refazer')
+    if args.rebuild and (args.published or (args.destination / CATALOG).exists()):
+        parser.error('para refazer, use um destino novo e nenhuma tabela publicada')
     paths = [args.day] if args.day else sorted(args.rebuild.glob('*/*/*.parquet'))
     if not paths:
         parser.error('nenhum dia no registro')
-    build(args.destination, paths)
+    build(args.destination, paths, args.published)
 
 
 if __name__ == '__main__':
