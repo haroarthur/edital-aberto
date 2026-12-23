@@ -19,6 +19,7 @@ A coleta traz o que o PNCP publicou ou mudou e declara o que não conseguiu traz
 - Uma falha também é uma linha. É ela que declara a lacuna.
 - Uma resposta repetida não atrapalha: as tabelas usam a mais recente de cada endereço e só veem mudança quando o conteúdo muda.
 - Uma página lida só para comparar entra sem o corpo quando não traz nada a ler: cada linha é igual à do acervo, já foi vista depois das tabelas, não entra no acervo ou mudou depois do dia fechado. Guardá-las inteiras quase dobraria o registro.
+- A primeira olhada na página 1 de uma lista com mais de uma página, que só diz quantas são, também entra sem o corpo. A página é lida de novo no fim, e o corpo entra então.
 - Uma rota nova do PNCP é um valor novo em `route`.
 
 ## O que a coleta faz
@@ -34,7 +35,7 @@ Entra a contratação cujo prazo de proposta termina depois da publicação e de
 
 O estado é um arquivo só: o que falta ler, o último dia fechado de cada lista, onde parou a comparação e o que foi visto depois do último dia das tabelas. O que o acervo já tem não se repete nele: a coleta consulta o [índice das tabelas](mcp.md#tabelas), e só quando lê uma lista. Uma execução sem nada a fazer não chama o PNCP, não abre o índice e grava 1 KB, com duzentos mil ou sete milhões de registros (medido).
 
-Sem o estado, o registro diz quais dias estão fechados e quais partes um histórico cita sem que alguém as tenha lido, e o índice das tabelas diz o que está no acervo. Nada disso chama o PNCP. As tabelas têm de chegar ao último dia do registro; se não chegam, a coleta pede que sejam refeitas. Com 44 mil respostas por dia, leva 31 segundos e 3 GB de memória para um mês de registro, 4,5 minutos e 6,1 GB para um ano e 12 minutos e 7,9 GB para três (medido em dados sintéticos, fora do GitHub).
+Sem o estado, o registro diz quais dias estão fechados e quais partes um histórico cita sem que alguém as tenha lido, e o índice das tabelas diz o que está no acervo. Nada disso chama o PNCP. O registro e as tabelas têm de ter os mesmos dias; se falta um dia a qualquer dos dois, a coleta para e pede que seja completado, em vez de recomeçar o acervo. Uma resposta que a coleta tinha recusado, por malformada, não conta como lida: a parte volta à fila. Com 44 mil respostas por dia, leva 31 segundos e 3 GB de memória para um mês de registro, 4,5 minutos e 6,1 GB para um ano e 12 minutos e 7,9 GB para três (medido em dados sintéticos, fora do GitHub).
 
 ## O que uma lista prova
 
@@ -46,8 +47,8 @@ Ler todas as páginas e ter todos os registros são duas coisas, e a coleta resp
 | `verified` | os registros distintos cobrem o último total informado. Na lista de abertas, contam só os que seguem abertos |
 
 - Uma página com menos linhas do que anuncia não vale: a lista para nela, e a execução seguinte recomeça dali.
-- Uma lista percorrida a que ainda falta registro é percorrida outra vez, até cobrir o total. Se uma volta inteira não traz ninguém novo, a diferença entra em `gaps.differences` e a coleta segue.
-- Na lista de abertas também entram linhas durante a leitura, e elas empurram outras para páginas já lidas sem que o total acuse. Por isso ninguém é dado como ausente antes de uma segunda volta. Em listas simuladas que andam, uma volta só acusou por engano 9,7 contratações abertas por leitura; duas, nenhuma.
+- Uma lista percorrida a que ainda falta registro é percorrida outra vez, até cobrir o total. Se uma volta inteira não traz ninguém novo, a coleta segue e declara a diferença em `gaps.differences`, até a leitura seguinte da mesma lista. O registro guarda cada página lida, e com elas a diferença de cada dia.
+- Na lista de abertas também entram linhas durante a leitura, e elas empurram outras para páginas já lidas sem que o total acuse. Por isso ninguém é dado como ausente antes de uma segunda volta. Em listas simuladas que andam, uma volta só acusou por engano 9,7 contratações abertas por leitura; duas, nenhuma. A primeira lista não tem acervo que mostre o que uma volta escondeu: ela sempre dá as duas, o que custa uns 28 minutos, uma vez (projetado de 536 páginas).
 - As listas de contratos e de atas esperam a primeira lista de abertas e as listas de contratações do dia, porque só entram com a contratação delas.
 
 ## Chamadas necessárias
@@ -59,6 +60,7 @@ Ler todas as páginas e ter todos os registros são duas coisas, e a coleta resp
 | Itens | contratação nova, ou histórico que cita um item | uma chamada traz até 500 |
 | Resultado | uma por item com resultado novo ou corrigido | não se conhece rota que traga todos. Esperar sete dias para juntar correções pouparia no máximo 7% |
 | Arquivo | uma por documento novo | em 200 históricos, documentos foram incluídos e excluídos, nunca alterados: nenhum é baixado duas vezes |
+| Lista de arquivos da contratação ou da ata | quando o histórico cita um arquivo | `documents` e as tabelas partem dela, que traz o endereço, o tipo e a situação de cada um |
 | Contrato e ata | um histórico por registro que mudou, só de contratação do acervo; do contrato, também os arquivos ou os termos quando mudam | o histórico cita o que mudou, mas só a lista de arquivos do contrato diz o tipo de cada um |
 
 Um evento de exclusão também manda ler a parte: só a resposta nova do mesmo endereço mostra que a linha saiu. De uma contratação, de um contrato ou de uma ata excluídos, nada mais se lê.
@@ -82,7 +84,7 @@ Um evento de exclusão também manda ler a parte: só a resposta nova do mesmo e
 
 Medido: em 22 de dezembro de 2026 mudaram 11.448 contratações, 11.008 contratos e 3.011 atas. No último ano o PNCP publicou 2.079.565 contratos, 5.697 por dia, e cerca de 1.445.000 contratações.
 
-Projetado para o acervo completo, em chamadas no dia médio: resultados de item, 22.400; arquivos, 17.900; contratos e atas, 13.400; históricos, 5.100; itens, 3.100; listas e comparações, 1.700. Total: 63.600, com base em 200 contratações, 20 contratos e 10 atas. A incerteza é grande: 22 de dezembro pediria 78.000, entre 60.000 e 101.000.
+Projetado para o acervo completo, em chamadas no dia médio: resultados de item, 22.400; arquivos, 17.900; contratos e atas, 13.400; históricos, 5.100; itens, 3.100; listas e comparações, 1.700. Total: 63.600, com base em 200 contratações, 20 contratos e 10 atas. Essa conta não tem as listas de arquivos das contratações e das atas, cerca de 4.800 por dia (projetado de 231 históricos de contratação e 10 de ata). A incerteza é grande: 22 de dezembro pediria 78.000, entre 60.000 e 101.000.
 
 O orçamento por idade do acervo e tipo de dia, da chamada à recuperação, está em [architecture.md](architecture.md#orçamento).
 
@@ -117,7 +119,7 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 
 | Acontece | A coleta |
 | --- | --- |
-| Queda, 429 ou 5xx | tenta de novo com espera crescente; esgotadas as tentativas, registra a falha e segue. A parte volta a ser pedida 1, 4, 9 e 16 horas depois da primeira vez, e assim por diante, e não segura o dia |
+| Queda, 429 ou 5xx | tenta de novo com espera crescente; esgotadas as tentativas, registra a falha e segue. A parte volta a ser pedida 1, 4, 9 e 16 horas depois da primeira falha, e assim por diante. De uma contratação aberta, ela segura o dia até a quarta falha, nove horas depois da primeira. Assim uma queda curta não solta o dia com abertas por ler, e um endereço que não responde vira lacuna sem deixar as outras contratações fora das tabelas |
 | Execução morta antes de gravar o estado | as respostas ficam em um arquivo `.partial`, que não entra no registro. A seguinte devolve à fila o que ele mostra, relê o que faltou confirmar e só então o libera, do mais antigo para o mais novo; nada se perde, e nenhuma resposta entra no registro depois de uma mais nova |
 | Duas execuções ao mesmo tempo | na mesma pasta, a segunda é recusada. Em máquinas diferentes, gastam chamadas repetidas, e uma resposta que entra no registro depois de uma mais nova faz as tabelas voltarem ao valor antigo. O projeto roda uma coleta por vez |
 | Dia que não cabe no tempo | abertas em dia; o resto espera e aparece como atraso |
@@ -137,4 +139,5 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 - A comparação mensal de atas permanece sem cobertura. Uma ata alterada antes de a contratação dela entrar no acervo só tem o histórico lido quando muda de novo. Cancelamento, erro e falta em uma lista não provam exclusão.
 - Se um dia fechado também ganhasse registros durante a leitura, o que nunca foi visto, uma lista poderia cobrir o total sem um deles. A comparação semanal ou mensal o acharia.
 - Uma volta que atravessa duas execuções não é uma leitura contínua. A diferença que ela declara pode ser só o movimento da lista entre as duas.
-- `collect` usa uma conexão por vez, e quatro são o teto do projeto, não uma exigência. No acervo completo, sem os arquivos, que são de `documents`, um dia útil pede de 9 a 15 horas das 16,7 que vinte execuções de 50 minutos dão, conforme a demora medida das respostas, e o trabalho com hora marcada, de 1 a 4. Uma conexão basta enquanto um histórico demorar em média até 1,4 s em dia útil. Se todo dia fosse como o pior trecho medido, 1,9 s, o atraso chegaria a um dia e sumiria no fim de semana (projetado). `documents` roda ao lado, com a própria conexão. O ritmo por horas e o uso em produção continuam sem medida.
+- `collect` usa uma conexão por vez, e quatro são o teto do projeto, não uma exigência. No acervo completo, sem os arquivos, que são de `documents`, um dia útil pede de 10 a 14 horas das 16,7 que vinte execuções de 50 minutos dão, conforme a demora medida das respostas, e o trabalho com hora marcada, de 1 a 4. Uma conexão basta enquanto um histórico demorar em média até 1,6 s em dia útil. Se todo dia fosse como o pior trecho medido, 1,9 s, o atraso chegaria a oito horas e sumiria no fim de semana (projetado).
+- O que uma conexão só deixa de ter é a recuperação rápida: uma semana parada leva de 6 a 12 dias para sumir da fila, em vez dos cerca de três do ritmo de quatro conexões ([orçamento](architecture.md#orçamento)). As abertas vão na frente e ficam em dia em até dois dias (projetado). `documents` roda ao lado, com a própria conexão. O ritmo por horas e o uso em produção continuam sem medida.

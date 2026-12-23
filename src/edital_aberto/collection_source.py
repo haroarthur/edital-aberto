@@ -23,7 +23,7 @@ PAGED = set(HISTORY_KIND) | {"items"}
 @dataclass(frozen=True)
 class Page:
     pages: int
-    total: int
+    total: int | None
     rows: dict
 
 
@@ -58,9 +58,12 @@ def summary(kind, row):
 
 
 def list_page(route, status, body, page):
-    """Read one page of a list, or None when it does not carry the rows its own header announces."""
+    """Read one page of a list, or None when it does not carry the rows its own header announces.
+
+    A page past the end of a list that shrank is empty and says nothing about the total.
+    """
     if status == 204:
-        return Page(0, 0, {})
+        return Page(0, 0 if page == 1 else None, {})
     answer = payload(body) if status == 200 else None
     if not isinstance(answer, dict):
         return None
@@ -71,9 +74,13 @@ def list_page(route, status, body, page):
             or len(received) != max(0, min(size, total - size * (page - 1)))):
         return None
     try:
-        return Page(pages, total, dict(summary(LIST_KINDS[route], row) for row in received))
+        return Page(pages, total if pages or page == 1 else None, dict(summary(LIST_KINDS[route], row) for row in received))
     except (ValueError, AttributeError):
         return None
+
+
+def scope_of(route, filters):
+    return f"{route}:{filters.get('codigoModalidadeContratacao', '')}"
 
 
 def dates(start, end):

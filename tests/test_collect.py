@@ -5,6 +5,7 @@ import json
 import re
 from collections import Counter
 from datetime import UTC, date, datetime, timedelta
+from itertools import count
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
@@ -265,20 +266,22 @@ def test_a_row_that_leaves_a_closed_day_is_not_lost_and_the_last_total_counts(tm
     assert [query["pagina"] for path, query in pncp.calls if query.get("codigoModalidadeContratacao") == "7" and path == UPDATES] == ["1", "2", "1"]
 
 
-def test_an_open_tender_pushed_onto_a_page_already_read_is_not_missing(tmp_path, captures):
-    """Review: a moving list hid open tenders, and the count alone did not show it."""
+@pytest.mark.parametrize("first", [False, True])
+def test_an_open_tender_pushed_onto_a_page_already_read_is_not_missing(tmp_path, captures, first):
+    """Review: a moving list hid open tenders, and the count alone did not show it, least of all in the first list."""
     rows = open_rows(captures)[:62]
     moved, entered, left = rows[49]["numeroControlePNCP"], rows[61], rows[60]
     pncp = Pncp(captures)
-    at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
-    tables(tmp_path, *told(row for row in rows if row is not entered))
+    if not first:
+        at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
+        tables(tmp_path, *told(row for row in rows if row is not entered))
     before = rows[:60] + [left]
     # After the last page, one tender is revoked there and a new one enters at the top: the total stays the same.
     after = [entered] + rows[:60]
     pncp.show(OPEN_LIST, lambda page: after if pncp.paths().count(OPEN_LIST) > 2 else before)
     result = run(tmp_path, pncp)["comparisons"]["open"]
     assert (result["total"], result["verified"], result["missing"]) == (61, True, 0)
-    assert asked(moved, "historico") not in map(list, pncp.details())
+    assert (tuple(asked(moved, "historico")) in pncp.details()) == first
 
 
 def test_a_total_that_the_rows_never_reach_is_declared_and_does_not_block(tmp_path, captures):
@@ -290,10 +293,17 @@ def test_a_total_that_the_rows_never_reach_is_declared_and_does_not_block(tmp_pa
     comparison = result["comparisons"]["open"]
     assert (comparison["total"], comparison["distinct"], comparison["traversed"], comparison["verified"]) == (60, 59, True, False)
     [difference] = result["gaps"]["differences"]
-    assert (difference["list"].partition(":")[0], difference["total"], difference["distinct"]) == ("open_proposals", 60, 59)
+    assert (difference["list"], difference["total"], difference["distinct"]) == ("open", 60, 59)
     assert result["linked_lists_waiting_for"] == [] and CONTRACT_UPDATES in pncp.paths()
     # One whole pass more, and no other: two pages twice, after the first page that tells how many there are.
     assert [query["pagina"] for path, query in pncp.calls if path == OPEN_LIST] == ["1", "2", "1", "1", "2", "1"]
+    # The next reading of a list replaces what the last one declared.
+    file, declared = tmp_path / "state.json", []
+    for shown in (rows + rows[:1], rows):
+        file.write_text(json.dumps(json.loads(file.read_text()) | dict(open=dict(checked="2026-12-16"))))
+        pncp.show(OPEN_LIST, shown)
+        declared.append(len(run(tmp_path, pncp)["gaps"]["differences"]))
+    assert declared == [1, 0]
 
 
 def test_absence_needs_a_tender_open_during_the_whole_survey(tmp_path, captures):
@@ -425,6 +435,7 @@ def test_a_lost_state_comes_back_from_the_record_and_the_tables(tmp_path, captur
     half_read, changed = row_of(captures, OPEN), row_of(captures, CLOSED_ON_DAY)
     new = changed | {"numeroControlePNCP": DELETED}
     finished = min(open_rows(captures), key=lambda row: row["dataEncerramentoProposta"])
+    at_rest(tmp_path, pncp)
     tables(tmp_path, *told([changed | {"valorTotalEstimado": 1}]), day=EVE)
     for mode, row in enumerate((finished, half_read, changed, new), start=7):
         pncp.show(UPDATES, [row], mode=mode)
@@ -437,13 +448,24 @@ def test_a_lost_state_comes_back_from_the_record_and_the_tables(tmp_path, captur
     pncp.stop = stop
     run(tmp_path, pncp)
     assert tuple(asked(finished["numeroControlePNCP"], "itens")) in pncp.details()
-    joined = record.join_day(tmp_path, DAY)
+    joined, before = record.join_day(tmp_path, DAY), record.record_path(tmp_path, EVE)
     (tmp_path / "state.json").unlink()
     pncp.calls.clear()
-    with pytest.raises(ValueError, match="refaça as tabelas"):
-        run(tmp_path, pncp)
-    assert pncp.calls == [] and not (tmp_path / "state.json").exists()
+
+    def refused():
+        with pytest.raises(ValueError, match="complete a pasta responses ou refaça as tabelas"):
+            run(tmp_path, pncp)
+        return pncp.calls == [] and not (tmp_path / "state.json").exists()
+
+    away = joined.rename(tmp_path / "away.parquet")
+    assert refused(), "the tables without a record"
+    away.rename(joined)
+    record.record_path(tmp_path / "earlier", EVE).rename(before)
+    assert refused(), "the record goes further than the tables"
     build(tmp_path / "public", [joined])
+    before.rename(away)
+    assert refused(), "the record lacks a day of the tables"
+    away.rename(before)
     pncp.show(OPEN_LIST, [finished, half_read])
     # The monthly comparison would also find a tender without a history, so the run ends before it.
     stopped_at = PUBLICATIONS
@@ -451,6 +473,52 @@ def test_a_lost_state_comes_back_from_the_record_and_the_tables(tmp_path, captur
     assert UPDATES not in pncp.paths()
     assert pncp.details() == [tuple(asked(OPEN, part)) for part in ("historico", "arquivos")]
     assert {level: waiting["count"] for level, waiting in backlog.items()} == {"1": 2}
+
+
+def test_a_refused_answer_does_not_stop_the_recovery_and_is_asked_for_again(tmp_path, captures):
+    """Review: one malformed answer, in a record that is never rewritten, made every recovery fail."""
+    tenders, half_read = open_rows(captures)[:5], open_rows(captures)[5:65]
+    undecoded, undated, uncategorized, no_items, no_files = controls = [row["numeroControlePNCP"] for row in tenders]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    (tmp_path / "staged/earlier.jsonl").write_bytes(record.encode(
+        ("items", ORIGIN + address(undated, "itens?pagina=1&tamanhoPagina=500"), READ, 200, b"[]")))
+    pncp.show(UPDATES, tenders, mode=8)
+    pncp.show(OPEN_LIST, tenders + half_read[50:])
+    pncp.history(undated, (4, 1, "ontem"))
+    pncp.history(uncategorized, ("x", 0, "2026-12-22T10:00:00"))
+    pncp.history(no_items, (4, 0, "2026-12-22T10:00:00"))
+    pncp.history(no_files, (6, 0, "2026-12-22T10:00:00"))
+    good = dict(pncp.answers), dict(pncp.lists)
+    pncp.answers |= {address(undecoded, "historico?pagina=1&tamanhoPagina=500"): (200, b'[{"usuarioNome":"\xff"}]'),
+                     address(no_items, "itens?pagina=1&tamanhoPagina=500"): (200, b'[{"descricao":"\xff"}]'),
+                     address(no_files, "arquivos"): (200, b"<html></html>")}
+    refused_lists = {"5": b'{"data":[{"objetoCompra":"\xff"}],"totalRegistros":1,"totalPaginas":1,"numeroPagina":1}',
+                     "6": b'{"data":[],"totalRegistros":"0","totalPaginas":0,"numeroPagina":1}'}
+    for mode, body in refused_lists.items():
+        pncp.lists[UPDATES, mode] = lambda page, size, body=body: (200, body)
+    # After the first look, page 1 fails. One list still has its second page, and the other one shrank and has none.
+    for mode, second in (("4", listed(half_read[50:], 60, 2, 50)), ("7", (204, b""))):
+        pncp.lists[UPDATES, mode] = lambda page, size, second=second, looks=count(): (
+            second if page == 2 else (500, b"") if next(looks) else listed(half_read[:size], 60, 1, size))
+    assert run(tmp_path, pncp)["backlog"]["0"]["failing"] == 4
+    build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
+    (tmp_path / "state.json").unlink()
+    pncp.answers, pncp.lists = good
+    pncp.history(undated)
+    pncp.calls.clear()
+
+    def stop(path):
+        # The monthly comparison would find every tender missing from the lists by publication.
+        if path == PUBLICATIONS:
+            raise collection.TimeBudget
+
+    pncp.stop = stop
+    run(tmp_path, pncp)
+    assert {(query["codigoModalidadeContratacao"], query["dataInicial"]) for path, query in pncp.calls if path == UPDATES} == {
+        (mode, "20261222") for mode in ("4", "5", "6", "7")}
+    assert {path for path in pncp.details() if path[1] == "historico"} == {
+        tuple(asked(control, "historico")) for control in controls if control != uncategorized}
 
 
 # What changed and what left
@@ -573,28 +641,46 @@ def test_contracts_and_atas_enter_only_with_their_tender(tmp_path, captures):
 # The queue
 
 
-def test_open_tenders_go_first_by_deadline_and_a_failing_part_waits_ever_longer(tmp_path, captures):
-    """Review: parts that always fail were asked for in every run, for ever, before the work of the day."""
+def test_open_tenders_go_first_by_deadline(tmp_path, captures):
+    """specs/collection.md: open tenders by deadline, then the closed ones."""
     urgent, later = sorted(open_rows(captures), key=lambda row: row["dataEncerramentoProposta"])[:2]
-    closed = row_of(captures, CLOSED_ON_DAY)
-    order = [tuple(asked(row["numeroControlePNCP"], "historico")) for row in (urgent, later, closed)]
+    rows = row_of(captures, CLOSED_ON_DAY), later, urgent
     pncp = Pncp(captures)
     at_rest(tmp_path, pncp)
-    for mode, row in enumerate((closed, later, urgent), start=1):
+    for mode, row in enumerate(rows, start=1):
         pncp.show(UPDATES, [row], mode=mode)
     pncp.stop = lambda path: setattr(pncp, "now", pncp.now + timedelta(seconds=1))
-    pncp.answers[address(urgent["numeroControlePNCP"], "historico?pagina=1&tamanhoPagina=500")] = 500, b""
-    result = run(tmp_path, pncp)
-    assert [path for path in pncp.details() if path in order] == order
-    # What PNCP does not answer is a gap that the record already shows, so it does not hold the day.
-    assert result["ready_to_join"] and (result["backlog"]["0"]["count"], result["backlog"]["0"]["failing"]) == (1, 1)
-    asked_at = []
-    for hour in range(1, 27):
+    run(tmp_path, pncp)
+    histories = [path for path in pncp.details() if path[1] == "historico"]
+    assert histories == [tuple(asked(row["numeroControlePNCP"], "historico")) for row in reversed(rows)]
+
+
+def test_a_failing_part_waits_ever_longer_and_only_a_lasting_failure_lets_the_day_go(tmp_path, captures):
+    """Review: parts that always fail were asked for in every run, and one failed reading released the day."""
+    row = max(open_rows(captures), key=lambda row: row["dataEncerramentoProposta"])
+    history = tuple(asked(row["numeroControlePNCP"], "historico"))
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    pncp.show(UPDATES, [row], mode=8)
+    pncp.answers["/api/pncp/v1/orgaos/" + "/".join(history) + "?pagina=1&tamanhoPagina=500"] = 500, b""
+
+    def stop(path):
+        if path.startswith("orgaos/"):
+            raise collection.TimeBudget
+
+    # What waited long before its first failure is not tried any sooner after it.
+    pncp.stop = stop
+    run(tmp_path, pncp)
+    pncp.stop, pncp.now = lambda path: None, pncp.now + timedelta(hours=10)
+    asked_at, ready = [], []
+    for hour in range(27):
         pncp.calls.clear()
+        result = run(tmp_path, pncp)
+        asked_at += [hour] * (history in pncp.details())
+        ready += [hour] * result["ready_to_join"]
+        assert result["backlog"]["0"]["failing"] == 1
         pncp.now += timedelta(hours=1)
-        run(tmp_path, pncp)
-        asked_at += [hour] * (order[0] in pncp.details())
-    assert asked_at == [1, 4, 9, 16, 25]
+    assert asked_at == [0, 1, 4, 9, 16, 25] and ready == list(range(9, 27))
 
 
 def test_what_pncp_no_longer_serves_is_recorded_and_not_asked_again(tmp_path, captures):

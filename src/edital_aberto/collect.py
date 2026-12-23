@@ -19,7 +19,8 @@ from . import collection_record as record
 from .collection_index import Index
 from .collection_recovery import recover
 from .collection_source import (ADDRESSES, BRAZIL, DELETION, HISTORIES, HISTORY_KIND, LIST_KINDS, PAGED, UPDATE_LISTS,
-                                anniversary, changes, dates, kind_of, list_page, open_filters, payload, request)
+                                anniversary, changes, dates, kind_of, list_page, open_filters, payload, request,
+                                scope_of)
 from .pncp import client, endpoints as e
 
 
@@ -30,6 +31,10 @@ PRICE_GAP = "O PNCP não oferece lista de atas por publicação. A lista por vig
 NOT_SERVED = {404, 410, 422}
 LINKED_SCOPES = "contract_updates:", "price_record_updates:"
 OPEN, CLOSED, LINKED = range(3)
+# The fourth failure comes nine hours after the first, which tells a part that does not answer from a short outage. A day
+# that waited for it any longer would keep every other tender out of the tables.
+GAP_FAILURES = 4
+NEVER_FAILED = 0, None
 
 
 class TimeBudget(Exception):
@@ -37,17 +42,13 @@ class TimeBudget(Exception):
 
 
 def new_state(since):
-    return dict(since=since.isoformat(), closed={}, scans={}, lists={}, comparisons={}, differences=[], recent={},
-                pending={}, oldest=None, open={}, month=None)
+    return dict(since=since.isoformat(), closed={}, scans={}, lists={}, comparisons={}, recent={}, pending={},
+                oldest=None, open={}, month=None)
 
 
 def day_of(moment):
     """The Brazilian day of a moment, or nothing when there is none: the whole history is then news."""
     return datetime.fromisoformat(moment).astimezone(BRAZIL).date().isoformat() if moment else ""
-
-
-def scope_of(route, filters):
-    return f"{route}:{filters.get('codigoModalidadeContratacao', '')}"
 
 
 class Collector:
@@ -140,6 +141,7 @@ class Collector:
 
         Only the list of open proposals also gains rows while it is read. A row that enters pushes another one onto a page
         already read, and a row that left hides it from the count, so an expected row is absent only after a second pass.
+        The first such list has no archive to tell what it hid, so it always takes the second pass, and whole.
         """
         key = f"{route}:{json.dumps(filters, sort_keys=True, separators=(',', ':'))}"
         cursor = self.state["scans"].setdefault(key, dict(page=None, total=None, seen={}, before=None))
@@ -163,15 +165,14 @@ class Collector:
                 return self.visit(route, rows, expected)
 
             self.read(route, None, page, filters, keep=visit)
-            # A page past the end of a list that shrank is empty and says nothing about the total.
-            if view and (view.pages or page == 1):
+            if view and view.total is not None:
                 cursor["total"] = view.total
             return view
 
-        def absent():
+        def hidden():
             now, recent = self.clock(), self.state["recent"]
-            return route == "open_proposals" and any(entry.deadline > now for control, entry in expected.items()
-                                                     if control not in seen and control not in recent)
+            return route == "open_proposals" and ("checked" not in self.state["open"] or any(
+                entry.deadline > now for control, entry in expected.items() if control not in seen and control not in recent))
 
         def covered():
             now = self.clock()
@@ -193,16 +194,13 @@ class Collector:
                 while page := cursor["page"]:
                     if read(page) is None:
                         return None, result(error=f"página {page} incompleta")
-                    cursor["page"] = 0 if cursor["before"] is not None and covered() >= 0 and not absent() else page - 1
-                if covered() >= 0 and (cursor["before"] is not None or not absent()) or len(seen) == cursor["before"]:
+                    cursor["page"] = 0 if cursor["before"] is not None and covered() >= 0 and not hidden() else page - 1
+                if covered() >= 0 and (cursor["before"] is not None or not hidden()) or len(seen) == cursor["before"]:
                     del self.state["scans"][key]
-                    outcome = result(traversed=True, verified=covered() >= 0)
-                    if not outcome["verified"]:
-                        self.state["differences"].append(dict(list=key, total=cursor["total"], distinct=len(seen), read_at=self.clock()))
-                    return seen, outcome
+                    return seen, result(traversed=True, verified=covered() >= 0)
                 cursor.update(page=None, before=len(seen))
         finally:
-            # An update list always keeps its pages, so one look at the archive serves all of them.
+            # Which pages of an update list to keep does not depend on the archive, so one look at it serves all of them.
             self.visit(route, unvisited, {})
 
     def visit(self, route, rows, expected):
@@ -248,7 +246,7 @@ class Collector:
         """Ask for a part. The history then brings what changed since `after`, the day it was last asked for."""
         group = self.state["pending"].setdefault(control, dict(since=seen, after=after, parts={}))
         group.update(deadline=deadline, after=min(after, group["after"]) if group["after"] is not None else after)
-        group["parts"].setdefault(part, 0)
+        group["parts"].setdefault(part, NEVER_FAILED)
 
     def update_lists(self, *, tenders):
         state = self.state
@@ -334,19 +332,19 @@ class Collector:
         group = self.state["pending"][control]
         level = (LINKED if kind_of(control) != "compra" or part.startswith("item_results")
                  else OPEN if group["deadline"] > self.clock() else CLOSED)
-        return level, group["parts"][part], group["deadline"] if level == OPEN else group["since"], part not in HISTORY_KIND
+        return level, group["parts"][part][0], group["deadline"] if level == OPEN else group["since"], part not in HISTORY_KIND
 
     def due(self, group, part):
-        """What keeps failing is asked for again 1, 4, 9, 16 hours after the first time, and so on, ever less often."""
-        tries = group["parts"][part]
-        return not tries or self.now() - datetime.fromisoformat(group["since"]) >= timedelta(hours=tries ** 2)
+        """What keeps failing is asked for again 1, 4, 9, 16 hours after the first failure, and so on, ever less often."""
+        failures, first = group["parts"][part]
+        return not failures or self.now() - datetime.fromisoformat(first) >= timedelta(hours=failures ** 2)
 
-    def read_part(self, control, part, tries):
+    def read_part(self, control, part, failures):
         """Every row of a part, none when PNCP no longer serves it, or None when it could not be read whole."""
         route, _, argument = part.partition(":")
         rows, previous = [], None
         for page in count(1):
-            status, body = self.read(route, control, page, argument, retries=1 if tries else 3)
+            status, body = self.read(route, control, page, argument, retries=1 if failures else 3)
             disposition, received, _ = e.payload_rows(e.REGISTRY[route], status, payload(body))
             if disposition not in {"ok", "empty"}:
                 return [] if status in NOT_SERVED else None
@@ -361,10 +359,11 @@ class Collector:
     def settle(self, control, part):
         """Read one part, take it off the queue and queue what a history says has changed."""
         group = self.state["pending"][control]
-        rows = self.read_part(control, part, group["parts"][part])
+        failures, first = group["parts"][part]
+        rows = self.read_part(control, part, failures)
         news = changes(control, rows, group["after"]) if rows is not None and part in HISTORY_KIND else None
         if rows is None or part in HISTORY_KIND and news is None:
-            group["parts"][part] += 1
+            group["parts"][part] = failures + 1, first or self.now().astimezone(UTC).isoformat(timespec="seconds")
             self.failed.add((control, part))
             return ()
         del group["parts"][part]
@@ -382,7 +381,7 @@ class Collector:
             if action == DELETION:
                 added = set()
                 group["parts"].clear()
-            group["parts"] = dict.fromkeys(added, 0) | group["parts"]
+            group["parts"] = dict.fromkeys(added, NEVER_FAILED) | group["parts"]
             group["after"] = None
         if not group["parts"]:
             del self.state["pending"][control]
@@ -412,10 +411,11 @@ class Collector:
         now, levels = self.now(), {}
         for control, group in self.state["pending"].items():
             age = max(0, int((now - datetime.fromisoformat(group["since"])).total_seconds()))
-            for part, tries in group["parts"].items():
-                level = levels.setdefault(str(self.rank(control, part)[0]), dict(count=0, failing=0, oldest_seconds=0))
+            for part, (failures, _) in group["parts"].items():
+                level = levels.setdefault(str(self.rank(control, part)[0]), dict(count=0, failing=0, gaps=0, oldest_seconds=0))
                 level["count"] += 1
-                level["failing"] += tries > 0
+                level["failing"] += failures > 0
+                level["gaps"] += failures >= GAP_FAILURES
                 level["oldest_seconds"] = max(level["oldest_seconds"], age)
         return levels
 
@@ -440,7 +440,7 @@ class Collector:
 
     def run(self, staged):
         stopped, certificate = None, None
-        if self.lost and record.record_files(self.root):
+        if self.lost and (self.index.days or record.record_files(self.root)):
             self.recover()
         for log in [*sorted(staged.glob("*.partial")), *(record.unjoined(self.root, staged) if self.lost else ())]:
             self.adopt(log)
@@ -478,10 +478,11 @@ class Collector:
         state, backlog = self.state, self.backlog()
         for stats in self.calls.values():
             stats["calls_per_second"] = stats["calls"] / stats["seconds"] if stats["seconds"] else 0
-        waiting, urgent = self.linked_lists_waiting_for(), backlog.get(str(OPEN), dict(count=0, failing=0))
+        waiting, urgent = self.linked_lists_waiting_for(), backlog.get(str(OPEN), dict(count=0, gaps=0))
         day = self.day.isoformat()
-        # What always fails is a gap the record already shows. It does not hold the day back.
-        ready = (not waiting and urgent["count"] == urgent["failing"]
+        short = [dict(list=name) | result for name, result in (state["lists"] | state["comparisons"]).items()
+                 if result["traversed"] and not result["verified"]]
+        ready = (not waiting and urgent["count"] == urgent["gaps"]
                  and all(state["closed"].get(scope, "") >= day for scope in LINKED_SCOPES))
         return dict(
             day=day, ready_to_join=ready, stop=stopped, certificate=certificate, lists=state["lists"],
@@ -489,7 +490,7 @@ class Collector:
             scans={key: dict(next_page=scan["page"], distinct=len(scan["seen"]), total=scan["total"])
                    for key, scan in state["scans"].items()},
             backlog=backlog, awaiting_tables=len(state["recent"]),
-            gaps=dict(price_record_publications=PRICE_GAP, differences=state["differences"], unread_events=sorted(map(list, self.unread), key=str)),
+            gaps=dict(price_record_publications=PRICE_GAP, differences=short, unread_events=sorted(map(list, self.unread), key=str)),
             usage=dict(routes=self.calls, refusals=sum(stats["refusals"] for stats in self.calls.values()),
                        downloaded_gb=sum(stats["bytes"] for stats in self.calls.values()) / 1e9,
                        seconds=time.monotonic() - self.started, cpu_seconds=time.process_time() - self.cpu,

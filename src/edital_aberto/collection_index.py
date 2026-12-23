@@ -20,14 +20,14 @@ CONTROLS = {"compra": "%-1-______/____", "contrato": "%-2-______/____"}
 class Index:
     def __init__(self, folder, spill):
         self.db = duckdb.connect(config={"threads": 2, "memory_limit": "4GB", "temp_directory": str(spill)})
-        self.first_day = self.last_day = None
+        self.first_day, self.days = None, []
         try:
             catalog = json.loads((folder / "catalog.json").read_bytes())
         except FileNotFoundError:
             self.db.execute("""CREATE TABLE sightings (control VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
                 opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR, history_at TIMESTAMPTZ, filename VARCHAR)""")
         else:
-            self.first_day, self.last_day = catalog["first_day"], catalog["last_day"]
+            self.first_day, self.days = catalog["first_day"], catalog["days"]
             # A record has one whole row in the edition of each month that touched it, so the last file name has the newest.
             self.db.read_parquet([str(folder / name / "*.parquet") for name in catalog["index"]], filename=True).create_view("sightings")
 
