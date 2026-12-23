@@ -18,7 +18,11 @@ O programa MCP usa stdio e oferece `search` (palavras no objeto e nos itens, com
 
 O `.mcpb` já inclui o executável e seu runtime. Para construir em macOS ou Windows, com Python 3.13 no ambiente de **build**: `python -m pip install ".[pack]"` e `python scripts/build_mcpb.py edital-aberto.mcpb`. Abra o arquivo no Claude Desktop e informe o endereço dos derivados e as siglas dos estados. O endereço público definitivo depende da publicação dos derivados.
 
-| Ambiente | Instalação | Primeira consulta | Disco e memória |
-| --- | --- | --- | --- |
-| Runners hospedados macOS e Windows | Medição automatizada pendente | Medição pendente | Medição pendente |
-| Claude Desktop em macOS e PC Windows, sem Python | Abertura do arquivo e chamada autenticada ainda não verificadas | Medição pendente | Medição pendente |
+O [teste hospedado no GitHub](https://github.com/haroarthur/edital-aberto/actions/runs/51268690860) abriu o pacote com o `PATH` vazio e consultou uma contratação de medicamentos gravada. No Windows, usou um caminho relativo e outro absoluto com letra de unidade.
+
+| Ambiente hospedado | Pacote (bytes) | Arquivos instalados (bytes) | Extração (ms) | Resposta (ms) | Memória (bytes) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| macOS ARM64 | 31.284.539 | 84.295.667 | 299 | 179 | 53.313.536 |
+| Windows x64 | 23.726.173 | 60.815.894 | 379 a 398 | 707 a 736 | 43.913.216 a 44.859.392 |
+
+A memória é uma amostra residente por chamada, não o pico. O tamanho do pacote indica os bytes da transferência do instalador, não o volume da primeira consulta ao acervo publicado. O teste não mediu a instalação dentro do Claude Desktop, uma chamada em sessão autenticada ou o desempenho em um PC Windows físico.
