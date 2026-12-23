@@ -172,6 +172,25 @@ def test_full_pages_do_not_multiply_the_answer(tmp_path, monkeypatch):
     assert reader(folder).ask('query', dict(sql='SELECT count(*) AS n FROM item'))['linhas'] == [dict(n=20000)]
 
 
+def test_a_question_does_not_hold_every_item_in_memory(food, monkeypatch):
+    """The owner asked for the first question to be tried at national size. There a search kept the content of every item
+    with a common word, and DuckDB, guessing the country from its small first state, held all the items to join them."""
+    path = food / 'published/open/2026-12-22/TO.parquet'
+    with duckdb.connect() as db:
+        db.execute(f"CREATE TABLE rows AS FROM '{path}'")
+        db.execute(f"""COPY (SELECT rows.* REPLACE (printf('00918900000112-1-%06d/2027', n) AS purchase)
+            FROM rows, range(1, 5001) r(n) WHERE kind = 'purchase'
+            UNION ALL SELECT kind, purchase, n::VARCHAR, url, seen_at, json_merge_patch(data, json_object('numeroItem', n))::VARCHAR
+            FROM (SELECT *, row_number() OVER () AS place FROM rows WHERE kind = 'item') JOIN range(1, 80001) r(n) ON n % 4 + 1 = place)
+            TO '{path}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20480)""")
+    monkeypatch.setattr(service, 'SETTINGS', service.SETTINGS | dict(memory_limit='200MB', threads=1))
+    small = reader(food / 'published')
+    [hit] = small.ask('search', dict(words='tipo'))['resultados']
+    assert (hit['itens_com_as_palavras'], [item['numeroItem'] for item in hit['primeiros_itens']]) == (80000, [1, 2, 3, 4, 5])
+    sql = "SELECT count(i.data->>'descricao') AS n FROM purchase p JOIN item i USING (purchase)"
+    assert small.ask('query', dict(sql=sql))['linhas'] == [dict(n=80000)]
+
+
 def test_current_rows_match_the_current_model(sergipe):
     root, [first, _] = sergipe
     rebuild(SERGIPE, root / 'model.sqlite3', fixture=True)
@@ -507,13 +526,13 @@ def test_sql_reaches_no_other_file_network_or_extension(food, sql):
 
 
 @pytest.mark.parametrize('sql', [
-    'DROP TABLE open_now', 'SELECT 1; SELECT 2', 'SELECT 1) t; DROP TABLE open_now; SELECT * FROM (SELECT 1',
+    'DROP TABLE purchase', 'SELECT 1; SELECT 2', 'SELECT 1) t; DROP TABLE purchase; SELECT * FROM (SELECT 1',
     "COPY (SELECT 1) TO '{folder}/new.csv'"])
 def test_query_takes_a_single_select(food, sql):
     one = reader(food / 'published')
     with pytest.raises((ValueError, duckdb.Error)):
         one.ask('query', dict(sql=sql.format(folder=food / 'published')))
-    assert one.db.execute('SELECT count(*) FROM open_now').fetchone() == (1,) and not (food / 'published/new.csv').exists()
+    assert one.db.execute('SELECT count(*) FROM purchase').fetchone() == (1,) and not (food / 'published/new.csv').exists()
 
 
 def test_archive_accepts_windows_absolute_folder_and_requires_https_for_urls():

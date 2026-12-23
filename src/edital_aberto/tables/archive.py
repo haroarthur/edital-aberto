@@ -47,8 +47,11 @@ QUALIFY row_number() OVER (PARTITION BY url ORDER BY p.seen_at DESC) = 1"""
 
 
 def read_files(paths):
-    """SQL that reads these files. A file's path says its edition and its state."""
-    return "read_parquet([" + ', '.join("'" + path.replace("'", "''") + "'" for path in paths) + "], filename = true)"
+    """SQL that reads these files. A file's path says its edition and its state. DuckDB guesses the rows of a set of files
+    from the first one, often the smallest state, and holds the smaller side of a join in memory: the number keeps it
+    from ever choosing the files."""
+    return ("read_parquet([" + ', '.join("'" + path.replace("'", "''") + "'" for path in paths)
+            + "], filename = true, explicit_cardinality = 1000000000)")
 
 
 def table_file(day, uf):

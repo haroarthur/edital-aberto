@@ -20,34 +20,31 @@ SECONDS = 20
 
 # The words must be in the title, or in one same item with the title completing them, and that item is the one
 # the benefit is asked of. A value up to 1 real is a placeholder, so it neither passes nor fails a value filter.
-# Each item is judged before the join, so that only the ones with a word keep their content in memory.
+# Only numbers are kept until the page is known: a common word is in most items, and their content would not fit in memory.
 SEARCH = r"""CREATE OR REPLACE TEMP TABLE found AS
 WITH tender AS (
-    SELECT *, strip_accents(lower(data->>'objetoCompra')) AS text, (data->>'valorTotalEstimado')::DOUBLE AS value
+    SELECT purchase, strip_accents(lower(data->>'objetoCompra')) AS text, <words in text> AS words,
+           (data->>'valorTotalEstimado')::DOUBLE AS value
     FROM purchase
     WHERE ($municipio IS NULL OR strip_accents(lower(data->>'$.unidadeOrgao.municipioNome')) = strip_accents(lower($municipio)))
       AND ($cnpj IS NULL OR (data->>'$.orgaoEntidade.cnpj') = upper(regexp_replace($cnpj, '\W', '', 'g')))
       AND ($modalidade IS NULL OR (data->>'modalidadeId')::INTEGER = $modalidade)
       AND ($prazo_ate IS NULL OR (data->>'dataEncerramentoProposta')::DATE <= $prazo_ate::DATE)
-), title AS (SELECT purchase, <words in text> AS words FROM tender),
-described AS (
-    SELECT *, strip_accents(lower(data->>'descricao')) AS text, coalesce((data->>'orcamentoSigiloso')::BOOLEAN, false) AS secret,
-           $beneficio IS NULL OR coalesce((data->>'tipoBeneficio')::INTEGER = $beneficio, false) AS benefited
-    FROM item
 ), judged AS (
-    SELECT purchase, secret, benefited, <words in text> AS words, CASE WHEN benefited AND list_bool_or(<words in text>)
-           THEN {'number': (data->>'numeroItem')::INTEGER, 'data': data, 'seen_at': seen_at::VARCHAR} END AS hit
-    FROM described
+    SELECT purchase, entity::INTEGER AS number, data->>['descricao', 'orcamentoSigiloso', 'tipoBeneficio'] AS said,
+           strip_accents(lower(said[1])) AS text, <words in text> AS words, coalesce(said[2]::BOOLEAN, false) AS secret,
+           $beneficio IS NULL OR coalesce(said[3]::INTEGER = $beneficio, false) AS benefited
+    FROM item
 ), matched AS (
-    SELECT purchase, bool_or(benefited) AS benefited, bool_or(secret) AS secret, list(hit ORDER BY hit.number)
-           FILTER (hit IS NOT NULL AND list_bool_and(list_transform(list_zip(i.words, t.words), lambda pair: pair[1] OR pair[2]))) AS items
-    FROM judged i JOIN title t USING (purchase) GROUP BY purchase
+    SELECT purchase, bool_or(benefited) AS benefited, bool_or(secret) AS secret, list(number ORDER BY number) FILTER (benefited
+           AND list_bool_or(i.words) AND list_bool_and(list_transform(list_zip(i.words, t.words), lambda pair: pair[1] OR pair[2]))) AS items
+    FROM judged i JOIN tender t USING (purchase) GROUP BY purchase
 )
-SELECT t.*, secret, items, list_bool_and(words) AND ($beneficio IS NULL OR coalesce(benefited, false)) AS titled,
+SELECT purchase, secret, items, list_bool_and(words) AND ($beneficio IS NULL OR coalesce(benefited, false)) AS titled,
        CASE WHEN $valor_minimo IS NULL AND $valor_maximo IS NULL THEN true
             WHEN value > 1 THEN value >= coalesce($valor_minimo, 0) AND value <= coalesce($valor_maximo, 'infinity'::DOUBLE)
             END AS valued
-FROM tender t JOIN title USING (purchase) LEFT JOIN matched USING (purchase) WHERE titled OR items IS NOT NULL"""
+FROM tender LEFT JOIN matched USING (purchase) WHERE titled OR items IS NOT NULL"""
 
 GONE = dict(history='excluída do PNCP, segundo o histórico do próprio PNCP',
             address='o endereço no PNCP deixou de responder', list='saiu das listas do PNCP, sem explicação no histórico')
@@ -130,13 +127,13 @@ class Reader:
                         dict(lista=one['list'], informados=one['total'], lidos=one['distinct']) for one in short[:3]]))
 
     def show_open(self, states):
-        """Name the rows of the tenders open at this moment, one view for each kind."""
+        """Name the rows of the tenders open at this moment: the tenders in a table, the other kinds left in the files."""
         rows = read_files(self.archive.files(open_file(self.catalog['last_day'], uf) for uf in states))
-        self.db.execute(f"""CREATE OR REPLACE TABLE open_now AS SELECT purchase FROM {rows}
+        self.db.execute(f"""CREATE OR REPLACE TABLE purchase AS SELECT purchase, entity, url, seen_at, data FROM {rows}
             WHERE kind = 'purchase' AND (data->>'dataEncerramentoProposta')::TIMESTAMP > getvariable('now')""")
-        for kind in (*KINDS[:-1], 'gap'):
+        for kind in (*KINDS[1:-1], 'gap'):
             self.db.execute(f"""CREATE OR REPLACE VIEW {kind} AS SELECT purchase, entity, url, seen_at, data
-                FROM {rows} WHERE kind = '{kind}' AND purchase IN (SELECT purchase FROM open_now)""")
+                FROM {rows} WHERE kind = '{kind}' AND purchase IN (SELECT purchase FROM purchase)""")
         total, oldest, unread = self.db.execute("""SELECT count(*), min(seen_at)::VARCHAR,
             count(*) FILTER (purchase NOT IN (SELECT purchase FROM item)) FROM purchase""").fetchone()
         return self.coverage(states, escopo='licitações que ainda recebem ou vão receber propostas', licitacoes=total,
@@ -153,16 +150,24 @@ class Reader:
             municipio=municipio, cnpj=cnpj, modalidade=modalidade, prazo_ate=prazo_ate, beneficio=beneficio,
             valor_minimo=valor_minimo, valor_maximo=valor_maximo))
         total, unpriced = self.db.execute('SELECT count(*) FILTER (valued), count(*) FILTER (valued IS NULL) FROM found').fetchone()
-        rows = self.db.execute("""SELECT purchase, seen_at::VARCHAR, data, url, secret, titled, coalesce(len(items), 0), items[:5],
-                (SELECT list({'data': g.data, 'url': g.url, 'seen_at': g.seen_at::VARCHAR}) FROM gap g WHERE g.purchase = f.purchase)
-            FROM found f WHERE valued ORDER BY data->>'dataEncerramentoProposta', purchase LIMIT ? OFFSET ?""", [limit, offset]).fetchall()
+        self.db.execute("""CREATE OR REPLACE TEMP TABLE shown AS
+            SELECT p.*, secret, titled, items FROM found JOIN purchase p USING (purchase) WHERE valued
+            ORDER BY data->>'dataEncerramentoProposta', purchase LIMIT ? OFFSET ?""", [limit, offset])
+        first_items = {}
+        for control, data, seen_at in self.db.execute("""SELECT purchase, data, i.seen_at::VARCHAR
+                FROM item i JOIN (SELECT purchase, unnest(items[:5]) AS number FROM shown) USING (purchase)
+                WHERE entity = number::VARCHAR ORDER BY number""").fetchall():
+            record = json.loads(data)
+            first_items.setdefault(control, []).append(dict(
+                {k: record.get(k) for k in ('numeroItem', 'descricao', 'quantidade', 'unidadeMedida', 'valorUnitarioEstimado',
+                                            'orcamentoSigiloso', 'tipoBeneficioNome')}, visto_em=seen_at))
+        rows = self.db.execute("""SELECT purchase, seen_at::VARCHAR, data, url, secret, titled, coalesce(len(items), 0),
+                (SELECT list({'data': g.data, 'url': g.url, 'seen_at': g.seen_at::VARCHAR}) FROM gap g WHERE g.purchase = s.purchase)
+            FROM shown s ORDER BY data->>'dataEncerramentoProposta', purchase""").fetchall()
         hits = [dict(**head(control, seen_at), **summary(json.loads(data), secret), origem=url, palavras_no_objeto=titled,
-                     itens_com_as_palavras=count, primeiros_itens=[
-                         dict({k: record.get(k) for k in ('numeroItem', 'descricao', 'quantidade', 'unidadeMedida', 'valorUnitarioEstimado',
-                                                          'orcamentoSigiloso', 'tipoBeneficioNome')}, visto_em=i['seen_at'])
-                         for i in items or [] for record in [json.loads(i['data'])]],
+                     itens_com_as_palavras=count, primeiros_itens=first_items.get(control, []),
                      lacunas=[dict(json.loads(g['data']), origem=g['url'], visto_em=g['seen_at']) for g in gaps or []])
-                for control, seen_at, data, url, secret, titled, count, items, gaps in rows]
+                for control, seen_at, data, url, secret, titled, count, gaps in rows]
         hits, following = fit(hits, offset, total)
         return dict(resultados=hits, total=total, proximo_offset=following, cobertura=coverage,
                     **(dict(fora_por_nao_ter_valor=unpriced) if unpriced else {}))
