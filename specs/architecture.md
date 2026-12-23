@@ -75,7 +75,7 @@ O dia médio conta fins de semana e feriados: um ano são 365 deles. O dia útil
 
 - **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
 - **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s.
-- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, a semana leva de 10 a 16 dias (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva de duas a cinco horas, com a memória e o disco de um dia por vez (projetado do que cada dia pede, abaixo).
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, a semana leva de 10 a 16 dias (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva de uma a cinco horas, com a memória e o disco de um dia por vez (projetado do que cada dia pede, abaixo).
 
 O que fica guardado, com o acervo completo:
 
@@ -101,7 +101,7 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | Disco temporário | 1,9 GB | não medido | 1,5 GB |
 | **Montar as tabelas, `tables`** | | | |
 | Respostas | 81 a 84 mil, até 2,4 GB | 47 mil, 0,3 GB | 67 mil, 0,5 GB |
-| Tempo | 40 a 90 s | 25 a 50 s | 20 a 70 s |
+| Tempo | 40 a 90 s | 10 a 50 s | 15 a 70 s |
 | Memória | até 8,5 GB | até 6,5 GB | até 6 GB |
 | Disco temporário | até 6,5 GB | até 4,5 GB | até 4,5 GB |
 | Baixa da edição publicada | nada | 90 a 100 MB | 90 a 100 MB |
