@@ -245,7 +245,8 @@ class Reader:
 
     def query(self, sql):
         coverage = self.show_open(self.states)
-        [*statements] = self.db.extract_statements(f'SELECT to_json(t)::VARCHAR FROM (\n{sql.strip().rstrip(";")}\n) t LIMIT 101')
+        [*statements] = self.db.extract_statements(
+            f'SELECT to_json(struct_pack(*COLUMNS(*)))::VARCHAR FROM (\n{sql.strip().rstrip(";")}\n) LIMIT 101')
         if [s.type for s in statements] != [duckdb.StatementType.SELECT]:
             raise ValueError('envie um único SELECT')
         timer = Timer(SECONDS, self.db.interrupt)

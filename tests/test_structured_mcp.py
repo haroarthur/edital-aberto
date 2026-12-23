@@ -9,6 +9,7 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 from sqlite3 import connect
+from string import ascii_lowercase
 from zoneinfo import ZoneInfo
 
 import duckdb
@@ -176,6 +177,14 @@ def test_total_over_many_tenders_is_not_given_one_address(food):
     """The first version cited the sum of every tender as if it were one tender's."""
     answer = reader(food / 'published').ask('query', dict(sql='SELECT count(*) AS n FROM item'))
     assert answer['linhas'] == [dict(n=4)] and answer['enderecos'] == {} and answer['cobertura']['licitacoes'] == 1
+
+
+def test_query_returns_every_column_whatever_its_name(food):
+    """A column called t came back alone, without the others, because the program had given that name to the question."""
+    one = reader(food / 'published')
+    for name in (*ascii_lowercase, 'T', 'unnamed_subquery', 'COLUMNS', 'a.b', '*'):
+        answer = one.ask('query', dict(sql=f'SELECT purchase, count(*) AS "{name}" FROM item GROUP BY purchase'))
+        assert answer['linhas'] == [{'purchase': FOOD, name: 4}] and list(answer['enderecos']) == [FOOD]
 
 
 def test_changes_keep_the_limit_and_pages_cover_each_once(food):
