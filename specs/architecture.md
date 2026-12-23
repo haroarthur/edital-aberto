@@ -27,10 +27,10 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 
 | Parte | Lê | Escreve |
 | --- | --- | --- |
-| `collect` | PNCP, estado | `responses`, estado |
+| `collect` | PNCP, estado, tabelas do acervo | `responses`, estado |
 | `tables` | `responses` do dia | tabelas para consulta |
 | `mcp` | tabelas; depois, páginas e índice | nada |
-| `documents` | lista de documentos nas tabelas, arquivos do PNCP | `pages`, originais à espera |
+| `documents` | `responses` do dia, documentos pendentes no estado, arquivos do PNCP | `pages`, originais à espera |
 | `search` | `pages` do dia, tabelas | trechos e índice |
 
 - As partes só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
@@ -40,7 +40,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 ## O trabalho segue o que mudou
 
 - **A cada hora**, a execução só coleta e lê documentos. Deixa as respostas e as páginas ao lado do estado.
-- **Uma vez por dia**, quando as abertas do dia fechado estão em dia, as respostas viram um arquivo do registro, e só elas viram linhas novas nas tabelas e no índice. O conjunto de abertas, um arquivo por estado, é regravado.
+- **Uma vez por dia**, quando as abertas do dia fechado estão em dia, as respostas viram um arquivo do registro e alimentam as tabelas. As páginas do dia entram no registro e alimentam o índice. O conjunto de abertas, um arquivo por estado, é regravado.
 - **Uma vez por mês**, os arquivos diários das tabelas e do índice são unidos em um só, ordenado. Os do registro ficam como estão.
 - **Refazer tudo** é o mesmo SQL aplicado ao registro inteiro, um dia de cada vez. Serve para recuperar, corrigir ou acrescentar uma coluna, nunca para o trabalho diário. As tabelas refeitas têm de ser iguais às do dia a dia.
 
