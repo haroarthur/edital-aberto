@@ -208,10 +208,10 @@ class Reader:
         states, days = self.chosen(uf), self.catalog['days']
         start, end = max(date.fromisoformat(since), date.fromisoformat(days[0])), date.fromisoformat(until or days[-1])
         end = min(end, date.fromisoformat(days[-1]))
-        if ((end - start).days + 1) * len(states) > FILES:
-            raise ValueError(f'peça até {FILES // len(states)} dias por vez, com since e until, ou um só estado em uf')
         asked = [str(start + timedelta(n)) for n in range((end - start).days + 1)]
         published = [day for day in asked if day in days]
+        if len(published) * len(states) > FILES:
+            raise ValueError(f'peça até {FILES // len(states)} dias por vez, com since e until, ou um só estado em uf')
         coverage = self.coverage(states, desde=str(start), ate=str(end), dias_sem_dados=[day for day in asked if day not in published])
         if not published:
             return dict(resultados=[], total=0, proximo_offset=None, cobertura=coverage)

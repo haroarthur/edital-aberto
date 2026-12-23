@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 import duckdb
 import pytest
 
+from edital_aberto.mcp import service
 from edital_aberto.mcp.__main__ import serve
 from edital_aberto.mcp.service import ANSWER, Reader
 from edital_aberto.pipeline.run import rebuild
@@ -260,6 +261,13 @@ def test_changes_keep_the_limit_and_pages_cover_each_once(food):
     assert [[change['numeroControlePNCP'] for change in page] for page in pages] == [[FOOD], [FORTALEZA], [RECIFE]]
     [revoked] = pages[0][0]['primeiras_mudancas']
     assert revoked['mudou'] == dict(situacaoCompraId=dict(antes=1, depois=2), situacaoCompraNome=dict(antes='Divulgada no PNCP', depois='Revogada'))
+
+
+def test_days_without_a_collection_do_not_count_towards_the_limit(sergipe, monkeypatch):
+    """A question from the 19th to the 22nd was refused as four days of files, and only two of them exist."""
+    monkeypatch.setattr(service, 'FILES', 2 * 27)
+    answer = reader(sergipe[0] / 'published').ask('list_changes', dict(since='2026-12-19'))
+    assert {change['dia'] for change in answer['resultados']} == {'2026-12-19', '2026-12-22'}
 
 
 def test_open_is_judged_at_the_question_and_a_late_edition_says_so(food):
