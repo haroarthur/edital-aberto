@@ -104,8 +104,8 @@ CONTRACT = endpoint("contract", _CONTRACT, "object", "contract")
 CONTRACT_HISTORY = endpoint("contract_history", _CONTRACT + "/historico", "array", "event", empty=(204,))
 CONTRACT_DOCUMENTS = endpoint("contract_documents", _CONTRACT + "/arquivos", "array", "document", empty=(204,))
 CONTRACT_AMENDMENTS = endpoint("contract_amendments", _AMENDMENT.rsplit("/", 1)[0], "array", "contract_amendment", empty=(204,))
-CONTRACT_COMMITMENTS = endpoint("contract_commitments", _CONTRACT + "/empenhos", "array", empty=(204,),
-                               not_found_message="nenhum empenho do contrato encontrado")
+CONTRACT_COMMITMENTS = endpoint("contract_commitments", _CONTRACT + "/empenhos", "envelope", paging=_ENVELOPE,
+                               empty=(204,), not_found_message="nenhum empenho do contrato encontrado")
 AMENDMENT_DOCUMENTS = endpoint("amendment_documents", _AMENDMENT + "/arquivos", "array", "document", empty=(204,))
 
 DOMAINS = tuple(endpoint(name, "/" + path, "array", "domain_code", empty=(204,)) for name, path in (

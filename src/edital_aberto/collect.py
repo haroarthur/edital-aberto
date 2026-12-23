@@ -345,14 +345,15 @@ class Collector:
         rows, previous = [], None
         for page in count(1):
             status, body = self.read(route, control, page, argument, retries=1 if failures else 3)
-            disposition, received, _ = e.payload_rows(e.REGISTRY[route], status, payload(body))
+            disposition, received, more = e.payload_rows(e.REGISTRY[route], status, payload(body))
             if disposition not in {"ok", "empty"}:
                 return [] if status in NOT_SERVED else None
             received = [row for _, row in received]
             if received and received == previous:
                 return None
             rows += received
-            if route not in PAGED or len(received) < e.COLLECTION_PAGE_SIZE:
+            # A page of history or items does not say whether another follows, so only a short one is the last.
+            if not (len(received) >= e.COLLECTION_PAGE_SIZE if route in PAGED else more):
                 return rows
             previous = received
 

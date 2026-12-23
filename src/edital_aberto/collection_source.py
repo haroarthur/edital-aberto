@@ -106,8 +106,8 @@ def request(route, control, page, argument):
     identifiers = dict(cnpj=cnpj, sequence=int(sequence), year=int(year), item=argument, amendment=argument)
     if record:
         identifiers["record"] = int(record[0])
-    return endpoint.url(**identifiers), ({"pagina": page, "tamanhoPagina": e.COLLECTION_PAGE_SIZE}
-                                          if route in PAGED else {})
+    return endpoint.url(**identifiers), ({"pagina": page, "tamanhoPagina": e.COLLECTION_PAGE_SIZE} if route in PAGED
+                                          else {"pagina": page} if page > 1 else {})
 
 
 # What an event of each category changes: the history it belongs to, the route that brings the part and the item or

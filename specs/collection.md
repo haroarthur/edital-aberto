@@ -113,6 +113,7 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 | Contrato ou ata que mudou | a data da contratação não muda; por isso são três listas |
 | Órgão novo em uma ata | a data da ata muda, mas o histórico não diz por quê |
 | Histórico longo | páginas de 500 eventos; a coleta lê todas |
+| Empenhos de um contrato | páginas que dizem quantas faltam; as outras partes de um registro vêm em listas simples |
 | Pedido "só se mudou" | não existe: o conteúdo volta inteiro |
 
 ## Falhas

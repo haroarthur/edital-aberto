@@ -29,6 +29,7 @@ CLOSED_ON_DAY = "06928790000156-1-000051/2026"
 CLOSED_BEFORE = "92963560000160-1-001683/2026"
 OPEN = "77778819000109-1-000043/2026"
 DELETED = "13099395000173-1-000112/2026"
+COMMITTED = "29406625000130-2-000136/2026"
 ORIGIN = "https://www.pncp.gov.br"
 SAMPLE = Path(__file__).parent / "fixtures/pncp/collection/december-22.json.gz"
 
@@ -554,6 +555,35 @@ def test_a_result_taken_back_is_read_again(tmp_path, captures):
     run(tmp_path, pncp)
     assert pncp.details() == [tuple(asked(OPEN, part)) for part in ("historico", "itens/3/resultados")]
     assert (address(OPEN, "itens/3/resultados").removeprefix("/api/pncp/v1/"), 204, b"") in recorded(tmp_path)
+
+
+def test_commitments_are_read_to_the_last_page_and_not_asked_for_again(tmp_path, captures):
+    """specs/collection.md: a part leaves the queue once it is read. Only commitments come in numbered pages, and each good answer was refused."""
+    tender = row_of(captures, OPEN)
+    contract = rows_of(captures, 144)[0] | {"numeroControlePNCP": COMMITTED, "numeroControlePncpCompra": OPEN}
+    pncp = Pncp(captures, 660)
+    at_rest(tmp_path, pncp)
+    tables(tmp_path, *told([tender]), day=EVE)
+    page = json.loads(captures[720]["body"])
+    for number, tail in enumerate(("empenhos", "empenhos?pagina=2"), start=1):
+        pncp.answers[address(COMMITTED, tail)] = 200, json.dumps(page | dict(
+            data=[row | {"sequencialEmpenho": number} for row in page["data"]], numeroPagina=number, paginasRestantes=2 - number,
+            totalPaginas=2, totalRegistros=2)).encode()
+    pncp.show(CONTRACT_UPDATES, [contract])
+    pncp.show(OPEN_LIST, [tender])
+
+    def stop(path):
+        # The monthly comparison would find the tender missing from the lists by publication.
+        if path == PUBLICATIONS:
+            raise collection.TimeBudget
+
+    pncp.stop = stop
+    assert run(tmp_path, pncp)["backlog"] == {}
+    assert [query for path, query in pncp.calls if path.endswith("/empenhos")] == [{}, {"pagina": "2"}]
+    build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
+    record.record_path(tmp_path / "earlier", EVE).rename(record.record_path(tmp_path, EVE))
+    (tmp_path / "state.json").unlink()
+    assert run(tmp_path, pncp)["backlog"] == {}
 
 
 def test_a_deleted_tender_is_told_by_its_history_and_read_no_further(tmp_path, captures):

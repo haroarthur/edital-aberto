@@ -26,8 +26,9 @@ PARTS = f"""
         FROM addressed JOIN archived USING (key)
         WHERE route IN (SELECT unnest($histories)) AND status = 200 AND read_at > archived.history_at - INTERVAL 1 DAY)
     SELECT key, part, NULL, max(read_at) FROM addressed
-    -- A full page always has another after it, so only a shorter one ends the reading of a part.
+    -- A full page always has another after it, so only a shorter one ends the reading of a part. Commitments say what is left.
     WHERE status <> 200 OR json_type(body) = 'ARRAY' AND (route NOT IN (SELECT unnest($paged)) OR json_array_length(body) < {COLLECTION_PAGE_SIZE})
+       OR (body->>'paginasRestantes') = '0'
     GROUP BY ALL
     UNION ALL
     SELECT key, hash(c.route || CASE WHEN c.field IS NULL THEN '' ELSE ':' || json_extract_string(event, '$.' || c.field) END),
