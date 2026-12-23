@@ -7,7 +7,7 @@ import time
 import unicodedata
 from contextlib import closing
 from datetime import date, datetime, timedelta
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
@@ -94,11 +94,10 @@ class Catalog:
         invalid = set(states) - UFS
         if not states or invalid:
             raise ValueError('informe siglas de estados do Brasil')
-        self.remote = '://' in source
-        if self.remote:
-            parsed = urlsplit(source)
-            if parsed.scheme != 'https' or not parsed.netloc or parsed.query or parsed.fragment:
-                raise ValueError('use um endereço HTTPS sem parâmetros ou uma pasta local de derivados')
+        parsed = None if PureWindowsPath(source).is_absolute() else urlsplit(source)
+        self.remote = bool(parsed and parsed.scheme)
+        if self.remote and (parsed.scheme != 'https' or not parsed.netloc or parsed.query or parsed.fragment):
+            raise ValueError('use um endereço HTTPS sem parâmetros ou uma pasta local de derivados')
         self.source = source.rstrip('/') if self.remote else source
         self.states = sorted(set(states))
         self.loaded = None

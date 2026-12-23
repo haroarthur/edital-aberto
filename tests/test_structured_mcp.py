@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 import duckdb
 import pytest
 
+from edital_aberto.mcp.service import Catalog
 from edital_aberto.pipeline.run import rebuild
 from edital_aberto.tables.__main__ import build
 from scripts.replay_tables import prepare
@@ -112,3 +113,14 @@ def test_recorded_mcp_contract_uses_one_state_and_cites_older_tender(replay):
     [sql_row] = answers[6]['structuredContent']['resultados']
     assert sql_row['dados'] == {'purchase': RECIFE, 'valor': 253644.9}
     assert answers[7]['isError'] is True
+
+
+def test_catalog_accepts_windows_absolute_folder_and_requires_https_for_urls():
+    """Desktop package acceptance: drive letters are paths, but URLs require HTTPS."""
+    folder = r'C:\Users\Public\Edital Aberto\derived\public'
+    local = Catalog(folder, ['SE'])
+    assert local.source == folder and not local.remote
+    assert Catalog('https://example.org/derived/public', ['SE']).remote
+    for address in ('http://example.org/derived/public', 'ftp://example.org/derived/public', 'file:/derived/public'):
+        with pytest.raises(ValueError, match='HTTPS'):
+            Catalog(address, ['SE'])
