@@ -60,7 +60,7 @@ Parcela das correspondências conhecidas entre os primeiros resultados, de 1.336
 
 **Nenhum vetor e nenhum modelo.** A primeira construção não calcula vetor algum, nem no projeto nem no computador de quem lê. O único modelo da cadeia é o agente de quem lê.
 
-**Medição.** O [conjunto de busca](../tests/acceptance/search/README.md) traz as 52 necessidades, suas formulações, as correspondências julgadas e a regra de pontuação. Ele é a medida desta especificação. Para a busca dentro de uma contratação, os [dados de aceite](../tests/acceptance/README.md) trazem 196 perguntas sobre doze contratações de Sergipe (47 documentos, 1.410 páginas) e 40 perguntas sobre dez contratações de dez outros estados (78 documentos, 898 páginas). Toda mudança de índice roda os conjuntos e escreve o resultado aqui.
+**Medição.** O [conjunto de busca](../tests/acceptance/search/README.md) traz as 52 necessidades, suas formulações, as correspondências julgadas e a regra de pontuação. Ele é a medida desta especificação. Para a busca dentro de uma contratação, os [dados de aceite](../tests/acceptance/README.md) trazem 196 perguntas sobre doze contratações de Sergipe (47 documentos, 1.410 páginas) e 40 perguntas sobre dez contratações de dez outros estados (78 documentos, 898 páginas ou blocos de texto). Toda mudança de índice roda os conjuntos e escreve o resultado aqui.
 
 O conjunto de Sergipe tem 202 perguntas. Seis ficam marcadas como não rodadas, porque o texto das suas seis contratações (158 documentos) não foi guardado. Nenhum conjunto guardado tem contratação com mais de 12 arquivos; a busca dentro de uma contratação com mais de cem arquivos é medida no acervo nacional ([roadmap.md](roadmap.md)).
 

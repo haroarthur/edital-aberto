@@ -8,8 +8,9 @@ Este conjunto mede se a busca encontra contratações que atendem a uma necessid
 | [agentq.json](agentq.json) | Cinco consultas alternativas (`queries`) e uma formulação como cláusula de edital (`clause`), por necessidade. |
 | [agentq2.json](agentq2.json) | Oito outras consultas por necessidade. Com as cinco primeiras, formam o conjunto de 13 formulações. |
 | [judged.json](judged.json) | Julgamento por `id_da_necessidade\|posição_da_contratação`: `2` é correspondência clara, `1` é parcial e `0` não corresponde. Sem chave significa não julgado. |
+| [source-ids.json](source-ids.json) | Lista ordenada dos 1.336 `source_id` da base, que resolve as posições das contratações sem consultar a fonte. |
 
-O identificador numérico em `judged.json` é a posição, a partir de zero, de cada `source_id` distinto da base Licitei v0.2. Para reconstruir essa ordem, percorra `test.jsonl`, `validation.jsonl` e `train.jsonl`, nessa ordem, e guarde a primeira ocorrência de cada `source_id`. Não use a ordem alfabética, os endereços dos arquivos ou a lista dos 100 editais. Esses três arquivos da Licitei não fazem parte do repositório. A comparação com os resultados históricos exige a mesma versão e ordem; não use as posições como números de controle do PNCP.
+Use a posição a partir de zero em `source-ids.json` para ligar cada julgamento à contratação. A ordem vem da primeira ocorrência de cada `source_id` em `test.jsonl`, `validation.jsonl` e `train.jsonl`, nessa sequência, na [revisão usada da base Licitei](https://huggingface.co/datasets/Licitei/Brazilian-Public-Procurement-Notices/tree/3a35b77c9f776b035da82b4bae82ce3a1db72109). Os três arquivos com o corpus completo não estão no repositório. Para repetir a busca histórica, use essa revisão e os mesmos identificadores. As posições não são números de controle do PNCP.
 
 ## Regra de pontuação
 

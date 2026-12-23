@@ -1,8 +1,8 @@
 {
   "overrides": {
     "N32|visita": "facultativa",
-    "N47|garantia_contrato": "condicional",
-    "H12|garantia_contrato": "condicional"
+    "N47|garantia_contrato": "facultada ou condicional",
+    "H12|garantia_contrato": "facultada ou condicional"
   },
   "excluded": [
     "N05|visita",

@@ -17,7 +17,7 @@ São poucas, curtas e versionadas junto do código. Quem vai construir uma parte
 | [mcp.md](mcp.md) | O contrato das ferramentas MCP. |
 | [roadmap.md](roadmap.md) | Marcos, frentes de trabalho, partes, dependências e investigações. |
 
-Os [casos de aceite](../tests/acceptance/README.md) incluem perguntas, respostas esperadas e as páginas que as sustentam. O guia identifica o que foi guardado de cada conjunto e o que falta. Nenhum conjunto inclui os arquivos originais dos editais.
+Os [casos de aceite](../tests/acceptance/README.md) incluem perguntas, respostas esperadas e as páginas que as sustentam. Os textos por página de Sergipe têm o número da contratação no PNCP e o resumo criptográfico do arquivo. Nos dez outros estados, o guia remete aos identificadores e endereços guardados. Nenhum conjunto inclui os arquivos originais dos editais.
 Os arquivos reais de teste continuam em `tests/fixtures/`.
 
 ## Regras

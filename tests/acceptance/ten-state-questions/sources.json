@@ -1,0 +1,167 @@
+{
+  "U01": {
+    "source_id": "bnc-prefeitura_municipal_de_nova_redencao-CP006-2026-4",
+    "uf": "BA",
+    "buyer": "PREFEITURA MUNICIPAL DE NOVA REDENÇÃO",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/181c3f4371324b7e9fa9c18a19129332.docx",
+      "https://bnccompras.blob.core.windows.net/processfiles/2c9cb358cc734315bee498afa15f086c.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/d20e1eae4f614ea8b9c1b437c4477da4.docx",
+      "https://bnccompras.blob.core.windows.net/processfiles/71242b0f8e544b5aa15fd70895c45f9f.docx",
+      "https://bnccompras.blob.core.windows.net/processfiles/f9bdb1388c534e139e9aeb35c4cda245.rar",
+      "https://bnccompras.blob.core.windows.net/processfiles/bf4626ac7c1e4b549d9cb6df1f76bc97.rar",
+      "https://bnccompras.blob.core.windows.net/processfiles/9e5e8ccd1abb4a829e2c425ab92acff5.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/ee4f048c0f5a43318bb53aa7a4c36941.rar",
+      "https://bnccompras.blob.core.windows.net/processfiles/26c64dffb62c496ca5b7b669ae3e39de.rar",
+      "https://bnccompras.blob.core.windows.net/processfiles/ca1b3355e9e8478cacbf56a4d6d73eae.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/e079d23b06ea4516b807cdecb49c694e.rar"
+    ]
+  },
+  "U02": {
+    "source_id": "bll-servico_autonomo_de_agua_e_esgoto-001-2026-2026-12",
+    "uf": "ES",
+    "buyer": "SERVICO AUTONOMO DE AGUA E ESGOTO",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/5e243df54b6f45789a7e4ec23dc02b68.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/70f1dd468a2a4a18a6662bbc51552773.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/9310502934a445fc9c7e20de8941c72c.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/66902df980de431f8a3beae1db7736ec.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/88d1c03ca5274884b2b54ca57ede58d5.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/30a5df2e34b940b4ba4b2bb71ecc5011.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/fa68db96c4014fa2bed6e88dd70e8587.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/31a02e987660464fa6a3ba7e9fb72f9e.pdf"
+    ]
+  },
+  "U03": {
+    "source_id": "bll-municipio_de_catalao-10-2026-4",
+    "uf": "GO",
+    "buyer": "MUNICIPIO DE CATALAO",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/bf0b56c6a3e440f9b80fdfe728b3c760.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/113b58f979904daf943a264133e358e0.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/919089a9933b43729b5fc222bc886d72.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/6d7a466c8c3549d48c0e95201770ebbb.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/0280692572c747ca9b85237057e242a0.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ea3bcc5f4d7e41e4b50373efc251df27.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/f6e34701e5de44d9aac7e539007ecf62.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/569a52e9e915435b92caf0eb63a86dfc.pdf"
+    ]
+  },
+  "U04": {
+    "source_id": "bll-camara_municipal_de_nova_andradina-1-2026-12",
+    "uf": "MS",
+    "buyer": "CAMARA MUNICIPAL DE NOVA ANDRADINA",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/8787c1c3425a4a6881e3ff3fc54db99f.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/8bbcfeb43d484fd4a84a75f68de9d7c9.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/33d177b3f1e74bcd8bd42395021113da.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/82df9d6fa9814af2bfe3a4ad0f45bc14.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/fdcc18c644bc4bcb80e19429de16e196.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/a5b7ec3395d441a88a57657e7889acdc.pdf"
+    ]
+  },
+  "U05": {
+    "source_id": "bll-municipio_de_tabapora-19-2026-6",
+    "uf": "MT",
+    "buyer": "MUNICIPIO DE TABAPORA",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/922d6565c4534911b7f53fce62a2ea68.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/46666fd0e2034f0b9cfb2be59a55af58.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/438adac38ce8456490183d8a3111d0ab.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/c3298050480d4244aaf30c7a5591236e.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/2609a226541b4f41b4c4f91d3c555860.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/9c3f8d6d69cb427a9aadb9547a819e89.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/da7d42cef5544c22a6584745e865d3f7.docx"
+    ]
+  },
+  "U06": {
+    "source_id": "pcp-473623",
+    "uf": "PA",
+    "buyer": "Prefeitura Municipal de Itaituba",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/a7e876a13995beb492193747840ed2f583f667af7130622eae1d1a36170544fc",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/fa573b1555560319928647f7036063c2dc0caaa6d0f8f6a8796b04fed421b511",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/8d73766ad1c7868adbe1f335f25602f323754c7e51fe9e9b3fb8dc6c33b6347c",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/73101b615354b5fda9ed550d9a059b9ddd643ad7eadf575cf69387881464db5f",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/a53d805ed152b8139cccaf47072209f6440168891e162c775924c2be6d7d34f0",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/de78187ec4eefeec2a4cee6a5ddef366a386feb6ea083a1cb08f842be393efec",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/a53d805ed152b8139cccaf47072209f6440168891e162c775924c2be6d7d34f0",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/dc7a441ae5317bbb2a5b9ad81750521d7fc0bbdc8ea34b4b7e76cb3468ac9121"
+    ]
+  },
+  "U07": {
+    "source_id": "bnc-fundo_municipal_de_saude_do_cabo_de_santo_agostinho-P0005-2026-12",
+    "uf": "PE",
+    "buyer": "FUNDO MUNICIPAL DE SAUDE DO CABO DE SANTO AGOSTINHO",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/40b4941fe79f41f0bb1f993ca46dda7b.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/166ff5555cec46bcb2b370e408109226.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/12c0b57e6a064eb2948b9ce1d88f4d91.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/f6354b5915c14160bc74d7be8144493d.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/2be6de5268b646318504bad2ddc359c4.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/f11139e58f9048588f9098b1ae4ebfba.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/3765640ecd8e4e2a81fd032a1e797f52.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/99955f9e379f414486d90f3e7c517d97.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/be9bb4cacbf74547a347bcd1038cc8c9.pdf"
+    ]
+  },
+  "U08": {
+    "source_id": "bll-municipio_de_santa_cruz_do_piaui-2-2026-4",
+    "uf": "PI",
+    "buyer": "MUNICIPIO DE SANTA CRUZ DO PIAUI",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/85e1f90b0c3942a98ca99ca7562cb11a.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/c1305616902746419ed5fab074a25c66.PDF",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/84be87171f7d4e65a17c61168e8218ac.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/40d935c72d2e4051bb14abe1dae4a6ef.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/3200a5aeb58449b491e471225f066d05.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/fce9a5599c9a4075990c5771074eb8ca.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/c26ce27bdf834bb193284b79b1c91c9f.PDF",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/7853511277ee4930a4883ac830255f79.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/1ebcd823bbc54573a603187b4dbceb2e.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/b05b870b2bf7407fb8fd4768cd463d38.pdf"
+    ]
+  },
+  "U09": {
+    "source_id": "bll-municipio_de_castro-8-2026-12",
+    "uf": "PR",
+    "buyer": "MUNICIPIO DE CASTRO",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/5f77ebf811a14698b40ed8c2fb6aa848.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/3888e00422bb4f398ec40d69028687ee.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/5d5f6cab4d6346a28b0b4dbd4329744b.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/736754dcd69f49a58c37d86e9eed0e66.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/66630a58ddfc4a90b080f78472e0b1ff.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/10a3dbb265f7482186de0f792950d7c0.pdf"
+    ]
+  },
+  "U10": {
+    "source_id": "bll-municipio_de_cerro_grande-4-2026-4",
+    "uf": "RS",
+    "buyer": "MUNICIPIO DE CERRO GRANDE",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/842276597b894d368151df5b902e7cbc.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/36ef51ed827548179e1e1a8f85c049a7.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/3ff9941287844e35a56aed064489a678.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/99323c72d8ff4f349373f5a8d00883ca.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/5eeb42916dc1413b9c8dde422b75b83d.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/62c215c8943f4ec3a32ec5022b35f910.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/7ffe8cc088f54bc8b8295d2ab27b8dc7.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/15a76494bcf94be79daacaf574c417a4.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ae7ef703479c477385de49ba4535db1d.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/f47fe357e4554190b211214f4caf9577.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ba21db2e7a044badbc23a9ed23bdeadc.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/728be7ed886c492faf7dcf4b0c3cd032.pdf"
+    ]
+  }
+}
