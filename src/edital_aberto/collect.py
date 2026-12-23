@@ -57,7 +57,7 @@ class Collector:
         self.started, self.cpu = time.monotonic(), time.process_time()
         self.limit = self.started + seconds
         self.calls, self.next_call = {}, {}
-        self.failed, self.unread = set(), set()
+        self.failed, self.unread, self.closing = set(), set(), {}
         self.state_file = root / "state.json"
         self.lost = not self.state_file.exists()
         self.state = new_state(day) if self.lost else json.loads(self.state_file.read_bytes())
@@ -258,7 +258,7 @@ class Collector:
             day = date.fromisoformat(state["closed"][scope]) + DAY if scope in state["closed"] else date.fromisoformat(state["since"])
             while day <= self.day:
                 rows, result = self.scan(route, dates(day, day) | extra)
-                state["lists"][scope] = result | {"day": day.isoformat()}
+                state["lists"][scope] = self.closing[scope, day.isoformat()] = result | {"day": day.isoformat()}
                 if rows is None:
                     break
                 state["closed"][scope] = day.isoformat()
@@ -482,7 +482,10 @@ class Collector:
             stats["calls_per_second"] = stats["calls"] / stats["seconds"] if stats["seconds"] else 0
         waiting, urgent = self.linked_lists_waiting_for(), backlog.get(str(OPEN), dict(count=0, gaps=0))
         day = self.day.isoformat()
-        short = [dict(list=name) | result for name, result in (state["lists"] | state["comparisons"]).items()
+        # The state keeps the last reading of each list, and a run that catches up reads a list once for each day.
+        readings = self.closing | {(name, result.get("day")): result
+                                   for name, result in (state["lists"] | state["comparisons"]).items()}
+        short = [dict(list=name) | result for (name, _), result in readings.items()
                  if result["traversed"] and not result["verified"]]
         ready = (not waiting and urgent["count"] == urgent["gaps"]
                  and all(state["closed"].get(scope, "") >= day for scope in LINKED_SCOPES))

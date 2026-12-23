@@ -336,6 +336,19 @@ def test_a_total_that_the_rows_never_reach_is_declared_and_does_not_block(tmp_pa
     assert declared == [1, 0]
 
 
+def test_a_run_that_closes_several_days_declares_each_one_that_fell_short(tmp_path, captures):
+    """specs/collection.md: for a closed day, each difference from PNCP's totals is listed."""
+    rows = rows_of(captures, 73)[:3]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    whole = "20261223"
+    pncp.show(UPDATES, lambda page: rows if pncp.calls[-1][1]["dataInicial"] == whole else rows + rows[:1], mode=7)
+    pncp.now += timedelta(days=2)
+    result = run(tmp_path, pncp, day=date(2026, 12, 24))
+    assert [(short["list"], short["day"], short["total"], short["distinct"]) for short in result["gaps"]["differences"]] == [
+        ("updates:7", "2026-12-22", 4, 3), ("updates:7", "2026-12-24", 4, 3)]
+
+
 def test_absence_needs_a_tender_open_during_the_whole_survey(tmp_path, captures):
     """specs/collection.md: a missing row counts only when the list had to show it at every moment of its reading."""
     unopened, revoked = "87613113000140-1-000145/2026", "91987669000174-1-000124/2023"
