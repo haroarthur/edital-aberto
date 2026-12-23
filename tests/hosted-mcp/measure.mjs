@@ -1,4 +1,6 @@
-import { execFileSync, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
+import { promisify } from 'node:util';
+import { setTimeout as delay } from 'node:timers/promises';
 import { once } from 'node:events';
 import { mkdir, mkdtemp, readdir, rm, lstat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -24,7 +26,31 @@ function sampleRss(pid) {
   return 1024 * Number(execFileSync('ps', ['-o', 'rss=', '-p', String(pid)], { encoding: 'utf8' }));
 }
 
-export async function measure(url, entry, method, params, check) {
+const run = promisify(execFile);
+
+async function descendants(pid) {
+  const { stdout } = process.platform === 'win32'
+    ? await run('powershell.exe', ['-NoProfile', '-Command',
+      'Get-CimInstance Win32_Process | ForEach-Object { "{0} {1} {2}" -f $_.ProcessId,$_.ParentProcessId,$_.Name }'])
+    : await run('/bin/ps', ['-axo', 'pid=,ppid=,comm=']);
+  const processes = stdout.trim().split(/\r?\n/).flatMap((line) => {
+    const match = line.trim().match(/^(\d+)\s+(\d+)\s+(.+)$/);
+    return match ? [{ pid: Number(match[1]), parent: Number(match[2]), command: match[3] }] : [];
+  });
+  const parents = new Set([pid]);
+  const children = [];
+  for (let previous = 0; previous !== parents.size;) {
+    previous = parents.size;
+    for (const child of processes) {
+      if (!parents.has(child.parent) || parents.has(child.pid)) continue;
+      parents.add(child.pid);
+      children.push(child);
+    }
+  }
+  return children;
+}
+
+export async function measure(url, entry, method, params, check, nativeArgs) {
   const root = await mkdtemp(join(tmpdir(), 'mcp-proof-'));
   let server;
   try {
@@ -47,8 +73,22 @@ export async function measure(url, entry, method, params, check) {
       .filter(([key]) => !['path', 'node_options', 'pythonpath', 'pythonhome'].includes(key.toLowerCase())));
     env.PATH = emptyPath;
     start = performance.now();
-    server = spawn(process.execPath, ['--permission', '--allow-fs-read=*', '--allow-fs-write=*',
-      resolve(install, entry)], { cwd: install, env, stdio: ['pipe', 'pipe', 'inherit'] });
+    const launcher = resolve(install, entry);
+    const nodeArgs = ['--permission', '--allow-fs-read=*', '--allow-fs-write=*', launcher];
+    server = spawn(nativeArgs ? launcher : process.execPath, nativeArgs ?? nodeArgs,
+      { cwd: install, env, stdio: ['pipe', 'pipe', 'inherit'] });
+    const children = new Map();
+    const sample = async () => {
+      for (const child of await descendants(server.pid)) children.set(child.pid, child);
+    };
+    let replied = false;
+    const monitor = nativeArgs && server.pid ? (async () => {
+      while (!replied) {
+        await sample();
+        if (!replied) await delay(150);
+      }
+    })() : Promise.resolve();
+    monitor.catch(() => {});
     const lines = createInterface({ input: server.stdout });
     const result = new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(Error('Timed out waiting for the stdio response')), 30_000);
@@ -67,17 +107,29 @@ export async function measure(url, entry, method, params, check) {
       });
     });
     server.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method, params })}\n`);
-    await result;
-    const firstResponseMs = performance.now() - start;
+    let firstResponseMs;
+    try {
+      await result;
+      firstResponseMs = performance.now() - start;
+    } finally {
+      replied = true;
+      await monitor;
+    }
     const serverRssBytes = sampleRss(server.pid);
+    if (nativeArgs) await sample();
+    const observedChildren = nativeArgs ? [...children.values()] : undefined;
     if (!(serverRssBytes > 0)) throw Error('No process RSS sample');
     const report = {
       platform: process.platform, arch: process.arch, node: process.version,
       downloadBytes: bytes.length, downloadMs: Math.round(downloadMs), extractMs: Math.round(extractMs),
       installedFileBytes, firstResponseMs: Math.round(firstResponseMs), serverRssBytes,
-      pythonIsolation: 'empty PATH and Node child-process permission denied',
+      pythonIsolation: nativeArgs ? 'native launcher, empty PATH, Python environment removed'
+        : 'empty PATH and Node child-process permission denied',
+      observedChildren,
+      childObservation: nativeArgs ? 'process-tree snapshots through the first reply; short-lived processes can be missed' : undefined,
     };
     console.log(JSON.stringify(report, null, 2));
+    if (observedChildren?.length) throw Error('Unexpected child processes in native launcher');
   } finally {
     if (server?.pid && server.exitCode === null && server.signalCode === null) {
       const exit = once(server, 'exit');
