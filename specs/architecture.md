@@ -73,13 +73,13 @@ Um só modelo para a cadeia inteira. Os volumes nacionais são **medidos**; as c
 
 - **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
 - **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s.
-- **Armazenamento:** cerca de 40 GB no primeiro ano e de 60 a 65 GB por ano com o acervo completo: texto, 29 a 32; índice, 17 a 19; respostas, 11; tabelas, 1 a 2,5. O que se baixa não fica, fora os originais à espera.
-- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Refazer as tabelas de um ano pede 11 GB de leitura, menos de uma hora e cerca de 1 GB de memória.
+- **Armazenamento:** cerca de 40 GB no primeiro ano e de 60 a 67 GB por ano com o acervo completo: texto, 29 a 32; índice, 17 a 19; respostas, 11; tabelas, 3 a 5. O que se baixa não fica, fora os originais à espera.
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Refazer as tabelas de um ano pede 11 GB de leitura, cerca de duas horas e até 7 GB de memória, projetado das [medidas](mcp.md#medidas) de 25 dias fora do GitHub.
 
 | Recurso gratuito | Oferece | O dia médio completo pede |
 | --- | --- | --- |
 | Processador do GitHub, 4 por máquina, 20 horas por dia | 80 horas | 5 a 11 |
-| Memória e disco da máquina | 16 e 14 GB | 1 GB de memória; no disco, um arquivo de cada vez |
+| Memória e disco da máquina | 16 e 14 GB | nas tabelas, até 7 GB de memória e 7,5 GB de disco; nos documentos, um arquivo de cada vez |
 | Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
 | Espaço público do Hugging Face | nenhum número prometido | 0,17 GB |
 
