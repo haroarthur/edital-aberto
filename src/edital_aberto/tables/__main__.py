@@ -6,13 +6,14 @@ from datetime import date, timedelta
 from importlib.resources import files
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 import duckdb
 
 from edital_aberto.pncp.identifiers import UFS
-from edital_aberto.tables.archive import CATALOG, CURRENT_ROWS, Archive, index_file, open_file, read_files, table_file
+from edital_aberto.tables.archive import CATALOG, CURRENT_ROWS, Archive, index_file, open_file, open_folder, read_files, table_file
 
-EMPTY = dict(first_day=None, last_day=None, days=[], index=[], gaps=[])
+EMPTY = dict(build=None, first_day=None, last_day=None, days=[], index=[], gaps=[])
 INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
     opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR,
     history_at TIMESTAMPTZ, days DATE[]"""
@@ -86,12 +87,12 @@ def add_day(root, archive, path):
             write(db, root, f"""SELECT * FROM (FROM index_rows UNION ALL SELECT * EXCLUDE (month) FROM index_before
                 ANTI JOIN index_rows USING (control) WHERE month = '{month[0][6:] if month else ''}') WHERE control[13:14] = ? ORDER BY control""",
                   index_file(folder, part), part)
-        catalog = dict(first_day=first, last_day=str(day), days=[*before['days'], str(day)],
+        catalog = dict(build=before['build'] or uuid4().hex, first_day=first, last_day=str(day), days=[*before['days'], str(day)],
                        index=[folder, *(f for f in before['index'] if f not in month)], gaps=list_gaps(db, before['gaps']))
     draft = root / '.catalog.json'
     draft.write_text(json.dumps(catalog, ensure_ascii=False), encoding='utf-8')
     draft.replace(root / CATALOG)
-    for old in [*month, f"open/{before['last_day']}"]:
+    for old in [*month, open_folder(before['last_day'])]:
         shutil.rmtree(root / old, ignore_errors=True)
 
 

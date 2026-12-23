@@ -5,11 +5,15 @@ reported in the first version of both.
 """
 import io
 import json
+import os
 import shutil
+import time
 from datetime import datetime
+from http.client import HTTPResponse
 from pathlib import Path
 from sqlite3 import connect
 from string import ascii_lowercase
+from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 
 import duckdb
@@ -31,7 +35,9 @@ FORTALEZA = '06928790000156-1-000051/2026'
 FOOD = '00918900000112-1-000001/2027'  # proposals from 2026-12-23 08:30 to 2027-01-21 08:30
 SAVED = json.loads((LIVE / 'school-food.json').read_bytes())
 ITEMS = json.loads(SAVED['items']['body'])  # 13 has no benefit; 23, 51 and 57 are only for small companies
-ITEMS_URL = 'https://pncp.gov.br/api/pncp/v1/orgaos/00918900000112/compras/2027/1/itens?pagina={}&tamanhoPagina=3'
+PURCHASE = 'https://pncp.gov.br/api/pncp/v1/orgaos/00918900000112/compras/2027/1'
+ITEMS_URL = PURCHASE + '/itens?pagina={}&tamanhoPagina=3'
+ADDRESS = 'https://acervo.example/publico'
 
 
 def write_day(root, day, answers):
@@ -65,8 +71,8 @@ def items(page, *numbers, status=200):
     return 'items', ITEMS_URL.format(page), status, json.dumps([i for i in ITEMS if i['numeroItem'] in numbers]) if status == 200 else None
 
 
-def reader(folder, at='2026-12-23T09:00', states='BR'):
-    return Reader(str(folder), states, lambda: datetime.fromisoformat(at).replace(tzinfo=ZoneInfo('America/Sao_Paulo')))
+def reader(folder, at='2026-12-23T09:00', states='BR', **options):
+    return Reader(str(folder), states, lambda: datetime.fromisoformat(at).replace(tzinfo=ZoneInfo('America/Sao_Paulo')), **options)
 
 
 def found(folder, *when, **arguments):
@@ -94,13 +100,48 @@ def food(tmp_path):
     return tmp_path
 
 
+class Site:
+    """A published folder behind an address, read through Python's own HTTP answers, and what was asked of it."""
+
+    def __init__(self, folder, kept):
+        self.folder, self.kept, self.asked, self.cut = folder, kept, [], None
+
+    def __call__(self, address, timeout):
+        path = address.removeprefix(ADDRESS + '/')
+        self.asked.append(path)
+        if not (self.folder / path).exists():
+            raise HTTPError(address, 404, 'Not Found', {}, None)
+        content = (self.folder / path).read_bytes()
+        self.stream = io.BytesIO(b'HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n' % len(content) + content[:self.cut and len(content) // self.cut])
+        response = HTTPResponse(self)
+        response.begin()
+        response.url = address
+        return response
+
+    def makefile(self, mode):
+        return self.stream
+
+    def session(self, *when, **options):
+        """A program that has just started, with what earlier ones kept in this computer."""
+        self.asked.clear()
+        return reader(ADDRESS, *when, states='TO', cache=self.kept, **options)
+
+
+@pytest.fixture
+def site(food, monkeypatch):
+    site = Site(food / 'published', food / 'kept')
+    monkeypatch.setattr('edital_aberto.tables.archive.urlopen', site)
+    return site
+
+
 def test_tables_grown_by_day_without_earlier_answers_equal_a_rebuild(sergipe):
     root, days = sergipe
     build(root / 'rebuilt', days)
     grown, rebuilt = root / 'published', root / 'rebuilt'
     paths = sorted(p.relative_to(grown) for p in grown.rglob('*') if p.is_file())
     assert paths == sorted(p.relative_to(rebuilt) for p in rebuilt.rglob('*') if p.is_file())
-    assert (grown / 'catalog.json').read_text() == (rebuilt / 'catalog.json').read_text()
+    one, two = (json.loads((side / 'catalog.json').read_text()) for side in (grown, rebuilt))
+    assert one.pop('build') != two.pop('build') and one == two
     with duckdb.connect() as db:
         for path in paths:
             if path.suffix == '.parquet':
@@ -219,6 +260,77 @@ def test_running_program_sees_a_new_edition(food):
         publish(food, day, listed(situacaoCompraId=status))
         totals.append(running.ask('search', dict(words='patinho'))['total'])
     assert totals == [1, 0, 1]
+
+
+def test_a_new_session_downloads_only_what_changed(food, site):
+    """The owner's challenge: the program deleted every download when it closed, and each session began again."""
+    assert site.session().ask('search', dict(words='patinho'))['total'] == 1
+    assert site.asked == ['catalog.json', 'open/2026-12-22/TO.parquet']
+    again = site.session()
+    assert again.ask('search', dict(words='patinho'))['total'] == 1 and again.ask('get_tender', dict(control=FOOD))['encontrada']
+    assert site.asked == ['catalog.json', 'catalog.json', 'index/2026-12-22/12.parquet', 'tables/2026-12-22/TO.parquet']
+    publish(food, '2026-12-23', items(1, 23, 51))
+    later = site.session()
+    assert later.ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['mudanca'] == 2
+    assert site.asked == ['catalog.json', 'index/2026-12-23/12.parquet', 'tables/2026-12-23/TO.parquet']
+    kept = {path.relative_to(site.kept).as_posix().split('/', 1)[1] for path in site.kept.rglob('*.parquet')}
+    assert kept == {'index/2026-12-23/12.parquet', 'tables/2026-12-22/TO.parquet', 'tables/2026-12-23/TO.parquet'}
+
+
+def test_what_was_kept_leaves_a_month_after_its_download(food, site):
+    """A program that keeps files must not fill the computer of who uses it."""
+    site.session().ask('get_tender', dict(control=FOOD))
+    [old] = site.kept.rglob('tables/2026-12-22/TO.parquet')
+    os.utime(old, (time.time() - 31 * 86400,) * 2)
+    site.session().ask('search', dict(words='patinho'))
+    assert not old.exists() and [*site.kept.rglob('index/2026-12-22/12.parquet')]
+
+
+def test_a_rebuilt_archive_is_not_read_from_what_was_kept(food, site):
+    """A rebuild publishes other content under the same names."""
+    assert site.session().ask('search', dict(words='patinho'))['total'] == 1
+    shutil.rmtree(site.folder)
+    publish(food, '2026-12-22', listed(), items(1, 23, 51))
+    assert site.session().ask('search', dict(words='patinho'))['total'] == 0
+
+
+def test_a_question_goes_on_when_another_session_drops_its_edition(food, site):
+    """Two programs share what was kept. One sees the new edition while the other is halfway through a question."""
+    slow, now, moments = site.session(), reader(food).now, []
+
+    def moment():
+        moments.append(now())
+        if len(moments) == 2:  # the files are at hand, and the search has not read them yet
+            publish(food, '2026-12-23', items(1, 13, 23))
+            assert site.session().ask('search', dict(words='patinho'))['total'] == 1
+        return now()
+
+    slow.now = moment
+    answer = slow.ask('search', dict(words='patinho'))
+    assert (answer['total'], answer['cobertura']['ultimo_dia']) == (1, '2026-12-23') and len(moments) > 2
+
+
+def test_a_download_cut_halfway_is_said_and_not_kept(site):
+    """What stays for the next session must be whole. A cut connection also ended the program."""
+    one, output = site.session(), io.StringIO()
+    question = json.dumps(dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='get_tender', arguments=dict(control=FOOD))))
+    one.archive.catalog()
+    site.cut = 2
+    one.archive.catalog = lambda: json.loads((site.folder / 'catalog.json').read_bytes())
+    serve(one, io.StringIO(question), output)
+    assert json.loads(output.getvalue())['result']['isError'] and not [*site.kept.rglob('*.*')]
+    site.cut = None
+    assert one.ask('get_tender', dict(control=FOOD))['encontrada']
+
+
+@pytest.mark.parametrize('name', ['../../2026-12-22', '/2026-12-22', 'index/../../2026-12-22'])
+def test_names_in_the_catalog_stay_inside_the_folder(food, site, name):
+    """The program writes and deletes under these names, and they come from the network."""
+    catalog = json.loads((site.folder / 'catalog.json').read_bytes())
+    (site.folder / 'catalog.json').write_text(json.dumps(catalog | dict(index=[name])))
+    with pytest.raises(ValueError, match='nome'):
+        site.session().ask('get_tender', dict(control=FOOD))
+    assert [path.name for path in food.iterdir() if path.is_dir()].count('2026-12-22') == 0
 
 
 def test_removed_items_leave_the_open_set_and_stay_in_the_history(food):

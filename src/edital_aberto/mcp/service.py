@@ -89,12 +89,12 @@ def change(kind, entity, url, seen_at, data, previous):
 
 
 class Reader:
-    def __init__(self, source, states, now=lambda: datetime.now(BRASILIA)):
+    def __init__(self, source, states, now=lambda: datetime.now(BRASILIA), cache=None):
         chosen = {state.strip().upper() for state in states.split(',')}
         self.states = sorted(UFS if chosen == {'BR'} else chosen)
         if not UFS.issuperset(self.states):
             raise ValueError('informe siglas de estados, ou BR para o país inteiro')
-        self.archive, self.now, self.catalog = Archive(source), now, None
+        self.archive, self.now = Archive(source, cache), now
         self.db = duckdb.connect()
         # The order matters: the last two lines close the disk and the network, then forbid changing any of it.
         for name, value in (SETTINGS | dict(allowed_directories=[str(self.archive.folder)])).items():
@@ -104,21 +104,16 @@ class Reader:
         self.db.execute('SET lock_configuration = true')
 
     def ask(self, tool, arguments):
-        """Answer from the edition published now. A missing file means that a newer edition has just replaced it."""
+        """Answer from the edition published now. A missing file means that a newer edition has just replaced it, in
+        the archive or, when another session saw it first, among the files kept in this computer."""
         for last_try in (False, True):
             try:
-                self.renew()
+                self.catalog = self.archive.catalog()
+                self.db.execute('SET VARIABLE now = ?', [self.now().astimezone(BRASILIA).replace(tzinfo=None)])
                 return getattr(self, tool)(**arguments)
-            except FileNotFoundError as error:
+            except (FileNotFoundError, duckdb.IOException) as error:
                 if last_try:
-                    raise ValueError(f'falta no acervo publicado o arquivo {error}') from error
-
-    def renew(self):
-        before, self.catalog = self.catalog, self.archive.catalog()
-        if before and before['last_day'] != self.catalog['last_day']:
-            for folder in {f"open/{before['last_day']}", *before['index']} - {*self.catalog['index']}:
-                self.archive.forget(folder)
-        self.db.execute('SET VARIABLE now = ?', [self.now().astimezone(BRASILIA).replace(tzinfo=None)])
+                    raise ValueError(f'não foi possível ler do acervo: {error}') from error
 
     def chosen(self, uf):
         if uf is not None and uf not in self.states:

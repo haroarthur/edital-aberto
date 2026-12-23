@@ -1,14 +1,21 @@
 """The published tables: where each file lives and how its rows become a tender's current state."""
 import json
+import os
+import re
 import shutil
-import tempfile
+import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import suppress
+from http.client import HTTPException
 from pathlib import Path, PureWindowsPath
+from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
 CATALOG = 'catalog.json'
+KEPT_DAYS = 30
 
 # An answer is the whole of its address: the newest one replaces what the address brought before, and a page
 # that is not full also ends the pages after it. A record stands alone, whatever list brought it. A history only
@@ -47,25 +54,38 @@ def table_file(day, uf):
     return f'tables/{day}/{uf}.parquet'
 
 
+def open_folder(day):
+    return f'open/{day}'
+
+
 def open_file(day, uf):
-    return f'open/{day}/{uf}.parquet'
+    return f'{open_folder(day)}/{uf}.parquet'
 
 
 def index_file(folder, part):
     return f'{folder}/{part}.parquet'
 
 
-class Archive:
-    """Published files as local paths. Only catalog.json is ever rewritten, so any other file is fetched once."""
+def cache_folder():
+    """Where this system keeps what a program can download again."""
+    home = Path.home()
+    base = (home / 'Library/Caches' if sys.platform == 'darwin' else os.environ.get('LOCALAPPDATA', home / 'AppData/Local')
+            if sys.platform == 'win32' else os.environ.get('XDG_CACHE_HOME', home / '.cache'))
+    return Path(base) / 'edital-aberto'
 
-    def __init__(self, source):
+
+class Archive:
+    """Published files as local paths. Within one build only catalog.json is ever rewritten, so any other file is
+    downloaded once and kept for the next sessions."""
+
+    def __init__(self, source, cache=None):
         address = None if PureWindowsPath(source).is_absolute() else urlsplit(str(source))
         self.remote = bool(address and address.scheme)
         if self.remote and (address.scheme != 'https' or not address.netloc or address.query or address.fragment):
             raise ValueError('use um endereço HTTPS sem parâmetros ou uma pasta local de derivados')
         self.source = str(source).rstrip('/') if self.remote else str(source)
-        self.scratch = tempfile.TemporaryDirectory(prefix='edital-aberto-') if self.remote else None
-        self.folder = Path(self.scratch.name if self.remote else self.source).resolve()
+        self.folder = Path((cache or cache_folder()) if self.remote else source).resolve()
+        self.build, self.current = self.folder, None
 
     def fetch(self, path):
         try:
@@ -77,26 +97,51 @@ class Archive:
             if error.code == 404:
                 raise FileNotFoundError(path) from error
             raise
+        except HTTPException as error:
+            raise OSError(f'a conexão com o acervo caiu ao baixar {path}; tente de novo') from error
 
     def catalog(self):
-        return json.loads(self.fetch(CATALOG) if self.remote else (self.folder / CATALOG).read_bytes())
+        catalog = json.loads(self.fetch(CATALOG) if self.remote else (self.folder / CATALOG).read_bytes())
+        if self.remote and catalog != self.current:
+            # These names come from the network and become folders of this computer.
+            names = catalog['build'], catalog['last_day'], *catalog['days'], *catalog['index']
+            if not all(re.fullmatch(r'[0-9a-f]{32}|(index/)?[0-9]{4}-[0-9]{2}-[0-9]{2}', str(name)) for name in names):
+                raise ValueError('o catálogo do acervo traz um nome de pasta inválido')
+            self.build, self.current = self.folder / catalog['build'], catalog
+            self.clean()
+        return catalog
+
+    def clean(self):
+        """Drop the editions a newer one has replaced, and anything downloaded more than a month ago."""
+        named = {open_folder(self.current['last_day']), *self.current['index']}
+        for folder in [*self.build.glob('open/*'), *self.build.glob('index/*')]:
+            if folder.relative_to(self.build).as_posix() not in named:
+                shutil.rmtree(folder, ignore_errors=True)
+        for path in self.folder.rglob('*.*'):
+            with suppress(OSError):  # another session may be reading it, or have just dropped it
+                if path.is_file() and path.stat().st_mtime < time.time() - KEPT_DAYS * 86400:
+                    path.unlink()
 
     def file(self, path):
-        local = self.folder / path
+        local = self.build / path
         if not local.exists():
             if not self.remote:
                 raise FileNotFoundError(path)
             content = self.fetch(path)
+            if content[:4] != b'PAR1' or content[-4:] != b'PAR1':
+                raise OSError(f'o acervo não entregou {path} inteiro; tente de novo')
             local.parent.mkdir(parents=True, exist_ok=True)
-            partial = local.with_suffix('.tmp')
-            partial.write_bytes(content)
-            partial.replace(local)
+            with NamedTemporaryFile(dir=local.parent, suffix='.part', delete=False) as stream:
+                partial = Path(stream.name)
+                stream.write(content)
+                stream.flush()
+                os.fsync(stream.fileno())
+            try:
+                partial.rename(local)
+            except FileExistsError:  # on Windows, when another session has just finished the same file
+                partial.unlink()
         return str(local)
 
     def files(self, paths):
         with ThreadPoolExecutor(8) as pool:
             return list(pool.map(self.file, paths))
-
-    def forget(self, folder):
-        if self.remote:
-            shutil.rmtree(self.folder / folder, ignore_errors=True)
