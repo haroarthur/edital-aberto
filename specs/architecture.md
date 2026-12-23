@@ -41,7 +41,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 
 - **A cada hora**, a execução só coleta e lê documentos. Deixa as respostas e as páginas ao lado do estado.
 - **Uma vez por dia**, quando as abertas do dia fechado estão em dia, as respostas viram um arquivo do registro e alimentam as tabelas. As páginas do dia entram no registro e alimentam o índice. O conjunto de abertas, um arquivo por estado, é regravado.
-- **Uma vez por mês**, os arquivos diários das tabelas e do índice são unidos em um só, ordenado. Os do registro ficam como estão.
+- **Uma vez por mês**, os arquivos diários do índice da busca são unidos em um só, ordenado. Os do registro e os das tabelas ficam como estão: unir as tabelas faria cada pergunta sobre uma contratação antiga baixar o mês inteiro do estado dela.
 - **Refazer tudo** é o mesmo SQL aplicado ao registro inteiro, um dia de cada vez. Serve para recuperar, corrigir ou acrescentar uma coluna, nunca para o trabalho diário. As tabelas refeitas têm de ser iguais às do dia a dia.
 
 Em 100 execuções ao longo de cinco dias simulados, com dados montados a partir de respostas reais, a transformação levou em média 0,099 s por execução no primeiro dia e 0,083 s no quinto. Refazer tudo de hora em hora baixaria o registro inteiro 24 vezes por dia: 180 GB por dia depois do primeiro ano (projetado).
@@ -61,6 +61,8 @@ Em 100 execuções ao longo de cinco dias simulados, com dados montados a partir
 
 Um só modelo para a cadeia inteira. Os volumes nacionais são **medidos**; as cargas são **projetadas** deles e de amostras pequenas. O acervo só segue o que viu aberto, por isso a carga cresce até ficar completa, em cerca de dois anos e meio.
 
+O dia médio conta fins de semana e feriados: um ano são 365 deles. O dia útil tem 1,44 vez o trabalho do médio, e multiplicá-lo por 365 exagera o ano.
+
 | Idade do acervo | Chamadas, dia médio | Dia útil | Dia mais cheio | GB baixados, dia médio | Páginas lidas | Horas de processador |
 | --- | --- | --- | --- | --- | --- | --- |
 | Primeiro dia | 9.600 | 13.200 | 14.700 | 8 | 57 mil | 1 a 3 |
@@ -73,15 +75,48 @@ Um só modelo para a cadeia inteira. Os volumes nacionais são **medidos**; as c
 
 - **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
 - **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s.
-- **Armazenamento:** cerca de 40 GB no primeiro ano e de 60 a 67 GB por ano com o acervo completo: texto, 29 a 32; índice, 17 a 19; respostas, 11; tabelas, 3 a 5. O que se baixa não fica, fora os originais à espera.
-- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Refazer as tabelas de um ano pede 11 GB de leitura, cerca de duas horas e até 7 GB de memória, projetado das [medidas](mcp.md#medidas) de 25 dias fora do GitHub.
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Refazer as tabelas de um ano lê de 9 a 11 GB e leva de duas a cinco horas, com a memória e o disco de um dia por vez (projetado do que cada dia pede, abaixo).
+
+O que fica guardado, com o acervo completo:
+
+| | Dia médio | Ano | De onde vem |
+| --- | ---: | ---: | --- |
+| Texto dos documentos | 80 a 88 MB | 29 a 32 GB | projetado |
+| Índice da busca | 47 a 52 MB | 17 a 19 GB | projetado |
+| Respostas do PNCP | 23 a 30 MB | 9 a 11 GB | 50.500 respostas, as 63.600 chamadas menos os 17.900 arquivos e mais 4.800 listas de arquivos, a 0,5 a 0,6 KB cada, medido em dias montados |
+| Tabelas | 17 MB | 6 GB | medido em dias montados |
+| Índice das tabelas | 0,3 MB | 0,1 a 0,2 GB | medido em três anos montados |
+| **Total** | **0,17 a 0,19 GB** | **61 a 68 GB** | no primeiro ano, cerca de dois terços: 41 a 46 GB |
+
+O que se baixa do PNCP não fica, fora os originais à espera. As licitações abertas, cerca de 80 MB, são regravadas todo dia e não acumulam.
+
+O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma chamada a ele. As contratações são inventadas, nos tamanhos medidos. `collect` seguiu as demoras gravadas do PNCP, com uma conexão. `tables` rodou em um computador Apple com quatro linhas de execução e, no primeiro dia, com páginas cheias, de 500 itens.
+
+| | Primeiro dia nacional | Dia médio completo | Dia útil completo |
+| --- | ---: | ---: | ---: |
+| **Coletar e fechar o dia, `collect`** | | | |
+| Chamadas | 86.652, em 26 horas | não medido | não medido |
+| Baixa do PNCP | 1,9 GB | não medido | não medido |
+| Memória, coletando e fechando | 0,2 e 1,5 GB | não medido | não medido |
+| Disco temporário | 1,9 GB | não medido | não medido |
+| **Montar as tabelas, `tables`** | | | |
+| Respostas | 81 a 84 mil, até 2,4 GB | 47 mil, 0,3 GB | 67 mil, 0,5 GB |
+| Tempo | 1 a 1,5 min | 0,5 a 1 min | cerca de 1 min |
+| Memória | até 8 GB | até 5,5 GB | até 5 GB |
+| Disco temporário | 5,5 GB | até 4 GB | até 4,5 GB |
+| Baixa da edição publicada | nada | 90 MB | 90 MB |
+| Publica | 190 MB | 100 a 110 MB | 100 a 110 MB |
+| Fica nas tabelas | 107 MB | 17 MB | 25 MB |
+
+- O que se baixa da edição publicada são as abertas da véspera, o índice do mês, que chega a 11 MB, e os dias de quem reabriu. `tables` lê também o índice dos meses anteriores, 0,1 a 0,2 GB por ano de acervo, em 1.200 arquivos. Eles não mudam: se a pasta do que foi baixado passa de uma execução à outra, só voltam a ser baixados uma vez por mês.
+- `collect` lê esse mesmo índice, também só no que mudou.
 
 | Recurso gratuito | Oferece | O dia médio completo pede |
 | --- | --- | --- |
 | Processador do GitHub, 4 por máquina, 20 horas por dia | 80 horas | 5 a 11 |
-| Memória e disco da máquina | 16 e 14 GB | nas tabelas, até 7 GB de memória e 7,5 GB de disco; nos documentos, um arquivo de cada vez |
+| Memória e disco da máquina | 16 e 14 GB | nas tabelas, até 8 GB de memória e 5,5 GB de disco, no primeiro dia nacional; nos documentos, um arquivo de cada vez |
 | Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
-| Espaço público do Hugging Face | nenhum número prometido | 0,17 GB |
+| Espaço público do Hugging Face | nenhum número prometido | 0,17 a 0,19 GB |
 
 **Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar e ler, e quanto espaço público a conta gratuita aceita. Antes do início, o trabalho do dia e o comando que refaz tudo são cronometrados nas máquinas do GitHub: histórico transferido, cálculo e publicação. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
 

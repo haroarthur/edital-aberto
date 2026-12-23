@@ -4,26 +4,38 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 
 ## Tabelas
 
-`tables destino --day responses/AAAA/MM/DD.parquet` lê as respostas de um dia, o índice e as licitações abertas da véspera. Se uma licitação reabre, lê também as tabelas dela. Nunca lê respostas de dias anteriores. `--published` diz onde estão as tabelas da véspera, quando não estão no destino. `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem, e dá os mesmos arquivos.
+`tables destino --day responses/AAAA/MM/DD.parquet` lê as respostas de um dia, o índice e as licitações abertas da véspera. Se uma licitação reabre, lê também as tabelas dela. Nunca lê respostas de dias anteriores. `--published` diz onde estão as tabelas da véspera, quando não estão no destino, e `--report` traz o resultado da coleta do dia. `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem, e dá os mesmos arquivos.
 
 | Arquivo | Conteúdo | Vida |
 | --- | --- | --- |
 | `tables/DIA/UF.parquet` | o que o dia mudou, e o valor anterior de cada linha | fica |
 | `open/DIA/UF.parquet` | tudo das licitações que ainda recebem ou vão receber propostas, menos o histórico | só a edição mais nova |
 | `index/DIA/00` a `99.parquet` | onde está cada registro: estado, prazo, situação, exclusão e os dias em que mudou | uma edição por mês |
-| `catalog.json` | `first_day`, `last_day`, `days`, `index` e `gaps`, as listas sem resposta | escrito por último |
+| `catalog.json` | `build`, a construção do acervo; `first_day`, `last_day`, `days` e `index`; `gaps`, as listas sem resposta; `differences`, as listas que o PNCP entregou com menos registros do que anunciou, ou nulo sem `--report` | escrito por último |
 
 - Quem lê segue o `catalog.json`, nunca uma listagem da pasta. A parte do índice são os dois últimos dígitos do CNPJ no número de controle.
-- Em `index`, a linha do mês mais novo vale, qualquer que seja o `seen_at`. `seen_at` é a última resposta guardada em que uma lista ou o endereço do registro o mostrou, ou em que o endereço disse que ele não existe. `history_at` é a última vez que o histórico foi lido inteiro. O histórico não move `seen_at`.
+- Dentro de uma construção, só o `catalog.json` é reescrito. Publicar é enviar os arquivos novos, depois o catálogo, e por fim apagar as pastas de `open/` e `index/` que ele deixou de citar. Um dia publicado não se corrige sozinho: refazer tudo cria outra construção, com outro `build`.
+- `days` e a pasta `responses` têm os mesmos dias. Um dia do calendário sem arquivo não é erro: as respostas dele estão no arquivo seguinte.
+- Em `index`, a linha do mês mais novo vale, qualquer que seja o `seen_at`. `seen_at` é a última resposta guardada em que uma lista ou o endereço do registro o mostrou, ou em que o endereço disse que ele não existe. `digest` resume a linha da última lista que o mostrou. `history_at` é a última vez que o histórico foi lido até a última página, com a hora da primeira. O histórico não move `seen_at`.
 - Um registro fora do PNCP volta quando uma lista o mostra, mesmo com a linha de antes. Se o histórico lido nesse dia ou depois ainda termina em exclusão, ele continua excluído.
 - Um dia só entra depois do último publicado, com todas as respostas do arquivo, qualquer que seja a data delas. Nenhuma pode ser mais velha que as dos dias já publicados, porque o índice fica com a do último arquivo.
-- Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai das abertas e fica no dia como retirado. Uma falha não apaga nada.
+- Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai das abertas e fica no dia como retirado.
+- Só o PNCP tira um registro ou uma linha, e a tabela abaixo diz como. Qualquer outra resposta é falha: vira lacuna e não apaga nada, mesmo com código 200, se a forma não é a do endereço. Os empenhos vêm em páginas que dizem quantas faltam, e a lista só conta depois de lida a última.
 - Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior.
 - Entram as compras com prazo de proposta depois do primeiro dia do registro. O que já entrou continua.
 
+| O PNCP respondeu | O que sai |
+| --- | --- |
+| Histórico lido inteiro, com a exclusão do próprio registro no fim | o registro, na data do evento (`gone_by` = `history`) |
+| 404, 410 ou 422 no endereço do registro | o registro, na hora da resposta (`address`) |
+| O endereço do registro responde, e nenhuma lista o mostrou nesse dia | nada; o índice anota que saiu das listas (`list`) |
+| Lista de itens, arquivos, resultados, termos ou empenhos sem uma linha que tinha, ou 204, 404, 410 ou 422 nesse endereço | a linha, como retirada |
+
 ## Consulta
 
-O programa MCP responde por stdio, com DuckDB, direto dos arquivos publicados. Baixa cada arquivo inteiro uma vez, só quando uma pergunta precisa dele, para uma pasta temporária que apaga ao fechar. Relê o `catalog.json` a cada pergunta e assim vê a edição nova.
+O programa MCP responde por stdio, com DuckDB, direto dos arquivos publicados. Relê o `catalog.json` a cada pergunta e baixa cada outro arquivo inteiro, uma vez, só quando uma pergunta precisa dele.
+
+O que baixou fica no computador para as próximas sessões: em `~/Library/Caches/edital-aberto` no macOS, `%LOCALAPPDATA%\edital-aberto` no Windows e `~/.cache/edital-aberto` no Linux. Quando o catálogo muda, saem as edições de `open/` e `index/` que ele deixou de citar e tudo o que foi baixado há mais de 30 dias. Esse prazo é uma escolha: limita o espaço sem guardar o uso de cada arquivo. A pasta pode ser apagada a qualquer momento. Sem rede, o programa não responde: não há como dizer que a edição guardada ainda é a atual.
 
 | Ferramenta | Lê |
 | --- | --- |
@@ -34,7 +46,7 @@ O programa MCP responde por stdio, com DuckDB, direto dos arquivos publicados. B
 
 - Aberta quer dizer divulgada e com prazo que não venceu na hora da pergunta, mesmo que as propostas ainda não tenham começado.
 - As palavras estão no objeto, ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item.
-- Toda resposta diz os estados, os dias, o atraso da edição e as lacunas. Cada contratação traz número de controle, endereço no PNCP e última verificação. Um total de `query` não recebe endereço de contratação.
+- Toda resposta diz os estados, os dias, o atraso da edição, as listas sem resposta ou incompletas e as lacunas. Cada contratação traz número de controle, endereço no PNCP e última verificação. Um total de `query` não recebe endereço de contratação.
 - Uma resposta tem até 40.000 caracteres e diz de onde continuar.
 - O SQL alcança só os arquivos baixados. O DuckDB fecha outros arquivos, rede e extensões, e tranca a própria configuração antes da primeira pergunta. Limites: 1 GB de memória do DuckDB, nenhum arquivo temporário e 20 segundos.
 
@@ -44,25 +56,19 @@ O `.mcpb` inclui o executável e seu runtime. Para construir em macOS ou Windows
 
 ## Medidas
 
-Volume nacional sintético: 25 dias montados com respostas reais de dezembro de 2026, 26.765 licitações abertas no primeiro dia e 3.960 novas por dia. Computador Apple com quatro linhas de execução. As máquinas do GitHub e o acervo real ainda não foram medidos.
+O que montar as tabelas pede, e quanto elas crescem, está no [orçamento](architecture.md#orçamento). As perguntas abaixo foram feitas ao programa aberto como o assistente o abre, por HTTPS no mesmo computador, a um acervo montado com respostas gravadas em dezembro de 2026: o primeiro dia nacional, um dia médio e um dia útil, com três anos de índice. O computador é um Apple com quatro linhas de execução. O acervo real ainda não foi medido.
 
-| Montar | Primeiro dia | Dia seguinte |
-| --- | ---: | ---: |
-| Tempo | 35 s | 16 a 21 s, sem crescer em 25 dias |
-| Pico de memória | 7,1 GB | 4,9 a 6,1 GB |
-| Pico de disco | 7,5 GB | 4,6 GB |
-| Publicado | 183 MB | 21 MB de tabelas, 86 a 98 de abertas, 1 a 8 de índice |
-| Guardado | 183 MB | mais 21 MB e 27 arquivos |
-
-Com o índice de mais 12 meses, 3,3 milhões de linhas, o dia baixa mais 93 MB e leva 1 s a mais. Um ano de tabelas ocupa de 3 a 5 GB (projetado).
-
-| Perguntar | Sergipe | São Paulo | País inteiro |
+| | Sergipe | São Paulo | País inteiro |
 | --- | ---: | ---: | ---: |
-| Primeira busca baixa | 1,2 MB | 20 MB | 99 MB |
-| Busca, sem contar a rede | 0,1 s | 0,3 a 0,7 s | 1 a 3 s |
-| Mudanças de um dia baixam | 0,2 MB | 4 MB | 21 MB |
-| Pico de memória | 0,2 GB | 0,8 GB | 1,1 GB |
+| Licitações abertas | 244 | 4.635 | 22.662 |
+| A primeira pergunta baixa | 0,8 MB | 17 MB | 80 MB |
+| A primeira resposta, sem contar a rede | 0,1 a 0,3 s | 0,6 a 1 s | 2 a 4 s |
+| Outra sessão no mesmo dia baixa | só o catálogo, 1 KB | só o catálogo | só o catálogo |
+| No dia seguinte, a primeira pergunta baixa | 0,8 MB | 16 MB | 77 MB |
+| Mudanças de um dia útil baixam | 0,3 MB | 4,7 MB | 25 MB |
+| Pico de memória | 0,2 GB | 0,6 GB | 0,9 GB |
+| Fica no computador, com a busca, as mudanças e três contratações | 2 MB | 45 MB | 137 MB |
 
-`get_tender` baixa 3,4 MB na mediana e até 29 MB em 95% dos casos, e responde em menos de 0,1 s. Juntar os dias de um mês em um arquivo por estado aumentaria muito esse volume: cada pergunta baixaria o mês inteiro.
+`get_tender` baixa as tabelas do estado em cada dia em que a contratação mudou: por dia, cerca de 0,5 MB no estado mediano e até 4,7 MB em São Paulo. O primeiro dia nacional pesa mais, 2,3 e 21 MB. Na segunda vez, não baixa nada e responde em 0,1 s. Juntar os dias de um mês em um arquivo por estado faria cada pergunta baixar o mês inteiro.
 
 O pacote macOS tem 31 MB e ocupa 84 MB instalado; o do Windows, 23 e 60 MB, ambos construídos no GitHub. No computador Apple, responde em 0,1 s depois de aberto.
