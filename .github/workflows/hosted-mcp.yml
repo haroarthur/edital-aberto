@@ -75,7 +75,7 @@ jobs:
       - name: Obter a revisão do pacote
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: 2f78ddf49efd80aa592903a8580aecad7940a409
+          ref: 6091a65bb37f03fc2b53398d42b5557f690b3a80
           path: candidate
           persist-credentials: false
       - name: Preparar Python para o build
