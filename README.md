@@ -1,6 +1,6 @@
 # Edital Aberto
 
-Confira o que mudou em uma contratação do Portal Nacional de Contratações Públicas (PNCP), de onde veio cada valor e quais dados ainda faltam. O catálogo consulta o modelo local SQLite. Esta versão não opera uma coleta nacional nem publica arquivos.
+Confira o que mudou em uma contratação do Portal Nacional de Contratações Públicas (PNCP), de onde veio cada valor e quais dados ainda faltam. O catálogo consulta o modelo local SQLite. O coletor nacional roda sob demanda e não publica arquivos.
 
 ## Primeira consulta sem rede
 
@@ -28,7 +28,7 @@ edital-aberto comparar saida/acervo.sqlite3 '11270608000152-1-000007/2026' "$DE"
 edital-aberto reconstruir saida/acervo.sqlite3 outra.sqlite3
 ```
 
-A reconstrução lê os lotes, as capturas e seus hashes. Ela não lê as tabelas derivadas nem chama o PNCP. A exportação Parquet e o verificador antigo não fazem parte desta versão.
+A reconstrução lê os lotes, as capturas e seus hashes. Ela não lê as tabelas derivadas nem chama o PNCP. Esse comando trabalha apenas com o banco ou as capturas do catálogo.
 
 ## Consultar uma contratação na API pública
 
@@ -46,6 +46,19 @@ edital-aberto catalogo consulta.sqlite3 site-consulta
 
 Veja o [esquema e o dicionário](docs/data-model.md) para interpretar valores e lacunas antes de comparar as consultas.
 
+## Coletar alterações e fechar um dia
+
+`collect` faz consultas reais ao PNCP. Use a mesma pasta e a mesma data inicial nas execuções seguintes. Por padrão, lê até ontem no horário de Brasília. `--seconds` reserva o tempo da execução, incluindo as esperas da API.
+
+```sh
+edital-aberto collect acervo --since AAAA-MM-DD --seconds 3000
+edital-aberto join-day acervo AAAA-MM-DD
+```
+
+Confira a diferença entre o total do PNCP e a contagem distinta em `lists`, e a idade em segundos do trabalho pendente em `backlog`. O coletor escreve as respostas novas em `staged`, o progresso privado em `state.json` e o uso de recursos ao lado das respostas. Um original de documento não é baixado pelo coletor.
+
+`join-day` junta as respostas locais da data informada em `responses/AAAA/MM/DD.parquet`, sem mudar um arquivo já fechado. Só junte o dia quando tiver conferido as listas e o trabalho aberto. A coleta posterior grava em uma data ainda não fechada. Não execute `collect` e `join-day` simultaneamente na mesma pasta.
+
 ## Contribuir
 
 Com o ambiente ativo, o comando `openssl` disponível e Node.js 22 ou posterior:
@@ -60,6 +73,6 @@ rm -rf "$raiz"
 ```
 
 - [Visão](VISION.md) e [arquitetura do pacote](docs/architecture.md)
-- Especificações do que ainda será construído: [produto](specs/product.md), [arquitetura](specs/architecture.md) e [coleta e registro](specs/collection.md)
+- Especificações do produto e da implementação: [produto](specs/product.md), [arquitetura](specs/architecture.md) e [coleta e registro](specs/collection.md)
 - [Histórico observado](docs/history.md) e [catálogo estático](docs/catalog.md)
 - [Licença MIT do código](LICENSE), [dependências](DEPENDENCIES.md) e [termos e origem dos dados](DATA.md)

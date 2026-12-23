@@ -32,14 +32,18 @@ def error_chain(error):
                  or (None if error.__suppress_context__ else error.__context__))
 
 
-def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None, on_attempt=None):
+def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None, on_attempt=None,
+          throttle=None, pause=None, timeout=120):
     url = request_url(url, params)
+    pause = pause or time.sleep
     wait = 5.0
     for attempt in range(max_retries):
         base = next((b for b in INTERVALS if url.startswith(b)), PNCP)
         delay = INTERVALS[base] - (time.monotonic() - _last.get(base, 0.0))
-        if delay > 0:
-            time.sleep(delay)
+        if throttle is not None:
+            throttle()
+        elif delay > 0:
+            pause(delay)
         if before_attempt:
             before_attempt()
         _last[base] = time.monotonic()
@@ -48,7 +52,7 @@ def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None,
         certificate_error = None
         try:
             try:
-                response = _NO_REDIRECT.open(req, timeout=120)
+                response = _NO_REDIRECT.open(req, timeout=timeout() if callable(timeout) else timeout)
             except urllib.error.HTTPError as error:
                 response = error
             with response:
@@ -70,7 +74,7 @@ def fetch(url, params=None, method="GET", max_retries=8, *, before_attempt=None,
             raise certificate_error
         if attempt + 1 < max_retries and (status == 429 or status >= 500 or status == -1):
             retry_after = {k.lower(): v for k, v in headers.items()}.get("retry-after", "")
-            time.sleep(float(retry_after) if retry_after.isdigit() else wait)
+            pause(float(retry_after) if retry_after.isdigit() else wait)
             wait = min(wait * 2, 120)
             continue
         break

@@ -150,3 +150,18 @@ def payload_rows(endpoint, status, payload):
     if endpoint.shape == "array" and endpoint.pagination:
         more = len(rows) >= endpoint.pagination.page_size
     return ("ok" if rows else "empty"), tuple((f"{base}/{i}", row) for i, row in enumerate(rows)), more
+
+
+COLLECTION_PAGE_SIZE = 500
+COLLECTION_INTERVALS = {"updates": 3.1, "publications": 3.1, "open_proposals": 3.1,
+                        "contract_updates": 1.05, "price_record_updates": 1.05,
+                        "contract_publications": 1.05}
+DETAIL_INTERVAL = 1 / 2.8
+_CONTRACT_LIST = Pagination("envelope", COLLECTION_PAGE_SIZE)
+_CONTRACT_DATES = ("dataInicial", "dataFinal")
+CONTRACT_UPDATES = endpoint("contract_updates", "/contratos/atualizacao", "envelope", api=CONSULTATION,
+                            paging=_CONTRACT_LIST, empty=(204,), query=_CONTRACT_DATES)
+PRICE_RECORD_UPDATES = endpoint("price_record_updates", "/atas/atualizacao", "envelope", api=CONSULTATION,
+                                paging=_CONTRACT_LIST, empty=(204,), query=_CONTRACT_DATES)
+CONTRACT_PUBLICATIONS = endpoint("contract_publications", "/contratos", "envelope", api=CONSULTATION,
+                                 paging=_CONTRACT_LIST, empty=(204,), query=_CONTRACT_DATES)

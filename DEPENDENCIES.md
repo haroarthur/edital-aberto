@@ -5,6 +5,7 @@ O Edital Aberto não distribui cópias das dependências. O arquivo `pyproject.t
 | Pacote | Uso | Licença da distribuição |
 | --- | --- | --- |
 | [setuptools](https://pypi.org/project/setuptools/) | Construir a distribuição | MIT |
+| [DuckDB](https://duckdb.org/) | Gravar e ler as respostas em Parquet | MIT |
 | [SQLite](https://sqlite.org/) (via `sqlite3` do Python) | Armazenar capturas, observações e o modelo local | Domínio público |
 | [Node.js](https://nodejs.org/) | Testes do leitor estático, sem pacotes adicionais | MIT e avisos da distribuição |
 | [pytest](https://pypi.org/project/pytest/) | Executar testes | MIT |

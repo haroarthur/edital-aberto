@@ -12,7 +12,7 @@ A unidade de consulta é o controle completo de uma contratação. Um novo contr
 
 A ordem do núcleo é `pncp`, `raw`, `model`, `documents`, `pipeline`. Cada camada do núcleo só pode importar as anteriores. `documents` fica reservado para a extração futura. `cli.py` liga o modelo e o catálogo ao processamento.
 
-A [linha de comando](../README.md) funciona com um banco local e com as amostras incluídas no pacote. Capturas de pesquisa e testes ficam em `tests/fixtures`, fora da distribuição. O pacote não depende de Parquet.
+A [linha de comando](../README.md) funciona com um banco local e com as amostras incluídas no pacote. Capturas de pesquisa e testes ficam em `tests/fixtures`, fora da distribuição. A coleta nacional é independente desse núcleo: `collect.py` usa `pncp` e grava as respostas em Parquet com DuckDB. Veja a [especificação da coleta](../specs/collection.md).
 
 ## Contrato da comparação JSON
 
