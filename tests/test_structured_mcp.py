@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / 'tests/fixtures/pncp/live'
 SERGIPE = LIVE / 'sergipe-five.jsonl'
 BOQUIM = '11270608000152-1-000007/2026'
-RECIFE = '11294386000108-1-000206/2026'
+IPOJUCA = '11294386000108-1-000206/2026'
 FORTALEZA = '06928790000156-1-000051/2026'
 FOOD = '00918900000112-1-000001/2027'  # proposals from 2026-12-23 08:30 to 2027-01-21 08:30
 SAVED = json.loads((LIVE / 'school-food.json').read_bytes())
@@ -95,7 +95,7 @@ def found(folder, *when, **arguments):
 
 @pytest.fixture(scope='module')
 def sergipe(tmp_path_factory):
-    """Five complete tenders of December 19, then two list pages of December 22."""
+    """Five complete tenders on December 19, then two list pages on December 22."""
     root = tmp_path_factory.mktemp('sergipe')
     [first] = prepare(SERGIPE, root)
     second = write_day(root, '2026-12-22', [recorded('pe-open-update.json'), recorded('mixed-update.json')])
@@ -221,12 +221,12 @@ def test_stdio_answers_carry_control_address_and_last_check(sergipe):
     assert [tool['name'] for tool in answers['tools']['tools']] == ['search', 'get_tender', 'list_changes', 'query']
     search, tender, changes, query = (answers[n]['structuredContent'] for n in range(4))
     [hit] = search['resultados']
-    assert (hit['numeroControlePNCP'], hit['enderecoPNCP']) == (RECIFE, 'https://pncp.gov.br/app/editais/11294386000108/2026/206')
+    assert (hit['numeroControlePNCP'], hit['enderecoPNCP']) == (IPOJUCA, 'https://pncp.gov.br/app/editais/11294386000108/2026/206')
     assert (hit['valorTotalEstimado'], hit['ultima_verificacao']) == (253644.9, '2026-12-22 23:00:00-03')
     assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'
     assert 'fornecimento de medicamentos' in tender['objetoCompra'] and tender['ultima_verificacao'].startswith('2026-12-19')
-    assert [change['numeroControlePNCP'] for change in changes['resultados']] == [FORTALEZA, RECIFE]
-    assert query['linhas'] == [dict(purchase=RECIFE)] and query['enderecos'] == {RECIFE: hit['enderecoPNCP']}
+    assert [change['numeroControlePNCP'] for change in changes['resultados']] == [FORTALEZA, IPOJUCA]
+    assert query['linhas'] == [dict(purchase=IPOJUCA)] and query['enderecos'] == {IPOJUCA: hit['enderecoPNCP']}
     assert answers[4]['isError'] and 'words' in answers[4]['content'][0]['text']
 
 
@@ -280,7 +280,7 @@ def test_changes_keep_the_limit_and_pages_cover_each_once(food):
         answer = reader(folder).ask('list_changes', dict(since='2026-12-23', limit=1, offset=offset))
         pages.append(answer['resultados'])
         offset = answer['proximo_offset']
-    assert [[change['numeroControlePNCP'] for change in page] for page in pages] == [[FOOD], [FORTALEZA], [RECIFE]]
+    assert [[change['numeroControlePNCP'] for change in page] for page in pages] == [[FOOD], [FORTALEZA], [IPOJUCA]]
     [revoked] = pages[0][0]['primeiras_mudancas']
     assert revoked['mudou'] == dict(situacaoCompraId=dict(antes=1, depois=2), situacaoCompraNome=dict(antes='Divulgada no PNCP', depois='Revogada'))
 
