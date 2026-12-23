@@ -25,17 +25,21 @@ def main():
                     user_config={
                         'acervo': {'type': 'string', 'title': 'Acervo de consulta',
                                    'description': 'Endereço HTTPS dos derivados publicados.', 'required': True},
-                        'estados': {'type': 'string', 'title': 'Estados', 'description': 'Siglas separadas por vírgula.',
-                                    'required': True}})
+                        'estados': {'type': 'string', 'title': 'Estados', 'required': True,
+                                    'description': 'Siglas separadas por vírgula, ou BR para o país inteiro.'}})
     root = Path(__file__).resolve().parent.parent
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent) as tmp:
         work = Path(tmp)
-        (work / 'main.py').write_text('from edital_aberto.mcp.__main__ import main\nmain()\n', encoding='utf-8')
+        start = 'from edital_aberto.mcp.__main__ import main\nmain()\n'
+        if target == 'darwin':
+            # Python looks for certificates in a folder of the computer that built it. Every Mac has its own here.
+            start = "import os\nos.environ.setdefault('SSL_CERT_FILE', '/etc/ssl/cert.pem')\n" + start
+        (work / 'main.py').write_text(start, encoding='utf-8')
         subprocess.run([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--onedir', '--console',
                         '--name', 'edital-aberto', '--paths', str(root / 'src'), '--collect-data', 'tzdata',
-                        '--hidden-import', 'uuid', '--hidden-import', 'decimal', '--workpath', str(work / 'build'), '--distpath', str(work / 'dist'), '--specpath', str(work),
-                        str(work / 'main.py')], cwd=root, check=True)
+                        '--hidden-import', 'uuid', '--hidden-import', 'decimal', '--workpath', str(work / 'build'),
+                        '--distpath', str(work / 'dist'), '--specpath', str(work), str(work / 'main.py')], cwd=root, check=True)
         server = work / 'dist' / 'edital-aberto'
         with ZipFile(args.output, 'w', compression=ZIP_DEFLATED) as bundle:
             bundle.writestr('manifest.json', json.dumps(manifest, ensure_ascii=False))
