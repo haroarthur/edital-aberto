@@ -1,10 +1,11 @@
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, relative, resolve } from 'node:path';
 import { measure } from './measure.mjs';
 
-const [archive, fixture] = process.argv.slice(2).map((path) => resolve(path));
+const [archive, fixture] = process.argv.slice(2, 4).map((path) => resolve(path));
+const cwd = dirname(archive);
 const host = createServer((_, reply) => createReadStream(archive)
   .on('error', (error) => reply.destroy(error)).pipe(reply));
 host.listen(0, '127.0.0.1');
@@ -18,7 +19,7 @@ try {
       !isError && data?.numeroControlePNCP === control && data.enderecoPNCP === link &&
       data.dados?.some(({ tabela, campo }) => tabela === 'purchase' &&
         campo?.objetoCompra?.toLowerCase().includes('fornecimento de medicamentos')),
-    ['--data', fixture, '--states', 'SE']);
+    { cwd, args: ['--data', process.argv[4] === '--absolute' ? fixture : relative(cwd, fixture), '--states', 'SE'] });
 } finally {
   host.close();
 }

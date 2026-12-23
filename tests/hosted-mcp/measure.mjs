@@ -50,7 +50,7 @@ async function descendants(pid) {
   return children;
 }
 
-export async function measure(url, entry, method, params, check, nativeArgs) {
+export async function measure(url, entry, method, params, check, native) {
   const root = await mkdtemp(join(tmpdir(), 'mcp-proof-'));
   let server;
   try {
@@ -75,14 +75,14 @@ export async function measure(url, entry, method, params, check, nativeArgs) {
     start = performance.now();
     const launcher = resolve(install, entry);
     const nodeArgs = ['--permission', '--allow-fs-read=*', '--allow-fs-write=*', launcher];
-    server = spawn(nativeArgs ? launcher : process.execPath, nativeArgs ?? nodeArgs,
-      { cwd: install, env, stdio: ['pipe', 'pipe', 'inherit'] });
+    server = spawn(native ? launcher : process.execPath, native?.args ?? nodeArgs,
+      { cwd: native?.cwd ?? install, env, stdio: ['pipe', 'pipe', 'inherit'] });
     const children = new Map();
     const sample = async () => {
       for (const child of await descendants(server.pid)) children.set(child.pid, child);
     };
     let replied = false;
-    const monitor = nativeArgs && server.pid ? (async () => {
+    const monitor = native && server.pid ? (async () => {
       while (!replied) {
         await sample();
         if (!replied) await delay(150);
@@ -116,17 +116,17 @@ export async function measure(url, entry, method, params, check, nativeArgs) {
       await monitor;
     }
     const serverRssBytes = sampleRss(server.pid);
-    if (nativeArgs) await sample();
-    const observedChildren = nativeArgs ? [...children.values()] : undefined;
+    if (native) await sample();
+    const observedChildren = native ? [...children.values()] : undefined;
     if (!(serverRssBytes > 0)) throw Error('No process RSS sample');
     const report = {
       platform: process.platform, arch: process.arch, node: process.version,
       downloadBytes: bytes.length, downloadMs: Math.round(downloadMs), extractMs: Math.round(extractMs),
       installedFileBytes, firstResponseMs: Math.round(firstResponseMs), serverRssBytes,
-      pythonIsolation: nativeArgs ? 'native launcher, empty PATH, Python environment removed'
+      pythonIsolation: native ? 'native launcher, empty PATH, Python environment removed'
         : 'empty PATH and Node child-process permission denied',
       observedChildren,
-      childObservation: nativeArgs ? 'process-tree snapshots through the first reply; short-lived processes can be missed' : undefined,
+      childObservation: native ? 'process-tree snapshots through the first reply; short-lived processes can be missed' : undefined,
     };
     console.log(JSON.stringify(report, null, 2));
     if (observedChildren?.length) throw Error('Unexpected child processes in native launcher');
