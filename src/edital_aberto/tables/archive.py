@@ -69,8 +69,8 @@ def index_file(folder, part):
 def cache_folder():
     """Where this system keeps what a program can download again."""
     home = Path.home()
-    base = (home / 'Library/Caches' if sys.platform == 'darwin' else os.environ.get('LOCALAPPDATA', home / 'AppData/Local')
-            if sys.platform == 'win32' else os.environ.get('XDG_CACHE_HOME', home / '.cache'))
+    base = dict(darwin=home / 'Library/Caches', win32=os.environ.get('LOCALAPPDATA') or home / 'AppData/Local').get(
+        sys.platform, os.environ.get('XDG_CACHE_HOME') or home / '.cache')
     return Path(base) / 'edital-aberto'
 
 
