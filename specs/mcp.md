@@ -62,7 +62,7 @@ O que montar as tabelas pede, e quanto elas crescem, está no [orçamento](archi
 | --- | ---: | ---: | ---: |
 | Licitações abertas | 244 | 4.635 | 22.662 |
 | A primeira pergunta baixa | 0,8 MB | 17 MB | 80 MB |
-| A primeira resposta, sem contar a rede | 0,1 a 0,3 s | 0,6 a 1 s | 2 a 4 s |
+| A primeira resposta, sem contar a rede | 0,1 a 0,3 s | 0,6 a 1 s | 2 a 5 s |
 | Outra sessão no mesmo dia baixa | só o catálogo, 1 KB | só o catálogo | só o catálogo |
 | No dia seguinte, a primeira pergunta baixa | 0,8 MB | 16 MB | 77 MB |
 | Mudanças de um dia útil baixam | 0,3 MB | 4,7 MB | 25 MB |

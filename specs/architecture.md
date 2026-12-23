@@ -102,8 +102,8 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | **Montar as tabelas, `tables`** | | | |
 | Respostas | 81 a 84 mil, até 2,4 GB | 47 mil, 0,3 GB | 67 mil, 0,5 GB |
 | Tempo | 1 a 1,5 min | 0,5 a 1 min | cerca de 1 min |
-| Memória | até 8 GB | até 5,5 GB | até 5 GB |
-| Disco temporário | 5,5 GB | até 4 GB | até 4,5 GB |
+| Memória | até 8,5 GB | até 6 GB | até 5,5 GB |
+| Disco temporário | até 6,5 GB | até 4,5 GB | até 4,5 GB |
 | Baixa da edição publicada | nada | 90 MB | 90 MB |
 | Publica | 190 MB | 100 a 110 MB | 100 a 110 MB |
 | Fica nas tabelas | 107 MB | 17 MB | 25 MB |
@@ -114,7 +114,7 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | Recurso gratuito | Oferece | O dia médio completo pede |
 | --- | --- | --- |
 | Processador do GitHub, 4 por máquina, 20 horas por dia | 80 horas | 5 a 11 |
-| Memória e disco da máquina | 16 e 14 GB | nas tabelas, até 8 GB de memória e 5,5 GB de disco, no primeiro dia nacional; nos documentos, um arquivo de cada vez |
+| Memória e disco da máquina | 16 e 14 GB | nas tabelas, até 8,5 GB de memória e 6,5 GB de disco, no primeiro dia nacional; nos documentos, um arquivo de cada vez |
 | Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
 | Espaço público do Hugging Face | nenhum número prometido | 0,17 a 0,19 GB |
 
