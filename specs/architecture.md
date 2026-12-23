@@ -87,6 +87,17 @@ Um só modelo para a cadeia inteira. Os volumes nacionais são **medidos**; as c
 
 Se faltar recurso, esperam primeiro os arquivos de contratos e atas, 12 dos 28 GB; depois encolhe a área de originais. O registro nunca encolhe.
 
+## Prova em volume nacional
+
+Vale para a mudança que coleta, monta, lê ou consulta o volume do país. Antes de pedir aprovação, a versão exata do pull request roda, sem chamar o PNCP e do começo ao fim, com:
+
+- o primeiro dia nacional e um dia comum, nos tamanhos medidos do [orçamento](#orçamento), montados com respostas gravadas e com páginas cheias, de até 500 registros;
+- memória e disco temporário limitados aos da máquina gratuita, para que uma falha pare cedo.
+
+O pull request traz tempo, pico de memória, disco temporário e volume baixado e publicado. Se um dia não rodou ou não terminou, é a primeira coisa que ele diz. Deixar a medida nas máquinas do GitHub ou a primeira semana nacional para depois não dispensa esta prova.
+
+Uma amostra menor serve para falhar antes, não para aprovar.
+
 ## Decisões
 
 | Decisão | Por quê | O que a faria mudar |
