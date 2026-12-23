@@ -1,0 +1,145 @@
+=== D06 PAGE 1 ===
+Página 1 de 2
+aa,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+PROCESSO: 249/2026
+OBJETO:Contratação de empresa especializada visando fazer o Levantamento Hidrográfico no
+Rio Sergipe é BATIMETRIA.
+
+MAPA DE RISCOS
+
+1. RISCO 01
+
+FASE DE ANÁLISE: Execução
+
+RISCO: Atraso na entrega dos produtos técnicos (arquivos XYZ, plantas batimétricas e relatório
+técnico)
+
+Probabilidade: () Baixa (X) Média ()Alta
+
+Impacto: () Baixo () Médio (X) Alto
+
+Medidas de Mitigação:
+
+* Cumprir integralmente o planejamento estabelecido no TR: espaçamento de linhas em
+50 m, jornada de 10 h/dia e velocidade operacional de 4 nós.
+
+* Garantir instalação dos marégrafos em 2 dias conforme cronograma técnico.
+* Realizar acompanhamento diário da execução e validar entregas parciais.
+
+2. RISCO 02
+
+FASE DE ANÁLISE: Execução
+
+RISCO: Falha na correção maregráfica comprometer a acurácia das profundidades
+Probabilidade: () Baixa (X) Média ()Alta
+
+Impacto: () Baixo () Médio (X) Alto
+
+Medidas de Mitigação:
+* Instalar estação maremétrica próxima à área levantada, conforme determina o TR.
+
+* Utilizar referência do CHM/Marinha para nível de redução.
+* Realizar leitura contínua durante a coleta para minimizar falhas.
+
+3. RISCO 03
+
+FASE DE ANÁLISE: Execução
+
+RISCO: Inconsistência no posicionamento DGPS gerando erros de georreferenciamento
+Probabilidade: (X) Baixa () Média ()Alta
+
+Impacto: () Baixo () Médio (X) Alto
+
+Medidas de Mitigação:
+
+* Utilizar DGPS diferencial em tempo real, conforme especificação técnica.
+* Garantir operação em datum WGS-84 e projeção UTM/Mercator conforme TR.
+* Realizar testes de aferição no início de cada jornada.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+E-Doc*- Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D06 PAGE 2 ===
+Página 2 de 2
+aa,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+4. RISCO 04
+
+FASE DE ANÁLISE: Logística
+
+RISCO: Uso de embarcação inadequada para execução na barra
+Probabilidade: (X) Baixa () Média ()Alta
+
+Impacto: () Baixo (X) Médio ()Alto
+
+Medidas de Mitigação:
+
+* Seguir rigorosamente o TR: utilização de embarcação robusta na barra e voadeira nas
+áreas abrigadas.
+
+* Verificar previamente as condições de mar e validar compatibilidade do casco.
+
+5. RISCO 05
+
+FASE DE ANÁLISE: Operacional
+
+RISCO: Falhas logísticas da SEDETEC prejudicarem a execução
+Probabilidade: () Baixa (X) Média ()Alta
+
+Impacto: () Baixo (X) Médio ()Alto
+
+Medidas de Mitigação:
+
+* Garantir fornecimento de todos os encargos previstos no TR: passagens, transporte de
+equipamentos, embarcações, combustível, hospedagem e apoio terrestre.
+* Monitorar antecipadamente a disponibilidade dos recursos logísticos.
+
+Maurício Nascimento Filho
+Diretor (a) de Planejamento
+
+Marcony Santos Moura
+Membro da Comissão
+
+D'avilla Barros de Almeida
+Assessor(a)
+
+Geraldo Alves de Alcântara Filho
+Diretor (a) de Administração e Finanças
+
+Aracaju, 7 de maio de 2026
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+E-Doc*- Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D06 PAGE 3 ===
+Geraldo Alves de Alcantara Filho ***12884*** DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS SEDETEC Secretaria de Estado do Desenvolvimento Econômico e da Ciência e Tecnologia  02/07/2026
+08:54:37 (Docflow)
+
+
+Marcony Santos Moura ***35979*** DIVISÃO DE SERVIÇOS GERAIS - SEDETEC Secretaria de Estado do
+Desenvolvimento Econômico e da Ciência e Tecnologia  01/07/2026 12:49:41 (Docflow)
+
+
+Mauricio Nascimento Filho ***37509*** ASSESSORIA DE PLANEJAMENTO - SEDETEC Secretaria de Estado do
+Desenvolvimento Econômico e da Ciência e Tecnologia  02/07/2026 08:23:06 (Docflow)
+
+

@@ -1,0 +1,121 @@
+=== D04 PAGE 1 ===
+**Nº OPERAÇÃO**
+
+
+
+**Nº OPERAÇÃO** **Nº TransfereGOV**
+
+956844/2024 8218/2024
+
+
+
+**PLANILHA ORÇAMENTÁRIA**
+
+
+**PROPONENTE / TOMADOR:** PREFEITURA MUNICIPAL DE CARIRA
+
+
+
+8218/2024
+
+
+
+**DATA BASE**
+
+
+<u>01-26 (N DES.)</u>
+
+
+
+**MUNICÍPIO DE**
+
+
+
+**CARIRA/SE** **BDI 1=24,23%**
+
+
+
+**OBJETO: MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO PRIMÁRIA DE ESTRADA VICINAL EM CARIRA**
+
+
+
+Custo Unit (sem
+Item Fonte Código Descrição Unidade Quantidade
+
+
+
+Custo Unit (sem Preço Unit
+
+BDI(%)
+<u>BDI)</u> <u>(com BDI)</u>
+
+
+
+Preço Total
+<u>(com BDI)</u>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+|1.|SINAPI|Col3|ESTRADA MUNICIPAL– POVOADO<br>BOMFIM A DIVISA SERGIPE-BAHIA|Col5|Col6|Col7|Col8|Col9|R$ 9 78.347,85|
+|---|---|---|---|---|---|---|---|---|---|
+|1.1.|SINAPI||ADMINISTRAÇÃO LOCAL||||||50.631,20<br>R$|
+|1.1.1.|SICRO|P9898|Engenheiro supervisor|h|120,00<br>|154,50<br>R$|BDI 1|191,94<br>R$|23.032,80<br>R$|
+|1.1.2.|SICRO|P9887|Encarregado geral|h|360,00<br>|52,49<br>R$|BDI 1|65,21<br>R$|23.475,60<br>R$|
+|1.1.3.|SICRO|P9828|Auxiliar de topografia|h|40,00<br>|32,66<br>R$|BDI 1|40,57<br>R$|1.622,80<br>R$|
+|1.1.4.|SICRO|P9981|Topógrafo|h|40,00<br>|50,31<br>R$|BDI 1|62,50<br>R$|2.500,00<br>R$|
+|1.2.|||SERVIÇOS PRELIMINARES/<br>MOBILIZAÇÃO E DESMOBILIZAÇÃO|||||-|48.809,66<br>R$|
+|1.2.1.|SINAPI|103689|FORNECIMENTO E INSTALAÇÃO DE<br>PLACA DE OBRA COM CHAPA<br>GALVANIZADA E ESTRUTURA DE<br>MADEIRA. AF_03/2022_PS|M2|36,00<br>|337,85<br>R$|BDI 1|419,71<br>R$|15.109,56<br>R$|
+|1.2.2.|SICRO|5914637|Transporte com cavalo mecânico com<br>semirreboque com capacidade de 20 t -<br>rodovia pavimentada|<br>TXKM|29.750,00<br>|0,83<br>R$|BDI 1|1,03<br>R$|30.642,50<br>R$|
+|1.2.3.|SICRO|5212556|Placa para sinalização de obras<br>montada em cavalete metálico - 1,00 x<br>1,00 m<br>- utilização de 600 ciclos -<br>fornecimento, 01 implantação e 01<br>retirada diária|UN|240,00<br>|2,01<br>R$|BDI 1|2,50<br>R$|600,00<br>R$|
+|1.2.4.|SICRO|5212560|Placa de advertência para sinalização<br>de obras montada em suporte<br>metálico<br>móvel, lado 1,00 m - utilização de 600<br>ciclos - fornecimento, 01 implantação<br>e 01 retirada diária|UN|480,00<br>|4,12<br>R$|BDI 1|5,12<br>R$|2.457,60<br>R$|
+|1.3.|||TERRAPLANAGEM|||||-|92.731,93<br>R$|
+|1.3.1.|SICRO|4011209|Regularização do subleito - 100%<br>Proctor intermediário|M2|41.771,14<br>|1,79<br>R$|BDI 1|2,22<br>R$|92.731,93<br>R$|
+|1.4.|||REVESTIMENTO PRIMÁRIO|||||-|775.442,46<br>R$|
+|1.4.1.|SICRO|5915320|Transporte com caminhão basculante<br>de 14 m³ - rodovia em revestimento<br>primário|TXKM|188.885,44<br>|0,74<br>R$|BDI 1|0,92<br>R$|173.774,61<br>R$|
+|1.4.2.|SICRO|5915321|Transporte com caminhão basculante<br>de 14 m³ - rodovia pavimentada|TXKM|589.098,16<br>|0,68<br>R$|BDI 1|0,84<br>R$|494.842,45<br>R$|
+|1.4.3.|SICRO|4015612|Execução de revestimento primário<br>com material de jazida - 100% Proctor<br>intermediário|M3|5.667,13<br>|15,17<br>R$|BDI 1|18,85<br>R$|106.825,40<br>R$|
+|1.5.|||SINALIZAÇÃO VERTICAL|||||-|10.732,60<br>R$|
+|1.5.1.|SICRO|5213465|Placa de advertência em aço, lado de<br>0,80 m - película retrorrefletiva tipo I +<br>SI<br>- fornecimento e implantação|un|12,00<br>|490,66<br>R$|BDI 1|609,55<br>R$|7.314,60<br>R$|
+|1.5.2.|SICRO|5213442|Placa de regulamentação em aço D =<br>1,00 m - película retrorrefletiva tipo I +<br>SI<br>- fornecimento e implantação|un|4,00<br>|687,84<br>R$|BDI 1|854,50<br>R$|3.418,00<br>R$|
+
+
+
+<u>29 de maio de 2026</u>
+
+**Data**
+
+
+
+<u>CARIRA / SE</u>
+
+**Local**
+
+
+
+SIGN
+
+
+
+**Responsável Técnico**
+Nome: PEDRO ANTONIO BASTOS ARAUJO
+CREA/CAU 2706549068
+ART/RRT: SE20250451235
+
+

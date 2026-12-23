@@ -1,0 +1,36 @@
+=== D10 PAGE 1 ===
+I
+TIPO
+ENCARGOS SOCIAIS
+ABRANGÊNCIA
+LOCALIDADE
+VÍNCULO
+DATA PREÇOS
+DATA DE RT
+DATA EMISSÃO
+SINAPI
+SEM DESONERAÇÃO: 112,84% HORISTA e 69,95% MENSALISTA
+COM DESONERAÇÃO: 90,22% HORISTA e 51,86% MENSALISTA
+NACIONAL
+PORTO ALEGRE
+SINAPI FORMATO 2025
+05/2025
+10/06/2025
+DADOS DOS RELATÓRIOS IMPORTADOS
+1
+Planilha Referência.xlsx versão 2.2 - Desenvolvido por Caixa Econômica Federal - Conteúdo sob responsabilidade do usuário
+FRANCIS 
+CAMPAGNO
+LO:0349914
+0012
+Assinado de forma digital por 
+FRANCIS 
+CAMPAGNOLO:03499140012 
+DN: c=BR, o=ICP-Brasil, 
+ou=Certificado Digital PF A1, 
+ou=Videoconferencia, 
+ou=43339476000164, ou=AC 
+SyngularID Multipla, cn=FRANCIS 
+CAMPAGNOLO:03499140012 
+Dados: 2026.05.27 09:00:38 -03'00'
+

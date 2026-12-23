@@ -1,0 +1,28 @@
+{"tender":"U04","questions":[
+{"id":"U04-cro1","type":"cross","question":"Se o pedido de credenciamento da minha instituição financeira na Câmara de Nova Andradina for indeferido, qual é o prazo para recorrer, a partir de quando ele conta e o recurso suspende a decisão?",
+"answer":"São 3 dias úteis; o edital conta da ciência do ato, enquanto a Resolução nº 01/2026 da Câmara conta da publicação da decisão (e prevê manifestar a intenção de recorrer, conforme definido em edital, sob pena de preclusão). Pela Resolução, o recurso tem efeito suspensivo; os documentos não dizem expressamente qual marco de contagem prevalece.",
+"groups":[
+{"fact":"Edital: recurso em 3 dias úteis contados da ciência do indeferimento","pages":[["D03",7]],"quote":"recurso \nadministrativo no prazo de 3 (três) dias úteis, contado da ciência do ato"},
+{"fact":"Resolução: recurso em 3 dias úteis contados da publicação da decisão","pages":[["D05",7],["D05",16]],"quote":"no prazo de três dias úteis, contado da data \nde publicação da decisão"},
+{"fact":"Resolução: o recurso tem efeito suspensivo","pages":[["D05",7],["D05",17]],"quote":"O recurso terá efeito suspensivo."}
+]},
+{"id":"U04-cro2","type":"cross","question":"Um diretor da nossa instituição financeira tem um parente que é fiscal ou dirigente na Câmara de Nova Andradina: até que grau de parentesco isso nos impede de nos credenciar para o consignado?",
+"answer":"Até o terceiro grau (cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade) de dirigente da Câmara ou de agente público que atue no processo de contratação, na fiscalização ou na gestão, pela Resolução nº 01/2026. O edital só veda genericamente vínculo dos sócios, administradores ou dirigentes que configure impedimento legal, sem indicar o grau.",
+"groups":[
+{"fact":"Edital veda sócios, administradores ou dirigentes com vínculo que configure impedimento legal, sem definir grau","pages":[["D03",2]],"quote":"cujos sócios, administradores ou dirigentes mantenham vínculo que configure"},
+{"fact":"Resolução veda vínculo, inclusive parentesco até o terceiro grau, com dirigente ou agente que atue na contratação, fiscalização ou gestão","pages":[["D05",5],["D05",14]],"quote":"ou que deles seja cônjuge, companheiro ou parente em linha reta, colateral ou por \nafmidade, até o terceiro grau."}
+]},
+{"id":"U04-hie1","type":"hierarchy","question":"Depois de credenciado no consignado da Câmara de Nova Andradina, tenho 5 dias úteis para responder qualquer pedido que a Câmara me mandar?",
+"answer":"Não: os 5 dias úteis valem para reclamações formais encaminhadas pela Câmara; já as solicitações da Câmara devem ser atendidas ou respondidas em até 5 dias corridos, segundo o Termo de Referência, salvo situação diversa devidamente justificada.",
+"groups":[
+{"fact":"Reclamações formais: resposta em até 5 dias úteis, salvo prazo diverso no caso concreto","pages":[["D03",12],["D03",6],["D03",15]],"quote":"reclamações formais encaminhadas pela Câmara Municipal às credenciadas \ndeverão ser respondidas em até 5 (cinco) dias úteis"},
+{"fact":"Solicitações da Câmara: atendimento ou resposta em até 5 dias corridos","pages":[["D03",12]],"quote":"respondidas em até 5 (cinco) dias corridos"}
+]},
+{"id":"U04-hie2","type":"hierarchy","question":"No credenciamento de consignado da Câmara de Nova Andradina, o prazo para impugnar ou pedir esclarecimento é contado a partir da análise dos documentos em 24 de junho de 2026, e depois disso não posso mais questionar o edital?",
+"answer":"Não: o pedido deve ser protocolado até 3 dias úteis antes da primeira abertura do chamamento, contado em relação à data de início do recebimento dos requerimentos (8 de junho de 2026), e não à análise de 24 de junho. Mesmo assim, o edital admite a análise de questionamentos posteriores, por ser cadastramento permanente.",
+"groups":[
+{"fact":"Impugnação ou esclarecimento até 3 dias úteis antes da primeira abertura, sem prejuízo de questionamentos posteriores","pages":[["D03",7]],"quote":"até 3 (três) \ndias úteis antes da data da primeira abertura do chamamento"},
+{"fact":"O prazo é contado em relação à data de início do recebimento dos requerimentos","pages":[["D01",1]],"quote":"contado em relação à data fixada para início do recebimento dos requerimentos"},
+{"fact":"Início do recebimento em 8 de junho de 2026; análise em 24 de junho","pages":[["D01",1],["D03",1]],"quote":"08 de junho de 2026;"}
+]}
+]}

@@ -1,0 +1,653 @@
+=== D02 PAGE 1 ===
+ 
+ 
+MAPA DE RISCO 
+1. IDENTIFICAÇÃO 
+Objeto: Construção de uma Escola de Tempo Integral 13 salas, padrão FNDE, no 
+Município de Nova Redenção - Bahia. 
+Instrumento de origem: Convênio entre o Governo do Estado da Bahia e a Prefeitura 
+Municipal de Nova Redenção, com utilização do Projeto Padrão FNDE - Escola 13 
+Salas - Térreo. 
+Objetivo do mapa: identificar, avaliar e propor medidas preventivas e contingenciais 
+para riscos capazes de comprometer o sucesso da licitação, a boa execução 
+contratual, o cronograma físico-financeiro e a entrega da escola em condições 
+adequadas de uso. 
+2. CRITÉRIOS DE CLASSIFICAÇÃO 
+Probabilidade 
+Impacto 
+Nível de risco 
+Conduta sugerida 
+Baixa, Média ou Alta 
+Baixo, Médio ou Alto 
+Baixo 
+Monitorar e manter controles 
+usuais. 
+Baixa, Média ou Alta 
+Baixo, Médio ou Alto 
+Médio 
+Adotar controles preventivos e 
+acompanhar periodicamente. 
+Baixa, Média ou Alta 
+Baixo, Médio ou Alto 
+Alto 
+Tratar prioritariamente, com 
+medidas formais, responsáveis 
+definidos e contingência. 
+3. MATRIZ DE RISCOS 
+Etapa 
+Risco 
+identificado 
+P 
+I 
+Nível 
+Medidas 
+preventivas 
+Medidas de 
+contingência 
+Responsável 
+sugerido 
+Planejamento / 
+projeto 
+Projeto padrão 
+FNDE não 
+complementado 
+por implantação no 
+terreno, sondagem, 
+topografia e ajustes 
+locais. 
+M 
+A 
+Alto 
+Concluir levantamento 
+planialtimétrico, 
+sondagem, estudo de 
+implantação, 
+compatibilização e 
+revisão técnica antes 
+do edital. 
+Suspender 
+publicação ou 
+contratação até 
+saneamento; emitir 
+termo aditivo de 
+projeto apenas se 
+tecnicamente 
+necessário e 
+justificável. 
+Engenharia / 
+Comissão de 
+Planejamento 
+Terreno / 
+implantação 
+Terreno 
+incompatível com 
+dimensões, 
+topografia, 
+acessos, 
+infraestrutura ou 
+condições 
+ambientais 
+exigidas. 
+M 
+A 
+Alto 
+Verificar titularidade, 
+dimensões, 
+declividade, acesso, 
+drenagem, entorno, 
+vegetação, redes 
+públicas e 
+condicionantes locais. 
+Adequar 
+implantação, 
+selecionar outro 
+terreno ou revisar 
+solução técnica 
+mediante 
+justificativa formal. 
+Engenharia / 
+Secretaria de 
+Educação 
+Geotecnia / 
+fundações 
+Sondagem 
+insuficiente ou 
+divergência entre 
+condições reais do 
+solo e premissas 
+de fundação. 
+M 
+A 
+Alto 
+Exigir sondagem 
+atualizada, relatório 
+geotécnico e 
+compatibilização do 
+projeto de fundações. 
+Revisar fundações 
+antes da execução; 
+registrar impacto 
+físico-financeiro e 
+submeter ao 
+concedente quando 
+necessário. 
+Engenharia / 
+Fiscalização 
+Orçamento 
+Planilha 
+orçamentária 
+desatualizada, 
+incompleta ou 
+incompatível com 
+projetos e preços 
+referenciais. 
+M 
+A 
+Alto 
+Atualizar orçamento, 
+composições, BDI, 
+encargos, memórias 
+de cálculo e 
+referências oficiais 
+antes da licitação. 
+Revisar orçamento 
+e republicar edital 
+se a falha 
+comprometer 
+competitividade ou 
+julgamento. 
+Setor de 
+Engenharia / 
+Licitações 
+Licitação 
+Participação de 
+licitantes sem 
+capacidade 
+técnica, 
+profissional, 
+operacional ou 
+econômico-
+M 
+A 
+Alto 
+Recomendar 
+habilitação antes da 
+fase de envio de 
+propostas/lances, 
+com ato motivado e 
+previsão expressa 
+no edital. O edital 
+Inabilitar 
+empresas ou 
+profissionais que 
+não comprovem 
+os requisitos; 
+responder 
+impugnações com 
+Agente de 
+Contratação / 
+Assessoria 
+Jurídica / 
+Comissão 
+
+=== D02 PAGE 2 ===
+ 
+Etapa 
+Risco 
+identificado 
+P 
+I 
+Nível 
+Medidas 
+preventivas 
+Medidas de 
+contingência 
+Responsável 
+sugerido 
+financeira, 
+especialmente 
+para executar as 
+parcelas de maior 
+relevância 
+definidas no 
+Projeto Básico. 
+deverá exigir 
+atestados técnico-
+profissionais e 
+técnico-operacionais 
+para as parcelas de 
+maior relevância, 
+com os quantitativos 
+mínimos indicados 
+no Projeto Básico. 
+base na 
+motivação técnica; 
+republicar o edital 
+se houver falha 
+relevante nas 
+exigências de 
+habilitação. 
+Licitação / 
+habilitação 
+técnica 
+Exigência de 
+qualificação 
+técnica 
+insuficiente, 
+excessiva ou mal 
+vinculada às 
+parcelas de maior 
+relevância, 
+gerando risco de 
+impugnação, 
+restrição indevida 
+de 
+competitividade 
+ou contratação de 
+empresa sem 
+aptidão 
+comprovada. 
+M 
+A 
+Alto 
+Inserir no Projeto 
+Básico e no edital a 
+tabela de parcelas 
+de maior relevância, 
+com itens, códigos, 
+unidades e 
+quantitativos 
+mínimos: 
+4.11.1/104314, 
+7.1.1/ITAN08, 
+10.1.2/104162, 
+5.2.1/103324 e 
+4.4.10/103683. 
+Exigir atestados 
+técnico-profissionais 
+e técnico-
+operacionais 
+compatíveis. 
+Analisar e 
+responder 
+impugnações com 
+fundamento 
+técnico; ajustar o 
+edital antes da 
+sessão, se 
+necessário; 
+registrar 
+motivação técnica 
+para cada parcela 
+exigida e manter 
+coerência com a 
+planilha 
+orçamentária. 
+Engenharia / 
+Licitações / 
+Assessoria 
+Jurídica 
+Licitação 
+Impugnação ao 
+edital por ausência 
+de motivação 
+suficiente para a 
+inversão de fases. 
+M 
+M 
+Médio 
+Elaborar justificativa 
+circunstanciada 
+demonstrando 
+benefícios: segurança 
+técnica, proteção do 
+cronograma do 
+convênio, redução de 
+lances artificiais e 
+seleção de empresa 
+apta. 
+Responder 
+impugnações com 
+base no processo; 
+ajustar edital se 
+necessário antes 
+da sessão. 
+Licitações / 
+Jurídico 
+Convênio / 
+financeiro 
+Atraso no repasse 
+de recursos do 
+concedente ou 
+incompatibilidade 
+entre desembolso e 
+execução física. 
+M 
+A 
+Alto 
+Compatibilizar 
+cronograma físico-
+financeiro, 
+desembolso do 
+convênio, medições e 
+fluxo de caixa; manter 
+interlocução com 
+concedente. 
+Reprogramar 
+cronograma com 
+justificativa; 
+priorizar etapas 
+críticas; evitar 
+ordens de serviço 
+sem cobertura 
+financeira 
+adequada. 
+Gestor do 
+Convênio / 
+Finanças 
+Licenças e 
+autorizações 
+Ausência ou atraso 
+em alvarás, 
+aprovações, 
+ligações de 
+energia, água, 
+esgoto, drenagem 
+ou autorizações 
+ambientais. 
+M 
+M 
+Médio 
+Mapear licenças e 
+concessionárias antes 
+da contratação; iniciar 
+tratativas 
+previamente. 
+Reprogramar 
+frentes de serviço; 
+formalizar 
+demandas a órgãos 
+competentes; 
+adotar soluções 
+provisórias 
+autorizadas. 
+Engenharia / 
+Administração 
+Execução 
+Atrasos 
+decorrentes de 
+chuvas, logística, 
+fornecimento de 
+materiais ou baixa 
+mobilização da 
+contratada. 
+M 
+A 
+Alto 
+Exigir cronograma 
+detalhado, plano de 
+ataque, equipe 
+mínima, 
+equipamentos e 
+mobilização 
+compatível. 
+Aplicar notificações, 
+plano de 
+recuperação, 
+sanções contratuais 
+e eventual rescisão 
+se configurado 
+inadimplemento. 
+Fiscalização / 
+Gestor do 
+Contrato 
+Qualidade 
+Execução em 
+desconformidade 
+com memorial 
+FNDE, normas 
+técnicas, projetos 
+ou especificações. 
+M 
+A 
+Alto 
+Fiscalização técnica 
+contínua, diário de 
+obra, ensaios, 
+recebimento por 
+etapas, conferência 
+de materiais e 
+controle tecnológico. 
+Determinar 
+refazimento, 
+glosas, retenções, 
+aplicação de 
+sanções e 
+acionamento de 
+garantias. 
+Fiscalização / 
+Engenharia 
+Segurança do 
+trabalho 
+Acidentes de 
+trabalho, ausência 
+de sinalização, 
+EPIs, proteção 
+coletiva ou gestão 
+de canteiro. 
+M 
+A 
+Alto 
+Exigir plano de 
+segurança, 
+cumprimento das 
+NRs, sinalização, 
+EPIs, treinamentos e 
+responsável técnico 
+da contratada. 
+Interditar frentes 
+inseguras; 
+comunicar órgãos 
+competentes; exigir 
+correções 
+imediatas. 
+Contratada / 
+Fiscalização 
+Ambiental 
+Geração 
+inadequada de 
+resíduos, poeira, 
+ruído, erosão, 
+carreamento de 
+sedimentos e 
+impactos no 
+entorno. 
+M 
+M 
+Médio 
+Exigir PGRCC, 
+destinação adequada 
+de resíduos, controle 
+de poeira, ruído, 
+drenagem provisória e 
+proteção do solo. 
+Paralisar atividade 
+impactante; corrigir 
+manejo; reparar 
+danos e aplicar 
+sanções cabíveis. 
+Contratada / 
+Fiscalização 
+
+=== D02 PAGE 3 ===
+ 
+Etapa 
+Risco 
+identificado 
+P 
+I 
+Nível 
+Medidas 
+preventivas 
+Medidas de 
+contingência 
+Responsável 
+sugerido 
+Compatibilização 
+Conflitos entre 
+arquitetura, 
+estrutura, 
+instalações, 
+drenagem, SPDA, 
+climatização, 
+incêndio e 
+implantação. 
+M 
+A 
+Alto 
+Compatibilizar 
+projetos antes da 
+licitação e manter 
+análise técnica 
+durante execução. 
+Emitir solução 
+técnica formal, 
+revisar detalhes e 
+avaliar impactos de 
+prazo/custo antes 
+da execução. 
+Engenharia / 
+Projetistas / 
+Fiscalização 
+Alterações de 
+escopo 
+Necessidade de 
+alterações durante 
+a obra por erro de 
+projeto, condição 
+imprevista ou 
+exigência de órgão 
+fiscalizador. 
+M 
+A 
+Alto 
+Revisão técnica 
+prévia, matriz de 
+responsabilidades, 
+documentação 
+completa e validação 
+do concedente. 
+Formalizar 
+justificativa técnica, 
+termo aditivo 
+quando cabível, 
+análise jurídica e 
+autorização do 
+concedente. 
+Gestor do 
+Contrato / 
+Engenharia / 
+Jurídico 
+Medições e 
+controle 
+Medições 
+imprecisas, 
+pagamentos 
+indevidos ou 
+divergência entre 
+execução física e 
+financeira. 
+M 
+A 
+Alto 
+Medições com 
+memória, fotos, diário, 
+relatórios, ART/RRT, 
+conferência por fiscal 
+habilitado e 
+compatibilização com 
+cronograma. 
+Glosar valores, 
+revisar medições, 
+instaurar 
+procedimento de 
+apuração se 
+necessário. 
+Fiscalização / 
+Finanças 
+Contratada 
+Abandono de obra, 
+incapacidade 
+financeira ou 
+descumprimento 
+contratual grave. 
+M 
+A 
+Alto 
+Exigir habilitação 
+robusta, garantia 
+contratual quando 
+cabível, 
+acompanhamento de 
+mobilização e 
+desempenho. 
+Executar garantia, 
+aplicar sanções, 
+rescindir contrato e 
+promover nova 
+contratação para 
+remanescente. 
+Gestor do 
+Contrato / 
+Jurídico 
+Recebimento 
+Obra entregue com 
+pendências, falhas 
+de funcionamento, 
+ausência de testes 
+ou documentação 
+final. 
+M 
+M 
+Médio 
+Prever 
+comissionamento, 
+testes, as built quando 
+aplicável, manuais, 
+garantias, limpeza 
+final e checklists de 
+recebimento. 
+Recebimento 
+provisório com 
+pendências, 
+retenções, 
+exigência de 
+correções antes do 
+recebimento 
+definitivo. 
+Fiscalização / 
+Comissão de 
+Recebimento 
+ 
+4. RISCOS PRIORITÁRIOS E RECOMENDAÇÕES 
+• 
+Tratar como prioritários os riscos relacionados à implantação local do projeto 
+FNDE, sondagem/fundações, orçamento, capacidade técnica da contratada, 
+qualificação técnico-profissional e técnico-operacional, repasse do convênio e 
+compatibilização de projetos. 
+• 
+Formalizar, antes da publicação do edital, ato motivado para inversão de fases, 
+justificando a habilitação antes da apresentação de propostas/lances em razão da 
+complexidade, valor, prazo, recursos vinculados ao convênio e necessidade de 
+selecionar empresa tecnicamente apta. 
+• 
+Não publicar o edital sem confirmação do terreno, estudos técnicos locais, 
+orçamento atualizado, cronograma físico-financeiro compatível, minuta contratual, 
+matriz de responsabilidades, critérios de habilitação e tabela de parcelas de maior 
+relevância técnica com os respectivos quantitativos mínimos para atestados. 
+• 
+Manter este Mapa de Riscos como documento vivo, com atualização na fase 
+licitatória, na assinatura do contrato, na emissão da ordem de serviço e em cada 
+medição relevante. 
+ 
+

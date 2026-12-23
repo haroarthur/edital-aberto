@@ -1,0 +1,75 @@
+=== D02 PAGE 1 ===
+Página 1/2
+www.caubr.gov.br
+1. RESPONSÁVEL TÉCNICO
+Nome Civil/Social: SARA MARIA DE SOUSA CARVALHO
+CPF: 047.XXX.XXX-98
+Título Proﬁssional: Arquiteto(a) e Urbanista
+Nº do Registro: 00A1482530
+2. DETALHES DO RRT
+Nº do RRT: SI16970255I00CT001
+Modalidade: RRT SIMPLES
+Data de Cadastro: 09/06/2026
+Forma de Registro: INICIAL
+Data de Registro: 09/06/2026
+Forma de Participação: INDIVIDUAL
+2.1 Valor do RRT
+Valor do RRT: R$130,64
+Boleto nº 24701645
+Pago em: 09/06/2026
+3. DADOS DO SERVIÇO/CONTRATANTE
+3.1 Serviço 001
+Contratante: Prefeitura municipal de Santa Cruz do Piauí
+CPF/CNPJ: 06.XXX.XXX/0001-65
+Tipo: Órgão Público
+Data de Início: 01/07/2026
+Valor do Serviço/Honorários: R$8.000,00
+Data de Previsão de Término: 01/12/2026
+3.1.1 Endereço da Obra/Serviço
+País: Brasil
+CEP: 64545000
+Tipo Logradouro: PRAÇA
+Nº: S/N
+Logradouro: PRACA DE SANTA ANA
+Complemento:
+Bairro: CENTRO
+Cidade/UF: SANTA CRUZ DO PIAUÍ/PI
+3.1.2 Atividade(s) Técnica(s)
+Grupo: PROJETO
+Quantidade: 1.215,66
+Atividade: 1.1.3 - Projeto arquitetônico de reforma
+Unidade: metro quadrado
+3.1.3 Tipologia
+Tipologia: Público
+3.1.4 Descrição da Obra/Serviço
+Projeto de reforma de uma praça em Santa Cruz 
+3.1.5 Declaração de Acessibilidade
+Declaro a não exigibilidade de atendimento às regras de acessibilidade previstas em legislação e em normas técnicas
+pertinentes para as ediﬁcações abertas ao público, de uso público ou privativas de uso coletivo, conforme § 1º do art. 56 da
+Lei n° 13.146, de 06 de julho de 2015.
+4. RRT VINCULADO POR FORMA DE REGISTRO
+Nº do RRT
+Contratante
+Forma de Registro
+Data de Registro
+
+=== D02 PAGE 2 ===
+A autenticidade deste RRT pode ser verificada em: https://acesso.caubr.gov.br/pesquisar-documento, ou via QRCode.
+Documento Impresso em: 09/06/2026 às 18:58:51 por: siccau, ip 10.244.1.10.
+Página 2/2
+www.caubr.gov.br
+SI16970255I00CT001
+Prefeitura municipal de Santa Cruz do
+Piauí
+INICIAL
+09/06/2026
+5. DECLARAÇÃO DE VERACIDADE
+Declaro para os devidos ﬁns de direitos e obrigações, sob as penas previstas na legislação vigente, que as informações
+cadastradas neste RRT são verdadeiras e de minha responsabilidade técnica e civil.
+6. ASSINATURA ELETRÔNICA
+Documento assinado eletronicamente por meio do SICCAU do arquiteto(a) e urbanista SARA MARIA DE SOUSA CARVALHO,
+registro CAU nº 00A1482530, na data  e hora: 2026-06-09 14:39:19, com o uso de login e de senha. O CPF/CNPJ está
+oculto visando proteger os direitos fundamentais de liberdade, privacidade e o livre desenvolvimento da personalidade da
+pessoa natural (LGPD).
+ 
+

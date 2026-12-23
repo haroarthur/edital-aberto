@@ -1,0 +1,3802 @@
+{
+  "N01": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "É vedada a participação de empresa em forma de consórcios ou grupos de empresas."
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "Este procedimento licitatório é de participação exclusiva para Microempresas, Empresas de Pequeno Porte ou equiparadas"
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "no prazo de até 30 (trinta) dias contados da data da entrega do (s) documento (s) fiscal (is)"
+    }
+  },
+  "N02": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "Não poderão disputar esta licitação: 3.6.1 - aquele que não atenda às condições deste Edital e seu(s) anexo(s); 3.6.2 - pessoas jurídicas reunidas em consórcio"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N03": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência de garantia de execução para a presente contratação."
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "4.3.6. Entidades empresariais que estejam reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "As empresas que apresentarem resultado inferior ou igual a 1 (um) em qualquer dos índices de Liquidez Geral (LG)"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "pode ser pedida",
+      "trecho": "o Pregoeiro exigirá que o licitante classificado em primeiro lugar apresente amostra, sob pena de não aceitação da proposta"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N04": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "A empresa licitante deverá comprovar o recolhimento da quantia a título de garantia de proposta, no valor de 1% (um por cento)"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Registro de Preços? Amostra Instrumento Contratual NÃO NÃO CONTRATO"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Lic. Exclusiva ME/EPP? Reserva de Cota ME/EPP? Forma de Adjudicação NÃO NÃO POR ITEM"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N05": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "exigida",
+      "trecho": "Será exigida garantia contratual correspondente a 5% do valor inicial do contrato"
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "ANEXO VIII – MODELO DE VISITA TÉCNICA OU NÃO VISITA;"
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "poderão ser exigidos, para fins de comprovação de capacidade técnico- operacional, os seguintes quantitativos mínimos:"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N06": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "permitido",
+      "trecho": "A pessoa jurídica poderá participar do certame em consórcio, observadas as regras do Art. 15 da Lei Federal nº 14.133/2021."
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Visita Técnica Amostra Instrumento Contratual NÃO NÃO NÃO Contrato"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Certame Exclusivo ME/EPP Reserva de Cota ME/EPP NÃO NÃO"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N07": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "a Garantia da Proposta, limitada a 1% (um inteiro por cento) do valor estimado do objeto da contratação, deverá ser recolhida pela licitante"
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento) do valor orçado"
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "É aconselhável a visita aos locais onde serão executados os serviços objeto da execução"
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "exigido",
+      "trecho": "Comprovação de Capital Social ou Patrimônio Líquido Mínimo correspondente a 10% (dez por cento) do valor estimado da licitação"
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "com os quantitativos mínimos descritos a seguir: ITEM SERVIÇO QUANTIDADE REAL DE PROJETO QUANTIDADE MINIMA A SER ANALISADA (25%)"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N08": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "juntamente com Garantia de Proposta, no montante de 1,0% (um por cento) do valor estimado da contratação"
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento) do valor orçado"
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "para proceder Vistoria Técnica Facultativa até 02 (dois) dias anteriores à data de abertura"
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "bem como empresas reunidas em consórcio, conforme artigo 15 da Lei n° 14.133/2021."
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O Município efetuará o pagamento da Nota Fiscal/Fatura após o protocolamento da mesma, e se em conformidade, no prazo de até 30 (trinta) dias"
+    }
+  },
+  "N09": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "3.5.9 Pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento ocorrerá dentro de 30 (trinta) dias, após a efetiva execução dos serviços"
+    }
+  },
+  "N10": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "É vedada a participação de empresa em forma de consórcios ou grupos de empresas."
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "As empresas que apresentarem resultado inferior ou igual a 1(um) em qualquer dos índices de Liquidez Geral (LG)"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "FUNDO MUNICIPAL DE SAÚDE DE VICENTINÓPOLIS AMPLA CONCORRÊNCIA"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N11": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N12": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 25,
+      "trecho": "O pagamento será realizado no prazo máximo de até 25 dias, contados a partir do recebimento do Laudo"
+    }
+  },
+  "N13": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento)"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "pessoas jurídicas reunidas em consórcio"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Será concedido tratamento favorecido para as microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N14": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "É vedada a participação de pessoas jurídicas reunidas em consórcio"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "em qualquer dos índices de Liquidez Geral (LG), Solvência Geral (SG) e Liquidez Corrente (LC), será exigido, para fins de habilitação, capital mínimo"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "serão afastados os benefícios estabelecidos nos Arts. 47 e 48"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N15": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "Constituídas em consórcio ou estrangeiras que não funcionem no País"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "As empresas que apresentarem resultado menor do que 1 (um) em qualquer dos índices LG, SG e/ou LC"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Será concedido tratamento favorecido para as micro e pequenas empresas"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N16": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "serão feitas preferencialmente de microempreendedores individuais, microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado no prazo de até 30 dias contados da finalização da liquidação da despesa"
+    }
+  },
+  "N17": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "PARTICIPAÇÃO : Exclusiva para ME/EPP/MEI (art. 60 da Lei Complementar nº 341/2018)"
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado no prazo de até 30 (trinta) dias contados da liquidação da despesa"
+    }
+  },
+  "N18": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "Que estejam reunidas em consórcio, qualquer que seja a forma de constituição"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "será concedido tratamento diferençado as ME's e EPP's"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N19": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência da garantia da contratação dos artigos 96 e seguintes"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "menor do que o exigido, quando de sua habilitação deverão comprovar, considerados os riscos para a administração, patrimônio líquido"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "não será obrigatória a apresentação de amostras por parte da licitante vencedora"
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "Os itens com valor estimado de até R$ 80.000,00 (oitenta mil reais), deverão ser de participação exclusiva"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N20": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "será exigida para participação no presente certame a Garantia da Proposta, limitada a 1%"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "entidades empresariais que estejam reunidas em consórcio"
+    },
+    "capital_minimo": {
+      "valor": "exigido",
+      "trecho": "possui capital social mínimo ou patrimônio líquido mínimo equivalente a 10% (dez por cento)"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Será concedido tratamento favorecido para as microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N21": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "agente público do órgão ou entidade licitante; pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "Para os itens a participação é exclusiva a microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "será paga em até 30 dias corridos após a entrega da nota"
+    }
+  },
+  "N22": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N23": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência da garantia da contratação."
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "A presente contratação será de participação exclusiva de microempresa e empresa de pequeno porte."
+    },
+    "pagamento_dias": {
+      "valor": 10,
+      "trecho": "O pagamento será efetuado no prazo máximo de até 10 (dez) dias úteis"
+    }
+  },
+  "N24": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Critério de Julgamento: PREFERÊNCIA ME/EPP/EQUIPARADAS: SIM."
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N25": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "A vedação à participação de empresas em consórcio justifica-se em razão da natureza comum do objeto"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "será exigido para fins de habilitação capital mínimo de 10% do valor total estimado da contratação"
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "demonstração do quantitativo mínimo de 50% (cinquenta por cento) do objeto licitado"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N26": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "3.6.2 - pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N27": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "exigida",
+      "trecho": "(x) Será exigida garantia contratual, nos termos do art. 96 da Lei nº 14.133/2021 Percentual: 8%"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N28": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "Declaração formal de que tem pleno conhecimento das condições e peculiaridades inerentes à natureza do objeto"
+    },
+    "consorcio": {
+      "valor": "permitido",
+      "trecho": "As empresas consorciadas deverão ter objeto social pertinente e compatível com o objeto licitado."
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "Os pagamentos ocorrerão no prazo de até 30 (trinta) dias contados do aceite da Nota Fiscal"
+    }
+  },
+  "N29": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "consórcios de empresas, qualquer que seja sua forma de constituição;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "realizando quantitativo mínimo correspondente a 10% (dez por cento) do total estimado de sessões previstas"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado, no prazo de 30 dias úteis, a contar da data da liquidação"
+    }
+  },
+  "N30": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência da garantia da contratação dos art. 96 e seguintes"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "Empresas reunidas em consórcios não poderão participar desta licitação."
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado no prazo de até 30 (trinta) dias, contados da apresentação da nota fiscal."
+    }
+  },
+  "N31": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "5.6.10. Pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N32": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "PREGAO ELETRONICO: 07/2026 PREFERÊNCIA PARA ME/EPP/EQUIPARADAS: NÃO"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N33": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência da garantia da contratação dos art. 96 e seguintes da Lei nº 14.133"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "A participação é exclusiva a microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N34": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "sendo assegurado ao interessado o direito de realização de vistoria prévia"
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "VIII. Reunidas em consórcio, qualquer que seja a sua forma de constituição;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "serão aceitos atestados com quantidades mínimas de 50% (cinquenta por cento)"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 10,
+      "trecho": "O pagamento será efetuado no prazo máximo de até dez dias úteis, contados da finalização da liquidação"
+    }
+  },
+  "N35": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": "20.1 - Não será exigido garantia da proposta."
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "12.11 - DO CONSÓRCIO: a) Não será permitido Consórcio entre empresas."
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "MODO DE DISPUTA: ABERTO. PREFERÊNCIA ME/EPP/EQUIPARADAS: LICITAÇÃO EXCLUSIVA."
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "em até 30 (trinta) dias após a entrega do objeto, e desde que tenha havido o recebimento"
+    }
+  },
+  "N36": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "A licitante deverá prestar garantia de proposta de 1% (um por cento) do valor estimado da licitação"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "exigido",
+      "trecho": "Demonstração de patrimônio líquido ou Capital Mínimo no montante mínimo de 10% do valor a ser contratado"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N37": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento)"
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "Declaração formal assinada pelo responsável técnico do licitante, em substituição da referida vistoria prévia"
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "É vedada a participação de pessoas jurídicas reunidas em consórcio"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "serão afastados os benefícios estabelecidos nos Arts. 47 e 48"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N38": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "as participantes deverão apresentar garantia de proposta de 1%, do valor estimado para esta contratação."
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "parte exclusiva ou cota",
+      "trecho": "Para os itens indicados na planilha orçamentária presente no Termo de Referência, parte integrante deste edital, a participação é exclusiva a microempresas"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N39": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "será realizado pelo CISNOVO no prazo máximo de até 30 (trinta) dias após a apresentação da nota fiscal/fatura"
+    }
+  },
+  "N40": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "PRIORIDADE PARA A ME/EPP LOCAL OU REGIONAL? EXIGE AMOSTRA? NÃO NÃO NÃO NÃO"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Opta-se por não realizar licitação exclusiva para Microempresas e Empresas de Pequeno Porte (ME/EPP)"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N41": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 10,
+      "trecho": "Os pagamentos acontecerão em até 10° (décimo) dias úteis, do mês subsequente."
+    }
+  },
+  "N42": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "comprovação do recolhimento de quantia a título de garantia de proposta, como requisito de pré-habilitação"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "deverão comprovar, considerados os riscos para a Administração, e, a critério da autoridade competente, o capital mínimo ou o patrimônio líquido mínimo de 10%"
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "comprovando ter a empresa executado serviço de porte e complexidade ao objeto desta licitação com quantitativos iguais ou superiores."
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N43": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "4.6.10 pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N44": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "Será exigida, no momento da apresentação da proposta, a comprovação do recolhimento de quantia a título de garantia de proposta"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "6.11.9. pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "pode ser pedida",
+      "trecho": "o Pregoeiro exigirá que o licitante classificado em primeiro lugar apresente amostra, sob pena de não aceitação da proposta"
+    },
+    "me_epp": {
+      "valor": "parte exclusiva ou cota",
+      "trecho": "Para os ITENS/LOTES cujo valores forem abaixo de R$ 80.000,00 (oitenta) mil reais a participação são exclusivas a microempresas"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N45": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "EXIGÊNCIA DE GARANTIA DE PROPOSTA SIM (1%)"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "EXIGÊNCIA DE GARANTIA DE CONTRATO NÃO"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "PERMITE PARTICIPAÇÃO DE CONSÓRCIO NÃO"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "APRESENTAÇÃO DE AMOSTRAS NÃO EXIGÊNCIA"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N46": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado pelo Consórcio CONISUL até 30 (trinta) dias, mediante a apresentação da Nota Fiscal"
+    }
+  },
+  "N47": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "Caso o licitante opte por não realizar a vistoria, poderá substituir a declaração exigida no presente item por declaração formal"
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "3.8.9. Pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "parte exclusiva ou cota",
+      "trecho": "Para o item 02 a participação é exclusiva a microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N48": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "A COMPROVAÇÃO DE VISITA TÉCNICA/DECLARAÇÃO DE VISTORIA é facultativa"
+    },
+    "consorcio": {
+      "valor": "permitido",
+      "trecho": "4.3. Sob a forma de consórcio, observado: 4.3.1."
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "será exigido para fins de habilitação o patrimônio líquido ou capital social mínimo até 10% do valor total estimado"
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "de no mínimo 600 (seiscentos) veículos em um período de 12 (doze) meses, o que corresponde a 50%"
+    },
+    "amostra": {
+      "valor": "exigida",
+      "trecho": "A PoC para demonstração da solução ofertada será realizada no prazo de 5 (cinco) dias úteis"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N49": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Garantia de proposta (art. 58 da Lei 14.133/2021) Não"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "Permitida a participação de consórcio Não"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "que atenda independente do seu quantitativo, o mínimo de 50% das parcelas de maior relevância tecnica"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N50": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "Poderão participar do processo apenas as microempresas, as empresas de pequeno porte e os mícroempreendedores individuais"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N51": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência de garantia contratual da execução."
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "exigido",
+      "trecho": "capital social ou patrimônio líquido igual ou superior a 10% (dez por cento) do valor global"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 10,
+      "trecho": "O pagamento será efetuado mensalmente no prazo de até 10 (dez dias)"
+    }
+  },
+  "N52": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N53": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "parte exclusiva ou cota",
+      "trecho": "Destinação exclusivamente à participação de microempresas e empresas de pequeno porte cujo valor é de até R$ 80.000,00"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N54": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "2.7.2 - pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "parte exclusiva ou cota",
+      "trecho": "a participação é exclusiva de microempresas, empresas de pequeno porte e microempreendedor individual"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N55": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "apresentar comprovante do recebimento do valor de 1% do valor estimado da presente contratação à título de garantia da proposta"
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento)"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "permitido",
+      "trecho": "Quando se tratar de CONSÓRCIO, cada empresa dele integrante deve apresentar os documentos"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "deverá comprovar que possui patrimônio líquido equivalente a 10% (dez por cento) do valor total estimado"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "A participação de Microempresas ou Empresas de Pequeno Porte não se enquadra ao objeto deste Projeto"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N56": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "É vedada a participação de empresas reunidas em consórcio."
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado pelo CISAN no prazo de até 30 (trinta) dias corridos"
+    }
+  },
+  "N57": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "2.5.5. pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 10,
+      "trecho": "será efetuado até o 10º (décimo) dia útil do mês subsequente"
+    }
+  },
+  "N58": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "EXIGÊNCIA DE PROSPECTO / CATÁLOGO TÉCNICO/ AMOSTRAS: Não."
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N59": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "2.6.7. Pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "será exigido para fins de habilitação capital mínimo OU patrimônio líquido mínimo de 5%"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "N60": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "A licitante deverá prestar Garantia (Caução) de participação na presente licitação no valor de R$ 3.843,26"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "É vedada a participação de pessoas jurídicas reunidas em consórcio."
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "LICITAÇAO EXCLUSIVA ME/EPP? NÃO EXIGE AMOSTRA/ CATÁLOGO?"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H01": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento)"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "TRATAMENTO FAVORECIDO ME/EPP/EQUIPARADAS: SIM"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H02": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "No caso de a proposta vencedora for inferior a 85% do valor orçado pela Administração, deve o licitante apresentar garantia"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "permitido",
+      "trecho": "A responsabilidade dos integrantes é solidária pelos atos praticados em consórcio"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H03": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência da garantia da contratação dos artigos 96 e seguintes"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "poderão participar deste processo licitatório, exclusivamente, as microempresas (ME) e empresas de pequeno porte (EPP)"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H04": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "no prazo em até 30 (trinta) dias consecutivos, contados do atesto da nota fiscal"
+    }
+  },
+  "H05": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "no mínimo, 80 (oitenta) tablets ou equipamentos tecnológicos equivalentes, correspondentes a 50% (cinquenta por cento)"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Não será adotada a divisão do objeto em cota principal e cota reservada"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H06": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não será exigida garantia contratual, nos termos dos arts. 96 e seguintes"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado no prazo de até 30 (trinta) dias, contados da data do atesto"
+    }
+  },
+  "H07": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não será exigida garantia da proposta, nos termos do art. 58"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "A vistoria técnica será FACULTATIVA."
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 5,
+      "trecho": "Efetuar o pagamento à empresa contratada para a execução do objeto deste Convênio, em um prazo máximo de cinco dias úteis"
+    }
+  },
+  "H08": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado pelo Município no prazo máximo de 30 (trinta) dias do mês subsequente"
+    }
+  },
+  "H09": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "A Visita Técnica será FACULTATIVA e deverá ser agendada até 02 (dois) dias"
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H10": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "EXIGÊNCIA DE GARANTIA DE PROPOSTA SIM (1%)"
+    },
+    "garantia_contrato": {
+      "valor": "exigida",
+      "trecho": "EXIGÊNCIA DE GARANTIA DE CONTRATO SIM (5%)"
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "EXIGÊNCIA DE VISITA TÉCNICA FACULTATIVO"
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "PERMITE PARTICIPAÇÃO DE CONSÓRCIO NÃO"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "deverão comprovar, considerados os riscos para a Administração, e, a critério da autoridade competente, o capital mínimo ou o patrimônio líquido mínimo de 10%"
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "as parcelas de maior relevância que segue Parcelas de maior relevância, com percentuais de 40,00%"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "APRESENTAÇÃO DE AMOSTRAS NÃO"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Itens/Lotes com reserva de cotas destinados a participação exclusivamente para MEI/ME/EPP? (Art. 48, III, Lei Complementar nº 123/06) NÃO"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H11": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência de garantia de execução para a presente contratação."
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "pode ser pedida",
+      "trecho": "o Pregoeiro exigirá que o licitante classificado em primeiro lugar apresente amostra"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H12": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "cuja a participação é Exclusiva ME/EPP, nos termos propostos pela Lei Complementar"
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "em até 30 dias após a solicitação de pagamento que deverá ser protocolada"
+    }
+  },
+  "H13": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência de garantia de execução para a presente contratação."
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "Entidades empresariais que estejam reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H14": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência da garantia da contratação dos art. 96 e seguintes"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "será exigido para fins de habilitação capital mínimo de 10% (dez por cento)"
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "A participação é exclusiva a microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": 10,
+      "trecho": "O pagamento será efetuado no prazo de até 10 (dez) dias úteis"
+    }
+  },
+  "H15": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "N ã o ser á admitida a participa çã o de cons ó rcios"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Exige Amostra? Não Participação: Ampla"
+    },
+    "me_epp": {
+      "valor": "parte exclusiva ou cota",
+      "trecho": "Participação: Ampla Reserva de Cota ME/EPP? Sim"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H16": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "a comprovação da garantia no montante estipulado em 1% (um por cento)"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "O atestado de vistoria poderá ser substituído por declaração emitida pelo licitante"
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "entidades empresariais que estejam reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "deverá comprovar que possui (capital mínimo ou patrimônio líquido) equivalente a 10% (dez por cento)"
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "projeto de arquitetura de edificação de uso cultural e/ou institucional com área mínima de 500m²."
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H17": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": "EXIGÊNCIA DE GARANTIA DA PROPOSTA ( ) Sim / (X) Não"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "pessoas jurídicas reunidas em consórcio, devido à baixa complexidade do objeto"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "EXIGÊNCIA DE AMOSTRAS ( ) Sim / (X) Não"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "PREFERÊNCIA ME/EPP/EQUIPARADAS ( X ) Sim / ( ) Não"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H18": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "Comprovação do recolhimento de quantia a título de garantia de proposta, no valor equivalente"
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "É vedada a participação de pessoas jurídicas reunidas em consórcio"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "serão afastados os benefícios estabelecidos nos Arts. 47 e 48"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H19": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "não será permitida a participação de empresas em regime de consórcio"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "DA EXIGÊNCIA DE AMOSTRA: Não se Aplica."
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "EXCLUSIVO ME/EPP/equiparadas: ( x) SIM ( ) NÃO"
+    },
+    "pagamento_dias": {
+      "valor": 20,
+      "trecho": "O pagamento será efetuado no prazo máximo de até vinte dias úteis"
+    }
+  },
+  "H20": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "comprovação do recolhimento de quantia a título de garantia de proposta equivalente a 1%"
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85%"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "3.6.9. pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não serão exigidas amostras para esta contratação."
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "MODO DE DISPUTA : ABERTO PREFERÊNCIA ME/EPP/EQUIPARADAS:NÂO"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H21": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "IX - Garantia Não se aplica"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 15,
+      "trecho": "O pagamento será efetuado pela FIOTEC no prazo máximo de 15 (quinze) dias corridos"
+    }
+  },
+  "H22": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será realizado até 30 (trinta) dias após a última entrega do mês"
+    }
+  },
+  "H23": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência da garantia da contratação de que tratam os arts. 96 e seguintes"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "deverá ser efetuado à Contratada, através de nota de empenho, em até 30 (trinta)"
+    }
+  },
+  "H24": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "permitido",
+      "trecho": "Será permitida a participação em consórcio, sujeita às seguintes regras"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "BENEFÍCIO A LEI COMPLEMENTAR Nº 123/06: Exclusivo ME / EPP"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H25": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "permitido",
+      "trecho": "A pessoa jurídica poderá participar da licitação em consórcio, observadas as regras do art. 15"
+    },
+    "capital_minimo": {
+      "valor": "condicional",
+      "trecho": "o capital mínimo ou o patrimônio líquido mínimo de 10% (dez por cento) do valor estimado"
+    },
+    "quantidade_atestado": {
+      "valor": "exigida",
+      "trecho": "ter executado um contrato com no mínimo 25% (vinte e cinco) por cento das áreas"
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H26": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "no prazo de até 30 (trinta) dias, contados da data do recebimento definitivo do objeto"
+    }
+  },
+  "H27": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "Poderão participar da presente licitação microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "O pagamento será efetuado em até 30 (trinta) dias, a contar da entrega dos serviços"
+    }
+  },
+  "H28": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá exigência da garantia da contratação dos art.96 e seguintes"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H29": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H30": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "LICITAÇÃO EXCLUSIVA PARA MICRO E PEQUENAS EMPRESAS"
+    },
+    "pagamento_dias": {
+      "valor": 10,
+      "trecho": "no prazo de 10 (dez) dias úteis contados a partir da entrega total dos serviços"
+    }
+  },
+  "H31": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "PARTICIPAÇÃO EXCLUSIVA DE ME/EPP/EQUIPARADAS: Não"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H32": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H33": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "A participação será para PREFERÊNCIA ME/EPP/EQUIPARADAS, não houve um mínimo de 3 (três) fornecedores competitivos"
+    },
+    "pagamento_dias": {
+      "valor": 30,
+      "trecho": "efetuará o pagamento em até 30 (trinta) dias, contados da data da liquidação"
+    }
+  },
+  "H34": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H35": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento)"
+    },
+    "visita": {
+      "valor": "facultativa",
+      "trecho": "assegurado a ele o direito de realização de vistoria prévia"
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Exige Amostra/Dem.? NÃO NÃO NÃO SE APLICA"
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "Licitação Exclusiva P/ ME/EPP? Reserva Cota ME/EPP? Exige Amostra/Dem.? NÃO NÃO NÃO SE APLICA"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H36": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não haverá garantia da execução, contudo, há garantia nos produtos/serviços"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H37": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "Reunidas em consórcio, qualquer que seja sua forma de constituição"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H38": {
+    "garantia_proposta": {
+      "valor": "exigida",
+      "trecho": "Comprovação do recolhimento de quantia a título de garantia de proposta, no valor equivalente a R$ 1.875,00."
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "É vedada a participação de pessoas jurídicas reunidas em consórcio"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": "serão afastados os benefícios estabelecidos nos Arts. 47 e 48"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H39": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "vedado",
+      "trecho": "2.9.9. Pessoas jurídicas reunidas em consórcio;"
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": "Não será exigida a apresentação de amostra."
+    },
+    "me_epp": {
+      "valor": "toda exclusiva",
+      "trecho": "Todos itens a participação é exclusiva a microempresas e empresas de pequeno porte"
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  },
+  "H40": {
+    "garantia_proposta": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "garantia_contrato": {
+      "valor": "facultada ou condicional",
+      "trecho": "será exigida garantia adicional do fornecedor vencedor cuja proposta for inferior a 85% (oitenta e cinco por cento)"
+    },
+    "visita": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "consorcio": {
+      "valor": "não consta",
+      "trecho": ""
+    },
+    "capital_minimo": {
+      "valor": "não exigido ou não consta",
+      "trecho": ""
+    },
+    "quantidade_atestado": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "amostra": {
+      "valor": "não exigida ou não consta",
+      "trecho": ""
+    },
+    "me_epp": {
+      "valor": "não exclusiva",
+      "trecho": ""
+    },
+    "pagamento_dias": {
+      "valor": null,
+      "trecho": ""
+    }
+  }
+}

@@ -1,0 +1,421 @@
+=== D03 PAGE 1 ===
+### ORÇAMENTO
+
+|  | Item | Fonte | Código | Descrição | Unidade | Quantidade | Custo Unit (sem BDI) | BDI (%) | Preço Unit (com BDI) | Preço Total |
+|---|---|---|---|---|---|---|---|---|---|---|
+|  | 1. | SINAPI |  | ESTRADA MUNICIPAL– POVOADO BOMFIM A DIVISA SERGIPE-BAHIA |  |  |  |  |  | 978347.85 |
+|  | 1.1. | SINAPI |  | ADMINISTRAÇÃO LOCAL |  |  |  |  |  | 50631.2 |
+|  | 1.1.1. | SICRO | P9898 | Engenheiro supervisor | h | 120 | 154.5 | BDI 1 | 191.94 | 23032.8 |
+|  | 1.1.2. | SICRO | P9887 | Encarregado geral | h | 360 | 52.49 | BDI 1 | 65.21 | 23475.6 |
+|  | 1.1.3. | SICRO | P9828 | Auxiliar de topografia | h | 40 | 32.66 | BDI 1 | 40.57 | 1622.8 |
+|  | 1.1.4. | SICRO | P9981 | Topógrafo | h | 40 | 50.31 | BDI 1 | 62.5 | 2500 |
+|  | 1.2. |  |  | SERVIÇOS PRELIMINARES/ MOBILIZAÇÃO E DESMOBILIZAÇÃO |  |  |  |  | - | 48809.66 |
+|  | 1.2.1. | SINAPI | 103689 | FORNECIMENTO E INSTALAÇÃO DE PLACA DE OBRA COM CHAPA GALVANIZADA E ESTRUTURA DE MADEIRA. AF_03/2022_PS | M2 | 36 | 337.85 | BDI 1 | 419.71 | 15109.56 |
+|  | 1.2.2. | SICRO | 5914637 | Transporte com cavalo mecânico com semirreboque com capacidade de 20 t - rodovia pavimentada | TXKM | 29750 | 0.83 | BDI 1 | 1.03 | 30642.5 |
+|  | 1.2.3. | SICRO | 5212556 | Placa para sinalização de obras montada em cavalete metálico - 1,00 x 1,00 m - utilização de 600 ciclos - fornecimento, 01 implantação e 01 retirada diária | UN | 240 | 2.01 | BDI 1 | 2.5 | 600 |
+|  | 1.2.4. | SICRO | 5212560 | Placa de advertência para sinalização de obras montada em suporte metálico móvel, lado 1,00 m - utilização de 600 ciclos - fornecimento, 01 implantação e 01 retirada diária | UN | 480 | 4.12 | BDI 1 | 5.12 | 2457.6 |
+|  | 1.3. |  |  | TERRAPLANAGEM |  |  |  |  | - | 92731.93 |
+|  | 1.3.1. | SICRO | 4011209 | Regularização do subleito - 100% Proctor intermediário | M2 | 41771.14 | 1.79 | BDI 1 | 2.22 | 92731.93 |
+|  | 1.4. |  |  | REVESTIMENTO PRIMÁRIO |  |  |  |  | - | 775442.46 |
+|  | 1.4.1. | SICRO | 5915320 | Transporte com caminhão basculante de 14 m³ - rodovia em revestimento primário | TXKM | 188885.44 | 0.74 | BDI 1 | 0.92 | 173774.61 |
+|  | 1.4.2. | SICRO | 5915321 | Transporte com caminhão basculante de 14 m³ - rodovia pavimentada | TXKM | 589098.16 | 0.68 | BDI 1 | 0.84 | 494842.45 |
+|  | 1.4.3. | SICRO | 4015612 | Execução de revestimento primário com material de jazida - 100% Proctor intermediário | M3 | 5667.13 | 15.17 | BDI 1 | 18.85 | 106825.4 |
+|  | 1.5. |  |  | SINALIZAÇÃO VERTICAL |  |  |  |  | - | 10732.6 |
+|  | 1.5.1. | SICRO | 5213465 | Placa de advertência em aço, lado de 0,80 m - película retrorrefletiva tipo I + SI - fornecimento e implantação | un | 12 | 490.66 | BDI 1 | 609.55 | 7314.6 |
+|  | 1.5.2. | SICRO | 5213442 | Placa de regulamentação em aço D = 1,00 m - película retrorrefletiva tipo I + SI - fornecimento e implantação | un | 4 | 687.84 | BDI 1 | 854.5 | 3418 |
+|  | CARIRA / SE |  |  |  |  |  | 29 de maio de 2026 |  |  |  |
+|  | Local |  |  |  |  |  | Data |  |  |  |
+|  | Responsável Técnico |  |  |  |  |  |  |  |  |  |
+|  | Nome: | PEDRO ANTONIO BASTOS ARAUJO |  |  |  |  |  |  |  |  |
+|  | CREA/CAU: | 2706549068 |  |  |  |  |  |  |  |  |
+|  | ART/RRT: | SE20250451235 |  |  |  |  |  |  |  |  |
+=== D03 PAGE 2 ===
+### PLQ
+
+| Item | Descrição | Unidade | Quantidade | Memória de Cálculo |  | Agrupador de Eventos | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO PRIMÁRIA DE ESTRADA VICINAL EM CARIRA |  |  |  |  |  | TOTAL FINANC. POR FRENTE (R$): | 397078.41 | 282124.47 | 299144.97 |  |
+| 1 | ESTRADA MUNICIPAL– POVOADO BOMFIM A DIVISA SERGIPE-BAHIA |  | - |  |  |  |  |  |  |  |
+| 1.1. | ADMINISTRAÇÃO LOCAL |  | - |  |  |  |  |  |  |  |
+| 1.1.1. | Engenheiro supervisor | h | 120 |  |  | ADMINISTRAÇÃO LOCAL | 40 | 40 | 40 |  |
+| 1.1.2. | Encarregado geral | h | 360 |  |  | ADMINISTRAÇÃO LOCAL | 120 | 120 | 120 |  |
+| 1.1.3. | Auxiliar de topografia | h | 40 |  |  | ADMINISTRAÇÃO LOCAL | 24 |  | 16 |  |
+| 1.1.4. | Topógrafo | h | 40 |  |  | ADMINISTRAÇÃO LOCAL | 24 |  | 16 |  |
+| 1.2. | SERVIÇOS PRELIMINARES/ MOBILIZAÇÃO E DESMOBILIZAÇÃO |  | - |  |  |  |  |  |  |  |
+| 1.2.1. | FORNECIMENTO E INSTALAÇÃO DE PLACA DE OBRA COM CHAPA GALVANIZADA E ESTRUTURA DE MADEIRA. AF_03/2022_PS | M2 | 36 |  |  | SERVIÇOS PRELIMINARES/ MOBILIZAÇÃO E DESMOBILIZAÇÃO | 36 |  |  |  |
+| 1.2.2. | Transporte com cavalo mecânico com semirreboque com capacidade de 20 t - rodovia pavimentada | TXKM | 29750 | =49*476=23324 |  | SERVIÇOS PRELIMINARES/ MOBILIZAÇÃO E DESMOBILIZAÇÃO | 14875 |  | 14875 |  |
+| 1.2.3. | Placa para sinalização de obras montada em cavalete metálico - 1,00 x 1,00 m - utilização de 600 ciclos - fornecimento, 01 implantação e 01 retirada diária | UN | 240 |  |  | SERVIÇOS PRELIMINARES/ MOBILIZAÇÃO E DESMOBILIZAÇÃO | 80 | 80 | 80 |  |
+| 1.2.4. | Placa de advertência para sinalização de obras montada em suporte metálico móvel, lado 1,00 m - utilização de 600 ciclos - fornecimento, 01 implantação e 01 retirada diária | UN | 480 |  |  | SERVIÇOS PRELIMINARES/ MOBILIZAÇÃO E DESMOBILIZAÇÃO | 160 | 160 | 160 |  |
+| 1.3. | TERRAPLANAGEM |  | - |  |  |  |  |  |  |  |
+| 1.3.1. | Regularização do subleito - 100% Proctor intermediário | M2 | 41771.14 |  |  | TERRAPLANAGEM | 41771.14 |  |  |  |
+| 1.4. | REVESTIMENTO PRIMÁRIO |  | - |  |  |  |  |  |  |  |
+| 1.4.1. | Transporte com caminhão basculante de 14 m³ - rodovia em revestimento primário | TXKM | 188885.44 | 104340.44 |  | REVESTIMENTO PRIMÁRIO | 62961.81 | 62961.81 | 62961.82 |  |
+| 1.4.2. | Transporte com caminhão basculante de 14 m³ - rodovia pavimentada | TXKM | 589098.16 | 689924.54 |  | REVESTIMENTO PRIMÁRIO | 196366.05 | 196366.05 | 196366.06 |  |
+| 1.4.3. | Execução de revestimento primário com material de jazida - 100% Proctor intermediário | M3 | 5667.13 |  |  | REVESTIMENTO PRIMÁRIO | 1700.14 | 2266.85 | 1700.14 |  |
+| 1.5. | SINALIZAÇÃO VERTICAL |  | - |  |  |  |  |  |  |  |
+| 1.5.1. | Placa de advertência em aço, lado de 0,80 m - película retrorrefletiva tipo I + SI - fornecimento e implantação | un | 12 |  |  | SINALIZAÇÃO VERTICAL |  |  | 12 |  |
+| 1.5.2. | Placa de regulamentação em aço D = 1,00 m - película retrorrefletiva tipo I + SI - fornecimento e implantação | un | 4 |  |  | SINALIZAÇÃO VERTICAL |  |  | 4 |  |
+| Local: |  |  |  |  |  | Responsável Técnico |  |  |  |  |
+| CARIRA/SE |  |  |  |  |  | Nome: PEDRO ANTONIO BASTOS ARAUJO |  |  |  |  |
+| DATA |  |  |  |  |  | CREA/CAU: 2706549068 |  |  |  |  |
+| 29 de maio de 2026 |  |  |  |  |  | ART/RRT: SE20250451235 |  |  |  |  |
+=== D03 PAGE 3 ===
+### QCI
+
+|  | Meta | Item de Investimento | Subitem de Investimento | Descrição da Meta | Situação | Quantidade | Unid. | Lote de Licitação / nº do CTEF | Repasse (R$) | Contrapartida Financeira (R$) | Outros (R$) | Investimento (R$) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  | 1 | Pavimentação | Capeamento de vias | ESTRADA MUNICIPAL– POVOADO BOMFIM A DIVISA SERGIPE-BAHIA | Em Análise | 38999.94 | m² | LOTE 1 | 955000 | 23347.85 | 0 | 978347.85 |
+|  |  |  |  |  |  |  |  | TOTAL | 955000 | 23347.85 | 0 | 978347.85 |
+|  |  |  |  |  |  |  |  |  | 0.9761 | 0.0239 | 0 | 1 |
+|  | Observações: |  |  |  |  |  |  |  |  |  |  |  |
+|  | CARIRA/SE |  |  |  |  |  |  |  |  |  |  |  |
+|  | Local |  |  |  |  |  |  |  | Representante Tomador |  |  |  |
+|  |  |  |  |  |  |  |  |  | Nome: Diogo Menezes Machado |  |  |  |
+|  | 2026-05-29 00:00:00 |  |  |  |  |  |  |  | Cargo: Prefeito |  |  |  |
+|  | Data |  |  |  |  |  |  |  |  |  |  |  |
+=== D03 PAGE 4 ===
+### MC - MEMÓRIA DE CÁLCULO
+
+| Item | Fonte | Código | Descrição | Unidade | Quantidade |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|
+| MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO PRIMÁRIA DE ESTRADA VICINAL EM CARIRA |  |  |  |  |  |  |  |  |  |
+| 1 |  | ESTRADA MUNICIPAL– POVOADO BOMFIM A DIVISA SERGIPE-BAHIA |  |  |  |  |  |  |  |
+| 1.1. |  |  | ADMINISTRAÇÃO LOCAL |  |  |  |  | - |  |
+| 1.1.1. | SICRO | P9898 | Engenheiro supervisor | h |  |  |  |  |  |
+|  |  |  |  | QUANT. DE DIAS (unid.) | HORAS POR DIA (h) | QUANT. TOTAL |  |  |  |
+|  |  |  |  | 60 | 2 | 120 |  |  |  |
+| 1.1.2. | SICRO | P9887 | Encarregado geral | h | 360 |  |  |  |  |
+|  |  |  |  | QUANT. DE DIAS (unid.) | HORAS POR DIA (h) | QUANT. TOTAL |  |  |  |
+|  |  |  |  | 60 | 6 | 360 |  |  |  |
+| 1.1.3. | SICRO | P9828 | Auxiliar de topografia | h | 40 |  |  |  |  |
+|  |  |  |  | QUANT. DE DIAS (unid.) | HORAS POR DIA (h) | QUANT. TOTAL |  |  |  |
+|  |  |  |  | 8 | 5 | 40 |  |  |  |
+| 1.1.4. | SICRO | P9981 | Topógrafo | h | 40 |  |  |  |  |
+|  |  |  |  | QUANT. DE DIAS (unid.) | HORAS POR DIA (h) | QUANT. TOTAL |  |  |  |
+|  |  |  |  | 8 | 5 | 40 |  |  |  |
+| 1.2. |  |  | SERVIÇOS PRELIMINARES/ MOBILIZAÇÃO E DESMOBILIZAÇÃO |  |  |  |  |  |  |
+| 1.2.1. | SINAPI | 103689 | FORNECIMENTO E INSTALAÇÃO DE PLACA DE OBRA COM CHAPA GALVANIZADA E ESTRUTURA DE MADEIRA. AF_03/2022_PS | M2 | 36 |  |  |  |  |
+|  |  |  |  | QUANT. DE Nº DE PLACAS | ALTURA DE CADA PLACA (m) | LARGURA DE CADA PLACA (m) | ÁREA DE CADA PLACA (m²) | ÁREA TOTAL DE PLACAS (m²) |  |
+|  |  |  |  | 2 | 3 | 6 | 18 | 36 |  |
+| 1.2.2. | SICRO | 5914637 | Transporte com cavalo mecânico com semirreboque com capacidade de 20 t - rodovia pavimentada | TXKM | 29750 |  |  |  |  |
+|  |  | LISTA DE EQUIPAMENTOS | DESCRIÇÃO DE EQUIPAMENTOS | QUANT. | PESO APROXIMADO (t) | DMT MÉDIO DE DESLOCAMENTO ARACAJU - CARIRA (km) | CAPACIDADE TOTAL DE TRANSPORTE POR VIAGEM (m) | QUANT. TOTAL DE VIAGENS PARA LEVAR E PEGAR OS EQUIPAMENTOS | TRANSPORTE TOTAL (TxKM) |
+|  |  |  | MOTONIVELADORA 140/120 HP | 1 | 16 | 119 | 20 | 2 | 29750 |
+|  |  |  | ROLO COMPACTADOR PÉ-D-CARNEIRO VIBRATÓRIO | 1 | 14 |  |  |  |  |
+|  |  |  | ROLO COMPACTADOR DE PNEUS 27t | 1 | 27 |  |  |  |  |
+|  |  |  | CAMINHÃO PIPA 10.000L | 1 | 23 |  |  |  |  |
+|  |  |  | GRADE ARADORA 24 DISCOS | 1 | 3 |  |  |  |  |
+|  |  |  | TRATOR AGRICOLA | 1 | 6 |  |  |  |  |
+|  |  |  | PÁ CARREGADEIRA | 1 | 14 |  |  |  |  |
+|  |  |  | ESCAVADEIRA HIDRÁULICA | 1 | 22 |  |  |  |  |
+|  |  | PESO TOTAL ESTIMADO (t) |  |  | 125 |  |  |  |  |
+| 1.2.3. | SICRO | 5212556 | Placa para sinalização de obras montada em cavalete metálico - 1,00 x 1,00 m - utilização de 600 ciclos - fornecimento, 01 implantação e 01 retirada diária | UN | 240 |  |  |  |  |
+|  |  |  |  | CRONOGRAMA DE OBRA (meses) | DIAS EFETIVOS DE TRABALHO (dias) | QUANTIDADE DE PLACAS IMPLANTADAS E RETIRADAS DIARIAMENTE | QUANTIDADE TOTAL DE IMPLANTAÇÕES E RETIRADAS DE PLACAS PARA A OBRA |  |  |
+|  |  |  |  | 3 | 60 | 4 | 240 |  |  |
+| 1.2.4. | SICRO | 5212560 | Placa de advertência para sinalização de obras montada em suporte metálico móvel, lado 1,00 m - utilização de 600 ciclos - fornecimento, 01 implantação e 01 retirada diária | UN | 480 |  |  |  |  |
+|  |  |  |  | CRONOGRAMA DE OBRA (meses) | DIAS EFETIVOS DE TRABALHO (dias) | QUANTIDADE DE PLACAS IMPLANTADAS E RETIRADAS DIARIAMENTE | QUANTIDADE TOTAL DE IMPLANTAÇÕES E RETIRADAS DE PLACAS PARA A OBRA |  |  |
+|  |  |  |  | 3 | 60 | 8 | 480 |  |  |
+| 1.3. |  |  | TERRAPLANAGEM |  |  |  |  |  |  |
+| 1.3.1. | SICRO | 4011209 | Regularização do subleito - 100% Proctor intermediário | M2 | 41771.136 |  |  |  |  |
+|  |  |  |  | QUANT. DE ESTACAS POR TRECHO DE LARGURA SEMELHANTE | EXTENSÃO DE VIA POR ESTACAS (m) | METROS ADICIONAIS (m) | LARGURA SEMELHANTE POR TRECHOS DE ESTRADA (m) | ÁREA TOTAL POR TRECHO (m²) |  |
+|  |  |  |  | 208 | 20 | ---- | 6.4 | 26624 |  |
+|  |  |  |  | 14 | 20 | ---- | 5.4 | 1512 |  |
+|  |  |  |  | 71 | 20 | ---- | 6.4 | 9088 |  |
+|  |  |  |  | 21 | 20 | ---- | 4 | 1680 |  |
+|  |  |  |  | 22 | 20 | ---- | 6.4 | 2816 |  |
+|  |  |  |  | ---- | ---- | 7.99 | 6.4 | 51.136 |  |
+|  |  |  |  | EXTENSÃO TOTAL DE VIA (m) | 6727.99 | ÁREA TOTAL DE ESTRADA (m²) |  | 41771.136 |  |
+|  |  |  |  | LARGURA MÉDIA DE ESPAÇO DISPONÍVEL (CERCA A CERCA) (m) |  |  |  | 6.2086 |  |
+| 1.4. |  |  | REVESTIMENTO PRIMÁRIO |  |  |  |  | - | 700112.7 |
+| 1.4.1. | SICRO | 5915320 | Transporte com caminhão basculante de 14 m³ - rodovia em revestimento primário | TXKM | 91637.49 |  |  |  |  |
+|  |  |  |  | Volume de material utilizados (m³) (CONFORME MAPA DE CUBAÇÃO) | Volume de material com empolamento de 10% (m³) | Peso específico t/m³ | D M T Rodovia NÃO Pavimentada (km) | D M T Rodovia Pavimentada (km) | T/KM - NÃO Pavimentada |
+|  |  |  |  | 5667.13 | 6233.843 | 1.5 | 20.2 | 63 | 188885.4429 |
+| 1.4.2. | SICRO | 5915321 | Transporte com caminhão basculante de 14 m³ - rodovia pavimentada | TXKM | 605929.54 |  |  |  |  |
+|  |  |  |  | Volume de material utilizados (m³) (CONFORME MAPA DE CUBAÇÃO) | Volume de material com empolamento de 10% (m³) | Peso específico t/m³ | D M T Rodovia NÃO Pavimentada (km) | D M T Rodovia Pavimentada (km) | T/KM Pavimentada |
+|  |  |  |  | 5667.13 | 6233.843 | 1.5 | 20.2 | 63 | 589098.1635 |
+| 1.4.3. | SICRO | 4015612 | Execução de revestimento primário com material de jazida - 100% Proctor intermediário | M3 | 5667.13 |  |  |  |  |
+|  |  | OBS | QUANTIDADES DESCRITAS EM MAPA DE CUBAÇÃO |  |  |  |  |  |  |
+| 1.5. |  |  | SINALIZAÇÃO VERTICAL |  |  |  |  |  |  |
+| 1.5.1. | SICRO | 5213465 | Placa de advertência em aço, lado de 0,80 m - película retrorrefletiva tipo I + SI - fornecimento e implantação | un | 12 |  |  |  |  |
+|  |  | OBS | QUANTIDADES DESCRITAS EM PROJETO DE SINALIZAÇÃO VERTICAL |  |  |  |  |  |  |
+| 1.5.2. | SICRO | 5213442 | Placa de regulamentação em aço D = 1,00 m - película retrorrefletiva tipo I + SI - fornecimento e implantação | un | 4 |  |  |  |  |
+=== D03 PAGE 5 ===
+### MC - MEMÓRIA DE CÁLCULO
+
+| Item | Fonte | Código | Descrição | Unidade | Quantidade |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|
+|  |  | OBS | QUANTIDADES DESCRITAS EM PROJETO DE SINALIZAÇÃO VERTICAL |  |  |  |  |  |  |
+=== D03 PAGE 6 ===
+### COMPOSIÇÕES ANALÍTICAS
+
+|  |  | Código da Composição | Tipo Item | Código do Item | Descrição | Unidade | Coeficiente | Situação |
+|---|---|---|---|---|---|---|---|---|
+|  |  | 103689 | SINAPI | 103689 | FORNECIMENTO E INSTALAÇÃO DE PLACA DE OBRA COM CHAPA GALVANIZADA E ESTRUTURA DE MADEIRA. AF_03/2022_PS | M2 |  | COM CUSTO |
+|  |  | 103689 | COMPOSICAO | 102234 | PINTURA IMUNIZANTE PARA MADEIRA, 2 DEMÃOS. AF_01/2021 | M2 | 0.5 | COM CUSTO |
+|  |  | 103689 | COMPOSICAO | 88316 | SERVENTE COM ENCARGOS COMPLEMENTARES | H | 1.1186 | COM CUSTO |
+|  |  | 103689 | COMPOSICAO | 88262 | CARPINTEIRO DE FORMAS COM ENCARGOS COMPLEMENTARES | H | 0.3729 | COM CUSTO |
+|  |  | 103689 | INSUMO | 5069 | PREGO DE ACO POLIDO COM CABECA 17 X 27 (2 1/2 X 11) | KG | 0.0132 | COM PREÇO |
+|  |  | 103689 | INSUMO | 5065 | PREGO DE ACO POLIDO COM CABECA 10 X 10 (7/8 X 17) | KG | 0.0113 | COM PREÇO |
+|  |  | 103689 | INSUMO | 4813 | PLACA DE OBRA (PARA CONSTRUCAO CIVIL) EM CHAPA GALVANIZADA *N. 22*, ADESIVADA, DE *2,4 X 1,2* M (SEM POSTES PARA FIXACAO) | M2 | 1 | COM PREÇO |
+|  |  | 103689 | INSUMO | 4509 | SARRAFO *2,5 X 10* CM EM PINUS, MISTA OU EQUIVALENTE DA REGIAO - BRUTA | M | 3.2083 | COM PREÇO |
+| COMPOSIÇÕES SICRO |  |  |  |  |  |  |  |  |
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  | FIC | 0.084 |  |
+| 5914637 | Transporte com cavalo mecânico com semirreboque com capacidade de 20 t - rodovia pavimentada |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+| E9665 | Cavalo mecânico com semirreboque com capacidade de 20 t - 276 kW | 1 | 1 | 0 | 420.5804 | 124.9261 |  | 420.5804 |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  | 420.5804 |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+|  |  | Custo horário total de mão de obra |  |  |  |  |  |  |
+|  |  | Custo horário total de execução |  |  |  |  |  | 420.5804 |
+|  |  | Custo unitário de execução |  |  |  |  |  | 0.8339 |
+|  |  |  |  |  |  | Custo do FIC |  | - |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+|  |  | Custo unitário total de material |  |  |  |  |  |  |
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  |  |
+|  |  |  |  |  |  | Subtotal |  | 0.8339 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  |  |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+|  |  |  |  | Custo unitário direto total |  |  |  | 0.83 |
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  | FIC | 0.084 |  |
+| 5212556 | Placa para sinalização de obras montada em cavalete metálico - 1,00 x 1,00 m - utilização de 600 ciclos - fornecimento, 01 implantação e 01 retirada diária |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  |  |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+|  |  | Custo horário total de mão de obra |  |  |  |  |  |  |
+|  |  | Custo horário total de execução |  |  |  |  |  |  |
+|  |  | Custo unitário de execução |  |  |  |  |  |  |
+|  |  |  |  |  |  | Custo do FIC |  | - |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+| M1079 | Parafuso de cabeça sextavada em aço galvanizado tipo auto-atarraxante com arruelas de vedação - D = 6,3 mm e C = 19 mm | 0.0133 | un |  | 0.4409 |  |  | 0.0059 |
+|  |  | Custo unitário total de material |  |  |  |  |  | 0.0059 |
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+| 5219544 | Cavalete em perfil metálico para placa de sinalização - 1,00 m x 1,00 m - confecção | 0.0017 | un |  | 260.15 |  |  | 0.4345 |
+| 5213416 | Placa em aço nº 16 galvanizado com película retrorrefletiva tipo I + I - confecção | 0.0017 | m² |  | 396.88 |  |  | 0.6628 |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  | 1.0973 |
+|  |  |  |  |  |  | Subtotal |  | 1.1032 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+| 5219544 | Cavalete em perfil metálico para placa de sinalização - 1,00 m x 1,00 m - confecção - Caminhão carroceria 15 t | 5914655 | 0.0141 | t |  | 34.22 |  | 0.4842 |
+| 5213416 | Placa em aço nº 16 galvanizado com película retrorrefletiva tipo I + I - confecção - Caminhão carroceria 15 t | 5914655 | 0.0124 | t |  | 34.22 |  | 0.4243 |
+| M1079 | Parafuso de cabeça sextavada em aço galvanizado tipo auto-atarraxante com arruelas de vedação - D = 6,3 mm e C = 19 mm - Caminhão carroceria 15 t | 5914655 | 0.0001 | t |  | 34.22 |  | 0.0027 |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  | 0.9112 |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+| 5219544 | Cavalete em perfil metálico para placa de sinalização - 1,00 m x 1,00 m - confecção - Caminhão carroceria 15 t | 0.0141 | tkm | 5914449 | 5914464 | 5914479 |  |  |
+| 5213416 | Placa em aço nº 16 galvanizado com película retrorrefletiva tipo I + I - confecção - Caminhão carroceria 15 t | 0.0124 | tkm | 5914449 | 5914464 | 5914479 |  |  |
+| M1079 | Parafuso de cabeça sextavada em aço galvanizado tipo auto-atarraxante com arruelas de vedação - D = 6,3 mm e C = 19 mm - Caminhão carroceria 15 t | 0.0001 | tkm | 5914449 | 5914464 | 5914479 |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+=== D03 PAGE 7 ===
+### COMPOSIÇÕES ANALÍTICAS
+
+|  |  | Código da Composição | Tipo Item | Código do Item | Descrição | Unidade | Coeficiente | Situação |
+|---|---|---|---|---|---|---|---|---|
+|  |  |  |  | Custo unitário direto total |  |  |  | 2.01 |
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  | FIC | 0.084 |  |
+| 5212560 | Placa de advertência para sinalização de obras montada em suporte metálico móvel, lado 1,00 m - utilização de 600 ciclos - fornecimento, 01 implantação e 01 retirada diária |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  |  |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+|  |  | Custo horário total de mão de obra |  |  |  |  |  |  |
+|  |  | Custo horário total de execução |  |  |  |  |  |  |
+|  |  | Custo unitário de execução |  |  |  |  |  |  |
+|  |  |  |  |  |  | Custo do FIC |  | - |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+| M0789 | Conjunto para fixação de placas em aço galvanizado composto por barra chata, abraçadeira, parafusos, porcas e arruelas | 0.0012 | kg |  | 37.4618 |  |  | 0.0435 |
+|  |  | Custo unitário total de material |  |  |  |  |  | 0.0435 |
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+| 5213416 | Placa em aço nº 16 galvanizado com película retrorrefletiva tipo I + I - confecção | 0.0017 | m² |  | 396.88 |  |  | 0.6628 |
+| 5219546 | Suporte metálico móvel para placa de sinalização - confecção | 0.0017 | un |  | 392.06 |  |  | 0.6547 |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  | 1.3175 |
+|  |  |  |  |  |  | Subtotal |  | 1.361 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+| 5213416 | Placa em aço nº 16 galvanizado com película retrorrefletiva tipo I + I - confecção - Caminhão carroceria 15 t | 5914655 | 0.0124 | t |  | 34.22 |  | 0.4243 |
+| 5219546 | Suporte metálico móvel para placa de sinalização - confecção - Caminhão carroceria 15 t | 5914655 | 0.0674 | t |  | 34.22 |  | 2.3057 |
+| M0789 | Conjunto para fixação de placas em aço galvanizado composto por barra chata, abraçadeira, parafusos, porcas e arruelas - Caminhão carroceria 15 t | 5914655 | 0.0007 | t |  | 34.22 |  | 0.024 |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  | 2.754 |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+| 5213416 | Placa em aço nº 16 galvanizado com película retrorrefletiva tipo I + I - confecção - Caminhão carroceria 15 t | 0.0124 | tkm | 5914449 | 5914464 | 5914479 |  |  |
+| 5219546 | Suporte metálico móvel para placa de sinalização - confecção - Caminhão carroceria 15 t | 0.0674 | tkm | 5914449 | 5914464 | 5914479 |  |  |
+| M0789 | Conjunto para fixação de placas em aço galvanizado composto por barra chata, abraçadeira, parafusos, porcas e arruelas - Caminhão carroceria 15 t | 0.0007 | tkm | 5914449 | 5914464 | 5914479 |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+|  |  |  |  | Custo unitário direto total |  |  |  | 4.12 |
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  | FIC | 0.084 |  |
+| Custo Unitário de Referência |  |  | Janeiro/2026 |  |  | Produção da equipe | 672.8 | m² |
+| 4011209 | Regularização do subleito - 100% Proctor intermediário |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+| E9571 | Caminhão tanque com capacidade de 10.000 l - 188 kW | 1 | 0.61 | 0.39 | 356.889 | 97.3145 |  | 255.6549 |
+| E9518 | Grade de 24 discos rebocável de D = 60 cm (24") | 1 | 0.41 | 0.59 | 5.0423 | 3.5114 |  | 4.1391 |
+| E9524 | Motoniveladora - 93 kW | 1 | 0.43 | 0.57 | 338.8277 | 146.8611 |  | 229.4067 |
+| E9762 | Rolo compactador de pneus autopropelido de 27 t - 85 kW | 1 | 0.96 | 0.04 | 303.3292 | 147.2006 |  | 297.0841 |
+| E9685 | Rolo compactador pé de carneiro vibratório autopropelido por pneus de 11,6 t - 82 kW | 1 | 1 | 0 | 233.9148 | 104.4223 |  | 233.9148 |
+| E9577 | Trator agrícola sobre pneus - 77 kW | 1 | 0.41 | 0.59 | 173.7695 | 67.9246 |  | 111.321 |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  | 1131.5206 |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+| P9824 | Servente | 1 | h |  | 22.9795 |  |  | 22.9795 |
+|  |  | Custo horário total de mão de obra |  |  |  |  |  | 22.9795 |
+|  |  | Custo horário total de execução |  |  |  |  |  | 1154.5001 |
+|  |  | Custo unitário de execução |  |  |  |  |  | 1.716 |
+|  |  |  |  |  |  | Custo do FIC |  | 0.0737 |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+|  |  | Custo unitário total de material |  |  |  |  |  |  |
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  |  |
+|  |  |  |  |  |  | Subtotal |  | 1.7897 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  |  |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+|  |  |  |  | Custo unitário direto total |  |  |  | 1.79 |
+=== D03 PAGE 8 ===
+### COMPOSIÇÕES ANALÍTICAS
+
+|  |  | Código da Composição | Tipo Item | Código do Item | Descrição | Unidade | Coeficiente | Situação |
+|---|---|---|---|---|---|---|---|---|
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  | FIC | 0.0201 |  |
+| Custo Unitário de Referência |  |  | Janeiro/2026 |  |  | Produção da equipe | 435.75 | tkm |
+| 5915320 | Transporte com caminhão basculante de 14 m³ - rodovia em revestimento primário |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+| E9667 | Caminhão basculante com capacidade de 14 m³ - 210 kW | 1 | 1 | 0 | 322.008 | 97.5945 |  | 322.008 |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  | 322.008 |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+|  |  | Custo horário total de mão de obra |  |  |  |  |  |  |
+|  |  | Custo horário total de execução |  |  |  |  |  | 322.008 |
+|  |  | Custo unitário de execução |  |  |  |  |  | 0.739 |
+|  |  |  |  |  |  | Custo do FIC |  | 0.0045 |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+|  |  | Custo unitário total de material |  |  |  |  |  |  |
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  |  |
+|  |  |  |  |  |  | Subtotal |  | 0.7435 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  |  |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+|  |  |  |  | Custo unitário direto total |  |  |  | 0.74 |
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  |  |  |  |
+| Custo Unitário de Referência |  |  | Janeiro/2026 |  |  | Produção da equipe | 470.61 | tkm |
+| 5915321 | Transporte com caminhão basculante de 14 m³ - rodovia pavimentada |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+| E9667 | Caminhão basculante com capacidade de 14 m³ - 210 kW | 1 | 1 | 0 | 322.008 | 97.5945 |  | 322.008 |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  | 322.008 |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+|  |  | Custo horário total de mão de obra |  |  |  |  |  |  |
+|  |  | Custo horário total de execução |  |  |  |  |  | 322.008 |
+|  |  | Custo unitário de execução |  |  |  |  |  | 0.6842 |
+|  |  |  |  |  |  | Custo do FIC |  | - |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+|  |  | Custo unitário total de material |  |  |  |  |  |  |
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  |  |
+|  |  |  |  |  |  | Subtotal |  | 0.6842 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  |  |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+|  |  |  |  | Custo unitário direto total |  |  |  | 0.68 |
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  | FIC | 0.091 |  |
+| Custo Unitário de Referência |  |  | Janeiro/2026 |  |  | Produção da equipe | 134.56 | m³ |
+| 4015612 | Execução de revestimento primário com material de jazida - 100% Proctor intermediário |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+| E9571 | Caminhão tanque com capacidade de 10.000 l - 188 kW | 1 | 0.74 | 0.26 | 356.889 | 97.3145 |  | 289.3996 |
+| E9518 | Grade de 24 discos rebocável de D = 60 cm (24") | 1 | 0.41 | 0.59 | 5.0423 | 3.5114 |  | 4.1391 |
+| E9524 | Motoniveladora - 93 kW | 1 | 0.59 | 0.41 | 338.8277 | 146.8611 |  | 260.1214 |
+| E9762 | Rolo compactador de pneus autopropelido de 27 t - 85 kW | 1 | 0.96 | 0.04 | 303.3292 | 147.2006 |  | 297.0841 |
+| E9685 | Rolo compactador pé de carneiro vibratório autopropelido por pneus de 11,6 t - 82 kW | 1 | 1 | 0 | 233.9148 | 104.4223 |  | 233.9148 |
+| E9577 | Trator agrícola sobre pneus - 77 kW | 1 | 0.41 | 0.59 | 173.7695 | 67.9246 |  | 111.321 |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  | 1195.98 |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+| P9824 | Servente | 1 | h |  | 22.9795 |  |  | 22.9795 |
+=== D03 PAGE 9 ===
+### COMPOSIÇÕES ANALÍTICAS
+
+|  |  | Código da Composição | Tipo Item | Código do Item | Descrição | Unidade | Coeficiente | Situação |
+|---|---|---|---|---|---|---|---|---|
+|  |  | Custo horário total de mão de obra |  |  |  |  |  | 22.9795 |
+|  |  | Custo horário total de execução |  |  |  |  |  | 1218.9595 |
+|  |  | Custo unitário de execução |  |  |  |  |  | 9.0589 |
+|  |  |  |  |  |  | Custo do FIC |  | 0.3991 |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+|  |  | Custo unitário total de material |  |  |  |  |  |  |
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+| 4016096 | Escavação e carga de material de jazida com escavadeira hidráulica de 1,56 m³ | 1.1003 | m³ |  | 1.59 |  |  | 1.7494 |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  | 1.7494 |
+|  |  |  |  |  |  | Subtotal |  | 11.2074 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+| 4016096 | Escavação e carga de material de jazida com escavadeira hidráulica de 1,56 m³ - Caminhão basculante 10 m³ | 5914354 | 2.063 | t |  | 1.92 |  | 3.961 |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  | 3.961 |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+| 4016096 | Escavação e carga de material de jazida com escavadeira hidráulica de 1,56 m³ - Caminhão basculante 10 m³ | 2.063 | tkm | 5914359 | 5914374 | 5914389 |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+|  |  |  |  | Custo unitário direto total |  |  |  | 15.17 |
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  | FIC | 0.0155 |  |
+| Custo Unitário de Referência |  |  | Janeiro/2026 |  |  | Produção da equipe | 3 | un |
+| 5213465 | Placa de advertência em aço, lado de 0,80 m - película retrorrefletiva tipo I + SI - fornecimento e implantação |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+| E9687 | Caminhão carroceria com capacidade de 5 t - 120 kW | 1 | 0.3 | 0.7 | 171.7727 | 68.2954 |  | 99.3386 |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  | 99.3386 |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+| P9830 | Montador | 1 | h |  | 33.6645 |  |  | 33.6645 |
+| P9824 | Servente | 2 | h |  | 22.9795 |  |  | 45.959 |
+|  |  | Custo horário total de mão de obra |  |  |  |  |  | 79.6235 |
+|  |  | Custo horário total de execução |  |  |  |  |  | 178.9621 |
+|  |  | Custo unitário de execução |  |  |  |  |  | 59.654 |
+|  |  |  |  |  |  | Custo do FIC |  | 0.7628 |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+|  |  | Custo unitário total de material |  |  |  |  |  |  |
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+| 5213414 | Placa em aço nº 16 galvanizado com película retrorrefletiva tipo I + SI - confecção | 0.6857 | m² |  | 627.42 |  |  | 430.247 |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  | 430.247 |
+|  |  |  |  |  |  | Subtotal |  | 490.6638 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  |  |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+|  |  |  |  | Custo unitário direto total |  |  |  | 490.66 |
+| SISTEMA DE CUSTOS REFERENCIAIS DE OBRAS - SICRO |  |  | Sergipe |  |  | FIC | 0.0155 |  |
+| Custo Unitário de Referência |  |  | Janeiro/2026 |  |  | Produção da equipe | 3 | un |
+| 5213442 | Placa de regulamentação em aço D = 1,00 m - película retrorrefletiva tipo I + SI - fornecimento e implantação |  |  |  |  |  | Valores em reais (R$) |  |
+| A - EQUIPAMENTOS |  | Quantidade | Utilização |  | Custo Horário |  |  | Custo |
+|  |  |  | Operativa | Improdutiva | Produtivo | Improdutivo |  | Horário Total |
+| E9687 | Caminhão carroceria com capacidade de 5 t - 120 kW | 1 | 0.3 | 0.7 | 171.7727 | 68.2954 |  | 99.3386 |
+|  |  |  |  |  |  | Custo horário total de equipamentos |  | 99.3386 |
+| B - MÃO DE OBRA |  | Quantidade | Unidade |  | Custo Horário | Custo Horário Total |  |  |
+| P9830 | Montador | 1 | h |  | 33.6645 |  |  | 33.6645 |
+| P9824 | Servente | 2 | h |  | 22.9795 |  |  | 45.959 |
+|  |  | Custo horário total de mão de obra |  |  |  |  |  | 79.6235 |
+|  |  | Custo horário total de execução |  |  |  |  |  | 178.9621 |
+|  |  | Custo unitário de execução |  |  |  |  |  | 59.654 |
+|  |  |  |  |  |  | Custo do FIC |  | 0.7628 |
+| C - MATERIAL |  | Quantidade | Unidade |  | Preço Unitário | Custo Unitário |  |  |
+|  |  | Custo unitário total de material |  |  |  |  |  |  |
+=== D03 PAGE 10 ===
+### COMPOSIÇÕES ANALÍTICAS
+
+|  |  | Código da Composição | Tipo Item | Código do Item | Descrição | Unidade | Coeficiente | Situação |
+|---|---|---|---|---|---|---|---|---|
+| D - ATIVIDADES AUXILIARES |  | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |  |
+| 5213414 | Placa em aço nº 16 galvanizado com película retrorrefletiva tipo I + SI - confecção | 1 | m² |  | 627.42 |  |  | 627.42 |
+|  |  | Custo total de atividades auxiliares |  |  |  |  |  | 627.42 |
+|  |  |  |  |  |  | Subtotal |  | 687.8368 |
+| E - TEMPO FIXO |  | Código | Quantidade | Unidade |  | Custo Unitário | Custo Unitário |  |
+|  |  | Custo unitário total de tempo fixo |  |  |  |  |  |  |
+| F - MOMENTO DE TRANSPORTE |  | Quantidade | Unidade | DMT |  |  | FIT | Custo Unitário |
+|  |  |  |  | LN | RP | P |  |  |
+|  |  | Custo unitário total de transporte |  |  |  |  |  |  |
+|  |  |  |  | Custo unitário direto total |  |  |  | 687.84 |

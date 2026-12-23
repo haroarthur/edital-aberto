@@ -1,0 +1,1087 @@
+=== D02 PAGE 1 ===
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 1 de 16
+
+PROCESSO: 249/2026
+OBJETO:Contratação de empresa especializada visando fazer o Levantamento Hidrográfico no
+Rio Sergipe é BATIMETRIA.
+
+ESTUDO TÉCNICO PRELIMINARE - ETP
+
+1. Descrição da necessidade
+
+O Governo do Estado de Sergipe, por meio da SEDETEC, identificou a necessidade de
+realizar um levantamento hidrográfico no Rio Sergipe, abrangendo o trecho entre a isóbata de
+05 (cinco) metros, na região da barra, e até 24 km rio acima, conforme limites técnicos e
+coordenadas constantes em documentação oficial.
+
+A ausência de informações batimétricas atualizadas impede avaliações técnicas
+relacionadas a estimativas de dragagem, análises de navegabilidade, estudos de infraestrutura
+e decisões estratégicas voltadas ao desenvolvimento econômico do Estado.
+
+2. Problema a ser solucionado
+
+Atualmente, inexistem dados batimétricos atualizados e sistemáticos do rio Sergipe no
+trecho de interesse, o que compromete a capacidade de planejamento e execução de ações de
+dragagem, manutenção da navegabilidade e projetos de engenharia.
+
+A ausência de informações precisas sobre profundidades, relevo de fundo e
+comportamento hidrodinâmico do canal gera incertezas técnicas que podem acarretar custos
+adicionais, riscos operacionais e decisões baseadas em dados defasados ou imprecisos.
+
+A problemática se agrava pelo fato de o rio Sergipe apresentar trecho exposto (barra) e
+trecho abrigado (montante), com regimes hidrológicos e sedimentológicos distintos,
+demandando abordagem técnica específica e qualificada.
+
+3. Demanda Primária (Resultado Esperado)
+
+Espera-se, com a contratação, obter um conjunto de dados batimétricos
+georreferenciados, precisos e rastreáveis, organizados em produtos técnicos que permitam a
+elaboração de modelos digitais de profundidade, cartas batimétricas atualizadas e relatório
+técnico conclusivo.
+
+Tais produtos deverão fornecer subsídio técnico objetivo para a tomada de decisão
+quanto à necessidade de dragagem, definição de volumes, identificação de pontos críticos de
+assoreamento e planejamento de intervenções estruturais e não estruturais no canal.
+
+Bem dizendo, o resultado esperado inclui a geração de produtos cartográficos e
+relatórios técnicos que permitam:
+
+º identificar perfis de profundidade ao longo do canal;
+º localizar pontos críticos de assoreamento e obstruções;
+º subsidiar estudos de viabilidade de dragagem e sinalização;
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 2 ===
+tqcgê
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 2 de 16
+º fornecer base confiável para planejamento de infraestrutura portuária e fluvial;
+º servir como referência para futuros monitoramentos e comparações
+
+temporais.
+
+4. Descrição da Solução Requerida
+
+A solução requerida consiste na contratação de empresa especializada em levantamento
+hidrográfico/batimétrico para a execução de serviços no Rio Sergipe, no trecho compreendido
+entre a isóbata de 05 (cinco) metros, na região da barra, e até 24 km (vinte e quatro
+quilômetros) rio acima, conforme limites técnicos e coordenadas constantes na documentação
+oficial.
+
+O levantamento deverá ser executado por meio de seções transversais paralelas e/ou
+perpendiculares ao canal, com linhas adicionais diagonais ou ortogonais de controle, quando
+necessário para garantir a integridade, a consistência e a confiabilidade dos dados obtidos.
+
+A aquisição de dados deverá ser realizada com ecobatímetro monofeixe de registro contínuo,
+nas frequências de 200/210 kHz, admitida a utilização de dupla frequência quando a carga de
+sedimentos assim justificar, com precisão inferior a 10 cm.
+
+Deverá ser utilizado posicionamento por DGPS, com precisão submétrica, adotando-se
+o sistema de referência WGS-84 e projeção UTM/Mercator, conforme aplicável.
+
+As correções batimétricas deverão ser realizadas com base em marégrafo instalado no trecho
+de interesse, com nível de redução pertinente e compatível com as condições locais.
+
+Deverão ser utilizadas embarcações compatíveis com o trecho abrigado do rio e, quando
+necessário, embarcação mais robusta para a área exposta da barra.
+
+Os produtos finais deverão incluir arquivos brutos e processados, nuvem de pontos nos
+formatos x, y, Z, plantas ou cartas batimétricas georreferenciadas e relatório técnico detalhado,
+todos acompanhados da respectiva Anotação de Responsabilidade Técnica — ART.
+
+Os produtos cartográficos resultantes deverão observar escala compatível com a
+extensão do trecho, a precisão dos dados e a finalidade do levantamento, adotando-se,
+preferencialmente, escala de 1:2.000 para o trecho principal e de 1:1.000 nas áreas críticas,
+tais como a barra, zonas de assoreamento e setores de maior complexidade geomorfológica,
+admitindo-se escalas complementares quando tecnicamente justificadas.
+
+Para fins de dimensionamento técnico do levantamento, adota-se, como premissa
+operacional, o espaçamento de 50 (cinquenta) metros entre as linhas de sondagem,
+considerando a extensão aproximada do canal de 24 (vinte e quatro) quilômetros e o
+comprimento máximo estimado de 01 (um) quilômetro para as linhas transversais, podendo tais
+parâmetros ser ajustados no planejamento executivo da contratada, desde que preservadas a
+qualidade, a cobertura e a consistência dos dados obtidos.
+
+Para fins de estimativa do prazo de execução, consideram-se como premissas
+operacionais a velocidade aproximada da embarcação de 04 (quatro) nós, a jornada diária de
+até 10 (dez) horas e o prazo de até 10 (dez) dias para mobilização e instalação dos
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 3 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 3 de 16
+
+marégrafos, parâmetros que poderão ser compatibilizados pela contratada em seu
+planejamento executivo, desde que mantidos a qualidade técnica do levantamento e o prazo
+global previsto.
+
+5. Análise da Demanda e Motivação da Contratação
+
+A demanda decorre da necessidade de gestão hidrográfica do rio Sergipe, em razão de
+sua relevância para estudos de navegabilidade, infraestrutura e planejamento de intervenções
+públicas.
+
+A atualização periódica dos dados batimétricos é condição para a segurança da
+navegação, para a eficiência das operações portuárias e para o planejamento de dragagens de
+manutenção e aprofundamento.
+
+A ausência de contratação regular desse serviço expõe a Administração a riscos
+operacionais e financeiros, além de comprometer a capacidade de resposta a situações
+emergenciais de assoreamento ou alteração das condições de navegabilidade.
+
+6. Requisitos Mínimos Necessários
+6.1 Requisitos Técnicos
+O serviço deverá atender aos seguintes requisitos técnicos mínimos:
+. execução do levantamento com ecobatímetro monofeixe de registro contínuo,
+em frequência compatível de 200/210 kHz, admitida a utilização de dupla frequência
+quando as condições de carga de sedimentos assim justificarem;
+
+. posicionamento por DGPS, com precisão submétrica, adotando-se o datum
+WGS-84 e projeção UTM ou Mercator;
+
+. instalação de marégrafo para correção batimétrica, com nível de redução
+definido de forma compatível com as condições locais;
+
+. cobertura integral do trecho compreendido entre a isóbata de 05 (cinco)
+metros na barra e 24 (vinte e quatro) quilômetros a montante;
+
+. utilização de embarcação adequada ao trecho abrigado do rio, bem como,
+
+quando exigido pelas condições operacionais, de embarcação mais robusta para a
+área exposta da barra;
+
+. entrega de arquivos brutos e processados, nuvem de pontos em formato x, y,
+z, plantas ou cartas batimétricas georreferenciadas e relatório técnico devidamente
+assinado, acompanhado da respectiva ART, quando cabível.
+
+As plantas/cartas batimétricas deverão ser apresentadas em escala compatível com a
+precisão dos dados e com a finalidade do produto, adotando-se preferencialmente 1:2.000 para
+o trecho principal e 1:1.000 nas áreas críticas, admitindo-se escalas complementares quando
+tecnicamente justificadas.
+
+O local do levantamento deve ser explicitado como Rio Sergipe, entre a isóbata de 05
+(cinco) metros na barra e até 24 km rio acima.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 4 ===
+tqcgê
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 4 de 16
+
+Para fins de dimensionamento técnico do levantamento, adota-se como premissa
+operacional o espaçamento aproximado de 50 (cinquenta) metros entre as linhas de
+sondagem, consideradas a extensão do canal e a necessidade de linhas adicionais de controle,
+quando cabíveis, de modo a assegurar cobertura adequada, consistência e confiabilidade dos
+dados obtidos.
+
+Para fins de planejamento da execução, consideram-se como premissas operacionais a
+velocidade aproximada da embarcação de 04 (quatro) nós, a jornada diária de coleta de até 10
+(dez) horas e a instalação dos marégrafos em até 10 (dez) dias, parâmetros que poderão ser
+ajustados no planejamento executivo da contratada, desde que mantidos a qualidade técnica
+do levantamento e o prazo global previsto.
+
+Ao final, a contratada deverá entregar arquivos brutos e processados, nuvem de pontos
+em formato xyz, plantas ou cartas batimétricas georreferenciadas e relatório técnico
+devidamente assinado, acompanhado da respectiva ART, quando cabível.
+
+6.2 Requisitos Administrativos
+
+A contratada deverá comprovar regularidade jurídica, fiscal, trabalhista, tributária e
+previdenciária, bem como demonstrar capacidade administrativa, operacional e logística
+compatível com a execução integral do objeto.
+
+A qualificação técnico-operacional deverá ser comprovada por meio de atestado(s)
+emitido(s) por pessoas jurídicas de direito público ou privado, compatíveis com o objeto da
+contratação e em nível proporcional à sua complexidade, vedadas exigências genéricas de
+tempo mínimo de mercado dissociadas da efetiva comprovação de experiência em serviços
+similares.
+
+Caberá exclusivamente à contratada, às suas expensas e sem qualquer ônus para a
+SEDETEC, prover todos os meios, recursos, insumos, logística, mobilização, desmobilização e
+demais suportes necessários à perfeita execução dos serviços, inclusive passagens aéreas da
+equipe técnica, quando necessárias;
+
+. transporte de equipamentos, materiais e instrumentos;
+
+. disponibilização de embarcações adequadas, com o respectivo combustível;
+
+. veículo de apoio terrestre, com combustível; hospedagem e alimentação da equipe
+técnica; bem como,
+
+º quaisquer outras despesas diretas e indiretas indispensáveis à execução contratual.
+
+A contratada, ainda, deverá responder por todos os custos relacionados à sua equipe, à
+operação de campo, ao processamento de dados, bem como por tributos, seguros, encargos
+trabalhistas, previdenciários, fiscais, comerciais e demais ônus que incidam, direta ou
+indiretamente, sobre a execução do objeto, não se admitindo a transferência desses encargos
+à Administração.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 5 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 5 de 16
+
+7. Riscos Associados à Não Contratação
+A não contratação do levantamento hidrográfico/batimétrico implicará os seguintes
+riscos:
+. Tomada de decisão sem base técnica adequada: estudos de navegabilidade,
+dragagem e infraestrutura apoiados em dados desatualizados ou insuficientes;
+. Comprometimento do planejamento de obras e intervenções: impossibilidade de
+dimensionar corretamente volumes de dragagem, profundidades e traçados;
+. Perda de oportunidades de desenvolvimento econômico: ausência de dados
+consistentes para atração de investimentos e estruturação de projetos portuários e
+turísticos;
+. Potencial aumento de custos futuros: necessidade de contratações emergenciais
+ou retrabalhos por falta de dados prévios confiáveis.
+
+8. Estimativa de Custos
+
+A estimativa de custos da contratação será demonstrado no documento denominado
+Pesquisa de Preço e Mapa comparativo, após pesquisa de mercado e elaboração do
+orçamento detalhado, com base na planilha de custos e composição de preços a ser
+desenvolvida no Termo de Referência ou no instrumento convocatório.
+
+9. Da Garantia Contratual — Análise de Dispensa
+O Art. 96 da Lei nº 14.133/2021 faculta à Administração a exigência de garantia nas
+contratações, fixada em até 5% do valor contratual, extensível a 10% para contratos de grande
+vulto.
+Após avaliação técnica, a Administração optou por não exigir garantia contratual, com
+base nos seguintes fundamentos:
+a) Pagamento único condicionado ao ateste: o desembolso só ocorre após a
+verificação integral da conformidade dos produtos, o que opera como garantia
+equivalente ao alinhar os interesses da contratada à entrega satisfatória do objeto;
+b. Natureza não continuada e prazo exíguo: o serviço se exaure em 65 (sessenta
+e cinco) dias corridos, reduzindo o risco de sinistro contratual de médio e longo
+prazo que justificaria a retenção de garantia;
+c) Preservação da competitividade: o mercado de serviços hidrográficos
+especializados no Nordeste, em especial, possui oferta limitada de empresas
+habilitadas; a exigência de garantia poderia restringir o universo de licitantes viáveis,
+comprometendo a competitividade do certame nos termos do Art. 5º da Lei
+14.133/2021;
+d) Proporcionalidade: o valor estimado da contratação, a ser apurado, conforme
+disposto no tópico 8, não justifica, isoladamente, a imposição de garantia como
+condição de participação ou contratação.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 6 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 6 de 16
+
+A dispensa está amparada no poder discricionário conferido pelo Art. 96, caput, exercido
+de forma motivada e proporcional às circunstâncias do caso concreto, ressalvando-se que a
+fiscalização contratual atuará com especial rigor na verificação dos padrões NORMAM-25 e S-
+44/1HO antes do aceite definitivo.
+
+10. Benefícios da Contratação
+A contratação trará os seguintes benefícios:
+
+. Disponibilização de dados batimétricos atualizados, georreferenciados e
+confiáveis para a Administração Pública estadual;
+
+. Embasamento técnico para estudos de dragagem, planejamento portuário,
+logístico e de infraestrutura;
+
+. Subsídio à tomada de decisão quanto à navegabilidade e segurança do canal do
+rio Sergipe;
+
+. Redução de riscos em futuros projetos de engenharia e intervenções no corpo
+hídrico;
+
+. Instrumentalização da SEDETEC para formulação de políticas públicas e atração
+
+de investimentos baseadas em dados consistentes.
+
+11. Análise das alternativas possíveis e justificativa técnica e econômica da escolha do
+tipo de solução
+11.1. Opções de Solução Consideradas
+
+Foram consideradas as seguintes alternativas para obtenção dos dados batimétricos do
+rio Sergipe:
+Alternativa A — Execução direta pela Administração: revela-se inviável, diante da ausência, no
+âmbito da SEDETEC, de equipe técnica especializada, embarcações, equipamentos
+hidrográficos, softwares específicos e estrutura operacional compatível com a complexidade do
+objeto.
+Alternativa B — Batimetria por satélite ou sensoriamento remoto: constitui alternativa
+potencialmente útil como ferramenta complementar de apoio diagnóstico, especialmente para
+análises preliminares, monitoramento ambiental ou identificação indireta de determinadas
+feições superficiais.
+Contudo, apresenta limitações relevantes para o objeto em exame, notadamente quanto à
+precisão, à confiabilidade e à aderência às condições de corpos hídricos rasos, estuarinos ou
+com significativa variação de fundo, turbidez e carga de sedimentos, não se mostrando, de
+forma isolada, suficiente para substituir o levantamento batimétrico direto com ecobatímetro.
+Alternativa C — Contratação de empresa especialzada em levantamento
+hidrográfico/batimétrico: mostra-se a solução mais adequada, por reunir equipe técnica
+qualificada, equipamentos específicos, capacidade operacional, responsabilidade técnica
+formal e aptidão para entrega dos produtos exigidos com o nível de precisão, consistência e
+confiabilidade requerido pela Administração.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 7 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 7 de 16
+
+11.2. Quadro Comparativo
+
+Aspecto
+
+Viabilidade
+técnica
+
+Custo estimado
+
+Precisão dos
+dados
+
+Responsabilida
+de técnica
+
+Prazo de
+execução
+
+Adequação ao
+objeto
+
+Alternativa B—
+Batimetria por
+satélite ou
+sensoriamento
+remoto
+
+Alternativa C — Contratação de
+empresa especializada em
+levantamento
+hidrográfico/batimétrico
+
+Alternativa A —
+Execução direta
+pela Administração
+
+Inviável nas
+condições atuais da
+Administração
+
+Parcial, com utilidade
+complementar
+
+Não aplicável,
+diante da
+inviabilidade
+
+Médio, a depender da
+tecnologia e da
+disponibilidade dos
+dados
+
+Variável, a ser apurado em fase
+própria
+
+operacional imediata
+
+Parcial, inferior à
+batimetria direta para o
+objeto em exame
+
+Não aplicável
+
+Limitada, conforme a
+
+Não aplicável solução adotada
+
+Integral
+
+Não aplicável Variável Estimado em 16 dias
+
+Atende apenas de
+
+Não atende
+forma complementar
+
+Atende integralmente
+
+* O quadro sintetiza a relação custo-benefício, riscos e capacidade de entrega de cada alternativa,
+permitindo avaliação objetiva e comparativa.
+
+11.3. Conclusão Técnica e Econômica
+
+Da análise comparativa realizada, conclui-se que a Alternativa C — contratação de
+empresa especializada em levantamento hidrográfico/batimétrico — é a mais adequada sob os
+aspectos técnico e econômico, por reunir, de forma mais consistente, os elementos
+necessários ao atendimento integral da demanda administrativa.
+
+Essa alternativa se destaca por:
+
+. atender integralmente aos requisitos de precisão, qualidade, cobertura e
+confiabilidade dos dados;
+. permitir a obtenção de produtos georreferenciados, processados e
+
+tecnicamente validados, acompanhados de relatório técnico e
+
+responsabilidade profissional correspondente;
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 8 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 8 de 16
+. concentrar na contratada a responsabilidade técnica, operacional,
+logística e administrativa pela execução do objeto;
+. compatibilizar qualidade técnica, prazo estimado e economicidade, em
+
+nível mais aderente às necessidades da Administração.
+
+A Alternativa B — batimetria por satélite ou sensoriamento remoto pode ser considerada,
+em tese, como recurso subsidiário ou complementar de apoio analítico, mas não se mostra
+suficiente, de forma autônoma, para substituir a batimetria direta exigida pelo objeto,
+especialmente em razão das limitações de precisão e da menor aderência às características
+operacionais do trecho objeto do estudo.
+
+Por essas razões, recomenda-se a adoção da Alternativa C como solução principal a ser
+refletida no Termo de Referência e no instrumento convocatório.
+
+12. Da Natureza Jurídica Especializada do Objeto e da Distinção entre Serviços Comuns
+e Serviços Técnicos Especializados
+O levantamento hidrográfico/batimétrico, conforme descrito neste ETP, constitui serviço
+técnico especializado nos termos da Lei Federal nº 14.133, de 1º de abril de 2021, e do
+Decreto Estadual nº 342, de 10 de agosto de 2023, do Estado de Sergipe.
+A natureza especializada decorre dos seguintes fatores:
+e exige domínio técnico específico de equipamentos, softwares e metodologias de
+aquisição, processamento e validação de dados batimétricos;
+e o resultado do serviço depende diretamente da qualificação técnica da empresa,
+da equipe e do responsável técnico;
+e o produto final tem caráter intelectual e técnico, demandando análise,
+interpretação e validação por profissional habilitado;
+e não se trata de serviço comum, padronizável ou de execução trivial, mas de
+serviço que requer experiência comprovada e capacidade técnica diferenciada.
+
+13. Exigências Técnicas Mínimas da Contratada (Empresa)
+
+Para garantir a qualidade, a precisão dos dados e a segurança operacional do
+levantamento hidrográfico, a empresa licitante deverá comprovar:
+
+13.1 Capacidade Técnico-Operacional
+
+A contratada deverá comprovar capacidade técnico-operacional para execução do
+objeto, por meio de atestado(s) de capacidade técnica emitido(s) por pessoa jurídica de direito
+público ou privado, compatível(is) em nível proporcional com o prazo, o porte e a complexidade
+do serviço a ser contratado, vedadas exigências genéricas de tempo mínimo de mercado
+dissociadas da efetiva comprovação de experiência em serviços similares.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 9 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 9 de 16
+
+13.2 Infraestrutura e Equipamentos Essenciais
+Comprovação de disponibilidade (própria ou por locação) dos seguintes equipamentos
+
+críticos:
+
+e ecobatímetro monofeixe de registro contínuo, com frequência de 200/210 kHz e
+
+precisão inferior a 10 cm;
+
+e equipamento DGPS com precisão submétrica;
+
+e computadores e softwares para processamento, tratamento e validação dos
+
+dados batimétricos;
+
+e marégrafo(s) para correção batimétrica.
+
+13.3 Capacidade Operacional e Logística
+
+A contratada deverá demonstrar capacidade operacional e logística para mobilizar
+equipe, equipamentos e meios de apoio necessários à execução do levantamento no trecho de
+24 quilômetros do rio Sergipe, incluindo a disponibilização de embarcação compatível com
+trecho abrigado e, quando necessário, embarcação mais robusta para a área exposta da barra.
+
+14. Exigências Técnico-profissionais da Equipe
+14.1 Responsável Técnico (RT)
+
+A contratada deverá indicar responsável técnico com registro no conselho profissional
+competente e atribuição legal compatível com o objeto, devidamente habilitado para responder
+pela execução do levantamento hidrográfico/batimétrico e pelos produtos técnicos dele
+decorrentes.
+
+A qualificação técnico-profissional deverá ser comprovada por meio da documentação
+de habilitação pertinente e de experiência prévia em serviços similares, em nível proporcional à
+complexidade da contratação, admitindo-se, quando cabível, a apresentação de ART
+(Anotação de Responsabilidade Técnica), CAT (Certidão de Acervo Técnico), acervo técnico ou
+atestado compatível com o objeto.
+
+O responsável técnico deverá responder pela supervisão, coordenação e validação
+técnica das atividades centrais do levantamento.
+
+14.2 Equipe Mínima Obrigatória
+A contratada deverá dispor de equipe mínima compatível com o porte do serviço,
+compreendendo, no mínimo:
+[o profissional(is) capacitado(s) para operação dos equipamentos de aquisição
+de dados (ecobatímetro e DGPS);
+[o profissional(is) capacitado(s) para processamento, tratamento e validação dos
+dados batimétricos;
+[o profissional(is) de apoio para logística de campo e operação da embarcação.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 10 ===
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 10 de 16
+
+15. Exigências Técnicas Relativas ao Produto Final
+15.1 Produtos Obrigatórios
+Ao final da execução, a contratada deverá entregar os seguintes produtos:
+
+a) Relatório Técnico Final: documento assinado por responsável técnico
+habilitado, contendo descrição detalhada da metodologia empregada,
+equipamentos utilizados, calibrações realizadas (Patch Test/Bar Check), registros
+de maré, processamento executado, análise de incertezas e precisão dos dados,
+e resultados obtidos.
+b) Arquivos Brutos de Aquisição: arquivos digitais conforme gerados pelos
+equipamentos de sondagem, em seu formato original, sem qualquer tratamento
+ou processamento.
+c) Arquivos Processados: arquivos digitais com correções batimétricas
+aplicadas e validadas, incluindo redução de maré, filtragem de ruídos e
+tratamento dos dados.
+d) Nuvem de Pontos em Formato XYZ: arquivo georreferenciado de nuvem de
+pontos, em formato XYZ, referenciado ao datum WGS-84 (ou SIRGAS 2000) e
+projeção UTM/Mercator.
+e) Plantas ou Cartas  Batimétricas  Georreferenciadas: cartas
+georreferenciadas em formato compatível com softwares de SIG (DWG/DXF ou
+equivalente), apresentando isóbatas e pontos cotados, nas seguintes escalas
+
+mínimas:
+. 1:2.000 — para o trecho geral (principal);
+. 1:1.000 — para trechos críticos (barra, zonas de assoreamento e
+
+setores de maior complexidade geomorfológica).
+f) Anotação de Responsabilidade Técnica (ART) ou Registro de
+Responsabilidade Técnica (RRT) ART ou RRT devidamente quitada,
+abrangendo a totalidade dos serviços executados, emitida pelo responsável
+técnico da contratada.
+
+15.2 Padrões de Qualidade Aplicáveis
+Os produtos deverão observar os padrões da Diretoria de Hidrografia e Navegação
+
+(NORMAM-25) e da Organização Hidrográfica Internacional (S-44/1HO), quanto a:
+
+. Precisão do posicionamento (DGPS com precisão submétrica);
+
+. Precisão das leituras de profundidade (erro vertical inferior a 10 cm);
+
+. Consistência dos dados processados (ruído < 5%);
+
+. Cobertura do levantamento (falhas < 5% da área);
+
+. Georreferenciamento adequado;
+
+. Apresentação gráfica e documentação técnica.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 11 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 11 de 16
+
+16. Cronograma Previsto
+Para fins de dimensionamento do cronograma, adotam-se as seguintes premissas
+operacionais, que poderão ser ajustadas no planejamento executivo da contratada, desde que
+mantidas a qualidade técnica do levantamento e o prazo global previsto:
+. o espaçamento entre linhas de 50 (cinquenta) metros constitui premissa
+operacional para o dimensionamento técnico do levantamento, podendo ser ajustado
+pela contratada em seu planejamento executivo, desde que preservadas a
+qualidade, a cobertura e a consistência dos dados obtidos;
+. a velocidade aproximada da embarcação de 4 (quatro) nós, a jornada diária
+de até 10 (dez) horas e o prazo de até 10 (dez) dias para Mobilização e Instalação
+de Marégrafos são premissas para estimativa do prazo, podendo ser
+compatibilizadas pela contratada em seu planejamento executivo, desde que
+mantidos a qualidade técnica do levantamento e o prazo global previsto.
+
+Atividade Prazo (Dias)
+Mobilização e Instalação de Marégrafos
+
+Levantamento de Campo (Sondagem)
+
+Processamento e Elaboração de Plantas
+
+Entrega Final e Revisões
+
+O prazo total estimado para execução do serviço é de 65 (sessenta e cinco) dias,
+considerado o conjunto das etapas de mobilização, instalação dos marégrafos, aquisição dos
+dados, processamento e elaboração dos produtos finais, admitindo-se sua execução de forma
+consecutiva ou intercalada, conforme as condições meteorológicas, hidrológicas e operacionais
+verificadas durante a execução.
+
+17. Da Não Viabilidade de Subcontratação
+
+Não se admite a subcontratação, total ou parcial, da execução do núcleo técnico
+do objeto, compreendido pelas atividades de:
+
+º planejamento executivo do levantamento;
+
+operação técnica especializada dos equipamentos hidrográficos;
+aquisição dos dados batimétricos;
+processamento, tratamento e validação dos dados;
+elaboração dos produtos finais;
+emissão da responsabilidade técnica correspondente.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 12 ===
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 12 de 16
+
+Admite-se, sem caracterização de subcontratação do objeto, a contratação, locação
+ou disponibilização de meios acessórios, instrumentais ou logísticos necessários à execução
+dos serviços, tais como transporte, passagens, hospedagem, alimentação, combustível, veículo
+de apoio e embarcação, desde que tais recursos não impliquem transferência da execução
+técnica do objeto a terceiros, permanecendo a contratada como única responsável pela
+coordenação, supervisão, execução especializada, qualidade dos produtos e responsabilidade
+técnica do serviço.
+
+18. Declaração de Viabilidade Técnica
+
+A contratação é tecnicamente viável e essencial e ainda atende integralmente às
+necessidades identificadas pela SEDETEC e aos requisitos operacionais para realização de
+levantamento hidrográfico com precisão adequada às finalidades estratégicas do Estado,
+considerando:
+
+º a existência de demanda técnica justificada e consistente;
+
+º a disponibilidade de empresas especializadas no mercado para execução do
+objeto;
+
+º a adequação da solução contratada às necessidades da Administração;
+
+º a possibilidade de definição de critérios objetivos de qualificação técnica e de
+
+julgamento das propostas.
+
+19. Da Adequação da Modalidade de Licitação
+Considerando a natureza técnica especializada do objeto, a influência decisiva da
+qualidade técnica no resultado final e a necessidade de ponderar a economicidade sem
+sacrificar a qualidade, recomenda-se a adoção da modalidade CONCORRÊNCIA, com
+CRITÉRIO DE JULGAMENTO POR TÉCNICA E PREÇO, nos termos da Lei Federal nº
+14.133/2021 e do Decreto Estadual nº 342/2023 do Estado de Sergipe.
+A adoção do critério de técnica e preço, em detrimento da melhor técnica pura, justifica-
+se porque:
+º a qualidade técnica influencia decisivamente o resultado, uma vez que a
+acurácia, a consistência e a confiabilidade dos dados batimétricos dependem
+diretamente da qualificação da empresa, da equipe e da metodologia empregada;
+
+º o preço deve ser considerado para resguardar a economicidade e a seleção
+da proposta mais vantajosa;
+º o critério de técnica e preço mostra-se mais aderente ao objeto especializado,
+
+por permitir a valoração da experiência, da capacidade técnica e da metodologia
+proposta, sem afastar a competição econômica;
+
+º os critérios objetivos de pontuação técnica e a ponderação com o preço
+deverão ser definidos no instrumento convocatório, de modo a assegurar
+transparência, objetividade e competitividade.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 13 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 13 de 16
+
+A adoção da ponderação 70% (setenta por cento) para técnica e 30% (trinta por cento)
+para preço mostra-se adequada e proporcional, pois privilegia a qualidade e a segurança
+técnica do levantamento, sem afastar a necessária observância à economicidade. Tal critério
+preserva o interesse público ao permitir que a Administração contrate proposta tecnicamente
+superior, desde que em condições economicamente vantajosas.
+
+Os critérios de avaliação devem ser objetivos, mensuráveis, previamente definidos no
+instrumento convocatório e vinculados diretamente ao objeto, de modo a evitar subjetivismos e
+assegurar transparência, isonomia e competitividade.
+
+A matriz de pontuação abaixo considerará elementos como experiência da empresa,
+qualificação da equipe, metodologia proposta, infraestrutura disponibilizada e aderência ao
+cronograma e aos produtos exigidos.
+
+Por essa razão, revela-se ideal a adoção do julgamento por técnica e preço, com peso
+de 70% para a nota técnica e 30% para a nota de preço, como solução mais adequada à
+natureza da contratação.
+
+19.1. Da Matriz de Julgamento da Proposta Técnica e de Preço
+a) Critérios técnicos
+a.1) Experiência da licitante na execução de serviços similares — até 35 pontos
+
+Irá avaliada a experiência comprovada por atestados de capacidade técnica compatíveis
+com o objeto, observando-se a aderência material, a complexidade e a similaridade dos
+serviços executados.
+
+a.1.1) Critério de apuração:
+e | 01 atestado compatível: 05 pontos
+e 02 atestados compatíveis: 20 pontos
+e 03 0u mais atestados compatíveis: 35 pontos
+
+a.1.2) Forma de comprovação:
+e atestados emitidos por pessoa jurídica de direito público ou privado;
+e serviços similares ao objeto;
+e identificação clara do objeto, período de execução e desempenho
+satisfatório.
+
+a.2) Qualificação e experiência da equipe técnica — até 25 pontos
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 14 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 14 de 16
+
+Será avaliada a qualificação dos profissionais diretamente vinculados à execução do objeto,
+em especial o responsável técnico e os profissionais-chave.
+
+a.2.1) Critério de apuração:
+
+. responsável técnico com registro profissional e experiência comprovada
+em batimetria/hidrografia: até 10 pontos;
+. equipe técnica com experiência comprovada em operação de campo,
+
+aquisição e processamento de dados: até 15 pontos.
+
+a.2.2) Forma de comprovação:
+
+. currículo técnico;
+
+. ART, CAT, acervo técnico ou documento equivalente;
+
+. vínculo formal com a licitante ou declaração de disponibilidade;
+. comprovação de atuação anterior em serviços compatíveis.
+
+a.3) Metodologia de execução — até 25 pontos
+
+Será avaliada a consistência da proposta metodológica apresentada para execução do
+levantamento, processamento e entrega dos produtos.
+
+a.3.1) Critério de apuração:
+. planejamento de campo compatível com o objeto: até 05 pontos;
+. metodologia de aquisição de dados adequada e detalhada: até 10
+pontos;
+. metodologia de processamento, validação e entrega dos produtos: até
+10 pontos.
+
+a.3.2) Forma de comprovação:
+
+. plano de trabalho ou memorial metodológico;
+
+. descrição das etapas de execução;
+
+. indicação dos procedimentos de controle de qualidade;
+
+. demonstração de aderência às exigências do ETP e do TR.
+
+a.4) Infraestrutura e equipamentos disponibilizados — até 15 pontos
+
+Será avaliada a disponibilidade, própria ou locada, dos equipamentos e meios operacionais
+necessários à execução do objeto.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 15 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 15 de 16
+
+a.4.1) Critério de apuração:
+
+. ecobatímetro e DGPS compatíveis com as exigências técnicas: até 10
+pontos;
+. marégrafo, softwares e demais meios de apoio operacional: até 05
+pontos.
+
+a.4.2) Forma de comprovação:
+
+. declaração de disponibilidade;
+
+. nota fiscal, contrato de locação, termo de cessão ou documento
+equivalente;
+
+. especificação técnica dos equipamentos;
+
+. comprovação de compatibilidade com os requisitos mínimos da
+contratação.
+
+a.5) Da Forma de Apuração da Nota Técnica
+
+A nota técnica da licitante será obtida pela soma dos pontos atribuídos em cada um dos
+critérios acima descritos, limitada a 100 pontos.
+
+Para fins de padronização e transparência, recomenda-se que o instrumento convocatório
+preveja expressamente que:
+
+. somente serão pontuados os documentos efetivamente apresentados;
+
+. a ausência de comprovação documental implicará pontuação zero no
+respectivo item;
+
+. não haverá pontuação por declarações genéricas ou documentos sem
+vínculo direto com o objeto;
+
+. os critérios de pontuação devem observar pertinência, proporcionalidade
+
+e relação direta com a execução contratual.
+b) Critérios de preço
+A nota de preço será apurada pela fórmula:
+NPF = (menor preço válido / preço da proposta analisada) x 100
+
+c) 18.4. Da Nota Final
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 16 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 16 de 16
+
+A nota final da licitante será calculada pela seguinte fórmula:
+Nota Final = (Nota Técnica x 0,70) + (Nota de Preço x 0,30)
+
+Será atribuída nota 100 à proposta de menor preço válido, sendo as demais pontuadas
+proporcionalmente, de forma inversamente proporcional ao valor ofertado.
+
+Será classificada em primeiro lugar a proposta que obtiver a maior nota final, observado
+o atendimento integral aos requisitos de habilitação e às exigências técnicas mínimas
+estabelecidas no instrumento convocatório.
+
+A matriz de pontuação deverá constar do instrumento convocatório, com os critérios
+apontados e sem exigências indevidamente restritivas à competitividade.
+
+19.1. Do Pagamento e do IMR (Instrumento de Medição de Resultado)
+
+Para o presente caso, sugere-se o pagamento em parcela única, condicionado à entrega final
+integral do objeto e ao ateste do fiscal do contrato, após a verificação de que os produtos
+entregues atendem plenamente às especificações técnicas, aos critérios de aceitação e às
+demais condições aqui estabelecidas.
+
+Outrossim, a medição do resultado contratual deverá ser aferida pela conformidade técnica do
+produto final, considerada a entrega dos arquivos brutos e processados, nuvem de pontos,
+plantas ou cartas batimétricas georreferenciadas, relatório técnico e ART, sem prejuízo da
+validação pela fiscalização quanto à integridade, consistência e aderência aos requisitos
+previstos.
+
+Maurício Nascimento Filho
+Diretor (a) de Planejamento
+
+Marcony Santos Moura
+Membro da Comissão
+
+Davilla Barros de Almeida
+Membro da Comissão
+
+Geraldo Alves de Alcântara Filho
+Diretor de Administração e Finanças
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D02 PAGE 17 ===
+Geraldo Alves de Alcantara Filho ***12884*** DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS SEDETEC Secretaria de Estado do Desenvolvimento Econômico e da Ciência e Tecnologia  02/07/2026
+08:55:05 (Docflow)
+
+
+Marcony Santos Moura ***35979*** DIVISÃO DE SERVIÇOS GERAIS - SEDETEC Secretaria de Estado do
+Desenvolvimento Econômico e da Ciência e Tecnologia  01/07/2026 12:50:02 (Docflow)
+
+
+Mauricio Nascimento Filho ***37509*** ASSESSORIA DE PLANEJAMENTO - SEDETEC Secretaria de Estado do
+Desenvolvimento Econômico e da Ciência e Tecnologia  02/07/2026 08:23:29 (Docflow)
+
+

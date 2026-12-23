@@ -1,0 +1,3718 @@
+=== D01 PAGE 1 ===
+**TERMO DE REFERÊNCIA**
+**Processo Administrativo nº 6.130/2026**
+
+
+**1. OBJETO**
+
+1.1. Contratação de empresa especializada em aplicação e acompanhamento pedagógico através
+de articuladores tecnológicos com fornecimento, implantação, customização e suporte técnico de
+sistema inteligente de apoio à Educação, conforme condições, quantidades e exigências
+estabelecidas neste instrumento, **sob a forma de Registro de Preços.**
+
+O objeto contempla:
+
+a) acompanhamento periódico e contínuo in loco nas unidades escolares com
+especialistas; ​
+b) ferramentas de apoio pedagógico aos professores e alunos, assistidas por IA;
+c) ambiente de aprendizagem inteligente com recursos de personalização e adaptação
+automática ao perfil e ritmo de cada estudante;
+d) sistema de gestão de aprendizagem (LMS) integrado, com funcionalidades voltadas
+ao acompanhamento pedagógico, registro de desempenho, trilhas personalizadas de
+estudo e relatórios gerenciais;
+e) analytics educacional, voltado à análise de indicadores de desempenho escolar e
+aprendizagem, de modo a subsidiar a tomada de decisão das equipes gestoras;
+f) sistema de gestão de atendimento multicanal integrado, viabilizando comunicação
+ampla e automatizada entre escolas, famílias e alunos; e
+g) formação continuada e acompanhamento técnico-pedagógico direcionado aos
+docentes, coordenadores e gestores escolares, assegurando o uso qualificado da
+tecnologia e a consolidação de práticas inovadoras em sala de aula
+
+​ 1.1.1. O Sistema de Registro de Preços tem por finalidade o registro formal de preços,
+fornecedores, unidades participantes e condições de execução do objeto, aplicáveis a futuras
+contratações decorrentes da Ata de Registro de Preços.
+
+​ 1.1.2. A existência de preços registrados não obriga a Administração Pública Municipal a
+firmar as contratações que dele poderão advir, ficando-lhe facultada a realização de outros
+processos de contratação para aquisição de um ou mais itens, hipótese em que, em igualdade de
+condições, o beneficiário do registro terá preferência, nos termos do art. 83 da Lei nº 14.133/2021.
+​
+​ 1.1.3. Justifica-se, ainda, a motivação para utilização do Sistema de Registro de Preços em
+razão do atendimento à demanda consolidada mas, também, eventual e futura, haja vista a
+expansão da rede de ensino municipal, sendo utilizado o registro de acordo com a necessidade dos
+serviços demandados, levando em consideração a progressiva ampliação da oferta de vagas.
+
+
+=== D01 PAGE 2 ===
+​ 1.1.4. O objeto desta contratação não se enquadra como sendo bem de luxo, conforme art.
+43 do Decreto Municipal n.º 7.178/2023.
+
+1.2. Natureza do objeto: bens e serviços comuns  – Art. 6º, inciso XIII da Lei 14.133/21.
+
+1.3. Critério de julgamento: Menor preço do lote.
+
+1.4. Modo de disputa: Aberto.
+
+1.5. O lance deverá ser ofertado pelo valor total do lote.
+
+1.5.1. O intervalo mínimo de diferença de valores entre os lances, aplicável tanto aos lances
+intermediários quanto à proposta que superar a melhor oferta, deverá ser de **R$ 100 (R$ cem**
+**reais)** por lote.
+
+1.6. **CONDIÇÕES DE PARTICIPAÇÃO** :
+
+1.6.1. Para participar lote o fornecedor deverá **cotar o valor do lote** .
+
+1.6.2. Poderão participar do processo os interessados que atenderem a todas as exigências
+contidas neste Termo de Referência, cujo ramo de atividade seja compatível com o objeto desta
+contratação.
+
+​ 1.6.2.1. Na forma do art. 4º da Lei 14.133/2021, não será concedido tratamento favorecido
+para as microempresas, as empresas de pequeno porte, os microempreendedores individuais e
+para as sociedades cooperativas mencionadas no artigo 34 da Lei nº 11.488/2007.
+
+1.6.3. Não será permitida a participação em consórcio em virtude da:
+
+
+​ 1.6.3.1. Unidade da solução e integração tecnológica: o objeto consiste em solução única e
+integrada, composta por plataforma de IA educacional, sistema de gestão de aprendizagem,
+sistema de gestão de atendimento multicanal e serviços de acompanhamento pedagógico in loco,
+cuja execução fragmentada entre empresas consorciadas comprometeria a interoperabilidade
+entre os módulos, a padronização metodológica e a coesão técnica exigidas para o atingimento dos
+resultados pedagógicos pretendidos;
+
+
+​ 1.6.3.2. Proteção de dados de crianças e adolescentes: a execução do objeto envolve o
+tratamento centralizado de dados pessoais de estudantes da rede municipal de ensino, em sua
+maioria menores de idade, e a pluralidade de operadores decorrente da atuação consorciada
+elevaria o risco de incidentes de segurança e dificultaria o cumprimento da Lei nº 13.709/2018
+(LGPD) e da Lei nº 15.211/2025, que exigem cadeia clara e unificada de responsabilidade no
+
+
+=== D01 PAGE 3 ===
+tratamento dessas informações;
+
+
+​ 1.6.3.3.Unidade de gestão contratual e responsabilização: a existência de múltiplos
+integrantes dificultaria a uniformização dos procedimentos de fiscalização, comunicação e gestão
+de demandas, a apuração dos níveis de serviço (SLA) previstos neste Termo de Referência e a
+responsabilização técnica e jurídica em caso de inadimplemento ou falha na execução;
+
+
+​ 1.6.3.4. Verificação de conformidade unificada: a Prova de Conceito prevista neste Termo
+de Referência é realizada em sessão única, sendo imprescindível que um único proponente
+detenha e demonstre a integralidade da solução ofertada;
+
+
+​ 1.6.3.5. Ausência de prejuízo à competitividade: o mercado de tecnologia educacional
+dispõe de empresas com capacidade técnica e econômico-financeira para executar isoladamente a
+integralidade do objeto, de modo que a vedação não restringe a competitividade do certame;
+
+
+​ 1.6.3.6. A vedação visa, portanto, resguardar o interesse público, garantir a eficiência da
+contratação e mitigar riscos contratuais, estando devidamente justificada nos termos do art. 15 da
+Lei Federal nº 14.133/2021.
+
+
+1.6.4. Não poderão participar direta ou indiretamente desta licitação os fornecedores que se
+enquadrem em uma ou mais das situações a seguir:
+
+
+​ 1.6.4.1. Servidores ou dirigentes de órgão ou entidade contratante ou responsável pela
+licitação;
+
+
+​ 1.6.4.2. Pessoas Físicas, tendo em vista o porte do projeto e a necessidade de
+disponibilidade operacional de equipe técnica e ativos tecnológicos envolvendo softwares e
+equipamentos para acompanhamento do objeto a ser contratado.
+
+
+**2. JUSTIFICATIVA E FUNDAMENTO DA CONTRATAÇÃO**
+
+2.1. A evolução tecnológica tem transformado significativamente o cenário educacional global,
+exigindo das redes públicas de ensino a adoção de ferramentas digitais que potencializam o
+processo de ensino-aprendizagem.
+
+
+A inteligência artificial aplicada à educação representa uma oportunidade única para o
+município de Aracaju, permitindo promover avanços nos processos de aprendizagem, personalizar
+trajetórias de aprendizagem, identificar fragilidades pedagógicas de forma precoce, desenvolver
+competências pedagógicas de professores para o uso de tecnologias, e oferecer à gestão
+educacional informações robustas e assertivas para tomada de decisões.
+
+
+=== D01 PAGE 4 ===
+Nesse mesmo contexto, torna-se evidente a dificuldade que muitas escolas enfrentam para
+manter uma comunicação efetiva e constante com as famílias, especialmente no que diz respeito
+ao acompanhamento da vida escolar dos estudantes. Em diversos contextos, observa-se que pais e
+responsáveis têm pouco acesso às informações sobre o desempenho, atividades e necessidades
+dos filhos, o que enfraquece a parceria família-escola. Com esse viés, mostra-se necessária uma
+solução que amplie o alcance das informações, aproxime as famílias da realidade escolar, fortaleça
+a corresponsabilidade no processo educacional e promova maior engajamento da comunidade
+com a aprendizagem dos estudantes.
+
+
+No cenário atual, é preciso considerar o desafio da formação docente. Muitos professores
+ainda apresentam baixa fluência no uso de tecnologias digitais, tanto de caráter geral quanto
+especificamente educacional, o que limita o potencial de inovação pedagógica e a integração
+efetiva das ferramentas tecnológicas à prática em sala de aula. Essa realidade evidencia a
+necessidade de investimentos consistentes em formação inicial e continuada, bem como de
+acompanhamento sistemático, para que os docentes desenvolvam competências digitais e
+pedagógicas que os capacitem a responder às demandas educacionais contemporâneas.
+
+
+O município de Aracaju, comprometido com a excelência educacional, reconhece a
+necessidade de acompanhar as mudanças tecnológicas que vêm acontecendo mundialmente nos
+seus processos educacionais através da implementação de recursos de tecnologia, por meio de um
+projeto educacional que atenda tanto às demandas dos estudantes quanto dos profissionais da
+educação.
+
+Quanto a necessidade de haver meios de suporte, acessibilidade e integração com serviços
+de mensageria instantânea de amplo uso por parte da comunidade escolar (diretores,
+coordenadores, professores, estudantes, servidores administrativos, pais e responsáveis) a
+identificação da plataforma Whatsapp torna-se fundamental para viabilizar o uso concreto de uma
+aplicação de fato utilizada pela população. O que vale ressaltar que a Semed já se encontra em
+meio de diversos processos, como a matrícula online e implantação do portal da educação, que a
+efetividade do suporte e apoio só se concretizou mediante ao uso da referida plataforma.
+
+**Da eficiência do acompanhamento periódico in loco**
+
+
+Complemento eficiente do processo de formação continuada do corpo docente: diante da
+constante aplicação de formações continuadas que contemplam pautas de inovação e tecnologia a
+rede municipal de ensino de Aracaju percebe que há a necessidade de um considerável esforço de
+aplicações das oficinas e retornos de reciclagem para viabilizar a execução real dos métodos de
+ensinados, o que leva a necessidade da contratação do presente objeto a fim de acelerar o
+processo de tornar rotina o uso de tecnologias em sala de aula.
+
+**Da maturidade tecnológica do corpo docente:**
+
+
+=== D01 PAGE 5 ===
+Através de formulários de pesquisa aplicado aos professores através da parceria com a UNIT
+desde 2022 é possível perceber um grande número de professores ainda com baixo nível de
+aptidão tecnológica e que não conseguem avançar para os outros níveis superiores o que torna
+fundamental a presença de articuladores tecnológicos um processo efetivo que tornará possível
+em um curto período de tempo as aulas mais modernas independentes do nível tecnológico do
+docente.
+
+**Situação Educacional de Aracaju**
+
+
+Desafios no rendimento acadêmico: a rede municipal de Aracaju alcançou, em 2023, IDEB de
+5,2 nos anos iniciais do ensino fundamental e de 4,3 nos anos finais, indicadores que, apesar de
+representarem evolução em relação a ciclos anteriores, ainda se mantêm abaixo das metas
+nacionais. Dados do Ministério da Educação apontam que, em Sergipe, menos da metade dos
+municípios atingiram as metas projetadas para 2023, reforçando a urgente necessidade de
+ferramentas tecnológicas que permitam a identificação precoce de dificuldades de aprendizagem e
+a implementação de estratégias pedagógicas mais eficazes e individualizadas.
+
+
+Outro indicador preocupante é o de defasagem idade-série. Dados do IBGE (PNAD Contínua
+2022) mostram que cerca de 21% dos alunos sergipanos de 13 a 16 anos ainda frequentam séries
+iniciais do Ensino Fundamental, reforçando a persistência de distorções que comprometem a
+permanência dos estudantes e elevam os riscos de evasão escolar.
+
+**Desafios Estruturais**
+**Heterogeneidade de Aprendizagem**
+
+
+Turmas com 25 a 35 alunos apresentam grande diversidade de ritmos e níveis de domínio em
+leitura, escrita e raciocínio matemático. Essa heterogeneidade é confirmada pelo SAEB (2023), que
+revelou que cerca de 44,9% dos estudantes dos anos iniciais não alcançaram proficiência adequada
+em Língua Portuguesa e 56,5% em Matemática, enquanto nos anos finais esse percentual foi ainda
+mais elevado, com 64,1% em Língua Portuguesa e 83,5% em Matemática. A ausência de
+tecnologias adaptativas e sistemas de diagnóstico contínuo mantém a realidade de um “ensino
+único para todos”, o que contribui para a ampliação das desigualdades educacionais.
+
+
+Esse cenário de heterogeneidade impõe um grande desafio aos professores, que
+frequentemente precisam lidar com múltiplos níveis de aprendizagem dentro de uma mesma sala.
+Na prática, isso significaria elaborar atividades diferenciadas, acompanhar continuamente o
+progresso de cada estudante, identificar lacunas individuais e propor adaptações multiníveis, o que
+exige um esforço burocrático e pedagógico quase inviável de ser realizado manualmente. A
+sobrecarga de tarefas faz com que, muitas vezes, o professor não consiga atender a todos os
+alunos de forma equitativa, perpetuando desigualdades e comprometendo a qualidade do ensino.
+
+
+=== D01 PAGE 6 ===
+**Impacto da Defasagem Escolar em Longo Prazo**
+
+
+Estudos do Banco Mundial (2022) estimam que crianças brasileiras perderam, em média, um
+ano e meio de aprendizado efetivo durante a pandemia de COVID-19, principalmente em leitura e
+matemática. No caso de Sergipe, essa perda foi ainda mais acentuada, dado o baixo acesso a
+recursos digitais durante o ensino remoto emergencial. A ausência de recuperação rápida desse
+déficit tende a reduzir a probabilidade de conclusão do Ensino Médio e impactar as chances de
+inserção no mercado de trabalho, reforçando um ciclo intergeracional de exclusão social.
+
+
+A defasagem escolar prolongada gera efeitos cumulativos que comprometem o
+desenvolvimento cognitivo, sócio emocional e acadêmico dos estudantes ao longo de toda a
+trajetória escolar. Crianças que apresentam atrasos persistentes em leitura, escrita e raciocínio
+lógico tendem a desenvolver baixa autoestima acadêmica, maior desinteresse pelos estudos e
+dificuldades em acompanhar conteúdos mais complexos nas etapas seguintes.
+
+
+Esse distanciamento progressivo entre o nível de ensino frequentado e as competências
+efetivamente dominadas resulta em maior evasão escolar, repetência recorrente e redução das
+expectativas de sucesso educacional, criando um ciclo de frustrações que se estende por toda a
+vida estudantil. Além disso, estudos da UNESCO (2022) e do Banco Mundial (2023) apontam que
+quanto mais tempo a defasagem persiste, menores são as chances de o aluno alcançar o nível de
+proficiência esperado, mesmo após intervenções posteriores, o que reforça as desigualdades já
+existentes entre grupos sociais.
+
+
+Em uma perspectiva mais ampla, os impactos da defasagem escolar extrapolam o campo
+educacional e atingem diretamente o desenvolvimento econômico e social das regiões. Jovens que
+concluem a educação básica com lacunas significativas de aprendizagem enfrentam maiores
+barreiras de acesso ao ensino superior e são reduzidas oportunidades de inserção qualificada no
+mercado de trabalho, o que perpetua o ciclo de pobreza e exclusão.
+
+
+A médio e longo prazo, esse quadro se traduz em menor produtividade econômica, aumento
+da vulnerabilidade social e ampliação das desigualdades regionais, especialmente em estados com
+baixo índice de escolarização. Além disso, a defasagem no aprendizado compromete a capacidade
+crítica e participativa dos futuros cidadãos, fragilizando o capital humano necessário para sustentar
+processos de inovação, cidadania ativa e desenvolvimento sustentável.
+
+**Acompanhamento familiar limitado:**
+
+
+O engajamento das famílias no processo educacional dos filhos tem se mostrado
+significativamente prejudicado pela ausência de canais de comunicação digitais eficientes e
+acessíveis. Atualmente, a comunicação entre escola e família ocorre predominantemente através
+de bilhetes impressos, reuniões presenciais esporádicas e contatos telefônicos pontuais, métodos
+
+
+=== D01 PAGE 7 ===
+que frequentemente resultam em informações desencontradas, atrasos na transmissão de dados
+importantes e baixa taxa de participação familiar.
+
+Pesquisas recentes reforçam que o fortalecimento da comunicação entre escola e família é
+determinante para a melhoria dos processos de aprendizagem. Um exemplo é a meta-análise
+conduzida por Wang e Wei (2024), publicada na Frontiers in Psychology, que analisou 25 estudos
+empíricos realizados entre 2015 e 2024 e concluiu que o envolvimento parental exerce influência
+positiva e significativa no desempenho dos estudantes. Criar um ecossistema digital facilita esse
+engajamento familiar, permitindo que informações pedagógicas circulem de maneira ágil e
+acessível, ampliando a corresponsabilidade da família e potencializando os resultados
+educacionais.
+
+
+A era digital ampliou significativamente as expectativas familiares por transparência e
+acompanhamento em tempo real, similar ao que já experimentam em outros serviços (bancos,
+e-commerce, redes sociais), criando uma lacuna entre as demandas contemporâneas de
+comunicação e os métodos tradicionalmente utilizados pelas instituições educacionais. Essa
+desconexão é particularmente problemática considerando que estudos comprovam que o
+envolvimento familiar ativo pode elevar o rendimento acadêmico, demonstrando que a
+modernização dos canais de comunicação escola-família representa uma estratégia fundamental
+para melhoria dos indicadores educacionais e fortalecimento da parceria educativa entre
+instituição e comunidade.
+
+
+Ao usar uma plataforma de gestão de atendimento multicanal, simplifica o acesso às
+tecnologias educacionais, permitindo que mesmo famílias com baixa familiaridade com sistemas
+digitais consigam interagir de maneira natural com a escola. Essa aproximação garante maior
+transparência, reduz lacunas de informação e estimula um ambiente de confiança e participação,
+alinhado aos princípios de inclusão, equidade e democratização da educação.
+
+**Docentes e Competências Digitais**
+
+
+No Brasil, apenas 45% dos professores da rede pública participaram de programas de
+formação continuada em 2022 (MEC/INEP). Em Aracaju, o índice é ainda mais baixo, refletindo em
+práticas pedagógicas que necessitam a inserção de ações inovadoras com apoio das tecnologias já
+disponíveis nas escolas. Programas de letramento digital docente, portanto, tornam-se
+fundamentais tanto para elevar a confiança no uso das ferramentas tecnológicas quanto para
+fomentar metodologias de ensino híbrido, aprendizagem adaptativa, além de práticas de inovação
+pedagógica.
+
+
+Segundo a TIC Educação 2022 (CETIC.br/NIC.br), apenas 34% dos professores da rede pública
+no Brasil declararam ter realizado formações específicas em uso pedagógico de tecnologias
+digitais, refletindo no quadro municipal. Em Aracaju, observa-se que o corpo docente, em grande
+parte, ainda depende de recursos tradicionais, com baixa utilização de recursos como ambientes
+
+
+=== D01 PAGE 8 ===
+virtuais de aprendizagem (AVA), realidade aumentada ou gamificação. Essa lacuna compromete
+tanto a inovação pedagógica quanto o engajamento do aluno da chamada "geração digital".
+
+Apesar dos avanços em infraestrutura tecnológica, a rede municipal de Aracaju que já conta
+com computadores, telas interativas e outros recursos digitais disponíveis nas escolas, o uso
+pedagógico desses instrumentos ainda é limitado. Isso ocorre porque as formações oferecidas aos
+professores nem sempre são eficazes ou contextualizadas, dificultando a compreensão sobre como
+integrar as tecnologias às práticas de ensino de forma significativa.
+
+
+Embora plataformas e sistemas educacionais já estejam sendo implementados na rede, sua
+utilização permanece baixa, refletindo a carência de competências digitais e o distanciamento
+entre o potencial tecnológico e a realidade da sala de aula. É fundamental que as formações sejam
+contínuas, práticas e direcionadas às necessidades reais do cotidiano escolar, possibilitando que os
+educadores desenvolvam fluência tecnológica e consigam utilizar as ferramentas digitais de
+maneira intencional e transformadora nos processos de ensino e aprendizagem.
+
+**Gestão Educacional Baseada em Evidências**
+
+
+Atualmente, as informações sobre rendimento acadêmico permanecem fragmentadas em
+sistemas desconectados ou restritas a registros físicos, o que dificulta a tomada de decisões. De
+acordo com o CIEB (2023), a ausência de ferramentas de Business Intelligence na educação faz com
+que gestores dediquem até 60% de seu tempo a tarefas administrativas, reduzindo a atenção ao
+acompanhamento pedagógico. Já pesquisas da Fundação Carlos Chagas (2020) evidenciam que a
+adoção de dashboards pode diminuir em até 40% o tempo de resposta a problemas pedagógicos,
+possibilitando intervenções mais ágeis e preventivas.
+
+
+Uma gestão educacional apoiada em sistemas unificados de análise de dados permite que
+gestores e professores tenham acesso imediato a indicadores de desempenho, evolução das
+aprendizagens e necessidades de intervenção, possibilitando decisões mais estratégicas,
+intervenções rápidas e políticas pedagógicas alinhadas às evidências.
+
+
+Em contrapartida, quando os dados permanecem dispersos, o processo de análise torna-se
+lento, burocrático e sujeito a falhas, o que compromete a visão global do desempenho escolar.
+Enquanto a primeira abordagem favorece a construção de uma cultura de monitoramento
+contínuo e de melhoria da qualidade educacional, a segunda tende a perpetuar atrasos,
+desperdício de recursos e respostas reativas, em vez de preventivas.
+
+**Marcos Legais e Estratégicos**
+
+**Plano Nacional de Educação – PNE (LEI 13.005/2014):**
+
+
+=== D01 PAGE 9 ===
+O Plano Nacional de Educação (Lei nº 13.005/2014) reconhece explicitamente a importância
+da tecnologia como ferramenta essencial para o avanço da qualidade da educação brasileira. A
+Meta 5 estabelece o compromisso de alfabetizar todas as crianças até o final do 3º ano do ensino
+fundamental, e as estratégias 5.3 e 5.4 determinam a seleção, certificação e desenvolvimento de
+tecnologias educacionais e práticas pedagógicas inovadoras que assegurem a alfabetização e
+aprimorem o fluxo escolar. Diante dos dados de 2021, que apontam que apenas 55% das crianças
+atingiram níveis adequados de alfabetização, torna-se evidente a necessidade de soluções digitais
+que apoiem o trabalho docente e potencializem a aprendizagem. Nesse contexto, o uso de
+plataformas inteligentes baseadas em inteligência artificial se alinha diretamente às diretrizes do
+PNE, permitindo diagnósticos precisos, acompanhamento individualizado e personalização do
+ensino.
+
+
+Além disso, a Meta 7 do PNE reforça a obrigatoriedade de utilizar tecnologias para aprimorar
+
+- fluxo escolar e a aprendizagem, conforme estabelecido nas estratégias 7.12 e 8.1, que tratam do
+desenvolvimento de sistemas digitais para acompanhamento pedagógico individualizado e
+correção de trajetórias educacionais. Esses dispositivos legais consolidam a tecnologia como um
+eixo estruturante da política educacional, não apenas como ferramenta de apoio, mas como
+instrumento estratégico de gestão e transformação pedagógica. Assim, a implementação de uma
+plataforma digital de inteligência artificial está integralmente respaldada pelo PNE, representando
+uma resposta concreta às metas nacionais de melhoria da qualidade da educação, modernização
+das práticas pedagógicas e promoção da equidade educacional por meio da inovação tecnológica.
+
+**Base Nacional Comum Curricular (BNCC)**
+
+
+A Base Nacional Comum Curricular (BNCC) consolida o uso de tecnologias digitais como um
+eixo central da educação básica brasileira, tornando sua integração uma exigência curricular
+obrigatória. Entre as dez competências gerais, as Competências 4 e 5 tratam diretamente do
+domínio tecnológico, determinando que os estudantes devem utilizar diferentes linguagens,
+incluindo a digital, para se expressar, comunicar e produzir conhecimento, além de compreender,
+utilizar e criar tecnologias digitais de forma crítica, significativa e ética. Essa orientação legal
+reconhece que o aluno contemporâneo é um “nativo digital” e que a escola deve adaptar-se a essa
+realidade, promovendo ambientes de aprendizagem mediados por tecnologia. Nesse contexto, o
+uso de plataformas digitais baseadas em inteligência artificial não apenas cumpre as diretrizes da
+BNCC, mas potencializa a personalização do ensino, o protagonismo estudantil e o
+desenvolvimento de competências digitais essenciais para a formação integral do aluno.
+
+
+De forma transversal, todas as áreas do conhecimento previstas na BNCC, Linguagens,
+Matemática, Ciências da Natureza e Ciências Humanas, incluem habilidades que envolvem o uso
+pedagógico de tecnologias, desde a produção de conteúdos multimídia até a aplicação de
+ferramentas digitais em pesquisas e análises de dados. Assim, a implantação de uma plataforma de
+IA educacional se alinha diretamente às exigências legais e pedagógicas da BNCC, ao possibilitar
+
+
+=== D01 PAGE 10 ===
+práticas inovadoras, análise em tempo real do progresso dos estudantes e estratégias adaptativas
+de ensino. Essa integração tecnológica assegura que o processo educacional acompanhe as
+transformações digitais da sociedade, fortaleça a aprendizagem significativa e garanta que as redes
+de ensino atendam plenamente às competências e habilidades definidas no currículo nacional
+
+**Conexão com Agenda 2030 e ODS**
+
+
+A Agenda 2030 da ONU e os Objetivos de Desenvolvimento Sustentável (ODS) estabelecem
+metas globais que orientam políticas públicas voltadas à equidade, à inclusão e à inovação. Entre
+elas, o ODS 4, Educação de Qualidade, destaca a importância de garantir acesso equitativo à
+educação inclusiva e de qualidade, promovendo oportunidades de aprendizagem ao longo da vida
+para todos. Segundo relatório da UNESCO (2023), para alcançar essa meta até 2030, os países da
+América Latina e do Caribe precisam triplicar o ritmo de inclusão digital nas escolas, evidenciando
+a urgência de investimentos em infraestrutura tecnológica e transformação digital da educação
+básica. Nesse contexto, a modernização da rede escolar insere-se em um movimento global de
+fortalecimento das competências digitais e de redução das desigualdades educacionais,
+transformando-se em uma ação estratégica alinhada aos compromissos internacionais assumidos
+pelo Brasil.
+
+
+A implantação de uma plataforma digital baseada em inteligência artificial e a expansão da
+conectividade escolar não são apenas avanços técnicos, mas instrumentos fundamentais para o
+cumprimento do ODS 4. A criação de ambientes digitais integrados, com infraestrutura adequada,
+formação docente contínua e gestão orientada por dados, possibilita o uso efetivo de tecnologias
+como ferramentas de inovação pedagógica, personalização do ensino e inclusão educacional.
+Assim, a transformação tecnológica das escolas contribui diretamente para os objetivos da Agenda
+2030, fortalecendo uma educação pública mais equitativa, participativa e alinhada às demandas do
+século XXI, em que o acesso à tecnologia e à inteligência artificial é condição essencial para
+garantir justiça social e desenvolvimento sustentável.ulo nacional
+
+**Dos investimentos já aplicados na educação de Aracaju**
+
+
+Desde 2017 a SEMED vem trabalhando no processo de implantação de diversas tecnologias
+diante da rotina das escolas mas que traz uma forte barreira de entrada devido a baixa aptidão
+tecnológica do corpo docente que mesmo através do forte processo de formações intensivas não
+trazem resultados de ampliação e otimização na capacidade de uso de tecnologias dentro da sala
+de aula. Segue alguns dos projetos que se encontram em defasagem devido ao referido
+fenômeno:
+
+
+Os displays interativos já disponíveis em todas unidades escolares que repercutiu
+positivamente em toda a rede mas que passa por um processo de desaceleração de otimização do
+
+
+=== D01 PAGE 11 ===
+seu uso, desta forma há muito potencial em desuso das referidas telas que por muitas vezes são
+usados apenas como um quadro normal no cotidiano das unidades escolares.
+
+
+Relatórios de análise preditiva com IA com mais de 90% de assertividade disponível para
+administração das escolas e corpo docente que não faz parte da rotina das escolas devido a
+defasagem na capacidade de análise de dados.
+
+
+Notebooks educacionais apto a estar disponível em todas as escolas que não vem tendo uma forte
+aderência devido a forte dependência dos professores em relação a disponibilidade de pessoal
+apto a prestar suporte no uso dos equipamentos, processo este que já vem sendo analisado após
+diversas tentativas de implantação do referido ativo no dia a dia das escolas.
+
+**2.2. JUSTIFICATIVA DA CONTRATAÇÃO POR LOTE**
+
+A contratação por lotes nesta licitação tem como objetivo demonstrar que a divisão do
+objeto da licitação atende melhor às necessidades da Administração Pública, seja pela
+especialização de cada grupo, pela possibilidade de obter melhores condições de preço ou pela
+otimização de processos. Dessa forma, a justificativa se dá pelo fato:
+
+​ 2.2.1. Da circunstância de que os itens podem ser arrematados por licitantes diferentes
+reforça a necessidade de que os lotes sejam ordenados por especificidade de serviço, para que se
+estabeleça um padrão a facilitar a operacionalização das demandas da Administração Pública.
+
+​ 2.2.2. Por fim, agrupar os itens é importante tendo em vista a economia de escala, a
+eficiência na fiscalização do contrato e evita transtornos que porventura possam surgir com a
+existência de diversas empresas para a execução dos serviços.
+
+**3. MODELO DE ELABORAÇÃO DA PROPOSTA DE PREÇOS**
+
+3.1. A quantidade mínima a ser cotada de unidade de medida, na forma do inciso II do art. 82 da
+Lei 14.133/2021, é a conforme a sexta coluna da tabela abaixo.
+
+
+=== D01 PAGE 12 ===
+|LOTE – (LOTE ÚNICO)<br>Solução integrada de plataforma de IA Educacional, com gestão de atendimento e formações/acompanhamento direcionado.|Col2|Col3|Col4|Col5|Col6|Col7|Col8|
+|---|---|---|---|---|---|---|---|
+|**ITEM**|**ESPECIFICAÇÃO**|**Identificação**<br>**Catálogo de**<br>**Padronização**|**UNIDADE**<br>**DE MEDIDA**|**QUANT.**|**QUANT.**<br>**MÍNIMA**<br>**SER**<br>**PEDIDA**|**VALOR**<br>**UNITÁRIO**|**VALOR TOTAL**|
+|1|Acompanhamento<br>e <br>monitoramento<br>por<br>estudante com licenças<br>da plataforma de IA<br>Educacional<br>com<br>sistema de gestão de<br>atendimentos incluído|118144|UND|20.000|200|**R$ 555,95**|**R$ 11.119.000,00**|
+|2|Serviços<br>de<br>implementação<br>de<br>funcionalidades<br>não<br>vigentes no termo sob<br>demanda.|104077|PF|10.000|500|**R$ 120,63**|**R$ 1.206.300,00**|
+|3|Formações<br>e <br>Acompanhamento<br>direcionado|118145|UND|1.500|100|**R$ 6.651,34**|**R$ 9.977.010,00** <br> TA|
+|**TOTAL DO LOTE – (LOTE ÚNICO) – R$**|**TOTAL DO LOTE – (LOTE ÚNICO) – R$**|**TOTAL DO LOTE – (LOTE ÚNICO) – R$**|**TOTAL DO LOTE – (LOTE ÚNICO) – R$**|**TOTAL DO LOTE – (LOTE ÚNICO) – R$**|**TOTAL DO LOTE – (LOTE ÚNICO) – R$**|**TOTAL DO LOTE – (LOTE ÚNICO) – R$**|**R$ 22.302.310,00** <br>M COS|
+
+
+
+**ESPECIFICAÇÃO DO OBJETO**
+
+
+**Requisitos Funcionais da Plataforma de IA**
+
+
+**Módulo de Infraestrutura e Integração da Plataforma de Inteligência Artificial Educacional**
+
+
+**RF01: Hospedagem da plataforma Educacional**
+
+
+Serviço de hospedagem da plataforma educacional em ambiente de nuvem, incluindo recursos de
+processamento e armazenamento necessários para garantir disponibilidade, escalabilidade e
+segurança ao longo do projeto.
+
+**RF02: Manutenção da plataforma educacional**
+
+
+=== D01 PAGE 13 ===
+Manutenção corretiva e evolutiva da plataforma educacional, contemplando atualização de
+versões, correção de falhas, monitoramento de desempenho e suporte técnico.
+
+**RF03: Integração com o Sistema de Gestão Educacional do município para login dos professores e**
+**alunos.**
+
+Integração com o banco de dados da rede municipal de ensino, para facilitar o acesso dos
+professores e alunos, cadastrar os usuários para não haver necessidade de um cadastro manual
+dos usuários, e comunicação dos dados. Criptografia de dados em trânsito e em repouso, em
+conformidade com LGPD.
+
+**RF04: Serviços de implementação de funcionalidades não vigentes no termo sob demanda**
+
+Funcionalidades adicionais não previstas no LOTE, assim como necessidades de customização das
+funcionalidades definidas, poderão ser solicitadas pela CONTRATANTE para desenvolvimento e
+implantação pela CONTRATADA, seguindo a **métrica de Pontos de Função e Manual de Contagem,**
+**contemplada no Anexo – II, deste TERMO DE REFERÊNCIA;**
+
+Tais funcionalidades serão demandadas pela CONTRATANTE por meio de Ordens de Serviço,
+cabendo à CONTRATADA estimar o número de Pontos de Função (PF) e o prazo de
+desenvolvimento, submetendo em seguida a aprovação da CONTRATANTE;
+
+**RF05: Tokens por Aluno**
+
+É de responsabilidade da CONTRATADA todos os custos relacionados ao uso da inteligência
+artificial em formato de tokens por aluno, estimando o volume de requisições por aluno durante o
+período do projeto para garantir acesso contínuo às funcionalidades da plataforma.
+
+**RF06: Registro de Interações e Armazenamento de Dados da Plataforma Educacional**
+
+É de responsabilidade da CONTRATADA armazenar integral e permanentemente todas as
+conversas, perguntas, respostas e interações, com timestamps, identificação do usuário e contexto
+educacional, permitindo análises posteriores e cumprimento de requisitos de transparência.
+
+**RF07: Manutenção de Logs e Auditoria**
+
+Registro de ações do sistema e do usuário (configurações, ajustes manuais). Retenção de logs por
+período configurável (mínimo 12 meses).
+
+**RF08: Conformidade e Privacidade**
+
+
+=== D01 PAGE 14 ===
+Garantia de conformidade com LGPD: consentimento de uso, anonimização de dados sensíveis e
+políticas de retenção.
+
+**Módulo de Ferramentas pedagógicas da plataforma com Inteligência Artificial Educacional**
+
+**RF09: Ferramenta de Gerador de Planos de Aula**
+
+Ferramenta para gerar planos de Aula com Inteligência Artificial, totalmente alinhado à BNCC e
+adaptado ao contexto escolar de professores e alunos. Ferramenta para elaborar planos
+completos, incluindo tema da aula, objetivos de aprendizagem, habilidades da BNCC, conteúdos,
+metodologia, etapas de desenvolvimento, propostas de atividades, sugestões de adaptação para
+inclusão (quando solicitado) e materiais necessários. Todos os elementos do plano podem ser
+personalizados pelo professor, garantindo flexibilidade e adequação à realidade da sala de aula
+com apoio da IA.
+
+**RF10: Ferramenta de Gerador de Exercícios**
+
+Ferramenta para gerar exercícios pedagógicos personalizados com base no conteúdo, série e BNCC,
+permitindo ao professor editar em tempo real, alterar questões específicas, escolher entre
+questões objetivas e subjetivas e ajustar o nível de complexidade conforme o perfil dos alunos,
+mantendo o foco no conteúdo da aula.
+
+**RF11: Ferramenta de Ideias de Atividades**
+
+Ferramenta que ofereça ideias de atividades, personalizadas de acordo com o tema da aula, a faixa
+etária dos alunos e os objetivos de aprendizagem. Utilizando inteligência artificial, sugere
+dinâmicas, exercícios, projetos e desafios criativos, com opções adaptadas para inclusão e
+diferentes estilos de aprendizagem. O professor deve poder aplicar as propostas como estão,
+ajustá-las facilmente para a realidade da sua turma, ou sugerir que a IA ajude a adaptá-las.
+
+**RF12: Ferramenta de Criação de Provas**
+
+Ferramenta que permite ao professor criar avaliações personalizadas alinhadas à BNCC, com
+diferentes tipos de questões (objetivas, discursivas, habilidades específicas), ajustando nível de
+dificuldade, tempo de prova e critérios de correção, com opção de gerar gabarito e aplicar de
+forma impressa.
+
+**RF13: Ferramenta de Gerador de relatório**
+
+Ferramenta para gerar relatórios automáticos e personalizados usando IA com base no perfil do
+aluno, a partir do período de tempo selecionado pelo professor. Permite escolher os dados mais
+
+
+=== D01 PAGE 15 ===
+relevantes conforme o objetivo do relatório (seja para a família, equipe pedagógica ou gestão
+escolar).
+
+**RF14: Ferramenta de Corretor de provas e atividades via imagem**
+Ferramenta que permite ao professor corrigir provas e atividades escritas manualmente por meio
+do envio de imagens, utilizando IA para identificar respostas, comparar com o gabarito e gerar
+correção automática, com sugestões de nota e feedback, otimizando o tempo e garantindo
+agilidade no processo avaliativo.
+
+**RF15: Funcionalidade de Calendário de aulas**
+
+Ferramenta de calendário organizacional para o professor, onde as aulas são adicionadas, com
+visualização diária ou semanal, contendo todos os conteúdos gerados pela inteligência artificial
+para cada aula.
+
+**RF16: Funcionalidade de Planejamento**
+
+Funcionalidade de criação de planejamento macro de aulas gerados pela IA com periodicidade de
+tempo selecionável (semanal, mensal, semestral, anual). Permite ao professor criar e organizar
+planejamentos pedagógicos de longo prazo, alinhados à BNCC, oferecendo uma visão ampla e
+estratégica do percurso formativo. O planejamento deverá ser adicionado ao calendário
+automaticamente.
+
+**RF17:Ferramenta de Feedback para o Aluno (Visão do Aluno)**
+
+Ferramenta de feedback personalizado sobre desempenho e progresso do aluno, com sugestões
+de melhoria.
+
+**RF18: Corretor de redação via imagem (Visão do Professor)**
+
+Ferramenta que permita ao professor corrigir redações manuscritas a partir de imagens enviadas
+pelos alunos, com análise automática de critérios como coerência, coesão, ortografia, estrutura
+textual e argumentação, gerando sugestões de nota e feedback personalizado para cada produção,
+com possibilidade de edição de correção e nota pelo professor.
+
+**RF19: Corretor de redação via imagem (Visão do Aluno)**
+
+Ferramenta que permite ao aluno enviar a imagem da sua redação manuscrita e receber um
+feedback detalhado com orientações de melhoria, sugestões de reescrita e comentários sobre
+pontos fortes e fracos do texto, promovendo o desenvolvimento da escrita de forma
+personalizada.
+
+
+=== D01 PAGE 16 ===
+**RF20: Ferramenta para “Deixar Conteúdo Interessante”**
+
+
+Ferramenta de personalização do ensino ao transformar o tema da aula em experiências ligadas
+aos interesses e ao contexto de vida do aluno. Utilizando inteligência artificial alinhada à BNCC,
+cria exemplos, atividades e situações práticas que tornam o conteúdo mais próximo, relevante e
+motivador, sem perder o foco pedagógico. O professor mantém total controle para ajustar, adaptar
+e enriquecer as propostas, garantindo aulas significativas e engajadoras.
+
+**RF21: Ferramenta “BNCC na Prática”**
+
+Ferramenta que simplifica o acesso e a aplicação da Base Nacional Comum Curricular. Com o apoio
+da inteligência artificial. Tem como objetivo ajudar o professor a identificar rapidamente as
+habilidades e competências relacionadas ao conteúdo da aula, sugerindo conexões, objetivos de
+aprendizagem e estratégias de ensino alinhadas ao currículo oficial. Tudo de forma clara, prática e
+adaptada ao contexto escolar, economizando tempo e garantindo conformidade pedagógica.
+
+**RF22: Ferramenta “Atividades de Ortografia e Alfabeto”**
+
+Ferramenta que oferece atividades lúdicas e interativas para trabalhar o alfabeto, as letras e a
+ortografia de forma divertida e significativa. Com exercícios e desafios adaptados à faixa etária,
+estimula a leitura, a escrita e o reconhecimento das letras, tornando o aprendizado mais dinâmico
+e envolvente para os alunos.
+
+**RF23: Ferramenta “Gerador de Apresentação de Slides”**
+
+Ferramenta que cria automaticamente apresentações de slides com base no conteúdo da aula,
+tema ou plano de ensino, organizando as informações de forma didática e visual, com sugestões de
+estrutura, imagens e tópicos-chave. As apresentações são totalmente editáveis pelo professor,
+permitindo personalização conforme a necessidade pedagógica.
+
+**RF24: Ferramenta “Nivelador de Textos”**
+
+Ferramenta que ajusta automaticamente a complexidade de textos conforme o nível de leitura e
+compreensão dos alunos, mantendo o conteúdo e o tema original, permitindo ao professor
+adaptar materiais para diferentes perfis de aprendizagem e promover inclusão e equidade no
+acesso à informação.
+
+**RF25: Ferramenta “Imagem para Colorir”**
+
+
+=== D01 PAGE 17 ===
+Ferramenta que gera imagens personalizadas para colorir, adaptadas ao tema da aula ou aos
+interesses dos alunos. Utilizando inteligência artificial, cria ilustrações exclusivas que podem ser
+impressas ou utilizadas em atividades digitais.
+
+**RF26: Ferramenta de “Desenho Simétrico”**
+
+Ferramenta que permite criar e trabalhar desenhos simétricos de forma interativa, estimulando a
+percepção visual, a coordenação motora e o raciocínio geométrico. Ideal para atividades de artes,
+matemática e educação infantil, possibilita explorar conceitos de espelhamento, proporção e
+equilíbrio de maneira lúdica e pedagógica.
+
+**RF27: Ferramenta para “Ideias de Aulas Inclusivas”**
+
+Ferramenta que cria sugestões de aulas acessíveis a partir de cenários personalizados, para
+atender às diferentes necessidades dos alunos, garantindo participação plena e aprendizagem
+significativa. Utilizando inteligência artificial e princípios de desenho universal para a aprendizagem
+(DUA), propõe recursos, estratégias e atividades alinhadas à BNCC, facilitando a personalização do
+ensino para promover equidade e inclusão.
+
+**RF28: Ferramenta de “Gerador de Diário de Classe”**
+
+Ferramenta que gera automaticamente o diário de classe com uso de IA, a partir do plano de aula
+e das descrições inseridas pelo professor, organizado por data, podendo ser supervisionado e
+editado pelo docente, facilitando o registro pedagógico e garantindo conformidade com as
+exigências da gestão escolar.
+
+**RF29: Ferramenta de “Gerador de Palavras Cruzadas”**
+
+Ferramenta que gera palavras cruzadas personalizadas de acordo com o tema da aula, faixa etária
+e nível de dificuldade definidos pelo professor. Utilizando inteligência artificial, gera atividades
+lúdicas que estimulam o vocabulário, a ortografia, o raciocínio lógico e a fixação de conteúdos de
+forma interativa e divertida. Pode ser usada tanto para introduzir novos conceitos quanto para
+revisar o que foi aprendido.
+
+**RF30: Ferramenta de “Gerador de Caça-Palavras”**
+
+Ferramenta que gera atividades de caça-palavras personalizadas a partir do tema e dos objetivos
+da aula. Com inteligência artificial, é possível definir o vocabulário, o nível de dificuldade e a
+formatação da atividade, tornando o recurso útil para ampliar vocabulário, reforçar ortografia e
+estimular a atenção e o raciocínio visual dos alunos. Ideal para uso em sala de aula ou como
+atividade complementar.
+
+
+=== D01 PAGE 18 ===
+**RF31: Funcionalidade de Criação, aplicação e correção automática de redações dentro da**
+**plataforma (Visão professor)**
+
+
+Funcionalidade que permite ao professor criar, aplicar (enviar para a turma) e corrigir redações
+online dentro da plataforma, com análise automática de critérios como coerência, coesão,
+ortografia, estrutura textual e argumentação, gerando sugestões de nota e feedback personalizado
+para cada produção, com possibilidade de edição de correção e nota pelo professor.
+
+**RF32: Ferramenta de Criação de Livros de Histórias**
+
+Ferramenta que permite criar livros digitais e histórias personalizadas, totalmente
+contextualizadas, com possibilidade de escolher cenário, enredo, personagens e outros elementos.
+A ferramenta pode ser adaptada ao tema da aula, à faixa etária e aos interesses dos alunos.
+Utilizando inteligência artificial, gera narrativas ilustradas que podem ser utilizadas em leitura
+compartilhada, atividades de interpretação de texto ou projetos de escrita criativa. As histórias
+podem ser salvas e compartilhadas, tornando o aprendizado mais envolvente, dinâmico e
+interativo.
+
+**RF33: Ferramenta de Caligrafia**
+
+Ferramenta que gera modelos personalizados de caligrafia para impressão, adaptados à faixa
+etária, ao nível de escrita e ao objetivo da atividade. Utilizando inteligência artificial, cria exercícios
+com letras, palavras, frases ou textos, em formatos como pontilhado, cursivo ou letra de forma.
+Pode ser utilizada para alfabetização, reforço escolar ou aprimoramento da escrita, estimulando
+coordenação motora, legibilidade e ritmo na produção textual.
+
+**RF34: Funcionalidade de criação e correção de redações dentro da plataforma (Visão Aluno)**
+
+Funcionalidade que permite ao aluno escrever sua redação online (dentro da plataforma) e através
+de Inteligência Artificial receber um feedback detalhado com orientações de melhoria, sugestões
+de reescrita e comentários sobre pontos fortes e fracos do texto, promovendo o desenvolvimento
+da escrita de forma personalizada.
+
+**RF35: Ferramenta “Experimento Científico”**
+
+Ferramenta que cria propostas de experimentos científicos adaptadas ao tema da aula, à faixa
+etária e aos recursos disponíveis. Utilizando inteligência artificial, sugere roteiros passo a passo,
+lista de materiais, hipóteses, métodos, formas de registro e análise dos resultados, sempre
+alinhados à BNCC e ao nível de complexidade adequado para cada turma. Ideal para tornar as
+
+
+=== D01 PAGE 19 ===
+aulas mais investigativas, interativas e estimulantes, fortalecendo a curiosidade e o pensamento
+crítico dos alunos.
+
+**RF36: Funcionalidade de Criação, aplicação e correção de avaliações online**
+Funcionalidade que permite ao professor criar avaliações personalizadas alinhadas à BNCC, com
+diferentes tipos de questões (objetivas, discursivas, habilidades específicas), ajustando nível de
+dificuldade, tempo de prova e critérios de correção, com opção de gerar gabarito, aplicar
+digitalmente e mostrar a correção e nota do aluno ao final da prova.
+
+**RF37: Ferramenta de Criador de Músicas a partir do conteúdo (Paródia)**
+
+Ferramenta que permite criar músicas personalizadas para engajar os alunos no conteúdo da aula.
+Utilizando inteligência artificial, adapta letras conhecidas para incluir conceitos, termos e exemplos
+alinhados à BNCC e ao tema proposto pelo professor. Pode ser usada para introduzir um assunto,
+fixar informações ou encerrar a aula de forma divertida, estimulando a participação e a
+memorização dos alunos.
+
+**RF38: Ferramenta de Maquetes**
+
+Ferramenta que cria propostas de maquetes adaptadas ao tema da aula, à faixa etária e aos
+recursos disponíveis. Utilizando inteligência artificial, sugere passo a passo de construção, lista de
+materiais, orientações de montagem e possibilidades de integração com diferentes áreas do
+conhecimento. Ideal para projetos de ciências, geografia, história, artes e arquitetura, estimulando
+a criatividade, a coordenação motora e a compreensão espacial dos alunos.
+
+**RF39: Ferramenta de Charada**
+
+Ferramenta que cria charadas personalizadas de acordo com o tema da aula, a faixa etária e o nível
+de complexidade desejado. Utilizando inteligência artificial, gera perguntas instigantes que
+estimulam a curiosidade, o raciocínio lógico e a associação de ideias, podendo ser usadas para
+introduzir conteúdos, revisar conceitos ou promover momentos de descontração e engajamento
+na sala de aula.
+
+**RF40: Ferramenta “Ideias de Jogos Educacionais Interativos”**
+
+Ferramenta que sugere jogos educacionais interativos adaptados ao tema da aula, à faixa etária e
+aos objetivos pedagógicos. Utilizando inteligência artificial, cria experiências lúdicas que estimulam
+
+- raciocínio, a criatividade e a colaboração entre os alunos, reforçando conteúdos e habilidades de
+forma dinâmica e engajadora. Pode ser usada para introduzir, fixar ou revisar assuntos, tornando a
+aprendizagem mais significativa e divertida.
+
+
+=== D01 PAGE 20 ===
+**RF41: Ferramenta “Análise de Vídeo”**
+
+Ferramenta que permite analisar vídeos de forma detalhada, identificando conceitos-chave,
+tópicos relevantes e pontos de discussão. Utilizando inteligência artificial, gera resumos, questões
+para interpretação, sugestões de atividades e conexões com a BNCC. É ideal para transformar
+conteúdos audiovisuais em recursos pedagógicos, promovendo análise crítica, compreensão
+aprofundada e aprendizagem ativa.
+
+**Módulo de Ferramentas de Personalização e Inclusão Educacional da plataforma com**
+**Inteligência Artificial**
+**RF42: Funcionalidade de Personalização de Conteúdo por Perfil de Aluno (Lousa Digital)**
+
+Funcionalidade que permite ao professor adaptar o conteúdo exibido na lousa digital conforme o
+perfil de cada aluno ou grupo, considerando nível de aprendizagem, necessidades específicas e
+ritmo de estudo, garantindo uma abordagem mais inclusiva e personalizada.
+
+**RF43: Ferramenta de Construção do PEI do Aluno**
+
+Ferramenta que permite a criação automatizada de Planos Educacionais Individualizados
+adaptados às necessidades específicas de cada aluno, seguindo toda a metodologia definida pelo
+Ministério da Educação.
+
+**RF44** : **Ferramenta de Definição das Metas do PEI**
+
+Ferramenta que permite a criação da definição e monitoramento de objetivos pedagógicos
+personalizados com métricas claras baseados no PEI do aluno.
+
+**RF45: Ferramenta “Relatório do PEI”**
+
+Ferramenta que auxilia professores e equipes pedagógicas na elaboração do Relatório do PEI,
+organizando informações, reunindo dados sobre o desenvolvimento do aluno, metas traçadas,
+recursos utilizados e resultados alcançados, garantindo registros claros sobre o percurso
+educacional do aluno e favorecendo a comunicação entre escola, família e equipe de apoio.
+
+**RF46: Ferramenta de Cronograma de Estudos Individualizado para reforço escolar - Visão do**
+**Aluno**
+
+Ferramenta que disponibiliza um cronograma de estudos personalizado com foco nas dificuldades
+e necessidades do aluno, indicando atividades de reforço alinhadas à BNCC, organizadas por dia e
+tema, para auxiliar na organização, revisão e avanço da aprendizagem.
+
+
+=== D01 PAGE 21 ===
+**RF47: Funcionalidade que possui modelo de IA treinado em Comunicação Alternativa**
+
+Funcionalidade que possui um modelo próprio de IA treinado para reconhecer símbolos
+pictográficos, para construção de pranchas de comunicação alternativa.
+**RF48: Ferramenta de Atividades Adaptadas com CAA**
+
+Ferramenta que adapta atividades com recursos pictográficos de comunicação alternativa.
+
+**Módulo de Monitoramento, Métricas e Relatórios da plataforma Educacional Utilizando**
+**Inteligência Artificial:**
+
+**RF49: Tela de Perfil do Aluno**
+
+Tela que exibe dados cadastrais dos alunos, frequência, informações integradas ao sistema de
+gestão escolar, métricas de desempenho, interações com a IA, nível de aprendizagem, histórico de
+respostas e todas as métricas geradas pela plataforma relacionadas ao aluno, oferecendo uma
+visão completa para apoio pedagógico.
+
+**RF50: Tela de Boletim do Aluno**
+
+Tela que apresenta o boletim oficial do aluno com registro exclusivo de notas por componente
+curricular, integrado ao sistema de gestão escolar, facilitando o acompanhamento do rendimento
+escolar e contribuindo para geração das métricas do aluno.
+
+**RF51: Tela de métricas de engajamento e tempo de estudo**
+
+Tela que apresenta indicadores de engajamento dos alunos, incluindo tempo dedicado às
+atividades, frequência de uso da plataforma, participação nas interações com a IA e constância nos
+estudos, auxiliando no acompanhamento do envolvimento e da autonomia dos estudantes.
+
+**RF52: Dashboard do Professor (Turma)**
+
+Dashboard com interface interativa com indicadores da turma. Relatórios visuais das interações
+dos alunos, alertas de palavras proibidas, indicadores de engajamento, entre outras métricas por
+turma e por escola.
+
+**RF53: Relatório das métricas da Turma (Dashboard do Professor)**
+
+Criação e Exportação de relatórios possíveis do Dashboard do professor em PDF e DOCX.
+
+**RF54: Relatório de Comparativos e Benchmark**
+
+
+=== D01 PAGE 22 ===
+Criação e exportação de relatórios comparativos entre turmas, escolas ou períodos. Permitir
+exportação de dados em PDF e DOCX.
+
+
+**RF55: Relatório de progresso do Aluno**
+
+
+Criação e exportação de relatórios que consolidam dados de aprendizagem atualizados, mostrando
+atividades concluídas, áreas de maior e menor desempenho, conquistas alcançadas e próximos
+objetivos pedagógicos. Permitir exportação de dados em PDF e DOCX.
+
+
+**RF56: Relatório de Identificação de dificuldades de aprendizagem**
+
+
+Criação e exportação de relatório que analisa padrões de respostas para detectar sinais de
+dificuldades emergentes, como queda súbita no desempenho, aumento no tempo para completar
+atividades, tentativas excessivas em exercícios ou baixa taxa de acerto, gerando alertas preventivos
+antes que se tornem defasagens significativas.Disponibilizar em PDF e DOCX.
+
+
+**RF57: Relatório de Segurança**
+
+
+Criação e exportação de relatório com número de interações bloqueadas e volume de interações
+por usuário. Disponibilizar em PDF e DOCX.
+
+
+**Módulo de Sessões de Comunicação, Interação e Engajamento, da plataforma de Inteligência**
+**Artificial Educacional**
+
+
+**RF58: Interface de Assistente Virtual (Interação entre Professor e Aluno)**
+
+
+Interface que permite ao professor criar uma IA personalizada para os alunos, sempre dentro dos
+conteúdos educacionais e alinhada à BNCC. Essa interação deverá ser guiada pelo professor.
+
+
+**RF59: Funcionalidade de Avatar Personalizado para Assistentes Virtuais**
+
+
+=== D01 PAGE 23 ===
+Funcionalidade que disponibiliza avatares digitais personalizados para apoiar professores e alunos,
+promovendo comunicação mais próxima, gamificação do ensino e experiências pedagógicas
+inovadoras.
+
+
+**RF60: Tela de chat genérico contextualizado para educação (Professor)**
+
+
+Interface que permite ao professor interagir com um assistente pedagógico inteligente, para apoiar
+
+- planejamento de aulas, criação de atividades, esclarecimento de dúvidas e sugestões de
+estratégias didáticas, com respostas contextualizadas, alinhadas à BNCC e adaptadas à sua
+realidade de ensino.
+
+
+**RF61: Tela de chat genérico contextualizado educacional (Aluno)**
+
+
+Interface que permite ao aluno interagir com um assistente pedagógico inteligente. Utilizando uma
+linguagem natural, responde perguntas, tira dúvidas e elabora questões de forma intuitiva,
+interativa, ou até gamificada, com adaptação ao nível de aprendizagem e de linguagem do aluno,
+buscando desenvolver aprendizagem e incentivar o pensamento crítico.
+
+
+**RF62: Geração de notificações para interações suspeitas em tempo real.**
+
+
+Funcionalidade que gera notificações em tempo real sempre que houver interações críticas,
+inadequadas ou sinais de instabilidade emocional durante o uso da IA pelos alunos, permitindo
+intervenções imediatas. Essas notificações podem ser direcionadas à critério do município, via
+serviço de mensageria instantânea, para o professor, coordenação, assistência social, ou pais de
+alunos.
+
+
+**RF63: Tela de alertas para interações suspeitas**
+
+
+Tela com alertas aos educadores quando o sistema detecta tentativas de uso inadequado pelo
+aluno, linguagem imprópria, sinais de cyberbullying, ou qualquer comportamento que requeira
+intervenção pedagógica.
+
+
+=== D01 PAGE 24 ===
+**RF64: Funcionalidade de Pausas Inteligentes**
+
+
+Funcionalidade que restringe o funcionamento do chat delimitado pelo professor, pausando ou
+finalizando a interação quando julgar necessário bloqueando acesso em tempo real do aluno para
+preservar a integridade da conversa.
+
+
+**RF65: Agente de IA via serviço de mensageria instantânea (Aluno)**
+
+
+Funcionalidade que disponibiliza um agente de IA no serviço de mensageria instantânea,
+permitindo que o aluno acesse todas as ferramentas de texto da plataforma de forma simples e
+rápida, diretamente pelo celular. É possível receber conteúdos, realizar atividades, tirar dúvidas,
+obter sugestões personalizadas e interagir com a inteligência artificial sem precisar abrir a
+plataforma, tornando o aprendizado mais acessível, dinâmico e presente no dia a dia do estudante.
+
+
+**RF66: Agente de IA via serviço de mensageria instantânea (Professor)**
+
+
+Funcionalidade que disponibiliza um agente de IA no serviço de mensageria instantânea exclusivo
+para professores, com acesso a todas as ferramentas de texto da plataforma. A partir do celular, o
+docente pode gerar planos de aula, criar atividades, adaptar conteúdos para inclusão, receber
+sugestões pedagógicas, corrigir textos e obter apoio imediato da inteligência artificial, tornando o
+trabalho mais ágil, prático e integrado à rotina.
+
+
+**RF67: Comunidade de Professores**
+
+
+Ambiente para compartilhamento de práticas pedagógicas e materiais didáticos entre os
+professores.
+
+
+**Requisitos Funcionais do Sistema de Gestão de Atendimento**
+
+
+=== D01 PAGE 25 ===
+**Módulo de Caixas de Entrada**
+
+
+**RF68: Website**
+
+
+Permite a inclusão de chat diretamente no site institucional, possibilitando que visitantes iniciem
+atendimentos em tempo real pelo navegador, sem a necessidade de aplicativos externos. Essa
+integração garante acessibilidade imediata e maior proximidade com o público.
+
+
+**RF69: SMS**
+
+
+Implementação de envio e recebimento de mensagens de texto via provedores especializados,
+possibilitando comunicação rápida e integração com respostas automatizadas.
+
+
+**RF70: E-mail**
+
+
+Conexão com caixas de e-mail por meio de protocolos padrão (IMAP/SMTP), viabilizando a
+centralização de mensagens e sua classificação automática.
+
+
+**RF71: Telegram ou similar**
+
+
+Integração nativa com o Telegram ou similar, permitindo envio e recebimento de mensagens com
+segurança e rapidez.
+
+
+**RF72: Whatsapp**
+
+
+Conexão com a Meta Platforms, Inc, garantindo atendimento em conformidade com as diretrizes
+estabelecidas pela Meta.
+
+
+**RF73: Facebook Messenger ou similar**
+
+
+=== D01 PAGE 26 ===
+Integração com o Messenger ou similar, reunindo todas as conversas advindas da rede social em
+um único ambiente de atendimento.
+
+
+**RF74: Instagram ou similar**
+
+
+Conexão com as mensagens diretas (Direct) do Instagram ou similar, permitindo interações rápidas
+e centralizadas na plataforma.
+
+
+**RF75: Zlink (WhatsApp Não Oficial) ou similar**
+
+
+Integração alternativa com WhatsApp ou similar por meio de API (podendo ser não oficial), voltada
+para contas que não utilizam a versão Business.
+
+
+**RF76: API**
+
+
+Interface aberta que possibilita integração com outras plataformas de comunicação, permitindo
+maior flexibilidade ao ecossistema.
+
+
+**3.2.2 Módulo de Conversas**
+
+
+**RF77: Kanban – Quadro de Tarefas**
+
+
+Ferramenta visual que organiza fluxos de atendimento e tarefas, facilitando o acompanhamento de
+demandas, a identificação de gargalos e a melhoria da produtividade de equipes e agentes.
+
+
+**RF78: Ações da Conversa**
+
+
+Recurso que permite atribuição de conversas a agentes ou times, alteração de prioridades e
+inclusão de marcadores, otimizando a gestão do atendimento.
+
+
+=== D01 PAGE 27 ===
+**RF79: Informações da Conversa**
+
+
+Permite consultar interações anteriores, anotações internas, registros de ações e tags associadas,
+fornecendo aos agentes um panorama completo do histórico da conversa.
+
+
+**RF80: Atributos do Contato**
+
+
+Possibilita visualizar, adicionar ou remover atributos vinculados ao contato de forma manual,
+enriquecendo o perfil do requerente atendido.
+**RF81: Histórico de Conversas**
+
+
+Mantém registros completos das conversas anteriores, de forma acessível, permitindo aos agentes
+dar continuidade aos atendimentos com base em informações passadas.
+
+
+**RF82: Participantes da Conversa**
+
+
+Identificação clara de todos os agentes envolvidos em determinado atendimento, garantindo
+transparência e controle.
+
+
+**RF83: Interação com requerente**
+
+
+Suporte ao envio de emojis, áudios, arquivos e uso de editor de texto, incluindo assinatura
+eletrônica e integração com assistentes de IA, ampliando as possibilidades de interação.
+
+
+**RF84: Mensagens Privadas**
+
+
+Espaço dedicado a mensagens internas entre agentes, que não ficam visíveis ao requerente,
+favorecendo a troca de informações internas.
+
+
+=== D01 PAGE 28 ===
+**RF85: Transcrição de Conversas**
+
+
+Permite gerar e enviar automaticamente cópia da transcrição de uma conversa para um endereço
+de e-mail definido.
+
+
+**Módulo de Gerenciamento**
+
+
+**RF86: Agentes**
+
+
+Área administrativa destinada ao cadastro, edição e exclusão de agentes, possibilitando definir
+permissões de acesso e disponibilidade de cada integrante da equipe.
+
+
+**RF87: Times**
+
+
+Organização dos agentes em grupos conforme funções ou responsabilidades. Permite criar, editar
+e excluir times, facilitando a segmentação por áreas de atendimento.
+
+
+**RF88: Contatos**
+
+
+Reúne em um único local o histórico de interações e dados dos requerentes, com opção de
+importação e exportação para integração com outros sistemas corporativos.
+
+
+**RF89: Marcadores**
+
+
+Recurso de categorização de conversas e contatos, com possibilidade de cores personalizadas e
+criação de fluxos de trabalho que otimizam a triagem e priorização dos atendimentos.
+
+
+**RF90: Atributos Personalizados**
+
+
+=== D01 PAGE 29 ===
+Campos adicionais que podem ser criados e configurados para armazenar informações específicas
+de contatos e interações.
+
+
+**Módulo de Automações**
+
+
+**RF91: Bots**
+
+
+Agentes virtuais capazes de assumir tarefas repetitivas, como respostas automáticas ou triagem
+inicial de demandas, liberando a equipe para atividades mais estratégicas.
+
+
+**RF92: Widget**
+
+
+Ferramenta embutida no site institucional que possibilita ao usuário iniciar conversas, personalizar
+aparência do chat e integrá-lo diretamente ao sistema de atendimento.
+
+
+**RF93: Automações**
+
+
+Regras que permitem automatizar fluxos de trabalho, atribuindo conversas, adicionando
+marcadores ou distribuindo atendimentos sem intervenção manual.
+
+
+**RF94: Macros**
+
+
+Conjunto de ações pré-configuradas que podem ser executadas com apenas um clique. Este
+recurso aumenta a produtividade e a consistência no atendimento por agentes.
+
+
+**RF95: Atalhos**
+
+
+Respostas pré-definidas acionadas por comandos rápidos digitados no chat, acelerando interações
+com requerentes e reduzindo o tempo médio de resposta.
+
+
+=== D01 PAGE 30 ===
+**Módulo de Integrações**
+
+
+**RF96: Webhooks**
+
+
+Configuração de callbacks HTTP que são acionados por eventos do sistema, como a criação ou
+atualização de mensagens. Permite múltiplas integrações externas em tempo real.
+
+
+**RF97: Apps da Dashboard**
+
+
+Funcionalidade que permite incorporar aplicativos dentro do painel da plataforma, oferecendo
+informações adicionais diretamente no fluxo de trabalho.
+
+
+**RF98: Fluxo de Diálogo (Dialogflow)**
+
+
+Integração com assistentes virtuais inteligentes, automatizando respostas iniciais de requerentes
+antes do encaminhamento a um agente humano.
+
+
+**RF99: Dyte**
+
+
+Integração que possibilita chamadas de áudio e vídeo em tempo real, permitindo atendimentos
+mais dinâmicos e completos sem sair da plataforma.
+
+
+**RF100: Tradutor do Google**
+
+
+Tradução automática de mensagens recebidas, reconhecendo o idioma original e convertendo para
+
+- idioma configurado.
+
+
+**RF101: OpenAI**
+
+
+=== D01 PAGE 31 ===
+Recurso que conecta a plataforma a modelos de inteligência artificial da OpenAI, aplicando
+geração de respostas automáticas e suporte contextual.
+
+
+**RF102: Linear**
+
+
+Integração que permite criar ou vincular tickets no Linear a partir das conversas registradas,
+facilitando o acompanhamento de tarefas associadas.
+
+
+**Módulo de Relatórios**
+
+
+**RF103: Relatórios de Visão Geral**
+
+
+Disponibilizam uma consolidação de indicadores estratégicos que permitem acompanhar, de forma
+resumida, o volume de interações, o tempo médio de resposta e as taxas de resolução. Esses
+relatórios são fundamentais para uma análise macro do desempenho operacional, permitindo
+comparações entre períodos e a identificação de tendências de engajamento.
+
+
+**RF104: Relatórios de Desempenho de Conversas**
+
+
+Apresentam métricas detalhadas sobre a eficiência e a qualidade das interações realizadas,
+considerando o número de conversas atendidas, o total de respostas registradas, o tempo de
+resolução em termos percentuais, a taxa de entrega de mensagens, bem como a contagem de
+atendimentos finalizados com sucesso e a quantidade de transferências realizadas para agentes
+humanos.
+
+
+**RF105: Relatórios de Satisfação do Atendimento (CSAT)**
+
+
+Permitem avaliar a percepção do requerente em relação ao atendimento recebido, apresentando o
+total de respostas coletadas em pesquisas de satisfação, a pontuação média atribuída pelos
+requerentes, a taxa de resposta às pesquisas enviadas e, quando disponível, o feedback qualitativo
+segmentado por agente, time ou caixa de entrada.
+
+
+=== D01 PAGE 32 ===
+**RF106: Relatórios de Eficiência de Bots**
+
+
+Medem a performance dos atendimentos automatizados, considerando a taxa de automação
+obtida, a quantidade de respostas geradas pelo bot, o tempo médio de resposta oferecido, bem
+como o volume de transferências realizadas para agentes humanos quando o atendimento
+automatizado não foi suficiente para solucionar a demanda.
+
+
+**RF107: Relatórios de Atuação de Agentes**
+
+
+Fornecem dados individuais e comparativos de desempenho dos agentes humanos, contemplando
+
+- número de atendimentos realizados, a taxa de resolução no primeiro contato, o tempo médio
+gasto em cada conversa e o feedback atribuído pelos requerentes, possibilitando análises de
+produtividade e qualidade de atendimento em nível individual ou de equipe.
+
+
+**RF108: Estatísticas de Marcadores**
+
+
+Apresentam a distribuição e a frequência de utilização dos marcadores aplicados às conversas,
+permitindo identificar as categorias mais recorrentes, analisar os principais temas tratados no
+atendimento e detectar padrões de classificação que contribuem para o acompanhamento de
+demandas específicas.
+
+
+**RF109: Estatísticas de Caixas de Entrada**
+
+
+Disponibilizam métricas específicas de cada canal ou fila de atendimento, contemplando o volume
+de conversas registradas, as mensagens recebidas e enviadas, o tempo médio da primeira
+resposta, o tempo médio de resolução e a contagem de atendimentos concluídos, o que permite
+identificar gargalos e avaliar a eficiência de cada caixa de entrada.
+
+
+**Módulo de Campanhas de Envio em Massa**
+
+
+**RF110: Criação de Campanhas**
+
+
+=== D01 PAGE 33 ===
+Funcionalidade que permite configurar campanhas de envio em massa no serviço de mensageria
+instantânea, definindo título, mensagem, tipos de mídia (texto, imagem, vídeo, áudio, documento)
+e público-alvo.
+
+
+**RF111: Agendamento e Automação**
+
+
+Possibilita escolher data e hora específicas para disparos, permitindo tanto envio imediato quanto
+programado, conforme a estratégia da equipe.
+
+
+**RF112: Etapas das Campanhas**
+
+
+Estrutura que organiza campanhas em diferentes etapas: rascunho, agendada, em andamento,
+pausada ou encerrada, apresentando todas em um painel consolidado.
+
+
+**RF113: Relatórios de Campanhas**
+
+
+Relatórios detalhados que apresentam métricas de desempenho das campanhas, histórico de
+envios, falhas e acompanhamento diário dos resultados.
+
+
+**Requisitos Funcionais de Formações e Acompanhamento do projeto.**
+
+
+**RF 114 Responsável Pedagógico**
+
+
+A empresa contratada deverá designar formalmente um(a) Responsável Pedagógico(a) para
+acompanhar todas as fases de implementação, monitoramento e avaliação do projeto de
+Inteligência Artificial nas escolas municipais.
+
+
+Esse(a) profissional deverá:
+
+
+=== D01 PAGE 34 ===
+Possuir titulação mínima de Mestrado ou grau académico superior na área da Educação ou em
+áreas correlatas que demonstrem experiência em práticas pedagógicas e inovação educacional.
+
+
+Atuar como referência técnica e científica, garantindo que a implantação da ferramenta de
+Inteligência Artificial esteja alinhada às diretrizes curriculares nacionais, às políticas educacionais
+vigentes e às necessidades pedagógicas locais.
+
+
+Responsabilizar-se pela formação e acompanhamento dos docentes e gestores escolares,
+orientando sobre a utilização pedagógica da ferramenta, suas potencialidades e limites.
+
+
+Supervisionar e avaliar continuamente os impactos da ferramenta no processo de
+ensino-aprendizagem, elaborando relatórios técnicos periódicos com recomendações de
+melhorias.
+
+
+Ser o elo entre a empresa contratada, a Secretaria Municipal de Educação e as unidades escolares,
+assegurando coerência, ética e rigor científico em todas as etapas do projeto.
+
+
+**RF115: Disponibilização de treinamento online dentro da plataforma (com certificação)**
+
+
+A plataforma deve possuir um módulo de capacitação assíncrona, com vídeo-aulas, tutoriais e
+guias práticos, acessíveis dentro da própria plataforma. O curso abordará funcionalidades gerais,
+boas práticas pedagógicas com IA e orientações de segurança digital. Ao final, o sistema emitirá
+certificados automaticamente, com registro de participação.
+
+
+**RF116: Formações presenciais para professores sobre uso da IA na educação e ferramentas da**
+**plataforma**
+
+
+É responsabilidade da contratada a realização de formações presenciais trimestrais destinadas a
+professores da rede, com foco no uso pedagógico da inteligência artificial e na aplicação prática
+das ferramentas disponíveis na plataforma. As capacitações abordarão desde conceitos
+fundamentais e aspectos éticos do uso da IA na educação até estratégias de integração das
+funcionalidades da plataforma no planejamento, execução e avaliação das aulas. Serão
+apresentados exemplos práticos, estudos de caso e metodologias ativas que potencializam o
+
+
+=== D01 PAGE 35 ===
+engajamento dos alunos e a personalização do ensino. Cada formação incluirá momentos de
+experimentação guiada, troca de experiências entre docentes e orientações para adequar o uso da
+tecnologia às diretrizes da BNCC e às necessidades específicas das turmas.
+
+
+**RF117: Formações online para professores sobre uso da IA na educação e ferramentas da**
+**plataforma**
+
+
+Realização de encontros online bimestrais destinados a apoiar continuamente os professores no
+uso da inteligência artificial na educação e nas ferramentas da plataforma, sempre buscando cobrir
+as novas funcionalidades da plataforma. Esses encontros terão caráter formativo e interativo,
+funcionando como um espaço para atualização sobre novas funcionalidades, esclarecimento de
+dúvidas, compartilhamento de boas práticas e apresentação de estratégias pedagógicas
+inovadoras. Serão abordados casos reais de aplicação, ajustes sugeridos pelos próprios docentes,
+recursos para personalização do ensino e orientações para integrar a tecnologia ao planejamento e
+à prática de sala de aula. O formato online garantirá ampla participação, com possibilidade de
+interação em tempo real, acesso posterior a gravações e disponibilização de materiais
+complementares, fortalecendo a autonomia e a confiança dos professores no uso da plataforma.
+
+
+**RF118: Acompanhamento presencial semanal por supervisor**
+
+
+Deverá existir um acompanhamento presencial semanal nas escolas, com presença física mínima
+de 1 (um) dia por semana em cada unidade escolar atendida e disponibilidade integral durante o
+turno de funcionamento. O acompanhamento tem o objetivo de apoiar professores e alunos no
+uso da plataforma, esclarecer dúvidas, fomentar boas práticas de integração tecnológica e
+acompanhar o progresso pedagógico, incluindo o acompanhamento em sala de aula, quando
+autorizado pelo professor, para demonstração prática de uso de tecnologias educativas. Essas
+ações formativas contínuas permitem incorporar a plataforma às práticas pedagógicas em
+diferentes contextos educacionais, trabalhar novas funcionalidades e atualizações, além de
+promover a personalização da aprendizagem por meio dos recursos de inclusão conforme as
+necessidades identificadas. Também incluem o suporte na integração das ferramentas da
+plataforma aos planos de ensino dos professores. A capacitação em inovação pedagógica forma
+docentes para o uso criativo da tecnologia e da inteligência artificial como estratégias de
+engajamento e melhoria do desempenho dos alunos, integrando recursos digitais a metodologias
+diferenciadas
+
+
+​
+
+
+=== D01 PAGE 36 ===
+**RF119: Reuniões semestrais com equipes pedagógicas para análise de resultados**
+
+
+Encontros periódicos, realizados a cada semestre, com as equipes pedagógicas das escolas e/ou da
+secretaria de educação para apresentar e discutir relatórios de uso, indicadores de desempenho e
+resultados obtidos com a plataforma. Nessas reuniões, são debatidas oportunidades de melhoria,
+definidas ações corretivas e traçadas estratégias para o próximo período, assegurando a evolução
+contínua do projeto.
+
+
+**RF120: Aplicação de avaliação de impacto pedagógico e engajamento**
+
+
+Realização de uma avaliação sistemática semestral para medir os efeitos do uso da plataforma
+sobre a aprendizagem, o engajamento dos alunos e a prática docente. O processo envolve análise
+de indicadores quantitativos (métricas de uso, desempenho acadêmico, participação) e
+qualitativos (entrevistas, questionários, grupos focais), permitindo identificar avanços, desafios e
+oportunidades de melhoria.
+
+
+**RF121: Elaboração de relatório final do ciclo anual com indicadores e boas práticas**
+
+
+Produção de um documento consolidado ao final de cada ano letivo, reunindo métricas
+quantitativas (uso da plataforma, engajamento, desempenho acadêmico) e qualitativas (estudos
+de caso, depoimentos, práticas de destaque). O relatório servirá como registro oficial dos
+resultados alcançados, orientará futuras tomadas de decisão e poderá ser utilizado para prestação
+de contas e divulgação institucional.
+
+
+**RF 122: Suporte via serviço de mensageria instantânea**
+
+
+É de responsabilidade da CONTRATADA o atendimento virtual, via serviço de mensageria
+instantânea, para orientação e resolução rápida de dúvidas, de todos os usuários da plataforma,
+bem como alunos, professores, pais e equipe de gestão das escolas.
+
+**NÍVEIS DE SERVIÇO (SLA)**
+
+
+=== D01 PAGE 37 ===
+**Tabela 1** - Níveis de Serviço (SLA): Severidade, Tempo Limite e Descrição
+
+|Severidade|Tempo limite|Descrição|
+|---|---|---|
+|Crítica|12 horas|Plataforma completamente indisponível|
+|Alta|24 horas|Funcionalidades principais indisponíveis|
+|Média|48 horas|Funcionalidades secundárias com problemas|
+|Baixa|72 horas|Problemas menores de interface ou performance|
+
+
+#### **Suporte aos Usuários**
+
+**​** Tempo de primeira resposta: 60 minutos (horário comercial)
+**​** Resolução de dúvidas simples: 2 horas
+**​** Agente de IA via serviço de mensageria instantânea: Assistente virtual inteligente disponível
+24 horas por dia, 7 dias por semana.
+
+3.3 O prazo de validade da proposta não será inferior a 60 dias, a contar da data de sua
+apresentação.
+
+3.4 O licitante deverá enviar sua proposta mediante o preenchimento, no sistema eletrônico, dos
+seguintes campos:
+
+
+3.4.1 – Valor unitário e total do item e do grupo/lote;
+3.4.2 - Marca;
+3.4.3 - Fabricante;
+3.4.4 - Descrição detalhada do objeto, contendo as informações condizentes à
+especificação neste Termo de Referência, indicando, no que for aplicável, o modelo, prazo de
+validade ou de garantia.
+
+3.4.5 – As propostas e os lances devem ser formulados com valores que contenham, no
+máximo, **02 (duas) casas** decimais.
+
+3.4.6 - Todas as especificações do objeto contidas na proposta vinculam o fornecedor.
+3.4.7 - Nos valores propostos estarão inclusos todos os custos operacionais, encargos
+previdenciários, trabalhistas, tributários, comerciais e quaisquer outros que incidam direta ou
+indiretamente na execução do objeto.
+
+
+3.5 SOBRE A GARANTIA DE PROPOSTA:
+
+
+3.5.1 Em garantia ao cumprimento da obrigação de firmar futuro Contrato, bem como
+
+
+=== D01 PAGE 38 ===
+das demais obrigações assumidas em razão **de sua participação na licitação**, conforme art.
+58 da Lei nº 14.133/2021, a proponente deverá prestar **GARANTIA DE PROPOSTA**,
+mediante recolhimento de quantia a título de garantia, de forma incondicional, no valor
+correspondente a 1 **% (UM POR CENTO)** do valor total estimado para esta Contratação,
+apresentando comprovante, **no momento de apresentação da proposta de preço inicial** .
+
+Segue detalhamento do valor da **GARANTIA DE PROPOSTA** :
+
+
+
+
+
+
+
+
+
+|A|B|C|D|
+|---|---|---|---|
+|**LOTE**|**VALOR TOTAL MÁXIMO**<br>**DESTA CONTRATAÇÃO – R$**<br>|**PERCENTUAL DE**<br>**GARANTIA DE PROPOSTA**<br>**– (%)**<br>|**VALOR DA GARANTIA DE PROPOSTA**<br>**QUE DEVERÁ SER APRESENTADO PELA**<br>**EMPRESA LICITANTE – R$**<br> <br>**D = B X C%**<br>|
+|**01**|**R$ 22.302.310,00**|**1%**|**R$ 223.023,10**|
+
+
+3.5.2 A comprovação do recolhimento da garantia de proposta deverá ser apresentada
+eletronicamente, **<u>na aba (módulo) disponibilizado através da plataforma LICITANET –</u>**
+**<u>[www.licitanet.com.br.](http://www.licitanet.com.br/)</u>**
+
+3.5.3 A garantia da proposta poderá, por opção da proponente, ser prestada por meio das
+seguintes modalidades, conforme §1º do art. 96 da Lei nº 14.133/2021:
+
+
+a)​ Caução em dinheiro ou em títulos da dívida pública emitidos sob a forma escritural,
+
+mediante registro em sistema centralizado de liquidação e de custódia autorizado
+pelo Banco Central do Brasil, e avaliados por seus valores econômicos, conforme
+definido pelo Ministério da Economia;
+b)​ Seguro-garantia;
+c)​ Fiança bancária, emitida por banco ou instituição financeira devidamente
+
+autorizada a operar no País pelo Banco Central do Brasil;
+d)​ Título de capitalização custeado por pagamento único, com resgate pelo valor total.
+
+
+3.5.4 A garantia da proposta deverá ter prazo mínimo de 3 (três) meses a contar da data de
+entrega da proposta, sob pena de desclassificação imediata da PROPOSTA DE PREÇO.
+
+3.5.5 Cabe ao pregoeiro e equipe de apoio analisar a regularidade e efetividade das
+garantias das propostas.
+
+3.5.6 As proponentes deverão, ainda, observar as seguintes condições quando do
+oferecimento da garantia da proposta.
+
+
+=== D01 PAGE 39 ===
+3.5.6.1 No caso de caução em dinheiro, a garantia da proposta deverá ser prestada
+em moeda corrente nacional por meio de depósito identificado, em conta bancária de
+titularidade do órgão licitante a seguir indicada, devendo a descrição, no documento
+comprobatório do depósito, constar o número e ano da licitação a que se refere a
+garantia.
+Segue:
+
+|BANCO|AGÊNCIA|CONTA CORRENTE|FAVORECIDO|
+|---|---|---|---|
+|**104**|**0059**|**71406-3**|**SECRETARIA MUNICIPAL DE**<br>**EDUCAÇÃO – SEMED**<br>**CNPJ: 13.128.780/0033-89**|
+
+
+
+3.5.6.2 A garantia de proposta apresentada na forma de fiança bancária deverá ser
+contratada junto a instituições bancárias que cumpram os requisitos e as demais
+exigências para sua regular atuação, devidamente autorizadas pelo Banco Central do
+Brasil.
+
+3.5.6.3 Na hipótese de a garantia da proposta ser prestada na modalidade de
+Seguro-garantia:
+
+
+3.5.6.3.1.​ A empresa licitante deverá <u>no momento de cadastramento da</u>
+<u>PROPOSTA DE PREÇO INICIAL</u> apensar (anexar) na plataforma
+[licitanet – www.licitanet.com.br os seguintes documentos:](http://www.licitanet.com.br/)
+
+
+3.5.6.3.1.1.​APÓLICE DO SEGURO-GARANTIA. OBSERVAÇÃO: ESSE
+DOCUMENTO DEVERÁ ESTAR OBRIGATORIAMENTE
+PRESENTE NO MOMENTO DA SESSÃO INAUGURAL. A
+AUSÊNCIA ACARRETARÁ NA IMEDIATA
+DESCLASSIFICAÇÃO E, CONSEQUENTEMENTE,
+IMPOSSIBILIDADE DE PARTICIPAR DA SESSÃO DE
+LANCES;
+
+3.5.6.3.1.2.​COMPROVANTE DE PAGAMENTO DO
+SEGURO-GARANTIA. OBSERVAÇÃO: ESSE DOCUMENTO
+DEVERÁ ESTAR OBRIGATORIAMENTE PRESENTE NO
+MOMENTO DA SESSÃO INAUGURAL. A AUSÊNCIA
+ACARRETARÁ NA IMEDIATA DESCLASSIFICAÇÃO E,
+CONSEQUENTEMENTE, IMPOSSIBILIDADE DE
+PARTICIPAR DA SESSÃO DE LANCES;
+
+
+=== D01 PAGE 40 ===
+3.5.6.3.1.3.​COMPROVANTE DE REGISTRO DA APÓLICE DE
+SEGURO-GARANTIA JUNTO À SUSEP OBSERVAÇÃO:
+ESSE DOCUMENTO <u>PODERÁ</u> ESTAR PRESENTE NA
+SESSÃO INAUGURAL, PORÉM, CASO A EMPRESA
+LICITANTE NÃO APRESENTE, PARTICIPARÁ
+NORMALMENTE DA SESSÃO DE LANCES, TODAVIA,
+ESTARÁ SUJEITA A CONDIÇÃO PREVISTA NO ITEM –
+3.5.10.1, DESTE TERMO DE REFERÊNCIA. A EMPRESA
+LICITANTE DEVERÁ ATENTAR PARA POSSIBILIDADE
+PREVISTA NO ITEM – 3.5.10.3, DESTE TERMO DE
+REFERÊNCIA.
+
+3.5.7.​ O COMPROVANTE DE REGISTRO DA APÓLICE DO SEGURO-GARANTIA
+ordenado por meio do ITEM – 3.5.6.3.1.3, deste TERMO DE
+REFERÊNCIA,será obtido por meio do site da SUSEP. Atualmente, o link
+disponibilizado pela SUSEP é esse:
+
+
+<u>[https://www2.susep.gov.br/safe/apolices/app/garantia](https://www2.susep.gov.br/safe/apolices/app/garantia)</u>
+
+
+3.5.8.​ Acessando o link acima, a empresa licitante irá preencher os seguintes
+dados:
+
+
+3.5.9.​ Após o preenchimento, aparecerá a CONFIRMAÇÃO DO REGISTRO DA
+APÓLICE do SEGURO-GARANTIA. Segue abaixo um exemplar da
+confirmação de tal registro:
+
+
+=== D01 PAGE 41 ===
+3.5.10.​ Caso no momento de cadastramento da PROPOSTA DE PREÇO INICIAL
+a empresa licitante apresente somente a APÓLICE DE
+SEGURO-GARANTIA (ITEM – 3.5.6.3.1.1)e o COMPROVANTE DE
+PAGAMENTO DO SEGURO-GARANTIA (ITEM – 3.5.6.3.1.2)e não
+apresente     - COMPROVANTE DE REGISTRO DA APÓLICE DE
+SEGURO-GARANTIA JUNTO À SUSEP (ITEM – 3.5.6.3.1.3), informamos
+que será adotada a seguinte regra:
+
+
+3.5.10.1.​ Caso a APÓLICE DE SEGURO-GARANTIA
+(ITEM – 3.5.6.3.1.1)e o COMPROVANTE DE
+PAGAMENTO DO SEGURO-GARANTIA (ITEM –
+3.5.6.3.1.2) estejam regulares e com todos os
+elementos previstos no ITEM – 3.5, deste TERMO
+DE REFERÊNCIA, a empresa licitante estará apta
+para participar da sessão de lances;
+
+
+=== D01 PAGE 42 ===
+3.5.10.2.​ Encerrada a sessão de lances, o(a)
+PREGOEIRO(A) abrirá o prazo e determinará que a
+empresa licitante ARREMATANTE apresente os
+documentos listados abaixo:
+
+
+A) ​ PROPOSTA DE PREÇO REFORMULADA;
+
+
+e
+
+B) ​ COMPROVANTE DE REGISTRO DA APÓLICE DE
+SEGURO-GARANTIA JUNTO À SUSEP, ordenado por meio
+do ITEM – 3.5.6.3.1.3, deste TERMO DE REFERÊNCIA;
+
+
+3.5.10.3.​ Então, caso a ARREMATANTE não apresente
+qualquer um dos documentos listados no ITEM –
+3.5.10.2, deste TERMO DE REFERÊNCIA, acarretará
+na IMEDIATA DESCLASSIFICAÇÃO <u>e,</u>
+<u>consequentemente, será convocada a empresa</u>
+<u>remanescente.</u>
+
+3.5.11. Caso a garantia de proposta apresentada na modalidade de seguro-garantia contemple
+qualquer cláusula incompatível com as disposições editalícias, inclusive cláusulas limitadoras ou de
+isenção de responsabilidade, deverá a proponente apresentar endosso, emitido pela companhia
+seguradora, informando a inaplicabilidade de tais cláusulas à presente licitação, bem como a
+validade do seguro-garantia a todas as hipóteses previstas neste documento.
+
+
+3.5.12. Na hipótese de a garantia da proposta ser prestada em títulos da dívida pública, estes
+deverão ser emitidos sob a forma escritural, mediante registro em sistema centralizado de
+liquidação e custódia autorizado pelo Banco Central do Brasil.
+
+
+3.5.13 Encerrada a licitação, as garantias das propostas de cada proponente e da adjudicatária
+serão devolvidas em até 10 (dez) dias úteis após a assinatura do Contrato ou da data em que for
+declarada fracassada a licitação, conforme previsto no §2º do art. 58 da Lei nº 14.133/2021.
+
+
+3.5.14 O inadimplemento total ou parcial das obrigações assumidas pelas proponentes em
+decorrência de sua participação na licitação dará causa à execução da garantia da proposta,
+mediante notificação pelo órgão licitante à proponente inadimplente, sem prejuízo das demais
+penalidades previstas neste documento, ou na legislação aplicável.
+
+
+=== D01 PAGE 43 ===
+3.5.15. Nas hipóteses abaixo, a proponente (empresa licitante) sofrerá multa equivalente ao valor
+integral da garantia da proposta. Segue:
+
+
+a)​ De desistência da proposta comercial apresentada junto à plataforma eletrônica que
+
+tramita o certame licitatório (PREGÃO ELETRÔNICO);
+
+b)​ De desistência da apresentação da proposta de preço reformulada após a ocorrência
+
+da sessão de lances;
+
+c)​ Desistência da apresentação dos documentos de habilitação;
+
+d)​ Desistência da Prova de Conceito,
+
+e)​ Desistência em assinar o CONTRATO.
+
+3.5.16 A garantia da proposta responderá pelas penalidades e indenizações devidas pelas
+proponentes durante a licitação, até a assinatura do Contrato, até o limite do seu valor.
+
+
+3.5.17 Caso o valor da garantia da proposta seja insuficiente para fazer frente às penalidades e/ou
+indenizações impostas, a proponente ficará obrigada a pagar pelos valores remanescentes no
+mesmo prazo indicado para pagamento da penalidade ou indenização a ela imposta.
+
+
+3.5.18 A garantia de proposta, prestada em qualquer das modalidades previstas neste documento,
+deverá ser incondicional e não poderá conter cláusula excludente de quaisquer responsabilidades
+contraídas pela proponente e/ou pelos emitentes das garantias, relativamente à participação da
+proponente nesta licitação.
+
+
+3.5.19 Justifica-se a exigência da garantia de proposta, prerrogativa da Administração Pública
+prevista no art. 58 da Lei nº 14.133/2021, para fins de comprovação de que o proponente licitante
+possui capacidade de cumprir as condições, custos e prazos assumidos ao participar do Processo
+Licitatório, bem como cobrir, no todo ou em parte, eventuais prejuízos causados ao órgão licitante,
+na hipótese de desistência da proposta comercial apresentada pelo adjudicatário, ou de recusa
+injustificada em assinar o Contrato, quando o mesmo sofrerá multa equivalente ao valor integral
+da garantia, respondendo este, ainda, pelas penalidades e indenizações devidas pelos proponentes
+durante a licitação, até a assinatura do Contrato, até o limite do seu valor.
+
+
+**4. DESCRIÇÃO DA SOLUÇÃO COMO UM TODO E REQUISITOS DA CONTRATAÇÃO**
+
+
+Será firmado um contrato com licitante vencedor no qual terá vigência de 1 (um) ano,
+contados da data de sua assinatura, podendo ser prorrogado pelo período máximo de 10 (dez)
+anos, na forma do artigo 107 da Lei nº 14.133/2021
+
+
+=== D01 PAGE 44 ===
+4.1. A escolha da contratação esta escritos neste termo de referência foi baseada no
+comprometido com a excelência educacional, reconhece a necessidade de acompanhar as
+mudanças tecnológicas que vêm acontecendo mundialmente nos seus processos educacionais.
+Conforme o artigo 107 da Lei nº 14.133/2021, por se tratar de um contrato de serviços e
+fornecimento contínuo a vigência será de 1 (um) ano, contados da data de sua assinatura,
+podendo ser prorrogado pelo período máximo de 10 (dez) anos, a CONTRATADA será responsável
+por atualizar os equipamentos/software na parte tecnológica, de modo que não haja prejuízo da
+CONTRATANTE caso, durante toda sua vigência, os equipamentos se tornarem obsoletos ou seu
+ciclo de vida expirar, mantendo assim, a qualidade de atendimento.
+
+4.2. Os requisitos da contratação abrangem o seguinte:
+​
+​ 4.2.1. A CONTRATADA e a CONTRATANTE ficará encarregada a respeito da sustentabilidade
+dos equipamentos ou insumos que se tornem inoperantes durante o contrato, de modo que não
+prejudique o meio ambiente.
+
+
+4.2.2. O contrato terá vigência de 1 (um) ano, podendo ser renovado igual período, em
+conformidade ao art. 107 da Lei 14.133/2021.
+
+
+4.2.3. A CONTRATADA deverá mostrar capacidade, através de documentos, que conseguirá
+atender as necessidades desta licitação.
+
+
+4.2.4. A CONTRATADA deverá atender os requisitos pedidos nos itens de prestação de
+serviços descrito nesse termo de referência em cada lote designado, visto o Item 3 deste termo de
+referência.
+
+
+4.2.5. Poderá ter uma eventual necessidade de transição gradual do contrato com
+transferência de conhecimento, tecnologia e técnicas empregadas, sem perda de informações,
+podendo exigir, inclusive, a capacitação dos técnicos do contratante ou da nova empresa que
+continuará a execução dos serviços.
+
+
+4.2.6. A CONTRATADA ficará encarregada de atender todos os lugares do Anexo I deste
+termo de referência de acordo com a demanda exigida, sem custo adicional pelo deslocamento de
+equipamentos ou prestação de serviços para o atendimento.
+
+
+=== D01 PAGE 45 ===
+4.2.7. Uma vez notificada, a CONTRATADA realizará a correção dos serviços executados em
+desconformidade com este Termo de Referência no prazo de até 5 (cinco) dias úteis, contados a
+partir da data de notificação do não aceite pelo fiscal do contrato.
+
+
+4.3. Será exigida garantia contratual da execução, nos moldes do artigo 96 da Lei nº 14.133/2021,
+no percentual de **1% (um por cento) do valor total do CONTRATO, no** prazo de até **10 (DEZ) dias**
+**corridos**, a partir da data da assinatura do CONTRATO, a empresa CONTRATADA deverá apresentar
+a garantia correspondente, a fim de assegurar a sua execução, em uma das seguintes modalidades
+previstas no Art. 96, §1º, I, II, III e/ou IV, da Lei nº 14.133/2021. Segue transcrição:
+
+
+Art. 96. A critério da autoridade competente, em cada caso, poderá ser exigida,
+mediante previsão no edital, prestação de garantia nas contratações de obras,
+serviços e fornecimentos.
+§ 1º Caberá ao contratado optar por uma das seguintes modalidades de garantia:
+I - caução em dinheiro ou em títulos da dívida pública emitidos sob a forma
+escritural, mediante registro em sistema centralizado de liquidação e de custódia
+autorizado pelo Banco Central do Brasil, e avaliados por seus valores econômicos,
+conforme definido pelo Ministério da Economia;
+II - seguro-garantia;
+III - fiança bancária emitida por banco ou instituição financeira devidamente
+autorizada a operar no País pelo Banco Central do Brasil.
+IV - título de capitalização custeado por pagamento único, com resgate pelo valor
+[total.  (Incluído pela Lei nº 14.770, de 2023)](https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2023/Lei/L14770.htm)
+
+
+4.4. A garantia prestada pela CONTRATADA **deverá ser válida por mais 03 (três) meses, após o**
+**término da vigência do CONTRATO**, mediante a certificação pelo Gestor de que os serviços foram
+realizados a contento e as obrigações contratuais pactuadas foram cumpridas, nos termos do
+contrato.
+
+4.5. Se o valor da garantia for utilizado total ou parcialmente, em pagamento de qualquer
+obrigação, inclusive indenização a terceiros, ou reduzido em termos reais por desvalorização da
+moeda de forma que não mais represente 1% (um por cento) do valor total estimado do
+CONTRATO, a CONTRATADA se obriga a fazer a respectiva reposição, no prazo máximo de 5 (cinco)
+dias, a contar da data em que for notificada.
+
+
+=== D01 PAGE 46 ===
+4.6. A garantia contratual prestada deverá cobrir, além das obrigações pactuadas, o pagamento de
+multas e obrigações trabalhistas.
+4.7. A garantia será atualizada nas mesmas condições do CONTRATO.
+4.8. O atraso da entrega da garantia, superior a 25 (vinte e cinco) dias, autoriza o CONTRATANTE a
+promover a rescisão do contrato por descumprimento ou cumprimento irregular de suas cláusulas.
+4.9. A garantia assegurará, qualquer que seja a modalidade escolhida, o pagamento de:
+4.10. Prejuízo advindo do não cumprimento do objeto do contrato e do não adimplemento das
+demais obrigações nele previstas;
+4.11. Prejuízos diretos causados ao CONTRATANTE ou a Terceiro, decorrentes de culpa ou dolo
+durante a execução do contrato.
+4.12. As multas moratórias e punitivas aplicadas pelo CONTRATANTE à Contratada.
+4.13. Obrigações trabalhistas e previdenciárias de qualquer natureza, não honradas pela
+Contratada.
+4.14. Pagamento de Rescisões Trabalhistas;
+4.15. Após a execução do contrato será verificado o pagamento das verbas rescisórias decorrentes
+da contratação.
+4.16. Caso a Contratada não logre efetuar uma das comprovações acima indicadas até o fim do
+segundo mês após o encerramento da vigência contratual, o CONTRATANTE poderá utilizar o valor
+da garantia prestada para realizar o pagamento direto das verbas rescisórias aos trabalhadores
+alocados na execução contratual.
+4.17. Será considerada extinta a garantia:
+4.17.1. Com a devolução da apólice, da carta de fiança ou com autorização para o
+levantamento de importâncias depositadas em dinheiro a título de garantia acompanhada
+de declaração do Contratante, mediante termo circunstanciado de que a Contratada
+cumpriu todas as cláusulas do contrato.
+​4.17.2. No prazo de 90 (noventa) dias após o término da vigência, caso a Administração não
+comunique a ocorrência de sinistros.
+
+**5. VISTORIA**
+
+5.1. Para o correto dimensionamento e elaboração de sua proposta através do conhecimento
+pleno das condições e peculiaridades do objeto a ser contratado, o fornecedor poderá realizar
+vistoria nas instalações do local de execução dos serviços, acompanhado por servidor designado
+para esse fim, em data a ser definida pelo contratante e através de sua autorização.
+5.1.1.Serão disponibilizados data e horário diferentes aos interessados em realizar a vistoria prévia.
+[5.1.2.As solicitações serão realizadas através do técnico responsável:](http://5.1.2.as)
+
+
+=== D01 PAGE 47 ===
+​ [5.1.2.1.Nome Completo: Caio Dávinis Melo Silva](http://5.1.2.as)
+​ [5.1.2.2.E-mail:](http://5.1.2.as) <u>[caio@educacao.aracaju.se.gov.br](mailto:caio@educacao.aracaju.se.gov.br)</u>
+​ [5.1.2.3.Contato: +55 79 9 9950-6663](http://5.1.2.as)
+
+5.2. O prazo para vistoria iniciar-se-á no dia útil seguinte ao da publicação do Edital, estendendo-se
+até o dia útil anterior à data prevista para a abertura das propostas.
+
+5.3. Para a vistoria, o representante designado pelo fornecedor deverá estar devidamente
+identificado, apresentando documento de identidade civil e outro documento hábil a demonstrar a
+sua representação junto à empresa para realização da vistoria.
+
+
+5.3.1. A vistoria visa que a CONTRATADA tenha conhecimento do local que será atendido,
+de modo que, não prejudique a operação.
+
+
+5.4. Por ocasião da vistoria, o fornecedor poderá solicitar que lhe sejam disponibilizadas as
+informações relativas ao objeto da contratação em mídia digital (e-mail, “pen-drive” ou
+equivalentes), para que tenha condições de bem elaborar sua proposta.
+
+5.5. O atestado de vistoria poderá ser substituído por declaração emitida pelo fornecedor em que
+conste que conhece as condições locais para a execução do objeto ou, alternativamente, que tem
+pleno conhecimento das condições e peculiaridades inerentes à natureza do trabalho, assume
+total responsabilidade por este fato e não utilizará deste para quaisquer questionamentos futuros
+que ensejem desavenças técnicas ou financeiras com a contratante.
+
+​ 5.5.1. A não realização da vistoria não poderá embasar posteriores alegações de
+desconhecimento das instalações, dúvidas ou esquecimentos de quaisquer detalhes dos locais de
+prestação dos serviços, devendo o fornecedor assumir o ônus dos serviços decorrentes.de
+desconhecimento das instalações, dúvidas ou esquecimentos de quaisquer detalhes dos locais de
+prestação dos serviços, devendo o fornecedor assumir o ônus dos serviços decorrentes.
+
+**6. CRITÉRIOS DE SELEÇÃO DO FORNECEDOR**
+
+6.1. Será selecionado o fornecedor que apresente proposta com menor preço no lote, e que
+cumpra as exigências relativas ao objeto constantes neste Termo de Referência, bem como os
+critérios de habilitação elencados no Edital e neste Termo de Referência.
+
+
+=== D01 PAGE 48 ===
+6.2. As exigências de habilitação jurídica, de regularidade fiscal e de regularidade trabalhista são as
+usuais para a generalidade dos objetos, conforme disciplinado no Edital.
+
+
+6.3. Os **critérios de qualificação econômico-financeira** a serem atendidos pelo fornecedor são:
+
+
+​ 6.3.1. Certidão negativa de feitos sobre falência expedida pelo distribuidor da sede do
+fornecedor até 90 (noventa) dias anteriores à data de abertura da sessão, caso não haja prazo de
+validade na certidão;
+​ ​
+6.3.1.1 Caso a licitante esteja em recuperação judicial ou extrajudicial, deverá ser
+comprovado o acolhimento do plano de recuperação judicial ou a homologação do plano de
+recuperação extrajudicial, conforme o caso.
+
+
+6.3.1.2- Certidão negativa de insolvência civil expedida pelo distribuidor do domicílio
+do licitante, caso se trate de pessoa física, sociedade simples ou cooperativa, desde que admitida a
+sua participação na licitação.
+
+
+​ 6.3.2. Balanço patrimonial, demonstração de resultado de exercício e demais
+demonstrações contábeis dos 2 (dois) últimos exercícios sociais, observado o disposto no artigo 3º
+da Instrução Normativa RFB nº 1420/2013 quanto à obrigatoriedade de utilização da Escrituração
+Contábil Digital – ECD;
+
+​ ​ 6.3.2.1. Os documentos referidos no item 6.3.2 limitar-se-ão ao último exercício no
+caso de a pessoa jurídica ter sido constituída há menos de 2 (dois) anos.
+
+​ ​ 6.3.2.2. É admissível o balanço intermediário, se decorrer de lei ou contrato/
+estatuto social. (vide Acórdão TCU nº 484-12-2007 – Plenário)
+
+​ ​ 6.3.2.3. Caso o fornecedor seja classificado como cooperativa, tais documentos
+deverão ser acompanhados da última auditoria contábil-financeira, conforme dispõe o artigo 112
+da Lei nº 5.764/1971, ou de uma declaração, sob as penas da lei, de que tal auditoria não foi
+exigida pelo órgão fiscalizador.
+
+​ ​ 6.3.2.4. No caso de Microempreendedor Individual – MEI, deverá ser apresentada
+Declaração Anual do Faturamento emitido pelo Portal do Empreendedor, no que couber.
+
+​ 6.3.3. Comprovação da boa situação financeira do fornecedor mediante obtenção de
+índices de Liquidez Geral (LG), Solvência Geral (SG) e Liquidez Corrente (LC), iguais ou superiores a
+1 (um), nos dois balanços requeridos no item 6.3.2, obtidos pela aplicação das seguintes fórmulas:
+
+
+=== D01 PAGE 49 ===
+<u>Ativo Circulante + Realizável a Longo Prazo</u>
+LG =
+Passivo Circulante + Passivo Não Circulante
+
+
+
+SG =
+
+
+
+<u>Ativo Total</u>
+Passivo Circulante + Passivo Não Circulante
+
+
+
+<u>Ativo Circulante</u>
+LC =
+Passivo Circulante
+
+​ ​ 6.3.3.1. Os fornecedores que apresentarem um resultado igual ou menor que um (<
+1) em qualquer dos índices de Liquidez Geral (LG), Solvência Geral (SG) e Liquidez Corrente (LC),
+deverão comprovar capital.
+
+​ ​ 6.3.3.2. O atendimento dos índices econômicos previstos neste item deverá ser
+atestado mediante declaração assinada por profissional habilitado da área contábil, acompanhada
+de memória de cálculo, com duas casas decimais, desprezando-se as demais, constando o n.º de
+registro no Conselho Regional de Contabilidade – CRC, apresentado pelo fornecedor.
+
+
+6.3.3.3. A empresa licitante deverá demonstrar e comprovar através do último **BALANÇO**
+**PATRIMONIAL** que possui **PATRIMÔNIO LÍQUIDO** mínimo de **1% (UM POR CENTO)** do valor total
+estimado da contratação, conforme estabelece art. 69, §4º da Lei Federal nº. 14.133/2021. Segue
+demonstração do cálculo:
+
+
+
+
+
+
+
+
+
+
+
+|A|B|C|D|
+|---|---|---|---|
+|**LOTE**|**VALOR TOTAL MÁXIMO**<br>**DESTA CONTRATAÇÃO –**<br>**R$**<br> <br>**(VER ITEM – 20.1, DESTE**<br>**TERMO DE REFERÊNCIA)**|**PERCENTUAL MÍNIMO DE**<br>**PATRIMÔNIO LÍQUIDO**<br>**EXIGIDO - %**|**VALOR MÍNIMO DE PATRIMÔNIO**<br>**LÍQUIDO QUE DEVERÁ SER**<br>**COMPROVADO PELA EMPRESA LICITANTE**<br>**– R$**<br> <br>**D = B X C%**|
+|**1 **|**R$ 22.302.310,00**|**1%**|**R$ 223.023,10**|
+
+
+6.4. Os **critérios de qualificação técnica** a serem atendidos pelo fornecedor são:
+
+​ 6.4.1. Comprovação de aptidão para a execução dos serviços similares de complexidade
+tecnológica e operacional equivalente ou superior ao objeto da contratação, ou com o item ou
+
+
+=== D01 PAGE 50 ===
+grupo pertinente, mediante a apresentação de certidão(ões) ou atestado(s) fornecido(s) por
+pessoas jurídicas de direito público ou privado.
+
+
+6.4.1.1. Será admitida, para fins de comprovações, o(s) atestado(s) deverá(ão) referir-se à
+execução de objeto no âmbito de sua atividade econômica principal ou secundária
+especificadas no contrato social vigente. Os atestados deverão comprovar experiência
+em:
+
+​ ​ a) Prestação de serviços de capacitação ou formação continuada de professores em
+​ ​ tecnologias educativas ou inteligência artificial;
+​ ​ b) Fornecimento de plataforma digital educacional com funcionalidades de ​
+​ ​ inteligência artificial.
+
+6.4.1.2. O fornecedor disponibilizará, caso solicitado pelo agente público, todas as
+informações necessárias à comprovação da legitimidade dos atestados apresentados,
+encaminhando, dentre outros documentos, cópia do contrato que lastreou a
+contratação, endereço atual da Contratante e local em que foi executado o objeto.
+
+6.4.2. Atestado de vistoria assinado pelo servidor responsável ou declaração do licitante na
+forma do Item 5 deste Termo de Referência.
+
+
+6.4.3. Com relação ao fornecimento do software, a licitante deverá ser proprietária
+intelectual do mesmo e apresentar cópia de Certidão do Registro em seu nome emitida pelo orgão
+responsável, demonstrando desta forma habilitada a operacionalizar contratos, a fornecer serviços
+de suporte ao software fornecido, e escalar problemas de suporte para a fabricante quando
+necessário (para os softwares de bilhetagem e gestão de documentos).
+
+
+6.5. A licitante melhor classificada deverá disponibilizar o software a ser utilizado ao departamento
+de tecnologia da informação da contratante em até 02 (dois) dias úteis, devendo este avaliar o
+atendimento a todos os itens previstos no termo de referência no que tange às características
+técnicas, funcionalidades desejadas e desempenho.
+
+
+6.5.1. Após a análise das funcionalidades, o setor responsável emitirá parecer técnico em
+que conste o aceite definitivo ou a reclusa, dando continuidade ao processo licitatório. Deverá
+atender 100% (cem por cento) dos itens apresentados no TR.
+
+
+6.5.2. Na hipótese de recusa da solução pelo setor responsável, a licitante será declarada
+inabilitada, situação em que será avaliada a próxima licitante, na ordem de classificação das
+propostas.
+
+
+=== D01 PAGE 51 ===
+6.6. Em relação às fornecedoras cooperativas será, ainda, exigida a seguinte documentação
+complementar:
+
+
+6.6.1. A relação dos cooperados que atendem aos requisitos técnicos exigidos para a
+contratação e que executarão o contrato, com as respectivas atas de inscrição e a comprovação de
+que estão domiciliados na localidade da sede da cooperativa, respeitado o disposto no inciso XI do
+art. 4º, inciso I do art. 21, e §§ 2º a 6º do artigo 42 da Lei n.º 5.764/1971;
+
+
+6.6.2. A declaração de regularidade de situação do contribuinte individual – DRSCI, para
+cada um dos cooperados indicados;
+
+
+6.6.3. A comprovação do capital social proporcional ao número de cooperados necessários à
+prestação do serviço;
+
+
+6.6.4. O registro previsto no art. 107 da Lei n.º 5.764/1971;
+
+6.6.5. A comprovação de integração das respectivas quotas-partes por parte dos cooperados que
+executarão o contrato.
+​
+**7. CONTRATAÇÃO:**
+
+
+7.1. Será firmado um contrato com licitante vencedor no qual terá vigência de 1 (um) ano,
+contados da data de sua assinatura, podendo ser prorrogado pelo período máximo de 10 (dez)
+anos, na forma do artigo 107 da Lei nº 14.133/2021.
+
+
+7.2. Decorrido o prazo de 05 (cinco) dias úteis, contados do recebimento do comunicado
+oficial para assinatura do contrato, observado o disposto no art. 90 da Lei 14.133/2021 e não
+tendo a empresa vencedora comparecido ao chamamento nas condições estabelecidas no edital
+de licitação, sob pena de decair o direito à contratação, sem prejuízo das sanções previstas nesta
+Lei.
+
+
+7.3. Os bens poderão ser rejeitados, no todo ou em parte, quando em desacordo com as
+especificações constantes neste Termo de Referência e na proposta, devendo ser substituídos no
+prazo de 5 (cinco) dias, a contar da notificação da contratada, às suas custas, sem prejuízo da
+aplicação das penalidades.
+
+
+​ 7.4. Está previsto a negociação com o contratado ou a extinguir o contrato, sem ônus,
+quando não dispuser de créditos orçamentários para sua continuidade ou quando entender que o
+contrato não mais lhe oferece vantagem, de acordo com o inciso III do artigo 106, inciso III, e
+parágrafo 1º, da Lei nº 14.133/2021. Essa extinção contratual ocorrerá apenas na próxima data de
+
+
+=== D01 PAGE 52 ===
+aniversário do contrato e não poderá ocorrer em prazo inferior a 2 (dois) meses, contado da
+referida data.
+
+**8. OBRIGAÇÕES DA CONTRATANTE**
+
+**8.1- OBRIGAÇÕES GERAIS:**
+
+8.1.1. Efetuar o pagamento à Contratada nas condições e preços pactuados;
+
+8.1.2. Assegurar o livre acesso dos empregados da Contratada a todos os locais onde se fizerem
+necessários para a execução dos serviços;
+
+8.1.3. Acompanhar, fiscalizar e avaliar o cumprimento das obrigações da Contratada, através de
+servidor especialmente designado;
+
+8.1.4. Verificar minuciosamente, no prazo fixado, a conformidade dos serviços recebidos
+provisoriamente com as especificações constantes neste Termo de Referência, para fins de
+aceitação e recebimento definitivo;
+
+8.1.5. Anotar em registro próprio todas as ocorrências relacionadas com a execução dos serviços
+contratados, determinando o que for necessário à regularização das faltas ou irregularidades
+observadas;
+
+8.1.6. Rejeitar, no todo ou em parte, os serviços executados em desacordo com as especificações
+estabelecidas neste Termo de Referência, em cumprimento ao disposto no § 1º do artigo 140 da
+Lei nº 14.133/2021;
+
+8.1.7. Notificar por escrito o preposto da Contratada da não aceitação do serviço, se for o caso,
+para que seja refeito ou corrigido, sem prejuízo da aplicação das sanções administrativas cabíveis e
+eventual rescisão contratual;
+
+8.1.8. Aplicar as sanções administrativas contratuais, quando necessário;
+
+8.1.9. Efetuar o pagamento à CONTRATADA de acordo com o estabelecido no Contrato levando em
+consideração o proporcional dos quantitativos efetivamente utilizados;
+
+
+8.1.10. Fornecer à CONTRATADA todos os esclarecimentos, informações e cópias de todas as
+normas relativas ao cumprimento do objeto;
+
+
+8.1.11. Fiscalizar a execução do objeto podendo notificar formalmente a CONTRATADA de qualquer
+irregularidade encontrada na execução do Contrato;
+
+
+=== D01 PAGE 53 ===
+8.1.12. Manter o sigilo sobre a tecnologia e as técnicas da CONTRATADA a que tenha acesso;
+
+8.1.13. Notificar por escrito o preposto da CONTRATADA da não aceitação do serviço, se for o caso,
+para que seja refeito ou corrigido, sem prejuízo da aplicação das sanções administrativas cabíveis e
+eventual rescisão contratual;
+
+
+8.1.14. Fornecer informações necessárias para configuração da plataforma;
+
+
+8.1.15. Disponibilizar infraestrutura de rede adequada nas escolas;
+
+
+8.1.16. Designar equipe de gestão do projeto;
+
+
+8.1.17. Facilitar acesso às unidades escolares para treinamentos;
+
+
+8.1.18. Garantir participação dos servidores nas capacitações;
+
+
+8.1.19. Fornecer feedback sobre o uso da plataforma.
+
+
+**8.2. OBRIGAÇÕES DO ÓRGÃO OU ENTIDADE GERENCIADORA DA ATA DE REGISTRO DE PREÇOS​**
+
+
+**​** 8.2.1. Promover todos os atos necessários à instrução processual para a realização da
+licitação ou procedimento de contratação direta;
+
+
+​ 8.2.2. Gerenciar a ata de registro de preços;
+
+
+​ 8.2.3. Adotar as medidas de gerenciamento, através do sistema informatizado, necessárias
+a assegurar que seja concedida prioridade de aquisição dos produtos das cotas reservadas à
+participação exclusiva de microempresas, empresas de pequeno porte, microempreendedores
+individual e cooperativas, ressalvados os casos em que a cota reservada for inadequada para
+atender as quantidades ou as condições do pedido, justificadamente.
+
+
+​ 8.2.4. Autorizar a adesão das unidades participantes à ata de registro de preços;
+
+
+​ 8.2.5. Deliberar quanto à inclusão posterior de participantes que não manifestaram
+interesse durante o período de divulgação da intenção de registro de preços;
+
+
+​ 8.2.6. Indicar às unidades não participantes, sempre que solicitado, os fornecedores
+beneficiários da ata de registro de preços;
+
+
+​ 8.2.7. Conduzir os procedimentos relativos a eventuais alterações e atualizações dos preços
+registrados e, quando necessário, lavrar os correspondentes termos aditivos à ata para refletir os
+novos preços, divulgando-os às unidades participantes; e
+
+
+=== D01 PAGE 54 ===
+​ 8.2.8. Remanejar os quantitativos da ata, observados os procedimentos dispostos no art.
+281 do Decreto Municipal nº 7.178/2023; **​**
+
+
+**​** 8.2.9. Comunicar eventual prática de infrações administrativas pelo fornecedor à Comissão
+Permanente de Apuração de Infrações – CPAI, acompanhada dos meios de prova correspondentes.
+
+
+**8.3. OBRIGAÇÕES DOS ÓRGÃOS E ENTIDADES PARTICIPANTES DA ATA DE REGISTRO DE PREÇOS**
+
+
+**​** 8.3.1. Realizar o levantamento da sua expectativa de consumo dos bens ou contratação dos
+serviços para os itens que pretenda incluir no registro de preços, durante o período de vigência da
+ata;
+
+
+​ 8.3.2. Garantir que os atos relativos à inclusão no registro de preços estejam formalizados e
+aprovados pela autoridade competente;
+
+
+​ 8.3.3. Formalizar Termo de Adesão à Ata de Registro de Preços e submetê-lo à apreciação
+da unidade gerenciadora;
+
+
+​ 8.3.4. Tomar conhecimento da ata de registro de preços, bem como acompanhar eventuais
+alterações ocorridas, com o objetivo de assegurar, quando de seu uso, o correto cumprimento de
+suas disposições;
+
+
+​ 8.3.5. Conceder prioridade de aquisição dos produtos das cotas reservadas à participação
+exclusiva de microempresas, empresas de pequeno porte, microempreendedores individual e
+cooperativas, ressalvados os casos em que a cota reservada for inadequada para atender as
+quantidades ou as condições do pedido, justificadamente;
+
+
+​ 8.3.6. Designar o fiscal do contrato, da ordem de fornecimento ou da ordem de serviço
+emitidos em decorrência da ata de registro de preços, a quem competirá observar as regras sobre
+fiscalização e acompanhamento do contrato nos termos de regulamento emitido por ato conjunto
+do Procurador-Geral do Município, do Controlador-Geral do Município e do Secretário Municipal
+do Planejamento, Orçamento e Gestão;
+
+
+​ 8.3.7. Zelar pelos atos relativos ao cumprimento das obrigações assumidas pelo particular
+signatário;
+
+
+​ 8.3.8. Aplicar, garantida a ampla defesa e o contraditório, as penalidades decorrentes do
+descumprimento do pactuado na ata de registro de preços, em relação à sua demanda registrada,
+ou do descumprimento das obrigações contratuais, em relação às suas próprias contratações; e
+
+
+​ 8.3.9. Informar à unidade gerenciadora a eventual recusa do fornecedor em atender as
+condições estabelecidas no Edital ou no Aviso de Contratação Direta, no termo de referência ou
+
+
+=== D01 PAGE 55 ===
+projeto básico, ou na ata de registro de preços, eventuais divergências relativas à execução do
+objeto, bem como a recusa do fornecedor em celebrar contrato, ordem de serviço ou ordem de
+fornecimento injustificadamente durante a vigência da ata de registro de preços.
+
+
+​ 8.3.10. Celebrar contratações decorrentes da ata de registro de preços somente após a
+autorização, pela unidade gerenciadora, do correspondente Termo de Adesão.
+
+
+**9. OBRIGAÇÕES DA CONTRATADA** ​
+
+**9.1. Obrigações gerais**
+
+​ 9.1.1. Executar o serviço objeto desta contratação de acordo com as condições e prazos
+propostos, e demais especificações constantes neste Termo de Referência;
+
+9.1.1.1. Fornecer a plataforma de IA educacional conforme especificações técnicas.
+
+9.1.1.2. Realizar a implantação dentro dos prazos estabelecidos.
+9.1.1.3. Garantir a disponibilidade e performance dos serviços conforme SLA.
+9.1.1.4. Executar treinamentos e capacitações previstas.
+9.1.1.5. Realizar atualizações e melhorias da plataforma.
+9.1.1.6. Apresentar relatórios mensais de uso e performance.
+9.1.1.6. Garantir backup e recuperação de dados.
+
+​ 9.1.2. Refazer ou corrigir, obrigatoriamente, qualquer serviço que esteja em
+desconformidade no mesmo prazo definido para execução, ou em prazo específico caso tenha sido
+definido em cláusula própria deste Termo de Referência ou pelo fiscal do contrato;
+
+​ 9.1.3. Manter seus empregados, quando nas dependências da Contratante, devidamente
+identificados com crachá subscrito pela Contratada;
+
+9.1.3.1. Apresentarão setor competente da CONTRATANTE, após o início da prestação dos
+serviços, relação com dos empregados, devidamente, digitada e com foto, contendo dados de
+identificação pessoal, qualificação – incluindo nível de escolaridade e endereço, os quais deverão
+ser necessariamente, capazes, maiores de idade e portadores de bons antecedentes, seguindo
+todas as exigências previstas neste Termo de Referência. A CONTRATANTE se reserva o direito de
+impugnar qualquer empregado da CONTRATADA que, a seu juízo, não preencha as condições
+exigidas para os serviços objeto deste Contrato;
+
+​ 9.1.4. Manter durante toda a execução do contrato, todas as condições de habilitação e
+qualificação exigidas na contratação;
+
+
+=== D01 PAGE 56 ===
+​9.1.5. Cumprir as exigências de reserva de cargos prevista em lei, bem como outras normas
+específicas, para pessoas com deficiência, para reabilitado da Previdência Social e para aprendiz;
+
+​ 9.1.6. Designar formalmente o preposto da empresa para atuar junto à Contratante
+durante a execução contratual.
+
+9.1.6.1. A Contratada deverá manter preposto no local do serviço para representá-lo na
+execução do contrato.
+9.1.6.2. A indicação ou a manutenção do preposto da Contratada poderá ser recusada
+pela Contratante, desde que devidamente justificada, devendo a Contratada designar outro para o
+exercício da atividade.
+
+​ 9.1.7. Prestar os esclarecimentos que forem solicitados pela Contratante, bem como dar
+ciência, imediatamente e por escrito, de qualquer anormalidade que verificar quando da execução
+do objeto desta contratação;
+
+​ 9.1.8. Dispor-se a toda e qualquer fiscalização da Contratante, no tocante ao fornecimento
+do objeto;
+
+​ 9.1.9. Comunicar imediatamente à Contratante qualquer alteração ocorrida no endereço,
+conta bancária e outros julgados necessários para o recebimento de correspondência;
+
+​ 9.1.10. Aceitar nas mesmas condições contratuais os acréscimos ou supressões que se
+fizerem necessários, de até 25% (vinte e cinco por cento) do valor inicialmente contratado,
+observado o disposto no artigo 125 da Lei nº 14.133/2021, servindo como base de cálculo para as
+alterações os preços unitários constantes na proposta vencedora;
+
+​ 9.1.11. Indenizar terceiros, bem como a Contratante, mesmo em caso de ausência ou
+omissão de fiscalização de sua parte, por quaisquer danos ou prejuízos causados, devendo a
+Contratada adotar todas as medidas preventivas, com fiel observância as exigências das
+autoridades competentes e as disposições legais vigentes;
+
+​ 9.1.12. Responsabilizar-se por quaisquer multas, indenizações ou despesas impostas à
+Contratada pela Contratante, em decorrência do descumprimento de lei ou de regulamento a ser
+observado na execução do contrato;
+
+​ 9.1.13. Responsabilizar-se pelos encargos trabalhistas, previdenciários, fiscais e comerciais,
+resultantes da execução do contrato;
+
+
+=== D01 PAGE 57 ===
+​ ​ 9.1.13.1. A inadimplência da Contratada em relação aos encargos trabalhistas,
+fiscais e comerciais não transferirá à Contratante a responsabilidade pelo seu pagamento e não
+poderá onerar o objeto do contrato.
+
+​ 9.1.14. Autorizar a Contratante a descontar o valor correspondente a danos ou prejuízos
+diretamente das faturas pertinentes aos pagamentos que lhe forem devidos, ou da garantia
+contratual, se houver, independentemente de qualquer procedimento judicial, assegurada a prévia
+defesa;
+
+​ 9.1.15. Comunicar imediatamente à CONTRATANTE a ocorrência de associação com
+outrem, cessão ou transferência total ou parcial, bem como a fusão, cisão ou incorporação, para
+conhecimento e adoção das providências necessárias, inclusive quanto à análise de viabilidade de
+manutenção da relação contratual.
+
+​ 9.1.16. Não transferir a outrem, no todo ou em parte, o contrato firmado com a
+CONTRATANTE, sem prévia e expressa anuência.
+
+**9.2. Obrigações relativas à Lei Geral de Proteção de Dados – LGPD**
+
+​ 9.2.1. As partes declaram ciência e anuência à obrigação de cumprimento das disposições
+da Lei nº 13.709, de 14 de agosto de 2018 (LGPD), quanto a todos os dados pessoais a que tenham
+acesso em razão do certame ou do contrato administrativo firmado, a partir da apresentação da
+proposta no procedimento de contratação.
+​
+​ ​ 9.2.1.1. A Contratada declara ter ciência de que os dados a que tiver acesso devem
+ser utilizados apenas para as finalidades indicadas pela Contratante e de acordo com a boa-fé e
+com os princípios constantes no art. 6º da LGPD.
+​ ​
+​ ​ 9.2.1.2. É expressamente vedado o compartilhamento de dados pessoais.
+
+​ ​ ​ 9.2.1.2.1. No caso de uma excepcionalidade, caberá à Contratada informar à
+Contratante prévia e formalmente, ficando o compartilhamento condicionado à sua autorização
+expressa.
+
+​ ​ ​ 9.2.1.2.2. Sendo o consentimento do titular a única base legal utilizada para
+
+- tratamento de dados pessoais, a autorização de que trata o inciso I estará condicionada à
+assinatura de novo Termo de Consentimento pelo titular de dados, a ser providenciado única e
+exclusivamente pela Contratante.
+
+​ ​ 9.2.1.3. Nos casos em que for admitida em contrato a subcontratação, a
+Contratante deverá ser informada no prazo de até 5 (cinco) dias úteis sobre a intenção de
+
+
+=== D01 PAGE 58 ===
+contratação de suboperadores pela Contratada, condicionando-se a contratação à anuência
+expressa da Contratante.
+
+​ ​ ​ 9.2.1.3.1. A Contratada deverá exigir de suboperadores e subcontratados o
+cumprimento dos deveres da presente cláusula, permanecendo integralmente responsável por
+garantir sua observância.
+
+**​** **​** 9.2.1.4. Terminado o tratamento dos dados nos termos do art. 15 da LGPD, é dever
+da contratada eliminá-los, com exceção das hipóteses do art. 16 da LGPD, incluindo aquelas em
+que houver necessidade de guarda de documentação para fins de comprovação do cumprimento
+de obrigações legais ou contratuais e somente enquanto não prescritas essas obrigações.
+
+​ ​ 9.2.1.5. É dever da contratada fomentar e disponibilizar treinamento e ações de
+conscientização relacionados à Proteção de dados pessoais e Privacidade aos responsáveis pela
+execução do contrato, garantindo, assim, a implementação de Boas Práticas e Governança, nos
+termos dos artigos 50 e 51 da LGPD.
+**​**
+
+**​** **​** 9.2.1.6. A Contratante poderá realizar diligência e/ou auditorias para aferir o
+cumprimento de todos os itens constantes na presente cláusula, devendo a Contratada atender
+prontamente eventuais pedidos de comprovação formulados, em prazo não superior a 2 (dois) dias
+úteis.
+
+**​** **​** 9.2.1.7. A Contratada deverá prestar, no prazo fixado pela Contratante, prorrogável
+uma única vez mediante justificativa aceita pela Contratante, quaisquer informações acerca dos
+dados pessoais tratados em decorrência do presente contrato para cumprimento da LGPD,
+inclusive quanto a eventual descarte realizado.
+
+**​** **​** 9.2.1.8. Bancos de dados formados a partir de contratos administrativos,
+notadamente aqueles que se proponham a armazenar dados pessoais, devem ser mantidos em
+ambiente virtual controlado, com registro individual rastreável de tratamentos realizados (LGPD,
+art. 37), com cada acesso, data, horário e registro da finalidade, para efeito de responsabilização,
+em caso de eventuais omissões, desvios ou abusos.
+
+**​** **​** 9.2.1.9. Os bancos de dados a que se refere o item 9.2.1.8 devem ser desenvolvidos
+em formato interoperável, a fim de garantir a reutilização desses dados pela Administração nas
+hipóteses previstas na LGPD, bem como o atendimento de direitos dos titulares de dados,
+notadamente o direito de acesso.
+
+
+=== D01 PAGE 59 ===
+**​** **​** 9.2.1.10. A Contratada declara estar ciente e de acordo de que as previsões desta
+cláusula estão sujeitas a alterações, mormente no que diz respeito aos procedimentos de
+tratamento de dados pessoais.
+
+​ ​ ​ a) As alterações a que se referem o item 9.2.1.10 podem ocorrer quando
+indicado pela Contratante e/ou pela autoridade competente, em especial a ANPD por meio de
+opiniões técnicas ou recomendações, editadas na forma da LGPD.
+
+​ ​ ​ b) Nas hipóteses a que se refere o item 9.2.1.10, a alteração será formalizada
+por intermédio de assinatura de Termo Aditivo ao Contrato.
+
+​ ​ 9.2.1.11.Fica estabelecida a vedação de transferência de dados pessoais constantes
+na base de dados da Contratante a empresas privadas, com exceção à previsão dos incisos I a V do
+§ 1º do artigo 26 da LGPD.
+
+​ ​ ​ 9.2.1.11.1 Sendo constatada a ocorrência de uma das exceções previstas nos
+incisos indicados no item 9.2.1.11, as partes declaram que comunicarão à Autoridade Nacional de
+Proteção de Dados no prazo de 5 (cinco) dias úteis, a contar da celebração do contrato, nos termos
+do § 2º do artigo 26 da LGPD.
+
+**10. MODELO DE EXECUÇÃO DO OBJETO**
+
+**10.1. Prazo e forma de execução do serviço**
+
+10.1.1. O prazo para a execução dos serviços deverá atender as demandas especificadas neste
+Termo de Referência de até 30 (trinta) dias, contados a partir da assinatura do contrato no que diz
+respeito exclusivamente à etapa de disponibilização, configuração e implantação da solução.
+
+​ 10.1.2. O prazo para execução dos serviços poderá ser prorrogado, desde que devidamente
+justificado e aceito pelo órgão contratante.
+
+​ 10.1.3. A execução do serviço prestado ocorrerá no endereço solicitado de acordo com a
+demanda, dentro dos endereços contidos no Anexo II deste termo de referência.
+
+**10.2. Da subcontratação**
+
+​ 10.2.1. Não será admitida a subcontratação do objeto.
+
+**11. DO MODELO DE GESTÃO DO CONTRATO**
+
+
+=== D01 PAGE 60 ===
+11.1. O contrato deverá ser executado fielmente pelas partes de acordo com as cláusulas
+avençadas e as disposições da Lei nº 14.133/2021, e cada parte responderá pelas consequências
+de sua inexecução total ou parcial.
+
+11.2. Em caso de impedimento, ordem de paralisação ou suspensão do contrato, o cronograma de
+execução será prorrogado automaticamente pelo tempo correspondente, anotadas tais
+circunstâncias através de termo de apostilamento ao contrato.
+
+11.3. A Contratante exercerá ampla e irrestrita fiscalização na execução objeto contratado, por
+meio de gestor e fiscal integrantes do Departamento de Educação Básica DEB/SEMED e do
+Departamento de Tecnologia de Informação, a serem oportunamente designados, nos termos do
+artigo 20 do Decreto Municipal nº 7.177/2023 e dos artigos 69 a 86 da Instrução Normativa
+Conjunta PGM/CGM/SEPLOG nº 002/2023.
+
+​ 11.3.1. O fiscal designado acompanhará e anotará em registro próprio todas as ocorrências
+relacionadas com a execução do objeto, determinando o que for necessário à regularização de
+falhas ou defeitos observados.
+
+​ 11.3.2. O fiscal designado informará a seus superiores, em tempo hábil para a adoção das
+medidas necessárias, a situação que demandar decisão ou providência que ultrapasse sua
+competência.
+
+​ 11.3.3. O fiscal do contrato poderá ser auxiliado pelos órgãos de assessoramento jurídico e
+de controle interno da Administração, que deverão dirimir dúvidas e subsidiá-lo com informações
+relevantes para prevenir riscos na execução contratual, na forma dos artigos 74 e 75 do Decreto
+Municipal nº 7.177/2023, e dos artigos 316 e 317 do Decreto Municipal nº 7.178/2023, conforme
+
+- caso.
+
+​ 11.3.4. A fiscalização de que trata este item não exclui nem reduz a responsabilidade da
+Contratada, inclusive perante terceiros, por qualquer irregularidade, ainda que resultante de
+imperfeições técnicas ou vícios redibitórios, e, na ocorrência desta, não implica em
+corresponsabilidade da Administração ou de seus agentes e prepostos, em conformidade com o
+artigo 120 da Lei nº 14.133/2021.
+
+**11.4. Critérios de recebimento e aceitação do objeto**
+
+​ ​ 11.4.1. Os serviços serão recebidos provisoriamente no prazo de até 5 (cinco) dias
+úteis, contado do atendimento às demandas apresentadas pela contratante, pelo responsável pelo
+acompanhamento e fiscalização do contrato, mediante termo detalhado, quando verificado o
+cumprimento de exigências de caráter técnico.
+
+
+=== D01 PAGE 61 ===
+​ ​ 11.4.1.1. Os serviços poderão ser rejeitados, no todo ou em parte, quando em
+desacordo com as especificações constantes neste Termo de Referência e na proposta, devendo
+ser corrigidos no prazo de 10 (dez) dias corridos, a contar da notificação da Contratada, às suas
+custas, sem prejuízo da aplicação das penalidades.
+
+11.4.1.2. Será realizada inspeção minuciosa de todos os serviços executados com a finalidade de
+verificar a adequação dos serviços e constatar e relacionar os arremates, retoques ou revisões que
+se fizerem necessários.
+
+11.4.1.3. Ao final de cada período de faturamento, o fiscal técnico do contrato irá apurar o
+resultado das avaliações da execução do objeto e, se for o caso, a análise do desempenho e
+qualidade da prestação dos serviços realizados em consonância com os indicadores previstos, que
+poderá resultar no redimensionamento de valores a serem pagos à contratada, registrando em
+relatório a ser encaminhado ao gestor do contrato.
+
+11.4.1.4. O recebimento provisório ficará sujeito, quando cabível, à conclusão de todos os testes
+de campo e à entrega dos Manuais e instruções exigíveis.
+
+11.4.1.5. No prazo indicado no item 11.4.1, o fiscal ou a equipe de fiscalização deverá elaborar
+relatório circunstanciado de acordo com suas atribuições e encaminhá-lo ao gestor do contrato.
+
+
+11.4.2. Os serviços serão recebidos definitivamente no prazo de até 30 (trinta) dias,
+contados do recebimento provisório, mediante termo detalhado, após verificação da qualidade e
+quantidade do serviço executado, observadas as seguintes diretrizes:
+
+​ ​ 11.4.2.1. Realizar a análise dos relatórios e de toda a documentação apresentada
+pela fiscalização e, caso haja irregularidades que impeçam a liquidação e o pagamento da despesa,
+indicar as cláusulas contratuais pertinentes, solicitando à Contratada, por escrito, as respectivas
+correções;
+
+​ ​ 11.4.2.2. Emitir termo circunstanciado para efeito de recebimento definitivo dos
+serviços prestados, com base nos relatórios e documentações apresentadas; e
+
+​ ​ 11.4.2.3. Comunicar ao fornecedor para que emita a Nota Fiscal ou Fatura, com o
+valor exato dimensionado pela fiscalização.
+
+​ 11.4.3. Na hipótese de a verificação a que se refere o item 11.4.2 não ser procedida dentro
+do prazo fixado, reputar-se-á como realizada, consumando-se o recebimento definitivo no dia do
+esgotamento do prazo.
+
+
+=== D01 PAGE 62 ===
+11.4.4. O aceite ou aprovação do(s) serviço(s) pela Administração Pública, na forma do § 2º do
+artigo 140 da Lei nº 14.133/2021, não exclui a responsabilidade civil pela solidez e pela segurança
+do serviço nem a responsabilidade ético-profissional pela perfeita execução do contrato, nos
+limites estabelecidos pela lei ou pelo contrato, ou disparidades com as especificações
+estabelecidas neste Termo de Referência, verificadas posteriormente, garantindo-se à
+Administração Pública as faculdades previstas no artigo 18 da Lei n.º 8.078/1990 – Código de
+Defesa do Consumidor.
+
+**11.5. Rotinas de fiscalização**
+
+​ 11.5.1. Serão designados servidores do Departamento da Tecnologia da Informação - DTI,
+para atuarem como gestor e fiscal no momento da formalização do contrato;
+
+
+11.5.2. Será utilizado como mecanismo formal de comunicação e-mail aplicativos de
+mensagens e ligações telefônicas para troca de informações entre CONTRATANTE e a
+CONTRATADA, em caso de questionamentos formais via e-mail a empresa CONTRATADA
+terá o prazo de 3 (três) dias úteis para se pronunciar.
+
+
+11.5.3. Durante a execução do objeto, o fiscal técnico deverá monitorar constantemente o
+nível de qualidade dos serviços, para evitar a sua degeneração, devendo intervir para
+requerer à CONTRATADA a correção das faltas, falhas e irregularidades constatadas.
+
+
+11.5.4. A conformidade do material/técnica/equipamento a ser utilizado na execução dos
+serviços deverá ser verificada acompanhado de o documento da CONTRATADA que
+contenha a relação detalhada dos mesmos, de acordo com o estabelecido neste Termo de
+Referência, informando as respectivas quantidades e especificações técnicas, tais como:
+marca, qualidade e forma de uso.
+
+
+11.5.5. Haverá inspeções adicionais conforme necessário para garantir que todas as
+questões identificadas sejam devidamente resolvidas e que o projeto continue em
+conformidade com as especificações.
+
+
+11.5.6. Utilize softwares específicos para gerenciar o projeto e as atividades de fiscalização
+como Microsoft Project, Asana, Trello, entre outros.
+
+
+11.5.7. As instalações deverão ser certificadas com base nas normas.
+
+
+=== D01 PAGE 63 ===
+11.5.8. As disposições previstas nesta cláusula não excluem o disposto no Anexo VIII da
+Instrução Normativa SEGES/MP n.º 05, de 2017, aplicável no que for pertinente à
+contratação.
+
+​ 11.5.9. A fiscalização de que trata esta cláusula não exclui nem reduz a responsabilidade da
+CONTRATADA, inclusive perante terceiros, por qualquer irregularidade, ainda que resultante de
+imperfeições técnicas, vícios redibitórios, ou emprego de material inadequado ou de qualidade
+inferior e, na ocorrência desta, não implica corresponsabilidade da CONTRATANTE ou de seus
+agentes, gestores e fiscais, de conformidade na Lei 14.133 de 2021.
+
+**12. PAGAMENTO, CRITÉRIOS DE MEDIÇÃO E DO EQUILÍBRIO ECONÔMICO-FINANCEIRO**
+
+**12.1. Do pagamento**
+
+
+​12.1.1. Deverá ser realizada a liquidação da despesa no prazo de até 30 (trinta) dias, com o
+posterior pagamento por meio de crédito em conta bancária de titularidade da Contratada, no
+prazo de até 30 (trinta) dias, contados a partir da apresentação da Nota Fiscal ou Fatura,
+devidamente certificada pelo fiscal do contrato, responsável pelo recebimento do objeto.
+
+​ ​ 12.1.1.1. **Caso o objeto da contratação contemple a prestação de serviços e a**
+**aquisição de bens, o fornecedor deverá emitir uma nota fiscal para o fornecimento de material e**
+**uma nota fiscal para a prestação de serviços, considerando o percentual do objeto que**
+**corresponde a material e o percentual que corresponde a serviço indicado neste Termo de**
+**Referência, incidindo sobre cada uma delas o valor do imposto do ICMS e do ISSQN**
+**correspondente.**
+
+​ ​ 12.1.1.2. Havendo erro na apresentação da Nota Fiscal ou dos documentos
+pertinentes à contratação, ou, ainda, circunstância que impeça a liquidação da despesa, como, por
+exemplo, obrigação financeira pendente, decorrente de penalidade imposta ou inadimplência, o
+pagamento ficará sobrestado até que a Contratada providencie as medidas saneadoras. Nesta
+hipótese, o prazo para pagamento iniciar-se-á após a comprovação da regularização da situação,
+não acarretando qualquer ônus para a Contratante.
+
+​ 12.1.2. A Nota Fiscal ou Fatura deverá ser emitida em conformidade com as unidades de
+medida indicadas no item 3 deste Termo de Referência.
+
+​ ​ 12.1.2.1. Os fornecedores sediados fora do Município de Aracaju devem emitir o
+Registro Auxiliar de Nota Fiscal de Serviço – RANFS a cada serviço prestado, através de prévio
+cadastro na página eletrônica do Município de Aracaju, na forma do Decreto Municipal nº
+3.393/2011 e suas alterações.
+
+
+=== D01 PAGE 64 ===
+​ 12.1.3. O aceite da execução do objeto será feito mediante o devido atesto da Nota Fiscal
+ou Fatura, correspondendo tão somente ao objeto contratado e efetivamente recebido.
+
+​ 12.1.4. No caso de controvérsia sobre a execução do objeto, quanto a dimensão, qualidade
+e quantidade, a parcela incontroversa deverá ser liberada no prazo previsto para pagamento;
+
+​ 12.1.5. Quando do pagamento, será efetuada a retenção tributária prevista na legislação
+aplicável.
+
+​ ​ 12.1.5.1. A Contratada regularmente optante pelo Simples Nacional, nos termos da
+Lei Complementar nº 123, de 2006, não sofrerá a retenção tributária quanto aos impostos e
+contribuições abrangidos por aquele regime. No entanto, o pagamento ficará condicionado à
+apresentação de comprovação, por meio de documento oficial, de que faz jus ao tratamento
+tributário favorecido previsto na referida Lei Complementar.
+
+​ 12.1.6. Para fins de verificação da manutenção dos critérios de habilitação, o(a)
+contratado(a) deverá, na forma do inciso XVI do artigo 92 da Lei nº 14.133/2021, apresentar, junto
+ao documento de cobrança, prova de regularidade perante o FGTS – CRF, Certidões Negativas de
+Débitos junto às Fazendas Federal, Estadual e Municipal do domicílio do contratado, bem como a
+Certidão Negativa de Débitos Trabalhistas.
+
+​ ​ a. Na hipótese de restar configurada a ausência de algum dos documentos exigidos
+ou que a empresa não está regular perante um ou mais dos órgãos elencados no item 12.1.6, o
+ente contratante deve dar continuidade aos trâmites relativos ao pagamento pelos fornecimentos
+já regularmente executados e, concomitantemente, notificar a Contratada para que apresente o(s)
+documento(s) ausente(s) ou adote as providências necessárias à sua regularização fiscal e
+trabalhista junto aos órgãos competentes, conforme o caso, concedendo-lhe prazo específico para
+fazê-lo.
+
+​ ​ b. Uma vez constatada a irregularidade, a emissão de novas ordens de fornecimento
+deve ser suspensa até que seja comprovada pela Contratada a sua regularidade fiscal e trabalhista,
+na forma do item 12.1.6.
+
+​ ​ c. Se, transcorrido o prazo concedido sem que a Contratada tenha apresentado o
+documento faltante ou a comprovação de sua regularidade fiscal e trabalhista, o ente contratante
+deve adotar as providências cabíveis relativas à rescisão contratual com espeque no inciso I do
+artigo 137 da Lei nº 14.133/2021.
+
+​ 12.1.7. Não haverá pagamento antecipado.
+
+
+=== D01 PAGE 65 ===
+​ 12.1.8. No caso de atraso de pagamento, será utilizado, para atualização do valor o Índice
+Nacional de Preços ao Consumidor – INPC/IBGE.
+
+​ ​ 12.1.8.1. Será considerada data do pagamento o dia em que constar como emitida a
+ordem bancária para pagamento.
+
+**12.2. Dos critérios de aferição e medição para faturamento**
+
+
+12.2.1. A avaliação da execução do objeto utilizará as regras dispostas neste item, devendo
+haver o redimensionamento no pagamento com base nos indicadores estabelecidos, sempre que a
+Contratada:
+
+
+a) não produzir os resultados, deixar de executar, ou não executar com a qualidade
+mínima exigida as atividades contratadas; ou
+
+​ ​ b) deixar de utilizar materiais e recursos humanos exigidos para a execução do
+serviço, ou utilizá-los com qualidade ou quantidade inferior à demandada.
+
+**12.3. Do Equilíbrio Econômico-Financeiro**
+
+
+12.3.1. Os preços inicialmente contratados são fixos e irreajustáveis no período de um ano
+contado da data do orçamento estimado.
+
+
+12.3.2. Após o interregno de um ano, os preços contratados serão reajustados pelo IPCA,
+exclusivamente para as obrigações iniciadas e concluídas após a ocorrência da anualidade, e o
+prazo para resposta ao pedido de reajuste será de até 30 dias.
+
+​ ​ 12.3.2.1. O pedido de reajuste deverá ser formulado pela contratada, sob pena de
+preclusão, antes de eventual prorrogação nos termos do inciso I, do § 4º do artigo 92 da Lei nº
+14.133/2021.
+
+​ ​ 12.3.2.2. Nos reajustes subsequentes ao primeiro, o interregno mínimo de um ano
+será contado a partir dos efeitos financeiros do último reajuste.
+
+​ ​ 12.3.2.3. No caso de atraso ou não divulgação do índice de reajustamento, o
+Contratante pagará à Contratada a importância calculada pela última variação conhecida,
+liquidando a diferença correspondente tão logo seja divulgado o índice definitivo.
+
+​ ​ 12.3.2.4. Caso o índice estabelecido para reajustamento venha a ser extinto, ou de
+qualquer forma não possa mais ser utilizado, será adotado, em substituição, o que vier a ser
+determinado pela legislação então em vigor.
+
+
+=== D01 PAGE 66 ===
+​ ​ 12.3.2.5. Na ausência de previsão legal quanto ao índice substituto, as partes
+elegerão novo índice oficial, para reajustamento do preço do valor remanescente, por meio de
+termo aditivo.
+​
+​ 12.3.3. Os reajustes de preço serão formalizados por meio de apostilamento, de acordo
+com o disposto no artigo 136 da Lei n° 14.131/2021.
+
+​ 12.3.4. A Contratante ou a Contratada podem solicitar o reequilíbrio econômico-financeiro
+do contrato, quando verificado fato imprevisível ocorrido após a apresentação da proposta, desde
+que cumpridos os seguintes requisitos:
+
+a)​     - evento seja futuro e incerto;
+b)​     - evento não ocorra por culpa da Contratada;
+c)​ a modificação seja substancial nas condições contratadas, de forma que seja
+
+caracterizada alteração desproporcional entre os encargos da Contratada e a
+retribuição da Contratante;
+d)​ haja nexo causal entre a alteração dos custos com o evento ocorrido e a necessidade
+
+de recomposição da remuneração correspondente em função da majoração ou
+minoração dos encargos da Contratada;
+e)​ seja demonstrado nos autos a quebra de equilíbrio econômico-financeiro do contrato,
+
+por meio de apresentação de planilha de custos e documentação comprobatória
+correlata que demonstre que a contratação se tornou inviável nas condições
+inicialmente pactuadas.
+
+**13. ESTIMATIVA DO VALOR DA CONTRATAÇÃO**
+
+13.1. Estima-se o valor da contratação em **R$ 22.302.310,00 (vinte e dois milhões, trezentos e**
+**dois mil, trezentos e dez reais)**, considerando os valores indicados no item 3 deste documento.
+
+**14. ADEQUAÇÃO ORÇAMENTÁRIA**
+
+14.1. As despesas com o pagamento do referido objeto correrão à conta dos recursos consignados
+no orçamento do Município de Aracaju para os exercícios alcançados pelo prazo de validade da Ata
+de Registro de Preços, a cargo da unidade orçamentária contratante, cujos programas de trabalho
+e elementos de despesas específicos constarão no(a) respectivo(a) contrato ou instrumento
+equivalente.
+
+**15. DAS SANÇÕES ADMINISTRATIVAS**
+
+
+=== D01 PAGE 67 ===
+15.1. As sanções referentes à execução do contrato são aquelas previstas no Edital e nos art. 155 e
+156 da Lei 14.133/2021, consoante gradação da penalidade de multa compensatória discriminada
+a seguir:
+
+​ 15.1.1 – Para a infração de, sem justificativa plausível aceita pela administração, o
+adjudicatário não assinar o Contrato ou não retirar o instrumento equivalente no prazo
+estabelecido, incidirá multa de até 10% (dez por cento) do valor da proposta;
+
+​ 15.1.2 – Para a infração de inexecução total do ajuste e em caso de rescisão contratual por
+inadimplência do Contratado incidirá multa de até 20% (vinte por cento) do valor global do
+Empenho e/ou Contrato;
+
+​ 15.1.3. - Para a infração de inexecução parcial do ajuste ou em qualquer outra
+irregularidade não abrangida incidirá multa de até 10% (dez por cento)do valor remanescente do
+Empenho e/ou Contrato;
+
+​ 15.1.4 – Para o atraso injustificado na entrega do objeto pelo período de até 30 (trinta) dias
+incidirá multa de até 0,033% (zero vírgula zero trinta e três por cento) ao dia sobre o valor global
+do Empenho ou Contrato ou sobre o valor da parte do serviço não prestado;
+
+​ 15.1.5 – Para o atraso injustificado na entrega do objeto pelo período superior a 30 (trinta)
+dias incidirá multa de 0,05% (zero vírgula zero cinco por cento) ao dia sobre o valor global do
+Empenho ou Contrato ou sobre o valor da parte do serviço não prestado;
+
+​ ​ 15.1.5.1. Nas hipóteses dos itens 15.1.4 e 15.1.5., o atraso deve ser contado em dias
+corridos, a partir do primeiro dia útil subsequente ao término do prazo ajustado para a execução
+ou entrega do objeto, até o dia anterior à sua efetivação.
+
+​ ​ 15.1.5.2. A multa a que se refere os itens acima não impede que a Administração
+Pública Municipal rescinda unilateralmente o contrato e aplique as demais sanções previstas neste
+Edital.
+
+**16. SESSÃO DE HOMOLOGAÇÃO PARA VERIFICAÇÃO DE CONFORMIDADE (PROVA DE CONCEITO)**
+
+16.1. Estando a empresa licitante de menor lance devidamente CLASSIFICADA e HABILITADA, essa
+será submetida à **PROVA DE CONCEITO**, **<u>conforme detalhamento abaixo</u>** <u>:</u>
+
+
+16.1.1. O(a) pregoeiro(a) convocará a licitante classificada em primeiro lugar para
+demonstrar sua solução.
+
+
+=== D01 PAGE 68 ===
+16.1.2. A CONVOCAÇÃO FORMAL será realizada na plataforma eletrônica que tramitar o
+certame licitatório (PREGÃO ELETRÔNICO);
+
+
+16.1.3. A PROVA DE CONCEITO será realizada no prazo de até **2 (dois) dias úteis**,
+contados a partir da data de publicação da CONVOCAÇÃO FORMAL na plataforma
+eletrônica que tramitar o certame licitatório (PREGÃO ELETRÔNICO);
+
+
+16.1.4. A PROVA DE CONCEITO será realizada na sede da **SECRETARIA MUNICIPAL DE**
+**EDUCAÇÃO – SEMED**, localizada no seguinte endereço:
+
+
+**​** **AVENIDA MINISTRO GERALDO BARRETO SOBRAL, 1615, BAIRRO JARDINS,**
+**ARACAJU/SE.**
+
+
+16.1.5. Iniciada a PROVA DE CONCEITO, a empresa licitante deverá apresentar **os**
+documentos detalhados abaixo, sob pena de DESCLASSIFICAÇÃO:
+
+
+17.1.5.1 Declaração e comprovação de software próprio através da
+documentação certificadora do INPI - Instituto Nacional da Propriedade
+Industrial, já que, durante a execução do contrato, serão necessários
+serviços de implementação de funcionalidades não vigentes no termo sob
+demanda, para suprir necessidades específicas contidas neste Termo de
+Referência.
+
+
+16.1.6. A verificação de conformidade ocorrerá nos termos do item 4.1 deste Termo de
+Referência em consonância com os critérios levantados no Anexo III, deste Termo de Referência
+e deverá ser realizada em até 1 (um) dia útil da convocação, em horário combinado.
+
+
+=== D01 PAGE 69 ===
+16.1.7. Após a verificação de conformidade, analisada pela banca técnica, será divulgado o
+resultado em até 1 (um) dia útil a partir da data da verificação de conformidade.
+
+
+16.1.8. Sendo assim, a ARREMATANTE do **LOTE** será desclassificada nas seguintes situações:
+​ ​ a)Não comparecimento para a demonstração técnica;
+
+
+b) Baseado no presente Termo de Referência, não atendimento de todos os
+itens mencionados no quadro abaixo:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+|ITEM|DESCRIÇÃO|EM CONFORMIDADE|
+|---|---|---|
+|1|Apresentar declaração e comprovação de software próprio<br>(desenvolvido pela CONTRATADA), através da documentação<br>certificadora do INPI, já que, durante a execução do contrato, serão<br>necessários serviços de implementação de**funcionalidades não**<br>**vigentes**no termo**sob demanda,**para suprir necessidades<br>específicas da CONTRATANTE.|(  ) Sim<br> <br>(  ) Não|
+|2|Demonstrar que o software utiliza modelo de LLM hospedado em<br>infraestrutura própria, demonstrando quantidade mínima de<br>parâmetros de 120 bilhões.|(  ) Sim<br> <br>(  ) Não|
+|3|Demonstrar que o software é capaz de criar planos de aula<br>alinhados à BNCC, considerando o tema da aula, o período escolar e<br>metodologias diversas, com suporte a realizar pesquisas na web,<br>utilizando modelo de LLM.|(  ) Sim<br> <br>(  ) Não|
+|4|Demonstrar que o software é capaz de elaborar Planos Educacionais<br>Individualizados (PEI), a partir do perfil do aluno, considerando<br>histórico escolar, diagnóstico do aluno e necessidades específicas. O<br>sistema precisa estruturar automaticamente o plano com<br>estratégias pedagógicas de ensino, adaptações curriculares, formas<br>de avaliação, recursos de acessibilidade e metas socioemocionais,<br>garantindo alinhamento à BNCC e à inclusão educacional.|(  ) Sim<br> <br>(  ) Não|
+
+
+=== D01 PAGE 70 ===
+|5|Demonstrar o módulo de planejamento completo: configurar um<br>período letivo com disciplina, série, dias da semana e frequência de<br>avaliações; verificar a geração automática da distribuição de aulas e<br>provas, exibida em uma interface de calendário (com colunas por<br>dia da semana, faixa de horários e navegação entre semanas,<br>semelhante a um Google Calendar); realizar edição manual de<br>eventos individuais clicando diretamente nos blocos do calendário;<br>demonstrar a geração de conteúdo de aula via IA a partir de uma<br>das datas geradas; e exportar o planejamento.|( ) Sim<br>( ) Não|
+|---|---|---|
+|6|Demonstrar que o software é capaz de elaborar provas,<br>considerando assuntos, disciplinas, ano escolar, nível de dificuldade,<br>número de questões e tipo de questão e incluir gabarito, utilizando<br>modelo de LLM.|(  ) Sim<br> <br>(  ) Não|
+|7|A Comissão Técnica fornecerá uma avaliação respondida em papel<br>(manuscrita ou impressa), contendo questões objetivas e subjetivas.<br>A licitante deverá fotografar ou digitalizar a avaliação, submeter à<br>plataforma e demonstrar a correção automatizada por inteligência<br>artificial, com identificação de acertos e erros e geração de feedback<br>individualizado.|(  ) Sim<br> <br>(  ) Não|
+|8|A plataforma deverá demonstrar a capacidade de gerar, a partir de<br>temas definidos pela Comissão Técnica no momento da<br>demonstração, todos os seguintes tipos de conteúdo: lista de<br>exercícios com gabaritos; ideias de jogos educativos; proposta de<br>redação; história educativa infantil; letras de música pedagógica;<br>proposta de experimento científico; e proposta de maquete.|(  ) Sim<br> <br>(  ) Não|
+
+
+=== D01 PAGE 71 ===
+|9|A plataforma deverá demonstrar, por meio de recurso de<br>inteligência artificial, a geração automática de apresentação de<br>slides a partir de tema, série/ano e disciplina informados pela<br>Comissão Técnica no momento da demonstração. A apresentação<br>gerada deverá conter estrutura didática coerente, divisão lógica em<br>múltiplos slides, conteúdo textual pertinente ao tema, elementos<br>visuais e sequência adequada ao público-alvo informado,<br>permitindo ainda a edição do conteúdo na própria plataforma e a<br>exportação em formato editável.|( ) Sim<br>( ) Não|
+|---|---|---|
+|10|A Comissão Técnica fornecerá um texto. A plataforma deverá<br>demonstrar a capacidade de reescrever o conteúdo ajustando o<br>nível de linguagem e complexidade para diferentes faixas de<br>compreensão, mantendo a fidelidade conceitual ao conteúdo<br>original.|(  ) Sim<br> <br>(  ) Não|
+|11|Demonstrar que o software possui assistente de IA educacional<br>genérico para suporte em assuntos do currículo escolar, utilizando<br>modelo de LLM.|(  ) Sim<br> <br>(  ) Não|
+|12|Demonstrar que o software permite a interação com assistente de<br>IA educacional genérico por meio de integração com a plataforma<br>WhatsApp (Meta Platforms, Inc.), por ser o canal de mensageria<br>instantânea de maior adoção no Brasil e já utilizado como canal<br>oficial de atendimento ao cidadão por este órgão. A integração<br>deverá ser realizada entre o sistema ofertado e a Meta Platforms,<br>Inc.|(  ) Sim<br> <br>(  ) Não|
+
+
+=== D01 PAGE 72 ===
+|13|Demonstrar o fluxo completo de criação de um assistente virtual<br>pedagógico: definição de nome e papel pedagógico; geração<br>automática de avatar animado por IA; vinculação do assistente a<br>uma aula; e simulação de interação de um aluno com o assistente,<br>com exibição do avatar animado durante a conversa. A interação<br>deverá suportar comunicação por áudio em ambos os sentidos,<br>permitindo que o aluno envie mensagens por voz (entrada de áudio)<br>e receba respostas faladas pelo assistente (saída de áudio<br>sintetizada), de modo que a conversa possa ocorrer integralmente<br>por áudio, sem necessidade de digitação.|( ) Sim<br>( ) Não|
+|---|---|---|
+|14|Simular o envio de mensagens com conteúdo inapropriado por um<br>perfil de aluno de teste e demonstrar: o bloqueio automático da<br>mensagem com aviso ao aluno; o registro da mensagem moderada<br>no sistema; a geração do alerta com classificação de gravidade; e,<br>quando o alerta for classificado como crítico, a notificação em<br>tempo real ao professor no painel da plataforma, com identificação<br>do aluno e da categoria do conteúdo detectado.|(  ) Sim<br> <br>(  ) Não|
+|15|Demonstrar o sistema de classificação cognitiva das interações dos<br>alunos, exibindo: o histórico de evolução do nível de raciocínio de<br>alunos simulados (do nível básico ao crítico); a visualização no painel<br>de métricas da progressão individual; e a explicação dos critérios<br>utilizados pela IA para a classificação em cada nível.|(  ) Sim<br> <br>(  ) Não|
+|16|Demonstrar o painel de métricas com dados simulados de uma<br>turma, exibindo: gráficos de mensagens por período; comparativo<br>com período anterior; identificação de alunos com engajamento<br>crescente e decrescente; consolidação de alertas de moderação; e<br>perfil pedagógico completo de um aluno.|(  ) Sim<br> <br>(  ) Não|
+|17|Demonstrar que o software possui integração com o SIGED (Sistema<br>Integrado de Gestão Educacional), conforme os critérios de<br>homologação do item 4.3 do Anexo III deste termo de referência.|(  ) Sim<br> <br>(  ) Não|
+
+
+=== D01 PAGE 73 ===
+|18|Demonstrar que o software é capaz de segmentar alunos por<br>turmas, conforme a disciplina e o ano escolar.|( ) Sim<br>( ) Não|
+|---|---|---|
+|19|Demonstrar que o software é capaz de criar e segmentar as aulas<br>conforme as disciplinas e o ano escolar, vinculando turmas e<br>assistentes de IA (utilizando modelo de LLM).|(  ) Sim<br> <br>(  ) Não|
+|20|Demonstrar que o software possibilita ao professor gerenciar os<br>alunos de suas turmas, permitindo adicionar, visualizar, editar e<br>remover alunos.|(  ) Sim<br> <br>(  ) Não|
+|21|Demonstrar que o software realiza a segmentação de acessos entre<br>alunos, professores e gestão escolar, disponibilizando painéis<br>específicos com ferramentas adequadas a cada perfil.|(  ) Sim<br> <br>(  ) Não|
+
+
+=== D01 PAGE 74 ===
+|22|Demonstrar que o software disponibiliza ao perfil de Diretor da<br>unidade escolar acesso consolidado e geral aos dados da respectiva<br>escola, contemplando painel com métricas agregadas de<br>engajamento de todas as turmas (volume de interações por turma,<br>professor e aluno; identificação de alunos com engajamento<br>crescente e decrescente; distribuição dos níveis de raciocínio dos<br>estudantes; e alertas consolidados de moderação de conteúdo),<br>calendário unificado da escola com aulas, provas e planejamentos<br>de todos os professores e turmas (com filtros por turma, professor,<br>tipo de evento e período, em visões semanal e mensal), gestão de<br>membros vinculados à escola (listagem com filtros por papel e busca<br>por nome ou e-mail, remoção de membros com transferência<br>automática das turmas associadas e reatribuição de turmas entre<br>professores), bem como configurações institucionais da unidade,<br>incluindo identidade visual e prompt institucional aplicado de forma<br>transversal a todos os assistentes pedagógicos da escola. O acesso a<br>essas funcionalidades deverá ser restrito por papel, exclusivo a<br>usuários com vínculo ativo de Diretor naquela unidade,<br>comprovado durante a prova de conceito por meio da navegação<br>completa pelas funcionalidades em ambiente de demonstração com<br>massa de dados representativa.|( ) Sim<br>( ) Não|
+|---|---|---|
+|23|Na visão do aluno, a plataforma deve disponibilizar uma ferramenta<br>que é capaz de realizar revisões de conteúdo com apoio da<br>Inteligência Artificial, oferecendo resumos e explicações sobre os<br>conteúdos trabalhados em sala de aula ou sobre outros temas<br>educacionais de interesse do aluno.|(  ) Sim<br> <br>(  ) Não|
+
+
+=== D01 PAGE 75 ===
+|24|Demonstrar que a plataforma permite a edição de documentos<br>gerados com suporte à edição assistida por inteligência artificial,<br>possibilitando ao professor selecionar e modificar trechos<br>específicos do documento com auxílio da IA, sem necessidade de<br>gerar novamente o conteúdo completo. Demonstrar, ainda, que a<br>plataforma permite a exportação de documentos nos formatos PDF<br>e DOCX, bem como a importação de documentos em formato DOCX<br>para edição e reprocessamento dentro da plataforma.|( ) Sim<br>( ) Não|
+|---|---|---|
+|25|Demonstrar que o software é capaz de gerenciar atendimentos,<br>registrando interações e permitindo a distribuição entre atendentes,<br>com recursos de priorização e histórico das conversas realizadas.|(  ) Sim<br> <br>(  ) Não|
+|26|<br>Demonstrar que o software é capaz de armazenar informações<br>completas dos requerentes, incluindo dados de identificação,<br>contatos telefônicos, atributos personalizados e histórico de<br>conversas anteriores.|(  ) Sim<br> <br>(  ) Não|
+|27|Demonstrar que o software é capaz de etiquetar requerentes,<br>possibilitando sua identificação por categoria.|(  ) Sim<br> <br>(  ) Não|
+|28|Demonstrar que o software é capaz de segmentar atendimentos por<br>times e agentes de atendimento, conforme as necessidades da<br>gestão escolar.|(  ) Sim<br> <br>(  ) Não|
+|29|Demonstrar que o software é capaz de apresentar relatórios<br>segmentados por etiquetas de identificação, exibindo a quantidade<br>de conversas, mensagens recebidas e enviadas.|(  ) Sim<br> <br>(  ) Não|
+
+
+
+16.1.9. Concluída a demonstração da proponente, a equipe de apoio emitirá relatório
+comprovando ou não o atendimento dos requisitos obrigatórios.
+
+
+=== D01 PAGE 76 ===
+16.1.10. A equipe de apoio poderá realizar vistoria nas instalações da licitante classificada em
+primeiro lugar, para confirmação de sua capacidade técnica.
+16.1.11. Caso a licitante primeira classificada não tenha atendido os requisitos obrigatórios, o
+pregoeiro convocará as demais licitantes, respeitando a ordem de classificação, a se
+submeterem à mesma sessão de homologação aqui descrita.
+
+
+**17. DOS ANEXOS DESTE TERMO DE REFERÊNCIA:**
+
+17.1. Compõem o processo os seguintes anexos:
+
+|ANEXO|DETALHAMENTO|
+|---|---|
+|**I **|MODELO DE PROPOSTA DE PREÇO|
+|**II**|MÉTRICAS PARA ESTIMATIVA DE CONSUMO DE PONTOS DE FUNÇÃO|
+|**III**|DOCUMENTAÇÃO DE “WEBSERVICE” PARA INTEGRAÇÃO|
+|**IV**|RELAÇÃO DAS UNIDADES ESCOLARES|
+
+
+
+**ARACAJU/SE,** **DE     DE 2026.**
+
+### **Caio Dávinis Melo Silva** **Diretor do Departamento de Tecnologia e Informação - DTI/SEMED** ​ **Osvaldina Ribeiro da Cruz** **Diretora Pedagógica - DEB/SEMED**
+
+## **ANEXO – I DO TERMO DE REFERÊNCIA**
+
+
+=== D01 PAGE 77 ===
+## **MODELO DE PROPOSTA DE PREÇO:**
+
+**PROCESSO: PREGÃO ELETRÔNICO Nº XXX/2026.**
+
+|DADOS DO LICITANTE:|Col2|
+|---|---|
+|**RAZÃO SOCIAL**||
+|**CNPJ**||
+|**ENDEREÇO**||
+|**CIDADE**||
+|**ESTADO**||
+|**CEP**||
+|**TELEFONE**||
+|**E-MAIL**||
+|**NOME DA PESSOA QUE IRÁ ASSINAR O**<br>**CONTRATO**||
+|**CPF**||
+|**RG**||
+|**DADOS BANCÁRIOS PARA DEPÓSITO:**|**DADOS BANCÁRIOS PARA DEPÓSITO:**|
+|**BANCO**||
+|**AGÊNCIA**||
+|**CONTA-CORRENTE**||
+
+
+
+1.​ Segue detalhamento:
+
+
+=== D01 PAGE 78 ===
+|LOTE - (LOTE ÚNICO)<br>Solução integrada de plataforma de IA Educacional, com gestão de atendimento e formações/acompanhamento<br>direcionado.|Col2|Col3|Col4|Col5|Col6|
+|---|---|---|---|---|---|
+|**A**|**B**|**C**|**D**|**E**|**F**|
+|**ITEM**|**ESPECIFICAÇÃO**|**UNIDADE DE MEDIDA**|**QUANTIDADE**<br>**PARA** <br>**12 MESES**|**VALOR**<br>**UNITÁRIO** <br>**R$**|**VALOR TOTAL** <br>**R$** <br> <br>**F = D X E**|
+|1|Acompanhamento e<br>monitoramento por<br>estudante com<br>licenças da plataforma<br>de IA Educacional com<br>sistema de gestão de<br>atendimentos incluído|ACOMPANHAMENTO/ ANO|26.000|**??**|**??**|
+|2|Serviços de<br>implementação de<br>funcionalidades não<br>vigentes no termo sob<br>demanda.|PF/ANO|10.000|**??**|**??**|
+|3|Formações e<br>Acompanhamento<br>direcionado|PROFESSOR/ ANO|1.500|**??**|**??**|
+|**TOTAL GERAL DO LOTE – 1 (LOTE ÚNICO) – R$**|**TOTAL GERAL DO LOTE – 1 (LOTE ÚNICO) – R$**|**TOTAL GERAL DO LOTE – 1 (LOTE ÚNICO) – R$**|**TOTAL GERAL DO LOTE – 1 (LOTE ÚNICO) – R$**|**TOTAL GERAL DO LOTE – 1 (LOTE ÚNICO) – R$**|**??**|
+
+
+**2.​** **AINDA DECLARAMOS QUE:**
+
+
+1.​ ESTA PROPOSTA TEM VALIDADE DE **60 (SESSENTA) DIAS CORRIDOS**, A CONTAR DA DATA DE
+SUA ASSINATURA.
+
+
+2.​ PRAZO DE EXECUÇÃO: DE ACORDO COM AS CONDIÇÕES DO TERMO DE REFERÊNCIA.
+
+
+=== D01 PAGE 79 ===
+3.​ DECLARO QUE ESTOU CIENTE DE QUE NÃO TENHO DIREITO A EXIGIR NENHUMA MULTA OU
+INDENIZAÇÃO FINANCEIRA, CASO O CONTRATANTE DECIDA NÃO CONTRATAR COM A
+EMPRESA OFERTANTE DESTA PROPOSTA, SEJA NO TODO OU EM PARTE.
+
+
+4.​ DECLARO CIÊNCIA E CONCORDÂNCIA COM TODOS OS ITENS ESTABELECIDOS NO TERMO DE
+REFERÊNCIA E SEUS ANEXOS.
+
+
+5.​ DECLARO QUE SE ENCONTRA INCLUSOS NO VALOR TOTAL DA PROPOSTA TODAS AS
+DESPESAS COM ENCARGOS SOCIAIS, TRIBUTOS, DESCONTOS, EMOLUMENTOS, IMPOSTOS,
+ALIMENTAÇÃO, HOSPEDAGEM, TRANSPORTE, SEGUROS, PEDÁGIOS, MÃO DE OBRA E
+DESPESAS DIRETAS E INDIRETAS EM GERAL E DEMAIS CONDIÇÕES DE FORNECIMENTO QUE
+SEJAM DEVIDAS EM DECORRÊNCIA, DIRETA E INDIRETA.
+​
+
+
+**CIDADE/ESTADO, XX de XXXXXXXX de 2026.**
+
+
+**________________________________________________________**
+
+**Assinatura do representante legal.**
+​
+​
+​
+
+
+=== D01 PAGE 80 ===
+## **ANEXO – II DO TERMO DE REFERÊNCIA** **MÉTRICAS PARA ESTIMATIVA DE** **CONSUMO DE PONTOS DE FUNÇÃO:**
+
+
+
+
+
+
+
+
+|Tipo de função|Grau de<br>complexidade|Pontos de<br>Função(PF)|
+|---|---|---|
+|**Arquivos Lógicos Internos (ALIs):​**<br>Grupos de dados logicamente relacionados, ou<br>informações de controle, mantidos dentro da<br>fronteira da aplicação.|Baixo|7|
+|**Arquivos Lógicos Internos (ALIs):​**<br>Grupos de dados logicamente relacionados, ou<br>informações de controle, mantidos dentro da<br>fronteira da aplicação.|Médio|10|
+|**Arquivos Lógicos Internos (ALIs):​**<br>Grupos de dados logicamente relacionados, ou<br>informações de controle, mantidos dentro da<br>fronteira da aplicação.|Alto|15|
+|**Arquivos de Interface Externa (AIEs):** <br>Grupos de dados logicamente relacionados, ou<br>informações de controle, referenciados pela<br>aplicação, mas mantidos dentro da fronteira da outra<br>aplicação.|Baixo|5|
+|**Arquivos de Interface Externa (AIEs):** <br>Grupos de dados logicamente relacionados, ou<br>informações de controle, referenciados pela<br>aplicação, mas mantidos dentro da fronteira da outra<br>aplicação.|Médio|7|
+|**Arquivos de Interface Externa (AIEs):** <br>Grupos de dados logicamente relacionados, ou<br>informações de controle, referenciados pela<br>aplicação, mas mantidos dentro da fronteira da outra<br>aplicação.|Alto|10|
+|**Entradas Externas (EE):** <br>Processos elementares que processam dados ou<br>informações de controle que vêm de fora das<br>fronteiras da aplicação.|Baixo|4|
+|**Entradas Externas (EE):** <br>Processos elementares que processam dados ou<br>informações de controle que vêm de fora das<br>fronteiras da aplicação.|Médio|5|
+|**Entradas Externas (EE):** <br>Processos elementares que processam dados ou<br>informações de controle que vêm de fora das<br>fronteiras da aplicação.|Alto|7|
+|**Saídas Externas (SE):** <br>Processos elementares que enviam dados ou<br>informações de controle para fora das fronteiras da<br>aplicação.|Baixo|3|
+|**Saídas Externas (SE):** <br>Processos elementares que enviam dados ou<br>informações de controle para fora das fronteiras da<br>aplicação.|Médio|4|
+|**Saídas Externas (SE):** <br>Processos elementares que enviam dados ou<br>informações de controle para fora das fronteiras da<br>aplicação.|Alto|6|
+|**Consultas Externas (CE):** <br>Processos elementares que enviam dados ou<br>informações de controle para fora das fronteiras da<br>aplicação.|Baixo|3|
+|**Consultas Externas (CE):** <br>Processos elementares que enviam dados ou<br>informações de controle para fora das fronteiras da<br>aplicação.|Médio|4|
+|**Consultas Externas (CE):** <br>Processos elementares que enviam dados ou<br>informações de controle para fora das fronteiras da<br>aplicação.|Alto|6|
+
+
+=== D01 PAGE 81 ===
+## **ANEXO - III DO TERMO DE REFERÊNCIA** **DOCUMENTAÇÃO DE “WEBSERVICE” PARA INTEGRAÇÃO**
+
+**1.​ Premissas de viabilidade do uso dos** **_<u>endpoint´s</u>_**
+
+
+1.​ Serão usados no próximo item para parametrizar a definição dos endpoints, eles são
+obrigatórios para garantir a execução do **<u>item 4</u>**
+2.​ Variáveis padrão
+1.​ {URL}: endereço disponível para uso de teste:
+1.​ httsp://homolg.siged.educacao.aju.br
+
+2.​ {TOKEN}: código de credenciamento de liberação de conexão usado como
+variável _json_ no corpo da requisição ( _body_ ) _._
+
+1.​ Valor: [código omitido]
+3.​ Dicionário de campos de integração
+1.​ "imageLink": string com link da imagem, muito importante que seja um link
+para haver viabilidade de processamento da API
+
+2.​ "studentId": _int_ com número de identificação individual do aluno
+
+3.​ "studentName": _string_ com nome completo do usuário/ do aluno
+
+4.​ "matriculationId": _int_ ou _string_ com o número de identificação da
+matrícula(vínculo entre o aluno e turma) do aluno
+
+5.​ "matriculationStatus": _int_ com valor 1 ou 0
+
+6.​ "schoolName": _string_ com o nome da escola
+
+7.​ "sectorId": _int_ com o identificador da escola
+
+8.​ "courseId": _int_ com o número identificador da turma
+
+9.​ "classroomId": _int_ com o número identificador da sala de aula ou estrutura
+física
+
+1.​ Este campo poderá ser usado para que a solução identifique a
+localização dos terminais
+
+10.​"contactResponsible": _string_ com o número de contato principal do
+responsável no seguinte formato: (99)99999-9999
+11.​ "sectorNameAlias": string com nome resumido da escola ou setor
+
+
+=== D01 PAGE 82 ===
+12.​"sectorCNPJ": _string_ com o número do CNPJ, quando houver, no seguinte
+formato: "00.000.000/0000-00"
+
+13.​"sectorAddress": _string_ com o nome da rua do endereço da escola ou setor
+
+14.​"sectorAddressNumber": _int_ com o número do endereço da escola ou setor
+
+15.​"sectorCity": _string_ com o nome da cidade do endereço da escola ou setor
+
+16.​"sectorCEP": _string_ com o número do CEP do endereço da escola ou setor
+
+17.​"sectorDistrict": _string_ com o nome do bairro do endereço da escola ou setor
+
+18.​"imageLink": _string_ com o endereço de url da imagem da foto do
+usuário/aluno
+
+19.​"typeFile": _string_ com o formato da imagem do usuário/aluno, exemplo: jpg
+ou png
+
+20.​"codeImage": _string_ com o código em formato _base64_ da imagem do
+usuário/aluno
+
+21.​"flagValue": _int_ com valor 0 ou 1 para ser enviado para atualização no
+endpoint do tipo _POST_
+
+22.​"attendanceRecordUserId": _int_ do número de identificação do aluno
+
+1.​ Mesmo número de identificação do item “ _studentId”_
+
+23.​"attendanceRecordDatetime": datetime com data "aaaa-mm-dd hh:mm:ss"
+para atualização no endpoint do tipo _POST_
+
+24.​"attendanceRecordStructureId": _int_ do número de identificação da sala de
+aula ou estrutura
+
+1.​ Mesmo número de identificação do item “ _classroomId”_
+
+25.​"status": _string_ com valor do status da resposta
+
+26.​"message": _string_ com mensagem de detalhamento do status ( **item 1.4.1** )
+27.​ “data”: _array_ de conjunto de dados e campos a serem usados nas
+respostas do _endpoints_
+
+
+**_2.​_** **_<u>Endpoint’s</u>_**
+
+
+1.​ **Consulta de dados dos setores** do tipo _GET_
+1.​ Os setores podem ser unidades escolares ou setores administrativos
+2.​ Consulta de setor específico
+
+
+=== D01 PAGE 83 ===
+1.​ Modelo uso do endpoint:
+{URL}/webservice/sectors/[method]/[typeSector]/[sectorId]
+
+1.​ method: list
+
+2.​ typeSector: _sector_ ou _school_
+3.​ sectorId: sectorId value
+2.​ Exemplo de consulta e resposta:{URL
+<u>}/webservice/sectors/list/school/598</u>
+
+
+
+
+
+
+|Endpoint: {URL}/webservice/sectors/list/school/598|Col2|
+|---|---|
+|**GET** |JSON|Resposta da API|
+|{ <br>"token": "[código omitido]"<br>}|{ <br>"status": "success",<br>"resultsAmount": 1,<br>"data": [<br>{ <br>"sectorId": "598",<br>"sectorName": "ESCOLA MUNICIPAL",<br>"sectorNameAlias": "EM",<br>"sectorCNPJ": "00.000.000/0000-00",<br>"sectorAddress": "Rua",<br>"sectorAddressNumber": "000",<br>"sectorCity": "Aracaju",<br>"sectorCEP": "49000-000",<br>"sectorDistrict": "Nome do bairro"<br>} <br>] <br>}|
+
+
+
+2.​ **Consulta de dados das matrículas** do tipo _GET_
+1.​ Consulta geral de matrículas
+2.​ Modelo uso do endpoint:
+{URL}/webservice/facialRecognition/[method]/[sectorId]
+
+
+=== D01 PAGE 84 ===
+1.​ method*: getMatriculations
+2.​ sectorId: vazio ou all
+3.​ Exemplo de consulta:
+{URL}/webservice/facialRecognition/getMatriculations/all/
+4.​ Consulta de matrículas por setor específico
+1.​ Modelo uso do endpoint:
+{URL}/webservice/facialRecognition/[method]/[sectorId]
+
+1.​ method*: getMatriculations
+2.​ sectorId: sectorId value
+2.​ Exemplo de consulta e resposta:
+{URL}/webservice/facialRecognition/getMatriculations/598
+
+
+|Endpoint: {URL}/webservice/facialRecognition/getMatriculations/598|Col2|
+|---|---|
+|**GET** |JSON|Resposta da API|
+
+
+=== D01 PAGE 85 ===
+{
+"token": "[código omitido]"
+}
+
+
+
+{
+"status": "success",
+"resultsAmount": 24,
+"data": [
+{
+"imageLink": "siged.educacao.aju.br:80/dist/img/avatars/125505.jpg",
+"studentId": "125505",
+"studentName": "NOME COMPLETO DO ALUNO 1 ",
+"matriculationId": "179801",
+"matriculationStatus": "1",
+"schoolName": "ESCOLINHA MUNICIPAL",
+"sectorId": "598",
+"processedFlag": "1",
+"courseId": "9169",
+"classroomId": "405",
+"contactResponsible": "(79) 99999-9999"
+},
+**.**
+**.**
+**.**
+{
+"imageLink": "siged.educacao.aju.br:80/dist/img/avatars/125508.jpg",
+"studentId": "125508",
+"studentName": "NOME COMPLETO DO ALUNO 2 ",
+"matriculationId": "179868",
+"matriculationStatus": "1",
+"schoolName": "ESCOLINHA MUNICIPAL",
+"sectorId": "598",
+"processedFlag": "1",
+"courseId": "9172",
+"classroomId": "404",
+"contactResponsible": "(79) 99999-9999"
+}
+
+
+=== D01 PAGE 86 ===
+]
+}
+
+
+**3.​** **<u>URL de integração ativa entre sistemas</u>**
+1.​ **Consulta de docentes** do tipo GET
+1.​ Modelo uso do endpoint: {URL}/webservice/users/getTeacherEmailOrCPF
+1.​ userCPF
+2.​ userEmail
+2.​ Exemplo de consulta: {URL}/webservice/users/getTeacherEmailOrCPF:
+
+
+
+
+
+
+|Endpoint: {URL}/webservice/users/getTeacherEmailOrCPF|Col2|
+|---|---|
+|**POST** | JSON|Resposta da API|
+|{ <br>"token": "[código omitido]",<br>"userCPF" : "",<br>             "userEmail"<br>: <br>"teacher_mail@yahoo<br>.com.br"<br>}|{ <br>    "status": "success",<br>    "data": [<br>        {<br>            "userId": "12000",<br>            "userName": "TEACHER NAME",<br>            "userBorn": "03/01/1975",<br>            "userRG": null,<br>            "userCPF": "99999999999",<br>            "userMail": "teacher_mail@yahoo.com.br",<br>            "autoLoginURL":<br>"https://homolog.siged.educacao.aju.br/loginDocent.php?tokenLogin=3<br>[código omitido]"<br>        }<br>    ]<br>} <br>|
+
+
+
+2.​ **Consulta de estudantes** do tipo GET
+
+
+=== D01 PAGE 87 ===
+1.​ Modelo uso do endpoint: {URL}/webservice/users/getStudentEmailOrCPF
+1.​ userCPF
+2.​ userEmail
+2.​ Exemplo de consulta: {URL}/webservice/users/getTeacherEmailOrCPF:
+
+
+
+
+
+
+|Endpoint: {URL}/webservice/users/getStudentEmailOrCPF|Col2|
+|---|---|
+|**POST** | JSON|Resposta da API|
+|{ <br>"token": "[código omitido]",<br>"userCPF"<br>: <br>"333333333333",<br>             "userEmail"<br>: <br>""<br>}|{ <br>    "status": "success",<br>    "data": [<br>        {<br>            "userId": "130000",<br>            "matriculationId": "307968",<br>            "userName": "STUDANTE NAME",<br>            "userBorn": "10/08/2011",<br>            "userRG": "",<br>            "userCPF": "33333333333",<br>            "userMail": "",<br>            "autoLoginURL":<br>"https://portaldeaprendizagem.educacao.aju.br/login.php?tokenLogin=<br>[código omitido]"<br>        }<br>    ]<br>} <br>|
+
+
+
+3.​ **Consulta de docentes com suas turmas, escolas e estudantes** do tipo GET
+1.​ Modelo uso do endpoint:
+{URL}/webservice/users/getTeacherClassesStudentsById/[userId]
+
+1.​ Obs: sem campo de pesquisa no _body_ além da chave do token, o
+userId é resgatado através dos outros _endpoints._
+
+
+=== D01 PAGE 88 ===
+2.​ Exemplo de consulta:
+{URL}/webservice/users/getTeacherClassesStudentsById/128000:
+
+
+|Endpoint: {URL}/webservice/users/getTeacherClassesStudentsById/128967|Col2|
+|---|---|
+|**POST** | JSON|Resposta da API|
+
+
+=== D01 PAGE 89 ===
+{
+"token": "[código omitido]"
+}
+
+
+
+{
+"status": "success",
+"userId": "128000",
+"userName": "TEACHE NAME",
+"sectors": [
+{
+"sectorName": "EMEF JOAO TELES MENEZES",
+"course": [
+{
+"courseId": "13599",
+"courseName": "7° ANO A",
+"courseTurn": "afternoon",
+"disciplineName": "Matemática",
+"alunos": [
+{
+"id": 40184,
+"nome": "ALEXSANDRO",
+"cpf": "88888888888",
+"email": "40184@educacao.aju.br"
+},
+{
+"id": 15160,
+"nome": "AMANDa",
+"cpf": "",
+"email": ""
+},
+{
+"id": 106996,
+"nome": "ANDREY",
+"cpf": "55555555555",
+"email": ""
+}
+]
+
+
+=== D01 PAGE 90 ===
+},
+{
+"courseId": "13601",
+"courseName": "7° ANO B",
+"courseTurn": "afternoon",
+"disciplineName": "Matemática",
+"alunos": [
+{
+"id": 107046,
+"nome": "ARTHUR",
+"cpf": "",
+"email": ""
+},
+{
+"id": 106999,
+"nome": "BARBARA",
+"cpf": "33333333344",
+"email": ""
+},
+{
+"id": 39115,
+"nome": "DAFNE",
+"cpf": "77744477712",
+"email": ""
+}
+]
+},
+{
+"courseId": "13602",
+"courseName": "8° ANO A",
+"courseTurn": "afternoon",
+"disciplineName": "Matemática",
+"alunos": [
+
+
+=== D01 PAGE 91 ===
+{
+"id": 107025,
+"nome": "ANTONIO",
+"cpf": "",
+"email": ""
+},
+{
+"id": 96970,
+"nome": "ARYAN",
+"cpf": "",
+"email": ""
+},
+{
+"id": 14856,
+"nome": "DAVIDSON",
+"cpf": "55566685444",
+"email": ""
+}
+]
+}
+]
+}
+]
+}
+
+
+**4.​** **<u>Critérios para homologação de teste para validar solução</u>**
+1.​ Apresentar total consistência e conformidades com o presente anexo.
+
+1.​ É possível ter acesso ao arquivo em formato _YAML_ para validação das
+integrações estabelecidos no presente anexo através do seguinte link:
+<u>educacao.aju.br/homolog-semed.yaml</u>
+
+2.​ Em todas as integrações o retorno do item _status_    - valor “success” ou
+“not-processed”.
+3.​ Quantos aos critérios de validação para homologação:
+
+
+=== D01 PAGE 92 ===
+1.​ Apresentar um ambiente de homologação através da demonstração das
+integrações e processamentos de sincronização.
+
+1.​ Realizar simulações obedecendo toda a regra de negócio do item
+anterior ( **_<u>4.1</u>_** <u>):</u>
+
+1.​ Para o acesso do professor:
+1.​ Importar turmas com os estudantes (aqueles que
+tiverem acesso previamente criado).
+2.​ Área de acesso de login automático ao SIGED.
+2.​ Todas as integrações devem ser validadas com um tempo de
+resposta de total integração de todos os ativos (sistema interno
+da CONTRATANTE, sistema do CONTRATADO e os terminais) de no
+máximo 10 segundos.
+​
+​
+​
+​
+​
+
+## **ANEXO – IV DO TERMO DE REFERÊNCIA** **RELAÇÃO DAS UNIDADES ESCOLARES**
+
+# **1. QUANTITATIVO DE ESCOLAS MUNICIPAIS**
+
+
+**1.1. Unidades Escolares que serão contempladas**
+
+**Tabela 1 –** Relação das Unidades Escolares e quantitativos de alunos e docentes da Rede Municipal
+
+
+=== D01 PAGE 93 ===
+|Escola|Endereço|N° de<br>Professores|N° de<br>Estudantes|Estudantes<br>(Fund 1)|Estudantes<br>(Fund 2)|Estudantes<br>(EJA)|
+|---|---|---|---|---|---|---|
+|CENTRO SOCIAL<br>SAO FRANCISCO|RUA SãO FRANCISCO N° 158<br>CIDADE NOVA - Aracaju-SE -<br>49063-067|8|0|0|0|0|
+|EMEF AGAPE|RUA ESPIRITO SANTO N° 498<br>SIQUEIRA CAMPOS - Aracaju-SE -<br>49075-240|21|265|265|0|0|
+|EMEF ALENCAR<br>CARDOSO|RUA OLAVO CUNHA LIMA N°<br>123-1<br>JOSE CONRADO DE ARAUJO -<br>Aracaju-SE - 49085-000|19|355|355|0|0|
+|EMEF ANISIO<br>TEIXEIRA|AVENIDA MONTEIRO LOBATO N°<br>381<br>ATALAIA - Aracaju-SE - 49035-760|37|755|334|421|0|
+|EMEF ARTHUR<br>BISPO DO<br>ROSARIO|RUA EXPEDICIONARIO<br>BRASILIANO OLIVEIRA GOMES N°<br>2110<br>SAO CONRADO - Aracaju-SE -<br>49043-090|29|363|363|0|0|
+|EMEF BEBE TIUBA|RUA PROFESSOR HUMBERTO DE<br>SILVA MOURA N° S/N<br>LUZIA - Aracaju-SE - 49048-330|14|235|235|0|0|
+|EMEF DEPUTADO<br>JAIME ARAUJO|RUA BENJAMIN CONSTANT N°<br>2160<br>SOLEDADE - Aracaju-SE -<br>49089-020|44|1029|384|468|177|
+|EMEF DOM JOSÉ<br>VICENTE TÁVORA|RUA MANOEL PRETO N° 26<br>INDUSTRIAL - Aracaju-SE -|42|643|547|0|96|
+|EMEF DR.<br>CARVALHO NETO|TRAVESSA RIO GRANDE DO SUL<br>N° 1351<br>NOVO PARAISO - Aracaju-SE -<br>49082-410|37|710|245|321|144|
+
+
+=== D01 PAGE 94 ===
+|EMEF ELIAS<br>MONTALVAO -<br>ANEXO|RODOVIA DOS NáUFRAGOS N°<br>21<br>ZONA DE EXPANSAO<br>MOSQUEIRO - Aracaju-SE -<br>49008-090|4|0|0|0|0|
+|---|---|---|---|---|---|---|
+|EMEF ELIAS<br>MONTALVAO -<br>SEDE|RODOVIA DOS NAUFRAGOS N°<br>S/N<br>ZONA DE EXPANSAO<br>MOSQUEIRO - Aracaju-SE -<br>49008-093|24|405|405|0|0|
+|EMEF EM TEMPO<br>INTEGRAL JOÃO<br>OLIVA ALVES|AVENIDA ALEXANDRE ALCINO N°<br>3900A<br>SANTA MARIA - Aracaju-SE -<br>49044-093|21|338|338|0|0|
+|EMEF JOAO TELES<br>MENEZES|RUA SANTA TEREZINHA N° S/N<br>CIDADE NOVA - Aracaju-SE -<br>49070-355|24|476|232|219|25|
+|EMEF JORNALISTA<br>ORLANDO DANTAS|RUA EVANGELINO DA PAIXÃO N°<br>297<br>OLARIA - Aracaju-SE - 49092-510|34|689|282|330|77|
+|EMEF JOSE<br>AIRTON DE<br>ANDRADE|RUA D N° SN<br>JABOTIANA - Aracaju-SE -<br>49096-170|8|91|91|0|0|
+|EMEF JOSE<br>CARLOS TEIXEIRA|AVENIDA DOUTOR JOSE EMIDIO<br>DO NASCIMENTO N° 78<br>ZONA DE EXPANSÃO<br>MOSQUEIRO - Aracaju-SE -<br>49008-680|13|217|217|0|0|
+|EMEF JOSE<br>CONRADO DE<br>ARAUJO|RUA SOLDADO JOAO RIBEIRO DE<br>ANDRADE N° 203<br>SAO CONRADO - Aracaju-SE -<br>49043-230|55|1246|519|580|147|
+|EMEF JOSE SOUZA<br>DE JESUS|RUA LAUDELINO DE OLIVEIRA<br>FREIRE N° 936<br>17 DE MARÇO - Aracaju-SE -<br>49003-313|21|541|541|0|0|
+
+
+=== D01 PAGE 95 ===
+|EMEF MANOEL<br>BOMFIM|R. GENY DA SILVA DIAS -(RUA A<br>4, CJ ASSIS CHATEAUBRIAND) N°<br>480<br>BUGIO - Aracaju-SE - 49090-520|52|1149|436|535|178|
+|---|---|---|---|---|---|---|
+|EMEF MARECHAL<br>HENRIQUE<br>TEIXEIRA LOTT|RÉRICA - Aracaju-SE - 49080-260|13|250|250|0|0|
+|EMEF MARIA DA<br>GLORIA MACEDO|RUA MANOEL PEREIRA LIMA N°<br>S/N<br>INDUSTRIAL - Aracaju-SE -<br>49066-260|11|220|220|0|0|
+|EMEF MINISTRO<br>GERALDO<br>BARRETO SOBRAL|RUA E, DOM LUCIANO N° S/N<br>CIDADE NOVA - Aracaju-SE -<br>49089-033|15|356|356|0|0|
+|EMEF NOSSA<br>SENHORA<br>APARECIDA|RUA TENENTE ARAGÃO N° 93<br>FAROLÂNDIA - Aracaju-SE -<br>49032-060|19|218|218|0|0|
+|EMEF OLAVO<br>BILAC|RUA BOLÍVIA N° 59<br>CIDADE NOVA - Aracaju-SE -<br>49070-080|11|257|257|0|0|
+|EMEF OLGA<br>BENARIO|RUA IDALINA BONFIM N° 250<br>SANTOS DUMONT - Aracaju-SE -<br>49087-260|35|549|167|352|30|
+|EMEF OSCAR<br>NASCIMENTO|RUA ARNALDO DANTAS N° 632<br>SANTO ANTÔNIO - Aracaju-SE -<br>49060-040|7|131|131|0|0|
+|EMEF OTILIA DE<br>ARAUJO MACEDO<br>- ANEXO|RUA PINHEIRO MACHADO N°<br>DEZOITO DO FORTE - Aracaju-SE<br>- 49072-560|28|472|472|0|0|
+|EMEF OTILIA DE<br>ARAUJO MACEDO<br>- SEDE|R. JOSÉ ALMEIDA DE SOUZA, S/N<br>N° S/N<br>DEZOITO DO FORTE - Aracaju-SE<br>- 49072-560|4|0|0|0|0|
+
+
+=== D01 PAGE 96 ===
+|EMEF OVIEDO<br>TEIXEIRA|RUA TÂNIA DA MOTA PAIXÃO N°<br>S/N<br>OLARIA - Aracaju-SE - 49092-140|67|1584|847|484|253|
+|---|---|---|---|---|---|---|
+|EMEF PAPA JOAO<br>PAULO II|AVENIDA A3 N° SN<br>SANTA MARIA - Aracaju-SE -<br>49043-516|34|558|558|0|0|
+|EMEF PRESIDENTE<br>JUSCELINO<br>KUBITSCHEK|RUA CORONEL JOSé FIGUEIREDO<br>DE ALBUQUERQUE N° 2289<br>COROA DO MEIO - Aracaju-SE -<br>49036-180|69|1368|440|770|158|
+|EMEF PRESIDENTE<br>TANCREDO NEVES|RUA RODRIGUES DOREA N° S/N<br>PONTO NOVO - Aracaju-SE -<br>49047-340|39|800|300|351|149|
+|EMEF PRESIDENTE<br>VARGAS|RUA NEOPOLIS N° 275<br>SIQUEIRA CAMPOS - Aracaju-SE -<br>49075-400|45|986|347|576|63|
+|EMEF PROF.<br>ALCEBÍADES MELO<br>VILAS-BOAS|AVENIDA DESEMBARGADOR<br>ANTôNIO ASSIS XAVIER N° 164<br>INDUSTRIAL - Aracaju-SE -<br>49066-290|32|428|139|289|0|
+|EMEF PROF.<br>DIOMEDES<br>SANTOS SILVA|AVENIDA ALEXANDRE ALCINO N°<br>950<br>SANTA MARIA - Aracaju-SE -<br>49044-093|35|741|627|0|114|
+|EMEF PROF.<br>FLORENTINO<br>MENEZES - ANEXO|RUA VINTE N° 21<br>ZONA DE EXPANSAO AREIA<br>BRANCA - Aracaju-SE -<br>49007-134|3|0|0|0|0|
+|EMEF PROF.<br>FLORENTINO<br>MENEZES - SEDE|RODOVIA ECOLOGISTA CHICO<br>MENDES N° 1847<br>ZONA DE EXPANSAO AREIA<br>BRANCA - Aracaju-SE -<br>49099-400|37|916|287|629|0|
+|EMEF PROF. JOSÉ<br>ANTÔNIO DA<br>COSTA MELO|RUA RIACHÃO N° S/N<br>GETULIO VARGAS - Aracaju-SE -<br>49055-040|33|581|281|300|0|
+
+
+=== D01 PAGE 97 ===
+|EMEF PROF.<br>LAONTE GAMA DA<br>SILVA|RUA OITO N° S/N<br>SANTA MARIA - Aracaju-SE -<br>49044-129|45|1068|352|466|250|
+|---|---|---|---|---|---|---|
+|EMEF<br>PROFESSORA<br>IZABEL CRISTINA<br>SANTOS SILVA|RUA SIRIRI N° 614<br>CENTRO - Aracaju-SE -<br>49010-450|17|222|222|0|0|
+|EMEF PROFª<br>LETÍCIA SOARES<br>DE SANTANA|RUA GENERAL PRADO N° SN<br>SANTOS DUMONT - Aracaju-SE -<br>49087-245|26|473|327|0|146|
+|EMEF PROFª<br>MARIA CARLOTA<br>DE MELO|RODOVIA EDUARDO CABRAL DEB<br>MENEZES N° 1999<br>ZONA DE EXPANSAO ROBALO -<br>Aracaju-SE - 49004-550|8|102|102|0|0|
+|EMEF PROFª<br>MARIA THÉTIS<br>NUNES|RUA MAE NANA N° S/N<br>AMERICA - Aracaju-SE -<br>49080-210|18|158|158|0|0|
+|EMEF PROFª<br>NÚBIA MARQUES|RUA MANOEL ANDRADE N° 1745<br>COROA DO MEIO - Aracaju-SE -<br>49035-530|33|584|584|0|0|
+|EMEF PROFª<br>RACHEL CORTES<br>ROLLEMBERG|RUA MATO GROSSO N° 1424<br>JOSE CONRADO DE ARAUJO -<br>Aracaju-SE - 49085-220|26|359|359|0|0|
+|EMEF SABINO<br>RIBEIRO|RUA TENENTE CLETO CAMPELO<br>N° 382<br>DEZOITO DO FORTE - Aracaju-SE<br>- 49072-730|29|478|127|292|59|
+|EMEF SANTA RITA<br>DE CASSIA|RUA GUILHERME JOSE MARTINS<br>N° 587<br>NOVO PARAISO - Aracaju-SE -<br>49082-220|61|1105|596|509|0|
+|EMEF SÉRGIO<br>FRANCISCO DA<br>SILVA|AVENIDA LAMARAO N° S/N<br>LAMARAO - Aracaju-SE -<br>49088-000|51|1101|525|414|162|
+
+
+=== D01 PAGE 98 ===
+|EMEF TENISSON<br>RIBEIRO|RODOVIA DOS NAUFRAGOS N°<br>7336<br>ZONA DE EXPANSAO ROBALO -<br>Aracaju-SE - 49004-003|23|437|437|0|0|
+|---|---|---|---|---|---|---|
+|EMEF ZALDA<br>GAMA|RUA DEPUTADO REINALDO<br>MOURA N° S/N<br>CAPUCHO - Aracaju-SE -<br>49081-030|18|177|177|0|0|
+|**Resumo de quantitativo total:**|**Resumo de quantitativo total:**|**1399**|**26186**|**15652**|**8306**|**2228**|
+
+
+=== D01 PAGE 99 ===
+### VERIFICAÇÃO DAS ASSINATURAS
+
+#### Código para verificação: 225B-CADA-F645-833F
+
+Este documento foi assinado digitalmente pelos seguintes signatários nas datas indicadas:
+
+
+CAIO DÁVINIS MELO SILVA (CPF 054.XXX.XXX-45) em 24/09/2026 11:21:50 GMT-03:00
+
+Papel: Parte
+
+Emitido por: Sub-Autoridade Certificadora 1Doc (Assinatura 1Doc)
+
+
+EDNA QUITÉRIA DO AMORIM COSTA (CPF 575.XXX.XXX-49) em 25/09/2026 17:38:31 GMT-03:00
+
+Papel: Parte
+
+Emitido por: Sub-Autoridade Certificadora 1Doc (Assinatura 1Doc)
+
+
+Para verificar a validade das assinaturas, acesse a Central de Verificação por meio do link:
+
+
+[https://aracaju.1doc.com.br/verificacao/225B-CADA-F645-833F](https://aracaju.1doc.com.br/verificacao/225B-CADA-F645-833F)
+
+

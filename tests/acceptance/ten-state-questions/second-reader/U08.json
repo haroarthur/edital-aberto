@@ -1,0 +1,81 @@
+{
+ "tender": "U08",
+ "answers": [
+  {
+   "id": "U08-cro1",
+   "answer": "Há contradição: a minuta do contrato (Anexo III, cláusula 8.1) fixa 12 meses para execução, contados da assinatura e da emissão da ordem de execução, enquanto os projetos básicos das duas praças preveem 90 dias (cronograma em 3 parcelas); os documentos não dizem qual prevalece. Os serviços devem começar em até 5 dias após o recebimento da Ordem de Serviço (item 1.5); os 36 meses do plano de trabalho são o prazo da emenda/plano de ação.",
+   "pages": [
+    [
+     "D06",
+     22
+    ],
+    [
+     "D04",
+     4
+    ],
+    [
+     "D09",
+     4
+    ],
+    [
+     "D06",
+     2
+    ],
+    [
+     "D05",
+     5
+    ]
+   ],
+   "unsure": "Qual prazo vale (12 meses ou 90 dias) não é definido; convém pedir esclarecimento."
+  },
+  {
+   "id": "U08-cro2",
+   "answer": "O edital se contradiz: o item 10.1.6 diz que não se admite proposta inferior a 75% do valor previsto (75% é o mínimo, ou seja, desconto máximo de 25%: piso de R$ 1.050.000,00 no Lote I e R$ 442.500,00 no Lote II), mas o item 19.3 manda desclassificar proposta por lote superior ao limite fixado em 75% do orçamento (75% como máximo). Os documentos não dizem qual vale; o 10.1.6 invoca o art. 59, § 4º, da Lei 14.133/2021, o que indica 75% como piso.",
+   "pages": [
+    [
+     "D06",
+     9
+    ],
+    [
+     "D06",
+     15
+    ],
+    [
+     "D06",
+     8
+    ]
+   ],
+   "unsure": "Sem regra de prevalência no edital; a leitura de 75% como piso é a apoiada na lei citada."
+  },
+  {
+   "id": "U08-hie1",
+   "answer": "Para disputar só o Lote II (Praça da Igreja), a garantia é de R$ 5.900,00 (item 11.5.11), 1% de R$ 590.000,00. Os itens 3.2.1.10 e 11.5.8 falam em 1% do valor global (R$ 19.900,00), mas o 11.5.11 é a regra expressa para quem participa de apenas um lote.",
+   "pages": [
+    [
+     "D06",
+     13
+    ],
+    [
+     "D06",
+     4
+    ]
+   ],
+   "unsure": "Os itens 3.2.1.10 e 11.5.8 (valor global) conflitam literalmente com o 11.5.11."
+  },
+  {
+   "id": "U08-hie2",
+   "answer": "O edital não exige atestado de visita presencial de forma clara: o item 11.4.5 pede, na qualificação técnica, declaração de que visitou o local, mas o item 12.2 permite substituir o atestado de vistoria, caso exigido, por declaração de que conhece as condições locais, assumindo a responsabilidade. Assim, pelo 12.2 a visita não é obrigatória; o 12.1 remete a exigência à Parte Específica, que não a menciona.",
+   "pages": [
+    [
+     "D06",
+     11
+    ],
+    [
+     "D06",
+     13
+    ]
+   ],
+   "unsure": "A redação do 11.4.5 (declaração de que visitou) conflita com o 12.2; é prudente entregar a declaração nos termos do 12.2 ou pedir esclarecimento."
+  }
+ ]
+}

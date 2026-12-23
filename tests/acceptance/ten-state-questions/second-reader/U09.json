@@ -1,0 +1,105 @@
+{
+ "tender": "U09",
+ "answers": [
+  {
+   "id": "U09-cro1",
+   "answer": "Sim: o raio de 50 km da sede da Prefeitura não exclui, mas a empresa mais distante deve retirar o veículo na sede do município, fazer a manutenção e devolvê-lo consertado no mesmo local, arcando com todos os custos (edital 2.2; TR 1.2.4), inclusive guincho/plataforma para veículo sem locomoção, com socorro em até 3 horas após o chamado, respondendo pela segurança e por danos no transporte. O ETP (4.3) exige ainda que assine termo assumindo todos os custos de deslocamento e comprove meios de produção suficientes para atender no prazo exigido.",
+   "pages": [
+    [
+     "D05",
+     2
+    ],
+    [
+     "D01",
+     22
+    ],
+    [
+     "D06",
+     3
+    ],
+    [
+     "D06",
+     4
+    ],
+    [
+     "D05",
+     7
+    ],
+    [
+     "D05",
+     17
+    ]
+   ],
+   "unsure": "O termo de responsabilidade e a comprovação de meios de produção aparecem só no ETP (Anexo 04); o edital não os lista entre os documentos do item 4."
+  },
+  {
+   "id": "U09-cro2",
+   "answer": "O ETP (4.1) exige no mínimo: área murada e coberta; alarme e monitoramento 24 h ou contrato com empresa de segurança 24 h; área adequada com elevadores hidráulicos, boxes, máquinas de limpeza de bicos e análise de injeção eletrônica; equipamentos eletrônicos de aferição e regulagem; ferramentaria atualizada; equipe qualificada; guincho 24 h e plantão em fins de semana e feriados (o TR/edital também exigem guincho e estrutura adequada). Não é preciso comprovar essa estrutura na habilitação: a lista do edital (4.1) traz só proposta, declarações, dados bancários, documentos jurídicos, fiscais/trabalhistas, certidão de falência e atestado de capacidade técnica.",
+   "pages": [
+    [
+     "D06",
+     3
+    ],
+    [
+     "D05",
+     3
+    ],
+    [
+     "D05",
+     4
+    ],
+    [
+     "D05",
+     17
+    ],
+    [
+     "D05",
+     18
+    ]
+   ],
+   "unsure": "A estrutura detalhada consta só no ETP, não no corpo do edital nem no TR; o ETP (4.3) pede comprovação de meios de produção apenas de empresas a mais de 50 km."
+  },
+  {
+   "id": "U09-hie1",
+   "answer": "Retífica de motor é serviço em motor: garantia mínima de 6 meses ou 10.000 km rodados, o que ocorrer primeiro, contados da efetiva prestação do serviço, e válida mesmo após o fim do credenciamento. O prazo geral de 3 meses não se aplica a esse caso.",
+   "pages": [
+    [
+     "D01",
+     26
+    ],
+    [
+     "D01",
+     27
+    ],
+    [
+     "D05",
+     15
+    ],
+    [
+     "D05",
+     16
+    ]
+   ],
+   "unsure": ""
+  },
+  {
+   "id": "U09-hie2",
+   "answer": "Não: o Termo de Referência (8.4) diz que o reajuste após um ano só é permitido para a mão de obra, pois as peças seguem tabelas de referência que já se mantêm atualizadas. O edital (9.2-9.3) e a minuta (4.2-4.3) falam em reajuste pelo INPC dos lotes/preços sem repetir essa ressalva.",
+   "pages": [
+    [
+     "D01",
+     40
+    ],
+    [
+     "D05",
+     9
+    ],
+    [
+     "D05",
+     24
+    ]
+   ],
+   "unsure": "Os textos chamam o INPC de 'Índice de Preços ao Consumidor Amplo'; a restrição à mão de obra está só no TR."
+  }
+ ]
+}

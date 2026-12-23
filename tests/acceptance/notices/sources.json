@@ -1,0 +1,951 @@
+{
+  "bnc-municipio_de_sao_joao_do_caiua-26-2026-8": {
+    "uf": "PR",
+    "buyer": "MUNICIPIO DE SAO JOAO DO CAIUA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/270bf739ec404ff7ba8afdc02fc03038.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/473aff372ef948d9b7eb92b4c04c6336.pdf"
+    ]
+  },
+  "siades-es-1131": {
+    "uf": "ES",
+    "buyer": "SECRETARIA DE ESTADO DA SAÚDE",
+    "portal": "SIADES ES",
+    "urls": [
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1131&documentoVirtualizadoId=6a26f7301139ce3161d03889&nomeArquivo=Edital.pdf&externo=true&uri=%2B&areaPublica=true"
+    ]
+  },
+  "pcp-488050": {
+    "uf": "MG",
+    "buyer": "Município de Itapeva",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/b4adbbfadb5cca94349af7787a2bfc4cb812d4de3b96d2026d4dd895813a9e63"
+    ]
+  },
+  "bnc-prefeitura_municipal_de_garrafao_do_norte-14_2026-2026-6": {
+    "uf": "PA",
+    "buyer": "PREFEITURA MUNICIPAL DE GARRAFÃO DO NORTE",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/0a06945e59f048f5bfb1307d8206223f.pdf"
+    ]
+  },
+  "licitar-digital-103831": {
+    "uf": "SC",
+    "buyer": "Prefeitura Municipal de Tijucas",
+    "portal": "Licitar Digital/AMM Licita",
+    "urls": [
+      "https://licitar-generated-documents.s3.sa-east-1.amazonaws.com/1938/dc2779e7-c25b-489b-bb82-bc6919fece0f.pdf",
+      "https://licitar-generated-documents.s3.sa-east-1.amazonaws.com/1938/89d6adac-4cec-43e7-b59e-f97221d15403.pdf"
+    ]
+  },
+  "bll-autarquia_municipal_de_saneamento_ambiental-1-2026-12": {
+    "uf": "SP",
+    "buyer": "AUTARQUIA MUNICIPAL DE SANEAMENTO AMBIENTAL",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/111bb103af2b40b391c5b6acdfb1cf46.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/4c1ecabd0aff4bef9800e6a4d30007c6.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/56ce0cd3c7ba46198bd4e397baa44c7c.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/a652e0e31f284906b55ed821ef1306d4.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/90f614506a044171a89a66353ce79093.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/6d54cbb774874a8ebdb8deec2d9510b2.xlsx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/fae32f24f65044a89d701230d1d7e329.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/49063fb9a2824229a2c593410cdc2b44.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/e7692a19c7414058993ae2dbc29b8faa.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/d998df1f204f491496774050ee3884da.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/81f89aeaea8c426e88677e60625474e3.pdf"
+    ]
+  },
+  "bnc-municipio_de_escada-16-2026-4": {
+    "uf": "PE",
+    "buyer": "MUNICIPIO DE ESCADA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/320fbc73eb7a4385a97348cb2e35b243.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/b15301906f2343fab9a42d81b2c39e56.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/17c0cc9302464115852c46a08e50f8b1.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/0ace4eb353584906af464b5c02369331.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/f27303ddcbb745a88853031b45e22b83.pdf"
+    ]
+  },
+  "bnc-municipio_de_barra_de_santo_antonio-4-2026-4": {
+    "uf": "AL",
+    "buyer": "MUNICIPIO DE BARRA DE SANTO ANTONIO",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/999349550970495a979ef0691abf81be.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/59be8a7c3b8949d997b4c425a22d32f4.rar"
+    ]
+  },
+  "bll-municipio_de_campo_novo_do_parecis-8-2026-12": {
+    "uf": "MT",
+    "buyer": "MUNICIPIO DE CAMPO NOVO DO PARECIS",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/d0570523d1d74b7292592951e4c91ac0.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ef3606b0e78145b58841b8d7d8323986.pdf"
+    ]
+  },
+  "bnc-fundo_municipal_de_saude_de_vicentinopolis-10-2026-6": {
+    "uf": "GO",
+    "buyer": "FUNDO MUNICIPAL DE SAUDE DE VICENTINOPOLIS",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/e97310f018b24751aec6817cbe4f374c.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/2ee8de5d72bf487bb33239ce84af3e35.pdf"
+    ]
+  },
+  "bnc-municipio_de_bandeirantes_do_tocantins-09J-2026-12": {
+    "uf": "TO",
+    "buyer": "MUNICIPIO DE BANDEIRANTES DO TOCANTINS",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/30b1138905cd4944970ba0b5f50e6666.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/c4db2964619e48e5bca9e64f8759435b.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/899d4cc832f04f6f8931d0521614dc2c.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/f321ccb3c3c74362a9a35c8ff9a5cf27.pdf"
+    ]
+  },
+  "885871830001342026136": {
+    "uf": "RS",
+    "buyer": "MUNICIPIO DE CARLOS BARBOSA",
+    "portal": "PNCP",
+    "urls": [
+      "https://pncp.gov.br/pncp-api/v1/orgaos/88587183000134/compras/2026/136/arquivos/1"
+    ]
+  },
+  "licitanet-189686": {
+    "uf": "AM",
+    "buyer": "MUNICÍPIO DE CARAUARI",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189686/documentos/189686_editais_1781529765.zip"
+    ]
+  },
+  "pcp-488025": {
+    "uf": "PB",
+    "buyer": "Prefeitura Municipal de Mato Grosso",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/47b7f12f0319525617c3673c343f236a9e83dce3099f6f9961cb729476c6e2fa"
+    ]
+  },
+  "bll-fundacao_de_apoio_a_pesquisa_e_a_extensao-SPE-030-2026-4": {
+    "uf": "BA",
+    "buyer": "FUNDACAO DE APOIO A PESQUISA E A EXTENSAO",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/53006bf10867451190081470ab255baa.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ac404c5982aa4ce2bf495ba35859d659.pdf"
+    ]
+  },
+  "07954480000179202613640": {
+    "uf": "CE",
+    "buyer": "ESTADO DO CEARA",
+    "portal": "PNCP",
+    "urls": [
+      "https://pncp.gov.br/pncp-api/v1/orgaos/07954480000179/compras/2026/13640/arquivos/1"
+    ]
+  },
+  "bll-municipio_de_dourados-22-2026-8": {
+    "uf": "MS",
+    "buyer": "MUNICIPIO DE DOURADOS",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/7fd62c641ba2417bae06e20537381c1d.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/0c366e47f7f64801924214afeac28848.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ed816f8926924994b1f833665b82542e.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/5e71c9f5f3e74dc4a4f9e1e89e8765cc.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/30ab7c7c7f544951a07464f89cfe1d7c.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/723fb036a36c4405a699781f79aa3c53.pdf"
+    ]
+  },
+  "bll-municipio_de_sao_jose_do_vale_do_rio_preto-1-2026-12": {
+    "uf": "RJ",
+    "buyer": "MUNICIPIO DE SAO JOSE DO VALE DO RIO PRETO",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/966b203ad4964d8a8fcec9a463546657.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/0ba57e49eb43447b871f08491db3a22f.pdf"
+    ]
+  },
+  "licitanet-189665": {
+    "uf": "MA",
+    "buyer": "CÂMARA MUNICIPAL DE TURIAÇU",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189665/documentos/189665_editais_1781527334.zip",
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189665/documentos/14_aviso_de_dispensa_1781533204.pdf",
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189665/documentos/20_publicacao_autorizacao_1781533224.pdf"
+    ]
+  },
+  "pcp-488063": {
+    "uf": "RN",
+    "buyer": "Prefeitura Municipal de Serra de São Bento",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/5873a0175511af3ee5655c04899cb3545fd40c59f0fabe5c5c60d59a561c7348",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/9c4f6af4d49f9e2c9d8a75ec91cfb25deac7523b082c28eab53896a7a2365727"
+    ]
+  },
+  "licitanet-189629": {
+    "uf": "RO",
+    "buyer": "MUNICÍPIO DE CEREJEIRAS",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189629/documentos/189629_editais_1781522638.zip"
+    ]
+  },
+  "bnc-municipio_de_sao_juliao-15-2026-4": {
+    "uf": "PI",
+    "buyer": "MUNICIPIO DE SAO JULIAO",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/1ff0c38d16bf483b87e2227f152d15d7.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/72b0a77ac5f542cd9d6702ca5e8e757e.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/e72e4c601f984f6ab5db8eb770a20b40.pdf"
+    ]
+  },
+  "bll-escola_presbiteriana_de_cruzeiro_do_sul-3-2026-8": {
+    "uf": "AC",
+    "buyer": "ESCOLA PRESBITERIANA DE CRUZEIRO DO SUL",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/da81ca9b68a940c2b9d4eee48912d1a8.pdf"
+    ]
+  },
+  "004442320001392026531": {
+    "uf": "DF",
+    "buyer": "INDUSTRIA DE MATERIAL BELICO DO BRASIL IMBEL",
+    "portal": "Comprasnet",
+    "urls": [
+      "https://pncp.gov.br/pncp-api/v1/orgaos/00444232000139/compras/2026/531/arquivos/1",
+      "https://pncp.gov.br/pncp-api/v1/orgaos/00444232000139/compras/2026/531/arquivos/2",
+      "https://pncp.gov.br/pncp-api/v1/orgaos/00444232000139/compras/2026/531/arquivos/3"
+    ]
+  },
+  "pcp-487525": {
+    "uf": "AP",
+    "buyer": "Prefeitura Municipal de Pedra Branca do Amapari",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/1a2fa6ddab7854b39720453165bf203ecdf5d447751ffb79e808d6229d005a3f"
+    ]
+  },
+  "siades-es-1138": {
+    "uf": "ES",
+    "buyer": "SECRETARIA DE ESTADO DA JUSTIÇA",
+    "portal": "SIADES ES",
+    "urls": [
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=6925af9eaa036b20d1a5d55f&nomeArquivo=Relat%C3%B3rio+de+Quantitativo+de+%C3%93rg%C3%A3os+-+3.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=69c42d77322e2a66bc323c1b&nomeArquivo=Mapa+Comparativo+-+2.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=69259b53aa036b20d1a5c78c&nomeArquivo=Relat%C3%B3rio+de+Quantitativo+de+%C3%93rg%C3%A3os+-+2.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=6914a62d68d83656095b111c&nomeArquivo=MANIFESTA%C3%87%C3%83O+DE+INTERESSE.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=691cc554aa036b20d1a4f010&nomeArquivo=Relat%C3%B3rio+de+Quantitativo+de+%C3%93rg%C3%A3os.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=69c3d134322e2a66bc31e0a4&nomeArquivo=Mapa+Comparativo.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=691cc562aa036b20d1a4f01d&nomeArquivo=Relat%C3%B3rio+de+Quantitativo+de+%C3%93rg%C3%A3os+-+1.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=6a28196e1139ce3161d0aa50&nomeArquivo=Minuta+de+Edital.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=6a0f3654b028f42983647760&nomeArquivo=Estudo+T%C3%A9cnico+Preliminar.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=6a28440b1139ce3161d0da95&nomeArquivo=Relat%C3%B3rio+de+Quantitativo+de+%C3%93rg%C3%A3os+-+Cota.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=6a28440d1139ce3161d0daa5&nomeArquivo=Relat%C3%B3rio+de+Conformidade+de+Limites+de+Ades%C3%A3o+com+aplica%C3%A7%C3%A3o+de+Cotas.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=6a0f38f8b028f42983647af9&nomeArquivo=Termo+de+Refer%C3%AAncia.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1138&documentoVirtualizadoId=6a2843da1139ce3161d0da62&nomeArquivo=Edital.pdf&externo=true&uri=%2B&areaPublica=true"
+    ]
+  },
+  "bnc-municipio_de_salto_veloso-41-2026-4": {
+    "uf": "SC",
+    "buyer": "MUNICIPIO DE SALTO VELOSO",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/683984fab3d44b5e9d367c1b85ef3535.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/8afd1878a0be4504810eb52544bc9960.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/9a266fe1878a43898d946419cc63e010.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/147aba5a8f264bf9b71504599ffb7f61.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/d2868793b6d44e1db62755813bab50ae.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/5e39d8d64d3c46f5951c0da2ad6b6309.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/78ae39cd71574337a5ab22131c089eb6.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/bb57ba5dc6bd4aef9b496111daa5f564.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/d9cf7f8ce2854733b52437bfd21c4155.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/9387833196084faea0da92a2feca0479.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/0a1559c9c2744bef8f91f1253d6d80c9.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/b14aeb915a4b4544847cc1f5aaa0bbc9.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/94ac238e35a14ba98731b159ce9e50d2.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/4f2c916776b644688a4a50b01c093048.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/fc9535a666dc4af48130b4cb66732e92.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/c9ebb690a07f4458b075ce9a5cb0df17.pdf"
+    ]
+  },
+  "bll-municipio_de_igarapava-2-2026-12": {
+    "uf": "SP",
+    "buyer": "MUNICIPIO DE IGARAPAVA",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/bb2d0d94999845a6be363c095876834d.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/017581b4ea59407881503f025848af35.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/c6ea862288564ffa9e61d1180d84b33e.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/3230029ec8654dfdaca8d9ab461ef954.pdf"
+    ]
+  },
+  "bnc-secretaria_de_educacao_ciencia_e_tecnologia_de_toritama-1-2026-12": {
+    "uf": "PE",
+    "buyer": "SECRETARIA DE EDUCACAO, CIENCIA E TECNOLOGIA DE TORITAMA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/4793a73c6db34d268d0fb89c60213bf4.pdf"
+    ]
+  },
+  "bll-municipio_de_mandaguacu-7-2026-12": {
+    "uf": "PR",
+    "buyer": "MUNICIPIO DE MANDAGUACU",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/fa68a2330fff459fa98543ef038ea90f.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/fcb706b0f6194b8ebae415d988f03ad5.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/34bdc1aeb9fb4410933c1a40be7ed9c0.pdf"
+    ]
+  },
+  "bll-servico_autonomo_de_agua_e_esgoto-7-2026-6": {
+    "uf": "MT",
+    "buyer": "SERVICO AUTONOMO DE AGUA E ESGOTO",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/87994a56acd343ac8c55e92646af9d93.pdf"
+    ]
+  },
+  "licitanet-189674": {
+    "uf": "MG",
+    "buyer": "MUNICÍPIO DE DELTA",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189674/documentos/189674_editais_1781528364.zip"
+    ]
+  },
+  "bnc-associacao_comunitaria_do_colegio_est_ulisses_guimaraes-5-2026-8": {
+    "uf": "TO",
+    "buyer": "ASSOCIACAO COMUNITARIA DO COLEGIO EST ULISSES GUIMARAES",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/42abf1fbd6e44c3b827bd20f7c719a12.pdf"
+    ]
+  },
+  "pcp-461195": {
+    "uf": "PA",
+    "buyer": "Prefeitura Municipal de Canaã dos Carajás",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/5c1de96f2ff3070531cd4a4296a40dc81e9e351d3c2824272315123e41406f6a",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/49796805bee4252449c11de3d63ebb971f904f632e8fbaf75c649d2e9ab79046",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/5c1de96f2ff3070531cd4a4296a40dc81e9e351d3c2824272315123e41406f6a"
+    ]
+  },
+  "pcp-487960": {
+    "uf": "RS",
+    "buyer": "Município de Itapuca",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/a7f76b02e9f2c17c149c990e6dad394489050e1aa078ba3d571e6df94b7aa8f9"
+    ]
+  },
+  "licitanet-189637": {
+    "uf": "BA",
+    "buyer": "MUNICIPIO DE ITAMARAJU - BA",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189637/documentos/189637_editais_1781524675.zip"
+    ]
+  },
+  "bnc-municipio_de_tacima-3-2026-4": {
+    "uf": "PB",
+    "buyer": "MUNICIPIO DE TACIMA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/b583a2fd3e294640b1798574948643e3.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/1ba078d9bcb74160ae34379df1349019.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/a11b648f315146acb6839b84807e4682.pdf"
+    ]
+  },
+  "licitanet-189689": {
+    "uf": "MA",
+    "buyer": "MUNICÍPIO DE ITAPECURU MIRIM",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189689/documentos/189689_editais_1781530046.zip"
+    ]
+  },
+  "bnc-consorcio_publico_intermunicipal_de_saude_da_regiao_norte_e_noroeste_fluminense-4-2026-12": {
+    "uf": "RJ",
+    "buyer": "CONSORCIO PUBLICO INTERMUNICIPAL DE SAUDE DA REGIÃO NORTE E NOROESTE FLUMINENSE",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/2ce0bbc149094595a95e6ccf8d1dc8b2.pdf"
+    ]
+  },
+  "licitanet-189659": {
+    "uf": "RO",
+    "buyer": "MUNICÍPIO DE THEOBROMA",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189659/documentos/189659_editais_1781526749.zip"
+    ]
+  },
+  "bll-municipio_de_tonantins-4-2026-12": {
+    "uf": "AM",
+    "buyer": "MUNICIPIO DE TONANTINS",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/0bf28a55ab154c73b31ef4df4bf7c50d.pdf"
+    ]
+  },
+  "bll-municipio_de_colonia_do_piaui-10-2026-8": {
+    "uf": "PI",
+    "buyer": "MUNICIPIO DE COLONIA DO PIAUI",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/a38acd5381b844c481e87bffe62b9613.pdf"
+    ]
+  },
+  "bll-fundo_municipal_de_saude__goias-40-2026-6": {
+    "uf": "GO",
+    "buyer": "FUNDO MUNICIPAL DE SAUDE - GOIAS",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/e2b0dc1aaf0b4d5c902ac1566143efc8.pdf"
+    ]
+  },
+  "pcp-487980": {
+    "uf": "RN",
+    "buyer": "Prefeitura Municipal de São Paulo do Potengi",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/ae38e16aaa59dbe88a19a5f3336e32437ff36952365b3c5cef868b9880af336f",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/180d875b253fb5968bf95e220c8297a06ac3ed69be549a85738a0691580ac072",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/f525c674a06a28b53fa348f464ee3b3d3c48b9779585093d8ae5301f5987f10d",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/de07fefb56a9afd554027bb46b4b5bf806331bdd32099798743e8f292e568257"
+    ]
+  },
+  "07598618000144202653": {
+    "uf": "CE",
+    "buyer": "MUNICIPIO DE COREAU",
+    "portal": "PNCP",
+    "urls": [
+      "https://pncp.gov.br/pncp-api/v1/orgaos/07598618000144/compras/2026/53/arquivos/1"
+    ]
+  },
+  "bnc-consorcio_intermunicipal_de_desenvolvimento_da_regiao_sul_de_mato_grosso_do_sul-6-2026-12": {
+    "uf": "MS",
+    "buyer": "CONSÓRCIO INTERMUNICIPAL DE DESENVOLVIMENTO DA REGIÃO SUL DE MATO GROSSO DO SUL",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/b3a8061d6bf1445583883035a44c3315.pdf"
+    ]
+  },
+  "bnc-municipio_de_sao_miguel_dos_campos-13-2026-2-CHAMADA-SRP-2026-6": {
+    "uf": "AL",
+    "buyer": "MUNICIPIO DE SAO MIGUEL DOS CAMPOS",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/a2b7f210ed004a0daee0c1ae8aacc701.pdf"
+    ]
+  },
+  "bnc-municipio_de_paulista-002-2026-2026-12": {
+    "uf": "PE",
+    "buyer": "MUNICIPIO DE PAULISTA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/dd4f098951b24de5abe9a9665d49be9f.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/d126f35f6ff94f86bd1569d6b12aadbd.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/deedebde22e742df9fe0b8af53aaefcb.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/d541d460906b459bb4f1666907bbf00c.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/2432122294e54d2eb641df93965f7c8e.pdf"
+    ]
+  },
+  "bnc-municipio_de_salto_de_pirapora-CE-005-2026-4": {
+    "uf": "SP",
+    "buyer": "MUNICIPIO DE SALTO DE PIRAPORA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/d07e7168c4a446d9bc75fb58b67a3e6d.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/75964ef558924bd4a36fc35935ada1bc.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/470e7893f0d54fa48d6dc625a45a13fa.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/5009ed5c521a4290bc226c291af04032.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/c970ed161e5e48c69e717c7a9e255dc2.pdf"
+    ]
+  },
+  "licitanet-189651": {
+    "uf": "PR",
+    "buyer": "MUNICÍPIO DE UNIFLOR",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189651/documentos/189651_editais_1781526142.zip"
+    ]
+  },
+  "pcp-487978": {
+    "uf": "TO",
+    "buyer": "Associação Comunidade Creche Cantinho Feliz",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/812183747065505a7fd9acd583fde0219fc0616ad66b1e69b28355f315373e63",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/2a4ce35cdb9c248c444585e35edc61406c3a7d7b30c31dc925409e80a48e7628"
+    ]
+  },
+  "licitar-digital-103876": {
+    "uf": "SC",
+    "buyer": "Prefeitura Municipal de Vargeão",
+    "portal": "Licitar Digital/AMM Licita",
+    "urls": [
+      "https://licitar-generated-documents.s3.sa-east-1.amazonaws.com/2491/4cc4b610-eaa4-44a8-9178-50f49364ca34.pdf"
+    ]
+  },
+  "pcp-482901": {
+    "uf": "MG",
+    "buyer": "Prefeitura Municipal de Lavras",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/db1d1394e018348787194285814cc7c0280e80aa3a165034f81480802fabe99a"
+    ]
+  },
+  "siades-es-1082": {
+    "uf": "ES",
+    "buyer": "SECRETARIA DE ESTADO DA CULTURA",
+    "portal": "SIADES ES",
+    "urls": [
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=1082&documentoVirtualizadoId=6a19945f3b58177df099e3d3&nomeArquivo=Edital.pdf&externo=true&uri=%2B&areaPublica=true"
+    ]
+  },
+  "bnc-camara_municipal_de_denise-1-2026-4": {
+    "uf": "MT",
+    "buyer": "CAMARA MUNICIPAL DE DENISE",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/02a1886069f14388ba4cd1ed5aba6131.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/377e57fc3513431ea41172afd37e86b0.zip"
+    ]
+  },
+  "bll-consorcio_intermunicipal_do_semiarido_nordeste_ii__cisan-1-2026-12": {
+    "uf": "BA",
+    "buyer": "CONSORCIO INTERMUNICIPAL DO SEMI-ARIDO NORDESTE II - CISAN",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/bd3036321cb34f14b3418d14c758afee.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/9918097262f34c35b54cc2034da7437c.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/f91251c23602493e98f67aa1f97a1a80.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ee8114e2b47c4d1bb093d27288cc348d.pdf"
+    ]
+  },
+  "bll-municipio_de_santa_cecilia_do_sul-1-2026-12": {
+    "uf": "RS",
+    "buyer": "MUNICIPIO DE SANTA CECILIA DO SUL",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/0c0beb4718e541339f87a07f6ebf5240.pdf"
+    ]
+  },
+  "bnc-municipio_de_itatiaia-10-2026-8": {
+    "uf": "RJ",
+    "buyer": "MUNICIPIO DE ITATIAIA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/e4966099711646a99d122b486e714049.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/080293e32c9949b78338bbd816f60556.zip"
+    ]
+  },
+  "pcp-488056": {
+    "uf": "PA",
+    "buyer": "Prefeitura Municipal de Paragominas",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/00141d601d250ac1722b5859d642139a7d50e6f37d4ee82164bbd33460840e90"
+    ]
+  },
+  "pcp-486619": {
+    "uf": "PB",
+    "buyer": "Prefeitura Municipal Vista Serrana",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/b503af19331adb51348dbc9143c170e60f6512ada5b9e9eddd7caebba9bc6a4e"
+    ]
+  },
+  "pcp-488088": {
+    "uf": "RS",
+    "buyer": "Prefeitura Municipal de Novo Hamburgo",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/fde678822ba80f4f397328ec18d491c5876a547a1553737363a2b5fc4b6d2f93",
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/e069913b47d6fb253098003705f5d838ee58f3cb4abd9892a314e9599961874e"
+    ]
+  },
+  "bnc-municipio_de_saltinho-19-2026-6": {
+    "uf": "SC",
+    "buyer": "MUNICIPIO DE SALTINHO",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/f6cc18b3c382411fa9868df891e039e4.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/5d37295f6f40451b810b7522d9810938.pdf"
+    ]
+  },
+  "bll-municipio_de_guiricema-13-2026-8": {
+    "uf": "MG",
+    "buyer": "MUNICIPIO DE GUIRICEMA",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/68e62f46210d43d39ddb5fddde92b292.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/4fce6068705d44d681cc5af8f2190d92.pdf"
+    ]
+  },
+  "bnc-fundo_municipal_de_saude_de_itambe-1-2026-12": {
+    "uf": "PE",
+    "buyer": "FUNDO MUNICIPAL DE SAUDE DE ITAMBE",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/088864f4366e4236976101b4868206e1.pdf"
+    ]
+  },
+  "bll-municipio_de_espirito_santo_do_pinhal-20-2026-6": {
+    "uf": "SP",
+    "buyer": "MUNICIPIO DE ESPIRITO SANTO DO PINHAL",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/c9fc2b595f0344c9b4ad29e55562ace8.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/6ae4be3d071b4de29a018b5d4f6ecd3d.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ad17b66b976a4851a706cc4a66b84df6.pdf"
+    ]
+  },
+  "pcp-486984": {
+    "uf": "AL",
+    "buyer": "Prefeitura Municipal de Paripueira",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/67dae0990efa83f7e02730464a1a76ee486917a5a6d373b8b2ebe723c73ed895"
+    ]
+  },
+  "bnc-municipio_de_jussara-5-2026-4": {
+    "uf": "PR",
+    "buyer": "MUNICIPIO DE JUSSARA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/db9c5f1b4b044bc3bb510d8772fba51d.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/af565abe6cd6468ba69730aba0ff9326.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/d6b2a8781f044c9087dec361eb9aa683.zip",
+      "https://bnccompras.blob.core.windows.net/processfiles/6fc9697d9253460e842419921ea177ed.xlsx",
+      "https://bnccompras.blob.core.windows.net/processfiles/e3982a611d0c4e54834d974e18b2f2ec.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/6266bf0ffafb466a9172802566c172f0.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/56f20a1e6a3442bc8ff8bcb327e344b0.pdf"
+    ]
+  },
+  "bnc-municipio_de_lagoa_real-007-2026CR-2026-12": {
+    "uf": "BA",
+    "buyer": "MUNICIPIO DE LAGOA REAL",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/1287389617fb4b26a94a0d0c20a58520.pdf"
+    ]
+  },
+  "siades-es-948": {
+    "uf": "ES",
+    "buyer": "HOSPITAL ESTADUAL DE ATENÇÃO CLINICA",
+    "portal": "SIADES ES",
+    "urls": [
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=948&documentoVirtualizadoId=6a04c1f1ab3a2f5fc7f495de&nomeArquivo=Mapa+Comparativo+-+2.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=948&documentoVirtualizadoId=69f34475bfd1244d96d1b0a6&nomeArquivo=Termo+de+Refer%C3%AAncia.pdf&externo=true&uri=%2B&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=948&documentoVirtualizadoId=6a171e26b028f42983672266&nomeArquivo=EDITAL+-+LAVANDERIA+II.pdf&externo=false&uri=repo1%3Alicitacao%2FEDITALLAVANDERIAII_e4e05acf-6668-436c-bef1-732448cf33df.pdf&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=948&documentoVirtualizadoId=6a1887c9b028f4298367ca46&nomeArquivo=EDITAL+-+LAVANDERIA+II.pdf&externo=false&uri=repo1%3Alicitacao%2FEDITALLAVANDERIAII_65ad28dd-faff-4a7f-a542-b3ee5d5de7d3.pdf&areaPublica=true",
+      "https://siades.es.gov.br/licitacao/api/v1/filemanager/download?licitacaoId=948&documentoVirtualizadoId=6a1887cab028f4298367ca51&nomeArquivo=EDITAL+-+LAVANDERIA+II.pdf&externo=false&uri=repo1%3Alicitacao%2FEDITALLAVANDERIAII_9529676c-7fe9-4acd-906a-c27d3bad3ce0.pdf&areaPublica=true"
+    ]
+  },
+  "bnc-municipio_de_alto_parnaiba-7-2026-4": {
+    "uf": "MA",
+    "buyer": "MUNICIPIO DE ALTO PARNAIBA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/43efc94740f5481da35c9c5cce976007.pdf"
+    ]
+  },
+  "bnc-municipio_de_palmeiras_de_goias-87-2026-6": {
+    "uf": "GO",
+    "buyer": "MUNICIPIO DE PALMEIRAS DE GOIAS",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/5c076e3127ec4df1bcfc24954377ae74.docx",
+      "https://bnccompras.blob.core.windows.net/processfiles/3210572d4b9548b2b098bee50b014e73.docx"
+    ]
+  },
+  "bnc-municipio_de_marcos_parente-6-2026-8": {
+    "uf": "PI",
+    "buyer": "MUNICIPIO DE MARCOS PARENTE",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/78d9ca49edb74b56b297eb907042d313.pdf"
+    ]
+  },
+  "pcp-487977": {
+    "uf": "RN",
+    "buyer": "PREFEITURA MUNICIPAL DE PEDRO VELHO",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/aa6baba3425af2f99aa1ec5b9b7a4bc1cc15f9398d5a490ff4363b226d8bc08b"
+    ]
+  },
+  "bnc-associacao_de_apoio_da_escola_est_coronel_abilio_wolney-4-2026-8": {
+    "uf": "TO",
+    "buyer": "ASSOCIACAO DE APOIO DA ESCOLA EST CORONEL ABILIO WOLNEY",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/0b44b21ceba742fa9019161ef87ffb17.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/720ae08c16ab4b57922c8a873c9db950.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/d2b8c8dc0b134682bcf417c70f055462.pdf"
+    ]
+  },
+  "bll-municipio_de_tabapora-19-2026-6": {
+    "uf": "MT",
+    "buyer": "MUNICIPIO DE TABAPORA",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/922d6565c4534911b7f53fce62a2ea68.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/46666fd0e2034f0b9cfb2be59a55af58.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/438adac38ce8456490183d8a3111d0ab.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/c3298050480d4244aaf30c7a5591236e.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/2609a226541b4f41b4c4f91d3c555860.pdf",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/9c3f8d6d69cb427a9aadb9547a819e89.docx",
+      "https://lanceeletronico.blob.core.windows.net/processfiles/da7d42cef5544c22a6584745e865d3f7.docx"
+    ]
+  },
+  "bll-municipio_de_barbalha-2026-06-10-2-2026-4": {
+    "uf": "CE",
+    "buyer": "MUNICIPIO DE BARBALHA",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/9dde8f21217f4e8f8597ab2103d4073f.pdf"
+    ]
+  },
+  "licitanet-189677": {
+    "uf": "RO",
+    "buyer": "MUNICÍPIO DE JARÚ",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189677/documentos/189677_editais_1781529275.zip",
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189677/documentos/189677_editais_1781533141.zip"
+    ]
+  },
+  "licitanet-189664": {
+    "uf": "PB",
+    "buyer": "MUNICÍPIO DE QUEIMADAS-PB",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189664/documentos/0_03_edital_1781527334.pdf"
+    ]
+  },
+  "bll-fundacao_de_previdencia_dos_servidores_publicos_municipais_de_maracajums__funprevmar-6-2026-8": {
+    "uf": "MS",
+    "buyer": "FUNDACAO DE PREVIDENCIA DOS SERVIDORES PUBLICOS MUNICIPAIS DE MARACAJU/MS - FUNPREVMAR",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/4c5e74c120954f638aa6229233008cc4.zip"
+    ]
+  },
+  "licitanet-189501": {
+    "uf": "PA",
+    "buyer": "FUNDO MUNICIPAL DE EDUCAÇÃO DE CURUÇA",
+    "portal": "Licitanet",
+    "urls": [
+      "https://d2e4y9pc28eke4.cloudfront.net/pregao/189501/documentos/189501_editais_1781527471.zip"
+    ]
+  },
+  "bll-fiotec__fundacao_para_o_desenvolvimento_cientifico_e_tecnologico_em_saude-10133138-2026-12": {
+    "uf": "RJ",
+    "buyer": "FIOTEC - FUNDACAO PARA O DESENVOLVIMENTO CIENTIFICO E TECNOLOGICO EM SAUDE",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/a1b0d1ede0cd4e479fd755a465b13450.pdf"
+    ]
+  },
+  "bll-municipio_de_urucurituba-4-2026-12": {
+    "uf": "AM",
+    "buyer": "MUNICIPIO DE URUCURITUBA",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/0188402191f7437290e790d972f8c1b2.pdf"
+    ]
+  },
+  "bnc-municipio_de_cha_grande-4-2026-12": {
+    "uf": "PE",
+    "buyer": "MUNICIPIO DE CHA GRANDE",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/6dc0bf6c7d884ccea8de286e64858c79.pdf"
+    ]
+  },
+  "bnc-municipio_de_conchal-36-2026-6": {
+    "uf": "SP",
+    "buyer": "MUNICIPIO DE CONCHAL",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/6ff72ae67b6b4344960b5a3967bae87e.pdf"
+    ]
+  },
+  "bnc-municipio_de_sao_domingos-15-2026-4": {
+    "uf": "SC",
+    "buyer": "MUNICIPIO DE SAO DOMINGOS",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/5530808cec0f4ff29e69263caea71f63.pdf"
+    ]
+  },
+  "bnc-municipio_de_conceicao_do_almeida-16-2026-8": {
+    "uf": "BA",
+    "buyer": "MUNICIPIO DE CONCEICAO DO ALMEIDA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/cd6e5514ecca4947b4124eada03ae053.pdf"
+    ]
+  },
+  "bnc-municipio_de_rio_branco_do_ivai-21-2026-8": {
+    "uf": "PR",
+    "buyer": "MUNICIPIO DE RIO BRANCO DO IVAI",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/f8fd768df537457584c19313455e60d7.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/b10c01779de34247a84de682272ba91a.docx"
+    ]
+  },
+  "bnc-municipio_de_guarda_mor-15-2026-12": {
+    "uf": "MG",
+    "buyer": "MUNICIPIO DE GUARDA MOR",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/7e284e8778fe43b6b3a268a30bda877e.pdf"
+    ]
+  },
+  "bnc-fundo_municipal_de_assistencia_social_de_alianca_do_tocantins-004-2026-FMAS-12": {
+    "uf": "TO",
+    "buyer": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL DE ALIANCA DO TOCANTINS",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/ab16359bee1446559e2e2d1eaf3d5bdf.pdf"
+    ]
+  },
+  "pcp-487965": {
+    "uf": "RS",
+    "buyer": "Prefeitura Municipal de Lagoa Vermelha",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/d17d72cf523a80c9ed1d89c402146a1f1c24c9aff7da74f49e61fb68407c5af5"
+    ]
+  },
+  "pcp-481236": {
+    "uf": "ES",
+    "buyer": "Prefeitura Municipal de Alfredo Chaves",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/82ca732157446cb6988351d52bc1c5b6cce374d20e93c2c25096a8113b813c60"
+    ]
+  },
+  "bnc-municipio_de_alegrete_do_piaui__camara_municipal-9-2026-8": {
+    "uf": "PI",
+    "buyer": "MUNICÍPIO DE ALEGRETE DO PIAUÍ – CÂMARA MUNICIPAL",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/e98eaa2de59e44e0b1114bb25a4bb043.pdf"
+    ]
+  },
+  "059031250001452026148": {
+    "uf": "RO",
+    "buyer": "MUNICIPIO DE PORTO VELHO",
+    "portal": "Comprasnet",
+    "urls": [
+      "https://pncp.gov.br/pncp-api/v1/orgaos/05903125000145/compras/2026/148/arquivos/1",
+      "https://pncp.gov.br/pncp-api/v1/orgaos/05903125000145/compras/2026/148/arquivos/2"
+    ]
+  },
+  "bnc-municipio_de_barra_de_sao_miguel-2-2026-12": {
+    "uf": "AL",
+    "buyer": "MUNICIPIO DE BARRA DE SAO MIGUEL",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/260c4a7e467f4c61b20a7e5fb551c4fe.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/71375dee0cdc4a8099afdba2af68fd1b.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/24c383c3360e48d5aa73257ed3f92f82.pdf"
+    ]
+  },
+  "bnc-municipio_de_itapuranga-42026-2026-4": {
+    "uf": "GO",
+    "buyer": "MUNICIPIO DE ITAPURANGA",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/29ded6098e774ed28b6adba5c40b0998.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/2c198f5776604352acb1faf741d504ad.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/4c3f788cbcda4704af3a02523d1e1722.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/9f7e462e21f3439fb7dd1e57b0fe4f89.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/4f638c5e0bce4a71bb9db09195d193bc.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/696bff8f5ebe4e089014cd8e94ba5cfe.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/c1b1688fb6e34297a3ead95ee213e213.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/36c9e38a22ec43668fc61fbc1bc2ed41.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/3823c25f0c8949979ada5f1532e029ac.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/4ccac9a8aa2641468960899bdbaf1e7a.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/983c06e712d84350b513efe7863e2e7e.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/45d06e0e3e5a4e888866baa8628256de.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/f9a316da62ae4a9caff958072fec0bf5.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/7c434c8ad4234dcb8a147827d2137c18.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/1c436714ab9a4098ae35676d2e6bba30.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/59662a4560384da4b328315c60fee7eb.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/69d043d74dcf4b698c5bd7b98ca0aa7c.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/2c56b8923b384b0880d77a448a493a31.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/9e63776f1f42428e854393b9a19516dc.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/2460495fe4d64c1d8ad3f8b7493466e6.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/91669ed62b7f4b7a8939c040844d109a.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/7d558d47466d4b2b9fbdc8acb5886e66.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/9d1d7f1eadb64d49ac1804dc6c3320ca.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/b08ae3f6e4df4e618190c663ee2bec3e.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/50d1a9e7ec4745da8a1f367bbfadac1b.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/bdfdd6de37b54af2a364ae7511f22c71.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/43c32653f86049c68ec754251e580483.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/dced67c38c2546018ba19583b6618ab8.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/afea9b51c859476f821cbc844add203e.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/dcef03dc7d124f97b764da7c74b27ad2.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/e5b01ec3190543cc9cbc35b5fbf7774a.pdf",
+      "https://bnccompras.blob.core.windows.net/processfiles/29ea5f413a9644888e56f57a7294ba9f.pdf"
+    ]
+  },
+  "pcp-487517": {
+    "uf": "RN",
+    "buyer": "Prefeitura Municipal de Serra do Mel",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/bbcbc81399794da855da80b5f8f988afe262160e516c34c11aea680091fa807c"
+    ]
+  },
+  "bll-consorcio_interm_de_saude_da_regiao_do_vale_do_peixoto-3-2026-12": {
+    "uf": "MT",
+    "buyer": "CONSORCIO INTERM. DE SAUDE DA REGIAO DO VALE DO PEIXOTO",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/414584a69cbb4b48b072d36c36fd0ff5.pdf"
+    ]
+  },
+  "pcp-488052": {
+    "uf": "PB",
+    "buyer": "Prefeitura Municipal de Boa Vista",
+    "portal": "Portal de Compras Públicas",
+    "urls": [
+      "https://arquivos.portaldecompraspublicas.com.br/v1/download/5bdfc9cb534f88c85882d1bcb07bfe1e95e6a42b2fc611d41909eb1ab8c416f2"
+    ]
+  },
+  "bll-municipio_de_amambai-24-2026-6": {
+    "uf": "MS",
+    "buyer": "MUNICIPIO DE AMAMBAI",
+    "portal": "BLL Compras",
+    "urls": [
+      "https://lanceeletronico.blob.core.windows.net/processfiles/ea3c3f5b9680451880b9d78b07159b18.pdf"
+    ]
+  },
+  "bnc-municipio_de_monte_alegre-10-2026-8": {
+    "uf": "PA",
+    "buyer": "MUNICIPIO DE MONTE ALEGRE",
+    "portal": "BNC",
+    "urls": [
+      "https://bnccompras.blob.core.windows.net/processfiles/2ad6a152fccd4f6e99bb9f6cb6a225a0.pdf"
+    ]
+  }
+}

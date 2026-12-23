@@ -1,0 +1,3021 @@
+=== D02 PAGE 1 ===
+ 
+PREFEITURA MUNICIPAL DE CARIRA 
+SECRETARIA MUNICIPAL DE OBRAS E SERVIÇOS URBANOS 
+ 
+ 
+TERMO DE REFERÊNCIA 
+Conforme a Lei 14.133/2021 
+ 
+ 
+Objeto:  
+MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO 
+PRIMÁRIA DE ESTRADA VICINAL 
+ 
+Localização:  
+POVOADO BONFIM, ZONA RURAL, CARIRA/SE. 
+ 
+ 
+ 
+ 
+ DADOS DO EMPREENDIMENTO: 
+ 
+Proprietário: 
+PREFEITURA MUNICIPAL DE CARIRA 
+ 
+Finalidade:  
+RECUPERAÇÃO DE ESTRADA VICINAL 
+ 
+Responsável pelo TR:  
+Eng. José Lino de Oliveira Júnior – Crea: 270191339-0 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ORGÃO AVALIADOR:  
+SECRETARIA MUNICIPAL DE OBRAS E SERVIÇOS URBANOS 
+ 
+ 
+ 
+ 
+ 
+ 
+SETEMBRO – 2026 
+
+=== D02 PAGE 2 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**<u><mark>SUMÁRIO</mark></u>**
+
+
+**<u>1.</u>** **<u><mark>CONDIÇÕES GERAIS DA CONTRATAÇÃO</mark></u>** **<u>5</u>**
+
+
+**<u>2.</u>** **<u><mark>FUNDAMENTAÇÃO E DESCRIÇÃO DA NECESSIDADE DA CONTRATAÇÃO</mark></u>** **<u>6</u>**
+
+
+**<u>4.</u>** **<u><mark>ESTIMATIVA DO VALOR DA CONTRATAÇÃO</mark></u>** **<u>8</u>**
+
+
+**<u>5.</u>** **<u><mark>REQUISITOS DA CONTRATAÇÃO</mark></u>** **<u>12</u>**
+
+
+**<mark>5.1.</mark>** **<mark>SUSTENTABILIDADE</mark>** **12**
+5.1.1. PLANEJAMENTO 12
+5.1.2. DESENVOLVIMENTO NACIONAL SUSTENTÁVEL: CRITÉRIOS DE SUSTENTABILIDADE 12
+5.1.3. DA ESPECIFICAÇÃO TÉCNICA 13
+5.1.4. DA MINIMIZAÇÃO DO IMPACTO 14
+5.1.5. LICENCIAMENTO AMBIENTAL 14
+5.1.6. DOS RESÍDUOS E REJEITOS 15
+5.1.7. DA SUSTENTABILIDADE COMO POLÍTICA TRANSVERSAL 15
+5.1.8. DA POLÍTICA NACIONAL DE RESÍDUOS SÓLIDOS 16
+5.1.9. DA ACESSIBILIDADE 16
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 2 de 49
+
+
+=== D02 PAGE 3 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**<u>6.</u>** **<u><mark>MODELO DE EXECUÇÃO DO OBJETO</mark></u>** **<u>19</u>**
+
+
+**<u>7.</u>** **<u><mark>MODELO DE GESTÃO DO CONTRATO</mark></u>** **<u>20</u>**
+
+
+**<u>8.</u>** **<u><mark>CRITÉRIOS DE MEDIÇÃO E DE PAGAMENTO</mark></u>** **<u>22</u>**
+
+
+**<u>9.</u>** **<u><mark>RECEBIMENTO DO OBJETO CONTRATADO</mark></u>** **<u>25</u>**
+
+
+**<u><mark>10.</mark></u>** **<u><mark>OBRIGAÇÕES DA CONTRATADA</mark></u>** **<u>27</u>**
+
+
+**<u><mark>11.</mark></u>** **<u><mark>OBRIGAÇÕES DA CONTRATANTE</mark></u>** **<u>27</u>**
+
+
+**<u><mark>12.</mark></u>** **<u><mark>DAS SANÇÕES ADMINISTRATIVAS E PENALIDADES</mark></u>** **<u>28</u>**
+
+
+**<u><mark>13.</mark></u>** **<u><mark>RESCISÃO</mark></u>** **<u>29</u>**
+
+
+**<u><mark>14.</mark></u>** **<u><mark>FORMA DE SELEÇÃO, CRITÉRIOS DE JULGAMENTO DA PROPOSTA E REGIME DE EXECUÇÃO</mark></u>** **<u>30</u>**
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 3 de 49
+
+
+=== D02 PAGE 4 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**<u><mark>15.</mark></u>** **<u><mark>VALOR MÁXIMO GLOBAL</mark></u>** **<u>37</u>**
+
+
+**<u><mark>16.</mark></u>** **<u><mark>ADEQUAÇÃO ORÇAMENTÁRIA</mark></u>** **<u>37</u>**
+
+
+**<u><mark>17.</mark></u>** **<u><mark>DISPOSIÇÕES GERAIS</mark></u>** **<u>38</u>**
+
+
+**<u><mark>18.</mark></u>** **<u><mark>CONSIDERAÇÕES FINAIS</mark></u>** **<u>38</u>**
+
+
+**<u>MODELO DE DECLARAÇÃO DE CONHECIMENTO DO LOCAL DA EXECUÇÃO DOS SERVIÇOS/OBRAS</u>** **<u>44</u>**
+
+
+**<u>MODELO DE DECLARAÇÃO DE VISTORIA TÉCNICA</u>** **<u>45</u>**
+
+
+**<u>MODELO DE DECLARAÇÃO DE DESISTÊNCIA DE VISITA TÉCNICA</u>** **<u>46</u>**
+
+
+**<u>MODELO DE DECLARAÇÃO DE CAPACIDADE TÉCNICA E FINANCEIRA</u>** **<u>47</u>**
+
+
+**<u>MODELO DE DECLARAÇÃO DE DISPONIBILIDADE DAS LICENÇAS AMBIENTAIS</u>** **<u>48</u>**
+
+
+**<u>MODELO DE DECLARAÇÃO DE COMPATIBIDADE DOS CUSTOS E DIRETOS TRABALHISTAS</u>** **<u>49</u>**
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 4 de 49
+
+
+=== D02 PAGE 5 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **1. CONDIÇÕES GERAIS DA CONTRATAÇÃO**
+
+
+**<mark>1.1.</mark>** **<mark>Definição do Objeto</mark>**
+
+
+1.1.1. Contratação da **MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO**
+**PRIMÁRIA DE ESTRADA VICINAL, no Povoado Bonfim na cidade de**
+**Carira, Estado de Sergipe** nos termos da tabela abaixo, conforme condições e
+exigências estabelecidas neste instrumento.
+
+
+
+
+
+
+
+
+
+
+|Item|Especificação|Cat. Serviço|Unidade|Quantidade|Valor Total|
+|---|---|---|---|---|---|
+|**01**|**Manutenção e**<br>**Execução de**<br>**Pavimentação**<br>**Primária de**<br>**Estrada Vicinal no**<br>**Povoado Bonfim**|**Serviço**<br>**Comum de**<br>**Engenharia**|**M²**|**41.771,14**|**R$ 978.347,85**|
+
+
+
+**<mark>1.2.</mark>** **<mark>Natureza do Objeto</mark>**
+
+
+
+
+
+
+
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 5 de 49
+
+
+=== D02 PAGE 6 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**<mark>1.3.</mark>** **<mark>Vigência da Contratação</mark>**
+1.3.1. O prazo de vigência da contratação é de **12 (doze) meses** a contar da assinatura
+do contrato, podendo ser prorrogáveis por igual período, desde que a autoridade
+competente ateste que as condições e os preços permaneçam vantajosos para a
+Administração, conforme previsto no art.84 da Lei Federal nº 14.133/2021.
+1.3.2. O contrato oferece maior detalhamento das regras que serão aplicadas em
+relação à vigência da contratação.
+
+
+**<mark>1.4.</mark>** **<mark>Prazo de Execução</mark>**
+1.4.1. Conforme cronograma físico-financeiro acostado a este instrumento a empresa
+contratada terá o prazo de **03 (três) meses** para executar os serviços a partir
+da Ordem de Serviços a ser expedida pela Secretaria solicitante, podendo ser
+prorrogáveis por igual período, desde que a autoridade competente ateste que as
+condições e os preços permaneçam vantajosos para a Administração, conforme
+previsto no art. 84 da Lei Federal nº 14.133/2021.
+
+
+2.1. A Fundamentação da Contratação e de seus quantitativos encontra-se pormenorizada
+em tópico específico dos **Estudos Técnicos Preliminares - ETP**, apêndice deste
+Termo de Referência.
+
+2.2. O objeto da contratação está previsto no Plano de Contratações Anual **(Ano: 2026)**,
+conforme consta das informações básicas deste termo de referência.
+
+
+2.3. Localização da Obra: **Povoado Bonfim, na cidade de Carira, Estado de Sergipe.**
+
+
+**2.4.** **Mapa ou Croqui da Localização da Obra**
+
+
+2.4.1. Foi apresentado o mapa dos trechos que serão feitos os serviços com a
+indicação dos principais pontos de referência de forma que foi possível
+compreender onde se localiza a área de intervenção em relação à área
+urbana. Consta no documento as coordenadas geográficas do local.
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 6 de 49
+
+
+=== D02 PAGE 7 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+Fonte: Planta de Localização, Google Earth, 2026
+
+
+3.1. A descrição da solução como um todo encontra-se pormenorizada em tópico específico
+dos Estudos Técnicos Preliminares, apêndice deste Termo de Referência.
+
+
+**<mark>3.2.</mark>** **<mark>OBJETIVO DA OBRA:</mark>**
+
+**MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO PRIMÁRIA DE ESTRADA**
+**VICINAL, no Povoado Bonfim na cidade de Carira, Estado de Sergipe.**
+
+
+**<mark>3.3.</mark>** **<mark>LOCALIZAÇÃO DA OBRA:</mark>**
+
+
+**Povoado Bonfim, Zona Rural, Carira, Estado de Sergipe.**
+
+**<mark>3.4.</mark>** **<mark>DESCRIÇÃO DOS ELEMENTOS</mark>**
+
+
+**MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO PRIMÁRIA DE ESTRADA**
+**VICINAL,** localizado no Povoado Bonfim até o Povoado Bezerra, na cidade de Carira, Estado de
+Sergipe contempla uma **área total da via a recuperar** de **41.771,14 m².**
+
+
+A proposta de intervenção, partindo do aspecto atual e do estado de conservação da via,
+propõe uma intervenção sugerindo algumas soluções a serem adotadas para garantir a integridade
+física e a preservação dos valores artísticos e históricos, assim como, promoverem condições
+mínimas para o uso a que se destina.
+
+Dessa forma, o projeto visa à construção de:
+
+
+      - Regularização do subleito
+
+      - Compactação de sub-base;
+
+      - Revestimento Primário;
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 7 de 49
+
+
+=== D02 PAGE 8 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+      - Sinalização Vertical;
+
+      - Licenciamento Ambiental
+
+
+**<mark>3.5.</mark>** **<mark>QUADRO DE ÁREAS:</mark>**
+
+**MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO PRIMÁRIA DE ESTRADA**
+**VICINAL, no Povoado Bonfim na cidade de Carira, Estado de Sergipe**, conforme objeto do
+edital de Licitação, são:
+
+|Descrição|Quantidade|
+|---|---|
+|Extensão da via|6.727,99 m|
+|Área total da via|41.771,14 m²|
+
+
+### **4. ESTIMATIVA DO VALOR DA CONTRATAÇÃO**
+
+
+**<mark>4.1.</mark>** **<mark>Anexo I - Planilha Estimativa de Custos e Formação de Preços</mark>**
+
+O preço global estimado para a prestação dos serviços é de **R$ 978.347,85 (Novecentos**
+**e setenta e oito mil trezentos e quarenta e sete reais e oitenta e cinco centavos)**,
+conforme planilha orçamentária em anexo. Ressalvando que se trata de valor teto, não sendo
+permitido que as licitantes ultrapassem os valores unitários assim como o valor global do orçamento
+de referência.
+
+
+Neste valor estão incluídos todos os custos, impostos, taxas, tributos, encargos sociais e
+trabalhistas e outros que, direta ou indiretamente, decorram da execução da obra, sem inclusão de
+expectativa inflacionária ou encargos financeiros.
+
+O orçamento detalhado foi elaborado com base na sequência executiva apresentada no
+memorial descritivo e considerando as especificações técnicas. Todos os itens apresentados foram
+verificados os quantitativos e custos unitários, por isso não foram usadas unidades genéricas tais
+como verba (vb), global (gb), hora máquina ou hora homem.
+
+Foram utilizadas referências de conhecimento público, disponíveis para o objeto proposto,
+estando o custo unitário limitado, conforme Lei de Diretrizes Orçamentária, à mediana do Sistema
+Nacional de Pesquisa de Custos e Índices da Construção Civil - SINAPI. Com isso, o orçamento
+deverá ser executado com base nas Tabelas do SINAPI/CEF e SICRO (DNIT/SE). O detalhamento
+do orçamento foi suficiente para permitir uma medição precisa de cada parte do objeto a ser
+executado.
+
+A planilha de orçamento foi composta pelas colunas: item, código de referência
+SINAPI/SICRO, discriminação dos serviços, unidade, quantitativos, preços unitários sem e com BDI.
+No cabeçalho contém as informações do objeto conveniado, BDI (diferenciado para insumo e
+serviço), mês / ano da planilha de referência **SINAPI/SICRO**, em conformidade com o Estado onde
+será executada a obra.
+
+No que tange à elaboração do orçamento dos serviços, foi utilizada a tabela de custo de
+referência para obras e serviços rodoviários, Sistema de Custos de Obras Rodoviários do DNIT –
+(Novo SICRO), com a última data base publicada, **SINAPI (SERGIPE): MARÇO/2026 e SICRO**
+**(SISTEMA DE CUSTO DE OBRAS DO DNIT - SERGIPE): JANEIRO/2026.**
+
+A alternativa adotada foi a **SEM DESONERAÇÃO**, pois tornou-se a mais vantajosa para esta
+Administração Pública, uma vez que a meta estipulada alcançou uma maior área a ser beneficiada.
+
+Para a formação de custo de referência da Administração Local, utilizar como referência o
+
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 8 de 49
+
+
+=== D02 PAGE 9 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+Manual de Custos de Infraestrutura de Transportes Volume 8 (Administração Local), bem como para
+a formação de custo de referência de mobilização e desmobilização, utilizar como referência o
+Manual de Custos de Infraestrutura de Transportes Volume 9 (mobilização e desmobilização).
+
+Os critérios para os levantamentos de cada um desses itens e suas respectivas composições,
+estão disponíveis nos manuais técnicos SICRO (site: <u>[https://www.gov.br/dnit/pt-](https://www.gov.br/dnit/pt-br/assuntos/planejamento-e-pesquisa/custos-e-pagamentos/custos-e-pagamentos-dnit/sistemas-de-custos/sicro_antiga/manuais-de-custos-de-infraestrutura-de-transportes)</u>
+<u>[br/assuntos/planejamento-e-pesquisa/custos-e-pagamentos/custos-e-pagamentos-dnit/sistemas-](https://www.gov.br/dnit/pt-br/assuntos/planejamento-e-pesquisa/custos-e-pagamentos/custos-e-pagamentos-dnit/sistemas-de-custos/sicro_antiga/manuais-de-custos-de-infraestrutura-de-transportes)</u>
+<u>[de-custos/sicro_antiga/manuais-de-custos-de-infraestrutura-de-transportes](https://www.gov.br/dnit/pt-br/assuntos/planejamento-e-pesquisa/custos-e-pagamentos/custos-e-pagamentos-dnit/sistemas-de-custos/sicro_antiga/manuais-de-custos-de-infraestrutura-de-transportes)</u>
+
+Para cálculo dos valores referentes à Administração Local levou em consideração as
+peculiaridades inerentes a cada tipo e porte de obra, torna-se possível definir uma estrutura
+organizacional de referência para bem administrá-la, compostas por mão de obra, veículos,
+equipamentos e despesas diversas. Sendo que o valor máximo adotado não ultrapassou 5% (cinco
+por cento) do preço total orçado conforme exigência de diversos convênio de Ministérios do Governo
+Federal.
+
+É imprescindível que seja utilizada a fórmula “truncar com 2 casas ou arredondamentos com
+2 casas” na planilha orçamentária.
+Ainda sobre a Administração Local, o seu critério de medição, deve ter pagamentos
+proporcionais à execução financeira da obra, abstendo-se de utilizar critério de pagamento para esse
+item como um valor mensal fixo, evitando-se, assim, desembolsos indevidos de administração local
+em virtude de atrasos ou de prorrogações injustificadas do prazo de execução contratual, com
+fundamento no art. 37, inciso XXI, da Constituição Federal, no art. 55, inciso III e no art. 92, inciso
+V, da Lei n. 14.133/2021.
+
+
+**<mark>4.2.</mark>** **<mark>Anexo II - Memória de cálculo dos quantitativos da planilha orçamentária</mark>**
+Segue em anexo o memorial de cálculo de quantitativos físicos, contendo a demonstração
+dos cálculos que foram realizados para se chegar às referidas quantidades da planilha de orçamento
+e em conformidade com as plantas do projeto, seguindo a mesma otimização do orçamento. Todos
+os itens da planilha orçamentária foram englobados. Destacando as unidades das dimensões
+consideradas nos cálculos.
+
+
+Para efeito de análise, foram elaborados orçamentos nas condições de recolhimento de
+tributos onerada e desonerada, uma vez que se tem a lei federal nº 12.844/2013, que trata da
+desoneração da folha de pagamento da construção civil, e conforme orientação contida no
+[Memorando Circular n. 03/2016-DIREX/DNIT (disponível no site www.dnit.gov.br na seção de Custos](http://www.dnit.gov.br/)
+e Pagamentos/BDI) e em conformidade com o art. 7o da Lei no 12.546/2011, dos quais adotou-se
+
+- menor orçamento, no caso em tela a opção **SEM DESONERAÇÃO** da mão de obra, garantindo
+assim maior economicidade à Administração Pública.
+
+O BDI é um elemento orçamentário que ajuda o profissional responsável pelos orçamentos
+da Construção Civil a compor o preço de venda adequado levando em conta os custos indiretos (os
+não relacionados a materiais, mão-de-obra, etc).
+
+Para a obra específica de **MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO PRIMÁRIA**
+**DE ESTRADA VICINAL, no Povoado Bonfim na cidade de Carira, Estado de Sergipe,**
+adotamos o BDI para o seguinte caso:
+
+
+      - **24,23% para Pavimentação**
+
+O valor do BDI (Bonificações e Despesas Indiretas), acompanhado de sua composição, é
+aquele que atende as recomendações emanadas no Acórdão 2622/2013 – Plenário/Tribunal de
+Contas da União-TCU).
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 9 de 49
+
+
+=== D02 PAGE 10 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+O valor do BDI adotado está dentro das referências recomendados pelo TCU para este tipo
+de obra, ou seja:
+
+|Construção de Rodovias e Ferrovias<br>(também para Recapeamento,<br>Pavimentação e Praças)|Col2|Col3|
+|---|---|---|
+|**FAIXAS DE ADMISSIBILIDADE DE ACORDO**<br>**COM O ACORDÃO N. 2622/2013 DO TCU**|**FAIXAS DE ADMISSIBILIDADE DE ACORDO**<br>**COM O ACORDÃO N. 2622/2013 DO TCU**|**FAIXAS DE ADMISSIBILIDADE DE ACORDO**<br>**COM O ACORDÃO N. 2622/2013 DO TCU**|
+|**1º Quartil**|**Médio**|**3º Quartil**|
+|<br> <br> <br> <br>|<br> <br> <br> <br>|<br> <br> <br> <br>|
+|19,60%|20,97%|24,23%|
+
+
+
+A apresentação da composição do BDI de acordo com as orientações dos órgãos de controle
+(Acórdão Nº 2622/2013 TCU Plenário), com BDI diferenciado para insumos e serviços. Em função
+das mudanças na legislação, referente à desoneração (CPRB) de 4,5%, conforme Lei 13.161/2015,
+
+- Convenente deverá apresentar dois orçamentos para análise. Conforme orientação do TCU na
+análise dos custos foi escolhida a planilha de orçamento com preço mais vantajoso para a
+administração pública.
+
+O cálculo do BDI deve observar as orientações contidas no Acórdão Nº 2622/2013-P,
+conforme fórmula a seguir:
+
+𝐁𝐃𝐈= <sup>(𝟏+ (𝐀𝐂+ 𝐑+ 𝐒+ 𝐆))(𝟏+ 𝐃𝐅)(𝟏+ 𝐋)</sup> −𝟏
+
+(𝟏−𝐈)
+
+
+Em que:
+AC = taxa de administração central;
+S = taxa de seguros;
+R = taxa de riscos;
+G = taxa de garantias;
+DF = taxa de despesas financeiras;
+L = taxa de lucro/remuneração;
+I = taxa de incidência de impostos (PIS, COFINS e ISS).
+
+**<mark>4.4.</mark>** **<mark>Anexo IV – Cronograma físico-financeiro</mark>**
+O cronograma físico-financeiro terá duração de **03 (três) meses** a partir da ordem de
+serviço conforme detalhado abaixo de forma a mostrar a sequência das atividades constantes na
+planilha orçamentária ao longo do tempo, bem como os respectivos desembolsos planejados, com
+informações e assinatura do responsável técnico.
+
+
+<u>Serviços:</u>
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 10 de 49
+
+
+=== D02 PAGE 11 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**<mark>4.5.</mark>** **<mark>Anexo V - ART (Anotação de responsabilidade técnica)</mark>**
+Segue a lista abaixo e anexo as Anotações de Responsabilidade Técnica dos profissionais
+autores dos projetos e orçamentos:
+
+
+
+
+
+
+
+
+
+
+
+
+|Nome do Profissional|Título do<br>Profissional|Nº do Registro<br>do Conselho|Tipo da ART/RRT/TRT|Número da<br>ART/RRT/TRT|
+|---|---|---|---|---|
+|PEDRO ANTONIO BASTOS ARAUJO|Engenheiro Civil|**2706549068**|Projeto<br>Especificação<br>Orçamento<br>|SE20250437505|
+
+
+
+**<mark>4.6.</mark>** **<mark>Anexo VI - PROJETOS</mark>**
+Segue em anexo os projetos plotados em prancha compatível com escala e em formato PDF,
+todos devidamente assinado, contendo:
+
+
+**Projeto de Localização**
+
+
+**Projeto Topográfico**
+
+
+**Projeto Arquitetônico**
+
+
+**Projeto Estrutural**
+
+
+**Projeto Hidráulico**
+
+
+**Projeto Sanitário e Tratamento de Esgoto**
+
+
+**Projeto de Drenagem**
+
+
+**Projeto de Gás Encanado**
+
+
+**Projeto de Cabeamento Estruturado**
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 11 de 49
+
+
+=== D02 PAGE 12 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**Projeto de Monitoramento de Câmeras**
+
+
+**Projeto de Combate a incêndio e Pânico**
+
+
+**Projeto Paisagismo**
+
+
+**Projeto Elétrico**
+
+
+**Memorial Descritivo**
+
+
+**Especificação Técnica**
+
+**5.1.1.** **Planejamento**
+No tocante à promoção do Desenvolvimento Nacional Sustentável previsto nos arts. 5º, e 11,
+IV, da Lei n. 14.133, de 2021, nesta licitação tomou as seguintes medidas quando do planejamento
+de obras e serviços de engenharia:
+
+Definiu os critérios e práticas sustentáveis, objetivamente e em adequação ao objeto da
+contratação pretendida, como especificação técnica do objeto, obrigação da contratada, e/ou
+requisito de habilitação/qualificação previsto em lei especial;
+
+Verificou se os critérios e práticas sustentáveis especificados preservam o caráter
+competitivo do certame;
+
+Verificou a incidência de normas de acessibilidade (Decreto n. 6.949, de 2009 e Lei n.
+13.146, de 2015); e
+Verificar o alinhamento da contratação com o Plano de Gestão de Logística Sustentável.
+
+
+Nesta licitação, o órgão assessorado entendeu que os serviços objeto desta contratação
+não se sujeitam aos critérios e práticas de sustentabilidade ou que as especificações de
+sustentabilidade restringem indevidamente a competição em dado mercado, sob a seguinte
+justificativa: (não convém)
+
+
+
+**5.1.2.** **Desenvolvimento** **nacional** **sustentável:** **critérios** **de**
+**sustentabilidade**
+Em obras e serviços de engenharia, a fase de planejamento da contratação deve prever a
+inclusão de conceitos de sustentabilidade nos projetos que serão elaborados. Assim, as ações da
+Administração devem ser especialmente voltadas para a redução do consumo, para a aquisição
+preferencial de produtos inseridos no conceito de economia circular ou que representem menor
+impacto ambiental e para a prevenção e o gerenciamento dos resíduos da construção (arts. 5º e 11
+da Lei n. 14.133, de 2021, c/c art. 7º, XI, da Lei n. 12.305, de 2010).
+
+A equipe de gerenciamento da contratação tem o dever legal de analisar a viabilidade de
+inclusão de soluções sustentáveis ainda na fase de elaboração do Estudo Técnico Preliminar. Por
+meio desse documento, o órgão deve identificar, do ponto de vista administrativo e funcional, quais
+os requisitos estruturais, funcionais e de desempenho que devem ser atendidos em uma obra ou
+serviço de engenharia específico. É esse documento que orienta a confecção dos projetos e dos
+cadernos de encargos e especificações técnicas e deve apresentar quais os reais problemas que
+deverão ser solucionados, bem como os objetivos que a Administração se propõe a cumprir.
+
+É a partir das definições contidas no Estudo Técnico Preliminar (ETP) que o
+
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 12 de 49
+
+
+=== D02 PAGE 13 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+Engenheiro/Arquiteto vai especificar quais os materiais a serem adquiridos, as técnicas a serem
+utilizadas e os custos do empreendimento. Ou seja, se a Administração insere no ETP que um
+determinado prédio deve ter sistemas de economia de água e energia, ou um sistema de captação
+e utilização de águas pluviais ou, ainda, que a disposição das salas e do layout de um edifício deve
+favorecer certos fatores climáticos locais, por exemplo, todas essas especificações deverão ser
+detalhadas no Projeto de Arquitetura ou de Engenharia a ser elaborado.
+
+Nesse contexto, a Administração pode, inclusive, buscar a certificação de sustentabilidade
+do empreendimento. O processo de certificação, quando utilizado, atesta a obediência a
+determinados padrões de qualidade, desempenho, bem como de conformidade a regras nacionais e
+internacionais.
+
+São bem conhecidas as certificações do Programa Nacional de Conservação de Energia
+Elétrica – PROCEL, coordenado pelo Inmetro e o Ministério de Minas e Energia, bem como o
+Programa Nacional de Eficiência Energética em Edificações – PROCEL/Edifica, também coordenado
+pelo Inmetro em parceria com a Eletrobrás.
+
+Por meio dessas duas iniciativas foram introduzidos no Programa Brasileiro de Etiquetagem
+
+- PBE, os Requisitos Técnicos de Qualidade para o Nível de Eficiência Energética de Edifícios
+Comerciais, de Edifícios Públicos (RTQ-C) e o Regulamento Técnico da Qualidade para o Nível de
+Eficiência Energética de Edificações Residenciais (RTQ-R).
+
+Através dos procedimentos de submissão definidos nos Requisitos de Avaliação da
+Conformidade para Eficiência Energética de Edificações (RAC) é possível, inclusive, conferir a um
+edifício a Etiqueta Nacional de Conservação de Energia (ENCE) do Inmetro.
+
+Por meio do Acórdão n. 1666/2019-Plenário, o Tribunal de Contas da União teve a
+oportunidade de apreciar a legalidade da exigência de apresentação de certificações em certames,
+e asseverou que a Administração deve buscar o equilíbrio entre a ampla participação e as exigências
+de qualificação e de conteúdo das propostas.
+
+Também é indispensável o alinhamento da contratação ao Plano de Gestão de Logística
+Sustentável - PGLS do órgão. O PGLS deve orientar o perfil de todas as obras e serviços de
+engenharia ou arquitetura futuros, incluindo não apenas obras novas, mas também os serviços
+contínuos de adaptação e de manutenção predial, ainda que os atos concretos sejam realizados por
+meio de pequenas intervenções sob demanda ou, ainda, mediante a promoção de amplas reformas
+estruturais.
+
+No que diz respeito ao planejamento de obras e serviços de engenharia, é possível identificar
+três etapas principais em que o desenvolvimento sustentável deve ser observado:
+
+a) Quando da definição dos aspectos técnicos do objeto - especificação técnica;
+b) Na minimização do impacto - prevenção de resíduos; e
+c) Quanto à destinação ambiental dos resíduos e rejeitos - gestão de resíduos.
+A Advocacia-Geral da União publicou o Guia Nacional de Contratações Sustentáveis, no qual
+
+- Administrador Público encontrará subsídios que o ajudarão a trilhar o caminho da sustentabilidade.
+
+A consulta ao Guia Nacional de Contratações Sustentáveis da CGU/AGU, assim como a
+inserção das previsões legais ali relacionadas nas minutas editalícias correspondentes, antes do
+encaminhamento do processo administrativo para Parecer jurídico, é um dever do Gestor Público.
+
+Ressalta-se que há possibilidade de serem incluídos outros critérios e práticas de
+sustentabilidade além daqueles legalmente previstos e constantes do Guia, desde que observados
+os demais princípios licitatórios, mediante justificativa a constar do processo administrativo.
+
+
+**5.1.3.** **Da Especificação Técnica**
+No planejamento da contratação devem ser observados determinados pressupostos, entre
+eles a especificação do objeto de acordo com critérios e práticas de sustentabilidade, a existência
+de obrigações a serem cumpridas durante a execução dos serviços e dos insumos a eles vinculados,
+bem como a incidência de normas especiais de comercialização de produtos ou de licenciamento de
+atividades (ex.: registro no Cadastro Técnico Federal - CTF), que são requisitos previstos na
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 13 de 49
+
+
+=== D02 PAGE 14 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+legislação de regência ou em leis especiais (ex.: arts. 66 e 67, IV, da Lei n. 14.133, de 2021).
+
+
+
+**5.1.4.** **Da Minimização do Impacto**
+No que tange a obras e serviços de engenharia, o art. 18, § 1º, XII da Lei n. 14.133, de
+2021, estabelece como um dos elementos do estudo técnico preliminar a descrição de possíveis
+impactos ambientais e respectivas medidas mitigadoras, incluídos requisitos de baixo consumo de
+energia e de outros recursos, bem como logística reversa para desfazimento e reciclagem de bens
+e refugos, quando aplicável”.
+
+O art. 45 da Lei n. 14.133, de 2021, estabelece que as contratações de obras e serviços de
+engenharia devem respeitar as normas relativas a:
+
+I - disposição final ambientalmente adequada dos resíduos sólidos gerados pelas obras
+contratadas;
+
+II - mitigação por condicionantes e compensação ambiental, que serão definidas no
+procedimento de licenciamento ambiental;
+
+III - utilização de produtos, de equipamentos e de serviços que, comprovadamente,
+favoreçam a redução do consumo de energia e de recursos naturais;
+
+IV - avaliação de impacto de vizinhança, na forma da legislação urbanística;
+V - proteção do patrimônio histórico, cultural, arqueológico e imaterial, inclusive por meio da
+avaliação do impacto direto ou indireto causado pelas obras contratadas;
+
+VI - acessibilidade para pessoas com deficiência ou com mobilidade reduzida.
+
+**5.1.5.** **Licenciamento Ambiental**
+No tocante ao licenciamento ambiental, instrumento previsto na Política Nacional de Meio
+Ambiente (Lei 6.938, de 1981, artigos 9º, VI e 10) como boa prática de gestão administrativa é
+fundamental que, nos casos em que exigido, o órgão assessorado diligencie previamente perante
+os órgãos competentes para análise do tempo estimado para sua obtenção.
+
+A “prioridade de tramitação nos órgãos e entidades integrantes do SISNAMA” e “celeridade”
+que constaram do artigo 25, 2º, da Lei 14.133, de 2021, não implicam em adoção de medidas que
+resultem em prejuízos ao dever de preservação ambiental, devendo ser observados todos os
+regramentos específicos para o licenciamento ambiental.
+
+Registre-se que sempre que a responsabilidade pelo licenciamento for da Administração, a
+manifestação prévia ou licença prévia, quando cabíveis, deverão ser obtidas antes da divulgação do
+edital (art. 115, 4º, Lei 14.133, de 2021)
+
+Nas hipóteses nas quais a responsabilidade pelo licenciamento for da contratada, o órgão
+assessorado deverá considerá-lo no estudo técnico preliminar, na avaliação de riscos e estabelecer
+um cronograma físico-financeiro compatível, a fim de que seja inserido prazo adequado, evitandose atrasos na execução contratual e futuras necessidades de prorrogação.
+
+**Logo, consta no presente Projeto:**
+
+
+**Licenças Ambientais: A empresa contratada ficará responsável em realizar o**
+**licenciamento ambiental da obra conforme art 25 § 5º da Lei 14133/2021:**
+
+
+_..._
+
+
+_§ 5º O edital poderá prever a responsabilidade do contratado pela:_
+
+
+**_I - obtenção do licenciamento ambiental;_**
+
+
+_II - realização da desapropriação autorizada pelo poder público._
+
+
+_§ 6º Os licenciamentos ambientais de obras e serviços de engenharia licitados e contratados nos termos desta_
+_Lei terão prioridade de tramitação nos órgãos e entidades integrantes do Sistema Nacional do Meio Ambiente_
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 14 de 49
+
+
+=== D02 PAGE 15 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+_(Sisnama) e deverão ser orientados pelos princípios da celeridade, da cooperação, da economicidade e da_
+_eficiência._
+
+
+_:_
+
+
+**Declaração de Responsabilidade Ambiental (Modelo em anexo a ser entregue**
+**pelos licitantes)**
+
+
+**Declaração de Disponibilidade das Licença Ambientais das Jazidas (Modelo em**
+**anexo a ser entregue pelos licitantes)**
+
+
+Havendo o uso de insumos oriundos de jazidas - a exemplo de serviços com areia, pedra,
+solo, paralelepípedo, brita e outros - a contratada deverá apresentar os seguintes documentos do
+fornecedor com a Contratada:
+
+a) Nomes dos fornecedores de areia, pedra, solo, paralelepípedo, brita e outros, pessoa
+jurídica (com CNPJ) ou pessoa física com CPF; localização, endereço;
+
+b) Registro da jazida na ANM/DNPM;
+c) Licença ambiental da exploração.
+Conforme orientação do Ofício Circular n.º 10/2023/GP/TCE-SE, essa documentação
+acompanhará os boletins de medições para fins de pagamentos.
+
+Sempre que houver o Plano de Gerenciamento de Resíduos da Construção Civil - PGRSCC a
+contratada deverá cumprir fielmente o que foi estabelecido.
+
+
+
+**5.1.6.** **Dos Resíduos e Rejeitos**
+Resíduos e rejeitos são causadores de grande impacto ambiental, por tal motivo o
+Administrador Público deve, quando da contratação de obras e serviços de engenharia, ter como
+metas as seguintes políticas:
+
+(a) Da não geração;
+(b) Da redução;
+(c) Da reutilização;
+(d) Do tratamento; e,
+(e) Da disposição adequada.
+
+A empresa contratada deverá apresentar relatório Circunstanciado sobre o descarte dos
+resíduos sólidos da construção civil, de acordo com o plano a ser apresentado, anexando os
+comprovantes de recepção final emitidos por empresa licenciada pelo órgão ambiental competente;
+
+**Consta no presente Projeto:**
+
+
+**PGRCC (Plano de Gerenciamento de Resíduos da Construção Civil) a ser**
+**seguido pela empresa contratada.**
+
+
+**5.1.7.** **Da Sustentabilidade como Política Transversal**
+A Sustentabilidade ora tratada enquadra-se no conceito de política socioambiental; contudo,
+devido à sua transversalidade, pode ser conjugada com outras políticas públicas, o que lhes confere
+maior efetividade.
+
+Como exemplos de políticas públicas que podem ser aplicadas em conjunto com a
+Sustentabilidade nas contratações públicas, temos: a Política Nacional de Resíduos Sólidos (Lei n.
+12.305, de 2010); a Coleta Seletiva Cidadã na Administração Pública Federal (Decreto n. 10.936, de
+2022); a Política de Incentivo às Micro e Pequenas Empresas (Lei Complementar n. 123, de 2006, e
+Decreto n. 8.538, de 2015); e a Política Nacional para Integração das Pessoas com Deficiência
+(Decreto n. 3.298, de 1999, e Decreto n. 6.949, de 2009).
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 15 de 49
+
+
+=== D02 PAGE 16 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**5.1.8.** **Da Política Nacional de Resíduos Sólidos**
+Assim, nos termos do inc. XI do art. 7º da Lei n. 12.305, de 2010, nas aquisições e
+contratações governamentais, deve ser dada prioridade para produtos reciclados e recicláveis e para
+bens, serviços e obras que considerem critérios compatíveis com padrões de consumo social e
+ambientalmente sustentáveis.
+
+
+**5.1.9.** **Da Acessibilidade**
+A acessibilidade constitui outro aspecto relevante da sustentabilidade a ser observado pelo
+Gestor Público quando da contratação de obras e serviços de engenharia (Decreto n. 6.949, de
+2009, e Lei n. 13.146, de 2015).
+O Tribunal de Contas da União - TCU, inclusive, tem recomendado a observância dos
+“normativos aplicáveis à matéria, sem prejuízo de outras ações não normatizadas que visem a
+atender o Princípio da Isonomia, no que se refere à acessibilidade” (AC-0047-01/15-P, Plenário,
+Relator Bruno Dantas).
+
+A acessibilidade caracteriza-se pela identificação e eliminação de barreiras que impeçam ou
+restrinjam o acesso de pessoas com deficiência ou mobilidade reduzida. É importante ressaltar que
+tais barreiras podem ser de natureza urbanística; arquitetônica; podem estar relacionadas aos meios
+de transporte; aos meios de comunicação; à forma como é prestada a informação; podem ser
+barreiras de origem comportamental; ou constituírem barreiras tecnológicas.
+
+Nesse sentido, a Administração Pública, quando da contratação de obras e serviços de
+engenharia deve: a) Na fase de planejamento, observar os princípios do desenho universal,
+concebendo os ambientes de forma a serem usados por todas as pessoas, sem necessidade de
+adaptação ou de projeto específico; e b) Observar os parâmetros técnicos estabelecidos pela Norma
+Brasileira de Acessibilidade a edificações, mobiliário, espaços e equipamentos urbanos - NBR
+9050/2004.
+
+**Logo, consta no presente Projeto:**
+
+
+**Lista de Verificação em Acessibilidade – Anexo**
+
+
+**Declaração de Conformidade em Acessibilidade - Anexo**
+
+
+**<mark>5.2.</mark>** **<mark>SUBCONTRATAÇÃO</mark>**
+Com a prévia e expressa aprovação da Prefeitura, sem perda das responsabilidades
+contratuais e legais, a Contratada poderá subcontratar parte das obras e dos serviços deste Contrato.
+
+É admitida a subcontratação parcial do objeto, nas seguintes condições:
+
+
+      - É vedada a subcontratação completa ou da parcela principal do objeto da
+contratação.
+
+
+      - A subcontratação fica limitada a locação de todo e qualquer maquinário pesado que
+seja necessário à execução da obra
+
+
+      - Em qualquer hipótese de subcontratação, permanece a responsabilidade integral do
+contratado pela perfeita execução contratual, cabendo-lhe realizar a supervisão e
+coordenação das atividades do subcontratado, bem como responder perante o
+contratante pelo rigoroso cumprimento das obrigações contratuais correspondentes
+ao objeto da subcontratação.
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 16 de 49
+
+
+=== D02 PAGE 17 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+      - A subcontratação depende de autorização prévia do contratante, a quem incumbe
+avaliar se o subcontratado cumpre os requisitos de qualificação técnica necessários
+para a execução do objeto.
+
+
+      - O contratado apresentará à Administração documentação que comprove a
+capacidade técnica do subcontratado, que será avaliada e juntada aos autos do
+processo correspondente.
+
+
+      - É vedada a subcontratação de pessoa física ou jurídica, se aquela ou os dirigentes
+desta mantiverem vínculo de natureza técnica, comercial, econômica, financeira,
+trabalhista ou civil com dirigente do órgão ou entidade contratante ou com agente
+público que desempenhe função na contratação ou atue na fiscalização ou na gestão
+do contrato, ou se deles forem cônjuge, companheiro ou parente em linha reta,
+colateral, ou por afinidade, até o terceiro grau.
+
+A subcontratação não altera os direitos e as obrigações da Contratada perante a Prefeitura.
+Para a execução deste Contrato, a Prefeitura poderá designar, por ato da Diretoria a que se
+vincula este Contrato, um Engenheiro como seu representante, com a competência de Gestor de
+Contrato da Prefeitura, que, dentre outras atribuições, anotará em registro próprio todas as
+ocorrências relacionadas com a execução das obras e serviços objeto deste Contrato, determinando
+
+- que for necessário à regularização das faltas ou defeitos observados.
+
+Quando as decisões e as providências ultrapassarem a competência prevista no ato de
+designação, deverá o Gestor de Contrato da Prefeitura poderá solicitar aos seus superiores
+hierárquicos, em tempo hábil, a adoção das medidas convenientes.
+
+Durante a execução deste Contrato, a Prefeitura poderá exigir do Contratado seguro para
+garantia de pessoas e bens, para um bom e perfeito desenvolvimento dos trabalhos contratados,
+conforme o grau de criticidade da etapa de execução das obras e dos serviços, objeto deste Contrato.
+
+
+**<mark>5.3.</mark>** **<mark>GARANTIA DA PROPOSTA</mark>**
+Será exigida, no momento da apresentação da proposta, a comprovação do recolhimento de
+quantia a título de garantia de proposta, como requisito de pré-habilitação.
+
+**A garantia de proposta será de 1% (um por cento) do valor estimado para a**
+**contratação, isto é, R$ 9.783,47 (Nove mil setecentos e oitenta e três reais e quarenta**
+**e sete centavos).**
+
+A garantia de proposta será devolvida aos licitantes no prazo de 10 (dez) dias úteis, contado
+da assinatura do contrato ou da data em que for declarada fracassada a licitação.
+
+Implicará execução do valor integral da garantia de proposta a recusa em assinar o contrato
+ou a não apresentação dos documentos para a contratação.
+
+A garantia de proposta poderá ser prestada nas modalidades de que trata o § 1º do art. 96
+da Lei Federal nº 14.133/21.
+
+
+**<mark>5.4.</mark>** **<mark>GARANTIA DA CONTRATAÇÃO</mark>**
+Será exigida a garantia da contratação de que tratam os arts. 96 e seguintes da Lei nº
+14.133, de 2021, no percentual e condições descritas nas cláusulas do contrato.
+Para garantia do fiel cumprimento do Contrato, respondendo, inclusive, pelas multas
+eventualmente aplicadas e infringência de qualquer cláusula, até **10 (dez) dias após à assinatura**
+**da ordem de início dos serviços**, a CONTRATADA, prestará garantia no valor correspondente a
+**5% (cinco por cento) do valor total do Contrato**, junto à tesouraria da CONTRATANTE.
+Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta
+e cinco por cento) do valor orçado pela Administração, equivalente à diferença entre este último e
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 17 de 49
+
+
+=== D02 PAGE 18 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+
+
+- valor da proposta, sem prejuízo das demais garantias exigíveis de acordo com esta Lei.
+
+
+
+Caso a garantia tenha se constituído na forma de carta de fiança fidejussória, o fiscal do
+contrato deverá verificar se foi emitida por instituição que possua a devida autorização do Banco
+Central do Brasil para operar como instituição financeira e, como tal, a prestar garantia sob a forma
+de fiança bancária.
+
+Caso utilizada a modalidade de seguro-garantia, a apólice deverá ter validade durante a
+execução do contrato e por 90 (noventa) dias após o término da vigência contratual, e permanecerá
+em vigor mesmo que a contratada não pague o prêmio nas datas convencionadas.
+
+A apólice do seguro-garantia deverá acompanhar as modificações referentes à vigência do
+contrato principal mediante a emissão do respectivo endosso pela seguradora.
+
+Será permitida a substituição da apólice de seguro-garantia na data de renovação ou de
+aniversário, desde que mantidas as condições e coberturas da apólice vigente e nenhum período
+fique descoberto.
+
+Caso utilizada outra modalidade de garantia, somente será liberada ou restituída após a fiel
+execução do contrato ou após a sua extinção por culpa exclusiva da Administração e, quando em
+dinheiro, será atualizada monetariamente.
+
+Na hipótese de suspensão do contrato por ordem ou inadimplemento da Administração, a
+contratada ficará desobrigada de renovar a garantia ou de endossar a apólice de seguro até a ordem
+de reinicio da execução ou o adimplemento pela Administração.
+
+
+
+A garantia assegurará, qualquer que seja a modalidade escolhida, o pagamento de:
+
+
+
+a) Prejuízos advindos do não cumprimento do objeto do contrato e do não
+
+adimplemento das demais obrigações nele previstas;
+b) Multas moratórias e punitivas aplicadas pela Administração à contratada; e
+c) Obrigações trabalhistas e previdenciárias de qualquer natureza e para com o FGTS,
+
+
+
+não adimplidas pela contratada, quando couber.
+A modalidade seguro-garantia somente será aceita se contemplar todos os eventos indicados
+no parágrafo anterior, observada a legislação que rege a matéria.
+
+A garantia em dinheiro deverá ser efetuada em favor da Contratante, em conta especifica
+na Caixa Econômica Federal, com correção monetária, em decorrência do disposto no art. 10, lV do
+Decreto-Lei 1.737, de 1979.
+
+Caso a opção seja por utilizar títulos da dívida pública, estes devem ter sido emitidos sob a
+forma escritural, mediante registro em sistema centralizado de liquidação e de custódia autorizado
+pelo Banco Central do Brasil, e avaliados pelos seus valores econômicos, conforme definido pelo
+Ministério da Economia.
+
+No caso de garantia na modalidade de fiança bancária, deverá ser emitida por banco ou
+instituição Financeira devidamente autorizada a operar no País pelo Banco Central do Brasil, e deverá
+constar expressa renúncia do fiador aos benefícios do artigo 827 do Código Civil.
+
+No caso de alteração do valor do contrato, ou prorrogação de sua vigência, a garantia deverá
+ser ajustada à nova situação ou renovada, seguindo os mesmos parâmetros utilizados quando da
+contratação.
+
+Se o valor da garantia for utilizado total ou parcialmente em pagamento de qualquer
+obrigação, a Contratada obriga-se a fazer a respectiva reposição no prazo máximo de 5 (cinco) dias
+úteis, contados da data em que for notificada.
+
+A Contratante executará a garantia na forma prevista na legislação que rege a matéria.
+Será considerada extinta a garantia com a devolução da apólice, carta fiança ou autorização
+para o levantamento de importâncias depositadas em dinheiro a título de garantia, acompanhada
+de declaração da Contratante, mediante termo circunstanciado, de que a Contratada cumpriu todas
+as cláusulas do contrato.
+
+A contratada autoriza a contratante a reter, a qualquer tempo, a garantia, na forma prevista
+no Termo de Referência ou Projeto Básico e no Contrato.
+
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 18 de 49
+
+
+=== D02 PAGE 19 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+O contrato oferece maior detalhamento das regras que serão aplicadas em relação à garantia
+da contratação.
+
+
+**<mark>5.5.</mark>** **<mark>VISTORIA</mark>**
+O licitante poderá através do sócio/proprietário tecnicamente habilitado (ENGENHEIRO OU
+ARQUITETO) ou por um responsável técnico (ENGENHEIRO OU ARQUITETO) da empresa registrado
+no CREA ou entidade legal, realizar visita prévia e inspecionar o local da obra, em horário comercial,
+de segunda a sexta-feira, das 08:00 h às 12:00 h, em até 03 (três) dias úteis anteriores ao dia da
+licitação, de modo a obter, para sua própria utilização e por sua exclusiva responsabilidade, toda a
+informação necessária à elaboração da proposta. Saliente-se por oportuno que o representante
+tecnicamente habilitado indicado licitante que não for sócio/proprietário/gerente, deverá apresentar
+comprovante de vínculo empregatício ou de representação por Procuração para efetuar a visita.
+Cada Pessoa Física somente poderá representar uma empresa;
+
+As visitas técnicas serão acompanhadas por algum representante da Secretaria Municipal de
+Obras, que certificará a visita, expedindo o necessário Atestado de Visita e Informações Técnicas.
+
+Esse Atestado de Visita e Informações Técnicas será juntado à Documentação de Habilitação,
+nos termos do § 2º do art. 63, da Lei 14.133/21.
+
+Quaisquer informações quanto às visitas, bem como seu agendamento deverão ser obtidos
+junto a Secretaria Municipal da Obras e Serviços Urbanos, localizada na Rua José Pedro Martins,
+162, Centro da cidade de Carira/SE, através do telefone: **(79) 9.8113-7540**, e pelo e-mail:
+**secobras.pmcarira@carira.se.gov.br**, mediante disponibilidade da mesma.
+
+O Atestado de Visita indicará que a empresa licitante tomou conhecimento de todas as
+informações e das condições locais para cumprimento das obrigações relativas ao objeto licitado.
+Todos os custos associados às visitas e às inspeções serão de inteira responsabilidade do licitante;
+
+Todas as condições do local da obra deverão ser adequadamente observadas nessa visita,
+quando os PROPONENTES deverão conhecer e equacionar, mediante inspeção preliminar e coleta
+de informações, todos os dados e elementos que possam vir a ter influência no desenvolvimento
+dos trabalhos;
+
+Caso a licitante não queira participar da Visita Técnica (Modelo no ANEXO), ou não queria
+emitir a declaração de conhecimento do local que será executado a obra (Modelo no ANEXO) deverá
+apresentar, em substituição ao atestado de visita, Declaração (Modelo no ANEXO) formal assinada
+pelo responsável técnico, sob as penalidades da lei, que tem pleno conhecimento das condições e
+peculiaridades inerentes à natureza dos trabalhos, que assume total responsabilidade por esse fato
+e que não utilizará deste para quaisquer questionamentos futuros que ensejem avenças técnicas ou
+financeiras com a Secretaria Municipal de Obras e Serviços Urbanos.
+
+A empresa que NÃO realizar a visita técnica ou NÃO emitir a declaração de responsabilidade
+ou NÃO emitir a declaração de conhecimento do local da obra SERÁ automaticamente INABILITADA,
+devendo a Declaração está juntada à Documentação de Habilitação, nos termos do § 2º do art. 63,
+da Lei 14.133/21, em substituição ao Atestado de Visita e Informações Técnicas.
+
+
+A execução do objeto seguirá a seguinte dinâmica:
+
+a) Início da execução do objeto: a partir da emissão da Ordem de Serviço;
+
+b) Prazo de execução: **03 (três) meses** a partir da ordem de serviço, conforme cronograma
+
+físico-financeiro;
+
+c) Descrição detalhada dos métodos, rotinas, etapas, tecnologias procedimentos, frequência
+e periodicidade de execução do trabalho: (...)
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 19 de 49
+
+
+=== D02 PAGE 20 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+d) Cronograma de realização dos serviços: **Conforme conta no Item 04 deste TR.**
+
+
+**<mark>6.2.</mark>** **<mark>Local da prestação dos serviços</mark>**
+
+
+Os serviços serão prestados no seguinte endereço: **Povoado Bonfim até o Povoado**
+**Bezerra, Zona Rural, na cidade de Carira, Estado de Sergipe.**
+
+
+**<mark>6.3.</mark>** **<mark>Materiais a serem disponibilizados</mark>**
+
+
+Para a perfeita execução dos serviços, a Contratada deverá disponibilizar os materiais,
+equipamentos, ferramentas e utensílios necessários, nas quantidades estimadas e qualidades a
+seguir estabelecidas, promovendo sua substituição quando necessário.
+
+
+O prazo de garantia contratual dos serviços é aquele estabelecido na Lei nº 8.078, de 11 de
+setembro de 1990 (Código de Defesa do Consumidor), ou seja **05 (cinco) anos.**
+
+### **7. MODELO DE GESTÃO DO CONTRATO**
+
+O contrato deverá ser executado fielmente pelas partes, de acordo com as cláusulas
+avençadas e as normas da Lei nº 14.133, de 2021, e cada parte responderá pelas consequências de
+sua inexecução total ou parcial.
+
+Em caso de impedimento, ordem de paralisação ou suspensão do contrato, o cronograma de
+execução será prorrogado automaticamente pelo tempo correspondente, anotadas tais
+circunstâncias mediante simples apostila.
+
+As comunicações entre o órgão ou entidade e a contratada devem ser realizadas por escrito
+sempre que o ato exigir tal formalidade, admitindo-se o uso de mensagem eletrônica para esse fim.
+
+O órgão ou entidade poderá convocar representante da empresa para adoção de
+providências que devam ser cumpridas de imediato.
+
+Após a assinatura do contrato ou instrumento equivalente, o órgão ou entidade poderá
+convocar o representante da empresa contratada para reunião inicial para apresentação do plano
+de fiscalização, que conterá informações acerca das obrigações contratuais, dos mecanismos de
+fiscalização, das estratégias para execução do objeto, do plano complementar de execução da
+contratada, quando houver, do método de aferição dos resultados e das sanções aplicáveis, dentre
+outros.
+
+
+**<mark>7.1.</mark>** **<mark>Preposto</mark>**
+
+
+A Contratada designará formalmente o preposto da empresa, antes do início da prestação
+dos serviços, indicando no instrumento os poderes e deveres em relação à execução do objeto
+contratado.
+
+A Contratada deverá manter preposto da empresa no local da execução do objeto.
+
+A Contratante poderá recusar, desde que justificadamente, a indicação ou a manutenção do
+preposto da empresa, hipótese em que a Contratada designará outro para o exercício da atividade.
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 20 de 49
+
+
+=== D02 PAGE 21 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**<mark>7.2.</mark>** **<mark>Fiscalização</mark>**
+
+
+A execução do contrato deverá ser acompanhada e fiscalizada pelo(s) fiscal(is) do contrato,
+ou pelos respectivos substitutos (Lei nº 14.133, de 2021, art. 117, caput).
+
+
+**<mark>7.3.</mark>** **<mark>Fiscalização Técnica</mark>**
+
+
+O fiscal técnico do contrato acompanhará a execução do contrato, para que sejam cumpridas
+todas as condições estabelecidas no contrato, de modo a assegurar os melhores resultados para a
+Administração. (Decreto nº 11.246, de 2022, art. 22, VI);
+
+O fiscal técnico do contrato anotará no histórico de gerenciamento do contrato todas as
+ocorrências relacionadas à execução do contrato, com a descrição do que for necessário para a
+regularização das faltas ou dos defeitos observados. (Lei nº 14.133, de 2021, art. 117, §1º e Decreto
+nº 11.246, de 2022, art. 22, II);
+
+Identificada qualquer inexatidão ou irregularidade, o fiscal técnico do contrato emitirá
+notificações para a correção da execução do contrato, determinando prazo para a correção. (Decreto
+nº 11.246, de 2022, art. 22, III);
+
+O fiscal técnico do contrato informará ao gestor do contato, em tempo hábil, a situação que
+demandar decisão ou adoção de medidas que ultrapassem sua competência, para que adote as
+medidas necessárias e saneadoras, se for o caso. (Decreto nº 11.246, de 2022, art. 22, IV);
+
+No caso de ocorrências que possam inviabilizar a execução do contrato nas datas aprazadas,
+
+- fiscal técnico do contrato comunicará o fato imediatamente ao gestor do contrato. (Decreto nº
+11.246, de 2022, art. 22, V);
+
+O fiscal técnico do contrato comunicará ao gestor do contrato, em tempo hábil, o término do
+contrato sob sua responsabilidade, com vistas à tempestiva renovação ou à prorrogação contratual
+(Decreto nº 11.246, de 2022, art. 22, VII).
+
+
+**<mark>7.4.</mark>** **<mark>Fiscalização Administrativa</mark>**
+
+
+O fiscal administrativo do contrato verificará a manutenção das condições de habilitação da
+contratada, acompanhará o empenho, o pagamento, as garantias, as glosas e a formalização de
+apostilamento e termos aditivos, solicitando quaisquer documentos comprobatórios pertinentes,
+caso necessário (Art. 23, I e II, do Decreto nº 11.246, de 2022).
+
+Caso ocorra descumprimento das obrigações contratuais, o fiscal administrativo do contrato
+atuará tempestivamente na solução do problema, reportando ao gestor do contrato para que tome
+as providências cabíveis, quando ultrapassar a sua competência; (Decreto nº 11.246, de 2022, art.
+23, IV).
+
+
+**<mark>7.5.</mark>** **<mark>Gestor do Contrato</mark>**
+
+
+O gestor do contrato coordenará a atualização do processo de acompanhamento e
+fiscalização do contrato contendo todos os registros formais da execução no histórico de
+gerenciamento do contrato, a exemplo da ordem de serviço, do registro de ocorrências, das
+alterações e das prorrogações contratuais, elaborando relatório com vistas à verificação da
+necessidade de adequações do contrato para fins de atendimento da finalidade da administração.
+(Decreto nº 11.246, de 2022, art. 21, IV).
+
+O gestor do contrato acompanhará os registros realizados pelos fiscais do contrato, de todas
+as ocorrências relacionadas à execução do contrato e as medidas adotadas, informando, se for o
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 21 de 49
+
+
+=== D02 PAGE 22 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+caso, à autoridade superior àquelas que ultrapassarem a sua competência. (Decreto nº 11.246, de
+2022, art. 21, II).
+
+O gestor do contrato acompanhará a manutenção das condições de habilitação da
+contratada, para fins de empenho de despesa e pagamento, e anotará os problemas que obstem o
+fluxo normal da liquidação e do pagamento da despesa no relatório de riscos eventuais. (Decreto nº
+11.246, de 2022, art. 21, III).
+
+O gestor do contrato emitirá documento comprobatório da avaliação realizada pelos fiscais
+técnico, administrativo e setorial quanto ao cumprimento de obrigações assumidas pelo contratado,
+com menção ao seu desempenho na execução contratual, baseado nos indicadores objetivamente
+definidos e aferidos, e a eventuais penalidades aplicadas, devendo constar do cadastro de atesto de
+cumprimento de obrigações. (Decreto nº 11.246, de 2022, art. 21, VIII).
+
+O gestor do contrato tomará providências para a formalização de processo administrativo de
+responsabilização para fins de aplicação de sanções, a ser conduzido pela comissão de que trata o
+art. 158 da Lei nº 14.133, de 2021, ou pelo agente ou pelo setor com competência para tal, conforme
+
+- caso. (Decreto nº 11.246, de 2022, art. 21, X).
+
+O gestor do contrato deverá elaborar relatório final com informações sobre a consecução dos
+objetivos que tenham justificado a contratação e eventuais condutas a serem adotadas para o
+aprimoramento das atividades da Administração. (Decreto nº 11.246, de 2022, art. 21, VI).
+
+O gestor do contrato deverá enviar a documentação pertinente ao setor de contratos para a
+formalização dos procedimentos de liquidação e pagamento, no valor dimensionado pela fiscalização
+e gestão nos termos do contrato.
+
+
+Os serviços serão medidos na sua totalidade e em conformidade com as atividades
+desenvolvidas, conforme a planilha orçamentária apresentada conjuntamente no Edital de Licitação,
+conforme as orientações da FISCALIZAÇÃO e as especificações técnicas deste Termo de Referência.
+
+Para a execução de empreitada por preço global, a sistemática de medição e pagamento é
+associada à execução de etapas do **cronograma físico-financeiro** vinculadas ao cumprimento de
+metas de resultado, **vedada a adoção de remuneração por preços unitários ou referenciada**
+**pela execução de quantidades de itens unitários** (art. 46, § 9º, da Lei n. 14.133, de 2021), o
+que deve ser observado pela Administração tanto na fase da seleção do fornecedor, bem como
+durante a execução contratual.
+
+Os serviços serão pagos considerando a quantidade dos serviços realizados e devidamente
+acompanhados e aprovados pela FISCALIZAÇÃO.
+
+Ao final de cada etapa da execução contratual, conforme previsto no **Cronograma Físico-**
+**Financeiro**, o Contratado apresentará a medição prévia dos serviços executados no período, por
+**meio de planilha** e **memória de cálculo detalhada** .
+
+Uma etapa será considerada efetivamente concluída quando os serviços previstos para
+aquela etapa, no Cronograma Físico-Financeiro, estiverem executados em sua totalidade.
+
+Após a aprovação da medição pela FISCALIZAÇÃO, poderá a CONTRATADA emitir e
+apresentar a respectiva nota fiscal, devidamente acompanhada dos demais documentos pertinentes,
+para que a FISCALIZAÇÃO anexe toda a documentação no TransfereGov.br e a equipe técnica poder
+analisar a documentação e assim efetuar o devido pagamento, nos termos do edital e do contrato.
+
+As notas fiscais/faturas com a discriminação dos serviços executados deverão ser
+apresentadas à FISCALIZAÇÃO para o atesto das mesmas.
+
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 22 de 49
+
+
+=== D02 PAGE 23 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+Será indicada a **retenção ou glosa no pagamento**, proporcional à irregularidade
+verificada, sem prejuízo das sanções cabíveis, caso se constate que a Contratada:
+
+**a) não produzir os resultados acordados,**
+
+**b) deixar de executar, ou não executar com a qualidade mínima exigida as**
+**atividades contratadas; ou**
+
+**c) deixar de utilizar materiais e recursos humanos exigidos para a execução do**
+**serviço, ou utilizá-los com qualidade ou quantidade inferior à demandada.**
+
+O contratado também apresentará, a cada medição, os documentos comprobatórios da
+procedência legal dos produtos e subprodutos florestais utilizados naquela etapa da execução
+contratual, quando for o caso.
+
+
+**<mark>8.2.</mark>** **<mark>Liquidação</mark>**
+
+
+Recebida a Nota Fiscal ou documento de cobrança equivalente, correrá o prazo de dez dias
+úteis para fins de liquidação, na forma desta seção, prorrogáveis por igual período, nos termos do
+art. 7º, §2º da Instrução Normativa SEGES/ME nº 77/2022.
+
+O prazo de que trata o item anterior será reduzido à metade, mantendo-se a possibilidade
+de prorrogação, nos casos de contratações decorrentes de despesas cujos valores não ultrapassem
+
+- limite de que trata o inciso II do art. 75 da Lei nº 14.133, de 2021
+
+Para fins de liquidação, o setor competente deve verificar se a Nota Fiscal ou Fatura
+apresentada expressa os elementos necessários e essenciais do documento, tais como:
+
+a)     - prazo de validade;
+
+b) a data da emissão;
+
+c) os dados do contrato e do órgão contratante;
+
+d)     - período respectivo de execução do contrato;
+
+e)     - valor a pagar; e
+
+f) eventual destaque do valor de retenções tributárias cabíveis.
+
+Havendo erro na apresentação da Nota Fiscal/Fatura, ou circunstância que impeça a
+liquidação da despesa, esta ficará sobrestada até que o contratado providencie as medidas
+saneadoras, reiniciando-se o prazo após a comprovação da regularização da situação, sem ônus à
+contratante;
+
+A Nota Fiscal ou Fatura deverá ser obrigatoriamente acompanhada da comprovação da
+regularidade fiscal, constatada por meio de consulta on-line ao SICAF ou, na impossibilidade de
+acesso ao referido Sistema, mediante consulta aos sítios eletrônicos oficiais ou à documentação
+mencionada no art. 68 da Lei nº 14.133/2021.
+
+A Administração deverá realizar consulta ao SICAF para:
+
+a) verificar a manutenção das condições de habilitação exigidas no edital;
+
+b) identificar possível razão que impeça a participação em licitação, no âmbito do órgão ou
+entidade, proibição de contratar com o Poder Público, bem como ocorrências impeditivas indiretas
+(INSTRUÇÃO NORMATIVA Nº 3, DE 26 DE ABRIL DE 2018).
+
+Constatando-se, junto ao SICAF, a situação de irregularidade do contratado, será
+providenciada sua notificação, por escrito, para que, no prazo de 5 (cinco) dias úteis, regularize sua
+situação ou, no mesmo prazo, apresente sua defesa. O prazo poderá ser prorrogado uma vez, por
+igual período, a critério do contratante.
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 23 de 49
+
+
+=== D02 PAGE 24 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+Não havendo regularização ou sendo a defesa considerada improcedente, o contratante
+deverá comunicar aos órgãos responsáveis pela fiscalização da regularidade fiscal quanto à
+inadimplência do contratado, bem como quanto à existência de pagamento a ser efetuado, para que
+sejam acionados os meios pertinentes e necessários para garantir o recebimento de seus créditos.
+
+Persistindo a irregularidade, o contratante deverá adotar as medidas necessárias à rescisão
+contratual nos autos do processo administrativo correspondente, assegurada ao contratado a ampla
+defesa.
+
+Havendo a efetiva execução do objeto, os pagamentos serão realizados normalmente, até
+que se decida pela rescisão do contrato, caso o contratado não regularize sua situação junto ao
+SICAF.
+
+
+**<mark>8.3.</mark>** **<mark>Prazo de pagamento</mark>**
+
+
+O pagamento será efetuado no prazo máximo de até dez dias úteis, contados da finalização
+da liquidação da despesa, conforme seção anterior, nos termos da Instrução Normativa SEGES/ME
+nº 77, de 2022.
+
+No caso de atraso pelo Contratante, os valores devidos ao contratado serão atualizados
+monetariamente entre o termo final do prazo de pagamento até a data de sua efetiva realização,
+mediante aplicação do índice IPCA-E (Índice Nacional de Preços ao Consumidor Amplo – Especial)
+da FGV para correção monetária.
+
+
+**<mark>8.4.</mark>** **<mark>Forma de pagamento</mark>**
+
+
+O pagamento será realizado através de ordem bancária, para crédito em banco, agência e
+conta corrente indicados pelo contratado.
+
+Será considerada data do pagamento o dia em que constar como emitida a ordem bancária
+para pagamento.
+
+Quando do pagamento, será efetuada a retenção tributária prevista na legislação aplicável.
+
+Independentemente do percentual de tributo inserido na planilha, quando houver, serão
+retidos na fonte, quando da realização do pagamento, os percentuais estabelecidos na legislação
+vigente.
+
+O contratado regularmente optante pelo Simples Nacional, nos termos da Lei Complementar
+nº 123, de 2006, não sofrerá a retenção tributária quanto aos impostos e contribuições abrangidos
+por aquele regime. No entanto, o pagamento ficará condicionado à apresentação de comprovação,
+por meio de documento oficial, de que faz jus ao tratamento tributário favorecido previsto na referida
+Lei Complementar.
+
+
+**<mark>8.5.</mark>** **<mark>Antecipação de pagamento</mark>**
+
+
+A presente contratação **não permite a antecipação de pagamento** (parcial/total),
+conforme as regras previstas no presente tópico.
+
+Fica o contratado obrigado a devolver, com correção monetária, a integralidade do valor
+antecipado na hipótese de inexecução do objeto.
+
+No caso de inexecução parcial, deverá haver a devolução do valor relativo à parcela nãoexecutada do contrato.
+
+O valor relativo à parcela antecipada e não executada do contrato será atualizado
+monetariamente pela variação acumulada do  IPCA-E (Índice Nacional de Preços ao Consumidor
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 24 de 49
+
+
+=== D02 PAGE 25 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+Amplo – Especial) da FGV, ou outro índice que venha a substituí-lo, desde a data do pagamento da
+antecipação até a data da devolução.
+
+O pagamento antecipado será efetuado no prazo máximo de até 02 (dois) dias, contados do
+recebimento do pagamento indevido (recibo OU nota fiscal OU fatura OU documento idôneo).
+
+
+**<mark>8.6.</mark>** **<mark>Cessão de crédito</mark>**
+
+
+É admitida a cessão fiduciária de direitos creditícios com instituição financeira, nos termos e
+de acordo com os procedimentos previstos na Instrução Normativa SEGES/ME nº 53, de 8 de Julho
+de 2020, conforme as regras deste presente tópico.
+
+As cessões de crédito não abrangidas pela Instrução Normativa SEGES/ME nº 53, de 8 de
+julho de 2020, dependerão de prévia aprovação do contratante.
+
+A eficácia da cessão de crédito não abrangida pela Instrução Normativa SEGES/ME nº 53, de
+8 de julho de 2020, em relação à Administração, está condicionada à celebração de termo aditivo
+ao contrato administrativo.
+
+Sem prejuízo do regular atendimento da obrigação contratual de cumprimento de todas as
+condições de habilitação por parte do contratado (cedente), a celebração do aditamento de cessão
+de crédito e a realização dos pagamentos respectivos também se condicionam à regularidade fiscal
+e trabalhista do cessionário, bem como à certificação de que o cessionário não se encontra impedido
+de licitar e contratar com o Poder Público, conforme a legislação em vigor, ou de receber benefícios
+ou incentivos fiscais ou creditícios, direta ou indiretamente, conforme o art. 12 da Lei nº 8.429, de
+1992, nos termos do Parecer JL-01, de 18 de maio de 2020.
+
+O crédito a ser pago à cessionária é exatamente aquele que seria destinado à cedente
+(contratado) pela execução do objeto contratual, restando absolutamente incólumes todas as
+defesas e exceções ao pagamento e todas as demais cláusulas exorbitantes ao direito comum
+aplicáveis no regime jurídico de direito público incidente sobre os contratos administrativos, incluindo
+a possibilidade de pagamento em conta vinculada ou de pagamento pela efetiva comprovação do
+fato gerador, quando for o caso, e o desconto de multas, glosas e prejuízos causados à
+Administração (Instrução Normativa nº 53, de 8 de julho de 2020 e Anexos).
+
+A cessão de crédito não afetará a execução do objeto contratado, que continuará sob a
+integral responsabilidade do contratado.
+
+
+**<mark>8.7.</mark>** **<mark>Formas de Repasse e Fonte de Recursos</mark>**
+
+|Origem|Fonte de Recursos|Valor|
+|---|---|---|
+|TransfereGOV||978.347,85<br>R$|
+|**Total**|**Total**|**978.347,85**<br>**R$**|
+
+
+### **9. RECEBIMENTO DO OBJETO CONTRATADO**
+
+
+Os serviços serão recebidos provisoriamente, no prazo de 15 (quinze) dias, pelos fiscais
+técnico e administrativo, mediante termos detalhados, quando verificado o cumprimento das
+exigências de caráter técnico e administrativo. (Art. 140, I, a, da Lei nº 14.133 e Arts. 22, X e 23,
+X do Decreto nº 11.246, de 2022).
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 25 de 49
+
+
+=== D02 PAGE 26 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+O prazo da disposição acima será contado do recebimento de comunicação de cobrança
+oriunda do contratado com a comprovação da prestação dos serviços a que se referem a parcela a
+ser paga.
+
+O fiscal técnico do contrato realizará o recebimento provisório do objeto do contrato mediante
+termo detalhado que comprove o cumprimento das exigências de caráter técnico. (Art. 22, X,
+Decreto nº 11.246, de 2022).
+
+O fiscal administrativo do contrato realizará o recebimento provisório do objeto do contrato
+mediante termo detalhado que comprove o cumprimento das exigências de caráter administrativo.
+(Art. 23, X, Decreto nº 11.246, de 2022)
+
+O fiscal setorial do contrato, quando houver, realizará o recebimento provisório sob o ponto
+de vista técnico e administrativo.
+
+Para efeito de recebimento provisório, ao final de cada período de faturamento, o fiscal
+técnico do contrato irá apurar o resultado das avaliações da execução do objeto e, se for o caso, a
+análise do desempenho e qualidade da prestação dos serviços realizados em consonância com os
+indicadores previstos, que poderá resultar no redimensionamento de valores a serem pagos à
+contratada, registrando em relatório a ser encaminhado ao gestor do contrato.
+
+Será considerado como ocorrido o recebimento provisório com a entrega do termo detalhado
+ou, em havendo mais de um a ser feito, com a entrega do último.
+
+O Contratado fica obrigado a reparar, corrigir, remover, reconstruir ou substituir, às suas
+expensas, no todo ou em parte, o objeto em que se verificarem vícios, defeitos ou incorreções
+resultantes da execução ou materiais empregados, cabendo à fiscalização não atestar a última e/ou
+única medição de serviços até que sejam sanadas todas as eventuais pendências que possam vir a
+ser apontadas no Recebimento Provisório.
+
+A fiscalização não efetuará o ateste da última e/ou única medição de serviços até que sejam
+sanadas todas as eventuais pendências que possam vir a ser apontadas no Recebimento Provisório.
+(Art. 119 c/c art. 140 da Lei nº 14133, de 2021)
+
+O recebimento provisório também ficará sujeito, quando cabível, à conclusão de todos os
+testes de campo e à entrega dos Manuais e Instruções exigíveis.
+
+Os serviços poderão ser rejeitados, no todo ou em parte, quando em desacordo com as
+especificações constantes neste Termo de Referência e na proposta, sem prejuízo da aplicação das
+penalidades.
+
+Quando a fiscalização for exercida por um único servidor, o Termo Detalhado deverá conter
+
+- registro, a análise e a conclusão acerca das ocorrências na execução do contrato, em relação à
+fiscalização técnica e administrativa e demais documentos que julgar necessários, devendo
+encaminhá-los ao gestor do contrato para recebimento definitivo.
+
+Os serviços serão recebidos definitivamente no prazo de 30 (trinta) dias, contados do
+recebimento provisório, por servidor ou comissão designada pela autoridade competente, após a
+verificação da qualidade e quantidade do serviço e consequente aceitação mediante termo
+detalhado, obedecendo os seguintes procedimentos:
+
+a) Emitir documento comprobatório da avaliação realizada pelos fiscais técnico,
+
+administrativo e setorial, quando houver, no cumprimento de obrigações assumidas pelo
+contratado, com menção ao seu desempenho na execução contratual, baseado em
+indicadores objetivamente definidos e aferidos, e a eventuais penalidades aplicadas,
+devendo constar do cadastro de atesto de cumprimento de obrigações, conforme
+regulamento (art. 21, VIII, Decreto nº 11.246, de 2022).
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 26 de 49
+
+
+=== D02 PAGE 27 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+b) Realizar a análise dos relatórios e de toda a documentação apresentada pela fiscalização
+
+e, caso haja irregularidades que impeçam a liquidação e o pagamento da despesa, indicar
+as cláusulas contratuais pertinentes, solicitando à CONTRATADA, por escrito, as
+respectivas correções;
+
+c) Emitir Termo Detalhado para efeito de recebimento definitivo dos serviços prestados,
+
+com base nos relatórios e documentações apresentadas; e
+
+d) Comunicar a empresa para que emita a Nota Fiscal ou Fatura, com o valor exato
+
+dimensionado pela fiscalização.
+
+e) Enviar a documentação pertinente ao setor de contratos para a formalização dos
+
+procedimentos de liquidação e pagamento, no valor dimensionado pela fiscalização e
+gestão.
+
+No caso de controvérsia sobre a execução do objeto, quanto à dimensão, qualidade e
+quantidade, deverá ser observado o teor do art. 143 da Lei nº 14.133, de 2021, comunicando-se à
+empresa para emissão de Nota Fiscal no que pertine à parcela incontroversa da execução do objeto,
+para efeito de liquidação e pagamento.
+
+Nenhum prazo de recebimento ocorrerá enquanto pendente a solução, pelo contratado, de
+inconsistências verificadas na execução do objeto ou no instrumento de cobrança.
+
+O recebimento provisório ou definitivo não excluirá a responsabilidade civil pela solidez e pela
+segurança do serviço nem a responsabilidade ético-profissional pela perfeita execução do contrato.
+
+Salvo disposição em contrário constante do edital ou de ato normativo, os ensaios, os testes
+e as demais provas para aferição da boa execução do objeto do contrato exigidos por normas
+técnicas oficiais correrão por conta do contratado.
+
+O recebimento definitivo pela Administração não eximirá o contratado, pelo prazo mínimo
+de **05 (cinco) anos**, admitida a previsão de prazo de garantia superior no edital e no contrato, da
+responsabilidade objetiva pela solidez e pela segurança dos materiais e dos serviços executados e
+pela funcionalidade da construção, da reforma, da recuperação ou da ampliação do bem imóvel, e,
+em caso de vício, defeito ou incorreção identificados, o contratado ficará responsável pela reparação,
+pela correção, pela reconstrução ou pela substituição necessárias.
+
+### **10. OBRIGAÇÕES DA CONTRATADA**
+
+A CONTRATADA deve executar o serviço de forma fiel, conforme as especificações contidas
+no Termo de Referência e no contrato assinado.
+
+A CONTRATADA deve manter durante toda a execução do contrato as condições de
+habilitação e qualificação exigidas para sua contratação.
+
+A CONTRATADA deve informar imediatamente à CONTRATANTE sobre quaisquer alterações
+de dados, como endereços, telefones, nomes de representantes, que possam afetar a comunicação
+da CONTRATANTE com a CONTRATADA.
+
+A CONTRATADA deve fornecer suporte técnico por e-mail e telefone, sempre que solicitado
+pelo profissional designado pela Unidade Municipal de Tecnologia da Informação e Secretaria de
+Comunicação como gestor do contrato, em caso de dúvidas sobre o funcionamento da ferramenta
+licenciada pela CONTRATANTE.
+
+### **11. OBRIGAÇÕES DA CONTRATANTE**
+
+A CONTRATANTE deve rejeitar a nota fiscal para o serviço que não atenda aos requisitos
+estabelecidos no Termo de Referência.
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 27 de 49
+
+
+=== D02 PAGE 28 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+A CONTRATANTE deve notificar a CONTRATADA sobre falhas ou irregularidades na prestação
+do serviço, a fim de que sejam tomadas as medidas corretivas necessárias.
+
+A CONTRATANTE deve efetuar o pagamento de acordo com as condições e prazos estabelecidos
+no contrato.
+
+### **12. DAS SANÇÕES ADMINISTRATIVAS E PENALIDADES**
+
+
+12.1. O licitante ou o contratado será responsabilizado administrativamente pelas seguintes
+infrações:
+
+I - dar causa à inexecução parcial do contrato;
+
+II - dar causa à inexecução parcial do contrato que cause grave dano à Administração, ao
+funcionamento dos serviços públicos ou ao interesse coletivo;
+
+III - dar causa à inexecução total do contrato;
+
+IV - deixar de entregar a documentação exigida para o certame;
+
+V - não manter a proposta, salvo em decorrência de fato superveniente devidamente
+justificado;
+
+VI - não celebrar o contrato ou não entregar a documentação exigida para a contratação,
+quando convocado dentro do prazo de validade de sua proposta;
+
+VII - ensejar o retardamento da execução ou da entrega do objeto da licitação sem motivo
+justificado;
+
+VIII - apresentar declaração ou documentação falsa exigida para o certame ou prestar
+declaração falsa durante a licitação ou a execução do contrato;
+
+IX - fraudar a licitação ou praticar ato fraudulento na execução do contrato;
+
+X - comportar-se de modo inidôneo ou cometer fraude de qualquer natureza;
+
+XI - praticar atos ilícitos com vistas a frustrar os objetivos da licitação;
+
+XII - praticar ato lesivo previsto no art. 5º da Lei nº 12.846, de 1º de agosto de 2013.
+
+
+12.2. Serão aplicadas ao responsável pelas infrações administrativas previstas nesta Lei as
+seguintes sanções:
+
+I - advertência;
+
+II - multa;
+
+III - impedimento de licitar e contratar;
+
+IV - declaração de inidoneidade para licitar ou contratar.
+
+
+12.3. Na aplicação das sanções serão considerados:
+
+I - a natureza e a gravidade da infração cometida;
+
+II - as peculiaridades do caso concreto;
+
+III - as circunstâncias agravantes ou atenuantes;
+
+IV - os danos que dela provierem para a Administração Pública;
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 28 de 49
+
+
+=== D02 PAGE 29 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+V - a implantação ou o aperfeiçoamento de programa de integridade, conforme normas e
+orientações dos órgãos de controle.
+
+
+12.4. A sanção prevista no inciso I do item 12.2., será aplicada exclusivamente pela infração
+administrativa prevista no inciso I do caput do art. 155 da Lei 14.133/2021, quando não
+se justificar a imposição de penalidade mais grave.
+
+12.5. A sanção prevista no inciso II do item 12.2., calculada na forma do contrato, será de
+15% (quinze por cento) do valor do contrato celebrado e será aplicada ao responsável
+por qualquer das infrações administrativas previstas no art. 155 da Lei 14.133/2021.
+
+12.6. A sanção prevista no inciso III do item 12.2. deste termo será aplicada ao responsável
+pelas infrações administrativas previstas nos incisos II, III, IV, V, VI e VII do caput do
+art. 155 da Lei 14.133/2021, quando não se justificar a imposição de penalidade mais
+grave, e impedirá o responsável de licitar ou contratar no âmbito da Administração
+Pública direta e indireta da Prefeitura Municipal de Carira-SE, pelo prazo de 3 (três) anos.
+
+12.7. A sanção prevista no inciso IV do item 12.2. deste termo será aplicada ao responsável
+pelas infrações administrativas previstas nos incisos VIII, IX, X, XI e XII do caput do art.
+155 da Lei 14.133/2021, bem como pelas infrações administrativas previstas nos incisos
+II, III, IV, V, VI e VII do caput do referido artigo que justifiquem a imposição de
+penalidade mais grave que a sanção referida no item 12.2, e impedirá o responsável de
+licitar ou contratar no âmbito da Administração Pública direta e indireta de todos os entes
+federativos, pelo prazo mínimo de 3 (três) anos e máximo de 6 (seis) anos.
+
+12.8. 18.2.7 A sanção estabelecida no inciso IV do item 12.2 deste termo será precedida de
+análise jurídica e observará as seguintes regras:
+
+I        - quando aplicada por órgão do Poder Executivo, será de competência exclusiva do
+Prefeito Municipal.
+
+12.9. As sanções previstas nos incisos I, III e IV do item 12.2. deste termo, poderão ser
+aplicadas cumulativamente com a prevista no inciso II do mesmo item.
+
+12.10. Se a multa aplicada e as indenizações cabíveis forem superiores ao valor de pagamento
+eventualmente devido pela Administração ao contratado, além da perda desse valor, a
+diferença será descontada da garantia prestada ou será cobrada judicialmente.
+
+12.11. A aplicação das sanções previstas no item 12.2 não exclui, em hipótese alguma, a
+obrigação de reparação integral do dano causado à Administração Pública.
+
+12.12. Na aplicação da sanção prevista no inciso II do item 12.2. deste termo, será facultada a
+defesa do interessado no prazo de 15 (quinze) dias úteis, contado da data de sua
+intimação.
+
+12.13. A aplicação das sanções previstas nos incisos III e IV do item 12.2. requererá a
+instauração de processo de responsabilização, a ser conduzido por comissão composta
+de 2 (dois) ou mais servidores, que avaliará fatos e circunstâncias conhecidos e intimará
+
+      - contratado para, no prazo de 15 (quinze) dias úteis, contado da data de intimação,
+apresentar defesa escrita e especificar as provas que pretenda produzir.
+
+### **13. RESCISÃO**
+
+13.1. A Prefeitura Municipal de Carira tem o direito de rescindir unilateralmente o contrato,
+mediante notificação escrita e justificada, garantindo o contraditório e a ampla defesa,
+nos seguintes casos:
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 29 de 49
+
+
+=== D02 PAGE 30 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+a) Não cumprimento total ou parcial das cláusulas contratuais pela CONTRATADA;
+
+b) Cumprimento irregular ou defeituoso das cláusulas contratuais pela CONTRATADA;
+
+c) Paralisação dos serviços sem justa causa e comunicação prévia por escrito;
+
+d) Reincidência em faltas na execução do contrato, registradas pelo órgão administrador
+do contrato;
+
+e) Declaração de falência, recuperação judicial ou extrajudicial da CONTRATADA;
+
+f) Alteração na estrutura da CONTRATADA que prejudique a execução do contrato;
+
+g) Dissolução da sociedade empresária da CONTRATADA;
+
+h) Interrupção dos serviços devido a caso fortuito ou força maior, devidamente
+comprovados de acordo com o contrato, que impeçam a execução do contrato;
+
+i) Razões de interesse público, de alta relevância e de amplo conhecimento, justificadas
+e determinadas pela autoridade administrativa do município de Carira.
+
+
+**<mark>14.1.</mark>** **<mark>Forma de seleção e critério de julgamento da proposta</mark>**
+
+
+O fornecedor será selecionado por meio da realização de procedimento de **LICITAÇÃO**, na
+modalidade **CONCORRÊNCIA**, sob a forma **ELETRÔNICA**, com adoção do critério de julgamento
+pelo:
+
+menor preço;
+
+
+melhor técnica ou conteúdo artístico;
+
+
+técnica e preço;
+
+
+maior retorno econômico;
+
+
+**maior desconto;**
+
+
+**<mark>14.2.</mark>** **<mark>Tipo de Regime de Execução</mark>**
+
+
+O regime escolhido para execução da do objeto licitado é:
+
+
+empreitada por preço unitário;
+
+
+**empreitada por preço global;**
+
+
+empreitada integral;
+
+
+contratação por tarefa;
+
+
+contratação integrada **;**
+
+
+contratação semi-integrada **;**
+
+
+fornecimento e prestação de serviço associado **;**
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 30 de 49
+
+
+=== D02 PAGE 31 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+**<mark>14.3.</mark>** **<mark>Modo de Disputa:</mark>**
+
+
+**aberto:** os licitantes apresentarão lances públicos e sucessivos, com prorrogações, conforme
+
+
+                          - critério de julgamento adotado no edital de licitação **;**
+
+aberto e fechado: os licitantes apresentarão lances públicos e sucessivos, com lance final fechado,
+
+conforme o critério de julgamento adotado no edital de licitação;
+
+fechado e aberto: serão classificados para a etapa subsequente os licitantes que apresentarem as três
+
+
+melhores propostas, consideradas as empatadas, iniciando-se então a disputa aberta
+
+com a apresentação de lances sucessivos, conforme o critério de julgamento adotado
+
+no edital de licitação.
+
+
+**<mark>14.4.</mark>** **<mark>Preferência ME/EPP/Equiparadas:</mark>**
+
+
+SIM
+
+
+**NÃO**
+
+
+**<mark>14.5.</mark>** **<mark>Critérios de aceitabilidade de preços</mark>**
+
+
+O critério de aceitabilidade de preços será a compatibilidade com as especificações técnicas
+e com os valores unitários e global estimados.
+
+O licitante que estiver mais bem colocado na disputa deverá apresentar à Administração, por
+meio eletrônico, planilha que contenha o preço global, os quantitativos e os preços unitários tidos
+como relevantes, conforme modelo de planilha elaborada pela Administração, para efeito de
+avaliação de exequibilidade (art. 59, §3º, da Lei nº 14.133/2021);
+
+**Os preços unitários apresentado na planilha orçamentária do licitante mais bem**
+**colocado, deverá conter desconto compatível conforme oferecido na proposta em todos**
+**os serviços a fim de evitar jogo de planilha.**
+
+**No caso de obras e serviços de engenharia, serão consideradas inexequíveis as**
+**propostas cujos valores forem inferiores a 75% (setenta e cinco por cento) do valor**
+**orçado pela Administração.**
+
+Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a 85% (oitenta
+e cinco por cento) do valor orçado pela Administração, equivalente à diferença entre este último e
+
+- valor da proposta, sem prejuízo das demais garantias exigíveis de acordo com a Lei.
+
+Se houver indícios de inexequibilidade da proposta de preço, ou em caso da necessidade de
+esclarecimentos complementares, poderão ser efetuadas diligências, para que a empresa comprove
+a exequibilidade da proposta.
+
+Caso o custo global estimado do objeto licitado tenha sido decomposto em seus respectivos
+custos unitários por meio de Planilha de Custos e Formação de Preços elaborada pela Administração,
+
+- licitante classificado em primeiro lugar será convocado para apresentar Planilha por ele elaborada,
+com os respectivos valores adequados ao valor final da sua proposta, sob pena de não aceitação da
+proposta.
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 31 de 49
+
+
+=== D02 PAGE 32 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+Em se tratando de serviços de engenharia, o licitante vencedor será convocado a apresentar
+à Administração, por meio eletrônico, as planilhas com indicação dos quantitativos e dos custos
+unitários, seguindo o modelo elaborado pela Administração, bem como com detalhamento das
+Bonificações e Despesas Indiretas (BDI) e dos Encargos Sociais (ES), com os respectivos valores
+adequados ao valor final da proposta vencedora, admitida a utilização dos preços unitários, no caso
+de empreitada por preço global, empreitada integral, contratação semi-integrada e contratação
+integrada, exclusivamente para eventuais adequações indispensáveis no cronograma físicofinanceiro e para balizar excepcional aditamento posterior do contrato.
+
+Erros no preenchimento da planilha não constituem motivo para a desclassificação da
+proposta. A planilha poderá́ ser ajustada pelo fornecedor, no prazo indicado pelo sistema, desde
+que não haja majoração do preço e que se comprove que este é o bastante para arcar com todos
+os custos da contratação;
+
+O ajuste de que trata este dispositivo se limita a sanar erros ou falhas que não alterem a
+substância das propostas;
+
+Considera-se erro no preenchimento da planilha passível de correção a indicação de
+recolhimento de impostos e contribuições na forma do Simples Nacional, quando não cabível esse
+regime.
+
+Nos valores propostos estarão inclusos todos os custos operacionais, encargos
+previdenciários, trabalhistas, tributários, comerciais e quaisquer outros que incidam direta ou
+indiretamente na execução do objeto.
+
+Os preços ofertados, tanto na proposta inicial, quanto na etapa de lances, serão de exclusiva
+responsabilidade do licitante, não lhe assistindo o direito de pleitear qualquer alteração, sob alegação
+de erro, omissão ou qualquer outro pretexto.
+
+**O prazo de validade da proposta não será inferior a 60 (sessenta) dias, a contar**
+**da data de sua apresentação.**
+
+O licitante deverá apresentar, sob pena de desclassificação, declaração de que suas
+propostas econômicas compreendem a integralidade dos custos para atendimento dos direitos
+trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas
+convenções coletivas de trabalho e nos termos de ajustamento de conduta vigentes na data de
+entrega das propostas. (Anexo I)
+
+
+**<mark>14.6.</mark>** **<mark>Exigências de habilitação</mark>**
+
+
+Para fins de habilitação, deverá o licitante comprovar os seguintes requisitos:
+
+
+**<mark>14.7.</mark>** **<mark>Habilitação jurídica</mark>**
+
+
+14.7.1. Pessoa física: cédula de identidade (RG) ou documento equivalente que, por força
+de lei, tenha validade para fins de identificação em todo o território nacional;
+
+14.7.2. Empresário individual: inscrição no Registro Público de Empresas Mercantis, a
+cargo da Junta Comercial da respectiva sede;
+
+14.7.3. Microempreendedor Individual    - MEI: Certificado da Condição de
+Microempreendedor Individual - CCMEI, cuja aceitação ficará condicionada à
+verificação da autenticidade no sítio <u>[https://www.gov.br/empresas-e-](https://www.gov.br/empresas-e-negocios/pt-br/empreendedor)</u>
+<u>[negocios/pt-br/empreendedor;](https://www.gov.br/empresas-e-negocios/pt-br/empreendedor)</u>
+
+14.7.4. Sociedade empresária, sociedade limitada unipessoal – SLU ou sociedade
+identificada como empresa individual de responsabilidade limitada - EIRELI:
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 32 de 49
+
+
+=== D02 PAGE 33 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+inscrição do ato constitutivo, estatuto ou contrato social no Registro Público de
+Empresas Mercantis, a cargo da Junta Comercial da respectiva sede,
+acompanhada de documento comprobatório de seus administradores;
+
+14.7.5. Oficial da União e arquivada na Junta Comercial da unidade federativa onde se
+localizar a filial, agência, sucursal ou estabelecimento, a qual será considerada
+como sua sede, conforme Instrução Normativa DREI/ME nº 77, de 18 de março
+de 2020;
+
+14.7.6. Sociedade empresária estrangeira: portaria de autorização de funcionamento no
+Brasil, publicada no Diário Oficial da União e arquivada na Junta Comercial da
+unidade federativa onde se localizar a filial, agência, sucursal ou estabelecimento,
+a qual será considerada como sua sede, conforme Instrução Normativa DREI/ME
+nº 77, de 18 de março de 2020;
+
+14.7.7. Sociedade simples: inscrição do ato constitutivo no Registro Civil de Pessoas
+Jurídicas do local de sua sede, acompanhada de documento comprobatório de
+seus administradores;
+
+14.7.8. Filial, sucursal ou agência de sociedade simples ou empresária: inscrição do ato
+constitutivo da filial, sucursal ou agência da sociedade simples ou empresária,
+respectivamente, no Registro Civil das Pessoas Jurídicas ou no Registro Público
+de Empresas Mercantis onde opera, com averbação no Registro onde tem sede a
+matriz;
+
+14.7.9. Sociedade cooperativa: ata de fundação e estatuto social, com a ata da
+assembleia que o aprovou, devidamente arquivado na Junta Comercial ou inscrito
+no Registro Civil das Pessoas Jurídicas da respectiva sede, além do registro de
+que trata o art. 107 da Lei nº 5.764, de 16 de dezembro 1971;
+
+14.7.10. Os documentos apresentados deverão estar acompanhados de todas as
+alterações ou da consolidação respectiva
+
+
+**<mark>14.8.</mark>** **<mark>Habilitação Fiscal, Social e Trabalhista</mark>**
+
+
+14.8.1. Prova de inscrição no Cadastro Nacional de Pessoas Jurídicas ou no Cadastro de
+Pessoas Físicas, conforme o caso;
+
+14.8.2. Prova de regularidade fiscal perante a Fazenda Nacional, mediante apresentação
+de certidão expedida conjuntamente pela Secretaria da Receita Federal do Brasil
+(RFB) e pela Procuradoria-Geral da Fazenda Nacional (PGFN), referente a todos
+os créditos tributários federais e à Dívida Ativa da União (DAU) por elas
+administrados, inclusive aqueles relativos à Seguridade Social, nos termos da
+Portaria Conjunta nº 1.751, de 02 de outubro de 2014, do Secretário da Receita
+Federal do Brasil e da Procuradora-Geral da Fazenda Nacional;
+
+14.8.3. Prova de regularidade com o Fundo de Garantia do Tempo de Serviço (FGTS);
+
+14.8.4. Prova de inexistência de débitos inadimplidos perante a Justiça do Trabalho,
+mediante a apresentação de certidão negativa ou positiva com efeito de negativa,
+nos termos do Título VII-A da Consolidação das Leis do Trabalho, aprovada pelo
+Decreto-Lei nº 5.452, de 1º de maio de 1943;
+
+14.8.5. Prova de inscrição no cadastro de contribuintes Municipal relativo ao domicílio ou
+sede do fornecedor, pertinente ao seu ramo de atividade e compatível com o
+objeto contratual;
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 33 de 49
+
+
+=== D02 PAGE 34 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+14.8.6. Prova de regularidade com a Fazenda Municipal do domicílio ou sede do
+fornecedor, relativa à atividade em cujo exercício contrata ou concorre;
+
+14.8.7. Caso o fornecedor seja considerado isento dos tributos relacionados ao objeto
+contratual, deverá comprovar tal condição mediante a apresentação de
+declaração da Fazenda respectiva do seu domicílio ou sede, ou outra equivalente,
+na forma da lei;
+
+14.8.8. O fornecedor enquadrado como microempreendedor individual que pretenda
+auferir os benefícios do tratamento diferenciado previstos na Lei Complementar
+n. 123, de 2006, estará dispensado da prova de inscrição nos cadastros de
+contribuintes estadual e municipal.
+
+
+**<mark>14.9.</mark>** **<mark>Qualificação Econômico-Financeira</mark>**
+
+
+14.9.1. Certidão negativa de insolvência civil expedida pelo distribuidor do domicílio ou
+sede do licitante, caso se trate de pessoa física, desde que admitida a sua
+participação na licitação (art. 5º, inciso II, alínea “c”, da Instrução Normativa
+Seges/ME nº 116, de 2021), ou de sociedade simples;
+
+14.9.2. Certidão negativa de falência expedida pelo distribuidor da sede do fornecedor Lei nº 14.133, de 2021, art. 69, caput, inciso II);
+
+14.9.3. Balanço patrimonial, demonstração de resultado de exercício e demais
+demonstrações contábeis dos dois últimos exercícios sociais, já exigíveis e
+apresentados na forma da lei, comprovando, índices de Liquidez Geral (LG),
+Liquidez Corrente (LC), e Solvência Geral (SG) superiores a 1 (um), obtidos por
+meio da aplicação das seguintes fórmulas:
+
+Ativo Circulante + Realizável a Longo
+Prazo
+
+LG =
+
+Passivo Circulante + Passivo Não
+Circulante
+
+
+Ativo Total
+
+SG =
+
+Passivo Circulante + Passivo Não Circulante
+
+
+Ativo Circulante
+
+LC =
+
+Passivo Circulante
+
+
+14.9.4. Caso a empresa interessada apresente resultado inferior ou igual a 1 (um) em
+qualquer dos índices de Liquidez Geral (LG), Solvência Geral (SG) e Liquidez
+Corrente (LC), será exigido para fins de habilitação patrimônio líquido mínimo de
+10% (dez por cento) do valor total estimado da contratação;
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 34 de 49
+
+
+=== D02 PAGE 35 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+14.9.5. Os indicadores fixados acima deverão ser atingidos em cada um dos dois últimos
+exercícios sociais, sob pena de inabilitação;
+
+14.9.6. Os documentos referidos acima limitar-se-ão ao último exercício no caso de a
+pessoa jurídica ter sido constituída há menos de 2 (dois) anos;
+
+14.9.7. Os documentos referidos acima deverão ser exigidos com base no limite definido
+pela Receita Federal do Brasil para transmissão da Escrituração Contábil Digital ECD ao Sped;
+
+14.9.8. As empresas criadas no exercício financeiro da licitação/contratação deverão
+atender a todas as exigências da habilitação e poderão substituir os
+demonstrativos contábeis pelo balanço de abertura;
+
+14.9.9. O atendimento dos índices econômicos previstos neste item deverá ser atestado
+mediante declaração assinada por profissional habilitado da área contábil,
+apresentada pelo fornecedor.
+
+
+**<mark>14.10.</mark>** **<mark>Qualificação Técnica</mark>**
+
+
+14.10.1. Apresentação de profissional, devidamente registrado no conselho profissional
+competente, quando for o caso, detentor de atestado de responsabilidade técnica
+por execução de obra ou serviço de características semelhantes, para fins de
+contratação;
+
+14.10.2. Comprovação de **Capacidade Técnico-Operacional**, mediante Atestado(s) ou
+Certidão (ões) fornecido(s) por pessoa(s) jurídica(s) de direito público ou privado,
+que comprove(m) ter a empresa licitante executado obra(s) e/ou serviço(s) com
+compatibilidade em características, quantidades e prazos com o objeto deste
+Edital e seus Anexos, especificadamente nas características e quantidades
+seguintes:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+|ITEM|SERVIÇOS EXIGIDOS|UNID.|QUANTIDADE A<br>EXECUTAR|% DE EXIGÊNCIA EM<br>RELAÇÃO A TOTAL<br>DA PLANILHA|QUANTIDADES<br>EXIGIDAS|PESO DOS SERVIÇOS<br>EM RELAÇÃO A OBRA<br>(RELEVÂNCIA)|
+|---|---|---|---|---|---|---|
+|01|EXECUÇÃO DE<br>REVESTIMENTO PRIMÁRIO<br>COM MATERIAL DE JAZIDA|M³|5.667,13<br>|40%|2.266,85<br>|10,92%|
+|02|EXECUÇÃO DE<br>REGULARIZAÇÃO DE<br>SUBLEITO|M²|41.771,14<br>|40%|16.708,46<br>|9,47%|
+
+
+
+14.10.3. A Licitante deverá apresentar, juntamente com a documentação prevista no item
+acima, a Certidão de Acervo Técnico (CAT) registrado no CREA ou no Conselho
+Profissional competente em nome dos profissionais vinculados aos referidos
+atestados, como forma de conferir autenticidade e veracidade das informações
+constantes nos atestados emitidos em nome das licitantes.
+
+14.10.4. Comprovação da **Capacidade Técnica-Profissional**, mediante comprovação
+da Licitante de possuir em seu quadro permanente, ou ter à sua disposição na
+data da licitação, profissional(ais) de nível superior, detentor(es) de Atestado ou
+Certidão de Acervo Técnico (CAT), registrado(s) no CREA ou no Conselho
+Profissional competente, que demonstre(m) que o(s) mesmo(s) possua(m)
+Anotação(ões) de Responsabilidade Técnica - ART por execução de serviços de
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 35 de 49
+
+
+=== D02 PAGE 36 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+características semelhantes às do objeto desta licitação, relativamente às parcelas
+de maior relevância técnica, de acordo com o quadro abaixo.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+14.10.5. Apresentar somente o(s) atestado(s) e/ou certidão(ões) necessário(s) e
+suficiente(s) para a comprovação do exigido, e indicar com marca texto os itens
+que comprovarão as exigências.
+
+14.10.6. Comprovação da Licitante de possuir em seu quadro permanente, ou ter à sua
+disposição na data da licitação, profissional(ais) de nível superior, detentor(es) de
+atestado(s) de responsabilidade técnica, registrado(s) no CREA ou no Conselho
+Profissional competente, que demonstre(m) que o(s) mesmo(s) possua(m)
+Anotação(ões) de Responsabilidade Técnica - ART por execução de serviços de
+características semelhantes às do objeto desta licitação, relativamente às parcelas
+de maior relevância técnica, de acordo com acima relacionado.
+
+NOTAS EXPLICATIVAS
+
+I) A substituição do Responsável Técnico durante a execução do Contrato só será
+possível, por profissional, no mínimo, igualmente qualificado, mediante a
+expressa aprovação da fiscalização da CONTRATANTE.
+
+II) Na comprovação de vinculação do profissional indicado como responsável
+técnico conforme exigido no subitem 14.10.4. com a Licitante deverá ser
+demonstrado da seguinte forma:
+
+       - DIRETOR: cópia do Contrato Social, em se tratando de firma individual ou
+limitada ou cópia da ata de eleição devidamente publicada na imprensa, em se
+tratando de Sociedade Anônima.
+
+       - SÓCIO: Contrato Social devidamente registrado no órgão competente.
+
+       - EMPREGADO: Cópia da Ficha ou Livro de Registro de Empregado, ou ainda,
+Cópia da Carteira de Trabalho Previdência Social.
+
+      - RESPONSÁVEL TÉCNICO INDICADO: Cópia de Contrato que demonstre sua
+disponibilidade para execução da obra, caso a Licitante seja vencedora.
+
+      - CERTIDÃO DO CREA e/ou CAU e ou CRT para os Responsáveis Técnicos da
+Empresa.
+
+
+14.10.7. Declaração de Indicação do Responsável Técnico – Anexo A.
+
+14.10.8. Declaração de Concordância de Indicação do Responsável Técnico – Anexo B.
+
+14.10.9. Declaração de Responsabilidade Ambiental – Anexo C.
+
+14.10.10. Declaração de Inexistência de Empregados Menores – Anexo D.
+
+14.10.11. Declaração de Inexistência de Fato Impeditivo Superveniente – Anexo E.
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 36 de 49
+
+
+=== D02 PAGE 37 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+14.10.12. Modelo de Declaração conhecimento do local da execução dos serviços/obras –
+Anexo F ou Modelo de Declaração de Visita Técnica – Anexo G ou Declaração de
+Desistência de Visita Técnica – Anexo H.
+
+14.10.13. Declaração de Capacidade Técnica e Financeira – Anexo I.
+
+14.10.14. Declaração de Disponibilidade das Licenças Ambientais – Anexo J.
+
+14.10.15. Declaração de Compatibilidade dos Custos e Diretos Trabalhistas – Anexo K
+
+### **15. VALOR MÁXIMO GLOBAL**
+
+
+
+15.1. O valor de referência para aplicação do maior desconto corresponde a **R$ 978.347,85**
+**(Novecentos e setenta e oito mil trezentos e quarenta e sete reais e oitenta e**
+**cinco centavos)**, conforme planilha orçamentária em anexo.
+15.2. O custo estimado da contratação possui não caráter sigiloso e será tornado público antes
+de definido o resultado do julgamento das propostas.
+15.3. A estimativa de custo levou em consideração o risco envolvido na contratação e sua
+alocação entre contratante e contratado, conforme especificado na matriz de risco
+constante do Contrato.
+15.4. Em caso de licitação para Registro de Preços, os preços registrados poderão ser alterados
+ou atualizados em decorrência de eventual redução dos preços praticados no mercado
+ou de fato que eleve o custo dos bens, das obras ou dos serviços registrados, nas
+seguintes situações:
+a) em caso de força maior, caso fortuito ou fato do príncipe ou em decorrência de fatos
+
+
+
+imprevisíveis ou previsíveis de consequências incalculáveis, que inviabilizem a
+execução da ata tal como pactuada, nos termos do disposto na alínea “d” do inciso
+II do caput do art. 124 da Lei nº 14.133, de 2021;
+b) em caso de criação, alteração ou extinção de quaisquer tributos ou encargos legais
+
+ou superveniência de disposições legais, com comprovada repercussão sobre os
+preços registrados;
+c) em caso de criação, alteração ou extinção de quaisquer tributos ou encargos legais
+
+ou superveniência de disposições legais, com comprovada repercussão sobre os
+preços registrados;
+d) serão reajustados os preços registrados, respeitada a contagem da anualidade e o
+
+índice previsto para a contratação; ou
+e) poderão ser repactuados, a pedido do interessado, conforme critérios definidos para
+
+
+
+a contratação.
+
+### **16. ADEQUAÇÃO ORÇAMENTÁRIA**
+
+
+
+16.1. A contratação será atendida pela seguinte dotação:
+
+I) Unidade Orçamentária: **20009 – Secretaria Municipal de Obras e Serviços**
+**Urbanos - SEMOSU** ;
+
+II) Projeto / Atividade: **26.782.0003.1051 – Construção, recuperação e/ou**
+**Pavimentação de Estradas Vicinais**
+
+III) Elemento de Despesa: **4490.51.00 – Obras e Instalações**
+
+IV) Fonte: **15000000/1700000000**
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 37 de 49
+
+
+=== D02 PAGE 38 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+
+16.2. A dotação relativa aos exercícios financeiros subsequentes será indicada após aprovação
+da Lei Orçamentária respectiva e liberação dos créditos correspondentes, mediante
+apostilamento.
+
+### **17. DISPOSIÇÕES GERAIS**
+
+17.1. Quaisquer casos não previstos serão resolvidos de comum acordo entre as partes
+contratantes, com base na Lei nº 14.133/21 e suas alterações posteriores.
+
+### **18. CONSIDERAÇÕES FINAIS**
+
+
+18.1. Pelo presente documento e seus anexos, apresentamos a proposta para apreciação da
+Comissão de Licitação de Carira, onde solicitamos a respectiva aprovação.
+
+
+Carira / SE, 12 de setembro de 2026.
+
+
+**José Lino de Oliveira Júnior**
+Engenheiro Civil | Crea: 270191339-0
+
+
+**Hermeson Luiz da Hora Menezes**
+Secretário Municipal de Obras e Serviços Urbanos
+
+
+<u>Ratifico e Aprovo o presente Termo de Referência</u>
+
+
+**Diogo Menezes Machado**
+
+Prefeito Municipal de Carira
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 38 de 49
+
+
+=== D02 PAGE 39 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO A** **MODELO DE INDICAÇÃO DO RESPONSÁVEL TÉCNICO**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+A (licitante) por seu Representante Legal abaixo assinado indica o(a) Sr(a).
+
+(nome), (qualificação), como o seu Responsável Técnico para a execução do Contrato objeto
+
+desta licitação.
+
+
+Local e data
+
+
+Assinatura do Responsável Legal
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 39 de 49
+
+
+=== D02 PAGE 40 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO B** **MODELO DE CONCORDÂNCIA DO RESPONSÁVEL TÉCNICO**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+Declaro concordar com a minha indicação de Responsável Técnico para
+
+execução dos serviços/obras objeto da presente licitação.
+
+
+Local e data
+
+
+Assinatura e Carimbo do Responsável Técnico
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 40 de 49
+
+
+=== D02 PAGE 41 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO C** **MODELO DE DECLARAÇÃO DE RESPONSABILIDADE AMBIENTAL**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+A signatária declara para os devidos fins de direito que conhece a legislação pertinente
+aos elementos de defesa e preservação do meio ambiente em nível federal, estadual e municipal;
+que tomou conhecimento das restrições, normas e proposições relativas à preservação do meio
+ambiente do local e região onde se realizarão os serviços/obras objeto desta licitação; que assume
+a responsabilidade de obediência à legislação, às normas explicitadas pela Prefeitura de Carira, e
+pelos órgãos específicos de controle ambiental; que caso seja vencedor da licitação se
+responsabiliza pela elaboração do relatório de impacto de meio ambiente, a solicitação do
+atestado de sua liberação, atendimento aos demais requisitos necessários à regulamentação dos
+serviços/obras e das ações previstas na legislação e nesta licitação, caso seja isso necessário.
+
+
+Declara, também, que assume sem repasse a CONTRATANTE, toda a responsabilidade
+por danos e ônus, que venham a ser associados aos serviços/obras licitados, motivados pelo não
+cumprimento dos dispositivos normativos previstos nesta declaração.
+
+
+Local e data
+
+
+Nome e assinatura do Representante Legal
+
+Carteira de Identidade (N° e órgão
+
+expedidor) Endereço: CEP:
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 41 de 49
+
+
+=== D02 PAGE 42 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO D** **MODELO DE DECLARAÇÃO DE INEXISTÊNCIA DE EMPREGADOS** **MENORES**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+(nome da empresa), inscrita no CNPJ nº <u>, por intermédio de seu Representante</u>
+
+
+Legal - (a) Sr.(a), portador(a) da Carteira de Identidade nº
+
+
+e do CPF nº DECLARA, que para fins do
+
+dispositivo no inciso art. 7º, inciso XXXIII da Constituição Federal, acrescido pela Lei nº 9.854, de
+
+27 de outubro de 1999, que não emprega menor de dezoito anos em trabalho noturno, perigoso
+
+ou insalubre e não emprega menor de dezesseis anos.
+
+
+Ressalva: emprega menor, a partir de quatorze anos, na condição de aprendiz ( )
+
+
+Local e data
+
+
+(nome e assinatura do Representante Legal)
+
+
+OBS.: em caso afirmativo, assinalar a ressalva acima.
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 42 de 49
+
+
+=== D02 PAGE 43 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO E** **MODELO DE DECLARAÇÃO DE INEXISTÊNCIA DE FATOS** **IMPEDITIVOS SUPERVENIENTES**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+(razão social da empresa), inscrita no CNPJ sob o nº, por
+seu representante legal abaixo assinado, DECLARA, em conformidade com o disposto no Edital
+da licitação em epígrafe, de que não está inidônea nem se encontra impedida de licitar e contratar
+com a Administração Pública, direta ou indireta, Federal, Distrital, Estadual ou Municipal, bem
+assim, de que está ciente da obrigatoriedade de informar a Prefeitura de Carira de qualquer fato
+que passe a caracterizar qualquer um desses impedimentos.
+
+
+Local e data
+
+
+Assinatura e carimbo do Representante Legal
+
+
+CPF nº
+
+
+RG nº
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 43 de 49
+
+
+=== D02 PAGE 44 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+### **ANEXO F** **MODELO DE DECLARAÇÃO DE CONHECIMENTO DO LOCAL DA** **EXECUÇÃO DOS SERVIÇOS/OBRAS**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+A empresa ___________________________, inscrita no CNPJ nº
+
+________________________, sediada em por intermédio de seu representante legal o(a) Senhor(a)
+
+________________________________, declara conhecer o local da execução dos serviços/obras,
+
+bem como todos os aspectos que possam influir direta ou indiretamente na execução dos mesmos.
+
+
+Local e data
+
+
+Nome e assinatura do Representante Legal
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 44 de 49
+
+
+=== D02 PAGE 45 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO G** **MODELO DE DECLARAÇÃO DE VISTORIA TÉCNICA**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+Declaro, sob as penas da lei, que a empresa _____________________________(empresa),
+inscrita no Cadastro Nacional da Pessoa Jurídica, CNPJ/MF, sob o n.º ____________________, com
+sede na ___________________________________ (endereço completo), por intermédio de seu
+representante legal, o (a) Sr. (a) _________________________________, infra-assinado, portador
+(a) da Carteira de Identidade n.º ____________________, expedida pela ____________ e do
+Cadastro da Pessoa Física, CPF/MF sob o n.º ________________, visitou o local onde será executada
+a obra, objeto da presente licitação, tomando conhecimento dos ambientes, das condições de
+contorno e física das edificações e quantitativos que possam ter influência no desenvolvimento dos
+projetos e impacto em custos e prazos de entrega da solução a ser fornecida.
+
+
+_______/_____/_____
+
+
+______________________________________
+
+
+Assinatura e carimbo (Servidor)
+
+
+______________________________________
+
+
+Assinatura (Representante legal da empresa)
+
+
+CPF:
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 45 de 49
+
+
+=== D02 PAGE 46 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO H** **MODELO DE DECLARAÇÃO DE DESISTÊNCIA DE VISITA TÉCNICA**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+A empresa ______________________________, inscrita no CNPJ nº.
+______________________, por intermédio de seu representante legal, o (a) Sr (a)
+_____________________________, portador (a) da Carteira de Identidade nº.
+_______________________ e do CPF nº. ________________ DECLARA, abrir mão da VISITA
+TÉCNICA ao local da execução da obra/serviço, conforme dispõe o edital da licitação em referência.
+
+
+Declaramos, ainda, sob as penalidades da lei, de que temos pleno conhecimento das
+condições e peculiaridades inerentes à natureza dos trabalhos, assumindo total responsabilidade por
+esse fato e informamos que não utilizaremos para qualquer questionamento futuro que ensejam
+avenças técnicas ou financeiras, isentando a Prefeitura de Carira, de qualquer reclamação e/ou
+reivindicação de nossa parte.
+
+
+_______/_____/_____
+
+
+Assinatura do Responsável Legal
+
+
+Assinatura e Carimbo do Responsável Técnico
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 46 de 49
+
+
+=== D02 PAGE 47 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO I** **MODELO DE DECLARAÇÃO DE CAPACIDADE TÉCNICA E FINANCEIRA**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+Declaramos para os devidos fins que a empresa
+_____________________________________, CNPJ nº _________________________________
+tem capacidade técnica e financeira de executar a obra, objeto da presente licitação no tempo
+estipulado no cronograma físico financeiro, estando ciente de que o Município de Carira não realizará
+nenhum aditivo de prazo, salvo os previstos no art. 124 da lei 14.133.
+
+
+Declaramos também que os serviços, quantitativos e preço unitários apresentados em nossa
+proposta econômica são suficientes para executar o objeto desta licitação devendo a empresa
+contratada responder por eventuais erros ou omissões na quantificação dos serviços, estando ciente
+de que o Município de Carira não realizará nenhum aditivo de valor, salvo os previstos no art. 125 da
+lei 14.133/2021.
+
+
+Declaramos ainda que a empresa tem capacidade de apresentar, em cada medição, na
+presente obra, **no mínimo** **06 (seis) funcionários**, todos devidamente registrados e vinculados à
+CNO (Cadastro Nacional de Obras) do objeto desta licitação. Vale ressaltar que, caso necessário, será
+exigido pela fiscalização de obras, número maior de funcionários que seja compatível com tipo de
+serviços, o tempo de sua execução e a curva ABC de insumo.
+
+
+
+
+
+Cidade/UF, _______/_____/_____
+
+
+Assinatura do Responsável Legal Assinatura e Carimbo do Responsável Técnico
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 47 de 49
+
+
+=== D02 PAGE 48 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO J** **MODELO DE DECLARAÇÃO DE DISPONIBILIDADE DAS LICENÇAS** **AMBIENTAIS**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+A empresa acima classificada, neste ato representada pelo (cargo) senhor(a) (nome do
+representante legal), portador(a) da cédula de identidade RG nº __________, inscrito(a) no CPF
+nº____________, DECLARA, sob as penalidades da lei, que possui disponibilidade para apresentação
+do **REGISTRO DE LICENÇA NO DNPM — DEPARTAMENTO NACIONAL DE PRODUÇÃO**
+**MINERAL**, e da **LICENÇA AMBIENTAL DE EXPLORAÇÃO (ADEMA E/OU IBAMA)**, obtidas
+junto aos órgãos ambientais competentes, referentes às jazidas de onde serão extraídos os materiais
+quando solicitado pela Administração Municipal para execução do objeto.
+
+
+Declaramos ainda que será encaminhada à Prefeitura de Carira as **NOTAS FISCAIS** dos
+materiais extraídos das jazidas para comprovação de que o material empregado foi o mesmo do
+registro e licenças acima informados inclusive com os quantitativos compatíveis.
+
+
+Cidade/UF, _______/_____/_____
+
+
+Assinatura do Responsável Legal
+
+
+Assinatura e Carimbo do Responsável Técnico
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 48 de 49
+
+
+=== D02 PAGE 49 ===
+**ESTADO DE SERGIPE**
+**<u>PREFEITURA MUNICIPAL DE CARIRA</u>**
+
+### **ANEXO K** **MODELO DE DECLARAÇÃO DE COMPATIBIDADE DOS CUSTOS E** **DIRETOS TRABALHISTAS**
+
+
+À
+
+
+Comissão Permanente de Licitação da Prefeitura de
+Carira
+
+
+Ref.: CONCORRÊNCIA ELETRÔNICA N°___ /20___
+
+
+Declaramos para os devidos fins que a proposta econômica apresentada pela empresa
+_____________________________________, CNPJ nº _________________________________
+compreendem a integralidade dos custos para atendimento dos direitos trabalhistas assegurados na
+Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas de
+trabalho e nos termos de ajustamento de conduta vigentes na data de entrega das propostas
+conforme § 1º do Art. 63 da Lei 14.133/2021.
+
+
+Cidade/UF, _______/_____/_____
+
+
+Assinatura do Responsável Legal
+
+
+Assinatura e Carimbo do Responsável Técnico
+
+
+Praça Olímpio Rabelo de Moraes, 56, Centro, Carira-SE, CEP: 49550-000 - CNPJ: 13.099.882/0001-36- www.carira.se.gov.br
+
+Página 49 de 49
+
+

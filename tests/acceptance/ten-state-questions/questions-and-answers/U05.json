@@ -1,0 +1,203 @@
+{
+ "tender": "U05",
+ "questions": [
+  {
+   "id": "U05-cro1",
+   "type": "cross",
+   "question": "Na licitação de merenda escolar de Tabaporã, vou saber o preço máximo de cada item antes de dar meus lances, e o que acontece se meu preço final ficar acima dele?",
+   "answer": "Não: o valor estimado é sigiloso e os preços unitários máximos só são divulgados após a fase de lances. Se o primeiro colocado estiver acima do máximo, a Pregoeira negocia pelo sistema; só se aceitam valores iguais ou abaixo do máximo de cada item, e proposta acima do estimado é desclassificada.",
+   "groups": [
+    {
+     "fact": "Preços máximos só são divulgados depois da fase de lances (orçamento sigiloso).",
+     "pages": [
+      [
+       "D03",
+       16
+      ],
+      [
+       "D05",
+       38
+      ]
+     ],
+     "quote": "os preços unitários máximos para os itens serão divulgados apenas após a"
+    },
+    {
+     "fact": "Preço acima do máximo leva à negociação pelo sistema.",
+     "pages": [
+      [
+       "D03",
+       14
+      ]
+     ],
+     "quote": "apresente preço superior"
+    },
+    {
+     "fact": "Só são aceitos valores até o máximo por item; acima do estimado há desclassificação.",
+     "pages": [
+      [
+       "D03",
+       9
+      ],
+      [
+       "D03",
+       14
+      ]
+     ],
+     "quote": "serão aceitos apenas valores abaixo ou igual ao máximo estipulado"
+    }
+   ]
+  },
+  {
+   "id": "U05-cro2",
+   "type": "cross",
+   "question": "Se eu vencer o item 230 (aveia em flocos) na merenda de Tabaporã, em que local e em quantos dias tenho de entregar, e o frete é pago à parte?",
+   "answer": "O item 230 está na faixa 217 a 319, entregue em Americana do Norte, na Escola Municipal Lili Maria Konzen (Rua Dois, Quadra 10, Lote 20, Setor 01), a cerca de 100 km da sede, em até 10 dias corridos, contados da assinatura da Nota de Empenho pela cláusula de entrega do Termo de Referência (outro trecho dele conta do recebimento da ordem de fornecimento, sem dizer qual prevalece). O frete não é pago à parte: deve estar incluído no preço unitário.",
+   "groups": [
+    {
+     "fact": "Itens 217 a 319 são entregues em Americana do Norte (o item 230 é de lá).",
+     "pages": [
+      [
+       "D05",
+       12
+      ],
+      [
+       "D05",
+       31
+      ]
+     ],
+     "quote": "os itens/lotes 217 A 319 DEVERÃO SER ENTRE-"
+    },
+    {
+     "fact": "Endereço em Americana do Norte: Escola Municipal Lili Maria Konzen, a cerca de 100 km.",
+     "pages": [
+      [
+       "D05",
+       40
+      ]
+     ],
+     "quote": "Escola Municipal Lili Maria Kon-"
+    },
+    {
+     "fact": "Prazo de entrega de 10 dias corridos a partir da assinatura da Nota de Empenho.",
+     "pages": [
+      [
+       "D05",
+       40
+      ],
+      [
+       "D05",
+       2
+      ]
+     ],
+     "quote": "O prazo de entrega será de 10 (dez) dias corridos a partir da assinatura da Nota de"
+    },
+    {
+     "fact": "Transporte e frete incluídos no preço unitário, sem pagamento específico.",
+     "pages": [
+      [
+       "D05",
+       8
+      ],
+      [
+       "D03",
+       9
+      ]
+     ],
+     "quote": "não gerarão pagamento específico"
+    }
+   ]
+  },
+  {
+   "id": "U05-hie1",
+   "type": "hierarchy",
+   "question": "Minha empresa é de médio porte, não é ME nem EPP: posso disputar qualquer item da compra de merenda escolar de Tabaporã, já que a participação é anunciada como ampla?",
+   "answer": "Não. Apesar de o resumo indicar participação \"Ampla\" com cota ME/EPP, só os itens 12, 29, 32, 34, 55, 58, 74, 140 e 142 admitem empresas que não sejam ME/EPP/MEI; todos os demais são exclusivos para ME, EPP e MEI (assim, nenhum item de Americana do Norte está aberto a empresa média).",
+   "groups": [
+    {
+     "fact": "Resumo do certame anuncia participação ampla com reserva de cota.",
+     "pages": [
+      [
+       "D03",
+       1
+      ]
+     ],
+     "quote": "Participação:"
+    },
+    {
+     "fact": "Só os itens 12, 29, 32, 34, 55, 58, 74, 140 e 142 não são exclusivos de ME/EPP/MEI.",
+     "pages": [
+      [
+       "D05",
+       11
+      ],
+      [
+       "D05",
+       39
+      ]
+     ],
+     "quote": "Com exceção dos itens 12, 29, 32, 34, 55, 58, 74, 140 e 142, os demais, serão ad-"
+    }
+   ]
+  },
+  {
+   "id": "U05-hie2",
+   "type": "hierarchy",
+   "question": "Se o custo dos alimentos subir durante a ata de merenda de Tabaporã, meu preço registrado será reajustado por algum índice de inflação?",
+   "answer": "Não. Embora o edital fale que os preços poderão ser reajustados, ele remete ao Termo de Referência, pelo qual o preço da ata é em regra fixo, sem reajuste periódico por índice; só cabe revisão excepcional (reequilíbrio), para mais ou para menos, pedida com documentos que comprovem o fato e o impacto nos custos, e que a Administração pode deferir ou negar.",
+   "groups": [
+    {
+     "fact": "Edital diz que preços poderão ser reajustados, observado o item de reajuste.",
+     "pages": [
+      [
+       "D03",
+       9
+      ]
+     ],
+     "quote": "Os preços ofertados poderão ser reajustados"
+    },
+    {
+     "fact": "As condições de reajuste e revisão são as do item 13 do Termo de Referência.",
+     "pages": [
+      [
+       "D03",
+       28
+      ]
+     ],
+     "quote": "As condições de reajuste e revisão encontram-se elencadas no item 13 do Termo"
+    },
+    {
+     "fact": "Preço da ata é fixo, sem reajuste periódico por índice.",
+     "pages": [
+      [
+       "D05",
+       42
+      ],
+      [
+       "D05",
+       3
+      ],
+      [
+       "D02",
+       5
+      ]
+     ],
+     "quote": "não se aplicando à própria ata mecanismo de reajuste perió-"
+    },
+    {
+     "fact": "Revisão excepcional por reequilíbrio, mediante pedido documentado.",
+     "pages": [
+      [
+       "D05",
+       43
+      ],
+      [
+       "D05",
+       42
+      ]
+     ],
+     "quote": "poderão ser revistos, para mais ou para menos, em caráter excepcional"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{"tender":"U03","questions":[
+{"id":"U03-cro1","type":"cross","question":"Na reforma do Centro do Folclore do Trabalhador em Catalão, a partir de que data conta o prazo de um ano para eu ter reajuste de preços, e por qual índice?","answer":"O ano conta da data do orçamento estimado (orçamento datado de 18/05/2026), e não da proposta ou da assinatura do contrato. Depois desse interregno, o reajuste é feito pelo INCC, a pedido da contratada, só para obrigações iniciadas e concluídas após a anualidade.","groups":[
+{"fact":"Preços fixos por um ano contado da data do orçamento estimado","pages":[["D01",34]],"quote":"irreajustáveis no prazo de um ano contado"},
+{"fact":"Data do orçamento estimado: 18/05/2026","pages":[["D08",1],["D08",2],["D08",3],["D08",4],["D08",5],["D03",1],["D03",2],["D03",3],["D03",4],["D03",5],["D04",1]],"quote":"18/05/2026"},
+{"fact":"Após um ano, reajuste pelo INCC mediante pedido, só para obrigações após a anualidade","pages":[["D01",23],["D01",34]],"quote":"mediante pedido da Contratada, os preços iniciais serão"}
+]},
+{"id":"U03-cro2","type":"cross","question":"Na reforma do Centro do Folclore em Catalão, posso usar madeira comum de origem legal ou a madeira precisa ter certificação FSC?","answer":"O Memorial Descritivo exige certificação FSC (Conselho de Manejo Florestal) para toda madeira usada em qualquer fase da obra, comprovada com documentos e nota fiscal na medição. O Projeto Básico e a minuta contratual falam apenas em origem legal comprovada (manejo aprovado, supressão autorizada, florestas plantadas etc.), sem citar FSC; como não dispensam a certificação e o corpo do edital não trata do ponto, o seguro é cotar madeira FSC ou pedir esclarecimento.","groups":[
+{"fact":"Memorial exige FSC para toda a madeira, com comprovação na medição","pages":[["D07",5],["D07",10],["D07",12]],"quote":"certificação FSC (Forest Stewardship Council) ou Conselho de Manejo Florestal"},
+{"fact":"Minuta e Projeto Básico exigem apenas procedência/origem legal","pages":[["D01",38],["D01",39],["D05",3]],"quote":"Utilizar somente matéria-prima florestal procedente"}
+]},
+{"id":"U03-hie1","type":"hierarchy","question":"Na licitação da reforma do Centro do Folclore de Catalão, como o julgamento é pelo menor preço global, posso deixar um item com preço unitário acima da planilha da prefeitura se o total ficar abaixo do estimado?","answer":"É arriscado: o critério de aceitabilidade é o valor global (estimado em R$ 348.291,08), mas o Projeto Básico prevê que a Administração também verificará os preços unitários e poderá desclassificar propostas com unitários acima da referência da planilha ou inexequíveis. O edital ainda manda respeitar os preços máximos do Orçamento Básico.","groups":[
+{"fact":"Julgamento/aceitabilidade pelo valor global","pages":[["D05",12],["D01",4]],"quote":"O critério de aceitabilidade de preços será VALOR GLOBAL"},
+{"fact":"Unitários acima da referência podem levar à desclassificação","pages":[["D05",12]],"quote":"podendo desclassificar aquelas que apresentem preços unitários superiores aos valores de"},
+{"fact":"Licitantes devem respeitar os preços máximos do Orçamento Básico","pages":[["D01",9]],"quote":"Os licitantes devem respeitar os preços máximos previstos no Orçamento Básico."}
+]},
+{"id":"U03-hie2","type":"hierarchy","question":"Na concorrência da reforma do Centro do Folclore de Catalão, preciso enviar os documentos de habilitação já junto com a proposta inicial ou só se eu ficar em primeiro lugar?","answer":"Todos os licitantes enviam, porque há inversão de fases: a habilitação antecede os lances e os documentos vão pelo sistema junto com a proposta, até 26/06/2026 às 08h59 (Brasília). Só o vencedor envia depois, em 24 horas, a proposta realinhada com planilha, BDI e cronograma.","groups":[
+{"fact":"Habilitação antecede propostas e lances; documentos enviados simultaneamente com a proposta","pages":[["D01",7],["D01",16],["D01",4],["D05",12]],"quote":"a fase de habilitação antecederá as fases de apresentação de"},
+{"fact":"Prazo de recebimento: 26/06/2026 às 08h59","pages":[["D01",4]],"quote":"RECEBIMENTO DE PROPOSTAS: ATÉ 26/06/2026 às 08h59min"},
+{"fact":"Vencedor envia proposta final realinhada em 24 horas","pages":[["D01",14],["D01",15]],"quote":"A proposta final do licitante declarado vencedor deverá ser encaminhada no prazo de 24"}
+]}
+]}

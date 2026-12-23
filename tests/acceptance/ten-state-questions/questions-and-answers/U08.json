@@ -1,0 +1,139 @@
+{
+ "tender": "U08",
+ "questions": [
+  {
+   "id": "U08-cro1",
+   "type": "cross",
+   "question": "Se eu ganhar a obra das praças em Santa Cruz do Piauí, qual é o prazo que terei para executar os serviços?",
+   "answer": "Os documentos se contradizem: o projeto básico de cada praça prevê 90 dias para executar a obra, enquanto a minuta do contrato (cláusula de vigência) diz que o prazo de execução é de 12 meses, contados da assinatura e da ordem de serviço. Não há regra expressa sobre qual prevalece, então convém pedir esclarecimento e, por cautela, planejar para 90 dias.",
+   "groups": [
+    {
+     "fact": "O projeto básico dos dois lotes prevê 90 dias para a execução da obra",
+     "pages": [
+      [
+       "D04",
+       4
+      ],
+      [
+       "D09",
+       4
+      ]
+     ],
+     "quote": "estando previsto o prazo de 90 (noventa) dias, para execução da obra"
+    },
+    {
+     "fact": "A minuta do contrato fixa prazo de execução de 12 meses",
+     "pages": [
+      [
+       "D06",
+       22
+      ]
+     ],
+     "quote": "O prazo para execução dos serviços do objeto no presente Contrato será de 12 meses"
+    }
+   ]
+  },
+  {
+   "id": "U08-cro2",
+   "type": "cross",
+   "question": "Na licitação das praças de Santa Cruz do Piauí, até quanto de desconto posso dar em um lote sem ser desclassificado: o limite de 75% do orçamento é o mínimo ou o máximo da proposta?",
+   "answer": "O edital se contradiz: um item não admite proposta inferior a 75% do valor previsto (art. 59, § 4º, da Lei 14.133), ou seja, desconto de até 25% (piso de R$ 1.050.000,00 no Lote I e R$ 442.500,00 no Lote II), mas outro diz que serão desclassificadas propostas por lote SUPERIORES a 75% do orçamento. Não há regra expressa de prevalência; a leitura coerente com a lei e com a desclassificação só de preço acima do máximo é que 75% é o piso, mas vale pedir esclarecimento.",
+   "groups": [
+    {
+     "fact": "Não se admite proposta inferior a 75% do valor previsto",
+     "pages": [
+      [
+       "D06",
+       9
+      ]
+     ],
+     "quote": "Não se admitirá proposta que apresente valores inferiores a 75% (setenta e cinco por cento) do valor previsto"
+    },
+    {
+     "fact": "Outro item desclassifica proposta por lote superior a 75% do orçamento",
+     "pages": [
+      [
+       "D06",
+       16
+      ]
+     ],
+     "quote": "Serão desclassificadas as propostas com valor POR LOTE superior ao limite estabelecido para contratação"
+    },
+    {
+     "fact": "Valores estimados dos lotes: R$ 1.400.000,00 e R$ 590.000,00",
+     "pages": [
+      [
+       "D06",
+       1
+      ],
+      [
+       "D04",
+       2
+      ],
+      [
+       "D09",
+       2
+      ]
+     ],
+     "quote": "NO VALOR DE R$ 590.000,00"
+    }
+   ]
+  },
+  {
+   "id": "U08-hie1",
+   "type": "hierarchy",
+   "question": "Quero disputar só a reforma da Praça da Igreja em Santa Cruz do Piauí; de quanto precisa ser a minha garantia de proposta?",
+   "answer": "R$ 5.900,00, que é a garantia apenas do Lote II (1% de R$ 590.000,00). Os R$ 19.900,00 (1% do valor global de R$ 1.990.000,00) valem para quem participa dos dois lotes.",
+   "groups": [
+    {
+     "fact": "Quem participa de um só lote apresenta só a garantia dele: Lote II, R$ 5.900,00",
+     "pages": [
+      [
+       "D06",
+       13
+      ]
+     ],
+     "quote": "Caso o licitante participe apenas de um lote, apresente a garantia apenas deste lote"
+    },
+    {
+     "fact": "A Praça da Igreja é o Lote II, de R$ 590.000,00",
+     "pages": [
+      [
+       "D06",
+       1
+      ]
+     ],
+     "quote": "Lote II: REFORMA DA PRAÇA DA IGREJA"
+    }
+   ]
+  },
+  {
+   "id": "U08-hie2",
+   "type": "hierarchy",
+   "question": "Sou obrigado a visitar as praças de Santa Cruz do Piauí antes da licitação para poder ser habilitado?",
+   "answer": "Não é indispensável: embora a qualificação técnica peça declaração de que a empresa visitou o local, o capítulo de visita técnica permite substituir o atestado de vistoria por declaração própria de que conhece as condições locais (ou a natureza do trabalho), assumindo total responsabilidade e sem questionamentos futuros.",
+   "groups": [
+    {
+     "fact": "A habilitação técnica pede declaração de que visitou o local",
+     "pages": [
+      [
+       "D06",
+       11
+      ]
+     ],
+     "quote": "Declaração de que visitou o local onde serão executadas as obras"
+    },
+    {
+     "fact": "A vistoria pode ser substituída por declaração de conhecimento das condições",
+     "pages": [
+      [
+       "D06",
+       13
+      ]
+     ],
+     "quote": "poderá ser substituído por declaração emitida pelo licitante"
+    }
+   ]
+  }
+ ]
+}

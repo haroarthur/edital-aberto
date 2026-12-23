@@ -1,0 +1,211 @@
+{
+ "tender": "U07",
+ "questions": [
+  {
+   "id": "U07-cro1",
+   "type": "cross",
+   "question": "Para me credenciar nos serviços de catarata no Cabo de Santo Agostinho, faço as cirurgias na minha própria clínica ou na estrutura da prefeitura, e quem fornece os equipamentos?",
+   "answer": "O Termo de Referência e o edital dizem que os serviços são executados nas instalações do Município (Rede Municipal, conforme definição da Secretaria de Saúde), mas os equipamentos e materiais ficam por conta do credenciado, sem ônus para o Município. Há tensão no processo: o TR também exige declaração de que a empresa dispõe de estrutura física e de centro cirúrgico licenciado (este quando os procedimentos forem em estrutura própria ou parceria formal), e o estudo preliminar fala ora em estrutura dos prestadores, ora em unidades da rede própria.",
+   "groups": [
+    {
+     "fact": "Execução nas instalações/rede do Município",
+     "pages": [
+      [
+       "D05",
+       16
+      ],
+      [
+       "D06",
+       5
+      ],
+      [
+       "D04",
+       16
+      ]
+     ],
+     "quote": "nas instalações próprias da CREDENCIANTE"
+    },
+    {
+     "fact": "Equipamentos por conta do credenciado, sem ônus para o Município",
+     "pages": [
+      [
+       "D05",
+       8
+      ]
+     ],
+     "quote": "Os equipamentos, que se façam necessários ao perfeito e bom desempenho dos serviços"
+    },
+    {
+     "fact": "Declaração de estrutura e centro cirúrgico; estudo preliminar atribui estrutura aos contratados",
+     "pages": [
+      [
+       "D05",
+       14
+      ],
+      [
+       "D04",
+       7
+      ],
+      [
+       "D04",
+       17
+      ]
+     ],
+     "quote": "Declaração de disponibilidade de centro cirúrgico devidamente licenciado"
+    }
+   ]
+  },
+  {
+   "id": "U07-cro2",
+   "type": "cross",
+   "question": "Se eu for credenciado para os serviços oftalmológicos do Cabo de Santo Agostinho, o vínculo dura só 12 meses ou pode ser prorrogado, e a partir de que data começa a contar?",
+   "answer": "Há divergência: o Termo de Referência fixa 12 meses contados da assinatura do contrato (o estudo preliminar fala em 12 meses prorrogáveis), enquanto o edital diz que o Termo de Credenciamento começa na publicação do extrato no Diário Oficial dos Municípios (DOM-PE) e pode ser prorrogado sucessiva e automaticamente a cada exercício, até 10 anos, a critério da Administração. Os documentos não dizem qual regra prevalece.",
+   "groups": [
+    {
+     "fact": "TR e estudo preliminar: 12 meses (TR: da assinatura do contrato)",
+     "pages": [
+      [
+       "D05",
+       7
+      ],
+      [
+       "D04",
+       5
+      ]
+     ],
+     "quote": "O prazo de vigência da contratação é de 12 (doze) meses contados da assinatura do contrato"
+    },
+    {
+     "fact": "Edital: começa na publicação do extrato e é prorrogável até 10 anos",
+     "pages": [
+      [
+       "D06",
+       2
+      ]
+     ],
+     "quote": "iniciará a contar da data da"
+    }
+   ]
+  },
+  {
+   "id": "U07-hie1",
+   "type": "hierarchy",
+   "question": "No credenciamento de catarata do Cabo de Santo Agostinho, as consultas de retorno depois da cirurgia são pagas, já que a tabela tem um item de consulta de retorno?",
+   "answer": "Não: as consultas da fase pós-operatória não são remuneradas e ficam por conta da contratada, apesar de a tabela ter o item genérico de consulta em oftalmologia (retorno) a R$ 10,00. Além disso, o operado tem direito a pós-operatório por 6 meses para intercorrências ligadas à cirurgia, inclusive cirurgias secundárias (retina, glaucoma).",
+   "groups": [
+    {
+     "fact": "Tabela tem consulta de retorno (R$ 10,00)",
+     "pages": [
+      [
+       "D05",
+       1
+      ],
+      [
+       "D04",
+       9
+      ],
+      [
+       "D04",
+       11
+      ],
+      [
+       "D08",
+       2
+      ]
+     ],
+     "quote": "(RETORNO)"
+    },
+    {
+     "fact": "Consultas pós-operatórias não são remuneradas",
+     "pages": [
+      [
+       "D05",
+       15
+      ],
+      [
+       "D06",
+       4
+      ]
+     ],
+     "quote": "As consultas realizadas na fase pós-operatória não serão remuneradas"
+    },
+    {
+     "fact": "Pós-operatório por 6 meses, inclusive cirurgias secundárias",
+     "pages": [
+      [
+       "D05",
+       16
+      ],
+      [
+       "D06",
+       5
+      ]
+     ],
+     "quote": "pelo prazo de 06 (seis) meses"
+    }
+   ]
+  },
+  {
+   "id": "U07-hie2",
+   "type": "hierarchy",
+   "question": "Ao me credenciar no Cabo de Santo Agostinho, posso contar com as 4.800 cirurgias de catarata (facoemulsificação) previstas para planejar equipe e investimento?",
+   "answer": "Não: as 4.800 são só a estimativa total, sem demanda mínima, exclusividade ou garantia de quantitativo para nenhum credenciado, e o Município não é obrigado a contratar o total. A regulação distribui os encaminhamentos entre os credenciados e a quantidade pode ser reduzida ou alterada a qualquer momento, por exemplo com novos credenciados ou ampliação da rede própria.",
+   "groups": [
+    {
+     "fact": "Estimativa de 4.800 facoemulsificações",
+     "pages": [
+      [
+       "D05",
+       3
+      ],
+      [
+       "D04",
+       10
+      ],
+      [
+       "D04",
+       12
+      ],
+      [
+       "D08",
+       3
+      ]
+     ],
+     "quote": "FACOEMULSIFICACAO C/"
+    },
+    {
+     "fact": "Sem demanda mínima nem garantia; quantidades são estimativas",
+     "pages": [
+      [
+       "D05",
+       10
+      ],
+      [
+       "D05",
+       14
+      ],
+      [
+       "D06",
+       4
+      ]
+     ],
+     "quote": "não gerará qualquer expectativa de demanda mínima, exclusividade"
+    },
+    {
+     "fact": "Quantidade por credenciado pode ser reduzida a qualquer momento",
+     "pages": [
+      [
+       "D05",
+       10
+      ],
+      [
+       "D05",
+       7
+      ]
+     ],
+     "quote": "pode ser reduzido ou alterado a qualquer"
+    }
+   ]
+  }
+ ]
+}

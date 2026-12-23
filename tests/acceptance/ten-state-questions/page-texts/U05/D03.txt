@@ -1,0 +1,1590 @@
+=== D03 PAGE 1 ===
+ 
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+GABINETE DO PREFEITO 
+Av. Comendador José Pedro Dias, 979 - Tabaporã/MT - CEP: 78563-000 
+www.tabapora.mt.gov.br  | gabinete@tabapora.mt.gov.br | Telefone: (66) 3557-1414|1415 
+ 
+  
+EDITAL DO PREGÃO ELETRÔNICO Nº 045/2026 
+PROCESSO ADMINISTRATIVO Nº 019/2026 
+ 
+Resumo do Certame Licitatório 
+Órgão Gerenciador: 
+Prefeitura Municipal de Tabaporã - MT 
+CNPJ: 
+37.464.997/0001-40 
+Modalidade: 
+Pregão 
+Forma: 
+Eletrônica 
+Modo de Disputa: 
+Aberto 
+Critério de 
+Julgamento: 
+Menor Preço 
+Data: 
+30/06 
+Horário: 
+09:00 
+Plataforma: 
+https://bllcompras.com 
+Exige Amostra? 
+Não 
+Participação: 
+Ampla 
+Reserva de Cota 
+ME/EPP? 
+Sim 
+Decreto Federal nº 
+7.174/2010? 
+Não 
+Registro de Preços: 
+Sim 
+Órgão 
+participante: 
+Não 
+Amostra: 
+Não 
+Instrumento 
+Contratual: 
+Nota de Empenho 
+OBJETO: 
+REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL AQUISIÇÃO DE 
+GÊNEROS ALIMENTÍCIOS PARA ATENDER AS 
+NECESSIDADES DA 
+MERENDA ESCOLAR DAS ESCOLAS E CRECHES MUNICIPAIS. 
+Valor Estimado: 
+O custo estimado total da contratação encontra-se balizado nos autos do processo 
+administrativo, conforme art. 24 da Lei Federal nº 14.133/21. 
+Pregoeira:  
+Edilaine Aparecida Puton da Fonseca 
+Ato de Designação: 
+Portaria nº 106, de 12 março de 2026 
+Lei de Regência: 
+Lei Federal nº 14.133, de 2021 
+Lei Complementar: 
+Lei Complementar Federal nº 123, de 2006 
+ 
+O Município de Tabaporã - MT, por intermédio da Prefeitura Municipal de Tabaporã - 
+MT, torna público que realizará licitação na modalidade pregão, na forma eletrônica, em modo 
+de disputa aberto, para REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL 
+AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS PARA ATENDER AS NECESSIDADES DA 
+MERENDA ESCOLAR DAS ESCOLAS E CRECHES MUNICIPAIS, conforme 
+especificações, condições, quantidades e prazos constantes do Termo de Referência - Anexo I 
+deste Edital. 
+A licitação será regida pela Lei Federal nº 14.133, 01 de abril de 2021 e, 
+complementarmente, pela Lei Complementar Federal nº 123, de 14 de dezembro de 2006, pelo 
+Decreto Federal nº 8.538, de 06 de outubro de 2015. 
+1. 
+SUMÁRIO 
+ 
+1. 
+PUBLICIDADE ................................................................................................................. 3 
+2. 
+PLATAFORMA ELETRÔNICA ....................................................................................... 3 
+3. 
+DATA E HORÁRIO .......................................................................................................... 3 
+
+=== D03 PAGE 2 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 2 de 29 
+ 
+4. 
+AGENTE DE CONTRAÇÃO ............................................................................................ 4 
+5. 
+OBJETO ............................................................................................................................. 4 
+6. 
+CONDIÇÕES PARA PARTICIPAÇÃO ........................................................................... 4 
+7. 
+CONSÓRCIO ..................................................................................................................... 6 
+8. 
+IMPUGNAÇÃO E ESCLARECIMENTOS ...................................................................... 6 
+9. 
+CREDENCIAMENTO ....................................................................................................... 7 
+10. 
+CADASTRAMENTO DA PROPOSTA ........................................................................ 8 
+11. 
+CADASTRAMENTO DOS DOCUMENTOS DE HABILITAÇÃO .......................... 10 
+12. 
+ABERTURA DA SESSÃO .......................................................................................... 10 
+13. 
+FORMULAÇÃO DE LANCES ................................................................................... 10 
+14. 
+DESCONEXÃO DA PREGOEIRA ............................................................................. 11 
+15. 
+BENEFÍCIOS ÀS MICROEMPRESAS E EMPRESAS DE PEQUENO PORTE ..... 11 
+16. 
+EMPATE FICTO .......................................................................................................... 13 
+17. 
+EMPATE REAL ........................................................................................................... 13 
+18. 
+CONFORMIDADE DA PROPOSTA CLASSIFICADA EM PRIMEIRO LUGAR .. 14 
+19. 
+NEGOCIAÇÃO ............................................................................................................ 14 
+20. 
+DESCLASSIFICAÇÃO DE PROPOSTA ................................................................... 14 
+21. 
+APRESENTAÇÃO DE AMOSTRAS E/OU LAUDO TÉCNICO .............................. 15 
+22. 
+PROPOSTA CLASSIFICADA EM PRIMEIRO LUGAR .......................................... 15 
+23. 
+ACEITABILIDADE DA PROPOSTA ........................................................................ 16 
+24. 
+HABILITAÇÃO DA LICITANTE CLASSIFICADA EM PRIMEIRO LUGAR ....... 17 
+25. 
+HABILITAÇÃO JURÍDICA ........................................................................................ 19 
+26. 
+HABILITAÇÃO TÉCNICA ........................................................................................ 20 
+27. 
+HABILITAÇÃO FISCAL, SOCIAL E TRABALHISTA ........................................... 20 
+28. 
+OUTROS DOCUMENTOS ......................................................................................... 20 
+29. 
+ENCAMINHAMENTO DA PROPOSTA VENCEDORA .......................................... 21 
+30. 
+RECURSO(S) ADMINISTRATIVO(S) ...................................................................... 21 
+31. 
+REABERTURA DA SESSÃO PÚBLICA ................................................................... 23 
+32. 
+ENCERRAMENTO DA LICITAÇÃO ........................................................................ 23 
+33. 
+REGISTRO DE PREÇOS ............................................................................................ 24 
+34. 
+FORMAÇÃO DO CADASTRO DE RESERVA ......................................................... 25 
+35. 
+CONTRATAÇÃO ........................................................................................................ 26 
+36. 
+OBRIGAÇÕES DA CONTRATANTE ....................................................................... 27 
+37. 
+OBRIGAÇÕES DA CONTRATADA ......................................................................... 27 
+
+=== D03 PAGE 3 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 3 de 29 
+ 
+38. 
+ENTREGA E CRITÉRIOS DE ACEITAÇÃO E RECUSA ........................................ 27 
+39. 
+LIQUIDAÇÃO E PAGAMENTO ............................................................................... 28 
+40. 
+REAJUSTE E REVISÃO (REEQUILÍBRIO ECONÔMICO-FINANCEIRO) .......... 28 
+41. 
+SANÇÕES ADMINISTRATIVAS .............................................................................. 28 
+42. 
+PROTEÇÃO DOS DADOS ......................................................................................... 28 
+43. 
+CRÉDITOS ORÇAMENTÁRIOS  .............................................................................. 28 
+44. 
+DISPOSIÇÕES FINAIS ............................................................................................... 28 
+45. 
+FORO ........................................................................................................................... 29 
+ 
+1. 
+PUBLICIDADE 
+1.1. O presente Edital será publicado, em forma de AVISO, no átrio da Prefeitura 
+Municipal, no Jornal Oficial Eletrônico dos Municípios de Mato Grosso (AMM), Diário Oficial 
+do Estado de Mato Grosso (IOMAT) e no Diário Oficial da União (DOU) (art. 54, § 1º, da Lei 
+Federal nº 14.133, de 2021). 
+1.2. A íntegra do presente Edital e seus Anexos, bem como todos os documentos, os 
+esclarecimentos, impugnações, atos decisórios do procedimento licitatório durante a FASE 
+EXTERNA serão divulgados no Plataforma BLL Compras, disponível no endereço eletrônico: 
+https://bllcompras.com, e no sítio internet da Prefeitura Municipal de Tabaporã - MT, 
+disponível no endereço eletrônico: https://www.tabapora.mt.gov.br/. 
+2. 
+PLATAFORMA ELETRÔNICA 
+2.1. O PREGÃO, em sua forma eletrônica, será realizado em sessão pública, via 
+INTERNET (rede mundial de computadores), mediante condições de segurança, criptografia e 
+autenticação em todas as suas fases no Plataforma BLL Compras, disponível no endereço 
+eletrônico: https://bllcompras.com.  
+3. 
+DATA E HORÁRIO 
+3.1. A(s) proposta(s) de preços e os documentos de habilitação deverão ser cadastrados 
+na Plataforma BLL Compras (https://bllcompras.com), conforme segue: 
+ 
+Recebimento das propostas: 
+A partir do dia 15/06/2026, às 08h30. (horário de 
+Brasília). 
+Encerramento do recebimento das 
+propostas: 
+Dia 30/06/2026, às 08h00min. (horário de 
+Brasília. 
+Início da sessão de disputa de 
+preços: 
+Dia 30/06/2026, às 09h00. (horário de Brasília). 
+ 
+3.2. Não havendo expediente ou ocorrendo qualquer fato superveniente que impeça a 
+realização do certame na data marcada, a sessão será automaticamente transferida para o 
+primeiro dia útil subsequente, no mesmo horário e endereço eletrônico anteriormente 
+estabelecidos, desde que não haja comunicação da Pregoeira em contrário. 
+ 
+
+=== D03 PAGE 4 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 4 de 29 
+ 
+ 
+4. 
+AGENTE DE CONTRAÇÃO 
+4.1. Os trabalhos do certame licitatório serão conduzidos pela Pregoeira Edilaine 
+Aparecida Puton da Fonseca, podendo a mesma convocar membros da equipe de apoio, de 
+acordo com a Portaria nº 106, de 12 de março de 2026 
+5. 
+OBJETO  
+5.1. A presente licitação, menor preço POR ITEM, tem por objeto o REGISTRO DE 
+PREÇOS 
+PARA 
+FUTURA 
+E 
+EVENTUAL 
+AQUISIÇÃO 
+DE 
+GÊNEROS 
+ALIMENTÍCIOS PARA ATENDER AS NECESSIDADES DA MERENDA ESCOLAR 
+DAS ESCOLAS E CRECHES MUNICIPAIS, conforme especificações, condições, 
+quantidades e prazos constantes do Termo de Referência - Anexo I deste Edital.  
+5.2. Fazem parte do presente Edital os anexos abaixo relacionados:   
+a) Anexo I - Termo de Referência; 
+b) Anexo II – Minuta da Declaração Conjunta; 
+c) Anexo III – Minuta da Proposta de Preços; 
+d) Anexo IV – Minuta da declaração complementar para ME/EPP/MEI; 
+e) Anexo V - Minuta da Ata de Registro de Preços; 
+f) Anexo VI - Minuta do Instrumento Contratual - Nota de Empenho. 
+6. 
+CONDIÇÕES PARA PARTICIPAÇÃO  
+6.1. Para participar deste pregão, em sua forma eletrônica, a licitante deverá preencher 
+os seguintes requisitos:  
+a) Pessoa jurídica cujo ramo de atividade seja compatível com o objeto desta licitação; 
+b) Ser credenciada junto ao Plataforma BLL Compras, disponível no endereço 
+eletrônico: https://bllcompras.com, que atuará como órgão provedor do sistema 
+eletrônico; 
+c) Enviar em campo próprio do sistema eletrônico as seguintes declarações virtuais de 
+que:  
+i. cumpre plenamente os requisitos de habilitação e que sua proposta está em 
+conformidade com as exigências do instrumento convocatório; (art.63, I da Lei 
+Federal nº 14.133, de 2021);  
+ii. atende aos requisitos do art. 4º, §§ 2º e 3º, da Lei Federal nº 14.133, de 2021 
+para fazer jus aos benefícios previstos nos arts. 42 a 49 da Lei Complementar 
+Federal nº 123, de 2006; (art. 4º, §§ 2º e 3º da Lei Federal nº 14.133, de 2021); 
+iii. cumpre as exigências de reserva de cargos para pessoa com deficiência e para 
+reabilitado da Previdência Social, previstas no art. 93 da Lei Federal nº 8.213, 
+de 1991 e em outras normas específicas; (art. 63, IV, da Lei Federal nº 14.133, 
+de 2021); 
+iv. inexiste fato impeditivo para licitar ou contratar com a Prefeitura Municipal de 
+Tabaporã - MT. 
+
+=== D03 PAGE 5 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 5 de 29 
+ 
+6.2. A declaração falsa sujeitará a licitante ao enquadramento na infração prevista no 
+art. 155, VIII, da Lei Federal nº 14.133, de 2021. 
+6.3. Todos os custos decorrentes da elaboração e apresentação das propostas serão de 
+responsabilidade exclusiva do licitante, não se responsabilizando a Prefeitura Municipal de 
+Tabaporã - MT por quaisquer custos, transações efetuadas pela licitante ou eventual desconexão 
+do sistema.  
+6.4. Não poderão participar deste pregão:  
+a) aquele que não atenda às condições deste Edital e seu(s) anexo(s); 
+b) pessoas físicas; 
+c) pessoas jurídicas que não possuam Inscrição Estadual ou que não possuam 
+autorização legal para a venda do(s) produto(s) objeto do presente Pregão; 
+d) empresa que possua entre seus sócios agente público vinculado à Prefeitura 
+Municipal de Tabaporã - MT; 
+e) quem não cumprir os requisitos formais do item 7.1; 
+f) agentes públicos ou terceiros que se enquadrem em situações que possam configurar 
+conflito de interesses no exercício ou após o exercício do cargo ou emprego, nos 
+termos da legislação que disciplina a matéria; (art. 9º, § 1º, da Lei Federal nº 14.133, 
+de 2021); 
+g) terceiro que auxilie a condução da contratação na qualidade de integrante de equipe 
+de apoio, profissional especializado ou funcionário ou representante de empresa que 
+preste assessoria técnica; (art. 9º, § 2º, da Lei Federal nº 14.133, de 2021); 
+h) pessoa jurídica que se encontre, ao tempo da licitação, impossibilitada de participar 
+da licitação em decorrência de sanção que lhe foi imposta, assim como aqueles que 
+atuem em substituição a outra pessoa, física ou jurídica, com o intuito de burlar a 
+efetividade da sanção a ela aplicada, inclusive a sua controladora, controlada ou 
+coligada, desde que devidamente comprovado o ilícito ou a utilização fraudulenta 
+da personalidade jurídica da licitante; (art. 14, III e § 1º da Lei Federal nº 14.133, de 
+2021); 
+i) aquele que mantenha vínculo de natureza técnica, comercial, econômica, financeira, 
+trabalhista ou civil com dirigente da Prefeitura Municipal de Tabaporã - MT ou com 
+agente público que desempenhe função na licitação ou atue na fiscalização ou na 
+gestão do contrato, ou que deles seja cônjuge, companheiro ou parente em linha reta, 
+colateral ou por afinidade, até o terceiro grau; (art. 14, IV, da Lei Federal nº 14.133, 
+de 2021); 
+j) empresas controladoras, controladas ou coligadas, nos termos da Lei Federal nº 
+6.404, de 1976, concorrendo entre si; (art. 14, V, da Lei Federal nº 14.133, de 2021); 
+k) pessoa jurídica que, nos 5 (cinco) anos anteriores à divulgação do edital, tenha sido 
+condenada judicialmente, com trânsito em julgado, por exploração de trabalho 
+infantil, por submissão de trabalhadores a condições análogas às de escravo ou por 
+contratação de adolescentes nos casos vedados pela legislação trabalhista; (art. 14, 
+VI, da Lei Federal nº 14.133, de 2021);  
+l) Organizações da Sociedade Civil de Interesse Público - OSCIP, atuando nessa 
+condição (Acórdão nº 746/2014-TCU-Plenário); 
+m) aqueles que se enquadrem nas demais vedações do art. 14 da Lei Federal nº 14.133, 
+de 2021.  
+
+=== D03 PAGE 6 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 6 de 29 
+ 
+6.5. A verificação dos impedimentos e condições de participação ocorrerá somente após 
+a fase competitiva do certame, momento no qual o Plataforma BLL Compras 
+(https://bllcompras.com) permite a identificação dos participantes do certame licitatório. 
+6.6. Encerrada a fase de lances, a Pregoeira fará consulta aos cadastros oficiais: Cadastro 
+Nacional de Condenados por Ato de Improbidade Administrativa e por Ato que Implique em 
+Inelegibilidade - CNCIAI, Cadastro Nacional de Empresas Inidôneas e Suspensas (CEIS), 
+Cadastro Nacional de Empresas Punidas - Cnep e Cadastro de Inidôneos do TCU ou qualquer 
+outro que venha ser implantado e ainda no cadastro unificado de licitantes (art. 87 da Lei Federal 
+nº 14.133, de 2021), bem como na “lista suja” de empregadores flagrados explorando 
+trabalhadores em condições análogas às de escravo emitida pelo Ministério do Trabalho e 
+Previdência1, a fim de verificar se a licitante se enquadra em qualquer vedação prevista neste 
+edital.  
+6.7. Havendo qualquer impedimento, a licitante será, automaticamente, excluída da 
+licitação, sem prejuízo das sanções previstas neste edital e em lei.  
+7. 
+CONSÓRCIO 
+7.1. Não será admitida a participação de consórcios, pois não se trata de objeto 
+complexo e de grandes dimensões, e dada as características do mercado, as empresas 
+interessadas podem, de forma isolada, atender as condições e os requisitos de habilitação 
+previstos neste Edital e posteriormente fornecer o objeto. A vedação à participação de consorcio 
+nesta situação, não acarretará prejuízo a competitividade do certame, e facilitará a análise dos 
+documentos de habilitação, que certamente são mais complexos em se tratando de empresas 
+reunidas em consórcio. Ademais, a formação de consórcio poderá acarretar risco de dominação 
+do mercado através de pactos o que prejudica a livre competição entre os interessados. A 
+vedação à participação de interessadas que se apresentem constituídas sob a forma de consórcio 
+se justifica na medida em que nas contratações de serviços/aquisições comuns, perfeitamente 
+pertinente e compatível para empresas atuantes do ramo licitado, é bastante comum a 
+participação de empresas de pequeno e médio porte, às quais, em sua maioria, apresentam o 
+mínimo exigido no tocante à qualificação técnica e econômico-financeira, condições suficientes 
+para a execução de contratos dessa natureza, o que não tornará restrito o universo de possíveis 
+licitantes individuais. A ausência de consórcio não trará prejuízos à competitividade do certame, 
+visto que, em regra, a formação de consórcios é admitida quando o objeto a ser licitado envolve 
+questões de alta complexidade ou de relevante vulto, em que empresas, isoladamente, não 
+teriam condições de suprir os requisitos de habilitação do Edital e nestes casos, a 
+Administração, com vistas a aumentar o número de participantes, admite a formação de 
+consórcio. 
+8. 
+IMPUGNAÇÃO E ESCLARECIMENTOS 
+8.1. Qualquer pessoa, física ou jurídica, é parte legítima para impugnar edital de 
+licitação por irregularidade na aplicação da lei ou para solicitar esclarecimento sobre os seus 
+termos, devendo protocolar o pedido até 3 (três) dias úteis antes da data de abertura do certame 
+(art. 164, caput, da Lei Federal nº 14.133, de 2021). 
+8.2. As impugnações e os esclarecimentos deverão ser encaminhados exclusivamente 
+em campo próprio da plataforma da Bolsa de Licitações e Leilões – BLL, na forma do 
+edital. 
+ 
+1 
+Disponível 
+no 
+endereço 
+eletrônico: 
+https://www.gov.br/trabalho-e-previdencia/pt-br/composicao/orgaos-
+especificos/secretaria-de-trabalho/inspecao/areas-de-atuacao/cadastro_de_empregadores.pdf  
+
+=== D03 PAGE 7 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 7 de 29 
+ 
+8.3. As impugnações e pedidos de esclarecimentos não suspendem e nem interrompem 
+os prazos previstos no certame licitatório. 
+8.4. A concessão de efeito suspensivo à impugnação é medida excepcional e deverá ser 
+motivada pela Pregoeira, nos autos do processo de licitação. 
+8.5. A resposta à impugnação ou ao pedido de esclarecimento será divulgado em sítio 
+eletrônico oficial no prazo de até 3 (três) dias úteis, limitado ao último dia útil anterior à data 
+da abertura do certame, e será divulgado na plataforma da Bolsa de Licitações e Leilões – 
+BLL e vincularão os participantes e a administração. (art. 164, parágrafo único, da Lei Federal 
+nº 14.133, de 2021). 
+8.6. Acolhida a IMPUGNAÇÃO contra este Edital e seus Anexos, serão procedidas as 
+alterações e adequações necessárias, bem como designada nova data para a realização do 
+certame, exceto quando, inquestionavelmente, a alteração não afetar a formulação das propostas 
+(art. 55, § 1º, da Lei Federal nº 14.133, de 2021). 
+8.7. Decairá do direito de impugnar os termos deste Edital (e seus Anexos), apontando 
+eventuais falhas ou irregularidades que o viciarem, o cidadão que não o fizer nos prazos e 
+condições fixados neste item, hipótese em que tal petição não terá efeito de impugnação e não 
+obstaculizará a regular realização da sessão. 
+8.8. Mesmo que a impugnação não seja conhecida, a administração pode anular seus 
+próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam 
+direitos; ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os direitos 
+adquiridos e assegurando a prévia manifestação dos interessados (Súmula nº 473 do STF e art. 
+71, § 3º, da Lei Federal nº 14.133, de 2021). 
+9. 
+CREDENCIAMENTO  
+9.1. As empresas licitantes interessadas deverão proceder ao credenciamento antes da 
+data marcada para início da Sessão Pública via internet. 
+9.2. É de responsabilidade do cadastrado conferir a exatidão dos seus dados cadastrais 
+nos Sistemas relacionados no item anterior e mantê-los atualizados junto aos órgãos 
+responsáveis pela informação, devendo proceder, imediatamente, à correção ou à alteração dos 
+registros tão logo identifique incorreção ou aqueles se tornem desatualizados. 
+9.3. A participação do licitante no pregão se dará exclusivamente através de Home 
+Broker2, o qual deverá manifestar em campo próprio da plataforma Eletrônica, pleno 
+conhecimento, aceitação e atendimento às exigências de habilitação previstas no Edital.  
+9.4. O credenciamento dar-se-á pela atribuição de chave de identificação e de senha, 
+pessoal e intransferível, para acesso ao Plataforma BLL Compras, disponível no endereço 
+eletrônico: https://bllcompras.com, e o uso da senha de acesso ao sistema eletrônico é de inteira 
+e exclusiva responsabilidade da licitante, incluindo qualquer transação efetuada diretamente ou 
+por seu representante, não cabendo ao provedor do sistema ou ao promotor da licitação, 
+responsabilidade por eventuais danos decorrentes do uso indevido da senha, ainda que por 
+terceiros.  
+9.5. O acesso do licitante ao pregão, em sua forma eletrônica, para efeito de 
+encaminhamento de proposta de preço e lances sucessivos de preços, somente se dará mediante 
+prévio cadastramento e adesão ao Plataforma BLL Compras, disponível no endereço eletrônico: 
+https://bllcompras.com.  
+ 
+2 Home Broker é um sistema que permite a negociação por meio da Internet de uma forma simples e rápida 
+
+=== D03 PAGE 8 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 8 de 29 
+ 
+9.6. É de exclusiva responsabilidade do licitante o sigilo da senha, bem como seu uso 
+em 
+qualquer 
+transação 
+efetuada, 
+não 
+cabendo 
+ao 
+Plataforma 
+BLL 
+Compras 
+(https://bllcompras.com) e à Prefeitura Municipal de Tabaporã - MT a responsabilidade por 
+eventuais danos decorrentes de uso indevido da senha, ainda que por terceiros. 
+9.7. O cadastramento do licitante junto a plataforma de Pregão Eletrônico implica a 
+responsabilidade legal pelos atos praticados e a presunção de capacidade técnica para realização 
+das transações inerentes ao certame.  
+9.8. As microempresas ou as empresas de pequeno porte no momento de seu cadastro 
+deverão manifestar em campo próprio do Sistema Eletrônico o estabelecido na Lei 
+Complementar Federal nº 123, de 2006. 
+9.9. A não declaração, no momento do credenciamento, da licitante em referência Lei 
+Complementar Federal nº 123, de 2006, caso se enquadre, implicará no IMPEDIMENTO DA 
+LICITANTE EM BENEFICIAR-SE DA CONDIÇÃO DE MICROEMPRESA (ME) OU 
+EMPRESA DE PEQUENO PORTE (EPP). 
+9.10. A declaração falsa dos requisitos do credenciamento sujeitará às sanções previstas 
+neste Edital e nas demais cominações legais do certame, em especial quanto à tipificação 
+prevista no art. 155, VIII, da Lei Federal nº 14.133, de 2021.  
+9.11. A perda da senha ou a quebra de sigilo deverá ser comunicada ao provedor do 
+sistema para imediato bloqueio de acesso. 
+10. 
+CADASTRAMENTO DA PROPOSTA  
+10.1. O cadastramento de proposta(s) somente será possível após o cadastramento no 
+Plataforma BLL Compras, disponível no endereço eletrônico: https://bllcompras.com, na forma 
+estabelecida no item “09 - CREDENCIAMENTO” deste Edital. 
+10.2. A proposta de preços com o preço unitário para o(s) item(ns) de 
+interesse, deverá ser enviada em formulário específico, mediante o uso da chave de acesso e 
+senha privativa da licitante, exclusivamente, por meio do sistema eletrônico, no prazo indicado 
+no item “3 - DATA E HORÁRIO”. 
+10.3. O registro de proposta eletrônica vinculada ao presente certame implica, 
+independente de expressa declaração, na(o): 
+a) aceitação de todas as condições estabelecidas neste Edital e seus Anexos; 
+b) garantia do cumprimento da proposta por prazo mínimo de 60 (sessenta) dias, 
+contados da data de abertura da sessão pública; 
+c) compromisso do licitante para com o rigoroso cumprimento das especificações 
+técnicas, prazos e condições fixadas no Termo de Referência (Anexo I); 
+d) impossibilidade de posterior desistência ou declínio de proposta a partir da data da 
+sessão eletrônica inicial, ou de requerer qualquer acréscimo de custos que deveria 
+ter sido incluído na sua proposta; 
+e) submissão às sanções administrativas previstas neste Edital e seus Anexos; 
+f) obrigação de participar ativamente do certame (ONLINE) até a sua conclusão, 
+encaminhando toda a documentação solicitada e/ou prestando as informações e 
+esclarecimentos solicitados pela Pregoeira. 
+
+=== D03 PAGE 9 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 9 de 29 
+ 
+10.4. As propostas registradas no “Sistema” NÃO DEVEM CONTER NENHUMA 
+IDENTIFICAÇÃO DA EMPRESA PROPONENTE, visando atender o princípio da 
+impessoalidade e preservar o sigilo das propostas, sob pena de desclassificação. 
+10.5. Quando do cadastramento da proposta, a licitante poderá parametrizar seu preço 
+final mínimo, obedecida a aplicação do intervalo mínimo de diferença de valores que incidirá 
+tanto em relação aos lances intermediários, quanto em relação ao lance que cobrir a melhor 
+oferta. 
+10.6. Os lances serão de envio automático pelo sistema, que respeitará o preço final 
+mínimo, bem como o intervalo de que trata o item anterior. 
+10.7. O preço final mínimo poderá ser alterado pela licitante durante a fase de lances, 
+porém, não poderá ser superior a lance já registrado por ela no sistema. 
+10.8. As licitantes se responsabilizarão pelas transações efetuadas em seu nome, 
+assumindo como firmes e verdadeiras suas propostas, assim como os lances inseridos, bem 
+como pelo acompanhamento de todas as operações efetuadas no sistema eletrônico durante a 
+sessão pública, arcando com quaisquer ônus decorrentes da perda de negócios diante da 
+inobservância de qualquer mensagem emitida pelo sistema ou de sua desconexão. 
+10.9. Caberá à licitante comunicar imediatamente ao provedor do sistema eletrônico 
+utilizado no certame, qualquer acontecimento que possa comprometer o sigilo ou a segurança, 
+para imediato bloqueio de acesso.  
+10.10. Até a data e hora marcada para o encerramento do recebimento das propostas, as 
+licitantes poderão retirar ou substituir suas propostas anteriormente apresentadas.  
+A proposta deverá obedecer rigorosamente aos termos deste Edital e seus anexos, não sendo 
+aceita oferta de produtos com características e quantidades diferentes das indicadas no Termo 
+de Referência - Anexo I deste Edital.  
+10.11. Todas as especificações do objeto contidas na proposta vinculam o fornecedor 
+registrado. 
+10.12. Independente de declaração expressa, a simples apresentação da proposta 
+implica submissão da licitante a todas as condições estipuladas neste Edital e seus anexos, bem 
+como, na legislação aplicável, inclusive a Lei Federal nº 8.078, de 1990. 
+10.13. Nenhuma indenização será devida aos licitantes pela elaboração ou apresentação 
+de propostas relativas a presente licitação. 
+10.14. Os valores unitários propostos deverão ser expressos em moeda corrente 
+nacional (R$), com no máximo 02 (DUAS) CASAS DECIMAIS APÓS A VÍRGULA, sendo 
+que serão aceitos apenas valores abaixo ou igual ao máximo estipulado PARA CADA 
+ITEM, e deverão estar inclusos todos os custos operacionais, encargos previdenciários, 
+trabalhistas, tributários, comerciais, frete e quaisquer outros que incidam, direta ou 
+indiretamente, no fornecimento dos produtos. 
+10.15. Os preços ofertados poderão ser reajustados, observado o disposto no item “41 - 
+REAJUSTE” deste Edital (art. 25, § 7º, da Lei Federal nº 14.133, de 2021). 
+10.16. Após a abertura da sessão pública eletrônica do presente certame não cabe, em 
+nenhuma hipótese, desistência de proposta. 
+10.17. Nenhuma proposta ou documentação de habilitação poderá ser encaminhada à 
+Pregoeira por e-mail ou outro meio de comunicação antes do encerramento da etapa 
+
+=== D03 PAGE 10 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 10 de 29 
+ 
+competitiva, sob pena de quebra do anonimato da competição e, consequentemente, 
+desclassificação da proposta. 
+11. 
+CADASTRAMENTO DOS DOCUMENTOS DE HABILITAÇÃO  
+11.1. O cadastramento dos documentos de habilitação somente será possível após o 
+cadastramento no Plataforma BLL Compras, disponível no endereço eletrônico: 
+https://bllcompras.com, na forma estabelecida no item “10 - CREDENCIAMENTO” deste 
+Edital. 
+11.2. Os Microempreendedores Individuais (MEI), as Microempresas (ME) e as 
+Empresas de Pequeno Porte (EPP) deverão encaminhar a documentação de habilitação, ainda 
+que haja alguma restrição de regularidade fiscal, social e trabalhista, nos termos do art. 43, § 
+1º, da Lei Complementar Federal nº 123, de 2006. 
+11.3. Será exigida a apresentação dos documentos de habilitação apenas pelo(s) 
+licitante(s) vencedor(es). 
+11.4. Os documentos de habilitação do(s) licitante(s) classificado(s) em primeiro lugar, 
+deverão ser anexados ao sistema eletrônico após a solicitação pela Pregoeira, no prazo máximo 
+de 2 (duas) horas, contado de sua solicitação, que será realizada via chat. O prazo poderá ser 
+dilatado a critério e conveniência da administração. 
+12. 
+ABERTURA DA SESSÃO  
+12.1. Na data e horário previstos no item “3 - DATA E HORÁRIO” deste Edital, a 
+pregoeira dará início à fase competitiva, quando então, ocorrerá o início da etapa de lances 
+exclusivamente no endereço eletrônico: https://bllcompras.com. 
+12.2. A verificação da conformidade da proposta será feita exclusivamente na fase de 
+julgamento das propostas e em relação à proposta mais bem classificada. 
+12.3. O sistema disponibilizará campo próprio para troca de mensagens entre a Pregoeira 
+e os Licitantes. 
+13. 
+FORMULAÇÃO DE LANCES  
+13.1. Aberta a etapa competitiva - sessão pública - as licitantes deverão encaminhar 
+lances exclusivamente por meio do sistema eletrônico, sendo a licitante imediatamente 
+informada, online, do seu recebimento e do valor consignado no registro. 
+13.2. A critério da Pregoeira, poderá ser aberto mais de um item simultaneamente.  
+13.3. Os lances serão ofertados pelo valor unitário de cada item de interesse.  
+13.4. As licitantes poderão oferecer lances sucessivos, observados o horário fixado para 
+a abertura da sessão pública e as regras estabelecidas neste Edital.  
+13.5. Caso o licitante não apresente lances, concorrerá com o valor de sua proposta. 
+13.6. Durante o transcurso da sessão pública, os licitantes serão informados, em tempo 
+real, do valor do menor lance registrado, vedada a identificação do licitante. 
+13.7. A licitante somente poderá oferecer lance inferior ao último por ela ofertado e 
+registrado pelo sistema eletrônico; porém, o lance poderá ser intermediário, ou seja, igual ou 
+superior à melhor oferta registrada (art. 56, § 3º, II, da Lei Federal nº 14.133, de 2021). 
+13.8. Não serão aceitos dois ou mais lances de mesmo valor, prevalecendo aquele que for 
+recebido e registrado em primeiro lugar. 
+
+=== D03 PAGE 11 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 11 de 29 
+ 
+13.9. Caso seja ofertado lance inconsistente ou inexequível, a licitante poderá, uma única 
+vez, excluir seu último lance ofertado, no intervalo de 15 (quinze) segundos após o registro no 
+sistema. 
+13.10. Como medida excepcional, a Pregoeira poderá excluir a proposta ou lance que 
+possa comprometer, restringir ou frustrar o caráter competitivo do processo licitatório, mediante 
+comunicação eletrônica automática via sistema, que implicará a retirada da licitante do certame, 
+sem prejuízo do direito de defesa. 
+13.11. Será adotado para o envio de lances neste pregão eletrônico o MODO DE 
+DISPUTA “ABERTO”, em que as licitantes apresentarão lances públicos e sucessivos, 
+crescentes ou decrescentes. 
+13.12. A etapa de envio de lances na sessão pública durará dez minutos e, após isso, 
+será prorrogada automaticamente pelo sistema quando houver lance ofertado nos últimos dois 
+minutos do período de duração da sessão pública.  
+13.12.1. A prorrogação automática da etapa de envio de lances será de dois minutos e 
+ocorrerá sucessivamente sempre que houver lances enviados nesse período de 
+prorrogação. 
+13.12.2. Na hipótese de não haver novos lances na forma estabelecida no item 13.12 e no 
+subitem 13.12.1, a sessão pública será encerrada automaticamente. 
+13.12.3. Encerrada a sessão pública sem prorrogação automática pelo sistema, nos termos 
+do disposto subitem 13.12.1, a pregoeira poderá, assessorada pela equipe de apoio, 
+admitir o reinício da etapa de envio de lances, em prol da consecução do melhor preço, 
+mediante justificativa. 
+13.13. Os lances apresentados e levados em consideração para efeito de julgamento 
+serão de exclusiva e total responsabilidade de cada licitante, não lhe cabendo o direito de 
+pleitear qualquer alteração posterior. 
+13.14. Durante a etapa de disputa de lances, a Pregoeira poderá EXCLUIR qualquer 
+lance cujo valor seja considerado supostamente irrisório ou inexequível, ou até que entenda ter 
+sido lançado erroneamente, cabendo ao sistema o encaminhamento de mensagem automática 
+ao licitante, o qual terá a faculdade de repetir tal lance, caso confirme a exatidão do lance 
+registrado. 
+13.15. Após o término dos prazos estabelecidos nos itens anteriores, o sistema ordenará 
+os lances segundo a ordem crescente de valores. 
+14. 
+DESCONEXÃO DA PREGOEIRA 
+14.1. No caso de desconexão da Pregoeira, no decorrer da etapa competitiva do pregão 
+eletrônico, o sistema poderá permanecer acessível às licitantes para a recepção dos lances, 
+retornando a Pregoeira, quando possível, sua atuação no certame, sem prejuízo dos atos 
+realizados. 
+14.2. Quando a desconexão da Pregoeira persistir por tempo superior a 10 (dez) minutos, 
+a sessão do pregão eletrônico será suspensa e reiniciada somente após a comunicação expressa 
+aos participantes, com no mínimo, 12 (doze) horas de antecedência, no Plataforma BLL 
+Compras, disponível no endereço eletrônico: https://bllcompras.com.  
+15. 
+BENEFÍCIOS ÀS MICROEMPRESAS E EMPRESAS DE PEQUENO PORTE 
+
+=== D03 PAGE 12 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 12 de 29 
+ 
+15.1. A obtenção de benefícios previstos dos artigos 42 a 49 da Lei Complementar 
+Federal nº 123, de 2006 fica limitada às microempresas (ME) e às empresas de pequeno porte 
+(EPP) . 
+15.2. Quanto aos itens deste certame, com exceção dos itens 12, 29, 32, 34, 55, 58, 74, 
+140 e 142 =, na fase de PROPOSTA será concedido TRATAMENTO DIFERENCIADO às 
+MEI’s, ME’s e EPP’s, nos termos da legislação vigente, caso a proposta mais bem classificada 
+tenha sido ofertada por empresa de médio ou grande porte e haja proposta apresentada por 
+MEI/ME/EPP de valor até 5% (cinco por cento) superior ao da melhor proposta, oportunidade 
+em que a Plataforma BLL Compras (https://bllcompras.com) procederá automaticamente da 
+seguinte forma: 
+a) A MEI/ME/EPP mais bem classificada poderá, no prazo de 5 (cinco) minutos, 
+apresentar proposta de preço inferior a do licitante mais bem classificado e, 
+atendidas as exigências deste Edital e seus Anexos, será reclassificada como melhor 
+proposta do certame; 
+b) não sendo registrado um novo lance pela MEI/ME/EPP convocada através do 
+sistema na forma do subitem anterior, e havendo outros licitantes que se enquadrem 
+na condição prevista no caput, estes serão convocados, na ordem classificatória, 
+para o exercício do mesmo direito, também no prazo de 5 (cinco) minutos; 
+c) havendo empate de valor entre duas empresas beneficiárias do direito de preferência 
+fixada na Lei Complementar Federal nº 123, de 2006, exercerá tal direito 
+prioritariamente aquela cuja proposta tenha sido recebida e registrada pelo sistema 
+primeiramente; 
+d) o sistema encaminhará mensagem automática, por meio do “chat”, convocando a 
+MEI/ME/EPP mais bem classificada a fazer sua última oferta no prazo de 5 (cinco) 
+minutos, sob pena de decadência do direito concedido; 
+e) na hipótese em que nenhuma dos licitantes exerça o direito de tratamento 
+diferenciado, será mantida a ordem classificatória do certame. 
+15.3. Na fase de HABILITAÇÃO, será concedido TRATAMENTO DIFERENCIADO 
+às MEI’s/ME's/EPP's que estejam com problemas de REGULARIDADE FISCAL E 
+TRABALHISTA, à luz do disposto nos arts. 42 e 43 da Lei Complementar Federal nº 123, de 
+2006, conforme as seguintes regras: 
+a) em se tratando de MEI/ME/EPP com alguma RESTRIÇÃO na comprovação da 
+HABILITAÇÃO FISCAL E TRABALHISTA, deverá(ão) ser apresentada(s) e 
+juntada(s) aos autos a(s) respectiva(s) certidão(ões) com validade vencida ou com 
+restrição, sendo aceita a situação parcial de irregularidade ali comprovada, julgando-
+se "habilitada" no certame empresa(s) nessa situação; 
+b) será assegurado o prazo de 5 (cinco) dias úteis, prorrogáveis por igual período, a 
+critério da Administração, para a regularização da documentação, pagamento ou 
+parcelamento do débito, e emissão de eventuais certidões; 
+c) a não regularização da documentação fiscal, social ou trabalhista, implicará na 
+decadência do direito à contratação, sem prejuízo das sanções previstas neste Edital 
+e seus Anexos; 
+
+=== D03 PAGE 13 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 13 de 29 
+ 
+d) no caso de decadência do direito por não regularização da situação, será facultada à 
+Prefeitura Municipal de Tabaporã - MT a convocação dos licitantes remanescentes, 
+na ordem de classificação. 
+16. 
+EMPATE FICTO 
+16.1. Se o melhor lance for ofertado por licitante que não se enquadre na condição de 
+MEI, ME ou EPP, o sistema facultará a estas o exercício do direito de preferência para fins de 
+desempate, conforme determina o art. 44, § 2º, da Lei Complementar Federal nº 123, de 2006, 
+momento no qual a MEI, ME ou EPP mais bem classificada será convocada para apresentar 
+nova proposta, no prazo máximo de 5 (cinco) minutos controlados pelo sistema, sob pena de 
+preclusão, consoante determina o art. 45, § 3º, da Lei Complementar Federal nº 123, de 2006.  
+16.2. O direito de preferência de que trata o item anterior será concedido da seguinte 
+forma: 
+a) ocorrendo o empate, a microempresa ou a empresa de pequeno porte melhor 
+classificada poderá apresentar proposta de preço inferior àquela considerada 
+vencedora do certame, situação em que será adjudicado o objeto em seu favor; e 
+b) não ocorrendo a contratação da microempresa ou empresa de pequeno porte, na 
+forma da alínea anterior, serão convocadas as remanescentes que porventura se 
+enquadrem na situação de empate, na ordem classificatória, para o exercício do 
+mesmo direito; e 
+c) no caso de equivalência dos valores apresentados pelas microempresas e empresas 
+de pequeno porte que se encontrem em situação de empate, será realizado sorteio 
+entre elas para que se identifique aquela que primeiro poderá apresentar melhor 
+oferta. 
+16.3. Se houver equivalência de valores apresentados pelas MEI, ME ou EPP, que se 
+encontrem no intervalo estabelecido no art. 44, § 2º, da Lei Complementar Federal nº 123, de 
+2006, o sistema efetuará sorteio para identificar a empresa que primeiro poderá apresentar 
+melhor oferta.  
+16.4. Caso a MEI, ME ou EPP convocada decline de exercer o direito de preferência, o 
+sistema convocará as remanescentes que porventura se enquadrem na hipótese do art. 44, § 2º, 
+da Lei Complementar Federal nº 123, de 2006, na ordem de classificação.   
+16.5. Se houver êxito no procedimento especificado acima, o sistema disponibilizará 
+nova classificação dos fornecedores para fins de aceitação pela Agente de Contratação. Não 
+havendo êxito ou não existindo MEI, ME ou EPP participante, prevalecerá a classificação 
+inicial. 
+17. 
+EMPATE REAL 
+17.1. Em caso de empate entre 2 (duas) ou mais propostas, desde que não se enquadre 
+em situação prevista nos arts. 44 e 45 da Lei Complementar Federal nº 123, de 2006, serão 
+utilizados os critérios de desempate previstos no art. 60 da Lei Federal nº 14.133, de 2021, 
+naquela ordem, mesmo não havendo envio de lances na fase competitiva. 
+17.2. Persistindo o empate, será assegurada preferência, sucessivamente, aos produtos 
+produzidos por: 
+a) empresas brasileiras; 
+b) empresas estabelecidas no território de Mato Grosso; 
+
+=== D03 PAGE 14 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 14 de 29 
+ 
+c) empresas que invistam em pesquisa e no desenvolvimento de tecnologia no País; 
+d) empresas que comprovem a prática de mitigação, nos termos da Lei Federal nº 
+12.187, de 2009. 
+18. 
+CONFORMIDADE DA PROPOSTA CLASSIFICADA EM PRIMEIRO LUGAR  
+18.1. Encerrada a etapa de lances, a Pregoeira solicitará, via chat, o envio da proposta 
+classificada em primeiro lugar adequada ao último lance ofertado, e se necessário, catálogos e 
+demais documentos complementares, no prazo não inferior de 2 (duas) horas, que será julgada 
+pelo critério de menor preço por item e realizará a verificação da conformidade da proposta em 
+relação ao objeto e à compatibilidade do preço em relação ao máximo para a contratação, 
+conforme definido neste edital.  
+19. 
+NEGOCIAÇÃO 
+19.1. Definido o resultado do julgamento, a Pregoeira poderá negociar condições mais 
+vantajosas com o primeiro colocado, pelo sistema eletrônico, podendo, a negociação ser 
+acompanhada pelos demais licitantes. 
+19.2. Caso a proposta da licitante classificada em primeiro lugar apresente preço superior 
+ao máximo para a contratação, a Pregoeira deverá negociar condições mais vantajosas, pelo 
+sistema eletrônico, podendo, a negociação ser acompanhada pelos demais licitantes (art.61, 
+§ 1º, da Lei Federal nº 14.133, de 2021). 
+19.3. No caso de desclassificação da proposta da licitante classificada em primeiro lugar, 
+a negociação poderá ser feita com as demais licitantes classificadas, exclusivamente por meio 
+do sistema eletrônico, respeitada a ordem de classificação. Em caso de propostas intermediárias 
+empatadas, serão utilizados os critérios de desempate previstos no art. 60 da Lei Federal nº 
+14.133, de 2021 (art.61, § 1º da Lei Federal nº 14.133, de 2021). 
+19.4. A proposta de preços classificada em primeiro lugar, ajustada ao valor final aceito 
+pela Pregoeira após a devida negociação, deverá ser anexada ao sistema eletrônico após 
+solicitação da Pregoeira pela opção "Documentos Complementares", no prazo concedido pela 
+pregoeira via chat disponibilizado na Plataforma BLL Compras, disponível no endereço 
+eletrônico: https://bllcompras.com.  
+20. 
+DESCLASSIFICAÇÃO DE PROPOSTA 
+20.1. Será desclassificada a proposta, que (art. 59, da Lei Federal nº 14.133, de 2021): 
+a) contiverem vícios insanáveis; 
+b) não obedecerem às especificações técnicas pormenorizadas no edital; 
+c) apresentarem preços inexequíveis; 
+d) com preço superior ao estimado para a contratação; 
+e) não tiverem sua exequibilidade demonstrada, quando exigido pela Administração; 
+f) apresentarem desconformidade com quaisquer outras exigências do edital, desde 
+que insanável. 
+20.2. Erros no preenchimento da planilha não constituem motivo para a desclassificação 
+da proposta. A planilha poderá́ ser ajustada pelo fornecedor, no prazo indicado pelo sistema, 
+desde que não haja majoração do preço, que se comprove que este é o bastante para arcar com 
+
+=== D03 PAGE 15 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 15 de 29 
+ 
+todos os custos da contratação e se limite a sanar erros ou falhas que não alterem a substância 
+das propostas. 
+20.3. Será desclassificada a proposta que não corrigir ou não justificar eventuais falhas 
+apontadas pela Pregoeira. 
+21. 
+APRESENTAÇÃO DE AMOSTRAS E/OU LAUDO TÉCNICO 
+21.1. No presente pregão eletrônico não será solicitado a apresentação laudo(s) técnico(s) 
+e/ou amostra(s)/protótipo(s). 
+22. 
+DA VERIFICAÇÃO DA EXEQUIBILIDADE DAS PROPOSTAS 
+22.1. Serão consideradas presumivelmente inexequíveis as propostas cujos valores sejam 
+iguais ou superiores a 80% (oitenta por cento) do valor estimado pela Administração para o 
+objeto licitado. 
+22.2. Na hipótese prevista no item anterior, o Pregoeiro solicitará ao licitante 
+provisoriamente classificado em primeiro lugar, a apresentação de documentação apta a 
+comprovar a viabilidade econômica do preço ofertado, demonstrando a plena capacidade de 
+execução do objeto nas condições e valores propostos. 
+23. 
+PROPOSTA CLASSIFICADA EM PRIMEIRO LUGAR  
+23.1. Na hipótese de a proposta não ser aceitável ou se a licitante classificada em primeiro 
+lugar não atender às exigências para a habilitação, a Pregoeira examinará a proposta 
+subsequente até a apuração de uma proposta que atenda aos requisitos descritos neste Edital. 
+23.2. Constatado o atendimento às exigências fixadas neste Edital, a licitante classificada 
+em primeiro lugar será declarada vencedora da licitação.  
+23.3. No julgamento da habilitação e das propostas, a Pregoeira poderá sanar erros ou 
+falhas que não alterem substancialmente as propostas, dos documentos de habilitação e sua 
+validade jurídica, mediante despacho fundamentado, registrado em ata e acessível a todos, 
+atribuindo-lhes validade e eficácia para fins de habilitação e classificação (art. 64, § 1º, da Lei 
+Federal nº 14.133, de 2021). 
+23.4. Caso haja necessidade de suspensão da sessão pública para a realização de 
+diligências, com vistas ao saneamento de que trata item anterior, a sessão pública será reiniciada 
+mediante aviso prévio no sistema com, no mínimo, 12 (doze) horas de antecedência, sendo a 
+ocorrência registrada em ata e disponibilizada no Plataforma BLL Compras, disponível no 
+endereço eletrônico: https://bllcompras.com.  
+23.5. A proposta de preços classificada em primeiro lugar, ajustada ao último lance 
+ofertado pela licitante, de acordo com o Anexo III – Minuta da Proposta de Preços (Proposta 
+Final), e, se necessário, com os documentos complementares solicitados pela Pregoeira, 
+DEVERÁ ser anexada ao sistema eletrônico após a solicitação, no prazo concedido pela 
+Pregoeira via chat, que não será inferior a 2 (duas) horas, contado de sua solicitação. 
+23.6. O prazo definido no item anterior poderá ser prorrogado por igual período, quando: 
+a) solicitado pela licitante, mediante justificativa aceita pela Pregoeira; ou  
+b) de ofício, a critério da Pregoeira, quando constatado que o prazo estabelecido não é 
+suficiente para o envio dos documentos exigidos. 
+
+=== D03 PAGE 16 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 16 de 29 
+ 
+23.7. A proposta de preços deverá ser elaborada com observância das seguintes 
+exigências:  
+a) não conter cotações alternativas, emendas ou entrelinhas;  
+b) fazer menção ao número deste Edital, conter a razão social do licitante, seu CNPJ, 
+dados bancários e endereço completo;  
+i. a falta do CNPJ e (ou) endereço completo poderá ser preenchida pelos dados 
+constantes no sistema eletrônico. 
+c) conter cotação de preço unitário e total para o item ofertado, em moeda corrente 
+nacional (Real), incluídos todos os tributos, taxas, fretes e demais encargos 
+pertinentes, conforme Modelo de Proposta previsto no Anexo III deste Edital;  
+i. os preços unitários máximos para os itens serão divulgados apenas após a 
+fase de lances. 
+d) conter a marca e, quando aplicável, o fabricante, informar o modelo, sendo vedada 
+a apresentação de mais de uma marca; 
+23.8. A apresentação da proposta implicará, necessariamente, a anuência a todas as 
+exigências contidas neste Edital e seus anexos, inclusive quanto ao prazo de entrega e condições 
+de garantia, conforme Termo de Referência - Anexo I deste Edital, bem como quanto ao prazo 
+de validade da proposta, não inferior a 60 (sessenta) dias, contados da data de sua entrega (art. 
+90, § 3º, da Lei Federal nº 14.133, de 2021). 
+24. 
+ACEITABILIDADE DA PROPOSTA 
+24.1. Encerrada a etapa de negociação, a Pregoeira examinará a proposta classificada em 
+primeiro lugar quanto à adequação ao objeto e à compatibilidade do preço em relação ao 
+máximo estipulado para contratação neste Edital e em seus anexos. 
+24.2. A licitante classificada em primeiro lugar deverá encaminhar a proposta de preços 
+adequada ao novo valor por ela ofertado, conforme prazo determinado pela Pregoeira via chat, 
+que não será inferior a 2 (duas) horas, bem como as especificações estipuladas no Edital e seus 
+anexos. 
+24.3. Na hipótese de necessidade de suspensão da sessão pública para a realização de 
+diligências, com vistas ao saneamento das propostas, a sessão pública somente poderá ser 
+reiniciada mediante aviso prévio no sistema com, no mínimo, 12 (doze) horas de antecedência, 
+e a ocorrência será registrada em ata. 
+24.4. A Pregoeira poderá convocar o licitante para enviar documento digital 
+complementar, por meio de funcionalidade disponível no sistema, no prazo não inferior a 2 
+(duas) horas, sob pena de não aceitação da proposta. 
+24.5. O prazo estabelecido no item anterior poderá ser prorrogado pela Pregoeira por 
+solicitação escrita e justificada do licitante, formulada antes de findo o prazo, e formalmente 
+aceita pela Pregoeira. 
+24.6. Para fins de análise da proposta quanto ao cumprimento das especificações do 
+objeto, poderá ser colhida a manifestação escrita do setor requisitante do produto ou da área 
+especializada no objeto. 
+24.7. Se a proposta ou lance vencedor for desclassificado, a Pregoeira examinará a 
+proposta ou lance subsequente, e, assim sucessivamente, na ordem de classificação. 
+
+=== D03 PAGE 17 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 17 de 29 
+ 
+24.8. A Pregoeira poderá encaminhar, por meio do sistema eletrônico, contraproposta ao 
+licitante que apresentou o lance mais vantajoso, com o fim de negociar a obtenção de melhor 
+preço, vedada a negociação em condições diversas das previstas neste Edital.  
+24.9. Também nas hipóteses em que a Pregoeira não aceitar a proposta do licitante 
+vencedor e passar à subsequente, poderá negociar com o licitante para que seja obtido preço 
+melhor. A(s) negociação(ões) será(ão) realizada(s) por meio do sistema, podendo ser 
+acompanhada pelos demais licitantes.  
+24.10. Na hipótese de a mesma licitante sagrar-se vencedora tanto na cota reservada 
+quanto na cota principal (ampla concorrência) do mesmo item, os valores adjudicados deverão 
+ser unificados, prevalecendo o menor preço ofertado entre as cotas para ambos os itens. 
+24.11. Havendo necessidade, a Pregoeira suspenderá a sessão, informando no chat a 
+nova data e horário para a continuidade da mesma.  
+24.12. Encerrada a análise quanto à aceitação da proposta, a Pregoeira verificará a 
+habilitação do licitante classificado em primeiro lugar, observado o disposto neste Edital. 
+25. 
+HABILITAÇÃO DA LICITANTE CLASSIFICADA EM PRIMEIRO LUGAR 
+25.1. Encerrado a fase de disputa e lances será aberto o prazo de 02 (duas) horas 
+para que o(s) licitante(s) classificada(s) em primeiro lugar apresente(m) os documentos 
+de habilitação. 
+25.2. Os licitantes encaminharão, exclusivamente por meio do sistema eletrônico, os 
+documentos de habilitação exigidos neste edital. Será exigida a apresentação dos documentos 
+de habilitação apenas do(s) licitante(s) vencedor(es). 
+25.3. Ressalvado o disposto no item 25.3, os licitantes deverão encaminhar, nos termos 
+deste Edital, a documentação relacionada nos itens a seguir, para fins de habilitação: 
+a) Habilitação Jurídica; 
+b) Habilitação Técnica; 
+c) Habilitação Fiscal, Social e Trabalhista; 
+d) Outros Documentos. 
+          25.4. O licitante classificado provisoriamente em primeiro lugar será convocado pela 
+Pregoeira, por meio do sistema eletrônico, para apresentar os documentos de habilitação 
+exigidos neste Edital, no prazo de até 2 (duas) horas, contadas da solicitação, sob pena de 
+inabilitação, podendo o prazo ser prorrogado, a critério da Pregoeira, mediante justificativa 
+apresentada pelo licitante antes do seu término. 
+25.4. A documentação de habilitação poderá ser: 
+e) apresentada em original, por cópia ou por qualquer outro meio expressamente 
+admitido pela Administração (art. 70, I, da Lei Federal nº 14.133, de 2021); e 
+a) substituída por registro cadastral unificado disponível no PNCP - Portal Nacional 
+de Contratações Públicas (art. 87 da Lei Federal nº 14.133, de 2021) ou no Sistema 
+de Cadastramento Unificado de Fornecedores - SICAF (Instrução Normativa nº 3, 
+de 2018, do Secretário de Gestão do Ministério do Planejamento, Desenvolvimento 
+e Gestão. 
+25.4. O envio dos documentos de habilitação exigidos neste Edital, ocorrerá por meio de 
+chave de acesso e senha. 
+
+=== D03 PAGE 18 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 18 de 29 
+ 
+25.5. Os licitantes poderão deixar de apresentar, total ou parcialmente, os documentos de 
+habilitação que constem no sistema de registro cadastral unificado disponível no PNCP - Portal 
+Nacional de Contratações Públicas (art. 87 da Lei Federal nº 14.133, de 2021) ou no Sistema 
+de Cadastramento Unificado de Fornecedores - SICAF (Instrução Normativa nº 3, de 2018), do 
+Secretário de Gestão do Ministério do Planejamento, Desenvolvimento e Gestão. 
+25.6. Os licitantes que optarem por utilizar um dos cadastros indicados no item anterior 
+deverão apresentar o certificado cadastral respectivo, sendo assegurado aos demais licitantes o 
+direito de acesso aos dados constantes dos sistemas. 
+25.7. É de responsabilidade do licitante conferir a exatidão dos seus dados cadastrais no 
+registro cadastral unificado do PNCP ou do SICAF e mantê-los atualizados junto aos órgãos 
+responsáveis pela informação, devendo proceder, imediatamente, à correção ou à alteração dos 
+registros tão logo identifique incorreção ou aqueles se tornem desatualizados. 
+25.8. As Microempresas (ME) e Empresas de Pequeno Porte (EPP) deverão encaminhar 
+a documentação de habilitação, ainda que haja alguma restrição de regularidade fiscal e 
+trabalhista, nos termos do art. 43, § 1º, da Lei Complementar Federal nº 123, de 2006. 
+25.9. Na hipótese de o licitante vencedor ser empresa estrangeira que não funcione no 
+País, para ﬁns de assinatura do contrato ou da ata de registro de preços, os documentos exigidos 
+para a habilitação serão traduzidos por tradutor juramentado no País e apostilados nos termos 
+do disposto no Decreto Federal nº 8.660, de 2016, ou de outro que venha a substituí-lo, ou 
+consularizados pelos respectivos consulados ou embaixadas. 
+25.10. Como condição prévia ao exame da documentação de habilitação do licitante 
+detentor da proposta classificada em primeiro lugar, a Pregoeira verificará o eventual 
+descumprimento das condições de participação, especialmente quanto à existência de sanção 
+que impeça a participação no certame ou a futura contratação, mediante a consulta aos seguintes 
+cadastros: 
+a) Cadastro Nacional de Empresas Punidas - CNEP3, mantido pela Controladoria-
+Geral da União (CGU); 
+b) Cadastro Nacional de Empresas Inidôneas e Suspensas - CEIS4, mantido pela 
+Controladoria-Geral da União (CGU); 
+c) Cadastro Nacional de Condenações Cíveis por Atos de Improbidade 
+Administrativa5, mantido pelo Conselho Nacional de Justiça (CNJ); 
+d) Sistema de Inabilitados e Inidôneos6, mantida pelo Tribunal de Contas da União; 
+25.11. A consulta aos cadastros será realizada em nome da empresa licitante e também 
+de seu sócio majoritário, por força do art. 12 da Lei Federal nº 8.429, de 1992, que prevê, dentre 
+as sanções impostas ao responsável pela prática de ato de improbidade administrativa, a 
+proibição de contratar com o Poder Público, inclusive por intermédio de pessoa jurídica da qual 
+seja sócio majoritário. 
+25.12. Caso conste na Consulta de Situação do Fornecedor a existência de Ocorrências 
+Impeditivas Indiretas, a Pregoeira diligenciará para verificar se houve fraude por parte das 
+empresas apontadas no Relatório de Ocorrências Impeditivas Indiretas, seguindo os seguintes 
+procedimentos: 
+ 
+3 Disponível em https://portaldatransparencia.gov.br/pagina-interna/603244-cnep  
+4 Disponível em https://portaldatransparencia.gov.br/pagina-interna/603245-ceis  
+5 Disponível em https://www.cnj.jus.br/improbidade_adm/consultar_requerido.php  
+6 Disponível em https://contas.tcu.gov.br/ords/f?p=704144:1:115251089840080:::::  
+
+=== D03 PAGE 19 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 19 de 29 
+ 
+a) A tentativa de burla será verificada por meio dos vínculos societários, linhas de 
+fornecimento similares, dentre outros; 
+b) O licitante será convocado para manifestação previamente à sua inabilitação; 
+c) Constatada a existência de sanção, a Pregoeira reputará o licitante inabilitado, por 
+falta de condição de participação; 
+25.13. Após a entrega dos documentos para habilitação, não será permitida a 
+substituição ou a apresentação de novos documentos, salvo em sede de diligência, para (art. 64 
+da Lei Federal nº 14.133, de 2021): 
+a) complementação de informações acerca dos documentos já apresentados pelos 
+licitantes e desde que necessária para apurar fatos existentes à época da abertura do 
+certame; 
+b) atualização de documentos cuja validade tenha expirado após a data de recebimento 
+das propostas. 
+25.14. Havendo a necessidade de envio de documentos de habilitação complementares, 
+necessários à confirmação daqueles exigidos neste Edital e já apresentados, o licitante será 
+convocado a encaminhá-los, em formato digital, via sistema, no prazo não inferior a 2 (duas) 
+horas, contado a partir da convocação, sob pena de inabilitação. 
+25.15. Somente poderá haver a prorrogação no prazo do item anterior, caso o licitante 
+solicite sua prorrogação dentro do tempo limite concedido. 
+25.16. Somente haverá a necessidade de comprovação do preenchimento de requisitos 
+mediante apresentação dos documentos originais não-digitais quando houver dúvida em relação 
+à integridade do documento digital ou quando a lei expressamente o exigir. 
+25.17. Não serão aceitos documentos de habilitação com indicação de CNPJ/CPF 
+diferentes, salvo aqueles legalmente permitidos. 
+25.18. Se o licitante for a matriz, todos os documentos deverão estar em nome da 
+matriz, e se o licitante for a filial, todos os documentos deverão estar em nome da filial, exceto 
+aqueles documentos que, pela própria natureza, comprovadamente, forem emitidos somente em 
+nome da matriz. 
+25.19. Na análise dos documentos de habilitação, a Pregoeira poderá sanar erros ou 
+falhas, que não alterem a substância dos documentos e sua validade jurídica, mediante decisão 
+fundamentada, registrada em ata e acessível a todos, atribuindo-lhes eﬁcácia para fins de 
+habilitação e classificação. 
+25.20. Para os documentos que têm prazo de validade e este não estiver expresso no 
+documento, será considerada a validade de 90 (noventa) dias, a partir de sua emissão, se outro 
+prazo não estiver fixado em lei. 
+25.21. Havendo necessidade de analisar minuciosamente os documentos exigidos, a 
+Pregoeira suspenderá a sessão, informando no “chat” a nova data e horário para a continuidade. 
+25.22. Atendidas todas as disposições deste Edital, a licitante classificada em primeiro 
+lugar será declarada vencedora da licitação.  
+25.23. Serão disponibilizados para acesso público os documentos que compõem a 
+proposta dos licitantes convocados para apresentação de propostas, após a fase de envio de 
+lances. 
+26. 
+HABILITAÇÃO JURÍDICA 
+
+=== D03 PAGE 20 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 20 de 29 
+ 
+26.1. A habilitação jurídica dos licitantes será comprovada mediante apresentação dos 
+documentos previstos no item 8.10 do Termo de Referência – Anexo I deste Edital, o qual 
+integra o presente instrumento para todos os fins. 
+27. 
+HABILITAÇÃO TÉCNICA 
+27.1. Para a presente contratação, não será exigida habilitação técnica dos licitantes, 
+considerando a natureza comum do objeto e a baixa complexidade da execução, nos termos do 
+Termo de Referência – Anexo I deste Edital. 
+28. 
+HABILITAÇÃO FISCAL, SOCIAL E TRABALHISTA 
+28.1. A habilitação fiscal, social e trabalhista será comprovada por meio da 
+documentação elencada no item 8.11 do Termo de Referência – Anexo I deste Edital, 
+observadas as disposições legais aplicáveis e os benefícios previstos na Lei Complementar nº 
+123/2006, quando for o caso. 
+29. 
+OUTROS DOCUMENTOS 
+29.1. Sob pena de inabilitação, o licitante deverá apresentar declaração, conforme modelo 
+constante no Anexo II, de que: 
+a) está ciente e concorda com as condições contidas no Edital e seus anexos, bem como 
+de que cumpre plenamente os requisitos de habilitação definidos no Edital, nos 
+termos da alínea “b” do Anexo II deste edital; 
+b) inexistem fatos impeditivos para sua habilitação no certame, ciente da 
+obrigatoriedade de declarar ocorrências posterior, nos termos da alínea “c” do 
+Anexo II deste edital; 
+c) não possui empregados executando trabalho degradante ou forçado, observando o 
+disposto nos incisos III e IV do art. 1º e no inciso III do art. 5º da Constituição 
+Federal de 1988, nos termos da alínea “d” do Anexo II deste edital; 
+d) não mantém vínculo de natureza técnica, comercial, econômica, financeira, 
+trabalhista ou civil com dirigente da Prefeitura Municipal de Tabaporã - MT  ou 
+com agente público que desempenhe função na licitação ou atue na fiscalização ou 
+na gestão do contrato, ou que deles seja cônjuge, companheiro ou parente em linha 
+reta, colateral ou por afinidade, até o terceiro grau (art. 14, IV, da Lei Federal nº 
+14.133, de 2021), nos termos da alínea “e” do Anexo II deste edital; 
+e) não possui em seu quadro societário, servidor público da ativa, ou empregado de 
+empresa pública ou de sociedade de economia mista, nos termos da alínea “f” do 
+Anexo II deste edital; 
+f) cumpre as exigências de reserva de cargos para pessoa com deficiência e para 
+reabilitado da Previdência Social, previstas em lei e em outras normas específicas, 
+em especial no art. 93 da Lei Federal nº 8.213, de 1991 (art. 63, IV, da Lei Federal 
+nº 14.133, de 2021), nos termos da alínea “g” do Anexo II deste edital; 
+g) suas propostas econômicas compreendem a integralidade dos custos para 
+atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis 
+trabalhistas, nas normas infralegais, nas convenções coletivas de trabalho e nos 
+termos de ajustamento de conduta vigentes na data de entrega das propostas, nos 
+termos da alínea “h” do Anexo II deste edital; 
+
+=== D03 PAGE 21 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 21 de 29 
+ 
+h) atende os princípios básicos de sustentabilidade especificados no Termo de 
+Referência, nos termos da alínea “i” do Anexo II deste edital. 
+i) realizou elaboração independente de proposta, nos termos da alínea “j” do Anexo II 
+deste edital. 
+29.2. O fornecedor enquadrado como microempresa ou empresa de pequeno porte deverá 
+declarar, ainda, em campo próprio do sistema eletrônico, que cumpre os requisitos estabelecidos 
+no artigo 3° da Lei Complementar Federal nº 123, de 2006, estando apto a usufruir do 
+tratamento favorecido estabelecido em seus arts. 42 a 49, observado o disposto nos §§ 1º ao 3º 
+do art. 4º, da Lei Federal nº 14.133, de 2021, bem como apresentar declaração, conforme 
+modelo constante no Anexo IV – Declaração complementar para ME, EPP e MEI, deste 
+edital. 
+29.3. A declaração falsa relativa ao cumprimento de qualquer condição sujeitará o 
+licitante às sanções previstas em lei e neste Edital, em especial a infração administrativa prevista 
+no art. 156, IV, da Lei Federal nº 14.133, de 2021. 
+30. 
+ENCAMINHAMENTO DA PROPOSTA VENCEDORA 
+30.1. A proposta final do licitante habilitado e declarado vencedor deverá ser 
+encaminhada no prazo solicitado pela Pregoeira no sistema eletrônico e deverá: 
+a) ser redigida em língua portuguesa, datilografada ou digitada, em uma via, sem 
+emendas, rasuras, entrelinhas ou ressalvas, devendo a última folha ser assinada e as 
+demais rubricadas pelo licitante ou seu representante legal, se a assinatura não for 
+digital; 
+b) conter a indicação do banco, número da conta e agência do licitante vencedor, para 
+fins de pagamento; 
+c) conter os dados pessoais do responsável pela assinatura da ata de registro de preços. 
+30.2. A proposta final deverá ser documentada nos autos e será levada em consideração 
+no decorrer da execução do contrato e aplicação de eventual sanção administrativa à futura 
+contratada, se for o caso. 
+30.3. Todas as especificações do objeto contidas na proposta, tais como marca, tipo, 
+fabricante e procedência, vinculam a futura contratada. 
+30.4. Os preços deverão ser expressos em moeda corrente nacional, o valor unitário em 
+algarismos e o valor global em algarismos (art. 12, II, da Lei Federal nº 14.133, de 2021). 
+30.5. A oferta deverá ser firme e precisa, limitada, rigorosamente, ao objeto deste Edital, 
+sem conter alternativas de preço ou de qualquer outra condição que induza o julgamento a mais 
+de um resultado, sob pena de desclassificação. 
+30.6. A proposta deverá obedecer aos termos deste Edital e seus Anexos, não sendo 
+considerada aquela que não corresponda às especificações ali contidas ou que estabeleça 
+vínculo à proposta de outro licitante. 
+31. 
+RECURSO(S) ADMINISTRATIVO(S) 
+31.1. A interposição de recurso referente ao julgamento das propostas, à habilitação ou 
+inabilitação de licitantes, à anulação ou revogação da licitação, observará o disposto no art. 165 
+da Lei Federal nº 14.133, de 2021. 
+
+=== D03 PAGE 22 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 22 de 29 
+ 
+31.2. Qualquer licitante poderá, durante o prazo concedido na sessão pública, não inferior 
+a 10 (dez) minutos, de forma imediata após o término do julgamento das propostas e do ato de 
+habilitação ou inabilitação, em campo próprio do sistema, manifestar sua INTENÇÃO DE 
+RECORRER, com registro da síntese de suas razões, isto é, indicando contra qual(is) 
+decisão(ões) pretende recorrer e por qual(is) motivo(s), sob pena de preclusão, ficando a 
+autoridade superior autorizada a adjudicar o objeto à licitante vencedora. 
+31.3. O prazo para apresentação de contrarrazões será o mesmo do recurso e terá início 
+na data de intimação pessoal ou de divulgação da interposição do recurso. 
+31.4. Os recursos e as contrarrazões deverão ser encaminhados em campo próprio do 
+sistema, e será dirigido à autoridade que tiver editado o ato ou proferido a decisão recorrida, a 
+qual poderá reconsiderar sua decisão no prazo de 3 (três) dias úteis, ou, nesse mesmo prazo, 
+encaminhar recurso para a autoridade superior, a qual deverá proferir sua decisão no prazo de 
+10 (dez) dias úteis, contado do recebimento dos autos. 
+31.5. O RECURSO ADMINISTRATIVO poderá atacar qualquer ato decisório ou 
+procedimento adotado pela Pregoeira durante todo o certame licitatório, não sendo meio 
+adequado para impugnar regras do Edital e seus Anexos. 
+31.6. A apresentação das razões pela recorrente e de eventuais contrarrazões pelas demais 
+licitantes será realizada exclusivamente no âmbito do sistema eletrônico, em campo próprio, no 
+prazo de 3 (três) dias úteis, contados a partir da data de intimação ou de lavratura da ata e da 
+data de intimação pessoal ou de divulgação da interposição do recurso, respectivamente, sendo-
+lhes assegurada vista imediata dos elementos indispensáveis à defesa dos seus interesses. 
+31.7. Não é imprescindível haver total correspondência entre os fatos e fundamentos 
+indicados na intenção de recurso e as razões escritas do respectivo recurso. 
+31.8. Para justificar sua intenção de recorrer e fundamentar suas razões ou contrarrazões 
+de recurso administrativo, o licitante interessado poderá solicitar vistas dos autos ou consultar 
+as informações 
+do 
+certame disponíveis 
+no próprio 
+Plataforma BLL Compras 
+(https://bllcompras.com).  
+31.9. Os autos do procedimento permanecerão com vista franqueada aos interessados. 
+Para tanto, as empresas interessadas deverão entrar em contato com a Pregoeira por intermédio 
+do e-mail licitacao@tabapora.mt.gov.br ou, nos dias úteis no horário de funcionamento da 
+Prefeitura. 
+31.10. A não apresentação das razões referente à intenção de recurso registrada no 
+sistema, no prazo legal, importa preclusão do direito de recurso, possibilitando a adjudicação 
+do objeto e homologação do certame. A critério da Pregoeira ou da Autoridade Superior, e 
+considerando eventuais indícios de ilegalidades ou irregularidades no julgamento do certame 
+apontados na própria intenção de recurso, poderá haver a análise de mérito do recurso 
+independente da apresentação das respectivas razões (ou de sua apresentação fora do prazo 
+legal), como mero exercício do direito constitucional de petição (art. 5º, XXXIV, "a", 
+Constituição Federal de 1988). 
+31.11. Mesmo que o recurso administrativo não seja conhecida, a Administração pode 
+anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se 
+originam direitos; ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os 
+direitos adquiridos e assegurando a prévia manifestação dos interessados (Súmula nº 473 do 
+STF e art. 71, § 3º, da Lei Federal nº 14.133, de 2021). 
+31.12. Não cabe RECURSO ADESIVO por ocasião do exercício do direito de 
+contrarrazoar. 
+
+=== D03 PAGE 23 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 23 de 29 
+ 
+31.13. Os recursos serão apreciados em fase única, conforme disposto no art. 165, § 2º, 
+da Lei Federal nº 14.133, de 2021.  
+31.14. Na análise e julgamento do recurso administrativo, poderá a Pregoeira baixar em 
+diligência os autos para fins de pronunciamento da unidade técnica competente, bem como para 
+Assessoria Jurídica e/ou Assessoria Contábil. 
+31.15. Decorridos os prazos de apresentação de razões e contrarrazões, a Pregoeira 
+deverá analisar fundamentadamente os fatos e fundamentos arguidos pelo(s) recorrente(s), 
+podendo, em sede de JUÍZO DE RETRATAÇÃO: 
+a) reconsiderar, total ou parcialmente, a decisão recorrida, reformando-a; ou 
+b) manter inalterada a decisão recorrida. 
+31.16. Se em sua decisão a Pregoeira não reconsiderar o ato ou a decisão, o processo 
+será submetido, depois de devidamente instruído pela Pregoeira, à apreciação da Autoridade 
+Superior (art. 165, § 2º, da Lei Federal nº 14.133, de 2021), que poderá:  
+a) decidir de pronto o mérito do recurso, segundo os documentos e informações 
+contidas nos autos, como também os fundamentos da decisão da Pregoeira; OU 
+b) determinar prévia emissão de parecer da área técnica e/ou jurídico para subsidiar 
+sua decisão. 
+31.17. O acolhimento do recurso importará na invalidação apenas dos atos que não 
+possam ser aproveitados. (art. 165, § 3º, da Lei Federal nº 14.133, de 2021) 
+31.18. Após decididos os recursos e constatada a regularidade dos atos praticados, o 
+processo licitatório será enviado à autoridade competente da Prefeitura Municipal de Tabaporã 
+- MT para adjudicar o objeto e homologar o procedimento licitatório, observado o disposto no 
+art. 71 da Lei Federal nº 14.133, de 2021. 
+32. 
+REABERTURA DA SESSÃO PÚBLICA 
+32.1. A sessão pública poderá ser reaberta: 
+a) Nas hipóteses de provimento de recurso que leve à anulação de atos anteriores à 
+realização da sessão pública precedente ou em que seja anulada a própria sessão 
+pública, situação em que serão repetidos os atos anulados e os que dele dependam; 
+b) Quando houver erro na aceitação do preço melhor classificado ou quando o licitante 
+declarado vencedor não assinar o contrato, não retirar o instrumento equivalente ou 
+não comprovar a regularização fiscal, social e trabalhista, nos termos do art. 43, §1º, 
+da Lei Complementar Federal nº 123, de 2006. Nessas hipóteses, serão adotados os 
+procedimentos imediatamente posteriores ao encerramento da etapa de lances. 
+32.2. Todos os licitantes remanescentes deverão ser convocados para acompanhar a 
+sessão reaberta. 
+32.3. A convocação se dará por meio do sistema eletrônico (“chat”) ou e-mail, de acordo 
+com a fase do procedimento licitatório, de acordo com o endereço eletrônico registrado na 
+proposta. 
+33. 
+ENCERRAMENTO DA LICITAÇÃO 
+33.1. Nos termos do art. 71 da Lei Federal nº 14.133, de 2021, encerradas as fases de 
+julgamento e habilitação, e exauridos os recursos administrativos, o processo licitatório será 
+encaminhado à autoridade superior, que poderá: 
+
+=== D03 PAGE 24 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 24 de 29 
+ 
+a) determinar o retorno dos autos para saneamento de irregularidades; 
+b) revogar a licitação por motivo de conveniência e oportunidade; 
+c) proceder à anulação da licitação, de ofício ou mediante provocação de terceiros, 
+sempre que presente ilegalidade insanável; 
+d) adjudicar o objeto e homologar a licitação. 
+33.2. Ao pronunciar a nulidade, a autoridade indicará expressamente os atos com vícios 
+insanáveis, tornando sem efeito todos os subsequentes que deles dependam, e dará ensejo à 
+apuração de responsabilidade de quem lhes tenha dado causa (art. 71, § 1º, da Lei Federal nº 
+14.133, de 2021). 
+33.3. O motivo determinante para a revogação do processo licitatório deverá ser 
+resultante de fato superveniente devidamente comprovado (art. 71, § 2º, da Lei Federal nº 
+14.133, de 2021). 
+33.4. Nos casos de anulação e revogação, será assegurada a prévia manifestação dos 
+interessados (art. 71, § 3º, da Lei Federal nº 14.133, de 2021). 
+34. 
+REGISTRO DE PREÇOS 
+34.1. Homologado o resultado da licitação, respeitada a ordem de classificação e a 
+quantidade de fornecedores a serem registrados, convocará os particulares para assinatura da 
+Ata de Registro de Preços - ARP (Anexo V), no prazo de 3 (três) dias úteis, a qual se constitui 
+em compromisso formal de fornecimento nas condições estabelecidas. 
+34.2. O prazo de convocação poderá ser prorrogado uma vez, por igual período, mediante 
+solicitação do licitante mais bem classificado ou do fornecedor convocado, desde que: 
+a) a solicitação seja devidamente justificada e apresentada dentro do prazo; e 
+b) a justificativa apresentada seja aceita pela Administração. 
+34.3. A ata de registro de preços deverá ser assinada por meio de assinatura digital e 
+enviada para o e-mail licitacao@tabapora.mt.gov.br, ou poderá ainda, vir assiná-la 
+pessoalmente do Departamento de Licitações, no mesmo prazo. 
+34.4. A convocação para assinar a ata de registro de preços obedecerá a ordem de 
+classificação na licitação. 
+34.5. A recusa do adjudicatário em assinar a ata, dentro do prazo estabelecido no edital, 
+permitirá a convocação dos licitantes que aceitarem fornecer os bens com preços iguais aos do 
+licitante vencedor, seguindo a ordem de classificação, sem prejuízo da aplicação das 
+penalidades previstas em lei, no edital da licitação. 
+34.6. A recusa injustificada, ou cuja justificativa não seja aceita pela Prefeitura, implicará 
+na instauração de procedimento administrativo autônomo para, após garantidos o contraditório 
+e a ampla defesa, eventual aplicação de penalidades administrativas. 
+34.7. Na hipótese de o convocado não assinar a ata de registro de preços no prazo e nas 
+condições estabelecidas, fica facultado à Administração convocar os licitantes remanescentes 
+do cadastro de reserva, na ordem de classificação, para fazê-lo em igual prazo e nas condições 
+propostas pelo primeiro classificado, sem prejuízo da aplicação da(s) penalidade(s) do art. 156 
+da Lei Federal nº 14.133, de 2021. 
+34.8. Na hipótese de nenhum dos licitantes aceitar assinar a ata de registro de preços, nas 
+condições previstas no item 34.7, a Prefeitura poderá convocar os licitantes remanescentes, na 
+ordem de classificação, para a assinatura da ata nas condições ofertadas por estes, desde que o 
+
+=== D03 PAGE 25 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 25 de 29 
+ 
+valor seja igual ou inferior ao orçamento estimado para a contratação, inclusive quanto aos 
+preços atualizados, nos termos do edital. 
+34.9. Serão formalizadas tantas Atas de Registro de Preços quantas forem necessárias 
+para o registro de todos os itens constantes no Termo de Referência, com a indicação do licitante 
+vencedor, a descrição do(s) item(ns), as respectivas quantidades, preços registrados e demais 
+condições. 
+34.10. A existência de preços registrados implicará compromisso de fornecimento nas 
+condições estabelecidas, mas não obrigará a Administração a contratar, facultada a realização 
+de licitação específica para a aquisição pretendida, desde que devidamente justificada, sendo 
+assegurada ao beneficiário do registro a preferência de fornecimento em igualdade de 
+condições. 
+34.11. A Ata de Registro de Preços - ARP terá validade de 1 (um) ano, podendo 
+ser prorrogada por igual período, desde que comprovado o preço vantajoso, limitada a 2 
+(dois) anos. 
+34.12. Não serão aceitas propostas para registros de preços com indicação de 
+quantidades inferiores àquelas previstas em cada item do objeto da presente licitação, como 
+também não serão permitidos registros de mais de um preço por cada item do objeto. 
+34.13. Poderá haver ADESÃO à ARP por qualquer órgão ou entidade pública não 
+participante do presente certame licitatório, desde que observados os limites, por órgão ou 
+entidade, a 50% (cinquenta por cento) dos quantitativos dos itens do instrumento convocatório 
+registrados na ata de registro de preços para o órgão gerenciador e para os órgãos participantes 
+(art. 86, § 4º, da Lei Federal nº 14.133, de 2021). 
+34.14. O quantitativo decorrente das adesões à ARP não poderá exceder, na totalidade, 
+ao dobro do quantitativo de cada item registrado na ata de registro de preços para o órgão 
+gerenciador e órgãos participantes, independentemente do número de órgãos não participantes 
+que aderirem (art. 86, § 5º, da Lei Federal nº 14.133, de 2021). 
+34.15. É expressamente proibida a participação de órgão ou entidade pública que já 
+participe de outro SRP em andamento, ou integre outra ARP, com objetos semelhantes ao do 
+presente SRP (art. 82, VIII, da Lei Federal nº 14.133, de 2021). 
+34.16. Não poderá haver acréscimo(s) no(s) quantitativo(s) registrado(s) na ARP. 
+34.17. Caberá à Prefeitura Municipal de Tabaporã - MT o gerenciamento e controle da 
+ARP no seu próprio interesse, como também a formalização, gestão e fiscalização de suas 
+próprias contratações, observadas as atribuições e competências indicadas na Minuta da ARP 
+(Anexo V). 
+34.18. O Particular, titular do Registro de Preços, obriga-se a cumprir integralmente as 
+obrigações contidas na ARP, salvo quando houver cancelamento ou rescisão do registro, 
+submetendo-se às sanções administrativas previstas no item “42 - SANÇÕES 
+ADMINISTRATIVAS” em caso de inadimplência, observado o devido processo legal. 
+35. 
+FORMAÇÃO DO CADASTRO DE RESERVA 
+35.1. Após a homologação da licitação, será incluído na ata, na forma de anexo, o 
+registro: 
+a) dos licitantes que aceitarem cotar o objeto com preço igual ao do adjudicatário, 
+observada a classificação na licitação; e  
+b) dos licitantes que mantiverem sua proposta original. 
+
+=== D03 PAGE 26 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 26 de 29 
+ 
+35.2. Será respeitada, nas contratações, a ordem de classificação dos licitantes ou 
+fornecedores registrados na ata. 
+35.3. A apresentação de novas propostas na forma deste item não prejudicará o resultado 
+do certame em relação ao licitante mais bem classificado. 
+35.4. Para fins da ordem de classificação, os licitantes ou fornecedores que aceitarem 
+cotar o objeto com preço igual ao do adjudicatário antecederão aqueles que mantiverem sua 
+proposta original. 
+35.5.  A habilitação dos licitantes que comporão o cadastro de reserva será efetuada 
+quando houver necessidade de contratação dos licitantes remanescentes, nas seguintes 
+hipóteses: 
+a) quando o licitante vencedor não assinar a ata de registro de preços no prazo e nas 
+condições estabelecidos no edital; ou 
+b) quando houver o cancelamento do registro do fornecedor ou do registro de preços. 
+35.6. Na hipótese de nenhum dos licitantes que aceitaram cotar o objeto com preço igual 
+ao do adjudicatário concordar com a contratação nos termos em igual prazo e nas condições 
+propostas pelo primeiro classificado, a Administração, observados o valor estimado e a sua 
+eventual atualização na forma prevista no edital, poderá: 
+a) convocar os licitantes que mantiveram sua proposta original para negociação, na 
+ordem de classificação, com vistas à obtenção de preço melhor, mesmo que acima 
+do preço do adjudicatário; ou 
+b) adjudicar e firmar o contrato nas condições ofertadas pelos licitantes remanescentes, 
+observada a ordem de classificação, quando frustrada a negociação de melhor 
+condição. 
+36. 
+CONTRATAÇÃO  
+36.1. Previamente à contratação serão consultados os documentos de habilitação da 
+empresa beneficiária da ARP, que deverão ser mantidas pelo licitante durante 
+a vigência do contrato ou da ata de registro de preços, assim como serão verificadas as 
+ocorrências impeditivas indiretas. 
+36.2. Na hipótese de irregularidades na habilitação, a empresa beneficiária da ARP 
+deverá regularizar a sua situação no prazo de até 05 (cinco) dias úteis, sob 
+pena 
+de 
+aplicação 
+das 
+penalidades 
+previstas 
+na 
+cláusula 
+“42 
+- 
+SANÇÕES 
+ADMINISTRATIVAS”. 
+36.3. Nos termos do art. 95, da Lei Federal nº 14.133, de 2021, o Instrumento de Contrato 
+será substituído por Nota de Empenho (Anexo VI). 
+36.4. A nota de empenho conterá todas as informações necessárias ao cumprimento das 
+obrigações, bem como eventuais sanções aplicáveis nos casos de inadimplemento contratual, e 
+servirá como instrumento de contrato, conforme disposto no art. 95, § 1º, da Lei Federal nº 
+14.133, de 2021. 
+36.5. Como condição para emissão da nota de empenho, a licitante adjudicatária deverá 
+apresentar, no prazo de 2 (dois) dias úteis contados a partir da convocação, 
+o seguinte documento, se for o caso, de declaração de que está regularmente inscrita no Regime 
+Especial Unificado de Arrecadação de Tributos e Contribuições devidos pelas ME e EPP - 
+Simples Nacional - para efeito do disposto no inciso XI, art. 4º da IN RFB nº 1234, de 2012, em 
+
+=== D03 PAGE 27 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 27 de 29 
+ 
+2 (duas) vias, assinada pelo seu representante legal, conforme modelo constante do Anexo IV 
+da referida IN.  
+36.6. A Prefeitura Municipal de Tabaporã - MT enviará, por meio do correio eletrônico 
+indicado na proposta, cópia da nota de empenho à contratada, devendo o contratada dar o aceite 
+em até 3 (três) dias úteis, sob pena de caracterização da conduta tipificada no art. 155, VI, da 
+Lei Federal nº 14.133, de 2021.  
+36.7. No momento do recebimento da nota de empenho, por meio de correio eletrônico, 
+a contratada deverá indicar responsável, informando os contatos de telefone, e-mail ou outro 
+meio hábil para comunicação com a Prefeitura Municipal de Tabaporã - MT, mantendo tais 
+dados atualizados durante toda a fase de execução da contratação.  
+36.8. Na hipótese de a licitante vencedora não aceitar a nota de empenho, a 
+Administração poderá convocar as licitantes remanescentes, na ordem de classificação para a 
+celebração da contratação, nas mesmas condições propostas pela licitante vencedora, sem 
+prejuízo da aplicação das sanções neste Edital, na Lei Federal nº 14.133, de 2021 e em outras 
+legislações aplicáveis (art. 90, § 2º, da Lei Federal nº 14.133, de 2021). 
+36.9. Caso nenhuma licitante aceite a contratação nos termos do item anterior, a 
+Administração, observados o valor estimado e sua eventual atualização, se for o caso, poderá 
+(art. 90, § 4º, da Lei Federal nº 14.133, de 2021): 
+a) convocar as licitantes remanescentes, na ordem de classificação, para negociação, 
+com vista à obtenção de melhor preço, mesmo que acima do ofertado pela 
+adjudicatária;  
+b) adjudicar e celebrar a contratação nas condições ofertadas pelas licitantes 
+remanescentes, na ordem de classificação, quando frustrada a negociação de melhor 
+condição.  
+36.10. A recusa injustificada da adjudicatária em aceitar a nota de empenho no 
+prazo estabelecido caracterizará o descumprimento total da obrigação assumida, 
+sujeitando-se às penalidades previstas neste Edital e em lei (art. 90, §§ 5º e 6º, da Lei 
+Federal nº 14.133, de 2021). 
+36.11. Decorrido o prazo de validade da proposta sem convocação para a contratação, 
+ficarão as licitantes liberadas do compromisso assumido (art. 90, § 3º, da Lei Federal nº 14.133, 
+de 2021). 
+36.12. Será facultada à Administração a convocação das demais licitantes classificadas 
+para a contratação de remanescente de fornecimento em consequência de rescisão contratual, 
+observados os mesmos critérios definidos neste Edital (art. 90, § 7º, da Lei Federal nº 14.133, 
+de 2021). 
+37. 
+OBRIGAÇÕES DA CONTRATANTE 
+37.1. As obrigações da contratante encontram-se elencadas no item 14 do Termo de 
+Referência – Anexo I deste Edital. 
+38. 
+OBRIGAÇÕES DA CONTRATADA  
+38.1. As obrigações da contratada encontram-se elencadas no item 15 do Termo de 
+Referência – Anexo I deste Edital. 
+39. 
+ENTREGA E CRITÉRIOS DE ACEITAÇÃO E RECUSA 
+
+=== D03 PAGE 28 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 28 de 29 
+ 
+39.1. As condições de entrega e critérios de aceitação encontram-se elencadas no item 7 
+e 10 do Termo de Referência – Anexo I deste Edital. 
+40. 
+LIQUIDAÇÃO E PAGAMENTO  
+40.1. As condições de liquidação e pagamento encontram-se elencadas no item 12 do 
+Termo de Referência – Anexo I deste Edital. 
+41. 
+REAJUSTE E REVISÃO (REEQUILÍBRIO ECONÔMICO-FINANCEIRO)   
+41.1. As condições de reajuste e revisão encontram-se elencadas no item 13 do Termo 
+de Referência – Anexo I deste Edital. 
+42. 
+SANÇÕES ADMINISTRATIVAS  
+42.1. As sanções administrativas encontram-se elencadas no item 16 do Termo de 
+Referência – Anexo I deste Edital. 
+43. 
+PROTEÇÃO DOS DADOS  
+43.1. As disposições sobre a proteção de dados encontram-se elencada no item 17 do 
+Termo de Referência – Anexo I deste Edital. 
+ 
+44. 
+CRÉDITOS ORÇAMENTÁRIOS   
+44.1.  A despesa decorrente do fornecimento objeto deste pregão, a princípio, correrá à 
+conta dos créditos orçamentários consignados à Prefeitura Municipal de Tabaporã – MT, no 
+ano de 2026. 
+45. 
+DISPOSIÇÕES FINAIS  
+45.1. Em caso de divergência existente entre as especificações descritas no Plataforma 
+BLL Compras (https://bllcompras.com) e as especificações constantes deste Edital, 
+prevalecerão as últimas.  
+45.2. Todas as referências de tempo no Edital, no aviso e durante a sessão pública 
+observarão o horário de Brasília/DF. 
+45.3. O licitante será responsável por todas as transações que forem efetuadas em seu 
+nome no sistema eletrônico, assumindo como firmes e verdadeiras suas propostas e lances. 
+45.4. Incumbirá ao licitante acompanhar as operações no sistema eletrônico durante a 
+sessão pública deste pregão eletrônico, ficando responsável pelo ônus decorrente da perda de 
+negócios, diante da inobservância de quaisquer mensagens emitidas pelo sistema ou de sua 
+desconexão. 
+45.5. No julgamento das propostas e da habilitação, a Pregoeira poderá sanar erros ou 
+falhas que não alterem a substância das propostas, dos documentos e sua validade jurídica, 
+mediante decisão fundamentada, registrado em ata e acessível a todos, atribuindo-lhes validade 
+e eficácia para fins de habilitação e classificação. 
+45.6. É facultado à Pregoeira e seus auxiliares proceder, em qualquer fase da licitação, 
+diligências destinadas a esclarecer ou a complementar a instrução do processo, vedada a 
+inclusão posterior de documento ou informação que deveria constar originalmente da proposta. 
+
+=== D03 PAGE 29 ===
+ESTADO DE MATO GROSSO 
+MUNICÍPIO DE TABAPORÃ 
+ 
+Página 29 de 29 
+ 
+45.7. A homologação do resultado desta licitação não implicará direito à contratação. 
+45.8. Será divulgada ata da sessão pública no Plataforma BLL Compras 
+(https://bllcompras.com).  
+45.9. Os interessados/licitantes obrigam-se ao acompanhamento das informações 
+disponibilizadas, não podendo alegar seu desconhecimento. 
+45.10. As normas disciplinadoras da licitação serão sempre interpretadas em favor da 
+ampliação da disputa entre os interessados, desde que não comprometam o interesse da 
+Administração, o princípio da isonomia, a finalidade e a segurança da contratação.  
+45.11. Os licitantes assumem todos os custos de preparação e apresentação de suas 
+propostas e a Administração não será, em nenhum caso, responsável por esses custos, 
+independentemente da condução ou do resultado do processo licitatório. 
+45.12. Na contagem dos prazos estabelecidos neste Edital e seus Anexos, excluir-se-á 
+o dia do início e incluir-se-á o do vencimento. Só se iniciam e vencem os prazos em dias de 
+expediente na Administração. 
+45.13. O desatendimento de exigências formais não essenciais não importará o 
+afastamento do licitante, desde que seja possível o aproveitamento do ato, observados os 
+princípios da isonomia e do interesse público. 
+45.14. Nenhuma indenização será devida às licitantes por apresentarem documentação 
+e/ou elaborarem proposta relativa ao presente pregão eletrônico.  
+45.15. A Prefeitura Municipal de Tabaporã - MT não se responsabilizará por eventuais 
+danos causados à licitante, decorrentes do uso indevido da senha durante as transações 
+efetuadas, ainda que por terceiros.  
+45.16. Caso qualquer documento apresentado pela licitante tenha sido emitido em 
+língua estrangeira, este deverá estar acompanhado da respectiva tradução para a língua 
+portuguesa, efetuada por tradutor juramentado, e devidamente autenticado pela via consular ou 
+registrado em cartório de títulos e documentos.  
+45.17. Se traduzido para a língua portuguesa no exterior, a tradução deverá ter sido 
+efetuada por profissional qualificado, segundo as leis do país de origem e os documentos 
+autenticados pela via consular. 
+45.18. O horário de atendimento presencial do protocolo administrativo da Prefeitura 
+Municipal de Tabaporã - MT é das 07:00 às 11:00 e das 13:00 às 17:00, de segunda a sexta-
+feira, no horário oficial de Mato Grosso (GMT -04:00). 
+46. 
+FORO 
+46.1. As questões decorrentes da execução deste Instrumento, que não possam ser 
+dirimidas administrativamente, serão processadas e julgadas no Foro da Comarca de Tabaporã, 
+Mato Grosso, com exclusão de qualquer outro, por mais privilegiado que seja. 
+ 
+Tabaporã/MT, em 25 de maio de 2026. 
+ 
+ 
+CARLOS EDUARDO BORCHARDT 
+PREFEITO MUNICIPAL 
+ 
+

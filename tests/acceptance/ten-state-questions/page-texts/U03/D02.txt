@@ -1,0 +1,565 @@
+=== D02 PAGE 1 ===
+FIXO
+FIXO
+FIXO
+FIXO
+Abaixo
+Abaixo
+B
+B
+A
+A
+1255
+352
+15
+95
+200
+210
+200
+102
+200
+30
+163
+25
+15
+25
+409
+25
+260
+15
+379
+15
+4720
+15
+797
+25
+6685
+206
+280
+405
+15
+285
+15
+A:11,54 m²
+Depósito
+PD=4,00 m
+A:6,67 m²
+Depósito
+PD=4,00 m
+A:5,36 m²
+Câmara Fria
+PD=4,00 m
+A:2,27 m²
+W.C FEM
+?
+A:2,27 m²
+W.C MASC
+?
+A:3,12 m²
+S. BOMBAS
+?
+A:101,68 m²
+COZINHA
+PD=4,00 m
+1186
+43
+202
+Rampa
+A:48,00 m²
+PALCO
+PD=3,93 m
+A:604,98 m²
+SALÃO DE FESTAS
+PD=4,40 m
+800
+600
+4720
+1388
+A:4,81 m²
+B. C/ FRALDÁRIO
+PD=2,84 m
+A:4,75 m²
+B. INCLUSIVO
+PD=2,84 m
+A:4,78 m²
+B. ACESS. MASC
+PD=2,84 m
+A:4,73 m²
+B. ACESS. FEM
+PD=2,84 m
+A:23,33 m²
+W.C. MASC
+PD=2,85 m
+A:21,58 m²
+W.C. FEM
+PD=2,85 m
+250
+20
+15
+193
+15
+150
+15
+190
+15
+191
+15
+149
+15
+189
+25
+87
+15
+98
+15
+98
+15
+95
+15
+94
+15
+124
+25
+85 15
+95
+15
+97
+15
+110
+15 104 15 103
+25
+30
+100
+143
+15
+254
+35
+100
+120
+123
+407
+1076
+339
+472
+160
+25
+25
+398
+189
+183
+15
+60
+68
+15
+65
+60
+15
+73
+100
+25
+110
+200
+609
+200
+550
+200
+300
+671
+430
+430
+669
+115
+165
+121
+115
+Novo resguardo 
+para os banheiros 
+h=220cm
+Novo resguardo 
+para os banheiros 
+h=220cm
+Substituir bacias 
+sanitárias de chão 
+por comuns
+Instalar bancada em 
+ardósia + 2 cubas
+Construir parede e 
+cobertura meia água 
+p/ área de 
+lavanderia 
+Instalar suporte de 
+rodos e vassouras
+Alinhar o dente 
+da parede com 
+o forro pra 
+evitar 
+problemas de 
+contaminação
+295
+124
+Substituir o lavatório de 
+panelas existente por 
+um em pedra ardósia ou 
+inox
+Sugestão: Estação lava 
+louças Hobart ecomax 603
+119
+J1
+J1
+J1
+J2
+J2
+J2
+J2
+J2
+J2
+J2
+J2
+J3
+J3
+J4
+P2
+P2
+P3
+P8
+P8
+P8
+P4
+P4
+P4
+P4
+P1
+P5
+P5
+P5
+P4
+P6
+P7
+P7
+P1
+P1
+P3
+Criar nova abertura 
+para porta 
+Rampa
+i=8,3%
+Construir rampa 
+com corrimão p/ 
+acesso ao salão
+P3
+Remover porta e 
+fechar abertura
+Remover janela e 
+fechar abertura
+Criar nova abertura 
+para porta 
+470
+194
+1006
+472
+Instalar pontos de 
+água para área de 
+bebedouro/lavage
+m de mãos
++1,70
++0,35
+125
+297
++0,50
++0,50
++0,50
++0,50
++0,40
++0,40
++0,50
++0,00
+-0,11
+-0,11
+A:80,18 m²
+HALL DE ENTRADA
+PD=3,61 m
+-0,12
+-0,12
++0,00
++0,00
++0,00
++0,00
+-0,05
+-1,82
+-1,67
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+257
+658
+25
+100
+640
+170
+121
+125
+10
+120
+130
+538
+i=8,3%
+-1,16
+i=8,3%
+Refazer rampa e escada 
+do acesso principal 
+(consultar ABNT NBR 9050)
+Instalar novos guarda-corpos 
+c/ corrimão duplo (consultar 
+ABNT NBR 9050)                
+Instalar novos guarda-corpos 
+c/ corrimão duplo (consultar 
+ABNT NBR 9050)                
+Refazer rampa e escada 
+do acesso principal 
+(consultar ABNT NBR 9050)
+i=8,3%
+-0,51
+P10
+Remover porta e 
+fechar abertura
+Remover porta e 
+fechar abertura
+Criar abertura na 
+bancada para 
+passagem
+Fachada Frontal
+Fachada Frontal
+Fachada Posterior
+Fachada Posterior
+Projeção 
+Pergolado
+52
+100
+10
+242
+115
+158
+95
+A:80,18 m²
+HALL DE ENTRADA
+PD=3,61 m
+A:48,00 m²
+PALCO
+PD=3,93 m
+A:604,98 m²
+SALÃO DE FESTAS
+PD=4,40 m
+A:101,68 m²
+COZINHA
+PD=4,00 m
+47
+220
+215
+220
+215
+210
+225
+82
+8
+91
+90
+338
+312
+48
+70
+53
+42
+77
+81
+97
+100
+162
+A:80,18 m²
+HALL DE ENTRADA
+PD=3,61 m
+Forro de Gesso acartonado -
+pintura esmalte
+PD: 3,45 m
+A: 168,64 m²
+Telha termoacústica 
+10%
+10%
+10%
+10%
+10%
+10%
+10%
+10%
+10%
+10%
+10%
+10%
+TODAS AS MEDIDAS DEVERÃO SER VERIFICADAS "IN LOCO"
+REPRODUÇÃO SOMENTE COM AUTORIZAÇÃO POR ESCRITO DO AUTOR DO PROJETO. LEI Nº. 9610 - LEI DO DIREITO AUTORAL
+ENDEREÇO DA OBRA:
+PROPRIETÁRIO:
+AUTOR DO PROJETO:
+RESPONSÁVEL TÉCNICO:
+DESCRIÇÃO:
+ÁREAS:
+ESCALA:
+DATA:
+DESENHO:
+REVISÃO:
+CREA nº.
+CREA nº.
+Nº DA PRANCHA:
+CNPJ:
+TIPO DE USO:
+IDENTIFICAÇÃO DO ESCRITÓRIO / CONSTRUTORA:
+CARIMBO DE APROVAÇÕES:
+ENDEREÇO - CIDADE-UF
+PÚBLICO
+PREFEITURA MUNICIPAL DE CATALÃO
+01.505.643/0001-50
+ENGº LEANDRO DAMAS DE OLIVEIRA
+1015845320/D-GO
+ENGº LEANDRO DAMAS DE OLIVEIRA
+1015845320/D-GO
+* Planta Baixa / Locação
+* Planta de Cobertura
+* Cortes
+* Fachadas
+TERRENO: 300.00 m²
+ÁREA CONSTRUÍDA: 150.00 m²
+ÁREA PERMEÁVEL: 100.00 m²
+TAXA DE OCUPAÇÃO: 50.00%
+TAXA DE PERMEABILIDADE: 33.00% 
+INDICADAS
+00 / 00 / 2000
+AUTOR
+-
+01
+01
+ARQUITETONICO
+Esc.: 1 : 100
+Planta Pavimento Térreo
+Esc.: 1 : 100
+Fachada Frontal
+Esc.: 1 : 100
+Fachada Posterior
+Esc.: 1 : 100
+Corte B-B
+Esc.: 1 : 100
+Corte A-A
+QUADRO DE ESQUADRIAS - JANELAS
+CÓD
+DIMENSÕES
+DESCRIÇÃO
+QTD
+LARGURA
+ALTURA
+PEITORIL
+J1
+2,00
+1,50
+1,00
+Janela de Vidro com esquadria de corre - 4 Folhas
+3
+J2
+2,00
+0,30
+2,42
+Janela de Vidro com esquadria de corre - 4 Folhas
+8
+J3
+1,00
+1,00
+1,50
+Janela Basculante com esquadria Maxim-ar - 1 Folha
+2
+J4
+1,54
+2,42
+-0,12
+Janela Fixa Vidro temperado
+1
+QUADRO DE ESQUADRIAS - PORTAS
+CÓD
+DIMENSÕES
+Descrição
+QTD
+LARGURA
+ALTURA
+P1
+0,80
+2,10
+Porta Lisa de madeira 1F- Simples
+3
+P2
+0,60
+2,10
+Porta Lisa de madeira 1F- Simples
+2
+P3
+1,00
+2,10
+Porta Lisa de madeira 1F- Simples
+3
+P4
+0,90
+2,10
+Porta Lisa de madeira 1F- Simples
+5
+P5
+0,70
+2,10
+Porta Lisa de madeira 1F- Simples
+3
+P6
+1,10
+2,42
+Porta pivotante de vidro 1F
+1
+P7
+3,00
+2,42
+Porta de correr - vidro temperado 4 folhas centrais
+2
+P8
+2,00
+2,10
+Porta de abrir dupla lisa de vidro
+3
+P9
+3,00
+2,10
+Porta de abrir dupla lisa de vidro
+1
+P10
+1,50
+2,10
+Porta Balcão 2F de correr
+1
+P11
+3,00
+3,90
+Vão livre
+1
+P12
+4,50
+2,10
+Portão basculante - chapas dobradas
+1
+P13
+1,00
+2,85
+Vão livre
+2
+Esc.: S/E
+Vista 3D
+Esc.: 1 : 200
+Planta de Cobertura
+

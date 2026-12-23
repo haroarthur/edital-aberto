@@ -1,0 +1,243 @@
+=== D08 PAGE 1 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 1 de 3
+DOCUMENTO DE FORMALIZAÇÃO DE DEMANDA
+Pelo presente instrumento, em atendimento à Lei 14.133/2021, encaminhe-se à consideração do(a) 
+Autoridade Competente da Fundo Municipal de Saúde, Documento de Formalização da Demanda – DFD para 
+análise e adoção das providências necessárias à abertura do processo de contratação.
+Unidade Requisitante 
+Fundo Municipal de Saúde, CNPJ:11.168.783/0001-33
+Antônio Fernando Amato Botelho dos Santos, 
+Objeto
+CREDENCIAMENTO de pessoa jurídica para futura e eventual contratação de empresa 
+especializada na prestação de serviços de cirurgias de catarata, incluindo consultas e exames, 
+cirurgia e pós-operatório, para atender às necessidades do Município do Cabo de Santo 
+Agostinho - PE
+Justificativa da Necessidade
+A presente contratação tem por objeto o credenciamento de empresa especializada na 
+prestação de serviços de cirurgias de catarata, incluindo consultas, exames, realização dos 
+procedimentos cirúrgicos e acompanhamento pós-operatório, visando atender às necessidades 
+da população do Município do Cabo de Santo Agostinho – PE.
+A necessidade da contratação decorre da elevada demanda existente por procedimentos 
+oftalmológicos especializados, especialmente cirurgias de catarata, patologia que representa 
+uma das principais causas de redução da capacidade visual e cegueira reversível, afetando 
+significativamente a qualidade de vida da população, sobretudo idosos e pacientes em situação 
+de vulnerabilidade social.
+A realização dos procedimentos é essencial para garantir o acesso da população aos serviços 
+especializados de saúde, promovendo a recuperação da capacidade visual, a melhoria das 
+condições de vida dos pacientes e a redução de agravamentos clínicos decorrentes da demora 
+no tratamento.
+O modelo de credenciamento mostra-se adequado diante da necessidade de atendimento 
+contínuo e da possibilidade de variação da demanda ao longo da execução contratual, 
+permitindo à Administração Pública ampliar a rede de prestadores aptos à execução dos 
+serviços, garantindo maior eficiência, cobertura assistencial e redução do tempo de espera dos 
+pacientes.
+Destaca-se que a eventual ausência da contratação poderá ocasionar aumento da demanda 
+reprimida, agravamento do quadro clínico dos pacientes e sobrecarga da rede pública municipal 
+de saúde, comprometendo a continuidade e a efetividade da assistência oftalmológica ofertada 
+à população.
+A contratação pretendida encontra respaldo nos princípios da eficiência, continuidade do serviço 
+
+=== D08 PAGE 2 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 2 de 3
+público e interesse público, previstos na Lei nº 14.133/2021, buscando assegurar atendimento 
+adequado, especializado e humanizado aos usuários do sistema público de saúde do Município 
+do Cabo de Santo Agostinho – PE.
+Dessa forma, o credenciamento pretendido mostra-se medida necessária para garantir a 
+adequada prestação dos serviços oftalmológicos especializados, assegurando maior acesso da 
+população aos procedimentos de cirurgia de catarata e contribuindo para a melhoria da 
+qualidade de vida dos munícipes.
+Data Prevista da Demanda
+A execução do objeto da presente Demanda deverá ser iniciada na data prevista de 10 de Junho de 
+2025.
+Alinhamento com o Plano de Contratação Anual
+A Prefeitura Municipal do Cabo de Santo Agostinho optou pela não elaboração do Plano Anual de 
+Contratações, por essa razão a presente demanda não possui alinhamento com o planejamento da 
+organização.
+Indicação da Equipe de Planejamento
+Joabe da Silva, Kátia Simony de Sá Carvalho
+Estudo Técnico Preliminar
+O presente documento formaliza necessidade fundamentada em Estudo Técnico Preliminar 
+acostado aos autos do presente procedimento nos termos do inciso I, artigo 18 da Lei 
+14.133/2021.
+ESPECIFICAÇÕES E ESTIMATIVA DA CONTRATAÇÃO
+Item
+Descrição
+Unidade
+Quant.
+Recorrência
+1
+301010072 -  CONSULTA MÉDICA EM OFTALMOLOGIA
+UN 
+18.000
+1
+2
+301010072 -  CONSULTA MÉDICA EM OFTALMOLOGIA (RETORNO)
+UN 
+7.200
+1
+3
+205020020 -  PAQUIMETRIA ULTRASSÔNICA
+UN 
+2.000
+1
+4
+205020089 -  ULTRASSONOGRAFIA DE GLOBO OCULAR / ORBITA 
+(MONOCULAR)
+UN 
+1.800
+1
+5
+211060011 -   BIOMETRIA ULTRASSÔNICA (MONOCULAR)
+UN 
+5.000
+1
+6
+211060020 -  BIOMICROSCOPIA DE FUNDO DE OLHO
+UN 
+2.000
+1
+7
+211060038 -  CAMPIMETRIA COMPUTADORIZADA OU MANUAL COM 
+GRÁFICO
+UN 
+1.800
+1
+8
+211060054 -  CERATOMETRIA
+UN 
+18.000
+1
+9
+211060089 -   ELETRORETINOGRAFIA
+UN 
+120
+1
+10
+211060100 -  FUNDOSCOPIA
+UN 
+18.000
+1
+11
+211060119 - GONIOSCOPIA
+UN 
+2.000
+1
+12
+211060127 - MAPEAMENTO DE RETINA
+UN 
+18.000
+1
+13
+211060143 -  MICROSCOPIA ESPECULAR DE CÓRNEA
+UN 
+1.800
+1
+14
+211060178 - RETINOGRAFIA COLORIDA BINOCULAR
+UN 
+18.000
+1
+15
+211060232 -  TESTE ORTÓPTICO
+UN 
+500
+1
+16
+211060259 - TONOMETRIA
+UN 
+18.000
+1
+17
+211060267 - TOMOGRAFÍA COMPUTADORIZADA DE CÓRNEA
+UN 
+2.000
+1
+
+=== D08 PAGE 3 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 3 de 3
+18
+211060283 -  TOMOGRAFIA DE COERÊNCIA ÓPTICA
+UN 
+600
+1
+19
+405010010 - CORRECAO CIRURGICA DE ENTROPIO E ECTROPIO
+UN 
+60
+1
+20
+405010125 -  RECONSTITUICAO PARCIAL DE PALPEBRA COM 
+TARSORRAFIA
+UN 
+12
+1
+21
+405030142 -  VITRECTOMIA POSTERIOR
+UN 
+24
+1
+22
+405030177 -  VITRECTOMIA POSTERIOR COM INFUSÃO DE 
+PERFLUOCARBONO/ÓLEO DE SILICONE/ENDOLASER
+UN 
+12
+1
+23
+405040202 -  TRATAMENTO DE PTOSE PALPEBRAL
+UN 
+24
+1
+24
+405050020 -  CAPSULOTOMIA A YAG LASER
+UN 
+1.800
+1
+25
+405050216 -  RECOBRIMENTO CONJUNTIVAL
+UN 
+1.800
+1
+26
+405050259 -  RETIRADA DE CORPO ESTRANHO DA CORNEA
+UN 
+600
+1
+27
+405050364 -  TRATAMENTO CIRURGICO DE PTERIGIO
+UN 
+1.800
+1
+28
+405050372 -  FACOEMULSIFICACAO C/ IMPLANTE DE LENTE INTRA- 
+OCULAR DOBRAVEL
+UN 
+4.800
+1
+Declaro que a formalização da demanda acima identificada se faz necessária pelos motivos expostos na 
+justificativa da necessidade do presente documento.
+Cabo de Santo Agostinho - PE, 26 de Maio de 2026
+________________________________________
+Joabe da Silva
+Superintendente da Atenção Primária
+________________________________________
+Kátia Simony de Sá Carvalho
+Diretora Geral
+

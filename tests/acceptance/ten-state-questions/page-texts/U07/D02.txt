@@ -1,0 +1,32 @@
+=== D02 PAGE 1 ===
+Secretaria Municipal de Saúde
+Prefeitura do Cabo de Santo Agostinho
+Página 001 de 001
+Resumo da Fila de Espera
+CENTRAL DE REGULACAO DO CABO DE SANTO AGOSTINHO
+Forma Organização: Todos   Forma de Apresentação: Geral   Classificação: Todos   Tipo Procedimento: ( 39901868 ) REG - CONSULTA EM OFTALMOLOGIA   Paciente: Todos
+Procedimento: Todos   Urgente: Não   Tipo de Arquivo: PDF   Unidade Solicitante: Todos   Área: Todos   Período: de 01/06/2025 até 04/06/2026   Microárea: Todos   Grupo: Todos
+SubGrupo: Todos   Procedimento Regulado: N
+Pendente
+Tipo Procedimento
+Fila de Espera
+Aguardando Análise
+Fila Espera Prestador
+Total
+Aguardando Autorização
+REG - CONSULTA EM OFTALMOLOGIA
+3554
+30
+0
+0
+3584
+0
+0
+30
+0
+3554
+Total Geral
+0
+3584
+Emitido por Daiana Girlei da SIlva Oliveira em 04/06/2026 - 11:33 BRT | CELK SAÚDE v3.1.325.1 - CELK SISTEMAS LTDA
+

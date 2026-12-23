@@ -1,0 +1,3201 @@
+=== D01 PAGE 1 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+Processo Administrativo nº 249/2026 —- COMPRAS.GOV-SEDETEC
+
+A Comissão Permanente de Licitação da Companhia Estadual de Habitação e Obras
+Públicas - CEHOP, nomeada através da Portaria nº 32/2026 de 13 de maio de 2026,
+publicada no Diário Oficial do Estado - DOE em 18 de maio do corrente ano, torna
+público, a abertura do procedimento licitatório na modalidade CONCORRÊNCIA
+ELETRÔNICA Nº 10/2026, conforme objeto abaixo descrito:
+
+OBJETO: EXECUÇÃO DE LEVANTAMENTO HIDROGRÁFICO (BATIMETRIA) NO
+RIO SERGIPE, COMPREENDENDO O TRECHO SITUADO ENTRE A ISÓBATA DE 5
+(CINCO) METROS NA BARRA ATÉ O MARCO DE 24 (VINTE E QUATRO)
+QUILÔMETROS RIO ACIMA.
+
+VALOR GLOBAL ESTIMADO: R$ 560.666,67 (Quinhentos e Sessenta Mil,
+Seiscentos e Sessenta e Seis Reais e Sessenta e Sete Centavos).
+
+PRAZO DE EXECUÇÃO: 65 (Sessenta e Cinco) dias.
+
+DATA DE ABERTURA: 06 de outubro de 2026 às 09:00 horas.
+
+LOCAL: Portal Licitanet (https://licitanet.com.br)
+
+CRITÉRIO DE JULGAMENTO: Técnica e Preço
+
+REGIME DE EXECUÇÃO: Empreitada Global
+
+RECURSOS: Unidade Orçamentária: 191050 — Classificação Funcional Programática:
+19.661.0027 - Projeto/Atividade: 0927 — Elemento de Despesa: 33903500 — Fontes de
+Recursos: 1500000000.
+
+BASE LEGAL: Lei nº 14.133/2021 e legislações correlatas.
+
+PARECER JURÍDICO: PGE Nº 2624/2026, datado de 28/08/2026
+
+MODO DE DISPUTA: FECHADO
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+=== D01 PAGE 2 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+EDITAL
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+Processo Administrativo nº 249/2026 —- COMPRAS.GOV-SEDETEC
+
+A COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS DE
+SERGIPE - CEHOP/SE, Sociedade de Economia Mista Estadual, Pessoa Jurídica de
+Direito Privado, integrante da Administração Indireta do Estado de Sergipe, vinculada à
+Secretaria de Estado e do Desenvolvimento Urbano e Infraestrutura - SEDURBI, por sua
+Comissão Permanente de Licitação de Obras e Serviços de Engenharia, nomeada pela
+Portaria nº 32/2026 de 18 de maio de 2026, publicada no Diário Oficial do Estado - DOE
+em 18/05/2026, assim composta: Presidente - Maria Analia Lima, Membros — Gustavo
+Fontes Rosa, Maria Aparecida do Nascimento, Wellington Elias Andrade e Secretária
+Silvana Guimarães Xavier, com sede em Aracaju, Capital do Estado de Sergipe, na
+Avenida Adélia Franco, 3.035 no D.LA, CEP: 49.027-010, torna público para
+conhecimento dos interessados, a abertura do procedimento licitatório na modalidade de
+CONCORRÊNCIA, na forma ELETRÔNICA, decorrente do PROCESSO
+ADMINISTRATIVO Nº 249/2026 — COMPRAS.GOV-SEDETEC, nos termos da Lei nº
+14.133/2021, da Lei nº 9.069/1995, da Lei nº 10.192/2001, da Lei Complementar nº
+123/2006, da Lei Estadual nº 5.848/2006, da Lei Estadual nº 8.747/2020, da Lei
+Estadual nº 9.156/2023, da Lei Estadual nº 9.166/2023, do Decreto Estadual nº
+342/2023, do Decreto Estadual nº 368/2023 e demais legislação aplicável, bem como
+nas disposições contidas neste Edital e seus anexos, na forma abaixo:
+
+1. DO OBJETO E DAS DISPOSIÇÕES PRELIMINARES
+
+1.1. A presente licitação tem por objeto a Execução de Levantamento Hidrográfico
+(Batimetria) no Rio Sergipe, Compreendendo o Trecho Situado Entre a Isóbata de
+5 (Cinco) Metros na Barra até o Marco de 24 (vinte e quatro) Quilômetros Rio
+Acima, nos termos deste Edital e de seus Anexos.
+
+1.2 Esta licitação será processada sob a modalidade de CONCORRÊNCIA, na forma
+ELETRÔNICA, com critério de julgamento de TECNICA E PREÇO e modo de disputa
+FECHADO, com regime de execução do seu objeto EMPREITADA GLOBAL e de
+acordo com as condições estabelecidas no presente instrumento convocatório. Todos
+os serviços deverão ser executados em total observância às especificações técnicas
+fornecidas pela CEHOP/SE e demais normas em vigor;
+
+1.3. Esta licitação será realizada em sessão pública, por meio da internet, com
+condições de segurança — criptografia e autenticação — em todas as suas fases,
+mediante o sistema LICITANET, no endereço eletrónico: (https://licitanet.com.br).
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+=== D01 PAGE 3 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+1.4. O Edital e demais atos pertencentes ao certame poderão ser obtidos por meio do
+site oficial do CEHOP/SE: www.cehop.se.gov.br e cpl.cehop(Dcehop.se.gov.br e
+ainda por meio do site www .licitanet.com.br ou do site
+
+www.pncp.gov.br/app/editais.
+
+2. DO ORÇAMENTO REFERENCIAL E DA DOTAÇÃO ORÇAMENTÁRIA
+
+2.1 As despesas decorrentes da contratação do objeto desta licitação correrão à conta
+dos recursos consignados no orçamento do Governo Estadual para os exercícios
+alcançados pelo prazo de vigência do contrato, no valor estimado do Orçamento
+Referencial de R$ 560.666,67 (Quinhentos e Sessenta Mil, Seiscentos e
+Sessenta e Seis Reais e Sessenta e Sete Centavos), com a seguinte
+classificação orçamentária: Unidade Orçamentária: 191050 — Classificação
+Funcional Programática: 19.661.0027 - Projeto/Atividade: 0927 — Elemento de
+Despesa: 33903500 — Fontes de Recursos: 1500000000.
+
+3. DOS PRAZOS DE EXECUÇÃO E DE VIGÊNCIA
+
+3.1. O prazo de execução do Contrato será de 65 (sessenta e cinco) dias, contados a
+partir da data de emissão, pela CONTRATANTE, da respectiva Ordem de Serviço;
+
+3.2. O prazo de vigência do Contrato será de 110 (cento e dez) dias, contado da
+assinatura, compreendendo o prazo de execução de 65 (sessenta e cinco) dias,
+contado da emissão da Ordem de Serviço, e os prazos necessários ao recebimento
+provisório e definitivo do objeto, admitida prorrogação na forma da Lei nº
+14.133/2021, quando devidamente formalizada.
+
+3.3. Os prazos de execução e de vigência poderão ser prorrogados nas hipóteses
+legalmente admitidas, inclusive quando a emissão da Ordem de Serviço, o início ou a
+continuidade da execução forem retardados, suspensos ou interrompidos por fato
+imputável à CONTRATANTE, mediante a correspondente formalização.
+
+4. DA FUNDAMENTAÇÃO
+
+4.1. Fundamenta-se este certame nos termos da Lei nº 14.133/2021, da Lei nº
+9.069/1995, da Lei nº 10.192/2001, da Lei Complementar nº 123/2006, da Lei Estadual
+nº 5.848/2006, da Lei Estadual nº 8.747/2020, da Lei Estadual nº 9.156/2023, da Lei
+Estadual nº 9.166/2023, do Decreto Estadual nº 342/2023, do Decreto Estadual nº
+368/2023 e demais legislação aplicável, bem como nas disposições contidas neste
+Edital e seus Anexos.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+=== D01 PAGE 4 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+5. DA PARTICIPAÇÃO NA LICITAÇÃO
+
+5.1. Poderão participar desta licitação os interessados que estiverem previamente
+credenciados no Sistema de Cadastramento Unificado de Fornecedores — SICAF e/ou
+no Registro Cadastral da CEHOP/SE.
+
+5.1.1. Os interessados deverão atender às condições exigidas no cadastramento no
+SICAF e/ou no Registro Cadastral da CEHOP até o terceiro dia útil anterior à data
+prevista para recebimento das propostas.
+
+5.1.2. É de responsabilidade do cadastrado conferir a exatidão dos seus dados
+cadastrais nos sistemas relacionados neste item e mantê-los atualizados junto aos
+órgãos ou entidades responsáveis pela informação, devendo proceder, imediatamente,
+à correção ou à alteração dos registros tão logo identifique incorreção ou aqueles se
+tornem desatualizados.
+
+5.1.3. A não observância do disposto neste item poderá ensejar inabilitação.
+
+5.1.4. As licitantes que possuam interesse em efetuar sua inscrição no Registro
+Cadastral do CEHOP/SE deverão a requerer junto à Comissão de Registro Cadastral
+da empresa por meio de protocolo no sistema e-DOC Sergipe disponível no endereço
+www .edocsergipe.se.gov.br, com contato para esclarecimentos através do telefone
+(79) 3218-4122 ou do e-mail cadastro.fornecedores(dcehop.se.gov.br.
+
+5.2. Estarão impedidos de participar, direta ou indiretamente, de qualquer fase deste
+processo licitatório os interessados que se enquadrem em uma ou mais das situações
+a seguir:
+
+5.2.1. Aquele que não atenda às condições deste Edital e seu(s) anexo(s);
+
+5.2.2. Empresa, isoladamente ou em consórcio, responsável pela elaboração do
+projeto básico ou do projeto executivo, ou empresa da qual o autor do projeto seja
+dirigente, gerente, controlador, acionista ou detentor de mais de 5% (cinco por cento)
+do capital com direito a voto, responsável técnico ou subcontratado, quando a licitação
+versar sobre obra, serviços ou fornecimento de bens a ela necessários. Equiparam-se
+aos autores do projeto as empresas integrantes do mesmo grupo econômico;
+
+5.2.3. Pessoa física ou jurídica que se encontre, ao tempo da licitação, impossibilitada
+de participar da licitação em decorrência de sanção que lhe foi imposta, incluindo a
+sanção de impedimento de licitar e contratar imposta pela Administração Pública Direta
+ou Indireta do Estado de Sergipe e a sanção de declaração de inidoneidade para licitar
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+=== D01 PAGE 5 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+ou contratar imposta em qualquer esfera. O impedimento de que trata este subitem
+será também aplicado ao licitante que atue em substituição a outra pessoa, física ou
+jurídica, com o intuito de burlar a efetividade da sanção a ela aplicada, inclusive a sua
+controladora, controlada ou coligada, desde que devidamente comprovado o ilícito ou
+a utilização fraudulenta da personalidade jurídica do licitante;
+
+5.2.4. Aquele que mantenha vínculo de natureza técnica, comercial, econômica,
+financeira, trabalhista ou civil com dirigente do órgão ou entidade contratante ou com
+agente público que desempenhe função na licitação ou atue na fiscalização ou na
+gestão do contrato, ou que deles seja cônjuge, companheiro ou parente em linha reta,
+colateral ou por afinidade, até o terceiro grau;
+
+5.2.5. Empresas controladoras, controladas ou coligadas, nos termos da Lei nº
+6.404/1976, concorrendo entre si;
+
+5.2.6. Pessoa física ou jurídica que, nos 5(cinco) anos anteriores à divulgação deste
+Edital, tenha sido condenada judicialmente, com trânsito em julgado, por exploração de
+trabalho infantil, por submissão de trabalhadores a condições análogas às de escravo
+ou por contratação de adolescentes nos casos vedados pela legislação trabalhista;
+
+5.2.7. Agente público de órgão ou entidade licitante, devendo ser observadas as
+situações que possam configurar conflito de interesses no exercício ou após o
+exercício do cargo ou emprego, nos termos da legislação que disciplina a matéria. A
+vedação de que trata este subitem se estende a terceiro que auxilie a condução da
+licitação na qualidade de integrante de equipe de apoio, profissional especializado ou
+funcionário ou representante de empresa que preste assessoria técnica;
+
+5.2.8. Em licitações e contratações realizadas no âmbito de projetos e programas
+parcialmente financiados por agência oficial de cooperação estrangeira ou por
+organismo financeiro internacional com recursos do financiamento ou da contrapartida
+nacional, não poderá participar pessoa física ou jurídica que integre o rol de pessoas
+
+sancionadas por essas entidades ou que seja declarada inidônea nos termos da Lei nº
+14.133/2021;
+
+5.2.9. Empresas que estejam sob processo de dissolução ou liquidação, falência,
+concordata e recuperação judicial ou extrajudicial. As empresas em recuperação
+judicial ou extrajudicial poderão participar da licitação se comprovarem a existência de
+plano de recuperação homologado, aprovado ou autorizado pelo juízo competente;
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+
+=== D01 PAGE 6 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+5.2.10. Organizações da Sociedade Civil de Interesse Público —- OSCIP, atuando nessa
+condição;
+
+5.3. As microempresas e a empresas de pequeno porte poderão participar da licitação
+com tratamento diferenciado e simplificado, na forma da Lei Complementar nº
+123/2006, da Lei Estadual nº 8.747/2020 e do artigo 4º da Lei nº 14.133/2021,
+observadas as seguintes disposições:
+
+5.3.1. Os benefícios de que tratam este item não se aplicam às licitações cujo valor
+estimado for superior à receita bruta máxima admitida para fins de enquadramento
+como empresa de pequeno porte;
+
+5.3.2. A obtenção de benefícios a que se refere este item fica limitada às
+microempresas e às empresas de pequeno porte que, no ano-calendário de realização
+da licitação, ainda não tenham celebrado contratos com a Administração Pública cujos
+valores somados extrapolem a receita bruta máxima admitida para fins de
+enquadramento como empresa de pequeno porte, devendo a licitante apresentar
+Declaração de observância desse limite, conforme modelo ANEXO XIII;
+
+5.3.3. As licitantes que, mesmo enquadradas como microempresa ou empresa de
+pequeno porte, não atendam os requisitos dos subitens anteriores, poderão participar
+normalmente do certame, porém, em igualdade de condições com as empresas não
+enquadradas no regime diferenciado e simplificado.
+
+5.4. Às cooperativas que comprovarem ter auferido, no ano-calendário anterior, receita
+bruta até o limite definido no inciso Il do caput do artigo 3º da Lei Complementar nº
+123/2006, será estendido o mesmo tratamento diferenciado e simplificado dispensado
+às microempresas e às empresas de pequeno porte, conforme artigo 34, da Lei nº
+11.488/2007, observadas as mesmas exigências e condições do item 5.3. e seus
+subitens.
+
+5.5. Será admitida a participação de empresas reunidas em consórcio,
+observadas as disposições do art. 15 da Lei nº 14.133/2021 e as seguintes
+condições:
+
+5.5.1. apresentação de compromisso público ou particular de constituição de
+consórcio, subscrito pelas consorciadas, com indicação da empresa líder, responsável
+pela representação perante a Administração;
+
+5.5.2. vedação de participação de empresa consorciada, na mesma licitação, de forma
+isolada ou integrada em mais de um consórcio;
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+
+=== D01 PAGE 7 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+5.5.3. responsabilidade solidária das consorciadas pelos atos praticados na licitação e
+pela execução do contrato;
+
+5.5.4. para fins de habilitação técnica, será admitido o somatório dos quantitativos
+comprovados pelas consorciadas; para a habilitação econômico-financeira, será
+admitido o somatório dos valores de cada integrante;
+
+5.5.5. quando exigida qualificação econômico-financeira mínima, será aplicado ao
+consórcio o acréscimo de 30% sobre o valor exigido do licitante individual, exceto se
+formado integralmente por microempresas ou empresas de pequeno porte;
+
+5.5.6. caso vencedor, o consórcio deverá ser formalmente constituído e registrado
+antes da assinatura do contrato.
+
+5.6. A participação no certame dar-se-á por meio da digitação da senha pessoal e
+intransferível do representante credenciado e subsequente encaminhamento da
+proposta de preços e dos documentos de habilitação, por meio do sistema eletrônico
+LICITANET, no endereço eletrônico www.licitanet.com.br, opção "Acesso
+Identificado", observando data e horário limite estabelecidos.
+
+5.6.1. O licitante responsabiliza-se exclusiva e formalmente pelas transações
+efetuadas em seu nome, assume como firmes e verdadeiras suas propostas, inclusive
+os atos praticados diretamente ou por seu representante, excluída a responsabilidade
+do provedor do sistema ou do órgão ou entidade promotora da licitação por eventuais
+danos decorrentes de uso indevido das credenciais de acesso, ainda que por terceiros;
+
+5.6.2. Caberá ao licitante acompanhar as operações no sistema eletrônico durante a
+sessão pública da licitação, ficando responsável pelo ônus decorrente da perda de
+negócios diante da inobservância de quaisquer mensagens emitidas pelo sistema ou
+de sua desconexão;
+
+5.6.3 O andamento do procedimento de licitação deve ser acompanhado diariamente
+pelos participantes por meio do sistema eletrônico LICITANET, no endereço eletrônico
+www .licitanet.com.br, que veiculará avisos, convocações, diligências, desclassificações
+e inabilitações de licitantes, justificativas e outras decisões referentes ao procedimento.
+
+6. DA APRESENTAÇÃO DA PROPOSTA E DOS DOCUMENTOS DE HABILITAÇÃO
+
+6.1. Na presente licitação, a fase de habilitação sucederá as fases de apresentação e
+julgamento das Propostas Técnica e de Preço.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+=== D01 PAGE 8 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+6.2. Os licitantes encaminharão, exclusivamente por meio do sistema eletrônico, até a
+data e o horário estabelecidos para abertura da sessão pública, em arquivos
+eletrônicos distintos:
+
+6.2.1. A Proposta Técnica, instruída com os documentos e elementos exigidos no
+Capítulo 9 deste Edital; e
+
+6.2.2. A Proposta de Preço, contendo o valor global ofertado e os demais elementos
+previstos no Capítulo 7 deste Edital.
+
+6.2.3. A Proposta Técnica e a Proposta de Preço deverão ser apresentadas de forma
+separada, observada a operacionalidade da plataforma eletrônica e preservado o sigilo
+da Proposta de Preço até o momento de sua análise, após o julgamento técnico, na
+forma do art. 36, 8 2º, da Lei nº 14.133/2021.
+
+6.2.4. Os documentos relativos à habilitação serão exigidos somente em momento
+posterior ao julgamento das propostas e apenas do licitante provisoriamente
+classificado em primeiro lugar.
+
+6.3. No cadastramento da proposta inicial, o licitante declarará, em campo próprio do
+sistema, que:
+
+6.3.1. Está ciente e concorda com as condições contidas no Edital e seus Anexos, bem
+como de que a proposta apresentada compreende a integralidade dos custos para
+atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis
+trabalhistas, nas normas infralegais, nas convenções coletivas de trabalho e nos
+termos de ajustamento de conduta vigentes na data de sua entrega em definitivo e que
+cumpre plenamente os requisitos de habilitação definidos no instrumento convocatório;
+
+6.3.2. Não emprega menor de 18 anos em trabalho noturno, perigoso ou insalubre e
+não emprega menor de 16 anos, salvo menor, a partir de 14 anos, na condição de
+aprendiz, nos termos do inciso XXXIII, do artigo 7º da Constituição Federal;
+
+6.3.3. Não possui empregados executando trabalho degradante ou forçado,
+observando o disposto nos incisos Ill e IV do artigo 1º e no inciso III do artigo 5º da
+Constituição Federal;
+
+6.3.4. Cumpre as exigências de reserva de cargos prevista em lei para pessoa com
+deficiência e para reabilitado da Previdência Social (artigo 93 da Lei Federal nº
+8.213/1991), para aprendiz (artigo 51 do Decreto Federal nº 9.579/2018) e para
+mulheres vítimas de violência doméstica e familiar (Lei Estadual nº 9.166/2023), bem
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+=== D01 PAGE 9 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+como demais reservas de cargos previstas na legislação e em outras normas
+específicas.
+
+6.4. O licitante organizado em cooperativa deverá declarar, ainda, em campo próprio
+do sistema eletrônico, que cumpre os requisitos estabelecidos no artigo 16 da Lei nº
+14.133/2021.
+
+6.5. O licitante enquadrado como microempresa, empresa de pequeno porte ou
+sociedade cooperativa deverá declarar, ainda, em campo próprio do sistema
+eletrônico, que cumpre os requisitos estabelecidos no artigo 3º da Lei Complementar
+nº 123/2006, estando apto a usufruir do tratamento favorecido estabelecido em seus
+artigos 42 a 49, observado o disposto nos $ 1º ao 3º do artigo 4º da Lei nº
+14.133/2021.
+
+6.5.1. A assinalação do campo “não” apenas produzirá o efeito de o licitante não ter
+direito ao tratamento favorecido previsto na Lei Complementar nº 123/2006, mesmo
+que microempresa, empresa de pequeno porte ou sociedade cooperativa.
+
+6.6. A falsidade das declarações de que tratam os itens 6.3 a 6.5 sujeitará o licitante às
+sanções previstas na Lei nº 14.133/2021 e neste Edital. Havendo disponibilidade no
+sistema, as declarações acima deverão ser efetuadas eletronicamente, devendo o
+licitante assinalar em campo próprio do sistema. Caso inexista campo apropriado no
+sistema, tais declarações deverão ser apresentadas por escrito, no sistema, com data
+e local de sua realização e assinatura do responsável.
+
+6.7. Até a data e horário da entrega das propostas, o licitante poderá retirar ou
+substituir a proposta anteriormente apresentada.
+
+6.8. Não haverá ordem de classificação na etapa de apresentação das Propostas
+Técnica e de Preço, a qual será definida somente após a abertura da sessão pública e
+o julgamento realizado na forma deste Edital.
+
+6.9. Os documentos que compõem as Propostas Técnica e de Preço serão
+disponibilizados para acesso público após a respectiva abertura e no momento
+processual cabível, observados a legislação aplicável e os recursos de sigilo e
+divulgação da plataforma eletrônica.
+
+6.10. Caberá ao licitante acompanhar as operações no sistema eletrônico durante a
+sessão pública da licitação, ficando responsável pelo ônus decorrente da perda de
+negócios diante da inobservância de quaisquer mensagens emitidas pelo sistema ou
+de sua desconexão.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+=== D01 PAGE 10 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+6.11. O licitante deverá comunicar imediatamente ao provedor do sistema qualquer
+acontecimento que possa comprometer o sigilo ou a segurança, para imediato
+bloqueio de acesso.
+
+7. DO PREENCHIMENTO DA PROPOSTA
+
+7.1. A Proposta de Preço deverá ser cadastrada exclusivamente por meio do sistema
+eletrônico, em campo próprio, até a data e o horário fixados para a abertura da sessão
+pública, observado o disposto no item 6.2 deste Edital.
+
+7.2. O cadastramento da Proposta de Preço não poderá conter elementos que
+permitam a identificação do licitante antes do momento processual próprio, sob pena
+de desclassificação.
+
+7.3. Todas as especificações, condições, prazos e obrigações constantes da proposta
+vincularão o licitante.
+
+7.4. Nos valores propostos deverão estar incluídos todos os custos diretos e indiretos
+necessários à execução integral do objeto, incluindo mão de obra, encargos
+trabalhistas, previdenciários, tributários e comerciais, equipamentos, embarcação,
+mobilização e desmobilização, combustíveis, softwares, logística, hospedagem,
+alimentação, seguros, emissão de ART/RRT, elaboração e entrega dos produtos
+técnicos, bem como quaisquer outras despesas incidentes.
+
+7.5. Os preços ofertados serão de exclusiva responsabilidade do licitante, não lhe
+assistindo o direito de pleitear alteração sob alegação de erro, omissão ou qualquer
+outro pretexto.
+
+7.6. Se o regime tributário da empresa implicar recolhimento de tributos em
+percentuais variáveis, a cotação deverá considerar a média dos efetivos recolhimentos
+dos últimos 12 (doze) meses, sem prejuízo das retenções legalmente cabíveis no
+momento do pagamento.
+
+7.7. A apresentação da proposta implica plena ciência e aceitação das condições
+estabelecidas neste Edital e seus anexos, bem como o compromisso de executar o
+objeto em estrita conformidade com as especificações técnicas, os prazos e os
+produtos entregáveis previstos no Termo de Referência.
+
+7.8. O prazo de validade da Proposta de Preço não poderá ser inferior a 60 (sessenta)
+dias, contados da data de abertura da sessão pública.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+10
+
+=== D01 PAGE 11 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+7.9. A data-base do orçamento referencial e da proposta é agosto de 2026.
+
+7.10. Os licitantes deverão observar o valor máximo aceitável fixado pela
+Administração, correspondente a R$ 560.666,67 (quinhentos e sessenta mil,
+seiscentos e sessenta e seis reais e sessenta e sete centavos), sem prejuízo da
+análise de exequibilidade e da adequação da proposta às exigências do instrumento
+convocatório.
+
+7.11. Da proposta de preço
+7.11.1. A Proposta de Preço deverá conter, no mínimo:
+
+a) o valor global proposto para a execução integral do objeto, expresso em algarismos
+e por extenso, em moeda corrente nacional;
+
+b) a identificação do objeto, em conformidade com este Edital e o Termo de
+Referência;
+
+c) o prazo de execução de 65 (sessenta e cinco) dias corridos;
+
+d) o prazo de validade da proposta, observado o item 7.8 deste Edital; e
+
+e) a declaração de que o valor proposto compreende todos os custos e encargos
+necessários à execução integral do objeto.
+
+7.11.2. A licitante deverá declarar que executará os serviços em conformidade com as
+exigências técnicas previstas neste Edital e no Termo de Referência, observando a
+legislação ambiental, trabalhista, previdenciária, fiscal, marítima e de segurança
+aplicável.
+
+7.11.3. O preço proposto deverá considerar que o pagamento será realizado em
+parcela única, após a entrega integral dos produtos previstos no Termo de Referência,
+o recebimento definitivo e a liquidação da despesa.
+
+7.11.4. A Ficha Cadastral constante do Anexo XII será exigida exclusivamente do
+licitante vencedor, para fins de formalização contratual e cadastramento, não
+integrando a Proposta de Preço.
+
+7.12. Será exigida garantia de proposta, na forma do art. 58 da Lei nº 14.133/2021, no
+montante correspondente a 1% (um por cento) do valor estimado da contratação, a ser
+apresentada juntamente com a proposta, nas modalidades legalmente admitidas.
+
+7.12.1. A garantia de proposta será devolvida aos licitantes no prazo de 10 (dez) dias
+úteis, contado da assinatura do contrato ou da data em que for declarada fracassada a
+licitação.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+11
+
+=== D01 PAGE 12 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+7.12.2. A recusa injustificada em assinar o contrato ou a não apresentação dos
+documentos exigidos para a contratação implicará a execução integral da garantia de
+proposta.
+
+7.12.3. A garantia de proposta poderá ser prestada nas seguintes modalidades:
+
+a) caução em dinheiro ou em títulos da dívida pública emitidos sob a forma escritural,
+mediante registro em sistema centralizado de liquidação e de custódia autorizado pelo
+Banco Central do Brasil e avaliados por seus valores econômicos, conforme definido
+pelo Ministério da Economia;
+
+b) seguro-garantia;
+
+c) fiança bancária emitida por banco ou instituição financeira devidamente autorizada a
+operar no País pelo Banco Central do Brasil; ou
+
+d) título de capitalização custeado por pagamento único, com resgate pelo valor total.
+
+8. DA ABERTURA DA SESSÃO, DO JULGAMENTO E DA CLASSIFICAÇÃO DAS
+PROPOSTAS
+
+8.1. 8.1. A abertura da presente licitação ocorrerá automaticamente em sessão
+pública, por meio do sistema eletrônico, na data, no horário e no endereço eletrônico
+indicados neste Edital.
+
+8.2. Os licitantes poderão retirar ou substituir a proposta ou os documentos de
+habilitação, quando for o caso, anteriormente inseridos no sistema, até a abertura da
+sessão pública.
+
+8.2.1. A identificação da licitante nos documentos integrantes da Proposta Técnica não
+constitui irregularidade.
+
+8.2.2. . A Proposta de Preço deverá observar as regras de sigilo e de não identificação
+estabelecidas pela plataforma eletrônica e por este Edital, sendo vedada a inserção de
+elemento que comprometa o sigilo da proposta antes do momento processual próprio.
+
+8.2.3. . A desclassificação de proposta será sempre fundamentada e registrada no
+sistema, com acompanhamento em tempo real por todos os participantes.
+
+8.3. O sistema disponibilizará campo próprio para troca de mensagens entre o Agente
+de Contratação/Comissão e os licitantes.
+
+8.4. O procedimento observará o modo de disputa FECHADO, nos termos do art. 56, $
+2º, da Lei nº 14.133/2021.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+12
+
+=== D01 PAGE 13 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+8.5. O julgamento das propostas observará a sequência e os procedimentos a seguir:
+
+8.5.1. Os licitantes apresentarão, simultaneamente, em arquivos eletrônicos distintos, a
+Proposta Técnica e a Proposta de Preço, na forma prevista neste Edital.
+
+8.5.2. A partir do horário previsto para a abertura da sessão pública, serão abertas e
+analisadas inicialmente as Propostas Técnicas, para atribuição das respectivas notas
+técnicas, segundo os critérios estabelecidos neste Edital e no Termo de Referência.
+
+8.5.3. Concluído o julgamento das Propostas Técnicas, serão abertas e analisadas as
+Propostas de Preço dos licitantes, para verificação de sua aceitabilidade, atribuição da
+nota de preço e cálculo da nota final, conforme os critérios de ponderação previstos
+neste Edital.
+
+8.5.4. Não haverá etapa de lances.
+
+8.5.5. Quando a desconexão do sistema eletrônico para o Agente de Contratação ou a
+Comissão de Contratação persistir por tempo superior a 10 (dez) minutos, a sessão
+pública será suspensa e reiniciada somente após decorridas 24 (vinte e quatro) horas
+da comunicação do fato aos participantes, no sítio eletrônico utilizado para divulgação.
+
+8.6. Não se tratando de licitação exclusiva para microempresas e empresas de pequeno
+porte, será assegurado o tratamento favorecido previsto nos arts. 44 e 45 da Lei
+Complementar nº 123/2006.
+
+8.6.1. Na licitação julgada pelo critério de técnica e preço, a situação de empate ficto
+será apurada mediante o resultado da ponderação entre as notas técnica e de preço,
+considerando-se empatadas as microempresas e empresas de pequeno porte cuja
+nota final se situe em faixa de até 10% (dez por cento) inferior à nota final obtida pela
+proposta mais bem classificada apresentada por empresa de maior porte.
+
+8.6.2. A microempresa ou empresa de pequeno porte mais bem classificada, nas
+condições do subitem anterior, será convocada pelo sistema para apresentar nova
+Proposta de Preço, em valor inferior ao da proposta da primeira colocada, no prazo de
+5 (cinco) minutos controlados pelo sistema, contados após a comunicação automática
+para tanto;
+
+8.6.3. Apresentada nova Proposta de Preço e considerada aceitável, serão
+recalculadas a nota de preço e a nota final da microempresa ou empresa de pequeno
+porte, que será classificada conforme o novo resultado obtido;
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+13
+
+=== D01 PAGE 14 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+8.6.4. Caso a microempresa ou empresa de pequeno porte mais bem classificada não
+apresente nova Proposta de Preço no prazo estabelecido, serão convocadas as
+demais licitantes enquadradas na situação de empate ficto, na ordem de classificação,
+para o exercício do mesmo direito
+
+8.6.5. No caso de equivalência das notas finais das microempresas e empresas de
+pequeno porte que se encontrem na situação de empate ficto, será realizado sorteio
+entre elas para definir a ordem de convocação.
+
+8.7. Persistindo o empate após a aplicação do tratamento favorecido previsto nos itens
+anteriores, serão observados os critérios de desempate previstos no art. 60 da Lei nº
+14.133/2021, nesta ordem:
+
+8.7.1. Proposta final, hipótese em que os licitantes empatados poderão apresentar
+nova proposta em ato contínuo à classificação;
+
+8.7.2. Avaliação do desempenho contratual prévio dos licitantes, para a qual deverão
+preferencialmente ser utilizados registros cadastrais para efeito de atesto de
+cumprimento de obrigações previstos nesta Lei;
+
+8.7.3. Desenvolvimento pelo licitante de ações de equidade entre homens e mulheres
+no ambiente de trabalho, conforme regulamento;
+
+8.7.4. Desenvolvimento pelo licitante de programa de integridade, conforme
+orientações dos órgãos de controle.
+
+8.8. Persistindo o empate, será assegurada preferência, sucessivamente, aos bens e
+serviços produzidos ou prestados por:
+
+8.8.1. Empresas estabelecidas no Estado de Sergipe;
+8.8.2. Empresas brasileiras;
+
+8.8.3. Empresas que invistam em pesquisa e no desenvolvimento de tecnologia no
+País;
+
+8.8.4. Empresas que comprovem a prática de mitigação, nos termos da Lei nº
+12.187/2009.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+14
+
+=== D01 PAGE 15 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+8.11. DA ACEITABILIDADE E DA DESCLASSIFICAÇÃO DAS PROPOSTAS DE
+PREÇO
+
+8.11.1. Após a abertura das Propostas de Preço, na fase processual própria, o Agente
+de Contratação ou a Comissão de Contratação verificará sua conformidade com as
+exigências deste Edital, do Termo de Referência e de seus anexos, especialmente
+quanto ao valor máximo aceitável, à exequibilidade e às condições técnicas e
+comerciais ofertadas.
+
+8.11.2. Será desclassificada a Proposta de Preço que:
+a) contenha vícios insanáveis;
+
+b) não obedeça às especificações técnicas, aos prazos, às condições de execução ou
+às demais exigências estabelecidas neste Edital, no Termo de Referência ou em seus
+anexos;
+
+c) apresente preço global superior ao valor máximo aceitável fixado pela
+Administração;
+
+d) apresente indícios de inexequibilidade e não tenha sua exequibilidade demonstrada,
+quando exigido pela Administração;
+
+e) apresente desconformidade com quaisquer outras exigências deste Edital ou de
+seus anexos, desde que insanável; ou
+
+8.11.3. A desclassificação será sempre motivada e registrada no sistema eletrônico,
+assegurado aos licitantes o acompanhamento dos atos praticados no certame.
+
+8.12. DO SOBREPREÇO E DA ANÁLISE DE EXEQUIBILIDADE
+
+8.12.1. Será considerada com sobrepreço a Proposta de Preço cujo valor global
+supere o valor máximo aceitável estabelecido pela Administração, correspondente ao
+Orçamento Referencial da CEHOP/SE.
+
+8.12.2. Havendo formação de preços unitários ou elementos de composição de custos
+exigidos pelo Termo de Referência, poderão ser também considerados os preços
+unitários relevantes que superem os respectivos parâmetros do Orçamento
+Referencial, quando tal desconformidade comprometer a adequação ou a
+exequibilidade da proposta.
+
+8.12.3. Quando houver indícios de inexequibilidade da Proposta de Preço, ou
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+15
+
+=== D01 PAGE 16 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+necessidade de esclarecimentos complementares sobre sua formação, o Agente de
+Contratação ou a Comissão de Contratação poderá promover diligência para que a
+licitante demonstre a viabilidade econômica e operacional da execução do objeto nas
+condições ofertadas.
+
+8.12.4. Para fins de demonstração da exequibilidade, poderão ser solicitados
+esclarecimentos, memória de cálculo, documentos relativos à composição dos custos,
+contratos, notas fiscais, planilhas, justificativas técnicas ou outros elementos idôneos
+que evidenciem a capacidade de execução integral do objeto pelo preço proposto.
+
+8.12.5. A análise de exequibilidade considerará as peculiaridades do objeto, a proposta
+técnica apresentada, os custos diretos e indiretos, a mobilização, a disponibilidade de
+equipe, equipamentos, embarcação, softwares, combustíveis, logística e todos os
+demais encargos necessários à execução integral dos serviços.
+
+8.13. DO SANEAMENTO DE ERROS E FALHAS FORMAIS
+
+8.13.1. Erros no preenchimento da Proposta de Preço ou de seus documentos
+complementares não constituirão motivo automático para desclassificação, desde que
+possam ser sanados sem alteração da substância da proposta, sem comprometimento
+da isonomia e sem majoração do preço ofertado.
+
+8.13.2. O Agente de Contratação ou a Comissão de Contratação poderá solicitar à
+licitante a correção de falhas formais, o esclarecimento de informações ou a adequação de
+documentos apresentados, no prazo fixado no sistema eletrônico, desde que a providência
+se limite à confirmação de condições já existentes na data de apresentação da proposta.
+
+8.13.3. O saneamento não poderá resultar em modificação do objeto, alteração das
+condições técnicas ofertadas, inclusão de elemento essencial não apresentado
+tempestivamente ou majoração do valor global da proposta.
+
+8.14. DA MANIFESTAÇÃO TÉCNICA E DA SUSPENSÃO DA SESSÃO
+
+8.14.1. Para fins de análise da conformidade técnica e econômica das propostas, o
+Agente de Contratação ou a Comissão de Contratação poderá solicitar manifestação
+escrita do setor requisitante ou da área técnica especializada da CEHOP/SE.
+
+8.14.2. Quando necessário à realização de diligência, à análise técnica das propostas
+ou à obtenção de manifestação especializada, a sessão pública poderá ser suspensa,
+mediante comunicação no sistema eletrônico, com indicação da nova data e horário
+para sua continuidade.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+16
+
+=== D01 PAGE 17 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+8.14.3. As manifestações técnicas e as decisões relativas à aceitabilidade, à
+exequibildade, ao saneamento ou à desclassificação das propostas serão
+devidamente motivadas e juntadas aos autos do processo administrativo.
+
+9. DO JULGAMENTO DAS PROPOSTAS TÉCNICAS
+
+9.1. A Proposta Técnica será avaliada pela Comissão de Contratação, com apoio do
+setor técnico competente, mediante critérios objetivos, diretamente relacionados ao
+objeto, às exigências do Termo de Referência e à capacidade de execução dos
+serviços.
+
+9.1.1. A avaliação técnica terá pontuação máxima de 100 (cem) pontos e observará os
+seguintes critérios:
+
+Critério Pontuação
+Experiência da licitante na execução de serviços similares 35 pontos
+Qualificação e experiência da equipe técnica 25 pontos
+Metodologia de execução 25 pontos
+Infraestrutura e equipamentos disponibilizados 15 pontos
+Total 100 pontos
+
+9.1.2. A Nota Técnica de cada licitante corresponderá à soma dos pontos obtidos nos
+critérios previstos neste item, limitada a 100 (cem) pontos.
+
+9.1.3. Somente serão pontuados os documentos efetivamente apresentados com a
+Proposta Técnica e que guardem pertinência direta com o objeto da contratação.
+
+9.1.4. A ausência de documento comprobatório implicará atribuição de nota O (zero) no
+respectivo subcritério, sem prejuízo da análise dos demais elementos da Proposta
+Técnica.
+
+9.1.5. Não serão atribuídos pontos com fundamento em declarações genéricas,
+documentos sem identificação adequada do serviço executado ou documentos sem
+vínculo direto com os critérios de avaliação previstos neste Edital.
+
+9.2. Da composição da Proposta Técnica
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+17
+
+=== D01 PAGE 18 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+9.2.1. A Proposta Técnica deverá ser apresentada em arquivo eletrônico próprio e
+conter, conforme aplicável aos critérios de pontuação:
+
+a) atestados de capacidade técnica da licitante;
+
+b) documentos relativos à qualificação e à experiência do responsável técnico e dos
+demais profissionais indicados;
+
+c) currículo técnico dos profissionais-chave;
+
+d) plano de trabalho ou memorial metodológico para execução dos serviços;
+
+e) declaração de disponibilidade de equipamentos, embarcação e demais meios
+operacionais necessários à execução do objeto, acompanhada das respectivas
+
+especificações técnicas; e
+
+f) demais documentos exigidos neste Edital para a demonstração dos critérios de
+pontuação.
+
+9.2.2. A identificação da licitante e dos profissionais que compõem sua equipe técnica
+é admitida nos documentos integrantes da Proposta Técnica.
+
+9.3. Da experiência da licitante na execução de serviços similares
+
+9.3.1. Será avaliada a experiência da licitante na execução de serviços de
+levantamento hidrográfico, batimetria ou serviços tecnicamente compatíveis, em
+ambiente fluvial, estuarino, costeiro ou marítimo, comprovada por atestados emitidos
+
+por pessoas jurídicas de direito público ou privado.
+
+9.3.2. Para fins de pontuação, serão considerados a aderência material ao objeto, a
+complexidade dos serviços executados e a clareza das informações constantes dos atestados.
+
+9.3.3. A pontuação será atribuída conforme a seguinte tabela:
+
+Quantidade de atestados compatíveis Pontuação
+1 (um) atestado 5 pontos
+
+2 (dois) atestados 20 pontos
+3 (três) ou mais atestados 35 pontos
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+18
+
+=== D01 PAGE 19 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+9.3.4. Os atestados deverão permitir a identificação do contratante, do objeto
+executado, do período de execução e do desempenho satisfatório da licitante.
+
+9.4. Da qualificação e experiência da equipe técnica
+
+9.4.1. Será avaliada a qualificação e a experiência dos profissionais diretamente
+envolvidos na execução do objeto, especialmente do responsável técnico e dos
+profissionais indicados para as atividades de campo, aquisição, processamento,
+tratamento e validação dos dados.
+
+9.4.2. A pontuação máxima deste critério será de 25 (vinte e cinco) pontos, assim
+distribuída:
+
+Pontuação
+
+Subcritério ar
+máxima
+
+Responsável técnico com registro no conselho profissional competente,
+atribuição compatível e experiência comprovada em levantamento hidrográfico,| 10 pontos
+batimetria ou serviço tecnicamente compatível
+
+Equipe técnica com experiência comprovada em operação de campo, aquisição,
+
+processamento, tratamento e validação de dados batimétricos 15 pontos
+
+9.4.3. A experiência poderá ser comprovada por currículo técnico, ART, RRT, CAT,
+acervo técnico, atestado, certidão ou outro documento idôneo que evidencie a
+participação do profissional em serviços compatíveis com o objeto.
+
+9.4.4. A licitante deverá apresentar declaração de disponibilidade dos profissionais
+indicados para a execução contratual, sem prejuízo da comprovação da qualificação
+técnica exigida na fase de habilitação.
+
+9.5. Da metodologia de execução
+9.5.1. Será avaliada a consistência, a adequação e o detalhamento da metodologia
+proposta para a execução do levantamento hidrográfico e para a entrega dos produtos
+
+previstos no Termo de Referência.
+
+9.5.2. A pontuação máxima deste critério será de 25 (vinte e cinco) pontos, assim
+distribuída:
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+19
+
+=== D01 PAGE 20 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+Subcritério Pontua ção
+máxima
+Planejamento de campo compatível com o objeto, o trecho a ser levantado e 5 pontos
+as condições operacionais da área p
+Metodologia de aquisição de dados adequada, detalhada e compatível com
+ENA ar: aaa 10 pontos
+as exigências técnicas do Termo de Referência
+Metodologia de processamento, validação, controle de qualidade e entrega
+ue 10 pontos
+dos produtos técnicos
+
+9.5.3. A metodologia deverá indicar, no mínimo, as etapas de mobilização,
+planejamento de campo, aquisição de dados, correção de maré, processamento,
+validação, controle de qualidade e entrega dos produtos técnicos.
+
+9.6. Da infraestrutura e dos equipamentos disponibilizados
+9.6.1. Será avaliada a disponibilidade e a adequação dos equipamentos e meios
+operacionais necessários à execução do objeto, observadas as especificações
+
+mínimas previstas no Termo de Referência.
+
+9.6.2. A pontuação máxima deste critério será de 15 (quinze) pontos, assim distribuída:
+
+Subcritério Pontuação
+máxima
+Ecobatímetro e equipamento de posicionamento por satélite compatíveis com
+NO ai a 10 pontos
+as exigências técnicas do Termo de Referência
+Marégrafo, softwares de processamento e validação de dados e demais 5 pontos
+meios de apoio operacional p
+
+9.6.3. A disponibilidade poderá ser demonstrada mediante declaração da licitante, nota
+fiscal, contrato de locação, termo de cessão, documento de propriedade ou outro
+documento idôneo.
+
+9.6.4. A licitante provisoriamente vencedora deverá apresentar, antes do início da
+execução contratual e sempre que solicitado pela fiscalização, os certificados de
+calibração vigentes dos equipamentos utilizados, quando exigíveis pela
+regulamentação aplicável ou pelo Termo de Referência.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+20
+
+=== D01 PAGE 21 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+9.7. A Nota Técnica será divulgada no sistema eletrônico, acompanhada da motivação
+da pontuação atribuída em cada critério.
+
+10. DA NOTA DE PREÇO, DA NOTA FINAL E DA CLASSIFICAÇÃO
+
+10.1. Concluído o julgamento das Propostas Técnicas, serão analisadas as Propostas
+de Preço, exclusivamente para fins de verificação de aceitabilidade, atribuição da Nota
+de Preço e cálculo da Nota Final, observada a ordem de processamento prevista neste
+Edital.
+
+10.2. Serão consideradas para atribuição da Nota de Preço apenas as propostas
+aceitas na forma dos itens 8.11 a 8.14 deste Edital, do Termo de Referência e de seus
+anexos, inclusive quanto ao valor máximo aceitável fixado pela Administração e à
+exequibilidade.
+
+10.3. A Nota de Preço de cada licitante será calculada pela seguinte fórmula:
+NP; = (MP / Pj) x 100
+
+onde:
+
+a) NP; = Nota de Preço da licitante i;
+
+b) MP = menor preço global válido e aceitável entre as propostas classificadas; e
+c) P; = preço global proposto pela licitante i.
+
+10.3.1. Será atribuída Nota de Preço 100 (cem) à proposta de menor preço global
+válido e aceitável, sendo as demais pontuadas proporcionalmente, em razão
+inversamente proporcional ao valor ofertado.
+
+10.4. A Nota Final de cada licitante será obtida mediante a seguinte fórmula:
+NF = (NT x 0,70) + (NP x 0,30)
+
+Onde:
+
+a) NF = Nota Final;
+
+b) NT = Nota Técnica; e
+c) NP = Nota de Preço.
+
+10.4.1. A Nota Técnica terá peso de 70% (setenta por cento), e a Nota de Preço
+terá peso de 30% (trinta por cento).
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+21
+
+=== D01 PAGE 22 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+10.5. Será classificada em primeiro lugar a licitante que obtiver a maior Nota Final,
+observada a posterior comprovação dos requisitos de habilitação exigidos neste Edital.
+
+10.6. Em caso de empate na Nota Final, serão observados os critérios de desempate e
+o tratamento favorecido às microempresas e empresas de pequeno porte previstos no
+Capítulo 8 deste Edital.
+
+10.7. A classificação final, com a indicação das Notas Técnica, de Preço e Final
+atribuídas a cada licitante, será registrada no sistema eletrônico e devidamente
+motivada nos autos.
+
+10.8. Definida a licitante provisoriamente classificada em primeiro lugar, o Agente de
+Contratação ou a Comissão de Contratação poderá negociar condições mais
+vantajosas, especialmente quando o preço ofertado permanecer superior ao valor
+máximo aceitável fixado pela Administração.
+
+10.8.1. A negociação será realizada por meio do sistema eletrônico, podendo ser
+acompanhada pelos demais licitantes.
+
+10.8.2. Caso a licitante provisoriamente classificada em primeiro lugar não aceite
+reduzir seu preço a patamar aceitável ou venha a ser desclassificada, a negociação
+poderá ser realizada com as demais licitantes, na ordem de classificação.
+
+10.8.3. Concluída a negociação, a licitante deverá encaminhar, no prazo fixado pelo
+Agente de Contratação ou pela Comissão de Contratação, a Proposta de Preço
+ajustada, sem alteração das condições técnicas ofertadas.
+
+10.9. Encerrada a fase de julgamento e definida a proposta provisoriamente vencedora,
+será iniciada a fase de habilitação, restrita à licitante classificada em primeiro lugar, sem
+prejuízo da convocação das subsequentes, na ordem de classificação, caso necessário.
+
+11. DA HABILITAÇÃO
+
+11.1. Encerrada a fase de julgamento das Propostas Técnica e de Preço, o Agente de
+Contratação ou a Comissão de Contratação solicitará exclusivamente à licitante
+provisoriamente classificada em primeiro lugar que encaminhe, por meio do sistema
+eletrônico e no prazo de até 2 (duas) horas, os documentos de habilitação exigidos
+neste Capítulo.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+22
+
+=== D01 PAGE 23 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+11.1.1. O prazo previsto no item anterior poderá ser prorrogado pelo Agente de
+Contratação ou pela Comissão de Contratação, mediante solicitação fundamentada da
+licitante apresentada no chat do sistema antes de seu término.
+
+11.2. Previamente ao exame dos documentos de habilitação, o Agente de Contratação
+ou a Comissão de Contratação verificará o atendimento às condições de participação e
+a inexistência de impedimento para licitar ou contratar com a Administração Pública,
+nos termos do art. 14 da Lei nº 14.133/2021 e do Capítulo 5 deste Edital.
+
+11.2.1. A verificação será realizada, conforme a disponibilidade dos sistemas,
+mediante consulta, dentre outros, aos seguintes cadastros:
+
+a) Sistema de Cadastramento Unificado de Fornecedores — SICAF e/ou Cadastro
+Unificado de Fornecedores do Estado de Sergipe;
+
+b) Cadastro Nacional de Empresas Inidôneas e Suspensas — CEIS;
+c) Cadastro Nacional de Empresas Punidas — CNEP; e
+
+d) Cadastro Nacional de Condenações Cíveis por Ato de Improbidade Administrativa e
+Inelegibilidade e Cadastro de Licitantes Inidôneos do Tribunal de Contas da União,
+quando aplicáveis.
+
+11.2.2. As consultas serão realizadas em nome da licitante e, quando juridicamente
+cabível e tecnicamente possível, de seus sócios ou administradores, sem prejuízo de
+outras verificações necessárias à apuração de eventual impedimento indireto à
+participação.
+
+11.2.3. Identificada ocorrência potencialmente impeditiva, o Agente de Contratação ou
+a Comissão de Contratação poderá promover diligência para averiguar as
+circunstâncias do caso concreto, inclusive a existência de vínculos societários ou de
+indícios de tentativa de burla a sanção administrativa.
+
+11.2.4. Constatada a existência de impedimento legal à participação ou à futura
+contratação, a licitante será inabilitada, mediante decisão motivada e registrada no
+sistema eletrônico.
+
+11.3. O Agente de Contratação ou a Comissão de Contratação verificará, ainda, a
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+23
+
+=== D01 PAGE 24 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+regularidade das declarações prestadas pela licitante nos termos do item 6.3 deste
+Edital, sem exigir nova apresentação quando realizadas regularmente em campo
+próprio do sistema eletrônico.
+
+11.3.1. Caso a licitante tenha declarado enquadramento como microempresa, empresa
+de pequeno porte ou sociedade cooperativa, será verificado, quando necessário, se
+efetivamente faz jus ao tratamento favorecido previsto na Lei Complementar nº
+123/2006 e nos 88 1º a 3º do art. 4º da Lei nº 14.133/2021.
+
+11.3.2. A falsidade de declaração ou a constatação de que a licitante não preenche os
+requisitos para fruição do benefício sujeitará a licitante às sanções cabíveis, sem
+prejuízo da revisão dos atos praticados no certame.
+
+11.4. Os documentos de habilitação deverão ser suficientes para demonstrar a
+capacidade da licitante de realizar o objeto da contratação, observados os arts. 62 a 70
+da Lei nº 14.133/2021, este Edital e o Termo de Referência.
+
+11.5. DA HABILITAÇÃO JURÍDICA
+
+11.5.1. A habilitação jurídica será comprovada, conforme a natureza da licitante,
+mediante a apresentação de:
+
+a) registro público de empresa mercantil, no caso de empresário individual;
+
+'b) ato constitutivo, estatuto ou contrato social em vigor, devidamente registrado,
+acompanhado, quando for o caso, dos documentos de eleição ou designação de seus
+administradores;
+
+c) inscrição do ato constitutivo, no caso de sociedade simples, acompanhada de prova
+da diretoria em exercício;
+
+d) decreto de autorização, em se tratando de empresa ou sociedade estrangeira em
+funcionamento no País, bem como ato de registro ou autorização para funcionamento
+expedido pelo órgão competente, quando a atividade assim o exigir; ou
+
+e) documento equivalente que demonstre a existência jurídica da licitante e, quando
+aplicável, a autorização para o exercício da atividade compatível com o objeto da
+contratação.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+24
+
+=== D01 PAGE 25 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+11.6. DA HABILITAÇÃO FISCAL, SOCIAL E TRABALHISTA
+
+11.6.1. A habilitação fiscal, social e trabalhista será comprovada mediante a
+apresentação de:
+
+a) inscrição no Cadastro Nacional da Pessoa Jurídica — CNPJ ou, quando aplicável, no
+Cadastro de Pessoas Físicas — CPF:
+
+b) inscrição no cadastro de contribuintes estadual e/ou municipal, se houver, relativo
+ao domicílio ou sede da licitante, pertinente ao seu ramo de atividade e compatível
+com o objeto contratual;
+
+'c) prova de regularidade perante a Fazenda Federal, mediante Certidão Conjunta
+Negativa ou Positiva com Efeitos de Negativa de Débitos relativos a Tributos Federais
+e à Dívida Ativa da União;
+
+d) prova de regularidade perante as Fazendas Estadual e Municipal do domicílio ou
+sede da licitante;
+
+e) prova de regularidade relativa ao Fundo de Garantia do Tempo de Serviço — FGTS;
+
+f) prova de inexistência de débitos inadimplidos perante a Justiça do Trabalho,
+mediante a apresentação de Certidão Negativa de Débitos Trabalhistas —- CNDT ou
+certidão positiva com efeitos de negativa; e
+
+9) comprovação do atendimento ao disposto no inciso XXXIII do art. 7º da Constituição
+Federal, mediante a declaração já prestada na forma do item 6.3.2 deste Edital.
+
+11.6.2. As microempresas, empresas de pequeno porte e sociedades cooperativas
+abrangidas pela Lei Complementar nº 123/2006 deverão apresentar toda a
+documentação exigida para comprovação da regularidade fiscal e trabalhista, ainda
+que esta contenha restrição.
+
+11.6.3. Havendo restrição na comprovação da regularidade fiscal ou trabalhista da
+microempresa, empresa de pequeno porte ou sociedade cooperativa beneficiária, será
+assegurado o prazo de 5 (cinco) dias úteis, prorrogável por igual período, a critério da
+Administração, para regularização da documentação, pagamento ou parcelamento do
+débito e emissão de certidão negativa ou positiva com efeitos de negativa.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+25
+
+=== D01 PAGE 26 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+11.6.4. O prazo previsto no item anterior terá início no momento em que a licitante for
+declarada vencedora do certame.
+
+11.6.5. A não regularização da documentação no prazo previsto implicará decadência
+do direito à contratação, sem prejuízo das sanções legalmente cabíveis, facultando-se
+à Administração convocar as licitantes remanescentes, na ordem de classificação, ou
+revogar a licitação.
+
+11.7. DA QUALIFICAÇÃO TÉCNICA
+
+11.7.14. A qualificação técnica será exigida em nível compatível e proporcional à
+natureza, ao porte e à complexidade dos serviços de levantamento hidrográfico e
+batimétrico objeto desta contratação.
+
+11.7.2. A licitante deverá apresentar certidão de registro ou inscrição no Conselho
+Regional de Engenharia e Agronomia — CREA ou no conselho profissional competente, no
+Estado de sua sede ou domicílio, quando exigível em razão da natureza dos serviços.
+
+11.7.3. Para comprovação da capacidade técnico-operacional, a licitante deverá
+apresentar 1 (um) ou mais atestados de capacidade técnica, emitidos por pessoa
+jurídica de direito público ou privado, em seu nome, que comprovem a execução
+satisfatória de serviços de levantamento hidrográfico, batimetria ou serviços
+tecnicamente compatíveis, realizados em ambiente fluvial, estuarino, costeiro ou
+marítimo.
+
+11.7.3.1. Os atestados deverão permitir a identificação do contratante, do objeto
+executado, do período de execução e da natureza dos serviços prestados, de modo a
+possibilitar a aferição de sua compatibilidade com o objeto licitado.
+
+11.7.3.2. Serão aceitos documentos complementares aptos a esclarecer ou comprovar
+as informações constantes dos atestados, desde que referentes a fatos existentes à
+época de sua emissão.
+
+11.7.4. Para comprovação da capacidade técnico-profissional, a licitante deverá indicar
+responsável técnico devidamente registrado no conselho profissional competente, com
+atribuição compatível com o objeto, detentor de experiência comprovada na execução
+ou supervisão de serviços de levantamento hidrográfico, batimetria ou serviços
+tecnicamente compatíveis.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+26
+
+=== D01 PAGE 27 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+11.7.4.1. A experiência do responsável técnico poderá ser demonstrada por Anotação
+de Responsabilidade Técnica — ART, Registro de Responsabilidade Técnica — RRT,
+Certidão de Acervo Técnico — CAT, atestado, certidão ou outro documento idôneo que
+evidencie sua participação em serviços compatíveis com o objeto.
+
+11.7.4.2. A licitante deverá apresentar declaração de disponibilidade do responsável
+técnico e dos profissionais indicados para a execução do contrato.
+
+11.7.4.3. O responsável técnico indicado deverá participar da execução dos serviços,
+admitida sua substituição apenas por profissional de qualificação e experiência
+equivalentes ou superiores, mediante prévia aprovação da fiscalização contratual.
+
+11.7.5. A licitante deverá apresentar declaração de disponibilidade da equipe técnica
+mínima necessária à execução dos serviços, composta por profissionais capacitados
+para:
+
+a) operação dos equipamentos de aquisição de dados, inclusive ecobatímetro e
+sistema de posicionamento;
+
+b) processamento, tratamento, validação e controle de qualidade dos dados
+batimétricos; e
+
+c) apoio logístico de campo e operação da embarcação.
+11.7.6. A licitante deverá apresentar declaração de disponibilidade, própria ou por meio
+de locação, cessão ou outro instrumento juridicamente válido, dos equipamentos e
+
+meios operacionais indispensáveis à execução do objeto, incluindo, no mínimo:
+
+a) ecobatímetro monofeixe de registro contínuo, com frequência de 200/210 kHz e
+precisão inferior a 10 cm;
+
+b) equipamento de posicionamento por satélite com precisão submétrica;
+
+c) computadores e softwares adequados ao processamento, tratamento, validação e
+apresentação dos dados batimétricos;
+
+d) marégrafo ou equipamento tecnicamente equivalente, apto à correção dos dados
+batimétricos; e
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+27
+
+=== D01 PAGE 28 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+e) embarcação compatível com as condições operacionais do trecho a ser levantado,
+inclusive para atuação em trecho abrigado e, quando necessário, na área exposta da
+barra.
+
+11.7.6.1. A declaração de disponibilidade deverá indicar as especificações técnicas
+essenciais dos equipamentos e a forma pela qual estarão disponíveis para a execução
+contratual.
+
+11.7.7. A licitante deverá apresentar declaração de que dispõe de capacidade
+operacional e logística para mobilizar, no prazo contratual, a equipe, os equipamentos,
+a embarcação e os demais meios de apoio necessários à execução integral do
+levantamento no trecho definido no Termo de Referência.
+
+11.7.8. A licitante vencedora deverá apresentar à fiscalização, antes da mobilização
+para os serviços de campo, os certificados de calibração vigentes dos equipamentos
+utilizados, quando exigíveis pela regulamentação aplicável ou pelo Termo de
+Referência.
+
+11.7.9. As autorizações, licenças, registros e demais providências ambientais,
+marítimas, de navegação ou de segurança eventualmente exigíveis para a execução
+do objeto deverão ser providenciados pela contratada antes do início da respectiva
+atividade, na forma do Termo de Referência e da legislação aplicável.
+
+11.8. DA QUALIFICAÇÃO ECONÔMICO-FINANCEIRA
+
+11.8.1. A qualificação econômico-financeira será comprovada mediante a
+apresentação de:
+
+a) balanço patrimonial, demonstração de resultado de exercício e demais
+demonstrações contábeis dos 2 (dois) últimos exercícios sociais, apresentados na
+forma da lei e, quando aplicável, registrados ou autenticados pela Junta Comercial,
+pelo Cartório de Registro Civil de Pessoas Jurídicas ou pelo Sistema Público de
+Escrituração Digital - SPED;
+
+b) certidão negativa de feitos sobre falência expedida pelo distribuidor da sede da
+pessoa jurídica ou, no caso de pessoa física, certidão negativa de insolvência civil
+expedida pelo distribuidor de seu domicílio; e
+
+c) declaração, assinada por profissional habilitado da área contábil, que ateste os
+índices econômico-financeiros exigidos neste Edital, quando solicitada pela
+Administração.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+28
+
+=== D01 PAGE 29 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+11.8.2. As licitantes constituídas há menos de 2(dois) anos deverão apresentar as
+demonstrações contábeis do último exercício social ou, caso constituídas no exercício
+financeiro da licitação, o balanço de abertura.
+
+11.8.3. A licitante deverá apresentar índices de Liquidez Geral — LG, Solvência Geral —
+SG e Liquidez Corrente — LC iguais ou superiores a 1 (um), calculados conforme as
+seguintes fórmulas:
+
+a) Liquidez Geral — LG = (Ativo Circulante + Realizável a Longo Prazo) / (Passivo
+Circulante + Passivo Não Circulante);
+
+b) Solvência Geral — SG = Ativo Total / (Passivo Circulante + Passivo Não Circulante);
+e
+
+c) Liquidez Corrente — LC = Ativo Circulante / Passivo Circulante.
+
+11.8.4. Caso a licitante apresente resultado inferior a 1 (um) em qualquer dos índices
+previstos no item anterior, será admitida a comprovação de patrimônio líquido mínimo
+correspondente a 10% (dez por cento) do valor estimado da contratação, desde que tal
+parâmetro esteja justificado no processo administrativo.
+
+11.8.5. A empresa em recuperação judicial ou extrajudicial poderá participar da
+licitação, desde que apresente a documentação exigida neste Edital e demonstre,
+quando necessário, a existência de plano de recuperação homologado ou aprovado
+pelo juízo competente.
+
+11.9. DISPOSIÇÕES GERAIS SOBRE A HABILITAÇÃO
+
+11.9.1. Quando admitida a participação de empresas estrangeiras que não funcionem
+no País, os documentos de habilitação poderão ser inicialmente apresentados em
+tradução livre, sem prejuízo da exigência de tradução juramentada, apostilamento ou
+consularização para a formalização contratual, na forma da legislação aplicável.
+
+11.9.2. Quando admitida a participação de consórcio, a habilitação técnica poderá ser
+comprovada mediante o somatório dos quantitativos de cada consorciada, e a
+habilitação econômico-financeira observará o somatório dos valores de cada
+consorciada, sem prejuízo das regras específicas previstas no Capítulo 5 deste Edital.
+
+11.9.3. Após a entrega dos documentos de habilitação, não será permitida a
+substituição ou a apresentação de novos documentos, salvo em sede de diligência,
+para:
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+29
+
+=== D01 PAGE 30 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+a) complementação de informações acerca de documentos já apresentados, desde
+que necessária para apurar fatos existentes à época da abertura do certame; ou
+
+b) atualização de documentos cuja validade tenha expirado após a data de
+recebimento das propostas.
+
+11.9.4. Na análise dos documentos de habilitação, o Agente de Contratação ou a
+Comissão de Contratação poderá sanar erros ou falhas que não alterem a substância
+dos documentos e sua validade jurídica, mediante decisão fundamentada, registrada
+no sistema eletrônico e acessível aos licitantes.
+
+11.9.5. As certidões que não contiverem prazo de validade expresso somente serão
+aceitas se emitidas nos 90 (noventa) dias anteriores à data de abertura da sessão
+pública.
+
+11.9.6. A verificação, pelo Agente de Contratação ou pela Comissão de Contratação,
+em sítios eletrônicos oficiais dos órgãos e entidades emissores de certidões constitui
+meio legal de prova para fins de habilitação.
+
+11.9.7. Na hipótese de a licitante provisoriamente classificada em primeiro lugar não
+atender às exigências de habilitação, será convocada a licitante subsequente, na
+ordem de classificação, para apresentação dos documentos de habilitação e
+prosseguimento do certame.
+
+11.9.8. Constatado o atendimento integral às exigências de habilitação, a licitante será
+declarada vencedora.
+
+12. DOS RECURSOS
+
+12.1. A interposição de recurso referente ao julgamento das propostas, à habilitação
+ou inabilitação de licitantes, à anulação ou revogação da licitação, observará o
+disposto no artigo 165 da Lei nº 14.133/2021.
+
+12.2. O prazo recursal é de 3 (três) dias úteis, contados da data de intimação ou de
+lavratura da ata.
+
+12.3. Quando o recurso apresentado impugnar o julgamento das propostas ou o ato de
+habilitação ou inabilitação do licitante, serão observadas as seguintes disposições:
+
+12.3.1. A intenção de recorrer deverá ser manifestada imediatamente, no prazo
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+30
+
+=== D01 PAGE 31 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+improrrogável de 10 min (dez minutos), sob pena de preclusão, após cada decisão
+proferida pelo Agente de Contratação/Comissão, referente às propostas e/ou à
+habilitação.
+
+12.3.2. A intenção de recorrer deverá ser apresentada em campo específico do
+sistema e não suspenderá a sessão de licitação;
+
+12.3.3. A intenção de recurso será analisada pelo Agente de Contratação/Comissão no
+momento do recebimento das razões recursais;
+
+12.3.4. O prazo para apresentação das razões recursais previsto no item 12.2, será
+iniciado na data de intimação ou de lavratura da ata de habilitação ou inabilitação;
+
+12.4. Os recursos deverão ser encaminhados em campo próprio do sistema.
+
+12.5. O recurso será dirigido à autoridade que tiver editado o ato ou proferido a
+decisão recorrida, a qual poderá reconsiderar sua decisão no prazo de 3 (três) dias
+úteis, ou, nesse mesmo prazo, encaminhar recurso para a autoridade superior, a qual
+deverá proferir sua decisão no prazo de 10 (dez) dias úteis, contado do recebimento
+dos autos.
+
+12.6. Os recursos interpostos fora do prazo não serão conhecidos.
+
+12.7. O prazo para apresentação de contrarrazões ao recurso pelos demais licitantes
+será de 3(três) dias úteis, contados da data da intimação pessoal ou da divulgação da
+interposição do recurso, assegurada a vista imediata dos elementos indispensáveis à
+defesa de seus interesses.
+
+12.8. O recurso e o pedido de reconsideração terão efeito suspensivo do ato ou da
+decisão recorrida até que sobrevenha decisão final da autoridade competente.
+
+12.9. O acolhimento do recurso invalida tão somente os atos insuscetíveis de
+aproveitamento.
+
+12.10. Os autos do processo permanecerão com vista franqueada aos interessados no
+sítio eletrônico.
+
+13. DA ADJUDICAÇÃO E HOMOLOGAÇÃO
+
+13.1. Encerradas as fases de julgamento, habilitação e recursos, o objeto da licitação
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+31
+
+=== D01 PAGE 32 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+será adjudicado à licitante declarada vencedora e o procedimento será homologado
+pela autoridade competente, observadas as disposições do art. 71 da Lei nº
+14.133/2021.
+
+14. DA FORMALIZAÇÃO DO CONTRATO
+
+14.1. Após a homologação da licitação, em sendo realizada a contratação, será
+firmado Termo de Contrato.
+
+14.2. O licitante vencedor será convocado para assinatura do Contrato, no prazo
+máximo de 05 (cinco) dias úteis, prorrogável 1 (uma) vez, por igual período, mediante
+solicitação da parte durante seu transcurso, devidamente justificada, e desde que o
+motivo apresentado seja aceito pela Administração, sob pena de decair o direito à
+contratação, sem prejuízo da aplicação das sanções cabíveis.
+
+14.3. Na assinatura do contrato, será exigida a comprovação das condições de
+habilitação consignadas no Edital, que deverão ser mantidas pelo licitante durante a
+vigência do contrato.
+
+14.4. A formalização do contrato seguirá o determinado pelo art. 89 e seguintes da Lei
+14.133/21.
+
+15. DA SUBCONTRATAÇÃO
+
+15.1. É vedada a subcontratação, total ou parcial, do núcleo técnico da execução do
+objeto, compreendendo as atividades de planejamento executivo, operação técnica
+especializada dos equipamentos hidrográficos, aquisição e coleta dos dados
+batimétricos, processamento, tratamento e validação dos dados, elaboração dos
+produtos finais e emissão da respectiva ART/RRT.
+
+15.2. Admite-se, sem caracterização de subcontratação do objeto, a contratação,
+locação ou disponibilização de meios acessórios, instrumentais ou logísticos
+necessários à execução dos serviços, tais como embarcação, transporte,
+hospedagem, alimentação, combustível, equipamentos de apoio, softwares, veículos e
+serviços correlatos, desde que não impliquem transferência da execução técnica do
+objeto a terceiros.
+
+15.3. A eventual utilização de meios acessórios, instrumentais ou logísticos de
+terceiros não afasta nem reduz a responsabilidade exclusiva da CONTRATADA pela
+coordenação, supervisão, execução especializada, qualidade dos produtos,
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+32
+
+=== D01 PAGE 33 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+cumprimento dos prazos e responsabilidade técnica integral pelos serviços.
+16. DO PAGAMENTO
+
+16.1. O pagamento será realizado em parcela única, após a execução integral dos
+serviços, a entrega e aprovação dos produtos técnicos previstos no Termo de
+Referência, o recebimento definitivo do objeto, o atesto da fiscalização contratual e a
+regular liquidação da despesa, observadas as demais condições estabelecidas na
+minuta de contrato.
+
+17. DO REAJUSTE DE PREÇOS
+
+17.1. Os preços permanecerão fixos e irreajustáveis durante a vigência inicialmente
+prevista. Em caso de prorrogação que ultrapasse 1 (um) ano da data do orçamento
+estimado, poderá haver reajuste, na forma do art. 92, V, da Lei nº 14.133/2021, pelo
+IPCA/IBGE, observado o interregno mínimo legal.
+
+17.2. Caso a execução contratual ultrapasse 1 (um) ano, os preços serão reajustados
+pelo IPCA/IBGE ou índice que o substitua. Para fins de reajuste, considera-se como
+data-base o mês da sessão pública da Concorrência Eletrônica (recebimento das
+propostas e habilitação) ou, se anterior, o mês do Orçamento Referencial da
+CEHOPI/SE.
+
+17.2.1. O reajustamento de preços a que se refere esta Cláusula será calculado com
+base na seguinte equação:
+
+Mm -I0
+R=V , onde:
+0)
+R = é o valor do reajustamento procurado;
+
+V=é o saldo do preço inicial a ser reajustado;
+
+I0 = é o índice setorial de preços constante da Coluna pertinente ao objeto deste
+Contrato, informado ou divulgado pela FGV - Fundação Getúlio Vargas, ou
+mensalmente publicado em sua "Revista Conjuntura Econômica", correspondente ao
+mês em que ocorrer a reunião de recepção dos envelopes de habilitação e propostas
+ou o mês ao qual o Orçamento Referencial se referir, neste último caso, apenas
+quando o mês ao qual o Orçamento Referencial se referir for anterior ao mês em que
+ocorrer a reunião de recepção dos envelopes de propostas e habilitação;
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+33
+
+=== D01 PAGE 34 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+HM = é o índice setorial de preços constante da Coluna pertinente ao objeto deste
+Contrato, informado ou divulgado pela FGV - Fundação Getúlio Vargas, ou
+mensalmente publicado em sua "Revista Conjuntura Econômica", correspondente ao
+décimo-segundo mês em que ocorrer a reunião de recepção dos envelopes de
+habilitação e propostas ou o mês ao qual o Orçamento Referencial CEHOPISE se
+referir, neste último caso, apenas quando o mês ao qual o Orçamento Referencial
+CEHOPISE se referir for anterior ao mês em que ocorrer a reunião de recepção dos
+envelopes de propostas e habilitação;
+
+17.2.2. No cálculo do reajuste, conforme a equação descrita nesta Cláusula, somente
+será admitida 04 (quatro) decimais, sem aproximação ou arredondamentos;
+
+17.2.3. Enquanto não informados ou divulgados os índices correspondentes ao 13º
+mês para efeito de definição do índice 1, de que trata o item supra, o reajuste será
+calculado de acordo com o último índice conhecido, cabendo, quando informado,
+divulgado ou publicado o índice definitivo, a correção do cálculo.
+
+17.2.4. A concessão do reajuste será formalizada por apostilamento, observada a
+disponibilidade orçamentária e financeira, sem prejuízo da análise do requerimento
+eventualmente apresentado pela Contratada.
+
+17.3. A eventual prorrogação do prazo de execução ou de vigência contratual, por si
+só, não assegura reajuste de preços antes de transcorrido o interregno mínimo de 1
+(um) ano contado da data-base definida no item 18.1
+
+17.4. Poderá ser restabelecido o equilíbrio econômico-financeiro inicial do Contrato,
+mediante requerimento devidamente instruído da parte interessada, quando
+sobrevirem fatos imprevisíveis, previsíveis de consequências incalculáveis, caso
+fortuito, força maior, fato do príncipe ou fato da Administração que tornem
+excessivamente onerosa ou inviável a execução contratual, observados os requisitos
+do art. 124, inciso Il, alínea “d”, da Lei nº 14.133/2021.
+
+17.4.1. A mera variação ordinária dos custos, o decurso do prazo contratual ou a
+simples prorrogação da execução não caracterizam, isoladamente, hipótese de
+reequilíbrio econômico-financeiro.
+
+17.4.2. O pedido de reequilíbrio econômico-financeiro deverá demonstrar, de forma
+objetiva, o fato superveniente alegado, o nexo causal com a alteração dos encargos
+assumidos e a efetiva repercussão sobre a equação econômico-financeira
+originalmente estabelecida.
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+34
+
+=== D01 PAGE 35 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+17.5. Não será devido reajustamento relativo ao período em que a execução contratual
+permanecer paralisada ou atrasada por fato imputável à Contratada, hipótese em que
+será observado, para fins de eventual reajuste posterior, o cronograma originalmente
+pactuado, sem prejuízo da apuração das responsabilidades cabíveis.
+
+18. DA GESTÃO E FISCALIZAÇÃO CONTRATUAIS E DO RECEBIMENTO DO
+OBJETO
+
+18.1. A gestão e a fiscalização do Contrato observarão as disposições da Lei nº
+14.133/2021, do Termo de Referência, da minuta contratual e dos demais documentos
+que integram a contratação.
+
+18.2. A contratante designará formalmente gestor e fiscal do Contrato, aos quais
+competirá acompanhar a execução dos serviços, registrar as ocorrências verificadas,
+solicitar esclarecimentos e providências à Contratada, atestar a conformidade dos
+produtos entregues e adotar as medidas necessárias à adequada execução contratual.
+
+18.3. A fiscalização não exclui nem reduz a responsabilidade da Contratada pela
+execução integral do objeto, pela qualidade, consistência e confiabilidade dos dados e
+produtos técnicos entregues, pelo cumprimento dos prazos e pela observância das
+exigências estabelecidas no Edital, no Termo de Referência e no Contrato
+
+18.4. O recebimento do objeto contratado dar-se-á de acordo com o artigo 140 da Lei
+nº 14.133/2021, o artigo 138 do Decreto Estadual nº 342/2023 e os artigos 68 a 70 do
+Decreto Estadual nº 368/2023, observando-se os seguintes prazos e procedimentos:
+
+a) O Termo de Recebimento Provisório dos serviços objeto do Contrato será emitido
+pelo Contratante e assinado pelo seu Fiscal, o qual verificará e atestará o cumprimento
+de todas as exigências contratuais, emitindo parecer conclusivo dentro do prazo de 15
+(quinze) dias, contados da comunicação, por escrito, da Contratada, informando a
+conclusão dos serviços;
+
+b) O Termo de Recebimento Definitivo dos serviços objeto do Contrato será feito após
+o decurso do prazo de 30 (trinta) dias, contados da emissão da aceitação provisória,
+podendo ser designada comissão para recebimento dos bens ou serviços, nos termos
+do artigo 138, Il, do Decreto Estadual nº 342/2023. Durante esse período, a Contratada
+terá sob sua responsabilidade o perfeito funcionamento dos serviços por ela
+executados. Qualquer falha deverá ser prontamente reparada pela Contratada,
+estando esta sujeita, ainda, às sanções previstas no Contrato;
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+35
+
+=== D01 PAGE 36 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+c) O objeto do Contrato poderá ser rejeitado, no todo ou em parte, quando estiver em
+desacordo com o Contrato;
+
+d) O recebimento provisório ou definitivo não excluirá a responsabilidade civil pela
+solidez e pela segurança da obra ou serviço nem a responsabilidade ético-profissional
+pela perfeita execução do contrato nos limites estabelecidos pela lei ou pelo Contrato;
+
+e) Os ensaios, testes e demais provas para aferição da boa execução do objeto do
+Contrato, exigidos por normas técnicas oficiais, correrão por conta da Contratada;
+
+f) O recebimento definitivo pelo Contratante não eximirá o projetista ou o consultor da
+responsabilidade objetiva por todos os danos causados por falha de projeto;
+
+9) Acaso o procedimento de recebimento do objeto contratado constatar vícios na
+execução do objeto, o Contratante adotará, imediatamente, as providências
+necessárias para a responsabilização da Contratada, iniciando o procedimento com a
+elaboração de relatório circunstanciado pelo Fiscal do Contrato, que apontará,
+detalhadamente, os vícios constatados, prosseguindo com a notificação da Contratada
+para que efetue os reparos, correções, reconstruções ou substituições demandadas no
+citado relatório, no prazo que lhe for assinalado, sob pena de caracterização de
+inexecução contratual e consequente instauração de processo para aplicação de
+sanções, observados os procedimentos e requisitos previstos neste Contrato e nos
+artigos 212 a 247 do Decreto Estadual nº 342/2023, devendo a Secretaria de Estado
+da Transparência e Controle — SETC e a Procuradoria do Contratante serem
+comunicadas para ciência e acompanhamento.
+
+19. DAS INFRAÇÕES ADMINISTRATIVAS E SANÇÕES
+
+19.1. Comete infração administrativa, nos termos do artigo 155 da Lei nº 14.133/2021
+e do artigo 212 do Decreto Estadual nº 342/2028, o licitante que, com dolo ou culpa:
+
+19.1.1. Deixar de entregar a documentação exigida para o certame ou não entregar
+qualquer documento que tenha sido solicitado pelo Agente de Contratação/Comissão
+durante o certame;
+
+19.1.2. Salvo em decorrência de fato superveniente devidamente justificado, não
+mantiver a proposta em especial quando:
+
+19.1.2.1. Não enviar a proposta adequada ao orçamento ofertado ou após a
+negociação;
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+36
+
+=== D01 PAGE 37 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+19.1.2.2. Recusar-se a enviar o detalhamento da proposta quando exigível;
+19.1.2.3. Pedir para ser desclassificado quando encerrada a etapa competitiva;
+19.1.2.4. Deixar de apresentar amostra de insumo solicitado pela Administração; ou
+
+19.1.2.5. Apresentar proposta ou amostra em desacordo com as especificações do
+Edital;
+
+19.1.3. Não celebrar o contrato ou não entregar a documentação exigida para a
+contratação, quando convocado dentro do prazo de validade de sua proposta;
+
+19.1.3.1. Recusar-se, sem justificativa, a assinar o contrato ou a ata de registro de
+preço, ou a aceitar ou retirar o instrumento equivalente no prazo estabelecido pela
+Administração;
+
+19.1.4. Apresentar declaração ou documentação falsa exigida para o certame ou
+prestar declaração falsa durante a licitação;
+
+19.1.5. Fraudar a licitação;
+
+19.1.6. Comportar-se de modo inidôneo ou cometer fraude de qualquer natureza, em
+especial quando:
+
+19.1.6.1. Induzir deliberadamente a erro no julgamento;
+
+19.1.6.2. Apresentar amostra falsificada ou deteriorada.
+
+19.1.7. Praticar atos ilícitos com vistas a frustrar os objetivos da licitação;
+
+19.1.8. Praticar ato lesivo previsto no artigo 5º da Lei nº 12.846/2013.
+
+19.2. Com fulcro na Lei nº 14.133/2021, a Administração poderá, garantida a prévia
+defesa, aplicar aos licitantes e/ou adjudicatários as seguintes sanções, sem prejuízo
+das responsabilidades civil e criminal:
+
+19.2.1. Advertência;
+
+19.2.2. Multa;
+
+19.2.3. Impedimento de licitar e contratar; e
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+37
+
+=== D01 PAGE 38 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+19.2.4. Declaração de inidoneidade para licitar ou contratar, enquanto perdurarem os
+motivos determinantes da punição ou até que seja promovida sua reabilitação perante
+a própria autoridade que aplicou a penalidade.
+
+19.3. Na aplicação das sanções serão considerados:
+
+19.3.1. A natureza e a gravidade da infração cometida.
+
+19.3.2. As peculiaridades do caso concreto;
+
+19.3.3. As circunstâncias agravantes ou atenuantes;
+
+19.3.4. Os danos que dela provierem para a Administração Pública;
+
+19.3.5. A implantação ou o aperfeiçoamento de programa de integridade, conforme
+normas e orientações dos órgãos de controle.
+
+19.4. A multa será recolhida em percentual de 0,5% a 30% incidente sobre o valor do
+contrato licitado, recolhida no prazo máximo de 10 (dez) dias úteis, a contar da
+comunicação oficial.
+
+19.5. As sanções de advertência, impedimento de licitar e contratar e declaração de
+inidoneidade para licitar ou contratar poderão ser aplicadas, cumulativamente ou não,
+à penalidade de multa.
+
+19.6. A sanção de impedimento de licitar e contratar será aplicada ao responsável em
+decorrência das infrações administrativas relacionadas nos itens 19.1.1, 19.1.2 e
+19.1.3, quando não se justificar a imposição de penalidade mais grave, e impedirá o
+responsável de licitar e contratar no âmbito da Administração Pública Direta e Indireta
+do Estado de Sergipe, pelo prazo máximo de 3 (três) anos.
+
+19.7. Poderá ser aplicada ao responsável a sanção de declaração de inidoneidade
+para licitar ou contratar, em decorrência da prática das infrações dispostas nos itens
+19.1.4, 19.1.5, 19.1.6, 19.1.7 e 19.1.8, bem como pelas infrações administrativas
+previstas nos itens 19.1.1, 19.1.2 e 19.1.3 que justifiquem a imposição de penalidade
+mais grave que a sanção de impedimento de licitar e contratar, e impedirá o
+responsável de licitar ou contratar no âmbito da Administração Pública direta e indireta
+de todos os entes federativos, pelo prazo mínimo de 3 (três) anos e máximo de 6
+(seis) anos.
+
+19.8. A recusa injustificada do adjudicatário em assinar o contrato ou a ata de registro
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+38
+
+=== D01 PAGE 39 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+de preço, ou em aceitar ou retirar o instrumento equivalente no prazo estabelecido pela
+Administração, descrita no item 19.1.3, caracterizará o descumprimento total da
+obrigação assumida e o sujeitará às penalidades e à imediata perda da garantia de
+proposta em favor do órgão ou entidade promotora da licitação.
+
+19.9. O procedimento de apuração de responsabilidades e aplicação de sanções
+seguirá o rito estabelecido pelos artigos 155 a 163 da Lei nº 14.133/2021 e pelos
+artigos 212 a 247 do Decreto Estadual nº 342/2023.
+
+19.10. A aplicação das sanções previstas neste edital não exclui, em hipótese alguma,
+a obrigação de reparação integral dos danos causados.
+
+20. DA IMPUGNAÇÃO AO EDITAL E DO PEDIDO DE ESCLARECIMENTO
+
+20.1. Qualquer pessoa é parte legítima para impugnar este Edital por irregularidade na
+aplicação da Lei nº 14.133/2021, devendo protocolar o pedido até 3 (três) dias úteis
+antes da data da abertura do certame.
+
+20.2. A resposta à impugnação ou ao pedido de esclarecimento será divulgada em
+sítio eletrônico oficial no prazo de até 3 (três) dias úteis, limitado ao último dia útil
+anterior à data da abertura do certame.
+
+20.3. A impugnação e o pedido de esclarecimento deverão ser realizados de forma
+eletrônica, em campo próprio do sistema LICITANET, sob pena de não conhecimento.
+
+20.4. As impugnações e pedidos de esclarecimentos não suspendem os prazos
+previstos no certame.
+
+20.5. A concessão de efeito suspensivo à impugnação é medida excepcional e deverá
+ser motivada pelo agente de contratação, nos autos do processo de licitação.
+
+20.6. Acolhida a impugnação, será definida e publicada nova data para a realização do
+certame.
+
+21. DISPOSIÇÕES GERAIS
+21.1. Será divulgada ata da sessão pública no sistema eletrônico.
+21.2. Não havendo expediente ou ocorrendo qualquer fato superveniente que impeça a
+
+realização do certame na data marcada, a sessão será automaticamente transferida
+para o primeiro dia útil subsequente, no mesmo horário anteriormente estabelecido,
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+39
+
+=== D01 PAGE 40 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+desde que não haja comunicação em contrário, pelo Agente de Contratação/
+Comissão.
+
+21.3. Todas as referências de tempo no Edital, no aviso e durante a sessão pública
+observarão o horário de Brasília - DF.
+
+21.4. A homologação do resultado desta licitação não implicará direito à contratação.
+
+21.5. As normas disciplinadoras da licitação serão sempre interpretadas em favor da
+ampliação da disputa entre os interessados, desde que não comprometam o interesse
+da Administração, o princípio da isonomia, a finalidade e a segurança da contratação.
+
+21.6. Os licitantes assumem todos os custos de preparação e apresentação de suas
+propostas e a Administração não será, em nenhum caso, responsável por esses
+custos, independentemente da condução ou do resultado do processo licitatório.
+
+21.7. Na contagem dos prazos estabelecidos neste Edital e seus Anexos, excluir-se-á
+o dia do início e incluir-se-á o do vencimento. Só se iniciam e vencem os prazos em
+dias de expediente na Administração.
+
+21.8. O desatendimento de exigências formais não essenciais não importará o
+afastamento do licitante, desde que seja possível o aproveitamento do ato, observados
+os princípios da isonomia e do interesse público.
+
+21.9. Em caso de divergência material entre este Edital e seus anexos, deverá
+prevalecer a interpretação que preserve a coerência com o Termo de Referência,
+o Estudo Técnico Preliminar e o espelho da licitação, sem prejuízo da retificação
+formal do instrumento convocatório antes da publicação, quando necessária.
+22.10. Integram este Edital, para todos os fins e efeitos, os seguintes anexos:
+
+22.10.1. ANEXO | — DOCUMENTAÇÃO DE FORMALIZAÇÃO DA DEMANDA — DFD;
+ESTUDO TECNICO PRELIMINAR - (ETP) E TERMO DE REFERENCIA;
+
+22.10.2. ANEXO Il - MATRIZ DE RISCOS;
+22.10.3. ANEXO Ill - DETALHAMENTO DA EXECUÇÃO ORÇAMENTÁRIA;
+
+22.10.4. ANEXO IV - MODELO DE DECLARAÇÃO DE CIÊNCIA E CONCORDÂNCIA COM
+AS CONDIÇÕES CONTIDAS NO EDITAL E SEUS ANEXOS;
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+40
+
+=== D01 PAGE 41 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS - CEHOP
+Concorrência Eletrônica nº 10/2026
+
+22.10.5. ANEXO V - MODELO DE DECLARAÇÃO DE INEXISTÊNCIA DE EMPREGADOS
+MENORES OU EM CONDIÇÃO DEGRADANTE OU FORÇADA;
+
+22.10.6. ANEXO VI - MODELO DE DECLARAÇÃO DE RESERVA DE CARGOS PREVISTA
+EM LEI;
+
+22.10.7. ANEXO VII - MODELO DE DECLARAÇÃO DE INDICAÇÃO DO RESPONSÁVEL
+TECNICO;
+
+22.10.8. ANEXO JMIIl - MODELO DE DECLARAÇÃO DE CONCORDÂNCIA DO
+RESPONSÁVEL TÉCNICO;
+
+22.10.9. ANEXO IX - MODELO DE DECLARAÇÃO DE RESPONSABILIDADE E DE
+LIBERAÇÃO AMBIENTAL;
+
+22.10.10. ANEXO X - MODELO DE DECLARAÇÃO DE CONHECIMENTO DO LOCAL DO
+SERVIÇO;
+
+22.10.11. ANEXO XI - MODELO DE DECLARAÇÃO DE ENQUADRAMENTO DE REGIME
+DE TRIBUTAÇÃO;
+
+22.10.12. ANEXO XII - MODELO DE FICHA CADASTRAL;
+
+22.10.13. ANEXO XIII - MODELO DE DECLARAÇÃO DE ENQUADRAMENTO COMO
+MICROEMPRESA OU EMPRESA DE PEQUENO PORTE;
+
+22.10.14. ANEXO XIV — MINUTA DO CONTRATO;
+22.10.15 — ANEXO XV — RESOLUÇÃO DE DIRETORIA Nº 01/2014.
+Aracaju/SE, 09 de setembro de 2026
+
+Maria Analia Lima
+Agente de Contratação
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A. - Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopdeehop.se.gov br
+
+41
+
+=== D01 PAGE 42 ===
+GOVERNO DO ESTADO DE SERGIPE
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO I
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+e DOCUMENTO DE FORMALIZAÇÃO DA DEMANDA - DFD
+e ESTUDO TÉCNICO PRELIMINAR — ETP
+
+e TERMO DE REFERÊNCIA.
+
+Av. Adélia Franco, nº 3035 — Bairro D.I.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehop(dcehop.se.gov.br
+
+42
+
+=== D01 PAGE 43 ===
+GOVERNO DO ESTADO DE SERGIPE
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO II
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+e MATRIZ DE RISCOS;
+
+Av. Adélia Franco, nº 3035 — Bairro D.I.A,
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopldcehop.se.gov.br
+
+43
+
+=== D01 PAGE 44 ===
+GOVERNO DO ESTADO DE SERGIPE
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLIC "EHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO III
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+e DETALHAMENTO DA EXECUÇÃO ORÇAMENTÁRIA
+
+Adélia Franco, nº 3035 — Bairro D.l.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehop(dcehop.se.gov.br
+
+44
+
+=== D01 PAGE 45 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO IV
+
+MODELO DE DECLARAÇÃO DE CIÊNCIA E CONCORDÂNCIA COM AS
+CONDIÇÕES CONTIDAS NO EDITAL E ANEXOS
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+A (razão social e CNPJ) declara, sob as penas da lei,
+que está ciente e concorda com as condições contidas no Edital e seus Anexos,
+bem como de que a proposta apresentada compreende a integralidade dos
+custos para atendimento dos direitos trabalhistas assegurados na Constituição
+Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas
+de trabalho e nos termos de ajustamento de conduta vigentes na data de sua
+entrega em definitivo e que cumpre plenamente os requisitos de habilitação
+definidos no instrumento convocatório.
+
+[AA
+local e data)
+
+XXXXXXXXXXXXXXXXXX
+(assinatura, nome e CPF do Responsável Legal)
+
+Av. Adélia Franco, nº 3035 — Bairro D.I.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehop(dcehop.se.gov.br
+
+=== D01 PAGE 46 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO V
+
+MODELO DE DECLARAÇÃO DE INEXISTÊNCIA DE EMPREGADOS
+MENORES OU EM CONDIÇÃO DEGRADANTE OU FORÇADA
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+A Licitante razão social e CNPJ) declara, sob as penas da lei,
+que não emprega menor de 18 anos em trabalho noturno, perigoso ou
+insalubre e que não emprega menor de 16 anos, salvo menor, a partir de 14
+anos, na condição de aprendiz, nos termos do inciso XXXIII do artigo 7º da
+Constituição Federal, bem como não possui empregados executando trabalho
+degradante ou forçado, observando o disposto nos incisos Ill e IV do artigo 1º
+e no inciso Ill do artigo 5º da Constituição Federal.
+
+, [1
+(local e data)
+
+XXXXXXXXXXXXXXXXXX
+
+CPF: XXXXXXXXXXXX
+(assinatura, nome e CPF do Responsável Legal)
+
+Av. Adélia Franco, nº 3035 — Bairro D.IL.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehop(dcehop.se.gov.br
+
+46
+
+=== D01 PAGE 47 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO VI
+
+MODELO DE DECLARAÇÃO DE RESERVA DE
+CARGOS PREVISTA EM LEI
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+A (razão social e CNPJ) declara, sob as penas da lei, que cumpre
+as exigências de reserva de cargos prevista em lei para pessoa com deficiência e
+para reabilitado da Previdência Social (artigo 93 da Lei Federal nº 8.213/1991), para
+aprendiz (artigo 51 do Decreto Federal nº 9.579/2018) e para mulheres vítimas de
+violência doméstica e familiar (Lei Estadual nº 9.166/2023), bem como demais
+reservas de cargos previstas na legislação e em outras normas específicas.
+
+, [RÁ
+(local e data)
+
+XXXXXXXXXXXXXXXXXX
+CPF: XXXXXXXXXXXX
+(assinatura, nome e CPF do Responsável Legal)
+
+Av. Adélia Franco, nº 3035 — Bairro D.IL.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehopúdcehop.se.gov.br
+
+47
+
+=== D01 PAGE 48 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRA ESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO VII
+
+MODELO DE DECLARAÇÃO INDICAÇÃO DO RESPONSÁVEL TÉCNICO
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+A (razão social e CNPJ) indica nome),
+(qualificação), (documento de identificação pessoal), como seu
+Responsável Técnico para a execução dos serviços/obras do Contrato objeto
+desta Licitação.
+
+, 11
+(local e data)
+
+XXXXXXXXXXXXXXXXXX
+CPF: XXXXXXXXXXXX
+(assinatura, nome e CPF do Responsável Legal)
+
+Av. Adélia Franco, nº 3035 — Bairro D.L.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+
+Aracaju/SE — CEP 49.027.010 - cpl.cehopúdcehop.se.gov.br
+
+48
+
+=== D01 PAGE 49 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRA ESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO VIII
+
+MODELO DE DECLARAÇÃO DE CONCORDÂNCIA
+DO RESPONSAVEL TECNICO
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+Eu, (nome),
+(qualificação), (documento de identificação
+profissional), declaro concordar com a minha indicação para atuar como
+Responsável Técnico da Licitante (razão social e CNPJ)
+
+para a execução dos serviços/obras do Contrato objeto desta Licitação.
+
+, de de 202x.
+(local e data)
+
+XXXXXXXXXXXXXXXXXX
+CPF: XXXXXXXXXXXX
+(assinatura, nome e documento de identificação profissional do
+Responsável Técnico)
+
+Av. Adélia Franco, nº 3035 — Bairro D.IL.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+
+Aracaju/SE — CEP 49.027.010 - cpl.cehop(dcehop.se.gov.br
+
+=== D01 PAGE 50 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRA ESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO IX
+
+MODELO DE DECLARAÇÃO DE RESPONSABILIDADE E DE
+LIBERAÇÃO AMBIENTAL
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+A (razão social e CNPJ) declara, sob as penas da lei, que
+conhece a legislação pertinente aos elementos de defesa e preservação do meio
+ambiente em nível federal, estadual e municipal; que tomou conhecimento das
+restrições, normas e proposições relativas à preservação do meio-ambiente do local
+e região onde se realizarão as obras/serviços objeto desta licitação; que assume a
+responsabilidade de obediência à legislação, às normas explicitadas pelo Estado e
+Município onde serão executados os serviços/obras, e pelas entidades e órgãos
+específicos de controle ambiental; que caso seja vencedora da licitação se
+responsabiliza pelos demais requisitos necessários à regulamentação da obra, bem
+como do acompanhamento da licença para mineração do respectivo fornecedor,
+caso haja necessidade de aquisição de produtos minerais e ainda das ações
+previstas na legislação e nesta licitação, caso seja isso necessário.
+
+Declara, também, que assume sem repasse a SEDETEC, toda a responsabilidade
+por danos e ônus, que venham a ser associados ao objeto licitado, motivados pelo
+não cumprimento dos dispositivos normativos previstos nesta declaração.
+
+[1
+
+(local e data)
+
+XXXXXXXXXXXXXXXXXX
+
+CPF: XXXXXXXXXXXX
+(assinatura, nome do Responsável Legal)
+
+Av. Adélia Franco, nº 3035 — Bairro D.IL.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehop(dcehop.se.gov.br
+
+50
+
+=== D01 PAGE 51 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRA ESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO X
+
+MODELO DE DECLARAÇÃO DE CONHECIMENTO DO LOCAL
+DA OBRA OU SERVIÇO
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+A (razão social e CNPJ) declara, sob as penas
+da lei, que conhece o local onde será executado o objeto licitado, tendo
+conhecimento dos projetos e demais documentos técnicos fornecidos pela
+
+contratante e de todos os aspectos que possam influir direta ou indiretamente na
+execução do objeto licitado.
+
+, [RÁ
+(local e data)
+
+XXXXXXXXXXXXXXXXXX
+CPF: XXXXXXXXXXXX
+(assinatura, nome e documento de identificação profissional do Responsável
+Técnico ou Profissional devidamente habilitado)
+
+Av. Adélia Franco, nº 3035 — Bairro D.I.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehop(dcehop.se.gov.br
+
+51
+
+=== D01 PAGE 52 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRA ESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO XI
+
+MODELO DE DECLARAÇÃO DE ENQUADRAMENTO DE
+REGIME DE TRIBUTAÇÃO
+
+CONCORRÊNCIA ELETRÔNICA 10/2026
+
+A (razão social e CNPJ) declara, sob as penas da
+lei, que é enquadrada no regime (lucro
+real, lucro presumido ou simples nacional).
+
+5! /
+(local e data)
+
+XXXXXXXXXXXXXXXXXX
+
+CPF: XXXXXXXXXXXX
+(assinatura, nome do Responsável Legal)
+
+Av. Adélia Franco, nº 3035 — Bairro D.IL.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 - cpl.cehop(dcehop.se.gov.br
+
+52
+
+=== D01 PAGE 53 ===
+GOVERNO DO ESTADO DE SERGIPE
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRA ESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+
+Concorrência Eletrônica nº 10/2026
+
+ANEXO XII
+MODELO DE FICHA CADASTRAL
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+FICHA CADASTRAL
+
+Nome da Empresa:
+
+Endereço Atualizado:
+
+Bairro: Cidade:
+CEP: Fone:
+e-mail:
+
+Natureza Jurídica:
+
+Regime de tributação (lucro real, lucro presumido ou simples nacional):
+
+CNPJ/MF: Inscrição Estadual:
+Inscrição Municipal: Capital Social:
+Dados Bancários:
+
+Banco: Nome da Agência:
+Nº da Agência: Tipo/Conta:
+Representante Legal:
+
+Nome:
+
+Endereço:
+
+Bairro: Cidade:
+
+Fone: e-mail:
+
+Av. Adélia Franco, nº 3035 — Bairro D.IL.A.
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 — cpl.cehop(dcehop.se.gov.br
+
+53
+
+=== D01 PAGE 54 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+ANEXO XIII
+MODELO DE DECLARAÇÃO DE ENQUADRAMENTO COMO
+
+MICROEMPRESA OU EMPRESA DE PEQUENO PORTE
+
+CONCORRÊNCIA ELETRÔNICA Nº 10/2026
+
+A (razão social e CNPJ) declara, sob as penalidades da
+lei, que se enquadra como Microempresa ou Empresa de Pequeno Porte, nos termos do art. 3º
+da Lei Complementar nº 123/2006 c/c o artigo 4º da Lei nº 14.133/2021, estando apta a fruir os
+benefícios e vantagens legalmente instituídos por não se enquadrar em nenhuma das vedações
+legais impostas pelo $ 4º do art. 3º da Lei Complementar nº 123/2006.
+
+Declara, para os fins do disposto no Edital, sob as sanções administrativas cabíveis e sob pena
+da lei, que esta empresa, na presente data, é considerada:
+
+() MICROEMPRESA - conforme inciso | do art. 3º da Lei Complementar nº 123/2006, cc o art.
+4º da Lei nº 14.133/2021.
+
+() EMPRESA DE PEQUENO PORTE -— conforme inciso Il do art. 3º da Lei Complementar nº
+123/2006, cc o art. 4º da Lei nº 14.133/2021.
+
+OBSERVAÇÕES:
+a) Esta declaração poderá ser preenchida somente pela Licitante enquadrada como ME ou
+EPP, nos termos da Lei Complementar nº 123/2006.
+b) A não apresentação desta declaração será interpretada como não enquadramento do
+
+Licitante como ME ou EPP, nos termos da Lei Complementar nº 123/2006, ou a opção pela não
+utilização do direito de tratamento diferenciado.
+
+c) Para efeitos de comprovação dos Contratos celebrados no ano-calendário desta licitação
+junto à Administração Pública, apresentamos a lista logo abaixo:
+
+Nome do Órgão ou Entidade Nigência do Contrato Valor Total do Contrato
+Valor Total dos Contratos: R$
+, de de 202X.
+
+(assinatura, nome e CPF do Responsável Legal)
+
+Av. Adélia Franco, nº 3035 — Bairro DL.I.A,
+Telefone: PABX: (79) 3218-4000/4044/4046
+Aracaju/SE — CEP 49.027.010 — cpl.cehop(cehop.se.gov.br
+
+54
+
+=== D01 PAGE 55 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+ANEXO XIV — MINUTA DE CONTRATO
+
+Termo de Contrato que entre si
+celebram a Secretaria de Estado
+do Desenvolvimento Econômico,
+e da Ciência e Tecnologia —
+SEDETEC e a firma , ha forma
+abaixo:
+
+CONTRATO PJ nº XX/2026
+
+Pelo presente instrumento de Contrato que entre si celebram de um lado a Secretaria de
+Estado do Desenvolvimento Econômico e da Ciência e Tecnologia - SEDETEC,
+integrante da Administração Pública Direta do Estado de Sergipe, inscrita no CNPJ/MF
+sob nº ..........., com sede na Av/Rua ................ nº... Bairro ........., CEP:......,
+no Município de Aracaju/SE, doravante denominada apenas CONTRATANTE,
+representada neste ato pelo seu Secretário ..............iiiitiios brasileiro, casado,
+advogado, portador do CPF nº e da carteira de identidade com o RG nº........ , expedida
+pela SSP/SE, residente e domiciliado nesta cidade de Aracaju/SE, e do outro lado a
+(Nome da Empresa), com Sede na....... nº. ;, Bairro ......... , (Cidade/Estado),
+CEP:.......... registrada no CNPJ do Ministério da Fazenda-MF sob nº........... , doravante
+denominada apenas CONTRATADA, pessoa jurídica de direito privado, constituída sob a
+forma de sociedade............... neste ato representada por ............. , tendo emvista o
+que consta no Processo nº 249/2026 e na Concorrência Eletrônica nº 10/2026,
+firmam o presente Contrato, nos termos da Lei nº 14.133 de 1º de abril de 2021,
+regulamentada pelo Decreto Estadual nº 342 de 28 de junho de 2023, Decreto Estadual
+nº 368, de 1º de agosto de 2023, Lei Estadual nº 8.866 de 7 de julho de 2021,
+regulamentada através do Decreto nº 41.008 de 6 de outubro de 2021, observadas as
+alterações introduzidas nos referidos diplomas legais e demais legislações aplicáveis,
+Parecer Jurídico nº 2624/2026 de 26/08/2026 da Procuradoria Geral do Estado —
+PGE, nas cláusulas e condições abaixo descritas:
+
+CLÁUSULA PRIMEIRA - DO OBJETO
+
+1.1. O presente Contrato tem como objeto a EXECUÇÃO DE LEVANTAMENTO
+HIDROGRÁFICO (BATIMETRIA) NO RIO SERGIPE, COMPREENDENDO O TRECHO
+SITUADO ENTRE A ISÓBATA DE 5 (CINCO) METROS NA BARRA ATÉ O MARCO DE 24
+
+=== D01 PAGE 56 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+(VINTE E QUATRO) QUILÔMETROS RIO ACIMA, nas condições estabelecidas na
+Concorrência Eletrônica acima citada.
+
+CLÁUSULA SEGUNDA - DA VINCULAÇÃO (art. 92, II, da Lei nº 14.133/2021)
+
+2.1. Vinculam esta contratação, independentemente de transcrição:
+
+a) O Edital da CONCORRÊNCIA ELETRÔNICA Nº 10/2026 e todos os seus Anexos:
+b) A Proposta da Contratada; e
+
+c) Eventuais anexos dos documentos supracitados.
+
+CLÁUSULA TERCEIRA - DA LEGISLAÇÃO APLICÁVEL E DOS CASOS
+OMISSOS (art. 92, III, da Lei nº 14.133/2021)
+
+3.1. O presente Contrato é regido pela Lei nº 14.133/2021, pela Lei nº 9.069/1995, pela
+Lei nº 10.192/2001, pela Lei Complementar nº 123/2006, pela Lei Estadual nº
+5.848/2006, pela Lei Estadual nº 8.747/2020, pelo Decreto Estadual nº 342/2023, pelo
+Decreto Estadual nº 368/2023 e demais legislação aplicável, bem como pelas cláusulas
+ora pactuadas.
+
+3.2. Os casos omissos serão decididos pela CONTRATANTE, segundo as disposições
+contidas na Lei nº 14.133/2021 e demais legislação aplicável, bem como com base nas
+normas e princípios gerais dos contratos.
+
+CLÁUSULA QUARTA - DO REGIME DE EXECUÇÃO (art. 92, IV, da Lei nº
+14.133/2021)
+
+4.1. O regime de execução do presente Contrato será o de empreitada por preço
+global, observados os procedimentos e documentos vinculados relacionados na
+Cláusula Segunda.
+
+CLÁUSULA QUINTA - DO PREÇO E DAS CONDIÇÕES DE PAGAMENTO (art. 92,
+Vevl, da Lei nº 14.133/2021)
+
+5.1. O valor global do presente Contrato é de R$ ( ),
+correspondente à execução integral do objeto., conforme a Proposta de Preço apresen-
+tada pela CONTRATADA e aceita pela CONTRATANTE.
+
+
+=== D01 PAGE 57 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+5.2. No valor contratado estão incluídos todos os custos diretos e indiretos necessários à
+perfeita execução do objeto, compreendendo mão de obra, encargos trabalhistas,
+previdenciários, tributários e comerciais, mobilização e desmobilização, embarcação,
+equipamentos, combustíveis, softwares, logística, hospedagem, alimentação, emissão de
+ART/RRT, elaboração e entrega dos produtos técnicos, seguros e quaisquer outras des-
+pesas incidentes.
+
+5.3. O pagamento será realizado em parcela única, após a execução integral dos
+serviços, a entrega e aprovação dos produtos técnicos previstos no Termo de Re-
+ferência, o recebimento definitivo do objeto, o atesto da fiscalização contratual e a regu-
+lar liquidação da despesa.
+
+5.4. Para fins de pagamento, a CONTRATADA deverá apresentar:
+
+a) nota fiscal ou documento fiscal equivalente, emitido em conformidade com a
+legislação aplicável;
+
+b) relatório final de execução, acompanhado da relação dos produtos técnicos
+entregues;
+
+c) comprovante de emissão da ART/RRT ou documento de responsabilidade técnica
+equivalente, quando exigível;
+
+d) termo de recebimento definitivo ou atesto emitido pela fiscalização contratual; e
+
+e) prova de manutenção das condições de regularidade fiscal, trabalhista e
+previdenciária exigidas para a contratação.
+
+5.5. Verificada desconformidade nos serviços ou produtos técnicos apresentados, a
+CONTRATANTE notificará a CONTRATADA para promover as correções, complemen-
+tações ou reapresentações necessárias, ficando suspenso o processamento do  paga-
+mento até o regular cumprimento das exigências contratuais.
+
+5.6. O pagamento será efetuado através de lançamento bancário em favor da
+CONTRATADA, cujas informações pertinentes (banco, agência, nº da conta, etc.)
+deverão ser fornecidas no momento da assinatura do Contrato, e em conformidade com
+a liberação de recursos.
+
+=== D01 PAGE 58 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+5.7. O atraso no pagamento, quando não imputável à CONTRATADA, ensejará
+atualização monetária na forma da Cláusula Sexta deste Contrato.
+
+CLÁUSULA SEXTA — DO REAJUSTE DE PREÇOS (art. 92, V, da Lei nº 14.133/2021)
+DA ATUALIZAÇÃO MONETÁRIA E DO REEQUILÍBRIO ECONÔMICO FINANCEIRO
+
+6.1. Os preços contratados permanecerão fixos e irreajustáveis durante o período de 1
+(um) ano, contado da data-base do orçamento estimado, fixada em agosto de 2026.
+
+6.2. Caso a execução contratual, por prorrogação formalizada, ultrapasse o interregno
+mínimo de 1 (um) ano, os preços serão reajustados pelo Índice Nacional de Preços ao
+Consumidor Amplo — IPCA, divulgado pelo Instituto Brasileiro de Geografia e Estatística
+— IBGE, ou por outro índice oficial que venha a substituí-lo.
+
+6.2.1. Para fins de reajustamento, considera-se como data-base o mês da sessão
+pública da Concorrência Eletrônica ou, se anterior, o mês a que se referir o orçamento
+referencial da contratação.
+
+6.2.2. O reajustamento de preços a que se refere esta Cláusula será calculado com base
+na seguinte equação:
+
+M -I0
+R=V , onde:
+4)
+R=éo valor do reajustamento procurado;
+
+V=éo saldo do preço inicial a ser reajustado;
+
+IO = é o índice setorial de preços constante da Coluna pertinente ao objeto deste
+Contrato, informado ou divulgado pela FGV - Fundação Getúlio Vargas, ou mensalmente
+publicado em sua "Revista Conjuntura Econômica", correspondente ao mês em que
+ocorrer a reunião de recepção dos envelopes de habilitação e propostas ou o mês ao
+qual o Orçamento Referencial se referir, neste último caso, apenas quando o mês ao qual
+o Orçamento Referencial se referir for anterior ao mês em que ocorrer a reunião de
+recepção dos envelopes de propostas e habilitação;
+
+HM = é o índice setorial de preços constante da Coluna pertinente ao objeto deste
+Contrato, informado ou divulgado pela FGV - Fundação Getúlio Vargas, ou mensalmente
+publicado em sua "Revista Conjuntura Econômica", correspondente ao décimo-segundo
+mês em que ocorrer a reunião de recepção dos envelopes de habilitação e propostas ou
+
+=== D01 PAGE 59 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+o mês ao qual o Orçamento Referencial se referir, neste último caso, apenas quando o
+mês ao qual o Orçamento Referencial se referir for anterior ao mês em que ocorrer a
+reunião de recepção dos envelopes de propostas e habilitação;
+
+6.2.3. No cálculo do reajuste, conforme a equação descrita nesta Cláusula, somente será
+admitida 04 (quatro) decimais, sem aproximação ou arredondamentos;
+
+6.2.4. A concessão do reajuste será formalizada por apostilamento, observada a
+disponibilidade orçamentária e financeira, sem prejuízo da análise do requerimento
+
+eventualmente apresentado pela CONTRATADA.
+
+6.3. A eventual prorrogação do prazo de execução ou de vigência contratual, por si só,
+não assegura reajuste de preços antes de transcorrido o interregno mínimo de 1 (um)
+ano contado da data-base definida nesta Cláusula.
+
+6.4. Poderá ser restabelecido o equilíbrio econômico-financeiro inicial do Contrato,
+mediante requerimento devidamente instruído da parte interessada, quando sobrevirem
+fatos imprevisíveis, previsíveis de consequências incalculáveis, caso fortuito, força maior,
+fato do príncipe ou fato da Administração que tornem excessivamente onerosa ou
+inviável a execução contratual, observados os requisitos do art. 124, inciso II, alínea “d”,
+da Lei nº 14.133/2021.
+
+6.4.1. A mera variação ordinária dos custos, o decurso do prazo contratual ou a simples
+prorrogação da execução não caracterizam, isoladamente, hipótese de reequilíbrio
+econômico-financeiro.
+
+6.4.2. O pedido de reequilíbrio econômico-financeiro deverá demonstrar, de forma objetiva, o
+fato superveniente alegado, o nexo causal com a alteração dos encargos assumidos e a efetiva
+repercussão sobre a equação econômico-financeira originalmente estabelecida.
+
+6.5. Não será devido reajustamento relativo ao período em que a execução contratual
+permanecer paralisada ou atrasada por fato imputável à Contratada, hipótese em que
+será observado, para fins de eventual reajuste posterior, o cronograma originalmente
+pactuado, sem prejuízo da apuração das responsabilidades cabíveis.
+
+CLÁUSULA SÉTIMA - DOS PRAZOS DE EXECUÇÃO, VIGÊNCIA E RECEBIMENTO DO
+OBJETO (art. 92, VII, da Lei nº 14.133/2021)
+
+74. O prazo de execução dos serviços será de 65 (sessenta e cinco) dias corridos,
+contado da emissão da Ordem de Serviço pela CONTRATANTE.
+
+=== D01 PAGE 60 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+7.2. A vigência do Contrato inicia-se na data de sua assinatura e se estende até a
+conclusão da execução, o recebimento definitivo do objeto e a liquidação da despesa,
+observado o prazo de execução previsto no item 7.1.
+
+7.3. A CONTRATADA iniciará a execução após a emissão da Ordem de Serviços,
+conforme cronograma e condições do Termo de Referência.
+
+7.4. Atrasos ou interrupções imputáveis à CONTRATANTE implicarão prorrogação
+automática dos prazos, mediante formalização. A prorrogação por fato imputável à
+CONTRATADA dependerá de análise e autorização da CONTRATANTE, sem prejuízo
+das sanções cabíveis.
+
+7.5. A gestão e a fiscalização do contrato observarão a Lei nº 14.133/2021, o Termo de
+Referência e demais normas aplicáveis, sendo designados formalmente gestor e fiscal
+para acompanhamento da execução.
+
+7.6. A fiscalização não exime a CONTRATADA da responsabilidade integral pela
+execução, qualidade, conformidade e prazos dos serviços e produtos entregues.
+
+7.7. O recebimento do objeto seguirá a legislação aplicável e as disposições do Termo
+de Referência.
+
+7.8. Concluídos os serviços, a CONTRATADA apresentará todos os produtos técnicos
+previstos, incluindo dados, relatórios, arquivos e demais entregáveis.
+
+7.9. O recebimento provisório será realizado em até 15 (quinze) dias úteis após a
+entrega, para verificação formal e quantitativa.
+
+7.10. O recebimento definitivo ocorrerá em até 30 (trinta) dias úteis após o provisório,
+mediante análise técnica de conformidade com as especificações do Termo de
+Referência.
+
+7141. Em caso de desconformidade, a CONTRATANTE poderá rejeitar total ou
+parcialmente os serviços, determinando correções às expensas da CONTRATADA, com
+suspensão do prazo de recebimento até a regularização.
+
+7.12. Os custos de correção, reprocessamento ou reapresentação de produtos
+decorrentes de falhas da CONTRATADA serão de sua exclusiva responsabilidade.
+
+7.13. O recebimento provisório ou definitivo não exime a CONTRATADA de
+
+=== D01 PAGE 61 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+responsabilidade técnica, civil, administrativa ou profissional pelos serviços executados e
+pelos produtos entregues.
+
+CLÁUSULA OITAVA — DA DOTAÇÃO ORÇAMENTÁRIA (art. 92, VIII, da Lei nº
+14.133/2021)
+
+8.1. Para os pagamentos decorrentes deste Contrato, a CONTRATANTE utilizará
+recursos Estaduais para exercício de 2026, com a seguinte classificação orçamentária:
+Unidade Orçamentária: 191050 — Classificação Funcional Programática: 19.661.0027 -
+Projeto/Atividade: 0927 — Elemento de Despesa: 33903500- Fontes de Recursos:
+1500000000.
+
+8.2. A dotação relativa aos exercícios financeiros subsequentes será indicada após
+aprovação da Lei Orçamentária respectiva e liberação dos créditos correspondentes,
+mediante apostilamento.
+
+CLÁUSULA NONA - DA GARANTIA DE EXECUÇÃO (art. 92, XIl, da Lei nº
+14.133/2021)
+
+9.1. Não será exigida garantia contratual, nos termos do art. 96, caput, da Lei nº
+14.133/2021 e da fundamentação constante do ETP e do Termo de Referência. A
+ausência de garantia não desobriga a CONTRATADA do integral cumprimento de suas
+obrigações e da responsabilidade pela qualidade, precisão e conformidade dos produtos
+entregues.
+
+9.2. A ausência de garantia contratual não afasta a fiscalização técnica rigorosa dos
+entregáveis, nem a aplicação das sanções e demais consequências previstas na
+legislação e neste Contrato.
+
+CLÁUSULA DÉCIMA - DA GARANTIA E RESPONSABILIDADE TÉCNICA PELOS
+PRODUTOS ENTREGUES (art. 92, XIII, da Lei nº 14.133/2021)
+
+10.1. A CONTRATADA responderá pela integridade, precisão, consistência,
+confiabilidade e aderência dos dados, arquivos, relatórios, mapas, plantas, perfis e
+demais produtos técnicos entregues às especificações, padrões de qualidade,
+metodologia e exigências estabelecidas no Termo de Referência e neste Contrato.
+
+=== D01 PAGE 62 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+10.2. Identificada, a qualquer tempo, falha técnica, erro, omissão, inconsistência ou
+desconformidade imputável à CONTRATADA nos produtos entregues, esta deverá
+promover, às suas expensas e no prazo fixado pela CONTRATANTE, as correções,
+complementações, reprocessamentos ou reapresentações necessárias, sem prejuízo
+das sanções administrativas e demais responsabilidades cabíveis.
+
+10.3. A responsabilidade da CONTRATADA subsistirá mesmo após o recebimento
+definitivo do objeto, observado o prazo legalmente aplicável e a natureza da obrigação
+assumida, não se limitando ao período de execução contratual.
+
+10.4. A emissão da ART/RRT ou de outro documento de responsabilidade técnica
+exigível não afasta a responsabilidade da CONTRATADA e dos profissionais por ela
+indicados quanto à qualidade e conformidade dos serviços e produtos técnicos
+entregues.
+
+CLÁUSULA DÉCIMA PRIMEIRA - DOS DIREITOS, RESPONSABILIDADES E
+OBRIGAÇÕES DAS PARTES (Art. 92, XIV, XVl e XVII, da Lei nº 14.133/2021)
+
+11.1. Constituem obrigações da CONTRATANTE:
+
+a) emitir a Ordem de Serviço e fornecer à CONTRATADA, em tempo hábil, as
+informações, documentos e autorizações sob sua responsabilidade necessários à
+execução do objeto;
+
+b) designar gestor e fiscal do Contrato para acompanhar, fiscalizar e atestar a execução
+dos serviços e produtos técnicos entregues;
+
+c) prestar os esclarecimentos solicitados pela CONTRATADA que sejam necessários ao
+cumprimento das obrigações contratuais;
+
+d) comunicar formalmente à CONTRATADA as ocorrências, pendências,
+desconformidades ou necessidades de correção identificadas durante a execução ou na
+análise dos produtos técnicos;
+
+e) efetuar o pagamento devido, após o cumprimento das condições previstas neste
+Contrato, no Edital e no Termo de Referência; e
+
+f) adotar as providências administrativas cabíveis quando a emissão da Ordem de
+Serviço, o início, a continuidade ou a conclusão dos serviços forem afetados por fato
+imputável à CONTRATANTE.
+
+=== D01 PAGE 63 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+11.2. Constituem obrigações da CONTRATADA:
+
+a) executar integralmente o objeto contratado em estrita conformidade com o Edital, o
+Termo de Referência, a Proposta Técnica, a Proposta de Preço e este Contrato;
+
+b) disponibilizar e manter, durante toda a execução, a equipe técnica, o responsável
+técnico, os equipamentos, a embarcação, os softwares e os demais meios operacionais
+necessários ao cumprimento do objeto;
+
+c) assegurar que os equipamentos empregados estejam em adequadas condições de
+funcionamento e, quando exigível, apresentar à fiscalização os respectivos certificados
+de calibração vigentes antes da mobilização para os serviços de campo;
+
+d) providenciar e manter válidas as ART/RRT ou outros documentos de responsabilidade
+técnica exigíveis, bem como as licenças, autorizações, registros e providências
+ambientais, marítimas, de navegação e de segurança aplicáveis à execução dos
+serviços;
+
+e) observar as normas técnicas, ambientais, de segurança, de navegação e demais
+disposições legais aplicáveis ao levantamento hidrográfico e à batimetria;
+
+f) adotar todas as medidas necessárias à proteção de sua equipe, de terceiros, da
+embarcação, dos equipamentos e do meio ambiente, respondendo pelos danos
+decorrentes de ação ou omissão imputável à CONTRATADA;
+
+9) manter preposto apto a representá-la perante a CONTRATANTE e a receber
+comunicações, solicitações e determinações da fiscalização;
+
+h) entregar, nos prazos e condições estabelecidos, todos os dados brutos e
+processados, relatórios, arquivos digitais, plantas, perfis, mapas, memoriais, registros e
+demais produtos técnicos previstos no Termo de Referência;
+
+i) assegurar a integridade, a consistência, a rastreabilidade e a compatibilidade dos
+dados e produtos técnicos entregues com as especificações contratuais e os critérios de
+controle de qualidade previstos no Termo de Referência;
+
+j) promover, às suas expensas e no prazo fixado pela fiscalização, as correções,
+complementações, reprocessamentos ou reapresentações decorrentes de falhas, erros,
+omissões, inconsistências ou desconformidades que lhe sejam imputáveis;
+
+=== D01 PAGE 64 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+k) manter, durante toda a vigência contratual, as condições de habilitação e qualificação
+exigidas para a contratação;
+
+1) responsabilizar-se pelos encargos trabalhistas, previdenciários, tributários, comerciais,
+securitários e demais ônus decorrentes da execução do objeto, não se estabelecendo
+qualquer vínculo entre a CONTRATANTE e os empregados, prepostos ou terceiros
+utilizados pela CONTRATADA;
+
+m) não transferir a terceiros a execução do núcleo técnico do objeto, observadas as
+regras de subcontratação previstas neste Contrato; e
+
+n) prestar à fiscalização, sempre que solicitado, os esclarecimentos, documentos,
+registros e evidências técnicas necessários à verificação da adequada execução
+contratual.
+
+CLÁUSULA DÉCIMA SEGUNDA — DAS INFRAÇÕES E SANÇÕES ADMINISTRATIVAS
+(Art. 92, XIV, da Lei nº 14,133/2021)
+
+12.1. A CONTRATADA cometerá infração administrativa, nos termos do artigo 155 da
+Lei n 14.133/2021 e do artigo 212 do Decreto Estadual nº 342/2023, se:
+
+a) der causa à inexecução parcial do contrato;
+
+b) der causa à inexecução parcial do contrato que cause grave dano à
+Administração ou ao funcionamento dos serviços públicos ou ao interesse
+coletivo;
+
+e) der causa à inexecução total do contrato;
+
+d) ensejar o retardamento da execução ou da entrega do objeto da contratação sem
+motivo justificado;
+
+e) apresentar documentação falsa ou prestar declaração falsa durante a execução
+do contrato;
+f) praticar ato fraudulento na execução do contrato;
+
+g) comportar-se de modo inidôneo ou cometer fraude de qualquer natureza;
+h) praticar ato lesivo previsto no art. 5º da Lei nº 12.846, de 1º de agosto de 2013.
+
+12.11. Para os fins da alínea “d”, considera-se, entre outras hipóteses, retardamento
+injustificado da execução ou da entrega do objeto a ausência ou indisponibilidade da
+equipe técnica, dos equipamentos, da embarcação ou dos meios operacionais
+indispensáveis à execução; a não apresentação dos produtos técnicos nos prazos
+estabelecidos; a entrega de dados, relatórios, arquivos ou demais produtos em
+
+=== D01 PAGE 65 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+desconformidade com o Termo de Referência; e o descumprimento das exigências
+técnicas, de calibração, de responsabilidade técnica, de segurança ou de navegação
+aplicáveis ao objeto.
+
+12.2. Pelo cometimento das infrações descritas no item 12.1, a CONTRATANTE poderá
+
+aplicar à CONTRATADA as seguintes sanções, garantida a ampla defesa e o
+contraditório, bem como observados os termos e procedimentos dos artigos 155 a 163
+da Leinº 14.133/2021 e dos artigos 212 a 247 do Decreto Estadual nº 342/2023:
+
+I Advertência, exclusivamente pela infração prevista na alínea “a” do item 12.1,
+quando não se justificar a imposição de penalidade mais grave;
+
+IN Multa, observados os seguintes limites máximos:
+
+a) 0,5% (cinco décimos por cento) por dia, até o trigésimo dia de atraso, sobre o valor
+dos serviços não realizados ou sobre a etapa do cronograma de execução não
+cumprida;;
+
+b) 15% (quinze por cento) sobre o valor total ou parcial da obrigação não cumprida, com
+a consequente rescisão contratual;
+
+HI | — Impedimento de licitar e de contratar com a Administração Pública direta e
+indireta do Estado de Sergipe, pelo prazo de até 3 (três) anos, pelas infrações previstas
+nas alíneas “b”, “c” e “d” do item 12.1.;
+
+IV - Declaração de inidoneidade para licitar ou contratar com a Administração Pública
+direta e indireta de todos os entes federativos, pelo prazo mínimo de 3 (três) anos e
+máximo de 6 (seis) anos, pelas infrações previstas nas alíneas, “e”, “f”, “g” e “h” do
+12.1.
+
+12.3. O valor da multa aplicada será descontado do valor da garantia prestada, retido
+dos pagamentos devidos à CONTRATADA ou cobrado judicialmente, sendo corrigida
+monetariamente, de conformidade com a variação do Índice Nacional de Preços ao
+Consumidor Amplo — IPCA divulgado pelo Instituto Brasileiro de Geografia e Estatística —
+IBGE, a partir do termo inicial, até a data do efetivo recolhimento.
+
+12.4. A contagem do período de atraso na execução dos ajustes será realizada a partir
+do primeiro dia útil subsequente ao do encerramento do prazo estabelecido para o
+cumprimento da obrigação.
+
+=== D01 PAGE 66 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+CLÁUSULA DÉCIMA TERCEIRA - DA GESTÃO E FISCALIZAÇÃO CONTRATUAIS
+(art. 92, XVIII, da Lei nº 14.133/2021)
+
+13.1. A gestão e a fiscalização do Contrato serão exercidas por servidores formalmente
+designados pela CONTRATANTE, nos termos da Lei nº 14.133/2021, observadas as
+atribuições definidas no Termo de Referência e na Cláusula Sétima deste Contrato.
+
+13.2. Compete ao gestor do Contrato acompanhar a execução administrativa e
+contratual, adotar as providências necessárias à manutenção da regularidade da
+execução e promover a interlocução entre a CONTRATANTE e a CONTRATADA.
+
+13.3. Compete ao fiscal do Contrato acompanhar a execução técnica dos serviços,
+verificar a conformidade dos produtos técnicos entregues, registrar as ocorrências
+verificadas, solicitar esclarecimentos e correções e emitir os atestos ou manifestações
+técnicas necessários ao recebimento do objeto.
+
+13.4. As determinações, solicitações e notificações expedidas pela gestão ou pela
+fiscalização deverão ser atendidas pela CONTRATADA no prazo fixado, sem prejuízo da
+adoção das medidas administrativas e sancionatórias cabíveis em caso de
+descumprimento.
+
+13.5. A atuação da gestão e da fiscalização não afasta nem reduz a responsabilidade
+integral da CONTRATADA pela correta execução do objeto, pela qualidade dos serviços
+e pela conformidade dos produtos técnicos entregues.
+
+CLÁUSULA DÉCIMA QUARTA —- DA EXTINÇÃO CONTRATUAL (art. 92, XIX, da Lei
+nº 14,133/2021)
+
+14.1. O Contrato poderá ser extinto nas hipóteses previstas nos arts. 137 a 139 da Lei nº
+14.133/2021, mediante decisão motivada da CONTRATANTE e observância do contradi-
+tório e da ampla defesa, quando cabíveis.
+
+14.2. A extinção contratual poderá decorrer de ato unilateral e escrito da
+CONTRATANTE, de acordo entre as partes ou de decisão judicial, nos termos da legis-
+lação aplicável.
+
+14.3. A extinção por ato unilateral da CONTRATANTE poderá ocorrer, entre outras hipó-
+teses legalmente previstas, em razão de inexecução total ou parcial do Contrato pela
+CONTRATADA, de interesse público devidamente justificado ou da superveniência de
+fato que torne inviável a continuidade da execução contratual.
+
+=== D01 PAGE 67 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+14.4. A extinção do Contrato não prejudicará o direito da CONTRATADA ao pagamento
+dos serviços regularmente executados, aceitos e atestados pela CONTRATANTE, ob-
+servadas as compensações, multas, retenções e demais consequências decorrentes de
+eventual inadimplemento contratual.
+
+14.5. Na hipótese de extinção por fato imputável à CONTRATADA, a CONTRATANTE
+poderá adotar, no que couber, as medidas previstas no art. 139 da Lei nº 14.133/2021,
+sem prejuízo da apuração de responsabilidades e da aplicação das sanções cabíveis.
+
+14.6. Quando a extinção decorrer de ato ou fato imputável à CONTRATANTE, ou de
+situação não atribuível à CONTRATADA, serão observados os direitos e as
+consequências previstos na Lei nº 14.133/2021, inclusive quanto aos serviços
+regularmente executados e às despesas comprovadamente decorrentes da mobilização
+e desmobilização, quando cabíveis.
+
+CLÁUSULA DÉCIMA QUINTA - DA SUBCONTRATAÇÃO
+
+15.1. É vedada a subcontratação, total ou parcial, do núcleo técnico da execução,
+compreendendo planejamento executivo, operação técnica especializada dos
+equipamentos hidrográficos, aquisição e coleta de dados batimétricos, processamento,
+tratamento e validação dos dados, elaboração dos produtos finais e emissão da
+ART/RRT. Admite-se a contratação, locação ou disponibilização de meios acessórios,
+instrumentais ou logísticos, sem transferência da execução técnica ou da
+responsabilidade da CONTRATADA.
+
+CLÁUSULA DÉCIMA SEXTA — DAS ALTERAÇÕES
+
+16.1. Eventuais alterações contratuais reger-se-ão pela disciplina dos artigos 124 e
+seguintes da Lei nº 14.133/2021, devendo ser promovidas mediante celebração de termo
+aditivo.
+
+16.2. A CONTRATADA fica obrigada a aceitar, nas mesmas condições contratuais, os
+acréscimos e supressões que se fizerem necessários, até o limite legal previsto,
+calculado sobre o valor inicial atualizado do contrato. Nenhum acréscimo ou supressão
+poderá exceder o limite estabelecido nesta condição, salvo as supressões resultantes
+de acordo celebrados entre as partes.
+
+16.3. Registros que não caracterizem alteração do Contrato podem ser realizados por
+simples apostila, dispensada a celebração de termo aditivo, na forma do artigo 136 da
+Lei nº 14.133/2021.
+
+=== D01 PAGE 68 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+CLÁUSULA DÉCIMA SÉTIMA — DA PUBLICAÇÃO
+
+17.1. Nos termos do artigo 94 da Lei nº 14.133/2021 e do artigo 143 do Decreto
+Estadual nº 342/2023, o presente Contrato e seus aditamentos serão divulgados no
+Portal Nacional de Contratações Públicas (PNCP), no sítio eletrônico oficial da
+CONTRATANTE e no sistema eletrônico LICITANET e seu Extrato no Diário Oficial do
+Estado, devendo a divulgação ocorrer em até 20 (vinte) dias úteis da data de sua
+assinatura, no caso de licitação, e em até 10 (dez) dias úteis da data de sua assinatura,
+no caso de contratação direta.
+
+CLÁUSULA DÉCIMA OITAVA — DO FORO (art. 92, 81º, da Lei nº 14.133/2021)
+
+18.1. Fica eleito o Foro da Comarca de Aracaju, Capital do Estado de Sergipe, para
+dirimir os litígios que decorrerem da execução deste Termo de Contrato que não
+puderem ser compostos pela conciliação, com renúncia a qualquer outro, por mais
+especial que o seja, conforme artigo 92, 81º, da Lei nº 14.133/21.
+
+E por assim terem justo e pactuado, as partes firmam o presente Contrato em 03 (três)
+vias de igual teor, para que produza os seus efeitos jurídicos e legais.
+
+Aracaju/SE, XX de XXXXXXXXX de 202X.
+
+Pela CONTRATANTE:
+
+Secretaria de Estado do Desenvolvimento Econômico e da Ciência
+
+e Tecnologia - SEDETEC
+
+Pela CONTRATADA:
+Testemunhas:
+
+1)
+
+2)
+
+
+=== D01 PAGE 69 ===
+GOVERNO DO ESTADO DE SERGIPE
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO URBANO E INFRAESTRUTURA — SEDURBI
+COMPANHIA ESTADUAL DE HABITAÇÃO E OBRAS PÚBLICAS — CEHOP/SE
+Concorrência Eletrônica nº 10/2026
+
+ANEXO XV
+
+RESOLUÇÃO DE DIRETORIA Nº 01/2014
+

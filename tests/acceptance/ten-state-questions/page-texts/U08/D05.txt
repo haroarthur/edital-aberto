@@ -1,0 +1,235 @@
+=== D05 PAGE 1 ===
+PLANO DE AÇÃO
+DADOS BÁSICOS
+ANO
+2026
+PROGRAMA
+09032026
+SITUAÇÃO
+Ciente
+DADOS DO BENEFICIÁRIO
+BENEFICIÁRIO
+06.553.960/0001-65 - MUNICIPIO DE SANTA CRUZ DO PIAUI
+UF
+PI
+CÓDIGO IBGE
+2209104
+IDH
+0.601
+BANCO
+001 - Banco do Brasil
+AGÊNCIA
+3963-2
+CONTA
+14192-5
+SITUAÇÃO DA CONTA
+Conta Ativa
+DADOS DA EMENDA PARLAMENTAR
+EMEMDA PARLAMENTAR
+202643760003-FLORENTINO NETO
+CUSTEIO
+INVESTIMENTO
+TOTAL
+R$ 0,00
+R$ 1.990.000,00
+R$ 1.990.000,00
+DADOS COMPLEMENTARES DO PLANO DE AÇÃO
+OBJETO DE EXECUÇÃO
+256 - Áreas De Lazer E Estruturas Para Atividades Físicas Em Espaços Públicos - Parques E Praças - Ministério das Cidades - 
+Áreas De Lazer E Estruturas Para Atividades Físicas Em Espaços Públicos - Parques E Praças - Ministério das Cidades
+FINALIDADES
+15-Urbanismo / 45-Infraestrutura Urbana 
+15-Urbanismo / 45-Serviços Urbanos
+27-Desporto e Lazer / 81-Lazer
+HISTÓRICO DE ALTERAÇÕES DO PLANO DE AÇÃO
+RESPONSÁVEL
+DATA/HORA
+SITUAÇÃO
+PLANO DE AÇÃO Nº 09032026-097504
+Relatório do Plano de Ação Emitido em 18/05/2026 09:33
+Página 1 de 7
+
+=== D05 PAGE 2 ===
+RESPONSÁVEL
+DATA/HORA
+SITUAÇÃO
+707.***.***-15
+17/04/2026 17:22
+Ciente
+026.***.***-02
+01/04/2026 00:13
+Plano de Trabalho em Elaboração/
+Aguardando Envio para Análise
+036.***.***-03
+30/03/2026 08:40
+Aguardando Ciência
+PLANO DE AÇÃO Nº 09032026-097504
+Relatório do Plano de Ação Emitido em 18/05/2026 09:33
+Página 2 de 7
+
+=== D05 PAGE 3 ===
+DADOS ORÇAMENTÁRIOS
+EMPENHOS
+LISTA DE EMPENHOS
+MINUTA
+EMPENHO
+TIPO
+VALOR
+SITUAÇÃO
+2026NME000011311
+2026NE001480
+Empenho Original
+R$ 1.990.000,00
+Enviado
+DOCUMENTOS HÁBEIS
+LISTA DE DOCUMENTOS HÁBEIS
+MINUTA
+EMPENHO
+DH
+OP
+VALOR
+SITUAÇÃO
+2026MDH00001633
+2026NE001480
+2026TF000800
+2026OP003058
+R$ 1.990.000,00
+Enviado
+PLANO DE AÇÃO Nº 09032026-097504
+Relatório do Plano de Ação Emitido em 18/05/2026 09:33
+Página 3 de 7
+
+=== D05 PAGE 4 ===
+PLANO DE TRABALHO
+DADOS BÁSICOS
+SITUAÇÃO DO PLANO DE TRABALHO
+Aprovado
+OS RECURSOS DO PLANO DE AÇÃO FORAM INDICADOS NO ORÇAMENTO PRÓPRIO DO 
+BENEFICIÁRIO?
+Sim
+CLASSIFICAÇÃO ORÇAMENTÁRIA
+02 .00. -PODER EXECUTIVO
+02.05.00 -SEC. DE EDUCAÇÃO, CULTURA E DESPORTOS 
+15 - URBANISMO
+15.451 - INFRA-ESTRUTURA URBANA
+1.012 - CONSTRUÇÃO E REFORMA DE PRAÇAS
+44.90.51-91 OBRAS DE INSTALAÇÕES
+DECLARO QUE OS RECURSOS DO PLANO DE AÇÃO NÃO SERÃO UTILIZADOS PARA DESPESA 
+DE PESSOAL E SERVIÇO DA DÍVIDA?
+Sim
+PRAZO DE EXECUÇÃO
+36 meses
+ANEXOS
+Nenhum anexo
+HISTÓRICO DE ALTERAÇÕES DO PLANO DE TRABALHO
+RESPONSÁVEL
+DATA/HORA
+SITUAÇÃO
+707.***.***-15
+17/04/2026 17:22
+Aprovado
+026.***.***-02
+16/04/2026 13:08
+Enviado para análise
+026.***.***-02
+16/04/2026 13:08
+Aguardando envio para análise
+361.***.***-31
+15/04/2026 11:56
+Em complementação
+026.***.***-02
+06/04/2026 17:33
+Enviado para análise
+026.***.***-02
+06/04/2026 17:25
+Aguardando envio para análise
+026.***.***-02
+02/04/2026 23:49
+Em elaboração
+PLANO DE AÇÃO Nº 09032026-097504
+Relatório do Plano de Ação Emitido em 18/05/2026 09:33
+Página 4 de 7
+
+=== D05 PAGE 5 ===
+EXECUTORES DO PLANO DE TRABALHO
+EXECUTOR #1
+DADOS BÁSICOS
+NOME
+06.553.960/0001-65 - MUNICIPIO DE SANTA CRUZ DO PIAUI
+OBJETO DE EXECUÇÃO
+256 - Áreas De Lazer E Estruturas Para Atividades Físicas Em Espaços Públicos - Parques E Praças - Ministério das Cidades - 
+Áreas De Lazer E Estruturas Para Atividades Físicas Em Espaços Públicos - Parques E Praças - Ministério das Cidades
+DETALHAMENTOS DO OBJETO DE EXECUÇÃO
+15 - Infraestrutura Urbana / 451 - Infraestrutura Urbana / 04 - Projetos E Obras De Reabilitação, De Acessibilidade E 
+Modernização Tecnológica Em Áreas Urbanas
+CUSTEIO
+INVESTIMENTO
+TOTAL
+R$ 0,00
+R$ 1.990.000,00
+R$ 1.990.000,00
+FINALIDADES
+FINALIDADES
+451-Infraestrutura Urbana  / 15-Urbanismo
+452-Serviços Urbanos / 15-Urbanismo
+ANEXOS
+Nenhum anexo
+METAS
+META
+QTD/UNIDADE
+PRAZO
+CUSTEIO
+INVESTIMENTO
+META 1: REFORMA E 
+AMPLIAÇÃO DA PRAÇA 
+CLEMENTINO MARTINS NO 
+MUNICIPIO DE SANTA CRUZ DO 
+PIAUÍ - PI
+2464400/M2
+36 mese(s)
+R$ 0,00
+R$ 1.400.000,00
+META 2: REFORMA DA PRAÇA 
+1254400/M2
+36 mese(s)
+R$ 0,00
+R$ 590.000,00
+PLANO DE AÇÃO Nº 09032026-097504
+Relatório do Plano de Ação Emitido em 18/05/2026 09:33
+Página 5 de 7
+
+=== D05 PAGE 6 ===
+META
+QTD/UNIDADE
+PRAZO
+CUSTEIO
+INVESTIMENTO
+SANTANA NO MUNICIPIO DE 
+SANTA CRUZ DO PIAUÍ
+DADOS BANCÁRIOS
+BANCO
+AGÊNCIA
+CONTA
+SITUAÇÃO
+001 - Banco do Brasil
+3963-2
+14192-5
+Conta Ativa
+CONSELHOS
+CONSELHOS (E-MAIL)
+pmsantacruzdopiaui@hotmail.com
+RESPONSÁVEL PELA ÚLTIMA NOTIFICAÇÃO
+DATA
+707.***.***-15 - CRISTINA FARIAS DE ARAUJO
+2026-04-17T17:22:50.882609
+PLANO DE AÇÃO Nº 09032026-097504
+Relatório do Plano de Ação Emitido em 18/05/2026 09:33
+Página 6 de 7
+
+=== D05 PAGE 7 ===
+RELATÓRIO DE GESTÃO
+Relatório de Gestão não cadastrado.
+PLANO DE AÇÃO Nº 09032026-097504
+Relatório do Plano de Ação Emitido em 18/05/2026 09:33
+Página 7 de 7
+

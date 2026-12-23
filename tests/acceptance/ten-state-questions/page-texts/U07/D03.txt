@@ -1,0 +1,256 @@
+=== D03 PAGE 1 ===
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 1 de 4
+MAPA DE GERENCIAMENTO DE RISCOS
+Art. 18, inciso X da Lei 14.133/2021
+Unidade Requisitante 
+Fundo Municipal de Saúde, 11.168.783/0001-33
+Equipe de Planejamento
+Antônio Fernando Amato Botelho dos Santos, Joabe da Silva, Kátia Simony de Sá Carvalho
+Objeto Detalhado
+CREDENCIAMENTO de pessoa jurídica para futura e eventual contratação de empresa 
+especializada na prestação de serviços de cirurgias de catarata, incluindo consultas e exames, 
+cirurgia e pós-operatório, para atender às necessidades do Município do Cabo de Santo Agostinho 
+- PE
+O presente gerenciamento de riscos permite ações contínuas de planejamento, organização e controle 
+dos recursos relacionados aos riscos que possam comprometer o sucesso do planejamento da contratação, da 
+seleção do fornecedor e da gestão contratual.
+O Mapa de Gerenciamento de Riscos contém a identificação e a análise dos principais riscos, consistindo 
+na compreensão da natureza e determinação do nível de risco, que corresponde à combinação do impacto e de 
+suas probabilidades que possam comprometer a efetividade da contratação, bem como o alcance dos resultados 
+pretendidos com a solução a ser contratada.
+Para cada risco identificado, definiu-se: a probabilidade de ocorrência dos eventos, os possíveis danos e 
+impacto caso o risco ocorra, possíveis ações preventivas e de contingência (respostas aos riscos), bem como o 
+registro e o acompanhamento das ações de tratamento dos riscos.
+Para estimar o nível dos riscos, utilizou-se a matriz abaixo recomendada no Referencial Básico de Gestão 
+de Riscos do TCU.
+ESCALA DE PROBABILIDADES
+PROBABILIDADE
+DESCRIÇÃO DA PROBABILIDADE, DESCONSIDERANDO OS CONTROLES
+PESO
+Muito Baixa
+Improvável. Em situações excepcionais, o evento poderá até ocorrer, mas nada 
+nas circunstâncias indica essa possibilidade.
+1
+Baixa
+Rara. De forma inesperada ou casual, o evento poderá ocorrer, pois as 
+circunstâncias pouco indicam essa possibilidade.
+2
+Média
+Possível. De alguma forma, o evento poderá ocorrer, pois as circunstâncias 
+indicam moderadamente essa possibilidade.
+5
+Alta
+Provável. De forma até esperada, o evento poderá ocorrer, pois as 
+circunstâncias indicam fortemente essa possibilidade
+8
+Documento assinado eletronicamente por 3 pessoas, conforme horário oficial de Brasília. Com fundamento no art. 6º, § 1º, do Decreto nº 8.539, de 8 de outubro de 2015. Autenticidade do documento pode ser
+verificada em https://www.bid.startgov.com.br/validacao, informando o código verificador: ac2d52cf-a97c-4186-ba8a-5b316f9f2037
+
+=== D03 PAGE 2 ===
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 2 de 4
+Muito Alta
+Praticamente certa. De forma inequívoca, o evento ocorrerá, às circunstâncias 
+indicam claramente essa possibilidade
+10
+ESCALA DE CONSEQUÊNCIAS
+IMPACTO
+DESCRIÇÃO DA PROBABILIDADE, DESCONSIDERANDO OS CONTROLES
+PESO
+Muito Baixo
+Mínimo impacto nos objetivos (estratégicos, operacionais, de 
+informação/comunicação/divulgação ou de conformidade).
+1
+Baixo
+Pequeno impacto nos objetivos (idem)
+2
+Médio
+Moderado impacto nos objetivos (idem), porém recuperável.
+5
+Alto
+Significativo impacto nos objetivos (idem), de difícil reversão
+8
+Muito Alto
+Catastrófico impacto nos objetivos (idem), de forma irreversível.
+10
+MATRIZ DE RISCO
+MUITO ALTO
+RISCO MÉDIO
+RISCO MÉDIO
+RISCO ALTO
+RISCO EXTREMO
+RISCO EXTREMO
+ALTO
+RISCO BAIXO
+RISCO MÉDIO
+RISCO ALTO
+RISCO ALTO
+RISCO EXTREMO
+MÉDIO
+RISCO BAIXO
+RISCO MÉDIO
+RISCO MÉDIO
+RISCO ALTO
+RISCO ALTO
+BAIXO
+RISCO BAIXO
+RISCO BAIXO
+RISCO MÉDIO
+RISCO MÉDIO
+RISCO MÉDIO
+MUITO BAIXO
+RISCO BAIXO
+RISCO BAIXO
+RISCO BAIXO
+RISCO BAIXO
+RISCO MÉDIO
+MUITO BAIXA
+BAIXA
+MÉDIA
+ALTA
+MUITO ALTA
+PROBABILIDADE
+Em atendimento ao inciso X do art. 18 da Lei 14.133/2021, o presente instrumento visa analisar os riscos 
+que possam comprometer o sucesso da licitação e a boa execução contratual.
+Risco Alto - Inadequação técnica dos profissionais habilitados
+Etapa
+Impacto
+Probabilidade
+Seleção do Fornecedor
+Muito Alto
+Média
+Dano
+A realização dos procedimentos cirúrgicos, exames e consultas por profissionais sem a devida qualificação pode resultar em 
+complicações aos pacientes, danos à saúde e responsabilização do Município.
+Ações Preventivas
+Responsável
+Exigir e verificar documentação comprobatória da habilitação técnica dos profissionais, 
+IMPACTO
+Documento assinado eletronicamente por 3 pessoas, conforme horário oficial de Brasília. Com fundamento no art. 6º, § 1º, do Decreto nº 8.539, de 8 de outubro de 2015. Autenticidade do documento pode ser
+verificada em https://www.bid.startgov.com.br/validacao, informando o código verificador: ac2d52cf-a97c-4186-ba8a-5b316f9f2037
+
+=== D03 PAGE 3 ===
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 3 de 4
+como registros nos conselhos de classe e certificações de especialização.
+Avaliar histórico de atuação das empresas credenciadas, especialmente em 
+indicadores de qualidade e de ausência de penalidades em serviços similares.
+Ações de Contingência
+Responsável
+Suspender imediatamente o atendimento do profissional ou empresa que apresentar 
+inadequação técnica.
+Acionar outros credenciados para continuidade do serviço sem prejuízo aos pacientes.
+Risco Alto - Não conformidade nos procedimentos pós-operatórios
+Etapa
+Impacto
+Probabilidade
+Gestão Contratual
+Alto
+Média
+Dano
+Falta de acompanhamento adequado no pós-operatório pode causar agravamentos clínicos, sequelas ou necessidade de 
+reintervenção, além de potencializar litígios judiciais.
+Ações Preventivas
+Responsável
+Especificar e normatizar as obrigações de acompanhamento pós-operatório no 
+contrato.
+Joabe da Silva e Kátia Simony de Sá 
+Carvalho
+Promover auditorias e fiscalização periódica dos prontuários e registros clínicos dos 
+atendimentos realizados.
+Joabe da Silva e Kátia Simony de Sá 
+Carvalho
+Ações de Contingência
+Responsável
+Orientar pacientes afetados a buscar nova avaliação clínica por outro 
+profissional/credenciado.
+Joabe da Silva e Kátia Simony de Sá 
+Carvalho
+Abrir procedimento administrativo para apuração e responsabilização do credenciado.
+Joabe da Silva e Kátia Simony de Sá 
+Carvalho
+Risco Médio - Recusa de atendimento a pacientes referenciados pelo Município
+Etapa
+Impacto
+Probabilidade
+Gestão Contratual
+Alto
+Baixa
+Dano
+A recusa injustificada de atendimento reduz a disponibilidade de acesso ao serviço, gera insatisfação da população e compromete o 
+atendimento à demanda reprimida de cirurgias de catarata.
+Ações Preventivas
+Responsável
+Incluir cláusulas contratuais obrigando o atendimento aos pacientes referenciados 
+dentro de prazos definidos.
+Joabe da Silva e Kátia Simony de Sá 
+Carvalho
+Monitorar sistematicamente a fila de atendimentos e as recusas, aplicando 
+penalidades em caso de descumprimento.
+Joabe da Silva e Kátia Simony de Sá 
+Carvalho
+Ações de Contingência
+Responsável
+Notificar formalmente o credenciado, com prazo para regularização.
+Joabe da Silva e Kátia Simony de Sá 
+Carvalho
+Redirecionar pacientes para outros credenciados disponíveis.
+Joabe da Silva e Kátia Simony de Sá 
+Carvalho
+Documento assinado eletronicamente por 3 pessoas, conforme horário oficial de Brasília. Com fundamento no art. 6º, § 1º, do Decreto nº 8.539, de 8 de outubro de 2015. Autenticidade do documento pode ser
+verificada em https://www.bid.startgov.com.br/validacao, informando o código verificador: ac2d52cf-a97c-4186-ba8a-5b316f9f2037
+
+=== D03 PAGE 4 ===
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 4 de 4
+ETP nº 4100047/2026 - Credenciamento de Clínicas Especializadas em serviços de exames 
+oftalmológicos
+Cabo de Santo Agostinho - PE, 27 de Maio de 2026
+________________________________________
+Antônio Fernando Amato Botelho dos Santos
+Secretário Executivo
+________________________________________
+Joabe da Silva
+Superintendente da Atenção Primária
+________________________________________
+Kátia Simony de Sá Carvalho
+Diretora Geral
+Documento assinado eletronicamente por 3 pessoas, conforme horário oficial de Brasília. Com fundamento no art. 6º, § 1º, do Decreto nº 8.539, de 8 de outubro de 2015. Autenticidade do documento pode ser
+verificada em https://www.bid.startgov.com.br/validacao, informando o código verificador: ac2d52cf-a97c-4186-ba8a-5b316f9f2037
+
+=== D03 PAGE 5 ===
+VERIFICAÇÃO DAS ASSINATURAS
+Este documento foi assinado digitalmente/eletronicamente pelos seguintes signatários nas datas indicadas
+Código: ac2d52cf-a97c-4186-ba8a-5b316f9f2037
+URL: https://www.bid.startgov.com.br/validacao
+Lista de Assinaturas
+Joabe da Silva
+CPF: 031.XXX.XXX-06
+Tipo de assinatura: Assinatura Simples
+Assinado em: 27/05/2026 11:27:45 (GMT-03:00)
+Antônio Fernando Amato Botelho dos Santos
+CPF: 039.XXX.XXX-70
+Tipo de assinatura: Assinatura Simples
+Assinado em: 27/05/2026 15:27:56 (GMT-03:00)
+Kátia Simony de Sá Carvalho
+CPF: 011.XXX.XXX-90
+Tipo de assinatura: Assinatura Simples
+Assinado em: 27/05/2026 16:05:07 (GMT-03:00)
+

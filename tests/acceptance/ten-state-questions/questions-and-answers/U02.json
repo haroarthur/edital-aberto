@@ -1,0 +1,34 @@
+{"tender":"U02","questions":[
+{"id":"U02-cro1","type":"cross",
+"question":"Sou leiloeiro com pouco tempo de mercado: para me credenciar nos leilões do SAAE de Aracruz-ES, basta apresentar um atestado de capacidade técnica ou preciso comprovar um tempo mínimo de experiência?",
+"answer":"Pelo edital (e pelo estudo técnico preliminar) os atestados precisam comprovar experiência mínima de 3 anos, em períodos sucessivos ou não, admitida a soma de atestados. O termo de referência pede apenas atestado de serviço equivalente ao objeto, e outro trecho do estudo fala em no mínimo 1 atestado, mas em caso de divergência prevalece o edital, logo os 3 anos são exigidos.",
+"groups":[
+{"fact":"Edital (e ETP) exigem experiência mínima de 3 anos, com somatório de atestados","pages":[["D01",10],["D01",50],["D01",51]],"quote":"experiência mínima de 03 (três) anos do fornecedor na"},
+{"fact":"Termo de referência pede só atestado equivalente ao objeto e o ETP fala em no mínimo 1 atestado, sem tempo mínimo","pages":[["D01",40],["D01",56]],"quote":"respeito a contrato (s) executado(s) equivalente ao objeto."},
+{"fact":"Em divergência entre o edital e os anexos prevalece o edital","pages":[["D01",22]],"quote":"prevalecerá as deste Edital."}
+]},
+{"id":"U02-cro2","type":"cross",
+"question":"O SAAE de Aracruz-ES já divulgou leiloeiros credenciados em 2026: ainda dá para eu me credenciar e, se der, em que lugar da fila de convocação eu entro?",
+"answer":"Sim: o edital e o recebimento de documentos têm prazo indeterminado. A fila segue a ordem cronológica de credenciamento (data e hora do protocolo de habilitação; a documentação precisa estar correta), em rodízio, então um novo credenciado entra atrás dos já listados, que em 12/06/2026 eram cinco (Daniel, Fernando, Jonas, Lucas e Gustavo Moretto); quem é contratado vai para o fim da lista.",
+"groups":[
+{"fact":"Credenciamento aberto por prazo indeterminado","pages":[["D01",2],["D01",1],["D01",16],["D01",22],["D01",23],["D01",25],["D03",1]],"quote":"Encerramento do recebimento dos documentos: INDETERMINADO."},
+{"fact":"Ordem de convocação é a cronológica do credenciamento, com rodízio","pages":[["D01",16],["D01",17],["D01",25],["D01",26]],"quote":"observância rigorosa da ordem cronológica de credenciamento"},
+{"fact":"Já há cinco leiloeiros credenciados","pages":[["D08",1],["D07",2]],"quote":"AVISO DE DIVULGAÇÃO DA LISTA DE"}
+]},
+{"id":"U02-hie1","type":"hierarchy",
+"question":"Sou leiloeiro oficial matriculado só na Junta Comercial de outro estado: posso me credenciar no SAAE de Aracruz-ES com a matrícula que já tenho?",
+"answer":"Não basta: a habilitação exige certidão de matrícula na Junta Comercial do Espírito Santo (JUCEES), emitida depois da publicação do edital, comprovando regularidade e ausência de suspensão. O estudo técnico menciona a Junta 'do respectivo estado' (JUCEES só como exemplo), mas prevalece o edital.",
+"groups":[
+{"fact":"Exigida certidão de matrícula na JUCEES emitida após a publicação do edital","pages":[["D01",9],["D01",39]],"quote":"Certidão da matrícula na Junta Comercial do Estado do Espírito Santo - JUCEES"},
+{"fact":"ETP fala em Junta Comercial do respectivo estado, com JUCEES como exemplo","pages":[["D01",53]],"quote":"situação regular na Junta Comercial do respectivo estado"},
+{"fact":"Edital prevalece sobre os anexos","pages":[["D01",22]],"quote":"prevalecerá as deste Edital."}
+]},
+{"id":"U02-hie2","type":"hierarchy",
+"question":"Para fazer os leilões do SAAE de Aracruz-ES, vou ter que providenciar e pagar um local presencial para todo leilão ou posso fazer só pela internet?",
+"answer":"O leilão eletrônico é obrigatório; o presencial simultâneo só ocorre quando a Administração decidir, caso a caso e com definição prévia (embora o estudo técnico preliminar fale em leilão presencial e online). Quando for presencial ou híbrido, o leiloeiro arca com o local, para no mínimo 50 pessoas, climatizado e com internet e equipamentos, e com equipe de pelo menos 3 pessoas.",
+"groups":[
+{"fact":"Eletrônico obrigatório; presencial simultâneo a critério da Administração, definido previamente","pages":[["D01",28]],"quote":"A critério da administração, e a depender do caso, o leiloeiro deverá realizar leilão"},
+{"fact":"Se presencial/híbrido: local às expensas do leiloeiro (mín. 50 pessoas) e equipe de 3","pages":[["D01",31],["D01",30]],"quote":"Disponibilizar o local para a realização do leilão presencial, se for o caso"},
+{"fact":"ETP menciona realizar leilão presencial e online","pages":[["D01",55]],"quote":"Realizar leilão presencial e online pela internet;"}
+]}
+]}

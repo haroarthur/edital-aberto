@@ -1,0 +1,66 @@
+=== D07 PAGE 1 ===
+**PLANILHA DE BDI**
+
+
+**Nº OPERAÇÃO** **Nº TRANSFEREGOV PROPONENTE / TOMADOR**
+956844/2024 8218/2024 PREFEITURA MUNICIPAL DE CARIRA
+
+
+**APELIDO DO EMPREENDIMENTO / DESCRIÇÃO DO LOTE**
+
+<u>MANUTENÇÃO E EXECUÇÃO DE PAVIMENTAÇÃO PRIMÁRIA DE ESTRADA VICINAL EM CARIRA</u>
+
+|Conforme legislação tributária municipal, definir estimativa de percentual da base de cálculo para o|Col2|
+|---|---|
+|<br><br><br>ISS:|50,00%|
+|Sobre a base de cálculo, definir a respectiva alíquota do ISS (entre 2% e 5%):|5,00%|
+
+
+
+**<u>BDI 1</u>**
+
+
+**TIPO DE OBRA**
+
+<u>Construção de Praças Urbanas, Rodovias, Ferrovias e recapeamento e pavimentação de vias urbanas</u>
+
+
+
+
+
+
+|Itens|Siglas|% Adotado|
+|---|---|---|
+|Encargos Sociais incidentes sobre a mão de obra|AC|4,67%|
+|Administração Central da empresa ou consultoria - overhead|SG|0,74%|
+|Risco|R|0,97%|
+|Despesas Financeiras|DF|1,21%|
+|Margem bruta da empresa de consultoria|L|8,29%|
+|Tributos (impostos COFINS 3%, e  PIS 0,65%)|CP|3,65%|
+|Tributos (ISS, variável de acordo com o município)|ISS|2,50%|
+|Tributos (Contribuição Previdenciária sobre a Receita Bruta - Lei 12.546 de 14/12/2011 -<br>Desoneração)|CPRB<br>|0,00%|
+|BDI SEM desoneração (Fórmula Acórdão TCU)|BDI PAD|24,23%|
+|BDI COM desoneração|BDI DES|**0,00%**|
+
+
+
+Os valores de BDI foram calculados com o emprego da fórmula:
+
+_<u>(1+K1+K2)*(1+K3)</u>_
+_BDI =_ _- 1_
+_(1-CP-ISS-CRPB)_
+
+
+Declaro para os devidos fins que, conforme legislação tributária municipal, a base de cálculo deste tipo de obra corresponde à 0%, com
+a respectiva alíquota de 0%.
+
+
+<u>Observações:</u>
+
+
+**Responsável Técnico**
+Nome: PEDRO ANTONIO BASTOS ARAUJO
+CREA/CAU 2706549068
+ART/RRT: SE20250451235
+
+

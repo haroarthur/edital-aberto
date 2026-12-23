@@ -1,0 +1,807 @@
+=== D01 PAGE 1 ===
+
+PROCESSO ADMINISTRATIVO Nº 072/2026
+PROCESSO LICITATÓRIO Nº 006/2026
+MODALIDADE – CONCORRÊNCIA PÚBLICA 
+TIPO - MENOR PREÇO 
+
+EDITAL
+
+PREÂMBULO
+
+O MUNICÍPIO DE NOVA REDENÇÃO - BA, pessoa jurídica de direito público interno, inscrito no CNPJ sob o nº 16.245.334/0001-65, com sede na Avenida Nascer do Sol, CEP 46.837-170, através da Sec. Municipal de Infraestrutura e Serviços Públicos, torna público para o conhecimento dos interessados que fará realizar licitação, na modalidade CONCORRÊNCIA PÚBLICA, tipo MENOR PREÇO GLOBAL, NO REGIME DE EMPREITADA POR PREÇO GLOBAL nos termos da Lei nº 14.133, de 2021, da Lei Complementar n° 123, de 2006 com as suas alterações, Decreto Municipal nº 004/2024, bem como as demais legislações correlatas e demais exigências previstas neste Edital e seus Anexos.
+
+A Concorrência Pública, na forma Eletrônica será realizado em sessão pública, por meio da INTERNET, mediante condições de segurança - criptografia e autenticação - em todas as suas fases através de Sistema próprio, na Forma Eletrônica (licitações) da 
+
+Os trabalhos serão conduzidos por Servidor da Prefeitura Municipal de Nova Redenção - Bahia, denominado Agente de Contratação, o (a) Sr (a) Breno Santos Sá Teles nomeado através do Decreto nº 026/2025, auxiliado (a) pela equipe de Apoio, mediante a inserção e monitoramento de dados gerados ou transferidos a página eletrônica .
+
+MODO DE DISPUTA: ABERTO e FECHADO
+DATA DO RECEBIMENTO DA PROPOSTA: 12/06/2026
+DATA DE FIM DE RECEBIMENTO DE PROPOSTA: 07/07/2026 às 09:00hs.
+DATA DA SESSÃO DA DISPUTA: 07/07/2026 às  10:00hs.
+
+INVERSÃO DE FASES:    Sim
+DO OBJETO
+O objeto da presente licitação é a Contratação de empresa para construção de uma Escola de Tempo Integral 13 Salas, padrão FNDE, no Município de Nova Redenção – Bahia,  conforme respectivos projetos, especificações e quantitativos, estabelecidos no Projeto Básicos demais anexos deste Edital.
+DO CREDENCIAMENTO NA PLATAFORMA
+O Credenciamento é o nível básico do registro cadastral realizado no Bolsa de Nacional de Compras, que permite a participação dos interessados na modalidade licitatória Concorrência, em sua forma eletrônica.
+Cadastro na Bolsa de Nacional de Compras deverá ser feito no Portal de Compras, no sítio , por meio de certificado digital conferido.
+O credenciamento junto ao provedor do sistema implica a responsabilidade do licitante ou de seu representante legal e a presunção de sua capacidade técnica para realização das transações inerentes a esta Concorrência.
+
+DA PARTICIPAÇÃO NA LICITAÇÃO
+Poderão participar desta Concorrência interessados cujo ramo de atividade seja compatível com o objeto desta licitação, e que estejam com Credenciamento regular na Bolsa de Nacional de Compras.
+O licitante responsabiliza-se exclusiva e formalmente pelas transações efetuadas em seu nome, assume como firmes e verdadeiras suas propostas e seus lances, inclusive os atos praticados diretamente ou por seu representante, excluída a responsabilidade do provedor do sistema ou do órgão ou entidade promotora da licitação por eventuais danos decorrentes de uso indevido das credenciais de acesso, ainda que por terceiros.
+É de responsabilidade do cadastrado conferir a exatidão dos seus dados cadastrais no Sistema relacionado no item anterior e mantê-los atualizados junto aos órgãos responsáveis pela informação, devendo proceder, imediatamente, à correção ou à alteração dos registros tão logo identifique incorreção ou aqueles se tornem desatualizados.
+A não observância do di
+=== D01 PAGE 2 ===
+sposto no item anterior poderá ensejar desclassificação no momento da habilitação.
+Será concedido tratamento favorecido para as microempresas e empresas de pequeno porte, nos limites previstos da Lei Complementar nº 123, de 2006 e do Decreto n.º 8.538, de 2015.
+Não poderão disputar esta licitação:
+aquele que não atenda às condições deste Edital e seu(s) anexo(s);
+autor do anteprojeto, do projeto básico ou do projeto executivo, pessoa física ou jurídica, quando a licitação versar sobre serviços ou fornecimento de bens a ele relacionados;
+empresa, isoladamente ou em consórcio, responsável pela elaboração do projeto básico ou do projeto executivo, ou empresa da qual o autor do projeto seja dirigente, gerente, controlador, acionista ou detentor de mais de 5% (cinco por cento) do capital com direito a voto, responsável técnico ou subcontratado, quando a licitação versar sobre serviços ou fornecimento de bens a ela necessários; 
+pessoa física ou jurídica que se encontre, ao tempo da licitação, impossibilitada de participar da licitação em decorrência de sanção que lhe foi imposta;
+aquele que mantenha vínculo de natureza técnica, comercial, econômica, financeira, trabalhista ou civil com dirigente do órgão ou entidade contratante ou com agente público que desempenhe função na licitação ou atue na fiscalização ou na gestão do contrato, ou que deles seja cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau;
+empresas controladoras, controladas ou coligadas, nos termos da Lei nº 6.404, de 15 de dezembro de 1976, concorrendo entre si;
+pessoa física ou jurídica que, nos 5 (cinco) anos anteriores à divulgação do edital, tenha sido condenada judicialmente, com trânsito em julgado, por exploração de trabalho infantil, por submissão de trabalhadores a condições análogas às de escravo ou por contratação de adolescentes nos casos vedados pela legislação trabalhista;
+agente público do órgão ou entidade licitante;
+pessoas jurídicas reunidas em consórcio; 
+Organizações da Sociedade Civil de Interesse Público - OSCIP, atuando nessa condição;
+Não poderá participar, direta ou indiretamente, da licitação ou da execução do contrato agente público do órgão ou entidade contratante, devendo ser observadas as situações que possam configurar conflito de interesses no exercício ou após o exercício do cargo ou emprego, nos termos da legislação que disciplina a matéria, conforme § 1º do art. 9º da Lei nº 14.133, de 2021.
+O impedimento de que trata o item 3.6.4 será também aplicado ao licitante que atue em substituição a outra pessoa, física ou jurídica, com o intuito de burlar a efetividade da sanção a ela aplicada, inclusive a sua controladora, controlada ou coligada, desde que devidamente comprovado o ilícito ou a utilização fraudulenta da personalidade jurídica do licitante.
+A critério da Administração e exclusivamente a seu serviço, o autor dos projetos e a empresa a que se referem os itens 3.6.2 e 3.6.3 poderão participar no apoio das atividades de planejamento da contratação, de execução da licitação ou de gestão do contrato, desde que sob supervisão exclusiva de agentes públicos do órgão ou entidade.
+Equiparam-se aos autores do projeto as empresas integrantes do mesmo grupo econômico.
+O disposto nos itens 3.6.2 e não impede a licitação ou a contratação de serviço que inclua como encargo do contratado a elaboração do projeto básico e do projeto executivo, nas contratações integradas, e do projeto executivo, nos demais regim
+=== D01 PAGE 3 ===
+es de execução.
+Em licitações e contratações realizadas no âmbito de projetos e programas parcialmente financiados por agência oficial de cooperação estrangeira ou por organismo financeiro internacional com recursos do financiamento ou da contrapartida nacional, não poderá participar pessoa física ou jurídica que integre o rol de pessoas sancionadas por essas entidades ou que seja declarada inidônea nos termos da Lei nº 14.133/2021.
+A vedação de que trata o item 3.6.8 estende-se a terceiro que auxilie a condução da contratação na qualidade de integrante de equipe de apoio, profissional especializado ou funcionário ou representante de empresa que preste assessoria técnica.
+DA APRESENTAÇÃO DOS DOCUMENTOS DE HABILITAÇÃO E DA  PROPOSTA 
+Na presente licitação, será processada em 02 (duas) fases distintas: HABILITAÇAO e PREÇO. a fase de habilitação antecederá as fases de apresentação de propostas e lances .
+
+4.2 Do Procedimento e da Inversão de Fases:
+
+ . 4.2.1. Na licitação, a fase de habilitação antecederá a fase de apresentação das propostas, conforme §1º, do artigo 17, da Lei Federal nº 14.133/2021 c/c art. §4º, do artigo 49, e justificativa constante nos autos. 1.7.1. A inversão de fases terá como benefícios a verificação prévia da qualificação técnica, da experiência e da qualidade dos serviços prestados pelos licitantes, em busca de atender aos parâmetros mínimos de qualidade definidos no Projeto Básico; assegurando que os concorrentes que se habilitem sejam realmente capazes de executar um serviço de qualidade.
+
+Os licitantes encaminharão, exclusivamente por meio do sistema eletrônico, a  DOCUMENTAÇÃO DE HABAILITAÇÃO E PROPOSTA com o preço ou o percentual de desconto, conforme o critério de julgamento adotado neste Edital, até a data e o horário estabelecidos para abertura da sessão pública.
+Os licitantes poderão retirar ou substituir a  proposta ou, na hipótese de a fase de habilitação anteceder as fases de apresentação de propostas e lances e de julgamento, os documentos de habilitação anteriormente inseridos no sistema, até a abertura da sessão pública.
+Em conformidade com o rito de habilitação antecedente ao julgamento, estabelecido nos termos do art. 17, § 1º, da Lei nº 14.133/2021, a ordem de classificação e o julgamento das propostas de preços ocorrerão somente após a conclusão definitiva da fase de habilitação. Assim, a abertura da etapa de lances e a classificação final ficam condicionadas à prévia verificação e aprovação dos documentos de qualificação técnica, jurídica, fiscal e econômico-financeira dos licitantes..
+Caberá ao licitante interessado em participar da licitação acompanhar as operações no sistema eletrônico durante o processo licitatório e se responsabilizar pelo ônus decorrente da perda de negócios diante da inobservância de mensagens emitidas pela Administração ou de sua desconexão.
+O licitante deverá comunicar imediatamente ao provedor do sistema qualquer acontecimento que possa comprometer o sigilo ou a segurança, para imediato bloqueio de acesso.
+DA FASE DE HABILITAÇÃO
+
+SERÃO ANALISADOS E CONFERIDOS TODOS OS DOCUMENTOS DE HABILITAÇÃO, DAS EMPRESAS PARTICIPANTES DO CERTAME, ANTES DA ABERTURA DA FASE DE PROPOSTA DE PREÇOS POR MEIO DO ENDEREÇO ELETRÔNICO https://bnc.org.br/
+1.Cadastro Nacional de Empresas Inidôneas e Suspensas – CEIS e o e o Cadastro Nacional de Empresas Punidas – CNEP (www.portaldatransparencia.gov.br/ );
+
+Cadastro Nacional de Condenações Cíveis por Atos de Improbidade Administrativa, mantido 
+=== D01 PAGE 4 ===
+pelo Conselho Nacional de Justiça (www.cnj.jus.br/improbidade_adm/consultar_requerido.php ).
+
+Lista de Inidôneos, mantida pelo Tribunal de Contas da União – TCUhttps://contas.tcu.gov.br/ords/f?p=1660:3:0
+A consulta aos cadastros será realizada em nome da empresa licitante e também de seu sócio majoritário, por força do artigo 12 da Lei n° 8.429/1992, que prevê, dentre as sanções impostas ao responsável pela prática de ato de improbidade administrativa, a proibição de contratar com o Poder Público, inclusive por intermédio de pessoa jurídica da qual seja sócio majoritário.
+
+Caso conste na Consulta de Situação do Fornecedor a existência de Ocorrências Impeditivas Indiretas, o gestor diligencia para verificar se houve fraude por parte das empresas apontadas no Relatório de Ocorrências Impeditivas Indiretas.
+A tentativa de burla será verificada por meio dos vínculos societários, linhas de fornecimento similares, dentre outros.
+O licitante será convocado para manifestação previamente à sua desclassificação.
+Constatada a existência de sanção, o Pregoeiro reputará o licitante inabilitado, por falta de condição de participação.
+
+No caso de inabilitação, haverá nova verificação, pelo sistema, da eventual ocorrência do empate ficto, previsto nos arts. 44 e 45 da Lei Complementar nº 123/ 2006, seguindo-se a disciplina antes estabelecida para aceitação da proposta subsequente.
+
+Caso atendidas as condições de participação, a habilitação dos licitantes será verificada por meio do BOLSA NACIONAL DE COMPRAS  – BNC, em relação à habilitação jurídica, à regularidade fiscal e trabalhista, à qualificação econômica financeira e à habilitação técnica.
+É dever do licitante atualizar previamente as comprovações constantes do BOLSA NACIONAL DE COMPRAS  – BNC para que estejam vigentes na data da abertura da sessão pública, ou encaminhar, em conjunto com a apresentação da proposta, a respectiva documentação atualizada.
+
+O descumprimento do subitem acima implicará a inabilitação do licitante, exceto se a consulta aos sítios eletrônicos oficiais emissores de certidões feita pelo Pregoeiro lograr êxito em encontrar a(s) certidão(ões) válida(s).
+
+Em caso de participação de empresas em consórcio, será exigido o acréscimo de 10% (dez por cento)a 30% (trinta por cento) sobre o valor exigido de licitante individual para a habilitação econômico- financeira, salvo justificação no processo licitatório. Essa regra não se aplica aos consórcios formados, em sua totalidade, por microempresas e pequenas empresas, assim definidas em lei.
+Havendo a necessidade de envio de documentos de habilitação complementares, necessários à confirmação daqueles exigidos neste Edital e já apresentados, o licitante será convocado a encaminhá- los, em formato digital, via sistema, no prazo de 02 (duas) horas sob pena de inabilitação.
+Somente haverá a necessidade de comprovação do preenchimento de requisitos mediante apresentação dos documentos originais não-digitais quando houver dúvida em relação à integridade do documento digital.
+
+Não serão aceitos documentos de habilitação com indicação de CNPJ/CPF diferentes, salvo aqueles legalmente permitidos.
+Se o licitante for a matriz, todos os documentos deverão estar em nome da matriz, e se o licitante for a filial, todos os documentos deverão estar em nome da filial, exceto aqueles documentos que, pela própria natureza, comprovadamente, forem emitidos somente em nome da matriz.
+
+Serão aceitos registros de CNPJ de licitante matriz e filial com diferenç
+=== D01 PAGE 5 ===
+as de números de documentos pertinentes ao CND e ao CRF/FGTS, quando for comprovada a centralização do recolhimento dessas contribuições.
+
+Os licitantes deverão encaminhar, nos termos deste Edital, a documentação relacionada nos itens a seguir, para fins de habilitação:
+
+Habilitação jurídica: 
+
+a) No caso de empresário individual, inscrição no Registro Público de Empresas Mercantis, a cargo da Junta Comercial da respectiva sede;
+b) No caso de sociedade empresária ou empresa individual de responsabilidade limitada - EIRELI: ato constitutivo, estatuto ou contrato social em vigor, devidamente registrado na Junta Comercial da respectiva sede, acompanhado de documento comprobatório de seus administradores 
+c) Inscrição no Registro Público de Empresas Mercantis onde opera, com averbação no Registro no qual tem sede a matriz, no caso de ser o participante sucursal, filial ou agência;
+d) No caso de sociedade simples: inscrição do ato constitutivo no Registro Civil das Pessoas Jurídicas do local de sua sede, acompanhada de prova da indicação dos seus administradores;
+e) Decreto de autorização, em se tratando de sociedade empresária estrangeira em funcionamento no País;
+f) No caso de exercício de atividade não listadas nos itens acima: ato de registro ou autorização para funcionamento expedido pelo órgão competente, nos termos da legislação pertinente;
+g) No caso de sociedade cooperativa: ata de fundação e estatuto social em vigor, com a ata da assembleia que o aprovou, devidamente arquivado na Junta Comercial ou inscrito no Registro Civil das Pessoas Jurídicas da respectiva sede, bem como o registro de que trata o art. 107 da Lei nº 5.764, de 1971. 
+
+i) Os documentos deverão estar acompanhados de todas as alterações ou da consolidação respectiva juntamente com a Certidão especifica da Junta Comercial, com emissão não superior a 30 (trinta) dias.
+Habilitação fiscal, social e trabalhista
+Prova de inscrição no Cadastro Nacional de Pessoas Jurídicas ou no Cadastro de Pessoas Físicas, conforme o caso;
+Prova de regularidade fiscal perante a Fazenda Nacional, mediante apresentação de certidão expedida conjuntamente pela Secretaria da Receita Federal do Brasil (RFB) e pela Procuradoria-Geral da Fazenda Nacional (PGFN), referente a todos os créditos tributários federais e à Dívida Ativa da União (DAU) por elas administrados, inclusive aqueles relativos à Seguridade Social, nos termos da Portaria Conjunta nº 1.751, de 02 de outubro de 2014, do Secretário da Receita Federal do Brasil e da Procuradora-Geral da Fazenda Nacional.
+Prova de regularidade com o Fundo de Garantia do Tempo de Serviço (FGTS);
+Prova de inexistência de débitos inadimplidos perante a Justiça do Trabalho, mediante a apresentação de certidão negativa ou positiva com efeito de negativa, nos termos do Título VII-A da Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943;
+Prova de inscrição no cadastro de contribuintes Municipal/Distrital relativo ao domicílio ou sede do fornecedor, pertinente ao seu ramo de atividade e compatível com o objeto contratual;
+Prova de regularidade com a Fazenda Estadual do domicílio ou sede do fornecedor, relativa à atividade em cujo exercício contrata ou concorre;
+Prova de regularidade com a Fazenda Municipal/Distrital do domicílio ou sede do fornecedor, relativa à atividade em cujo exercício contrata ou concorre;
+Caso o fornecedor seja considerado isento dos tributos Municipal/Distrital relacionados ao objeto contratua
+=== D01 PAGE 6 ===
+l, deverá comprovar tal condição mediante a apresentação de declaração da Fazenda respectiva do seu domicílio ou sede, ou outra equivalente, na forma da lei.
+O fornecedor enquadrado como microempreendedor individual que pretenda auferir os benefícios do tratamento diferenciado previstos na Lei Complementar n. 123, de 2006, estará dispensado da prova de inscrição nos cadastros de contribuintes estadual e municipal.
+
+Qualificação Econômico-Financeira
+
+Certidão negativa de efeitos sobre falência expedida pelo distribuidor da sede do fornecedor - Lei nº 14.133, de 2021, art. 69, caput, inciso II) emissão não superior a 30 (trinta) dias.
+Balanço patrimonial, demonstração de resultado de exercício e demais demonstrações contábeis dos 2 (dois) últimos exercícios sociais;
+Os documentos referidos no subitem anterior, limitar-se-ão ao último exercício no caso de a pessoa jurídica ter sido constituída há menos de 2 (dois) anos;
+As empresas criadas no exercício financeiro da licitação, ficarão autorizadas a substituir os demonstrativos contábeis pelo balanço de abertura, conforme artigo 65, §1º, da Lei nº 14.133/2021;
+É admissível o balanço intermediário, se decorrer de lei ou contrato/estatuto social;
+Caso o licitante seja cooperativa, tais documentos deverão ser acompanhados da última auditoria contábil-financeira, conforme dispõe o artigo 112 da Lei nº 5.764, de 1971, ou de uma declaração, sob as penas da lei, de que tal auditoria não foi exigida pelo órgão fiscalizador;
+Comprovação da boa situação financeira da empresa mediante obtenção de índices de Liquidez Geral (LG), Solvência Geral (SG) e Liquidez Corrente (LC), superiores a 1 (um), obtidos através aplicação das seguintes fórmulas:
+
+As empresas que apresentarem resultado inferior ou igual a 1(um) em qualquer dos índices de Liquidez Geral (LG), Solvência Geral (SG) e Liquidez Corrente (LC), deverão comprovar patrimônio líquido de 10% (dez por centro) do valor estimado da contratação ou do item pertinente;
+Os índices estabelecidos atendem ao disposto no art. 69, caput e §5º, da Lei 14.133/21, pois permitem a comprovação de uma avaliação mais precisa da situação financeira da empresa de forma objetiva, os mesmos foram estabelecidos observando percentuais usualmente adotados no mercado para a avaliação da situação financeira das empresas e não frustram ou restringem o caráter competitivo do certame, pois foram estabelecidos em patamares mínimos aceitáveis, com intuito de garantir a continuidade da execução dos serviços, objeto desta licitação;
+Considerando o vulto da contratação, estimada em R$ 11.726.843,61, a relevância social do empreendimento e os riscos associados à eventual desistência de licitantes após a fase competitiva, será exigida garantia da proposta, nos termos do art. 58 da Lei Federal nº 14.133/2021.
+A garantia deverá corresponder a até 1% (um por cento) do valor estimado da contratação e poderá ser prestada nas modalidades previstas no art. 96, §1º, da Lei Federal nº 14.133/2021.
+A exigência visa assegurar a seriedade das propostas apresentadas, reduzir riscos de abandono do certame, evitar comportamentos especulativos e conferir maior segurança jurídica e administrativa à contratação, especialmente diante da relevância estratégica da obra para expansão da rede municipal de ensino e da utilização de recursos oriundos de convênio estadual
+
+Qualificação Técnica
+Para fins de habilitação técnica, será  exigidos atestados de capacidade técnico operacional, em nome da licitante, 
+=== D01 PAGE 7 ===
+e atestados de capacidade técnico-profissional, em nome do(s) profissional(is) responsável(is) técnico(s) indicado(s), acompanhados dos respectivos registros, Certidões de Acervo Técnico - CAT, Anotações de Responsabilidade Técnica - ART ou documentos equivalentes, quando aplicável, que comprovem execução prévia de serviços similares aos itens abaixo, observados os quantitativos mínimos indicados.. 
+
+b.1) O(s) atestado(s) e/ou a(s) Certidão(ões) apresentada(s), deverá(ão) conter as seguintes informações básicas: 
+b.1.1) Nome do contratado e do contratante; 
+b.1.2) Nome do(s) responsável(is) técnico(s), seu(s) título(s) profissional(is) e número(s) de registro(s) no CREA; 
+b1.3) Identificação do contrato (tipo ou natureza da obra) 
+b.1.4) Localização da obra ou dos serviços; 
+b.1.5) Serviços executados (Especificação e quantidade dos serviços executados); 
+b.1.6) Data do início e término dos serviços;
+b.1.7) As parcelas de maior relevância estão discriminadas a seguir:
+
+c) Comprovação de que possui em seu quadro, na data prevista para entrega da proposta, 01 (um) Engenheiro Civil e/ou Arquiteto, detentor(es) de Atestado(s) de Responsabilidade Técnica, devidamente acompanhado(s) das respectivas Certidão(ões) de Acervo(s) Técnico(s) - (CAT), expedido(s) pelo CREA/CAU do Estado em que foi realizado o serviço de característica semelhante às do objeto da licitação.
+d) A comprovação de que o profissional pertence ao quadro da empresa licitante dar-se-á através de um dos seguintes documentos: 
+d.1) No caso de vínculo societário: ato constitutivo da empresa devidamente registrado no órgão de Registro de Comércio competente, do domicílio ou sede da licitante; 
+d.1.1) Diretor: cópia do Contrato Social, em se tratando de firma individual ou limitada ou cópia da ata de eleição devidamente publicada na imprensa, em se tratando de sociedade anônima; 
+d.1.2) No caso de vínculo empregatício: cópia autenticada da Carteira de Trabalho e Previdência Social (CTPS), expedida pelo Ministério do Trabalho, contendo as folhas que demonstre o n.º de registro, qualificação civil ou contrato de trabalho em vigor, com a última alteração de salário;
+d.1.3) Responsável Técnico: cópia da Certidão expedida pelo CREA da Sede ou Filial da licitante onde consta o registro do profissional como RT, ou a apresentação de um dos seguintes documentos: Ficha de registro do empregado - RE, devidamente registrada no Ministério do Trabalho; ou Carteira de Trabalho e Previdência Social - CTPS, em nome do profissional; ou Contrato Social ou último aditivo se houver; ou Contrato de prestação de serviços sem vínculo empregatício, este com firma reconhecida das partes 
+d.2) No decorrer da execução da obra, os profissionais de que trata este subitem poderão ser substituídos, nos termos da Lei n° 14.133, de 2021, por profissionais de experiência equivalente ou superior, desde que a substituição seja aprovada pela Administração
+e) Atestado de visita emitido pelo órgão licitante (exclusivamente por Engenheiro da Prefeitura), em nome da licitante, de que ela, por intermédio de engenheiro civil, visitou os locais onde serão executadas as obras/serviços, tomando conhecimento de todos os aspectos que possam influir direta ou indiretamente na execução dos mesmos; 
+e.1) A visita técnica só será realizada mediante agendamento no setor de Licitações ou de Engenharia da Prefeitura. 
+e.2) A visita técnica poderá ser substituída por declaração do responsável legal e responsável técnico de que possu
+=== D01 PAGE 8 ===
+i pleno conhecimento do objeto a ser licitado. 
+f) Relação explicita e Declaração formal de que disporá, por ocasião da futura contratação, de instalações, aparelhamento e pessoal técnico, considerados essenciais para a execução contratual e cumprimento do objeto desta licitação, bem como da qualificação de cada um dos membros da equipe técnica que se responsabilizará pela execução dos serviços. (Anexo IX)
+
+Declaração de que o licitante tomou conhecimento de todas as informações e das condições locais para o cumprimento das obrigações objeto da licitação;
+A declaração acima poderá ser substituída por declaração formal assinada pelo responsável técnico do licitante acerca do conhecimento pleno das condições e peculiaridades da contratação.
+Os documentos exigidos para fins de habilitação poderão ser substituídos por registro cadastral emitido por órgão ou entidade pública, desde que o registro tenha sido feito em obediência ao disposto na Lei nº 14.133/2021.
+Será verificado se o licitante apresentou declaração de que atende aos requisitos de habilitação, e o declarante responderá pela veracidade das informações prestadas, na forma da lei (art. 63, I, da Lei nº 14.133/2021).
+Será verificado se o licitante apresentou no sistema, sob pena de inabilitação, a declaração de que cumpre as exigências de reserva de cargos para pessoa com deficiência e para reabilitado da Previdência Social, previstas em lei e em outras normas específicas.
+O licitante deverá apresentar, sob pena de desclassificação, declaração de que suas propostas econômicas compreendem a integralidade dos custos para atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infra legais para o consórcio em relação ao valor exigido para os licitantes individuais.
+Considerando que na presente contratação a avaliação prévia do local de execução é imprescindível para o conhecimento pleno das condições e peculiaridades do objeto a ser contratado, o licitante deve atestar, sob pena de inabilitação, que conhece o local e as condições de realização do serviço, assegurado a ele o direito de realização de vistoria prévia.
+O licitante que optar por realizar vistoria prévia terá disponibilizado pela Administração data e horário exclusivos, a ser agendado no setor de Licitações ou de Engenharia da Prefeitura através do e-mail: licitacoespmnr@gmail.com, de modo que seu agendamento não coincida com o agendamento de outros licitantes.
+Caso o licitante opte por não realizar vistoria, poderá substituída por declaração do responsável legal e responsável técnico de que possui pleno conhecimento do objeto a ser licitado.
+A habilitação será verificada por meio do sistema da BNC nos documentos por ele abrangidos.
+Somente haverá a necessidade de comprovação do preenchimento de requisitos mediante apresentação dos documentos originais não-digitais quando houver dúvida em relação à integridade do documento digital ou quando a lei expressamente o exigir. 
+A verificação pelo Agente de Contratação/Comissão, em sítios eletrônicos oficiais de órgãos e entidades emissores de certidões constitui meio legal de prova, para fins de habilitação.
+Na hipótese de a fase de habilitação anteceder a fase de apresentação de propostas e lances, os licitantes encaminharão, por meio do sistema, simultaneamente os documentos de habilitação e a proposta com o preço ou o percentual de desconto.
+A verificação no sistema BNC – Bolsa Nacional de Compras somente será feita em relaçã
+=== D01 PAGE 9 ===
+o ao licitante vencedor.
+Os documentos relativos à regularidade fiscal que constem do Projeto Básico/Termo de Referência somente serão exigidos, em qualquer caso, em momento posterior ao julgamento das propostas, e apenas do licitante mais bem classificado.
+Respeitada a exceção do subitem anterior, relativa à regularidade fiscal, quando a fase de habilitação anteceder as fases de apresentação de propostas e lances e de julgamento, a verificação ou exigência do presente subitem ocorrerá em relação a todos os licitantes.
+Após a entrega dos documentos para habilitação, não será permitida a substituição ou a apresentação de novos documentos, SALVO EM SEDE DE DILIGÊNCIA, para (Lei 14.133/21, art. 64).
+Complementação de informações acerca dos documentos já apresentados pelos licitantes e desde que necessária para apurar fatos existentes à época da abertura do certame; e atualização de documentos cuja validade tenha expirado após a data de recebimento das propostas;
+Aferição das condições de habilitação ou de classificação do licitante decorrentes de fatos ou condições preexistentes ao momento da abertura do certame.
+A realização ou não de diligência não configura direito subjetivo do licitante a juntada de documentos após o encerramento do prazo estabelecido nos itens, restando preclusa, em caráter definitivo, a possibilidade de o licitante juntar novos documentos, o que implicará na sua inabilitação ou desclassificação do certame.
+Na análise dos documentos de habilitação, a comissão de contratação poderá sanar erros ou falhas, que não alterem a substância dos documentos e sua validade jurídica, mediante decisão fundamentada, registrada em ata e acessível a todos, atribuindo-lhes eﬁcácia para fins de habilitação e classificação.
+Na hipótese de o licitante não atender às exigências para habilitação, o Agente de Contratação/Comissão examinará a proposta subsequente e assim sucessivamente, na ordem de classificação, até a apuração de uma proposta que atenda ao presente edital, observado o prazo disposto no subitem 6.19.4. 
+Somente serão disponibilizados para acesso público os documentos de habilitação do licitante cuja proposta atenda ao edital de licitação, após concluídos os procedimentos de que trata o subitem anterior.
+A comprovação de regularidade fiscal e trabalhista das microempresas e das empresas de pequeno porte somente será exigida para efeito de contratação, e não como condição para participação na licitação (art. 4º do Decreto nº 8.538/2015).
+Quando a fase de habilitação anteceder a de julgamento e já tiver sido encerrada, não caberá exclusão de licitante por motivo relacionado à habilitação, salvo em razão de fatos supervenientes ou só conhecidos após o julgamento.
+DO PREENCHIMENTO DA PROPOSTA
+O licitante deverá enviar sua proposta mediante o preenchimento, no sistema eletrônico, dos seguintes campos:
+Valor global da planilha com o BDI incluso (conforme apresentado no sistema);
+Descrição do objeto, contendo as informações similares à especificação da planilha orçamentária;
+No preço proposto deverão constar e serem computadas todas as despesas indispensáveis à realização odos serviços, mão-de-obra, material, máquinas e equipamentos, encargos das leis sociais e quaisquer despesas acessórias e necessárias, não especificado neste Edital, e relativo aos trabalhos objeto desta licitação;
+Todas as especificações do objeto contidas na proposta vinculam o licitante.
+ O licitante NÃO poderá oferecer proposta em quantitativo inferior ao máxim
+=== D01 PAGE 10 ===
+o previsto para contratação. 
+Nos valores propostos estarão inclusos todos os custos operacionais, encargos previdenciários, trabalhistas, tributários, comerciais e quaisquer outros que incidam direta ou indiretamente na execução do objeto.
+Os preços ofertados, tanto na proposta inicial, quanto na etapa de lances, serão de exclusiva responsabilidade do licitante, não lhe assistindo o direito de pleitear qualquer alteração, sob alegação de erro, omissão ou qualquer outro pretexto.
+Se o regime tributário da empresa implicar o recolhimento de tributos em percentuais variáveis, a cotação adequada será a que corresponde à média dos efetivos recolhimentos da empresa nos últimos doze meses. 
+Independentemente do percentual de tributo inserido na planilha, no pagamento serão retidos na fonte os percentuais estabelecidos na legislação vigente.
+Na presente licitação, a Microempresa e a Empresa de Pequeno Porte poderão se beneficiar do regime de tributação pelo Simples Nacional.
+A apresentação das propostas implica obrigatoriedade do cumprimento das disposições nelas contidas, em conformidade com o que dispõe o Projeto Básico/Termo de Referência, assumindo o proponente o compromisso de executar o objeto licitado nos seus termos, bem como de fornecer os materiais, equipamentos, ferramentas e utensílios necessários, em quantidades e qualidades adequadas à perfeita execução contratual, promovendo, quando requerido, sua substituição.
+O prazo de validade da proposta não será inferior a 60 (sessenta) dias, a contar da data de sua apresentação.
+Os licitantes devem respeitar os preços máximos estabelecidos nas normas de regência de contratações públicas federais, quando participarem de licitações públicas;
+Caso o critério de julgamento seja o de maior desconto, o preço já decorrente da aplicação do desconto ofertado deverá respeitar os preços máximos previstos no item 4.9.
+O descumprimento das regras supramencionadas pela Administração por parte dos contratados pode ensejar a responsabilização pelos órgãos de controle e, após o devido processo legal, gerar as seguintes consequências: assinatura de prazo para a adoção das medidas necessárias ao exato cumprimento da lei, nos termos do art. 71, inciso IX, da Constituição; ou condenação dos agentes públicos responsáveis e da empresa contratada ao pagamento dos prejuízos ao erário, caso verificada a ocorrência de superfaturamento por sobrepreço na execução do contrato.
+DA ABERTURA DA SESSÃO, CLASSIFICAÇÃO DAS PROPOSTAS E FORMULAÇÃO DE LANCES
+A abertura da presente licitação dar-se-á automaticamente em sessão pública, por meio de sistema eletrônico, na data, horário e local indicados neste Edital.
+Os licitantes poderão retirar ou substituir os documentos de habilitação ou a  proposta, quando for o caso, anteriormente inseridos no sistema, até a abertura da sessão pública.
+O sistema disponibilizará campo próprio para troca de mensagens entre o Agente de Contratação/Comissão e os licitantes.
+Iniciada a etapa competitiva, os licitantes deverão encaminhar lances exclusivamente por meio de sistema eletrônico, sendo imediatamente informados do seu recebimento e do valor consignado no registro. 
+O lance deverá ser ofertado pelo valor global.
+Os licitantes poderão oferecer lances sucessivos, observando o horário fixado para abertura da sessão e as regras estabelecidas no Edital.
+O licitante somente poderá oferecer lance de valor inferior ou percentual de desconto superior ao último por ele ofertado e registrado pelo si
+=== D01 PAGE 11 ===
+stema. 
+O intervalo mínimo de diferença de valores ou percentuais entre os lances, que incidirá tanto em relação aos lances intermediários quanto em relação à proposta que cobrir a melhor oferta deverá ser de mínimo de 1%.
+O licitante poderá, uma única vez, excluir seu último lance ofertado, no intervalo de quinze segundos após o registro no sistema, na hipótese de lance inconsistente ou inexequível, ou pedir que o pregoeiro o execute justificando seu pedido;
+O procedimento seguirá de acordo com o modo de disputa adotado.
+Será adotado para o envio de lances na licitação o modo de disputa “aberto e fechado”, os licitantes apresentarão lances públicos e sucessivos, com lance final e fechado.
+A etapa de lances da sessão pública terá duração inicial de quinze minutos. Após esse prazo, o sistema encaminhará aviso de fechamento iminente dos lances, após o que transcorrerá o período de até dez minutos, aleatoriamente determinado, findo o qual será automaticamente encerrada a recepção de lances.
+Encerrado o prazo previsto no subitem anterior, o sistema abrirá oportunidade para que o autor da oferta de valor mais baixo e os das ofertas com preços até 10% (dez por cento) superiores àquela possam ofertar um lance final e fechado em até cinco minutos, o qual será sigiloso até o encerramento deste prazo.
+No procedimento de que trata o subitem supra, o licitante poderá optar por manter o seu último lance da etapa aberta, ou por ofertar melhor lance.
+Não havendo pelo menos três ofertas nas condições definidas neste item, poderão os autores dos melhores lances subsequentes, na ordem de classificação, até o máximo de três, oferecer um lance final e fechado em até cinco minutos, o qual será sigiloso até o encerramento deste prazo.
+Após o término dos prazos estabelecidos nos itens anteriores, o sistema ordenará e divulgará os lances segundo a ordem crescente de valores.
+Não serão aceitos dois ou mais lances de mesmo valor, prevalecendo aquele que for recebido e registrado em primeiro lugar. 
+Durante o transcurso da sessão pública, os licitantes serão informados, em tempo real, do valor do menor lance registrado, vedada a identificação do licitante. 
+No caso de desconexão com o Agente de Contratação/Comissão, no decorrer da etapa competitiva da licitação, o sistema eletrônico poderá permanecer acessível aos licitantes para a recepção dos lances. 
+Quando a desconexão do sistema eletrônico para o Agente de Contratação/Comissão persistir por tempo superior a dez minutos, a sessão pública será suspensa e reiniciada somente após decorridas vinte e quatro horas da comunicação do fato pelo Agente de Contratação/Comissão aos participantes, no sítio eletrônico utilizado para divulgação.
+Caso o licitante não apresente lances, concorrerá com o valor de sua proposta.
+Em relação a itens não exclusivos para participação de microempresas e empresas de pequeno porte, uma vez encerrada a etapa de lances, será efetivada a verificação automática, junto à Receita Federal, do porte da entidade empresarial. O sistema identificará em coluna própria as microempresas e empresas de pequeno porte participantes, procedendo à comparação com os valores da primeira colocada, se esta for empresa de maior porte, assim como das demais classificadas, para o fim de aplicar-se o disposto nos arts. 44 e 45 da Lei Complementar nº 123, de 2006, regulamentada pelo Decreto nº 8.538, de 2015.
+Nessas condições, as propostas de microempresas e empresas de pequeno porte que se encontrarem na faixa de 
+=== D01 PAGE 12 ===
+até 10% (dez por cento) acima da melhor proposta ou melhor lance serão consideradas empatadas com a primeira colocada.
+A melhor classificada nos termos do subitem anterior terá o direito de encaminhar uma última oferta para desempate, obrigatoriamente em valor inferior ao da primeira colocada, no prazo de 5 (cinco) minutos controlados pelo sistema, contados após a comunicação automática para tanto.
+Caso a microempresa ou a empresa de pequeno porte melhor classificada desista ou não se manifeste no prazo estabelecido, serão convocadas as demais licitantes microempresa e empresa de pequeno porte que se encontrem naquele intervalo de 10% (dez por cento), na ordem de classificação, para o exercício do mesmo direito, no prazo estabelecido no subitem anterior.
+No caso de equivalência dos valores apresentados pelas microempresas e empresas de pequeno porte que se encontrem nos intervalos estabelecidos nos subitens anteriores, será realizado sorteio entre elas para que se identifique aquela que primeiro poderá apresentar melhor oferta.
+Só poderá haver empate entre propostas iguais (não seguidas de lances), ou entre lances finais da fase fechada do modo de disputa aberto e fechado. 
+Havendo eventual empate entre propostas ou lances, o critério de desempate será aquele previsto no art. 60 da Lei nº 14.133, de 2021, nesta ordem:
+disputa final, hipótese em que os licitantes empatados poderão apresentar nova proposta em ato contínuo à classificação;
+avaliação do desempenho contratual prévio dos licitantes, para a qual deverão preferencialmente ser utilizados registros cadastrais para efeito de atesto de cumprimento de obrigações previstos nesta Lei;
+desenvolvimento pelo licitante de ações de equidade entre homens e mulheres no ambiente de trabalho, conforme regulamento;
+desenvolvimento pelo licitante de programa de integridade, conforme orientações dos órgãos de controle.
+Persistindo o empate, será assegurada preferência, sucessivamente, aos bens e serviços produzidos ou prestados por:
+empresas estabelecidas no território do Estado ou do Distrito Federal do órgão ou entidade da Administração Pública estadual ou distrital licitante ou, no caso de licitação realizada por órgão ou entidade de Município, no território do Estado em que este se localize;
+empresas brasileiras;
+empresas que invistam em pesquisa e no desenvolvimento de tecnologia no País;
+empresas que comprovem a prática de mitigação, nos termos da Lei nº 12.187, de 29 de dezembro de 2009.
+Encerrada a etapa de envio de lances da sessão pública, na hipótese da proposta do primeiro colocado permanecer acima do preço máximo ou inferior ao desconto definido para a contratação, o Agente de Contratação/Comissão poderá negociar condições mais vantajosas, após definido o resultado do julgamento.
+A negociação poderá ser feita com os demais licitantes, segundo a ordem de classificação inicialmente estabelecida, quando o primeiro colocado, mesmo após a negociação, for desclassificado em razão de sua proposta permanecer acima do preço máximo definido pela Administração.
+A negociação será realizada por meio do sistema, podendo ser acompanhada pelos demais licitantes.
+O resultado da negociação será divulgado a todos os licitantes e anexado aos autos do processo licitatório.
+O Agente de Contratação/Comissão solicitará ao licitante mais bem classificado que, no prazo de 2 (duas) horas, envie a proposta adequada ao último lance ofertado após a negociação realizada, acompanhada, se for o caso, dos documentos 
+=== D01 PAGE 13 ===
+complementares, quando necessários à confirmação daqueles exigidos neste Edital e já apresentados.
+É facultado ao Agente de Contratação/Comissão prorrogar o prazo estabelecido, a partir de solicitação fundamentada feita no chat pelo licitante, antes de findo o prazo.
+Após a negociação do preço, o Agente de Contratação/Comissão iniciará a fase de aceitação e julgamento da proposta.
+
+DOS RECURSOS
+A interposição de recurso referente ao julgamento  da habilitação ou inabilitação de licitantes julgamento da proposta, à anulação ou revogação da licitação, observará o disposto no art. 165 da Lei nº 14.133, de 2021.
+ O prazo recursal é de 3 (três) dias úteis, contados da data de intimação ou de lavratura da ata.
+Quando o recurso apresentado impugnar o julgamento das propostas ou o ato de habilitação ou inabilitação do licitante: 
+a intenção de recorrer deverá ser manifestada imediatamente, sob pena de preclusão;
+o prazo para a manifestação da intenção de recorrer não será inferior a 10 (dez) minutos.
+o prazo para apresentação das razões recursais será iniciado na data de intimação ou de lavratura da ata de habilitação ou inabilitação;
+na hipótese de adoção da inversão de fases prevista no § 1º do art. 17 da Lei nº 14.133, de 2021, o prazo para apresentação das razões recursais será iniciado na data de intimação da ata de julgamento.
+Os recursos deverão ser encaminhados em campo próprio do sistema.
+O recurso será dirigido à autoridade que tiver editado o ato ou proferido a decisão recorrida, a qual poderá reconsiderar sua decisão no prazo de 3 (três) dias úteis, ou, nesse mesmo prazo, encaminhar recurso para a autoridade superior, a qual deverá proferir sua decisão no prazo de 10 (dez) dias úteis, contado do recebimento dos autos.
+Os recursos interpostos fora do prazo não serão conhecidos. 
+O prazo para apresentação de contrarrazões ao recurso pelos demais licitantes será de 3 (três) dias úteis, contados da data da intimação pessoal ou da divulgação da interposição do recurso, assegurada a vista imediata dos elementos indispensáveis à defesa de seus interesses.
+O recurso e o pedido de reconsideração terão efeito suspensivo do ato ou da decisão recorrida até que sobrevenha decisão final da autoridade competente. 
+O acolhimento do recurso invalida tão somente os atos insuscetíveis de aproveitamento. 
+Os autos do processo permanecerão com vista franqueada aos interessados no sítio eletrônico da BNC – Bolsa Nacional de Compras.
+DAS INFRAÇÕES ADMINISTRATIVAS E SANÇÕES
+Comete infração administrativa, nos termos da lei, o licitante que, com dolo ou culpa: 
+deixar de entregar a documentação exigida para o certame ou não entregar qualquer documento que tenha sido solicitado pelo Agente de Contratação/Comissão durante o certame;
+Salvo em decorrência de fato superveniente devidamente justificado, não mantiver a proposta em especial quando:
+não enviar a proposta adequada ao último lance ofertado ou após a negociação; 
+recusar-se a enviar o detalhamento da proposta quando exigível; 
+pedir para ser desclassificado quando encerrada a etapa competitiva; 
+deixar de apresentar amostra; ou apresentar proposta ou amostra em desacordo com as especificações do edital; 
+não celebrar o contrato ou não entregar a documentação exigida para a contratação, quando convocado dentro do prazo de validade de sua proposta;
+recusar-se, sem justificativa, a assinar o contrato ou a ata de registro de preço, ou a aceitar ou retirar o instrumento equivalente no prazo estabelecido pel
+=== D01 PAGE 14 ===
+a Administração;
+apresentar declaração ou documentação falsa exigida para o certame ou prestar declaração falsa durante a licitação
+fraudar a licitação
+comportar-se de modo inidôneo ou cometer fraude de qualquer natureza, em especial quando:
+induzir deliberadamente a erro no julgamento; 
+apresentar amostra falsificada ou deteriorada; 
+praticar atos ilícitos com vistas a frustrar os objetivos da licitação
+praticar ato lesivo previsto no art. 5º da Lei n.º 12.846, de 2013.
+Com fulcro na Lei nº 14.133, de 2021, a Administração poderá, garantida a prévia defesa, aplicar aos licitantes e/ou adjudicatários as seguintes sanções, sem prejuízo das responsabilidades civil e criminal: 
+advertência; 
+multa;
+impedimento de licitar e contratar; e
+declaração de inidoneidade para licitar ou contratar, enquanto perdurarem os motivos determinantes da punição ou até que seja promovida sua reabilitação perante a própria autoridade que aplicou a penalidade.
+Na aplicação das sanções serão considerados:
+a natureza e a gravidade da infração cometida.
+as peculiaridades do caso concreto;
+as circunstâncias agravantes ou atenuantes;
+os danos que dela provierem para a Administração Pública;
+a implantação ou o aperfeiçoamento de programa de integridade, conforme normas e orientações dos órgãos de controle.
+A multa será recolhida em percentual de 0,5% a 30% incidente sobre o valor do contrato licitado, recolhida no prazo máximo de 15 (quinze) dias úteis, a contar da comunicação oficial. 
+Para as infrações previstas nos itens 10.1.1, 1301.2 e 10.1.3 a multa será de 15% do valor do contrato licitado.
+Para as infrações previstas nos itens 10.1.4, 10.1.5, 10.1.6, 10.1.7 e 10.1.8, a multa será de 30% do valor do contrato licitado.
+As sanções de advertência, impedimento de licitar e contratar e declaração de inidoneidade para licitar ou contratar poderão ser aplicadas, cumulativamente ou não, à penalidade de multa.
+Na aplicação da sanção de multa será facultada a defesa do interessado no prazo de 15 (quinze) dias úteis, contado da data de sua intimação.
+A sanção de impedimento de licitar e contratar será aplicada ao responsável em decorrência das infrações administrativas relacionadas nos itens 10.1.1, 1301.2 e 10.1.3, quando não se justificar a imposição de penalidade mais grave, e impedirá o responsável de licitar e contratar no âmbito da Administração Pública direta e indireta do ente federativo a qual pertencer o órgão ou entidade, pelo prazo máximo de 3 (três) anos.
+Poderá ser aplicada ao responsável a sanção de declaração de inidoneidade para licitar ou contratar, em decorrência da prática das infrações dispostas nos itens 10.1.4, 10.1.5, 10.1.6, 10.1.7 e 10.1.8, bem como pelas infrações administrativas previstas nos itens 10.1.1, 1301.2 e 10.1.3 que justifiquem a imposição de penalidade mais grave que a sanção de impedimento de licitar e contratar, cuja duração observará o prazo previsto no art. 156, §5º, da Lei n.º 14.133/2021.
+A recusa injustificada do adjudicatário em assinar o contrato ou a ata de registro de preço, ou em aceitar ou retirar o instrumento equivalente no prazo estabelecido pela Administração, descrita no item 10.1.3.1, caracterizará o descumprimento total da obrigação assumida e o sujeitará às penalidades e à imediata perda da garantia de proposta em favor do órgão ou entidade promotora da licitação.
+A apuração de responsabilidade relacionadas às sanções de impedimento de licitar e contratar e de declaração de inidoneidade para licitar ou contrata
+=== D01 PAGE 15 ===
+r demandará a instauração de processo de responsabilização a ser conduzido por comissão composta por 2 (dois) ou mais servidores estáveis, que avaliará fatos e circunstâncias conhecidos e intimará o licitante ou o adjudicatário para, no prazo de 15 (quinze) dias úteis, contado da data de sua intimação, apresentar defesa escrita e especificar as provas que pretenda produzir. 
+Caberá recurso no prazo de 15 (quinze) dias úteis da aplicação das sanções de advertência, multa e impedimento de licitar e contratar, contado da data da intimação, o qual será dirigido à autoridade que tiver proferido a decisão recorrida, que, se não a reconsiderar no prazo de 5 (cinco) dias úteis, encaminhará o recurso com sua motivação à autoridade superior, que deverá proferir sua decisão no prazo máximo de 20 (vinte) dias úteis, contado do recebimento dos autos.
+Caberá a apresentação de pedido de reconsideração da aplicação da sanção de declaração de inidoneidade para licitar ou contratar no prazo de 15 (quinze) dias úteis, contado da data da intimação, e decidido no prazo máximo de 20 (vinte) dias úteis, contado do seu recebimento.
+O recurso e o pedido de reconsideração terão efeito suspensivo do ato ou da decisão recorrida até que sobrevenha decisão final da autoridade competente.
+A aplicação das sanções previstas neste edital não exclui, em hipótese alguma, a obrigação de reparação integral dos danos causados.
+DA IMPUGNAÇÃO AO EDITAL E DO PEDIDO DE ESCLARECIMENTO
+Qualquer pessoa é parte legítima para impugnar este Edital por irregularidade na aplicação da Lei nº 14.133, de 2021, devendo protocolar o pedido até 3 (três) dias úteis antes da data da abertura do certame.
+A resposta à impugnação ou ao pedido de esclarecimento será divulgado em sítio eletrônico oficial no prazo de até 3 (três) dias úteis, limitado ao último dia útil anterior à data da abertura do certame.
+A impugnação e o pedido de esclarecimento poderão ser realizados por forma eletrônica, pelos seguinte meio: portal da BNC – Bolsa Nacional de Compras.
+As impugnações e pedidos de esclarecimentos não suspendem os prazos previstos no certame.
+A concessão de efeito suspensivo à impugnação é medida excepcional e deverá ser motivada pelo agente de contratação, nos autos do processo de licitação.
+Acolhida a impugnação, será definida e publicada nova data para a realização do certame.
+DAS DISPOSIÇÕES GERAIS
+Será divulgada ata da sessão pública no sistema eletrônico.
+Não havendo expediente ou ocorrendo qualquer fato superveniente que impeça a realização do certame na data marcada, a sessão será automaticamente transferida para o primeiro dia útil subsequente, no mesmo horário anteriormente estabelecido, desde que não haja comunicação em contrário, pelo Agente de Contratação/ Comissão.
+Todas as referências de tempo no Edital, no aviso e durante a sessão pública observarão o horário de Brasília - DF.
+A homologação do resultado desta licitação não implicará direito à contratação.
+As normas disciplinadoras da licitação serão sempre interpretadas em favor da ampliação da disputa entre os interessados, desde que não comprometam o interesse da Administração, o princípio da isonomia, a finalidade e a segurança da contratação. 
+Os licitantes assumem todos os custos de preparação e apresentação de suas propostas e a Administração não será, em nenhum caso, responsável por esses custos, independentemente da condução ou do resultado do processo licitatório.
+Na contagem dos prazos estabelecidos neste Edital e seus Ane
+=== D01 PAGE 16 ===
+xos, excluir-se-á o dia do início e incluir-se-á o do vencimento. Só se iniciam e vencem os prazos em dias de expediente na Administração.
+O desatendimento de exigências formais não essenciais não importará o afastamento do licitante, desde que seja possível o aproveitamento do ato, observados os princípios da isonomia e do interesse público.
+Em caso de divergência entre disposições deste Edital e de seus anexos ou demais peças que compõem o processo, prevalecerá as deste Edital.
+O Edital e seus anexos estão disponibilizados, na íntegra, no Portal Nacional de Contratações Públicas (PNCP) e no endereço eletrônico https://diario.indap.org.br/?estado_id=5&cidade_id=2106&cidade=Nova+Reden%C3%A7%C3%A3o&estado=BA&orgao=Prefeitura, pelo email licitacoespmnr@gmail.com e também poderão ser lidos e/ou obtidos no setor da Prefeitura Municipal de Nova Redenção - BA, situada na Avenida Nascer do Sol, s/n, Centro, CEP: 46.835-000, Estado da Bahia,  nos dias úteis, no horário das 08:00 horas às 14:00 horas, no endereço e período no qual os autos do processo administrativo permanecerão com vista franqueada aos interessados.
+Integram este Edital, para todos os fins e efeitos, os seguintes anexos:
+ANEXO I - Termo de Referência/Projeto Básico.
+ANEXO II - Modelo de Proposta de Preço 
+ANEXO III- Minuta de Termo de Contrato 
+ANEXO IV- Modelo de declaração de cumprimento dos requisitos de habilitação (art. 63, inciso I, da Lei 14.133/2021).
+ANEXO V-  Modelo de declaração de que cumpre as exigências de reserva de cargos para pessoa com deficiência e para reabilitado da Previdência Social, previstas em lei e em outras normas específicas (art. 63, inciso IV, da Lei 14.133/2021).
+ANEXO VI- Modelo de declaração de microempresa e empresa de pequeno porte, ou cooperativa enquadrada no artigo 34 da Lei nº 11.488, de 2007.
+ANEXO VII- Modelo Declaração da licitante de cumprimento ao artigo 7º, inciso XXXIII, da Constituição Federal (art. 68, inciso VI, da Lei 14.133/2021). 
+ANEXO VIII - Modelo de declaração de que suas propostas econômicas compreendem a integralidade dos custos para atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas de trabalho e nos termos de ajustamento de conduta vigentes na data de entrega das propostas.
+ANEXO IX – Modelo de declaração que disporá de indicação instalações, do aparelhamento adequado e relação explicita da equipe técnica.
+ANEXO X – Memorial descritivo, Planilha Orçamentária, Cronograma Fisico e Financeiro, BDI e Planta.
+
+Nova Redenção - Bahia, 11 de junho de 2026
+
+ARNOLD PIRES DOS SANTOS
+
+SEC. MUNICIPAL DE INFRAESTRUTURA E SERVIÇOS PÚBLICOS
+
+ANEXO I 
+
+PROJETO BÁSICO
+
+ANEXO II
+MODELO DE PROPOSTA DE PREÇOS
+
+A empresa XXXXXXXXXXXXXXXXXXXXXXXXXXXX, declara que estão corretas a composição de custos com mão de obras e insumos expressas na proposta de preços apresentada.
+
+VALOR TOTAL DA PROPOSTA:
+
+Cidade, ___ de ___________ de20XX.
+
+______________________________________
+(nome, carimbo, assinatura do responsável legal da empresa).
+
+OBS: Nos termos do instrumento convocatório, deverá ser apresentada, sob pena de desclassificação, declaração de que suas propostas econômicas compreendem a integralidade dos custos para atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas convençõe
+=== D01 PAGE 17 ===
+s coletivas de trabalho e nos termos de ajustamento de conduta vigentes na data de entrega das propostas, conforme disposição do artigo 63, §1º, da Lei nº 14.133/2021. 
+
+ANEXO III
+MINUTA DE CONTRATO
+CONCORRÊNCIA Nº XXXX/2026
+MINUTA DE CONTRATO
+
+CONTRATANTE: MUNICÍPIO DE NOVA REDENÇÃO, com sede administrativa Av. Nascer do Sol s/n Nova Redenção-BA, CEP: 46.835-000, pessoa jurídica de direito público interno, inscrito no CNPJ nº. 16.145.334/0001-65 por seu Prefeito Municipal Sr. Ademar Martins De Oliveira Filho, brasileiro, divorciado, portador de RG nº 04.506.537-30 – SSP BA, inscrito no CPF sob o nº 445.396.145-68, doravante denominado CONTRATANTE.
+
+CONTRATADA: ...., com sede na rua ....., nº ....., bairro ......, na cidade de .........., CEP nº ....., inscrita no CNPJ sob o nº ........., neste ato representada pelo Sr. ......., portador do CPF nº ........ e Cédula de Identidade nº ......
+
+CONTRATO: Entre as partes retro nomeadas e qualificadas, fica ajustado o presente termo de contrato, regido pela Lei Federal n.º 14.133, de 1º de abril de 2021, e demais legislações aplicáveis, nos termos das seguintes cláusulas e condições.
+
+CLÁUSULA PRIMEIRA – DO OBJETO
+
+1.1. Este contrato tem por objeto é a Contratação de empresa para construção de uma Escola de Tempo Integral 13 Salas, padrão FNDE, no Município de Nova Redenção – Bahia conforme condições, quantidades e exigências estabelecidas neste edital e seus anexos, conforme planilha de orçamentos, cronograma físico-financeiro, projeto básico e Projetos integrantes do Edital e Anexo I deste contrato.
+
+O regime de execução é o de empreitada por preço global.
+
+OBSERVAÇÃO: Caso o licitante vencedor tenha apresentado declaração de estar enquadrado como microempresa, empresa de pequeno porte ou microempreendedor individual para poder usufruir das prerrogativas concedidas pela Lei Federal 123/2006, como condição para assinatura do contrato, deverá apresentar a Certidão expedida pela Junta Comercial de seu domicílio, comprobatória de seu enquadramento.
+
+CLÁUSULA SEGUNDA – VIGÊNCIA CONTRATUAL E PRORROGAÇÃO
+
+2.1. O prazo de vigência contratual será de 24 ( vinte e quatro  ) meses contabilizado a partir da data de assinatura do contrato, o prazo de vigência será automaticamente prorrogado quando seu objeto não for concluído no período firmado no contrato, conforme o artigo 111 da Lei nº 14.133, de 1º de abril de 2021.
+2.2. A prorrogação de que trata este item é condicionada ao ateste, pela autoridade competente, de que as condições e os preços permanecem vantajosos para a Administração, permitida a negociação com a CONTRATADA.
+
+CLÁUSULA TERCEIRA – DO PRAZO DE EXECUÇÃO 
+
+3.1. O prazo máximo para execução dos serviços é de 24 ( vinte e quatro  ), e o prazo máximo para iniciar a execução dos serviços é de 05 (cinco) dias, sendo que ambos os prazos serão contados a partir da data de recebimento da Ordem de Serviço.
+3.2. A CONTRATADA deverá cumprir rigorosamente o prazo contratual, sendo que os atrasos na execução dos serviços, tanto nos prazos parciais, como no início e conclusão, somente serão justificáveis, quando decorrentes de casos fortuitos ou de força maior, devidamente comprovados.
+
+CLÁUSULA QUARTA – MODELOS DE EXECUÇÃO E GESTÃO CONTRATUAIS
+
+4.1 O regime de execução contratual, os modelos de gestão e de execução, assim como os prazos e condições de conclusão, entrega, observação e recebimento do objeto constam no Projeto Básico do Edital.
+
+CLÁUSULA QUINTA – SUBCONTRATAÇÃO
+
+5.1. Não s
+=== D01 PAGE 18 ===
+erá permitida a subcontratação do objeto, pois a subcontratação apenas se mostra cabível quando o objeto a ser licitado comporta execução complexa, de modo que alguma fase/ etapa/ aspecto requeira a participação de terceiros em razão dos princípios da especialização e da concentração das atividades, o que não é o caso. Por essa razão, resta vedada a subcontratação, ainda que parcial.
+
+CLÁUSULA SEXTA – DO VALOR E FORMA DE PAGAMENTO
+
+6.1. Pela execução dos serviços a CONTRATANTE pagará à CONTRATADA, nas condições e prazos estabelecidos pela CONTRATANTE e integrantes desse contrato, o valor de R$ XXXXXXXXX (XXXXXXX); que correrão por conta da(s) seguinte(s) dotação(ões) orçamentária(s):
+
+6.2. Todos os encargos sociais e fiscais, taxas e emolumentos, que recaírem sobre o contrato, correrão à conta da CONTRATADA.
+6.3. Os pagamentos serão realizados pelo sistema de empenho, com a emissão, pela CONTRATADA, das faturas mensais correspondentes ao serviço efetivamente executado, sob forma de medições e verificações a serem realizadas pela CONTRATANTE, em até  30 (trinta ) dias contados da apresentação, liquidação e encaminhamento dos documentos hábeis de cobrança pela Secretaria Municipal de XXXXXXXXXXX, acompanhada das folhas de pagamento, guias de recolhimento do INSS e FGTS, devidamente quitadas, e demais documentos exigidos, relativos ao mês anterior ao do pagamento, ou documento equivalente que comprove o referido recolhimento, laudo técnico e autorização de Pagamento emitidos pela Secretaria Municipal de XXXXXXXXXXXX, através de crédito bancário.
+6.4. O Município de Nova Redenção - BA efetuará o(s) pagamento(s) quando se tratar de verba federal (convênios), obrigatoriamente por meio dos Bancos Oficiais.
+6.5.  A CONTRATADA deverá, no ato de assinatura do contrato, apresentar um documento contendo o número da conta bancária para pagamento das notas fiscais.
+6.6. Havendo erro na Nota Fiscal ou circunstâncias que impeçam a liquidação da despesa, aquela será devolvida à CONTRATADA, pelo responsável pelo recebimento, e o pagamento ficará pendente até que a mesma providencie as medidas saneadoras. Nesta hipótese, o prazo para pagamento iniciar-se-á após a regularização da situação ou reapresentação do documento fiscal não acarretando qualquer ônus para a Administração Pública Municipal.
+6.7.  Nos casos de eventuais atrasos de pagamento por parte do Município de Nova Redenção /BA, desde que a licitante vencedora não tenha concorrido de alguma forma para tanto, fica convencionado que a taxa de atualização financeira devida pela Administração Pública Municipal, entre a data em que o pagamento é devido e a data do efetivo pagamento, será de 6% (seis por cento) ao ano, calculada pro-rata die.
+
+CLÁUSULA SÉTIMA – DAS RESPONSABILIDADES
+
+Caberá à CONTRATANTE:
+7.1. Exigir o cumprimento de todas as obrigações assumidas pela CONTRATADA, de acordo com o Edital e seus anexos e com este Contrato.
+7.2. Receber o objeto no prazo, condições e em estrita conformidade com as especificações estabelecidas no Projeto Básico (Anexo I) do Edital e Memorial Descritivo.
+7.3. Proporcionar todos os meios necessários ao bom andamento do serviço contratado.
+7.4. Prestar as informações e os esclarecimentos que venham a ser solicitados pela CONTRATADA com relação ao objeto deste contrato.
+7.5. Efetuar o pagamento nas condições e preços pactuados.
+7.6. A publicação resumida do instrumento do Contrato, resultante do presente contrato ou de seus aditamentos na imprensa oficial, que
+=== D01 PAGE 19 ===
+ é condição indispensável para sua eficácia.
+7.7. Concluída a instrução do requerimento, decidir dentro do prazo de 30 (trinta) dias sobre todas as solicitações e reclamações relacionadas à execução do presente Contrato, admitida a prorrogação motivada por igual período.
+7.8. Notificar os emitentes das garantias quanto ao início de processo administrativo para apuração de descumprimento de cláusulas contratuais.
+7.9. Notificar a CONTRATADA por escrito da ocorrência de eventuais imperfeições, falhas ou irregularidades constatadas no curso da execução dos serviços, fixando prazo para a sua correção, certificando-se de que as soluções por ele propostas sejam as mais adequadas.
+7.10. Notificar a CONTRATADA, por escrito, sobre vícios, defeitos ou incorreções verificadas no objeto fornecido, para que seja por ele substituído, reparado ou corrigido, no total ou em parte, às suas expensas.
+7.11. Acompanhar e fiscalizar a execução do contrato e o cumprimento das obrigações pela CONTRATADA.
+7.12. Comunicar a CONTRATADA para emissão de Nota Fiscal no que se refere à parcela incontroversa da execução do objeto, para efeito de liquidação e pagamento, quando houver controvérsia sobre a execução do objeto, quanto à dimensão, qualidade e quantidade, conforme o Art. 143 da Lei nº 14.133, de 2021.
+7.13. Aplicar à CONTRATADA as sanções previstas na lei e neste Contrato.
+
+– Caberá à CONTRATADA:
+
+7.14. Responsabilizar-se pelos ônus resultantes de quaisquer ações, demandas, custos e despesas decorrentes de danos, ocorridos por culpa sua ou de qualquer de seus empregados e prepostos, obrigando-se, outrossim, por quaisquer responsabilidades decorrentes de ações judiciais movidas por terceiros, que lhe venham a ser exigidas por força da Lei, ligadas ao cumprimento do presente contrato.
+7.15. Responder por quaisquer danos causados diretamente à Prefeitura Municipal de Nova Redenção/BA ou a Terceiros durante a prestação dos serviços ou mesmo após o seu término, neste caso, quando o dano causado for reflexo dos serviços prestados durante a vigência do contrato, em qualquer dos dois casos decorrentes de dolo ou culpa na prestação dos serviços, independentemente de fiscalização e acompanhamento por parte da SECRETARIA MUNICIPAL DE  XXXXXXX, que ficará autorizado a descontar dos pagamentos devidos ou da garantia, caso exigida no edital, o valor correspondente aos danos sofridos.
+7.16. Arcar pontualmente com o pagamento de todos os tributos que incidirem sobre a contratação ou sobre as atividades que constituam o objeto da CONTRATADA, responsabilizando-se, pelo cumprimento e quitação de todas as obrigações impostas pela legislação trabalhista e de previdência social pertinentes ao pessoal contratado para a execução dos serviços, objeto do presente contrato, bem como as despesas decorrentes dos encargos fiscais, comerciais e tributários, inclusive Anotação de Responsabilidade Técnica – ART, junto ao Conselho Regional de Engenharia e Agronomia – CREA e ou Conselho de Arquitetura e Urbanismo – CAU.
+7.17. Prestar esclarecimentos à Administração Pública Municipal sobre eventuais atos ou fatos noticiados que a envolva independente de solicitação.
+7.18. Conceder livre acesso aos documentos e registros contábeis da empresa, referente ao objeto contratado, para os servidores do órgão ou entidade pública concedente e dos órgãos de controle interno e externo.
+7.19. Manter no local da prestação dos serviços o livro “Relatório Diário de Obras” RDO. A cada 10 (dez) dias corridos, d
+=== D01 PAGE 20 ===
+esde o início da obra, as 1ªˢ vias destes documentos deverão ser entregues à SECRETARIA MUNICIPAL DE  XXXXXXX, devidamente assinadas pelo Engenheiro/Arquiteto da CONTRATADA e pela Fiscalização. A não observância dos prazos estipulados acima, impedirá a tramitação das medições. No RDO devem ser anotados o efetivo de pessoal alocado na Obra, os equipamentos utilizados, a descrição e quantidade dos serviços executados no dia. A comunicação entre Supervisão e a CONTRATADA se fará por meio desse expediente. Atas de reuniões, solicitações de serviços, documentos e providências, bem como advertências, nome dos visitantes às obras ou ainda observações relevantes de qualquer natureza, deverão ser registrados neste caderno. Qualquer pleito ou reivindicação, proposição ou mesmo reclamação, sequer serão analisados sem o histórico do caso devidamente documentado no RDO.
+7.20. Instalar no local da obra uma placa em estrita conformidade com o Memorial Descritivo (Anexo II) do Edital.
+7.21. A CONTRATADA obriga-se a executar os serviços de acordo com o estipulado neste instrumento.
+7.22. A CONTRATADA obriga-se a manter, durante toda a execução do contrato, em compatibilidade com as obrigações por ele assumidas, todas as condições de habilitação e qualificação exigidas na licitação.
+7.23. A CONTRATADA deverá apresentar, no ato de recebimento da ordem de serviço, a ART (Anotação de Responsabilidade Técnica) e/ou o RRT (Registro de Responsabilidade Técnica) dos projetos a serem executados.
+7.24. Atender às determinações regulares emitidas pelo fiscal do contrato ou autoridade superior e prestar todo esclarecimento ou informação por eles solicitados.
+7.25. A CONTRATADA é obrigada a refazer, de imediato e às suas expensas, serviços em que se verificarem irregularidades.
+7.26. As despesas decorrentes do fornecimento e transporte dos materiais necessários à execução dos serviços correrão por conta exclusiva da CONTRATADA.
+7.27. A CONTRATADA providenciará, às suas custas, a aprovação pelos poderes competentes ou companhias concessionárias de serviços públicos, quando for o caso, de todos componentes do projeto, bem como alvarás e licenças necessários à execução dos projetos.
+7.28. A CONTRATADA assumirá integral responsabilidade pela boa execução e eficiência dos serviços prestados que ela efetuar, pelo fornecimento de equipamentos, materiais, mão de obra e instalações para os serviços, assim como pelo cumprimento dos elementos técnicos fornecidos pelo CONTRATANTE ou por terceiros.
+7.29. A CONTRATADA obriga-se a não contratar, durante a vigência do contrato, cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau, de dirigente do CONTRATANTE ou do fiscal ou gestor do contrato, nos termos do artigo 48, parágrafo único, da Lei nº 14.133, de 2021.
+7.30 A CONTRATADA obriga-se a cumprir, durante todo o período de execução do contrato, a reserva de cargos prevista em lei para pessoa com deficiência, para reabilitado da Previdência Social ou para aprendiz, bem como as reservas de cargos previstas na legislação.
+7.31. A CONTRATADA obriga-se a comprovar a reserva de cargos prevista na Cláusula 7.12, no prazo fixado pelo fiscal do contrato, com a indicação dos empregados que preencheram as referidas vagas conforme o Art. 116, parágrafo único da Lei 14.133/2021.
+7.32. A CONTRATADA obriga-se a alocar os empregados necessários ao perfeito cumprimento das cláusulas deste contrato, com habilitação e conhecimento adequados, fornecendo os m
+=== D01 PAGE 21 ===
+ateriais, equipamentos, ferramentas e utensílios demandados, cuja quantidade, qualidade e tecnologia deverão atender às recomendações de boa técnica e a legislação de regência.
+7.33. A CONTRATADA obriga-se a efetuar comunicação ao CONTRATANTE, assim que tiver ciência da impossibilidade de realização ou finalização do serviço no prazo estabelecido, para adoção de ações de contingência cabíveis.
+7.34. A CONTRATADA obriga-se a comunicar ao Fiscal do contrato, no prazo de 24 (vinte e quatro) horas, qualquer ocorrência anormal ou acidente que se verifique no local dos serviços.
+7.35. A CONTRATADA obriga-se a paralisar, por determinação do CONTRATANTE, qualquer atividade que não esteja sendo executada de acordo com a boa técnica ou que ponha em risco a segurança de pessoas ou bens de terceiros.
+7.36. A CONTRATADA obriga-se a submeter previamente, por escrito, ao CONTRATANTE, para análise e aprovação, quaisquer mudanças nos métodos executivos que fujam às especificações do memorial descritivo ou instrumento congênere.
+7.37. A CONTRATADA obriga-se a não permitir a utilização de qualquer trabalho do menor de dezesseis anos, exceto na condição de aprendiz para os maiores de quatorze anos, nem permitir a utilização do trabalho do menor de dezoito anos em trabalho noturno, perigoso ou insalubre.
+7.38. A CONTRATADA obriga-se a guardar sigilo sobre todas as informações obtidas em decorrência do cumprimento do contrato.
+7.39. A CONTRATADA obriga-se a arcar com o ônus decorrente de eventual equívoco no dimensionamento dos quantitativos de sua proposta, inclusive quanto aos custos variáveis decorrentes de fatores futuros e incertos, devendo complementá-los, caso o previsto inicialmente em sua proposta não seja satisfatório para o atendimento do objeto da contratação, exceto quando ocorrer algum dos eventos arrolados no art. 124, II, d, da Lei nº 14.133, de 2021.
+7.40. A CONTRATADA obriga-se a cumprir, além dos postulados legais vigentes de âmbito federal, estadual ou municipal, as normas de segurança do CONTRATANTE.
+
+CLÁUSULA OITAVA – DA FISCALIZAÇÃO
+
+8.1. A Fiscalização sera exercida e a Gestão deste contrato serão realizadas por servidores deste município.
+8.2. A fiscalização dos serviços executados será exercida pelo CONTRATANTE, através da Secretaria Municipal de XXXXXXXX, que será exercida através de seus técnicos ou de órgãos que ela designar, não impedindo, no entanto, a ação complementar por assessoria de profissionais ou empresas especializadas, expressamente contratadas para tal fim.
+8.3. Aos responsáveis pela fiscalização, por parte da CONTRATANTE, caberá a autorização da emissão de faturas, alterações de projetos, substituição de materiais, bem como a prática de todos os atos que se fizerem necessários para a fiel execução dos serviços contratados.
+– Abaixo, segue tabela referente aos fiscais e gestores deste contrato:
+
+Gestor de Contratos:
+Paulo Souza silva, DECRETO Nº 252, DE 15 DE AGOSTO DE 2025
+Fiscal de Contratos:
+Victor Chaves Santana, Engenheiro Civil, CREA 051484684-4,
+
+CLÁUSULA NONA – DA PUBLICAÇÃO
+
+9.1 – Incumbirá ao CONTRATANTE providenciar a publicação deste instrumento nos termos e condições previstas na Lei nº 14.133/2021.
+
+CLÁUSULA DÉCIMA – DAS INFRAÇÕES ADMINISTRATIVAS E SANÇÕES
+
+10.1	Comete infração administrativa, nos termos da lei, o licitante que, com dolo ou culpa: 
+10.1.1	deixar de entregar a documentação exigida para o certame ou não entregar qualquer documento que tenha sido solicitado pelo Agente de Contratação/Comis
+=== D01 PAGE 22 ===
+são durante o certame;
+10.1.2	Salvo em decorrência de fato superveniente devidamente justificado, não mantiver a proposta em especial quando:
+10.1.2.1	não enviar a proposta adequada ao último lance ofertado ou após a negociação; 
+10.1.2.2	recusar-se a enviar o detalhamento da proposta quando exigível; 
+10.1.2.3	pedir para ser desclassificado quando encerrada a etapa competitiva; 
+10.1.2.4	deixar de apresentar amostra; ou apresentar proposta ou amostra em desacordo com as especificações do edital; 
+10.1.3	não celebrar o contrato ou não entregar a documentação exigida para a contratação, quando convocado dentro do prazo de validade de sua proposta;
+10.1.3.1	recusar-se, sem justificativa, a assinar o contrato ou a ata de registro de preço, ou a aceitar ou retirar o instrumento equivalente no prazo estabelecido pela Administração;
+10.1.4	apresentar declaração ou documentação falsa exigida para o certame ou prestar declaração falsa durante a licitação
+10.1.5	fraudar a licitação
+10.1.6	comportar-se de modo inidôneo ou cometer fraude de qualquer natureza, em especial quando:
+10.1.6.1	induzir deliberadamente a erro no julgamento; 
+10.1.6.2	apresentar amostra falsificada ou deteriorada; 
+10.1.7	praticar atos ilícitos com vistas a frustrar os objetivos da licitação
+10.1.8	praticar ato lesivo previsto no art. 5º da Lei n.º 12.846, de 2013.
+10.2	Com fulcro na Lei nº 14.133, de 2021, a Administração poderá, garantida a prévia defesa, aplicar aos licitantes e/ou adjudicatários as seguintes sanções, sem prejuízo das responsabilidades civil e criminal: 
+10.2.1	advertência; 
+10.2.2	multa;
+10.2.3	impedimento de licitar e contratar; e
+10.2.4	declaração de inidoneidade para licitar ou contratar, enquanto perdurarem os motivos determinantes da punição ou até que seja promovida sua reabilitação perante a própria autoridade que aplicou a penalidade.
+10.3	Na aplicação das sanções serão considerados:
+10.3.1	a natureza e a gravidade da infração cometida.
+10.3.2	as peculiaridades do caso concreto;
+10.3.3	as circunstâncias agravantes ou atenuantes;
+10.3.4	os danos que dela provierem para a Administração Pública;
+10.3.5	a implantação ou o aperfeiçoamento de programa de integridade, conforme normas e orientações dos órgãos de controle.
+10.4	A multa será recolhida em percentual de 0,5% a 30% incidente sobre o valor do contrato licitado, recolhida no prazo máximo de 15 (quinze) dias úteis, a contar da comunicação oficial. 
+10.4.1	Para as infrações previstas nos itens 10.1.1, 1301.2 e 10.1.3 a multa será de 15% do valor do contrato licitado.
+10.4.2	Para as infrações previstas nos itens 10.1.4, 10.1.5, 10.1.6, 10.1.7 e 10.1.8, a multa será de 30% do valor do contrato licitado.
+10.5	As sanções de advertência, impedimento de licitar e contratar e declaração de inidoneidade para licitar ou contratar poderão ser aplicadas, cumulativamente ou não, à penalidade de multa.
+10.6	Na aplicação da sanção de multa será facultada a defesa do interessado no prazo de 15 (quinze) dias úteis, contado da data de sua intimação.
+10.7	A sanção de impedimento de licitar e contratar será aplicada ao responsável em decorrência das infrações administrativas relacionadas nos itens 10.1.1, 1301.2 e 10.1.3, quando não se justificar a imposição de penalidade mais grave, e impedirá o responsável de licitar e contratar no âmbito da Administração Pública direta e indireta do ente federativo a qual pertencer o órgão ou entidade, pelo prazo máximo de 3 (três) anos.
+10.8	Poderá ser aplicada ao responsável
+=== D01 PAGE 23 ===
+ a sanção de declaração de inidoneidade para licitar ou contratar, em decorrência da prática das infrações dispostas nos itens 10.1.4, 10.1.5, 10.1.6, 10.1.7 e 10.1.8, bem como pelas infrações administrativas previstas nos itens 10.1.1, 1301.2 e 10.1.3 que justifiquem a imposição de penalidade mais grave que a sanção de impedimento de licitar e contratar, cuja duração observará o prazo previsto no art. 156, §5º, da Lei n.º 14.133/2021.
+10.9	A recusa injustificada do adjudicatário em assinar o contrato ou a ata de registro de preço, ou em aceitar ou retirar o instrumento equivalente no prazo estabelecido pela Administração, descrita no item 10.1.3.1, caracterizará o descumprimento total da obrigação assumida e o sujeitará às penalidades e à imediata perda da garantia de proposta em favor do órgão ou entidade promotora da licitação.
+10.10	A apuração de responsabilidade relacionadas às sanções de impedimento de licitar e contratar e de declaração de inidoneidade para licitar ou contratar demandará a instauração de processo de responsabilização a ser conduzido por comissão composta por 2 (dois) ou mais servidores estáveis, que avaliará fatos e circunstâncias conhecidos e intimará o licitante ou o adjudicatário para, no prazo de 15 (quinze) dias úteis, contado da data de sua intimação, apresentar defesa escrita e especificar as provas que pretenda produzir. 
+10.11	Caberá recurso no prazo de 15 (quinze) dias úteis da aplicação das sanções de advertência, multa e impedimento de licitar e contratar, contado da data da intimação, o qual será dirigido à autoridade que tiver proferido a decisão recorrida, que, se não a reconsiderar no prazo de 5 (cinco) dias úteis, encaminhará o recurso com sua motivação à autoridade superior, que deverá proferir sua decisão no prazo máximo de 20 (vinte) dias úteis, contado do recebimento dos autos.
+10.12	Caberá a apresentação de pedido de reconsideração da aplicação da sanção de declaração de inidoneidade para licitar ou contratar no prazo de 15 (quinze) dias úteis, contado da data da intimação, e decidido no prazo máximo de 20 (vinte) dias úteis, contado do seu recebimento.
+10.13	O recurso e o pedido de reconsideração terão efeito suspensivo do ato ou da decisão recorrida até que sobrevenha decisão final da autoridade competente.
+10.14	A aplicação das sanções previstas neste edital não exclui, em hipótese alguma, a obrigação de reparação integral dos danos causados.
+
+CLÁUSULA DÉCIMA PRIMEIRA – DO REAJUSTE DE PREÇOS E REEQUILÍBRIO
+
+11.1. Os valores poderão ser reajustados, decorridos 12 (doze) meses da data do orçamento estimado da Administração, quando a CONTRATADA poderá, através de requerimento específico, antes da assinatura do Termo Aditivo de prorrogação de vigência, solicitar a correção das bases contratuais.
+11.2. O pedido de reajuste será recebido e analisado pela Administração que, e sendo acolhido, autorizará a correção pelo índice INCC ou IPCA devendo ser utilizado o menor entre eles desde que em conformidade com a realidade do mercado.
+11.3. A repactuação, quando cabível, conforme conceitua o art. 6, LIX da Lei nº 14.133/2021 deverá ser precedida de solicitação do contratado, acompanhada de demonstração analítica da variação dos custos, por meio de apresentação da planilha de custos e formação de preços, ou do novo acordo, convenção ou sentença normativa que fundamenta a repactuação.
+11.4. O reequilíbrio de preço somente será concedido quanto comprovado o desequilíbrio econômico-financeiro nas situaç
+=== D01 PAGE 24 ===
+ões de força maior, caso fortuito ou fato do príncipe ou em decorrência de fatos imprevisíveis ou previsíveis de consequências incalculáveis – observando que reajuste no preço dos insumos, folha de pagamento e demais despesas dentro dos índices padrões (inflação, previsão em convenção) não serão considerados para concessão de reequilíbrio.
+11.5. No pedido de reequilíbrio não serão considerados como comprovantes de fatos imprevisíveis ou previsíveis de consequências incalculáveis documentos tais como folha de pagamento e demais despesas dentro dos índices padrões (inflação, previsão em convenção)
+11.6. Em garantia à execução, a licitante vencedora deverá apresentar, em consonância com o artigo 98 da Lei n.º 14.133/2021, comprovante da prestação de garantia correspondente a 5% (cinco por cento) do valor global do contrato, com validade para todo o período de execução da obra, podendo optar por uma das modalidades previstas no artigo 96 da referida lei.
+11.7. No caso do licitante optar pela prestação de garantia na modalidade prevista no inciso II do § 1º do artigo 96 da Lei n.º 14.133/2021, lhe será concedido o prazo máximo de 1 (um) mês a contar da data de homologação da presente licitação.
+
+CLÁUSULA DÉCIMA SEGUNDA – DA GARANTIA
+
+12.1. Em garantia à execução dos serviços, prevista no item 5.2 do Edital, a CONTRATADA deverá apresentar, em consonância com o artigo 98 da Lei n.º 14.133/2021, comprovante da prestação de garantia correspondente a 5% (cinco por cento) do valor global do contrato, ou seja, R$ xxxxxxxx (xxxxxx), com validade para todo o período de execução da obra, podendo optar por uma das modalidades previstas no artigo 96 da referida lei.
+12.2. A garantia em apreço, quando em dinheiro, deverá ser depositada em conta bancária a ser informada pela SECRETARIA MUNICIPAL DE XXXXXXXXXXXX do Município de Nova Redenção/BA.
+12.3. Caso faça opção pela caução em títulos da dívida pública, a CONTRATADA deverá transferir a posse dos títulos para a Administração até o adimplemento da obrigação contratual ou satisfação da sanção.
+12.4. A garantia prestada deverá formalmente cobrir pagamentos não efetuados pela CONTRATADA, referentes a:
+12.4. 1 – prejuízos ou danos causados ao CONTRATANTE;
+12.4. 2 – prejuízos ou danos causados a terceiros pela CONTRATADA;
+12.4. 3 – toda e qualquer multa contratual;
+12.4. 4 – débitos da empresa para com os encargos fiscais, previdenciários e trabalhistas relacionados com o presente contrato, tais como: INSS, FGTS, impostos, salários, vales-transporte, vales-refeição, verbas rescisórias, etc;
+12.4. 5 – quaisquer obrigações não cumpridas pela CONTRATADA em relação ao presente contrato previstas no ordenamento jurídico do país.
+12.5 – A CONTRATADA, terá restituída a garantia acima prestada, descontados valores de eventuais débitos, quando findo o prazo de vigência deste contrato.
+
+CLÁUSULA DÉCIMA TERCEIRA – DA RESCISÃO
+
+13.1. O presente contrato poderá ser rescindido, bem como ser cancelada de pleno direito a nota de empenho que vier a ser emitida em decorrência deste contrato, a qualquer tempo e independente de notificação ou interpelações judiciais ou extrajudiciais, com base nos motivos previstos nos arts. 137 e 138 da Lei Federal n.º 14.133/21.
+13.2. Poderá ainda o presente contrato ser rescindido, desde que motivado o ato e assegurado à CONTRATADA o contraditório e a ampla defesa quando esta:
+venha a ser atingida por protesto de título, execução fiscal ou outros fatos que comprometam sua capacidade econômic
+=== D01 PAGE 25 ===
+o-financeira;
+for envolvida em escândalo público e notório;
+quebrar o sigilo profissional;
+utilizar, em benefício próprio ou de terceiras informações não divulgadas ao público e às quais tenha acesso por força de suas atribuições e que contrariem as disposições estabelecidas pelo Município de Nova Redenção /BA; na hipótese de ser anulada a adjudicação em função de qualquer dispositivo legal que a autorize.
+13.3. A nulidade do processo licitatório induz à do presente contrato, sem prejuízo do disposto no art. 149 da Lei Federal n.º 14.133/21.
+
+CLÁUSULA DÉCIMA QUARTA– OBRIGAÇÕES PERTINENTES À LEI DE PROTEÇÃO DE DADOS
+
+14.1. As partes deverão cumprir a Lei nº 13.709, de 14 de agosto de 2018 (LGPD), quanto a todos os dados pessoais a que tenham acesso em razão do certame ou do contrato administrativo que eventualmente venha a ser firmado, a partir da apresentação da proposta no procedimento de contratação, independentemente de declaração ou de aceitação expressa.
+14.2. Os dados obtidos somente poderão ser utilizados para as finalidades que justificaram seu acesso e de acordo com a boa-fé e com os princípios do Art. 6º da LGPD.
+14.3. É vedado o compartilhamento com terceiros dos dados obtidos fora das hipóteses permitidas em Lei.
+14.4. A Administração deverá ser informada no prazo de 10( dez) ) dias úteis sobre todos os contratos de suboperação firmados ou que venham a ser celebrados pela CONTRATADA.
+14.5. Terminado o tratamento dos dados nos termos do art. 15 da LGPD, é dever da CONTRATADA eliminá-los, com exceção das hipóteses do art. 16 da LGPD, incluindo aquelas em que houver necessidade de guarda de documentação para fins de comprovação do cumprimento de obrigações legais ou contratuais e somente enquanto não prescritas essas obrigações.
+14.6. É dever da CONTRATADA orientar e treinar seus empregados sobre os deveres, requisitos e responsabilidades decorrentes da LGPD.
+14.7. A CONTRATADA deverá exigir de suboperadores e subcontratados o cumprimento dos deveres da presente cláusula, permanecendo integralmente responsável por garantir sua observância.
+14.8. O CONTRATANTE poderá realizar diligência para aferir o cumprimento dessa cláusula, devendo a CONTRATADA atender prontamente eventuais pedidos de comprovação formulados.
+14.9. A CONTRATADA deverá prestar, no prazo fixado pelo CONTRATANTE, prorrogável justificadamente, quaisquer informações acerca dos dados pessoais para cumprimento da LGPD, inclusive quanto a eventual descarte realizado.
+14.10. Bancos de dados formados a partir de contratos administrativos, notadamente aqueles que se proponham a armazenar dados pessoais, devem ser mantidos em ambiente virtual controlado, com registro individual rastreável de tratamentos realizados (LGPD, art. 37), com cada acesso, data, horário e registro da finalidade, para efeito de responsabilização, em caso de eventuais omissões, desvios ou abusos.
+14.11. Os referidos bancos de dados devem ser desenvolvidos em formato interoperável, a fim de garantir a reutilização desses dados pela Administração nas hipóteses previstas na LGPD.
+14.12. O contrato está sujeito a ser alterado nos procedimentos pertinentes ao tratamento de dados pessoais, quando indicado pela autoridade competente, em especial a ANPD por meio de opiniões técnicas ou recomendações, editadas na forma da LGPD.
+
+CLÁUSULA DÉCIMA QUINTA – DAS DISPOSIÇÕES LEGAIS
+
+15.1 – Aplicam-se ao presente contrato as disposições legais e regulamentares contidas na legislação vigente qual seja, Lei Federal 
+=== D01 PAGE 26 ===
+n.º 14.133/21 com suas modificações posteriores.
+Parágrafo Único: Serão partes integrantes do presente contrato guardadas as necessárias conformidades, independentemente de transcrições ou referências:
+Todos os elementos técnicos apresentados no Edital desta Concorrência de n.º xxxx/2025 e seus anexos;
+As normas técnicas brasileiras e demais especificações técnicas pertinentes;
+A proposta comercial da CONTRATADA;
+A Lei Federal nº 14.133/21, com suas alterações.
+
+CLÁUSULA DÉCIMA SEXTA – DO FORO
+
+16.1 Fica eleito o Foro da Comarca de Andaraí/BA, para dirimir questões oriundas do presente contrato, renunciando as partes, desde já, a qualquer outro a que, por ventura, tenham ou possam vir a ter direito.
+E, por estarem assim justos e contratados, assinam o presente documento em 1 (uma) via, na presença de duas testemunhas abaixo assinadas, que a tudo presenciaram.
+
+Nova Redenção- BA, xxxxx de xxxxxxx de 2026
+
+Representante legal
+CONTRATADA
+
+ADEMAR MARTINS DE OLIVEIRA FILHO
+Prefeito Municipal
+MUNICÍPIO DE NOVA REDENÇÃO
+CONTRATANTE
+
+Testemunhas:
+
+1) __________________________
+CPF:
+
+2) __________________________
+CPF:
+
+ANEXO IV
+
+MODELO DE DECLARAÇÃO DE CUMPRIMENTO DOS REQUISITOS DE HABILITAÇÃO 
+
+PROCESSO LICITATÓRIO Nº XXX/2026
+
+MODALIDADE – CONCORRÊNCIA ELETRÔNICA
+
+TIPO – MENOR PREÇO GLOBAL
+
+___________________(RAZÃO SOCIAL DA LICITANTE), _______________(CNPJ Nº), sediada no (a)__________________________ 
+(ENDEREÇO COMPLETO), declara, sob as penas da lei, que cumpre, plenamente, os requisitos exigidos no procedimento licitatório referenciado. 
+
+Igualmente, declaramos sob as penas da lei, que nossos diretores, responsáveis legais e técnicos, membros de conselho técnico, consultivo, deliberativo ou administrativo ou sócio, não são empregados ou ocupantes de cargo comissionado na Administração Pública, bem como nossa Empresa não está incursa em nenhum dos impedimentos elencados no Edital da licitação referenciada. 
+
+Finalizando, declaramos que temos pleno conhecimento de todos os aspectos relativos à licitação em causa e nossa plena concordância com as condições estabelecidas no Edital da licitação e seus anexos.
+
+Cidade, ___ de ___________ de 2026.
+
+_______________________________________
+(nome, carimbo, assinatura do responsável legal da empresa).
+
+ANEXO V
+
+MODELO DE DECLARAÇÃO DE EXISTÊNCIA DE CARGOS RESERVADOS PREVISTO EM LEI
+
+___________________(RAZÃO SOCIAL DA LICITANTE), _______________(CNPJ Nº),
+sediada no (a)__________________________ (ENDEREÇO COMPLETO), declara, sob as penas da lei, que a empresa possui a reserva de cargos prevista em lei para pessoa com deficiência ou para reabilitado da Previdência Social e que atende às regras de acessibilidade previstas na legislação, conforme disposto no art. 93 da Lei nº 8.213, de 24 de julho de 1991.
+
+Cidade, ___ de ___________ de 2026.
+
+___________________________________________________________
+(nome, carimbo, e assinatura do responsável legal da empresa). 
+
+ANEXO VI
+
+MODELO DE DECLARAÇÃO DE MICROEMPRESA E EMPRESA DE PEQUENO PORTE, OU COOPERATIVA ENQUADRADA NO ARTIGO 34 DA LEI Nº 11.488, DE 2007.
+
+PROCESSO LICITATÓRIO Nº XXX/2026
+
+MODALIDADE – CONCORRÊNCIA ELETRÔNICA
+
+TIPO – MENOR PREÇO GLOBAL
+
+DECLARO, sob as penas da Lei, em atendimento ao Edital da Concorrência Eletrônico nº XXX/20XX, promovido pela PREFEITURA DE MUNICIPAL DE NOVA REDENÇÃO - BA, marcado para às XX:00 horas do dia XX/XX/20XX
+=== D01 PAGE 27 ===
+, que a empresa (nome completo) – CNPJ n.º ____________, com sede (ou domicílio) no (endereço completo), por mim representada, atende os requisitos previstos na Lei Complementar n° 123, de 14/12/2006, em especial quanto ao seu art. 3º. 
+Cidade, ___ de ___________ de 2026.
+
+_______________________________________
+(nome, carimbo e assinatura do representante legal da empresa).
+
+ANEXO VII
+
+MODELO DECLARAÇÃO DA LICITANTE DE CUMPRIMENTO AO ARTIGO 7º, INCISO XXXIII, DA CONSTITUIÇÃO FEDERAL (ART. 68, INCISO VI, DA LEI 14.133/2021).
+
+PROCESSO LICITATÓRIO Nº XXX/2026
+
+MODALIDADE – CONCORRÊNCIA ELETRÔNICA
+
+TIPO – MENOR PREÇO GLOBAL
+
+A signatária________________________________, inscrita no CNPJ nº_________________, por intermédio de seu responsável legal _______________________, portador da Carteira de Identidade nº__________ e CPF nº_____________, declara par aos devidos fins do disposto no art. 68, inciso VI, da Lei nº 14.133/2021, que não emprega menor de dezoito anos em trabalho noturno, perigoso ou insalubre e não emprega menor de dezesseis anos.
+
+Ressalva: emprega menor, a partir de quatorze anos, na condição de aprendiz
+
+Sim(  )                   Não (  )
+
+Cidade, ___ de ___________ de20XX.
+
+(nome, carimbo, e assinatura do responsável legal da empresa).
+
+ANEXO VIII
+
+MODELO DE DECLARAÇÃO DA LICITANTE DE QUE A PROPOSTA ECONÔMICA COMPREENDE A INTEGRALIDADE DOS CUSTOS (art. 63, §1º, da Lei nº 14.133/2021). 
+
+PROCESSO LICITATÓRIO Nº XXX/2026
+
+MODALIDADE – CONCORRÊNCIA ELETRÔNICA
+
+TIPO – MENOR PREÇO GLOBAL
+
+A empresa________________________________, inscrita no CNPJ nº_________________, por intermédio de seu responsável legal _______________________, portador da Carteira de Identidade nº__________ e CPF nº_____________, declara par aos devidos fins do disposto no art. 63, §1º, da Lei nº 14.133/2021, que sua proposta econômica compreende a integralidade dos custos para atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas de trabalho e nos termos de ajustamento de conduta vigentes na data de entrega das propostas.
+
+Cidade, ___ de ___________ de 2026.
+
+(nome, carimbo, e assinatura do responsável legal da empresa).
+
+ANEXO IX –MODELO DE DECLARAÇÃO QUE DISPORÁ DE INDICAÇÃO INSTALAÇÕES, DO APARELHAMENTO ADEQUADO E RELAÇÃO EXPLICITA DA EQUIPE TECNICA
+
+PROCESSO LICITATÓRIO Nº. XXX202X
+MODALIDADE – CONCORRÊNCIA PÚBLICA 
+TIPO - MENOR PREÇO GLOBAL
+
+OBJETO – Contratação de empresa de engenharia para reforma e ampliação do Mercado Municipal de Nova Redenção BA, conforme respectivos projetos, especificações e quantitativos.
+
+A empresa XXXXXXXXXXXXXXXX, inscrita no CNPJ nº XXXXXXXXXXXXXXXXX, situada a XXXXXXXXXXXXXXXXXXXX, CEP XXXXXXXXXXXXXX, apresenta a seguinte relação das instalações e equipamentos:
+
+INSTALAÇÕES
+XXXXXXXXXXXXXXXXXXXXXX
+
+APARELHAMENTOS, MÁQUINAS, EQUIPAMENTOS E VEÍCULOS
+
+RELAÇÃO EXPLICITA DA EQUIPE TECNICA:
+
+Cidade, ___ de ___________ de 202X.
+
+________________________________________
+(nome, carimbo e assinatura do responsável legal da empresa).
+
+ANEXO X – Memorial descritivo, Planilha Orçamentária, Cronograma Físico e Financeiro, BDI e Planta
+LG = | Ativo Circulante + Realizável a Longo Prazo
+LG = | Passivo Circulante + Passivo Não Circulante
+SG = | Ativo Total
+SG = | Passivo Circulante + Passivo Não Circ.
+LC = | Ativo Circ
+=== D01 PAGE 28 ===
+ulante
+LC = | Passivo Circulante
+MODALIDADE CONCORRÊNCIAELETRÔNICA Nº XXX/2026 | MODALIDADE CONCORRÊNCIAELETRÔNICA Nº XXX/2026 | MODALIDADE CONCORRÊNCIAELETRÔNICA Nº XXX/2026 | MODALIDADE CONCORRÊNCIAELETRÔNICA Nº XXX/2026
+RAZÃO SOCIAL: 
+ | RAZÃO SOCIAL: 
+ | RAZÃO SOCIAL: 
+ | RAZÃO SOCIAL: 
+
+CNPJ:
+ | CNPJ:
+ | INSCRIÇÃO ESTADUAL:  | INSCRIÇÃO ESTADUAL: 
+ENDEREÇO: 
+ | ENDEREÇO: 
+ | ENDEREÇO: 
+ | ENDEREÇO: 
+
+TELEFONE: 
+ | TELEFONE: 
+ | TELEFONE: 
+ | EMAIL:
+BANCO (NOME/Nº)
+ | AGÊNCIA Nº: | AGÊNCIA Nº: | CONTA CORRENTE Nº:
+VALIDADE DA PROPOSTA DE PREÇOS:
+ | VALIDADE DA PROPOSTA DE PREÇOS:
+ | VALIDADE DA PROPOSTA DE PREÇOS:
+ | VALIDADE DA PROPOSTA DE PREÇOS:
+
+CONFORME PLANILHA ORÇAMENTÁRIA DA OBRA  | CONFORME PLANILHA ORÇAMENTÁRIA DA OBRA  | CONFORME PLANILHA ORÇAMENTÁRIA DA OBRA  | CONFORME PLANILHA ORÇAMENTÁRIA DA OBRA 
+DESCRIÇÃO | CÓDIGO | NOMENCLATURA
+ÓRGÃO | 02.12 | SEC. MUNICIPAL DE INFRAESTRUTURA E SERVIÇOS URBANOS
+UNIDADE | 02.12.01 | SEC. MUNICIPAL DE INFRAESTRUTURA E SERVIÇOS URBANOS
+PROJETOATIVIDADE | 04.122.002.2069 | DESENV. E MANUT. DAS AÇÕES DA SEC DE INFRAESTRUTURA E SERV. URBANOS
+ELEMENTO |  4490.51.00 | Obras e Instalações
+FONTES DE RECURSOS | 1500 | 
+ITEM
+ | DESCRIÇÃO DOS APARELHAMENTO ADEQUADO
+ | UNID
+ | QUANTIDADE
+
+ |  |  | 
+ |  |  | 
+Nº
+ | NOME
+ | CARGO
+
+ |  | 
+ |  | 

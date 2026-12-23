@@ -1,0 +1,352 @@
+=== D04 PAGE 1 ===
+I
+CRONOGRAMA FÍSICO-FINANCEIRO
+OGU
+Nº OPERAÇÃO
+Nº SICONV
+PROPONENTE TOMADOR
+APELIDO EMPREENDIMENTO
+DESCRIÇÃO DO LOTE
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+07/26
+08/26
+09/26
+10/26
+11/26
+12/26
+01/27
+02/27
+03/27
+1.
+PAVIMENTAÇÃO EM PEDRAS POLIÉDRICAS 436.053,08
+% Período:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+1.1.
+PAVIMENTAÇÃO - DIVERSAS RUAS
+ 1.414,49
+% Período:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+35,00%
+35,00%
+30,00%
+1.2.
+RUA JOSÉ CENCI
+ 69.169,98
+% Período:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+35,00%
+35,00%
+30,00%
+1.3.
+RUA ITÁLIA
+ 158.848,17
+% Período:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+35,00%
+35,00%
+30,00%
+1.4.
+RUA DE ACESSO VILSON BAMPI
+ 30.122,41
+% Período:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+35,00%
+35,00%
+30,00%
+1.5.
+RUA 15 DE NOVEMBRO
+ 83.522,12
+% Período:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+35,00%
+35,00%
+30,00%
+1.6.
+RUA SETE DE SETEMBRO
+ 35.700,63
+% Período:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+35,00%
+35,00%
+30,00%
+1.7.
+LINHA SELLA
+ 57.275,28
+% Período:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+35,00%
+35,00%
+30,00%
+%:
+35,00%
+35,00%
+30,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+0,00%
+Repasse:
+138.600,00
+ 
+138.600,00
+ 
+118.800,00
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+Período:
+Contrapartida:
+14.018,58
+14.018,58
+12.015,92
+-
+-
+-
+-
+ 
+-
+-
+Outros:
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+Investimento:
+152.618,58
+ 
+152.618,58
+ 
+130.815,92
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+%:
+35,00%
+70,00%
+100,00%
+100,00%
+100,00%
+100,00%
+100,00%
+100,00%
+100,00%
+Repasse:
+138.600,00
+ 
+277.200,00
+ 
+396.000,00
+ 
+396.000,00
+ 
+396.000,00
+ 
+396.000,00
+ 
+396.000,00
+ 
+396.000,00
+ 
+396.000,00
+ 
+Acumulado:
+Contrapartida:
+14.018,58
+ 
+28.037,16
+ 
+40.053,08
+ 
+40.053,08
+ 
+40.053,08
+ 
+40.053,08
+ 
+40.053,08
+ 
+40.053,08
+ 
+40.053,08
+ 
+Outros:
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+-
+ 
+Investimento:
+152.618,58
+ 
+305.237,16
+ 
+436.053,08
+ 
+436.053,08
+ 
+436.053,08
+ 
+436.053,08
+ 
+436.053,08
+ 
+436.053,08
+ 
+436.053,08
+ 
+Local
+Responsável Técnico
+Nome: FRANCIS CAMPAGNOLO
+CREA/CAU: CREA RS 236817
+Data
+ART/RRT: 
+quarta-feira, 27 de maio de 2026
+PAVIMENTAÇÃO EM PEDRAS POLIÉDRICAS
+ Valor (R$) 
+Parcelas:
+Prefeitura Municipal de Cerro Grande
+PAVIMENTAÇÃO EM PEDRAS POLIÉDRICAS EM DIVERSAS RUAS
+Cerro Grande  - rs
+0
+Total:    R$ 436.053,08
+Item
+Descrição
+PMv3.0.4
+1 / 1
+FRANCIS 
+CAMPAGN
+OLO:03499
+140012
+Assinado de forma digital por 
+FRANCIS 
+CAMPAGNOLO:03499140012 
+DN: c=BR, o=ICP-Brasil, 
+ou=Certificado Digital PF A1, 
+ou=Videoconferencia, 
+ou=43339476000164, ou=AC 
+SyngularID Multipla, cn=FRANCIS 
+CAMPAGNOLO:03499140012 
+Dados: 2026.05.29 11:01:06 -03'00'
+

@@ -1,0 +1,157 @@
+{
+ "tender": "U06",
+ "questions": [
+  {
+   "id": "U06-cro1",
+   "type": "cross",
+   "question": "Se eu vencer o pregão dos equipamentos para a UPA de Itaituba, em quantos dias depois da ordem de compra tenho que entregar os produtos?",
+   "answer": "Há contradição: o Termo de Referência dá até 30 dias a contar do recebimento da Ordem de Compra, mas a minuta do contrato dá até 15 dias corridos a contar da data da ordem de compra e da nota de empenho (ambos admitem prorrogação justificada). A regra de prevalência só põe o Edital acima dos anexos, e não resolve o conflito entre esses dois anexos; convém pedir esclarecimento ou planejar para 15 dias.",
+   "groups": [
+    {
+     "fact": "Termo de Referência: entrega em até 30 dias do recebimento da Ordem de Compra",
+     "pages": [
+      [
+       "D06",
+       22
+      ]
+     ],
+     "quote": "O prazo de entrega do objeto será de até 30 (trinta) dias, contados a partir do recebimento da Ordem de"
+    },
+    {
+     "fact": "Minuta do contrato: entrega em até 15 dias ininterruptos da ordem de compra e nota de empenho",
+     "pages": [
+      [
+       "D03",
+       4
+      ]
+     ],
+     "quote": "O prazo de entrega do objeto deste contrato será de até 15 (quinze) dias, ininterruptos"
+    }
+   ]
+  },
+  {
+   "id": "U06-cro2",
+   "type": "cross",
+   "question": "Na licitação da UPA de Itaituba, posso disputar só alguns itens ou preciso fornecer a lista inteira de equipamentos?",
+   "answer": "Pode disputar só alguns itens: o Edital adota \"menor preço por item\", com lances pelo valor unitário do item. O Termo de Referência diz que se opta pelo \"não parcelamento\" da solução, o que contradiz isso, mas em caso de divergência prevalece o Edital.",
+   "groups": [
+    {
+     "fact": "Julgamento é menor preço por item, com proposta e lances por item",
+     "pages": [
+      [
+       "D02",
+       1
+      ],
+      [
+       "D02",
+       7
+      ],
+      [
+       "D02",
+       10
+      ],
+      [
+       "D06",
+       22
+      ]
+     ],
+     "quote": "do tipo “MENOR PREÇO POR ITEM”"
+    },
+    {
+     "fact": "Termo de Referência declara opção pelo não parcelamento",
+     "pages": [
+      [
+       "D06",
+       24
+      ]
+     ],
+     "quote": "opta-se pelo não \nparcelamento da solução"
+    },
+    {
+     "fact": "Em divergência entre Edital e anexos prevalece o Edital",
+     "pages": [
+      [
+       "D02",
+       32
+      ]
+     ],
+     "quote": "prevalecerá as deste Edital"
+    }
+   ]
+  },
+  {
+   "id": "U06-hie1",
+   "type": "hierarchy",
+   "question": "Quero cotar só móveis, como mesas e armários, para a UPA de Itaituba; sou obrigado a apresentar registro na ANVISA e AFE para me habilitar?",
+   "answer": "Pela retificação, registro ANVISA e AFE são exigidos, mas se não se aplicarem a algum item ou à empresa, você não precisa apresentá-los desde que justifique e comprove devidamente essa inaplicabilidade (não basta omitir). A exceção vale só para esses dois documentos, não para o certificado de conformidade elétrica/segurança (INMETRO) nem para o atestado de capacidade técnica.",
+   "groups": [
+    {
+     "fact": "Qualificação técnica retificada exige registro ANVISA e AFE",
+     "pages": [
+      [
+       "D05",
+       2
+      ],
+      [
+       "D05",
+       1
+      ],
+      [
+       "D02",
+       18
+      ]
+     ],
+     "quote": "b) Registro dos equipamentos na ANVISA;"
+    },
+    {
+     "fact": "Inaplicabilidade das alíneas b e c deve ser justificada e comprovada pela empresa",
+     "pages": [
+      [
+       "D05",
+       2
+      ]
+     ],
+     "quote": "sua inaplicação deverá estar devidamente justificado e comprovado pela empresa"
+    }
+   ]
+  },
+  {
+   "id": "U06-hie2",
+   "type": "hierarchy",
+   "question": "No fornecimento para a UPA de Itaituba, os 30 dias para a prefeitura me pagar começam a contar da entrega da mercadoria?",
+   "answer": "Não necessariamente: a minuta do contrato fala em até 30 dias após o recebimento da mercadoria, mas o Edital fixa até 30 dias contados após o mês de fornecimento. Como o Edital prevalece sobre os anexos, vale a contagem após o mês de fornecimento, com pagamento condicionado ao atesto da nota fiscal.",
+   "groups": [
+    {
+     "fact": "Minuta: até 30 dias após o recebimento da mercadoria",
+     "pages": [
+      [
+       "D03",
+       2
+      ]
+     ],
+     "quote": "O pagamento será efetuado no prazo de até 30 dias após o recebimento da mercadoria"
+    },
+    {
+     "fact": "Edital: até 30 dias contados após o mês de fornecimento",
+     "pages": [
+      [
+       "D02",
+       25
+      ]
+     ],
+     "quote": "será efetuado no prazo de até 30 dias contados"
+    },
+    {
+     "fact": "Em divergência prevalece o Edital sobre os anexos",
+     "pages": [
+      [
+       "D02",
+       32
+      ]
+     ],
+     "quote": "prevalecerá as deste Edital"
+    }
+   ]
+  }
+ ]
+}

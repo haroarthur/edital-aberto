@@ -1,0 +1,91 @@
+=== D03 PAGE 1 ===
+_
+Quadro de Composição do BDI
+AC
+3,50%
+SG
+0,32%
+R
+0,50%
+DF
+1,02%
+L
+6,00%
+CP
+3,65%
+ISS
+3,00%
+CPRB
+4,50%
+BDI PAD
+19,66%
+BDI DES
+25,73%
+Observações:
+Data
+Nome:
+FRANCIS CAMPAGNOLO
+CREA/CAU: CREA RS 236817
+ART/RRT:
+0
+Declaro para os devidos fins que o regime de Contribuição Previdenciária sobre a Receita Bruta adotado para elaboração do orçamento foi COM 
+Desoneração, e que esta é a alternativa mais adequada para a Administração Pública.
+Os valores de BDI foram calculados com o emprego da fórmula:
+BDI =
+Responsável Técnico
+Cerro Grande  - rs
+quarta-feira, 27 de maio de 2026
+Local
+(1+AC + S + R + G)*(1 + DF)*(1+L)
+ - 1
+Tributos (Contribuição Previdenciária sobre a Receita Bruta - 0% ou 4,5% - Desoneração)
+Despesas Financeiras
+(1-CP-ISS-CRPB)
+Declaro para os devidos fins que, conforme legislação tributária municipal, a base de cálculo deste tipo de obra corresponde à 100%, com a 
+respectiva alíquota de 3%.
+BDI COM desoneração
+BDI SEM desoneração (Fórmula Acórdão TCU)
+Lucro
+Tributos (impostos COFINS 3%, e  PIS 0,65%)
+Tributos (ISS, variável de acordo com o município)
+BDI 1
+TIPO DE OBRA
+Risco
+Administração Central
+Seguro e Garantia
+Construção de Praças Urbanas, Rodovias, Ferrovias e recapeamento e pavimentação de vias urbanas
+Itens
+Siglas
+% 
+Adotado
+Sobre a base de cálculo, definir a respectiva alíquota do ISS (entre 2% e 5%):
+3,00%
+APELIDO DO EMPREENDIMENTO / DESCRIÇÃO DO LOTE
+PAVIMENTAÇÃO EM PEDRAS POLIÉDRICAS EM DIVERSAS RUAS / PAVIMENTAÇÃO EM PEDRAS POLIÉDRICAS
+Conforme legislação tributária municipal, definir estimativa de percentual da base de cálculo para o ISS:
+100,00%
+0
+0
+Prefeitura Municipal de Cerro Grande
+Grau de Sigilo
+#PUBLICO
+Nº OPERAÇÃO
+Nº SICONV
+PROPONENTE / TOMADOR
+PMv3.0.4
+1 / 1
+FRANCIS 
+CAMPAGNOL
+O:0349914001
+2
+Assinado de forma digital por 
+FRANCIS 
+CAMPAGNOLO:03499140012 
+DN: c=BR, o=ICP-Brasil, 
+ou=Certificado Digital PF A1, 
+ou=Videoconferencia, 
+ou=43339476000164, ou=AC 
+SyngularID Multipla, cn=FRANCIS 
+CAMPAGNOLO:03499140012 
+Dados: 2026.05.27 09:00:01 -03'00'
+

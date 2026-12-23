@@ -1,0 +1,175 @@
+{
+ "tender": "U10",
+ "questions": [
+  {
+   "id": "U10-cro1",
+   "type": "cross",
+   "question": "Na licitação de pavimentação com pedras poliédricas de Cerro Grande/RS, minha empresa não tem atestado em nome próprio, só o meu engenheiro tem: isso basta para a habilitação técnica?",
+   "answer": "Não. O Edital exige que o atestado (de pessoa jurídica de direito público, registrado no CREA/CAU, com no mínimo 2.390,00 m²) comprove que a empresa E o responsável técnico executaram obra compatível, em um único atestado ou em atestados distintos, um de cada. O Estudo Técnico Preliminar fala em empresa \"e/ou\" responsável técnico, mas em caso de divergência prevalece o Edital.",
+   "groups": [
+    {
+     "fact": "Edital exige atestado da empresa licitante e do responsável técnico",
+     "pages": [
+      [
+       "D02",
+       18
+      ]
+     ],
+     "quote": "que a empresa licitante e o responsável técnico indicado executou(ram)"
+    },
+    {
+     "fact": "O ETP admite empresa e/ou responsável técnico",
+     "pages": [
+      [
+       "D01",
+       9
+      ]
+     ],
+     "quote": "que a empresa licitante e/ou o responsável técnico"
+    },
+    {
+     "fact": "Em divergência prevalece o Edital",
+     "pages": [
+      [
+       "D02",
+       24
+      ]
+     ],
+     "quote": "prevalecerão as deste Edital"
+    },
+    {
+     "fact": "Área mínima de 2.390,00 m²",
+     "pages": [
+      [
+       "D02",
+       18
+      ],
+      [
+       "D01",
+       10
+      ]
+     ],
+     "quote": "em área mínima de 2.390,00 m²"
+    }
+   ]
+  },
+  {
+   "id": "U10-cro2",
+   "type": "cross",
+   "question": "Se eu vencer a obra de pavimentação de Cerro Grande/RS dando 20% de desconto sobre o valor orçado, quais garantias de execução terei de prestar e de quanto?",
+   "answer": "Com proposta de R$ 348.842,46 (80% de R$ 436.053,08), há a garantia contratual de 10% do valor do contrato (R$ 34.884,25) e, por ficar abaixo de 85% do orçado, também a garantia adicional igual à diferença entre o orçado e a proposta (R$ 87.210,62), somando cerca de R$ 122.094,87. Isso é além da garantia de proposta de 1%, exigida antes, na licitação.",
+   "groups": [
+    {
+     "fact": "Garantia adicional abaixo de 85% do orçado, igual à diferença",
+     "pages": [
+      [
+       "D02",
+       14
+      ]
+     ],
+     "quote": "Será exigida garantia adicional do licitante vencedor cuja proposta for inferior a"
+    },
+    {
+     "fact": "Garantia contratual de 10% do valor do contrato",
+     "pages": [
+      [
+       "D02",
+       31
+      ]
+     ],
+     "quote": "Será exigida garantia da contratação no percentual de 10% (dez por cento)"
+    },
+    {
+     "fact": "Valor orçado de R$ 436.053,08",
+     "pages": [
+      [
+       "D02",
+       26
+      ],
+      [
+       "D01",
+       3
+      ],
+      [
+       "D01",
+       12
+      ],
+      [
+       "D01",
+       13
+      ],
+      [
+       "D04",
+       1
+      ],
+      [
+       "D05",
+       1
+      ]
+     ],
+     "quote": "R$ 436.053,08"
+    }
+   ]
+  },
+  {
+   "id": "U10-hie1",
+   "type": "hierarchy",
+   "question": "Na obra de calçamento de Cerro Grande/RS, se eu já estiver contratado e atrasar a execução sem justificativa, qual multa vou pagar?",
+   "answer": "Pela minuta do contrato, multa moratória de 0,5% por dia de atraso injustificado sobre o valor da parcela inadimplida, até 15 dias; atraso maior autoriza a extinção do contrato, e a multa compensatória é de 10% a 30% do valor do contrato. As faixas de 0,5% a 15% e de 15% a 30% do edital estão na seção de infrações de licitantes/adjudicatários, não são a regra de atraso da obra.",
+   "groups": [
+    {
+     "fact": "Multa moratória de 0,5% ao dia sobre a parcela, até 15 dias, extinção e compensatória de 10% a 30%",
+     "pages": [
+      [
+       "D02",
+       53
+      ]
+     ],
+     "quote": "Moratória de 0,5% (meio por cento) por dia de atraso injustificado sobre o valor da"
+    },
+    {
+     "fact": "Faixas de multa do edital, na seção de infrações do licitante",
+     "pages": [
+      [
+       "D02",
+       23
+      ],
+      [
+       "D02",
+       22
+      ]
+     ],
+     "quote": "Para as infrações previstas nos itens correspondentes, a multa será de 0,5% a 15%"
+    }
+   ]
+  },
+  {
+   "id": "U10-hie2",
+   "type": "hierarchy",
+   "question": "O modelo de declaração de vistoria da obra de Cerro Grande/RS diz que o responsável técnico visitou o local; sou obrigado a fazer a visita para participar?",
+   "answer": "Não. A vistoria prévia é um direito, não uma obrigação: quem optar por não fazê-la pode substituir a declaração de vistoria por declaração formal assinada pelo seu responsável técnico sobre o conhecimento pleno das condições e peculiaridades da contratação, apesar de o modelo do Anexo V afirmar que a vistoria foi realizada.",
+   "groups": [
+    {
+     "fact": "Sem vistoria, vale declaração do responsável técnico",
+     "pages": [
+      [
+       "D02",
+       19
+      ]
+     ],
+     "quote": "Caso o licitante opte por não realizar vistoria, poderá substituir a declaração de"
+    },
+    {
+     "fact": "Modelo do Anexo V afirma que a vistoria foi feita",
+     "pages": [
+      [
+       "D02",
+       41
+      ]
+     ],
+     "quote": "realizou vistoria técnica no local onde será executado o objeto da contratação"
+    }
+   ]
+  }
+ ]
+}

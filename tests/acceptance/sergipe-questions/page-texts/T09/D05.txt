@@ -1,0 +1,176 @@
+=== D05 PAGE 1 ===
+Página 1 de 3
+
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+DOCUMENTO DE FORMALIZAÇÃO DA DEMANDA (DFD)
+
+Processo Nº: 249/2026-COMPRAS.GOV-SEDETEC
+
+Secretaria ou Orgão Requisitante: Secretaria de Estado do Desenvolvimento Econômico e
+da Ciência e Tecnologia - SEDETEC
+
+Responsável pela Demanda:
+
+Unidade Requisitante: DAF / SEDETEC
+
+Nome: Geraldo Alves de Alcantara Filho — Diretor do DAF
+
+E-mail: geraldo .filho()sedetec.se.gov.br
+
+Telefone:(79) 3218-1127 — Ramal (327)
+
+1. CONTEXTO DA DEMANDA E JUSTIFICATIVA DA NECESSIDADE DA CONTRATAÇÃO
+PUBLICA
+
+O Governo do Estado de Sergipe, por meio da SEDETEC, identificou a existência de
+uma lacuna crítica de informações hidrográficas no Rio Sergipe, demandando a necessidade
+da realização de um levantamento abrangendo o trecho compreendido entre a iso-batimétrica
+de 5 metros, na região da barra, e a extensão de 24 km rio acima, conforme limites técnicos e
+coordenadas estabelecidos na documentação oficial.
+
+O levantamento é requerido para subsidiar análises estratégicas e apoiar ações de
+planejamento voltadas ao desenvolvimento econômico, incluindo estimativa de dragagem de
+aprofundamento e preparação de estudos para potenciais instalações de base de operações
+navais na área de interesse.
+
+1.1 Situação atual
+
+Não há, no momento, dados hidrográficos atualizados e completos sobre profundidade,
+morfologia e condições do canal do Rio Sergipe no trecho especificado.
+A ausência dessas informações impede avaliações técnicas, ambientais, logísticas e
+operacionais necessárias para processos decisórios de médio e longo prazo.
+
+1.2 Motivação / Justificativa da Demanda
+
+A demanda surge da necessidade institucional da SEDETEC em consolidar informações
+batimétricas precisas para:
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+E-Doc*- Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D05 PAGE 2 ===
+Página 2 de 3
+
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+* estimar o volume total de dragagem de aprofundamento;
+
+* subsidiar estudos para implantação de futuras bases ou estruturas estratégicas;
+* viabilizar análises de navegabilidade, logística e infraestrutura;
+
+* apoiar iniciativas de desenvolvimento econômico, industrial e tecnológico.
+
+A necessidade foi registrada em reunião técnica realizada em 04 de fevereiro, quando se
+constatou urgência na obtenção dos dados para suporte ao processo de decisão.
+
+1.3 Demanda de caráter temporário ou contínuo?
+
+Trata-se de demanda de caráter temporário, com execução única e entrega específica
+de produtos técnicos (relatório, plantas batimétricas e nuvem de pontos).
+Não envolve serviços recorrentes ou continuados.
+
+1.4 Resultados pretendidos
+
+* Obter dados hidrográficos completos e confiáveis da área delimitada.
+
+* Gerar plantas batimétricas em conformidade com normas DHN/Marinha.
+* Disponibilizar nuvem de pontos georreferenciada (formato XYZ).
+
+* Dispor de relatório técnico assinado contendo metodologia aplicada.
+
+* Possibilitar estimativas acuradas de dragagem.
+
+* Suportar processos de planejamento estratégico do Estado de Sergipe.
+
+2. INDICAÇÃO E JUSTIFICATIVA DO QUANTITATIVO ESTIMADO DA DEMANDA
+
+O quantitativo estimado decorre diretamente da dimensão física do trecho a ser
+levantado e de parâmetros técnicos requeridos:
+
+* Extensão: 24 km
+
+* Espaçamento entre linhas: 50 m
+* Linhas transversais: até 1 km
+
+* Velocidade operacional: 4 nós
+
+* Jornada: 10 h/dia
+
+* Instalação de marégrafos: 2 dias
+
+Justifica-se o quantitativo pela necessidade de cobertura total da área, garantindo
+densidade e precisão necessárias para processamento batimétrico de alta confiabilidade.
+
+3. PREVISÃO DE DATA EM QUE A DEMANDA DEVE SER RESOLVIDA (art. 22, |, “d”)
+O prazo total estimado para execução da demanda é de 16 dias corridos, incluindo:
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+E-Doc*- Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D05 PAGE 3 ===
+Página 3 de 3
+
+aa,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+* mobilização;
+
+* instalação de marégrafos;
+
+* execução das linhas de levantamento;
+* análise e processamento dos dados;
+
+* produção dos produtos técnicos.
+
+A demanda deve ser concluída no menor prazo possível devido à urgência identificada
+nas discussões estratégicas do Governo do Estado de Sergipe, por meio da SEDETEC.
+
+4. MEMBRO RESPONSÁVEL PELA FISCALIZAÇÃO DO CONTRATO
+
+Nos termos do art. 23 do Decreto Estadual nº 342/2023, fica designado o servidor
+Manuel Luiz Passos Tavares para exercer a função de Fiscal do Contrato, sendo responsável
+pelo acompanhamento, fiscalização e execução contratual.
+
+E-mail: manoel.tavares(Qsedetec.se.gov.br
+Telefone: (79) 3218-1102
+
+Aracaju/SE, 5 de maio de 2026
+
+Geraldo Alves de Alcantara Filho
+Diretor do DAF
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+E-Doc*- Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D05 PAGE 4 ===
+Geraldo Alves de Alcantara Filho ***12884*** DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS SEDETEC Secretaria de Estado do Desenvolvimento Econômico e da Ciência e Tecnologia  02/07/2026
+08:55:44 (Docflow)
+
+

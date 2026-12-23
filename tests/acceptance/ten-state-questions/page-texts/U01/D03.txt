@@ -1,0 +1,412 @@
+=== D03 PAGE 1 ===
+PROJETO BÁSICO
+Construção de Escola de Tempo Integral 13 Salas - Padrão FNDE
+
+Objeto: Construção de uma Escola de Tempo Integral 13 Salas, padrão FNDE, no Município de Nova Redenção – Bahia
+
+Convênio: Governo do Estado da Bahia / Prefeitura Municipal de Nova Redenção
+Projeto padrão: FNDE - Escola 13 Salas – Térreo
+
+Responsável técnico:
+ Victor Chaves Santana
+Engenheiro Civil
+REA nº 0514846844
+
+Nova Redenção - BA
+2026
+
+INTRODUÇÃO
+
+O presente Projeto Básico tem por finalidade apresentar os elementos técnicos necessários à licitação e posterior contratação da obra de construção de uma Escola de Tempo Integral com 13 salas de aula, padrão FNDE, no Município de Nova Redenção - Bahia, objeto de convênio entre o Governo do Estado da Bahia e a Prefeitura Municipal de Nova Redenção.
+A intervenção proposta visa ampliar e qualificar a infraestrutura da rede municipal de ensino, especialmente para atendimento em regime de tempo integral, com prioridade para a melhoria das condições físicas, pedagógicas, sanitárias, de acessibilidade, segurança e conforto dos estudantes, profissionais da educação e demais usuários da unidade escolar.
+A necessidade da obra decorre das limitações de espaço físico das unidades escolares existentes, originalmente estruturadas para funcionamento em turno parcial, e da demanda municipal por ampliação da jornada escolar. O Plano de Trabalho do convênio registra que o Ensino Fundamental II possui 476 alunos matriculados no levantamento de 2025, demonstrando a relevância da implantação de equipamento escolar estruturante para o atendimento educacional do município.
+
+CARACTERIZAÇÃO GERAL DO OBJETO
+
+O objeto consiste na execução de obra de engenharia para implantação de escola térrea de 13 salas, conforme Projeto Padrão FNDE - Escola 13 Salas - Térreo, contemplando ambientes pedagógicos, administrativos, de serviço, alimentação, convivência, recreação, esporte, áreas externas e sistemas prediais complementares.
+Conforme o memorial descritivo do FNDE, o Projeto Padrão Escola 13 Salas - Térreo possui área construída de 1.887,26 m² e área de ocupação de 4.112,50 m², tomando como referência terreno de 6.800,00 m². A tipologia foi concebida para atender aos segmentos do 1º ao 9º ano do Ensino Fundamental, com capacidade de até 910 alunos em dois turnos ou 455 alunos em período integral.
+A escola é organizada em 10 blocos distintos, identificados de A a J, interligados por circulação coberta, abrangendo quadra poliesportiva, bloco administrativo, cozinha e serviços, vestiários, biblioteca, salas multiuso, sala de recursos multifuncionais, salas de aula, sanitários, refeitório, pátio coberto, playground, jardins, horta, bicicletário, pátio de serviço e castelo d’água.
+O objeto da licitação tem a natureza de obra de engenharia comum.
+BASE TÉCNICA DO PROJETO
+
+A base técnica adotada é o projeto padrão disponibilizado pelo Fundo Nacional de Desenvolvimento da Educação - FNDE, acompanhado de memorial descritivo, especificações de materiais, sistemas construtivos, critérios de acessibilidade, diretrizes de conforto ambiental, sustentabilidade e projetos complementares.
+Ressalta-se que o memorial do FNDE esclarece que o projeto básico padronizado corresponde à porção padronizada do projeto, devendo ser complementado pelo ente federado com o projeto de implantação no terreno e com os ajustes locais necessários ao atendimento de exigências específicas, elaborados por equipe técnica habilitada. Assim, antes da licitação, deverão es
+=== D03 PAGE 2 ===
+tar consolidados os estudos de terreno, sondagem, topografia, implantação, compatibilização e demais elementos técnicos indispensáveis à perfeita definição do objeto.
+ESCOPO GERAL DA OBRA
+
+O escopo compreende a execução integral dos serviços necessários à entrega da unidade escolar em condições de uso, incluindo, sem se limitar a: serviços preliminares, canteiro, limpeza e locação da obra, movimento de terra, fundações, superestrutura, vedações, esquadrias, coberturas, impermeabilização, revestimentos, pisos, pinturas, instalações hidráulicas, drenagem de águas pluviais, esgoto sanitário, louças, acessórios, metais, gás combustível, sistema de proteção contra incêndio, instalações elétricas, climatização, cabeamento estruturado, exaustão mecânica, SPDA, serviços complementares, urbanização, paisagismo, limpeza final, testes e entrega da obra.
+A execução deverá observar o projeto, o memorial descritivo, a planilha orçamentária, o cronograma físico-financeiro, as normas técnicas aplicáveis, as condições do convênio, as exigências dos órgãos competentes e as boas práticas de engenharia.
+VALOR E PRAZO DE EXECUÇÃO
+
+O Plano de Trabalho do convênio indica valor total estimado de R$ 11.726.843,61, sendo R$ 11.492.306,74 provenientes do concedente e R$ 234.536,87 de contrapartida do convenente. O período de execução previsto é de 24 meses após a publicação, observando-se o cronograma físico-financeiro aprovado e as eventuais atualizações necessárias antes da licitação.
+6. PLANO DE LICITAÇÃO E GESTÃO DA OBRA
+6.1 Planejamento da Licitação
+Considerando a natureza do objeto, consistente na execução de obra de engenharia para construção de Escola de Tempo Integral com 13 (treze) salas, padrão FNDE, com valor estimado de R$ 11.726.843,61 e prazo de execução de 24 (vinte e quatro) meses, a contratação será realizada mediante Concorrência, na forma eletrônica, nos termos do art. 28, inciso II, da Lei Federal nº 14.133/2021.
+Será adotado o regime de execução por empreitada por preço global, considerando que a obra possui escopo definido, projetos, memorial descritivo, planilhas orçamentárias, cronograma físico-financeiro e demais elementos técnicos necessários à adequada caracterização do objeto.
+A estratégia de contratação busca assegurar a seleção da proposta mais vantajosa para a Administração, mediante competição ampla, observância aos princípios da economicidade, eficiência, planejamento e segurança jurídica.
+6.2 Estratégia de Suprimentos
+A contratada será responsável pelo fornecimento integral dos materiais, equipamentos, ferramentas, mão de obra especializada, transporte, logística, armazenamento e demais insumos necessários à execução da obra.
+A mobilização deverá ocorrer imediatamente após a emissão da Ordem de Serviço, contemplando:
+instalação do canteiro de obras; 
+apresentação das ARTs e/ou RRTs; 
+implantação das medidas de segurança do trabalho; 
+disponibilização de equipe técnica compatível com a complexidade da obra; 
+aquisição e programação de fornecimento dos materiais necessários à execução. 
+6.3 Plano de Fiscalização
+A fiscalização da obra será exercida por servidor ou comissão formalmente designada pela Administração Municipal, com apoio de profissional habilitado da área de engenharia.
+Compete à fiscalização:
+acompanhar a execução física da obra; 
+verificar a conformidade dos materiais empregados; 
+conferir quantitativos executados; 
+registrar ocorrências em Diário de Obra; 
+emitir relatórios técnicos de acompanhamento; 
+aprovar medi
+=== D03 PAGE 3 ===
+ções; 
+determinar correções e adequações quando necessárias; 
+acompanhar o cumprimento do cronograma físico-financeiro. 
+6.4 Gestão da Execução Contratual
+A gestão contratual será realizada por gestor formalmente designado pela Administração, competindo-lhe:
+acompanhar o cumprimento das obrigações contratuais; 
+monitorar prazos de execução; 
+controlar a documentação da obra; 
+acompanhar medições e pagamentos; 
+promover a interlocução entre contratada, fiscalização e Administração; 
+adotar providências administrativas em caso de descumprimento contratual. 
+6.5 Controle Físico-Financeiro
+A execução da obra será acompanhada por meio de medições periódicas, observando-se:
+os quantitativos efetivamente executados; 
+o cronograma físico-financeiro aprovado; 
+os registros constantes no Diário de Obra; 
+os relatórios da fiscalização. 
+Somente serão objeto de pagamento os serviços efetivamente executados e devidamente atestados pela fiscalização.
+6.6 Gestão de Riscos da Obra
+Durante a execução serão monitorados, dentre outros, os seguintes riscos:
+atraso na execução dos serviços; 
+insuficiência de mão de obra; 
+desabastecimento de materiais; 
+incompatibilidades técnicas; 
+acidentes de trabalho; 
+paralisação da obra; 
+descumprimento do cronograma físico-financeiro. 
+As medidas preventivas e mitigadoras deverão observar o Mapa de Riscos integrante do processo administrativo.
+6.7 Garantia de Proposta
+Considerando a relevância da contratação, o elevado valor do investimento público e a necessidade de assegurar a seriedade das propostas apresentadas, será exigida garantia de proposta nos termos do art. 58 da Lei Federal nº 14.133/2021, correspondente a 1% (um por cento) do valor estimado da contratação.
+A medida visa reduzir riscos de desistência injustificada durante o certame, reforçar a segurança da contratação e assegurar maior comprometimento dos licitantes com a proposta apresentada.
+
+DA EXECUÇÃO CONTRATUAL (arts. 6º, XXIII, alínea “e” e 40, §1º, inciso II, da Lei nº 14.133/2021).
+A execução do objeto seguirá a seguinte dinâmica:
+A CONTRATADA deverá estar apta a iniciar os serviços em até 05(cinco) dias após a assinatura do Contrato.
+O prazo de execução do objeto será de:
+
+Todos os prazos serão contados a partir da data de emissão da respectiva Ordem de Serviço
+Local da prestação dos serviços
+Os serviços serão prestados no seguinte endereço Avenida José Joaquim de Souza, s/n, Bairro Laranjeiras, CEP: 46837-320, Nova Redenção -BA.
+Especificação da garantia do serviço (art. 40, §1º, inciso III, da Lei nº 14.133, de 2021)
+O prazo de garantia contratual dos serviços é aquele estabelecido na Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor).
+DAS FONTES DE RECURSOS:
+02.08.02 FUNDO MUNICIPAL DE EDUCAÇÃO
+12.361.004.1002 CONST., AMPL., REFORMA E APAREL. DAS UNIDADES ESCOLARES DE ENS. FUNDAMENTAL
+4.4.9.0.51.00.00.00  Obras e Instalações
+FONTE 1570
+OBRIGAÇÕES DA CONTRATADA
+Constituem obrigações da CONTRATADA, além de outras previstas neste Projeto Básico e na legislação pertinente, as seguintes: 
+Cumprir fielmente o presente Contrato, de modo que no prazo estabelecido, os serviços sejam inteiramente concluídos e acabados;
+Manter durante toda a execução do projeto contratado, todas as condições de habilitação e qualificação exigidas na licitação, em compatibilidade com as obrigações assumidas;
+Realizar as despesas com mão-de-obra, inclusive as decorrentes de obrigações previstas na legislação fiscal, social e trabalhista, apresentand
+=== D03 PAGE 4 ===
+o à CONTRATANTE, quando exigida, cópia dos documentos de quitação;
+Responder por todos os ônus referentes aos serviços ora contratados, desde os salários do pessoal, neles empregados, como também os encargos trabalhistas, previdenciários, fiscais e comerciais, que venham a incidir sobre o presente Contrato; 
+Assumir integral responsabilidade pela cobertura de acidentes de trabalho aos seus empregados e prepostos, e, perdas e danos a terceiros e à CONTRATANTE, porventura resultantes de suas atividades;
+Indicar representante aceito pela CONTRATANTE para representá-la na execução do Contrato;
+Efetuar despesas com os serviços na forma em que estão descritos e especificados no projeto básico.
+Dar integral cumprimento ao que foi acordado por meio de sua Proposta e nos termos do Edital, que passam a integrar este Instrumento, independentemente de transcrição.
+A CONTRATADA deverá fornecer todas as informações de interesse para execução das obras que a CONTRATANTE julgar necessário conhecer ou analisar.
+Submeter-se à FISCALIZAÇÃO, através do setor competente, que acompanhará a entrega do material para verificação da qualidade e origem dos produtos, orientando, fiscalizando e intervindo ao seu exclusivo interesse, com a finalidade de garantir o exato cumprimento das condições pactuadas; 
+Em todas as ocasiões em que for requisitada, a CONTRATADA, através de seu representante, deverá apresentar-se às convocações da CONTRATANTE em seus escritórios ou no local das obras, de modo que nenhuma operação possa ser retardada ou suspensa devido à sua ausência.
+Cabe à CONTRATANTE, no ato da convocação, especificar os assuntos que serão tratados, cabendo à CONTRATADA os ônus ocasionados pelo não-atendimento da convocação.
+A CONTRATANTE terá, a qualquer tempo, livre acesso às obras e os locais onde o trabalho estiver em andamento.
+Procedimentos operacionais referentes às alterações técnicas no projeto e demais assuntos de interesse de ambas as partes deverão ser objeto de acordo entre as partes.
+Comunicar imediatamente e por escrito a Secretaria de Municipal de Educação, Cultura e Esportes, através da Fiscalização, qualquer anormalidade verificada, para que sejam adotadas as providências de regularização necessárias; 
+Cumprir, além dos postulados legais vigentes no âmbito federal, estadual e municipal, as normas da Prefeitura; 
+As penalidades ou multas impostas pelos órgãos competentes pelo descumprimento das disposições legais que regem a execução do objeto do presente Projeto Básico serão de inteira responsabilidade da CONTRATADA, devendo, se for o caso, obter licenças, providenciar pagamento de impostos, taxas e serviços auxiliares; 
+Arcar com todos os ônus de transportes e fretes necessários;
+Demais obrigações e responsabilidades previstas pela Lei Federal Nº 14.133/21 e demais legislações pertinentes.
+A CONTRATADA deverá apresentar sempre que solicitado cópias autenticadas ou originais dos seguintes documentos de comprovação de regularidade no cumprimento de obrigações trabalhistas, em até 15 (quinze) dias corridos contados da solicitação pelo CONTRATANTE:
+OBRIGAÇÕES DA CONTRATANTE
+Para garantir o cumprimento do presente Contrato, a CONTRATANTE se obriga a: 
+Fornecer à CONTRATADA os elementos básicos, especificações e instruções complementares, suficientes e necessários à respectiva execução; 
+Exercer a fiscalização da execução do objeto através da OBRAS, nas formas previstas pela Lei Federal Nº 14.133/21; 
+Fiscalizar a execução dos serviços por um repres
+=== D03 PAGE 5 ===
+entante da CONTRATANTE, determinando o que for necessário para regularizar as faltas ou defeitos observados, submetendo à autoridade competente o que ultrapassar a sua competência, em tempo hábil, para adoção das medidas convenientes. 
+Efetuar o pagamento dos serviços nos prazos estabelecidos, mediante a apresentação dos documentos hábeis para prática de tal ato; 
+Caberá à CONTRATANTE emitir as Ordens de Serviço à CONTRATADA para execução das obras e serviços de engenharia indicados na licitação.
+As Ordens de Serviço serão emitidas com antecedência mínima de 5 (cinco) dias consecutivos da data de início.
+Aceitar, para fins de pagamento, os serviços bem executados e rejeitar os serviços que não estejam de acordo com o projeto, exigindo da CONTRATADA a substituição, reparo ou refazimento daquilo que for rejeitado;
+Conferir e atestar a exatidão das faturas correspondentes às medições de serviços executados, encaminhando-as para pagamento;
+Determinar o afastamento do pessoal da CONTRATADA, mobilizado para a execução dos serviços, em caso de conduta imprópria, a seu exclusivo critério.
+Notificar, formal e tempestivamente, a CONTRATADA sobre irregularidades observadas nos materiais e serviços fornecidos; 
+A CONTRATANTE terá, também, as atribuições de:
+Representar junto à CONTRATADA no trato dos assuntos pertinentes à execução das obras e serviços de engenharia objeto do Contrato;
+Analisar e aprovar a programação de atividades elaborada pela CONTRATADA;
+Dirimir as dúvidas da CONTRATADA que porventura surjam durante a execução dos serviços, com relação a qualquer aspecto ligado ao objeto do Contrato;
+Acompanhar a CONTRATADA na medição dos serviços executados e aceitos, determinando os serviços a serem inseridos nos Boletins de Medição e autorizando a CONTRATADA a apresentar as faturas correspondentes para pagamento;
+DA FISCALIZAÇÃO E DO RECEBIMENTO
+A Secretaria demandante designará a fiscalização, para acompanhamento e recebimento do contrato, conforme a lei 14133/21 e suas alterações.
+Caberá à fiscalização designada tomar todas as providências necessárias ao imediato acionamento do representante da firma CONTRATADA, logo que constatada qualquer irregularidade por parte da mesma, a fim de solucionar os problemas detectados.
+Em hipótese alguma poderá a FISCALIZAÇÃO, ainda que diante de justificativas plausíveis, acordarem com a CONTRATADA a dilatação de prazos previstos na proposta inicialmente apresentada, sem prévia concordância do Ordenador de Despesas, haja vista que tal atitude acarretaria alteração nos termos contratuais pactuados.
+A fiscalização anotará, em registro próprio, todas as ocorrências relacionadas com a execução do contrato, determinando o que for necessário à regularização das faltas ou defeitos observados.
+As decisões e providências que ultrapassarem a competência da fiscalização deverão ser levadas à instância superior, em tempo hábil, para a adoção das medidas convenientes.
+Caberá ainda à FISCALIZAÇÃO:
+Tomar providências para o fiel cumprimento das cláusulas do contrato, obedecendo à legislação sobre a Contratação de Obras e Serviços de Engenharia e outros dispositivos legais específicos; 
+Providenciar o pagamento das Notas Fiscais apresentadas, desde que estejam em conformidade com o Cronograma Físico-financeiro aprovado, e certificado, pela FISCALIZAÇÃO; 
+Colocar à disposição da CONTRATADA, em tempo hábil, as informações necessárias para execução dos serviços, de modo a possibilitar-lhe o cumprimento dos prazos avençados;
+=== D03 PAGE 6 ===
+ 
+Orientar, supervisionar e controlar os trabalhos no sentido de proporcionar a plena adequação do objeto deste termo às suas finalidades; 
+Tomar providências para que os setores envolvidos mantenham o local de execução dos serviços adequado à sua execução; 
+Liberar a garantia, após o recebimento definitivo dos serviços; 
+Verificar, de modo sistemático, o cumprimento das disposições do contrato e das ordens complementares emanadas do CONTRATANTE, informando a esta, em tempo hábil, todas as ocorrências e providências tomadas; 
+Resolver todo e qualquer caso singular, duvidoso ou omisso, não previsto no contrato se, nas suas Especificações de Serviço e em tudo mais que, de qualquer forma, relaciona direta ou indiretamente com o objeto, garantido o contraditório e a ampla defesa; 
+Exigir da CONTRATADA a retirada imediata de qualquer de seus prepostos que embaracem a sua ação fiscalizadora, independentemente de justificativa; 
+Recusar materiais e serviços em desacordo com as especificações contidas no Projeto Básico; 
+Propor as medidas que couberem para a solução dos casos surgidos em decorrência de solução técnica na execução dos serviços; 
+Em caso de dúvida ou omissão fixar, o que julgar indicado, em rigorosa obediência às normas legais vigentes; 
+Definir, juntamente com a OBRAS, todo e qualquer material que gerar dúvida, quando não mencionadas nas presentes especificações ou nos desenhos; 
+ Analisar e dar parecer aprovando ou não o faturamento das medições dos serviços executados para fim de pagamento para a CONTRATADA; 
+Efetuar o registro das ocorrências no Livro Diário de Ocorrências, mantido no local de execução dos serviços pela CONTRATADA. 
+A atuação da fiscalização em nada restringe a responsabilidade única, integral e exclusiva da CONTRATADA, no que concerne aos serviços contratados, à sua execução e as consequências e implicações, próximas ou remotas, perante o Estado ou terceiros, e a ocorrência de eventuais irregularidades na execução dos serviços contratados não implica em corresponsabilidade da CONTRATANTE.
+Após a conclusão do objeto contratual, a CONTRATADA notificará a CONTRATANTE para que esta, no prazo de 05 (cinco) dias úteis o receba provisoriamente, por ato formal de sua autoridade superior. 
+Decorridos 02 (dois) meses do recebimento provisório acima especificado, e não havendo qualquer irregularidade no objeto contratual entregue, a CONTRATANTE, por ato formal de sua autoridade superior, receberá definitivamente o objeto contratado, sem prejuízo das responsabilidades futuras da CONTRATANTE dispostas em lei. 
+Na hipótese do não recebimento, será dado um prazo para que a CONTRATADA, às suas expensas, complemente, ou refaça os serviços rejeitados. Atendidas tais exigências, a CONTRATADA solicitará nova vistoria, que será feita em igual prazo. 
+Aceitos os serviços e cumpridas às demais cláusulas e condições contratuais, será emitido, pela CONTRATANTE, o respectivo “Termo de Entrega e Recebimento dos Serviços”.
+À Fiscalização serão dados 02 (dois) dias úteis a partir do adimplemento do evento contratual pela CONTRATADA, para encaminhar a nota fiscal e sua fatura correspondente ao setor responsável pelo acompanhamento do contrato.
+Para efeito de contagem do prazo estabelecido acima, considerar-se-á como de adimplemento do evento contratual pela CONTRATADA a data de aceitação pela Fiscalização, da nota fiscal e respectiva fatura. 
+Na eventualidade de ocorrer atraso no pagamento da fatura em decorrência do não cumprimento do p
+=== D03 PAGE 7 ===
+razo estipulado no item 13.12 será imputada a Fiscalização a responsabilidade por quaisquer ônus financeiros requeridos pela CONTRATADA em função da demora verificada.
+
+DAS PENALIDADES
+Comete infração administrativa o fornecedor que cometer quaisquer das infrações previstas no art. 155 da Lei nº 14.133/2021, quais sejam:
+dar causa à inexecução parcial do contrato;
+dar causa à inexecução parcial do contrato que cause grave dano à Administração, ao funcionamento dos serviços públicos ou ao interesse coletivo;
+dar causa à inexecução total do contrato;
+deixar de entregar a documentação exigida para o certame;
+não manter a proposta, salvo em decorrência de fato superveniente devidamente justificado;
+não celebrar o contrato ou não entregar a documentação exigida para a contratação, quando convocado dentro do prazo de validade de sua proposta;
+ensejar o retardamento da execução ou da entrega do objeto da licitação sem motivo justificado;
+apresentar declaração ou documentação falsa exigida para o certame ou prestar declaração falsa durante a licitação ou a execução do contrato;
+fraudar a licitação ou praticar ato fraudulento na execução do contrato;
+comportar-se de modo inidôneo ou cometer fraude de qualquer natureza;
+Considera-se comportamento inidôneo, entre outros, a declaração falsa quanto às condições de participação, quanto ao enquadramento como ME/EPP ou o conluio entre os fornecedores, em qualquer momento da licitação, mesmo após o encerramento da fase de lances;
+praticar atos ilícitos com vistas a frustrar os objetivos deste certame;
+praticar ato lesivo previsto no  artigo 5º da Lei nº 12.846/2013.
+O fornecedor que cometer qualquer das infrações discriminadas nos subitens anteriores ficará sujeito, sem prejuízo da responsabilidade civil e criminal, às seguintes sanções:
+Advertência pela falta do subitem 28.1.1 do Edital, quando não se justificar a imposição de penalidade mais grave;
+Multa de 10% (dez por cento) sobre o valor estimado do(s) item(s) prejudicado(s) pela conduta do fornecedor, por qualquer das infrações dos subitens 28.1.1 a 28.1.12 do Edital;
+ Impedimento de licitar e contratar no âmbito da Administração Pública direta e indireta do Município de Nova Redenção - BA que tiver aplicado a sanção, pelo prazo máximo de 3 (três) anos, nos casos dos subitens 28.1.2 a 28.1.4 e subitens 28.1.6 a 11.4.10 do Edital quando não se justificar a imposição de penalidade mais grave; e
+Declaração de inidoneidade para licitar ou contratar, que impedirá o responsável de licitar ou contratar no âmbito da Administração Pública direta e indireta de todos os entes federativos, pelo prazo mínimo de 3 (três) anos e máximo de 6 (seis) anos, nos casos dos subitens 28.1.8 a 28.1.12, bem como nos demais casos que justifiquem a imposição da penalidade mais grave.
+A aplicação das sanções previstas não exclui, em hipótese alguma, a obrigação de reparação integral do dano causado à Contratante, conforme previsto no artigo 156, § 9º da Lei nº 14.133/2021.
+Todas as sanções previstas poderão ser aplicadas cumulativamente com a multa, conforme dispõe o artigo 156, § 7º da Lei nº 14.133/21.
+Se a multa aplicada e as indenizações cabíveis forem superiores ao valor do pagamento eventualmente devido pelo Contratante ao Contratado, além da perda desse valor, a diferença será descontada da garantia prestada ou será cobrada judicialmente, conforme previsto no artigo 156, § 8º da Lei nº 14.133/2021, se for o caso.
+A aplicação das sanções realizar-se-á em processo admin
+=== D03 PAGE 8 ===
+istrativo que assegure o contraditório e a ampla defesa ao Contratado, observando-se o procedimento previsto no caput e parágrafos do artigo 158 da Lei nº 14.133/2021, para as penalidades de impedimento de licitar e contratar e de declaração de inidoneidade para licitar ou contratar.
+Na aplicação das sanções serão considerados:
+a natureza e a gravidade da infração cometida;
+as peculiaridades do caso concreto;
+as circunstâncias agravantes ou atenuantes;
+os danos que dela provierem para o Contratante;
+As sanções de impedimento de licitar e contratar e declaração de inidoneidade para licitar ou contratar são passíveis de reabilitação na forma do artigo 163 da Lei nº 14.133/2021.
+As penalidades acima descritas poderão ser aplicadas sem prejuízo de eventuais implicações penais nos termos do que prevê o capítulo II-B do Título XI do Código Penal
+
+DAS MEDIÇÕES
+A liquidação da despesa referente à primeira medição, somente será procedida mediante a apresentação pela CONTRATADA da seguinte documentação:
+Anotação de Responsabilidade Técnica – ART da execução do contrato perante o CREA-BA;
+Boletim de Medição;
+Relatório fotográfico;
+Placa da Obra instalada no local;
+Diário de Obras;
+Guia de recolhimento do INSS; 
+Guia de recolhimento do FGTS; 
+GFIP (com discriminação dos recolhimentos INSS e FGTS por empregado);
+Comprovante de Inscrição no CNO – Cadastro Nacional de Obras 
+Apólice de Seguro; 
+O valor da contratação resultante deste certame é estimado, não implicando em previsão de crédito em favor da CONTRATADA, que apenas terá direito ao pagamento pelos serviços efetivamente prestados.
+Havendo erro na Nota Fiscal ou circunstâncias que impeçam a liquidação da despesa, àquela será devolvida e o pagamento ficará pendente até que o licitante vencedor providencie as medidas saneadoras. Nesta hipótese, o prazo para pagamento iniciar-se-á após a regularização da situação ou reapresentação do documento fiscal não acarretando qualquer ônus para a Secretaria solicitante e não respondendo a Secretaria de Obras e Serviços Públicos, por quaisquer encargos resultantes de atrasos na liquidação dos pagamentos correspondentes;
+As despesas referentes ao objeto do futuro Certame correrão à conta dos recursos consignados no Orçamento, existentes nas dotações da Secretaria de Obras e Serviços Públicos, na data dos respectivos empenhos.  
+DAS CONDIÇÕES DE PAGAMENTO E REAJUSTAMENTO
+BOLETIM DE MEDIÇÃO
+O pagamento será feito de acordo com os prazos e condições estabelecidos no Contrato que é parte integrante deste projeto Básico, através de crédito bancário, após cada medição realizada, no prazo de até 30 (trinta) dias, contados a partir do atesto do responsável pelo recebimento nos documentos hábeis de cobrança. O pagamento da Nota Fiscal/Fatura fica condicionado ao cumprimento dos critérios de recebimento;
+Para execução do pagamento, o licitante vencedor deverá fazer constar da Nota Fiscal correspondente, emitida, sem rasura, em letra bem legível em nome da CONTRATANTE, com as seguintes informações: o nome e o número do Banco, o nome e número da agência e número de sua conta corrente.
+A Nota Fiscal correspondente deverá ser entregue, diretamente a OBRAS, que somente atestará a execução e liberarão a referida Nota Fiscal para pagamento, quando cumpridas, pelo licitante vencedor, todas as condições pactuadas.
+Apenas os serviços aprovados pela CONTRATANTE poderão ser incluídos na medição. Se a CONTRATANTE recusar algum serviço, a CONTRATADA deverá refazê-lo às suas expensas
+=== D03 PAGE 9 ===
+.
+PADRÃO DO BOLETIM DE MEDIÇÃO
+O Boletim de Medição deverá conter, além das colunas da Planilha de Serviços e Preços, as seguintes colunas extras:
+Quantitativo Acumulado Até a Medição Anterior; 
+Preço Total Acumulado Até a Medição Anterior;
+Saldo Contratual
+Percentual de execução
+O Boletim de Medição deverá conter todos os serviços presentes na Planilha de Serviços e Preços, mesmo aqueles que não tenham quantidade medida no período.
+O Boletim de Medição deverá ser apresentado em formato A4 (210x297mm) e ter, em cada folha:
+Código do contrato;
+Aprovação da CONTRATANTE;
+Número da folha;
+Período de referência da Medição.
+Junto a medição deverá ser entregue o relatório fotográfico, impresso em formato A4, colorido e com no mínimo 20 (vinte) fotos que demonstrem todas as etapas dos serviços realizados.
+Os boletins de medição e os relatórios fotográficos deverão ser apresentados em no mínimo 02 (duas) vias.
+ DO ACRÉSCIMO DE SERVIÇOS EXTRAS E/OU EXCEDENTES 
+Os eventuais serviços extras somente poderão ser executados mediante autorização prévia da CONTRATANTE e mediante a formalização de termo aditivo, devendo sua execução observar os seguintes nortes: 
+Se tiverem sido previstos em tabelas de referência legítimas, devem ser pagos considerando-se o deságio entre o preço global orçado pela CONTRATANTE e o preço global da proposta vencedora, o chamado fator "k";
+A formação do preço dos aditivos contratuais contará com orçamento específico detalhado em planilhas elaboradas pelo órgão ou entidade responsável pela licitação, em que serão explicitados em colunas os acréscimos e supressões de serviços, bem como o quantitativo dos serviços originalmente contratados e os quantitativos resultantes após os acréscimos ou supressões.
+Em relação aos serviços extras não tabelados, a proposta de preços da CONTRATADA deverá observar a mesma taxa de bonificação e de despesas indiretas (BDI) verificada na proposta de preços vencedora da licitação. Apenas quando tais propostas forem aceitas pela CONTRATANTE, os serviços poderão ser realizados. Deverá a CONTRATANTE, ainda, proceder a estudos que demonstrem a compatibilidade dos preços sugeridos com os verificados no mercado. 
+Eventuais serviços excedentes deverão ser pagos de acordo com os preços unitários constantes da proposta vencedora e somente poderão ser realizados após específica e circunstanciada autorização da CONTRATANTE e mediante a formalização de termo aditivo, devendo-se aferir, inclusive, se os acréscimos solicitados pela CONTRATADA redundaram ou não de eventual erro de projeto, de modo a se observarem regras protetivas do erário público. 
+PROCEDIMENTOS DE EXECUÇÃO E SAÚDE E SEGURANÇA NO TRABALHO
+ADMISSÃO DE PESSOAL
+Incumbe a CONTRATADA cumprir e impor a seus empregados a observância das seguintes obrigações:
+Contribuir para que, no local de trabalho e em toda a obra, sejam mantidos respeito, higiene, ordem e segurança;
+Fazer com que seus empregados se apresentem no local de trabalho em trajes adequados e em boas condições de higiene, sendo obrigatório o uso dos equipamentos de proteção individual, específicos para cada tipo de serviço, conforme disposto na CLT;
+Não permitir embriaguez, ingestão de bebidas alcoólicas ou utilização de qualquer substância tóxica no canteiro de obras;
+Proibir o porte de armas brancas ou de fogo;
+Não entrar nas dependências da obra, fora do horário de trabalho, sem a autorização regular;
+A CONTRATANTE poderá exigir a retirada de qualquer membro que esteja em serviço na ob
+=== D03 PAGE 10 ===
+ra, bem como da empreiteira responsável, que sejam considerados inconvenientes.
+UNIFORMES E EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL (EPI’s)
+A CONTRATADA deverá fornecer uniforme completo (calça comprida e camisa) e EPI’s a seus integrantes e cobrar o uso correto dos mesmos durante a execução das atividades.
+SINALIZAÇÃO DAS ÁREAS
+A CONTRATADA utilizará fitas zebradas, cordas, cones e placas de sinalização ou alerta sempre que a atividade o exigir.
+ISOLAMENTO DAS ÁREAS
+É proibido acender fogareiros e estufas, com exceção dos elétricos, ou manter botijões de gás, durante a execução das obras de instalação.
+Em nenhum momento a obra poderá ser utilizada como dormitório para repouso dos funcionários.
+Fica terminantemente proibida a entrada de crianças na obra, inclusive nos escritórios e estacionamentos, mesmo que acompanhada pelos pais.
+ACIDENTES DE TRABALHO
+Todo acidente de trabalho será de exclusiva responsabilidade da CONTRATADA, devendo ser comunicado imediatamente ao CONTRATANTE.
+DA PARTICIPAÇÃO DE CONSÓRCIOS
+É vedada a participação de consórcios, devido a riscos de contratação de empresas sem qualificação para a assunção de encargos além de suas respectivas capacidades técnica, operacional ou econômico-financeira.
+DA HABILITAÇÃO
+Sendo assim, os documentos exigidos serão: 
+
+Habilitação jurídica: 
+a) No caso de empresário individual, inscrição no Registro Público de Empresas Mercantis, a cargo da Junta Comercial da respectiva sede;
+b) No caso de sociedade empresária ou empresa individual de responsabilidade limitada - EIRELI: ato constitutivo, estatuto ou contrato social em vigor, devidamente registrado na Junta Comercial da respectiva sede, acompanhado de documento comprobatório de seus administradores 
+c) Inscrição no Registro Público de Empresas Mercantis onde opera, com averbação no Registro no qual tem sede a matriz, no caso de ser o participante sucursal, filial ou agência;
+d) No caso de sociedade simples: inscrição do ato constitutivo no Registro Civil das Pessoas Jurídicas do local de sua sede, acompanhada de prova da indicação dos seus administradores;
+e) Decreto de autorização, em se tratando de sociedade empresária estrangeira em funcionamento no País;
+f) No caso de exercício de atividade não listadas nos itens acima: ato de registro ou autorização para funcionamento expedido pelo órgão competente, nos termos da legislação pertinente;
+g) No caso de sociedade cooperativa: ata de fundação e estatuto social em vigor, com a ata da assembleia que o aprovou, devidamente arquivado na Junta Comercial ou inscrito no Registro Civil das Pessoas Jurídicas da respectiva sede, bem como o registro de que trata o art. 107 da Lei nº 5.764, de 1971. 
+i) Os documentos deverão estar acompanhados de todas as alterações ou da consolidação respectiva juntamente com a Certidão especifica da Junta Comercial, com emissão não superior a 30 (trinta) dias.
+
+Regularidade fiscal, social e trabalhista:
+a) Prova de inscrição no Cadastro de Pessoas Físicas ou no Cadastro Nacional de Pessoas Jurídicas;
+b) Certidão negativa de débitos relativos aos tributos federais e à dívida ativa da União;
+c) Prova de regularidade com o Fundo de Garantia do Tempo de Serviço (FGTS);
+d) Prova de inexistência de débitos inadimplidos perante a Justiça do Trabalho, mediante a apresentação de certidão negativa ou positiva com efeito de negativa, nos termos do Título VII-A da Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943;
+e) Prova de inscri
+=== D03 PAGE 11 ===
+ção no cadastro de contribuintes municipal ou estadual, relativo ao domicílio ou sede do licitante, pertinente ao seu ramo de atividade e compatível com o objeto contratual; 
+f) Prova de regularidade com a Fazenda Estadual do domicílio ou sede do licitante, relativa à atividade em cujo exercício contrata ou concorre;
+g) Prova de regularidade com a Fazenda Municipal do domicílio ou sede do licitante, relativa à atividade em cujo exercício contrata ou concorre;
+
+Qualificação Econômico-Financeira: 
+a) Certidão negativa de falência expedida pelo distribuidor da sede do licitante com emissão não superior a 30 (trinta) dias.
+b) Balanço patrimonial, demonstração de resultado de exercício e demais demonstrações contábeis dos 2 (dois) últimos exercícios sociais, já exigíveis e apresentados na forma da lei, que comprovem a boa situação financeira da empresa, vedada a sua substituição por balancetes ou balanços provisórios, podendo ser atualizados por índices oficiais quando encerrado há mais de 3 (três) meses da data de apresentação da proposta;
+b.1) No caso de a pessoa jurídica ter sido constituída há menos de 2 (dois) anos, os documentos exigidos acima, limitar-se-á ao último exercício;
+b.2) No caso de empresa constituída no exercício social vigente, admite-se a apresentação de balanço patrimonial e demonstrações contábeis referentes ao período de existência da sociedade;
+b.3) É admissível o balanço intermediário, se decorrer de lei ou contrato/estatuto social;
+c) Comprovação da boa situação financeira da empresa mediante obtenção de índices de Liquidez Geral (LG), Solvência Geral (SG) e Liquidez Corrente (LC), superiores a 1 (um), comprovados mediante a apresentação pelo licitante de balanço patrimonial, demonstração de resultado de exercício e demais demonstrações contábeis dos 2 (dois) últimos exercícios sociais e obtidos pela aplicação das seguintes fórmulas:
+
+c.1) Caso a empresa licitante apresente resultado inferior ou igual a 1 (um) em qualquer dos índices de Liquidez Geral (LG), Solvência Geral (SG) e Liquidez Corrente (LC), será exigido para fins de habilitação capital mínimo até 10% do valor total estimado da contratação.
+c.2) As empresas criadas no exercício financeiro da licitação deverão atender a todas as exigências da habilitação e poderão substituir os demonstrativos contábeis pelo balanço de abertura. (Lei nº 14.133, de 2021, art. 65, §1º);
+c.3) O balanço patrimonial, demonstração de resultado de exercício e demais demonstrações contábeis limitar-se-ão ao último exercício no caso de a pessoa jurídica ter sido constituída há menos de 2 (dois) anos. (Lei nº 14.133, de 2021, art. 69, §6º)
+c.4) O atendimento dos índices econômicos previstos neste item deverá ser atestado mediante declaração assinada por profissional habilitado da área contábil, apresentada pelo fornecedor.
+c.4.1) Os índices estabelecidos atendem ao disposto no art. 69 da Lei n. 14.1333/21 uma vez que permitem a comprovação de uma avaliação mais precisa da situação financeira da empresa de forma objetiva, os mesmos foram estabelecidos observando percentuais usualmente adotados no mercado para a avaliação da situação financeira das empresas e não frustram ou restringem o caráter competitivo do certame, pois foram estabelecidos em patamares mínimos aceitáveis, com intuito de garantir a continuidade da execução dos serviços, objeto desta licitação.
+d) Garantia da Proposta
+Considerando o vulto da contratação, estimada em R$ 11.726.843,61, a relevância social do empre
+=== D03 PAGE 12 ===
+endimento e os riscos associados à eventual desistência de licitantes após a fase competitiva, será exigida garantia da proposta, nos termos do art. 58 da Lei Federal nº 14.133/2021.
+A garantia deverá corresponder a até 1% (um por cento) do valor estimado da contratação e poderá ser prestada nas modalidades previstas no art. 96, §1º, da Lei Federal nº 14.133/2021.
+A exigência visa assegurar a seriedade das propostas apresentadas, reduzir riscos de abandono do certame, evitar comportamentos especulativos e conferir maior segurança jurídica e administrativa à contratação, especialmente diante da relevância estratégica da obra para expansão da rede municipal de ensino e da utilização de recursos oriundos de convênio estadual
+
+Qualificação Técnica:
+
+Considerando a natureza, o porte e a complexidade da obra, bem como a necessidade de execução de sistemas estruturais, de cobertura, vedação e acabamentos de uso intenso em ambiente escolar, o edital deverá exigir comprovação de capacidade técnico-profissional e técnico-operacional compatível com as parcelas de maior relevância técnica e/ou valor significativo do objeto, nos termos do art. 67 da Lei Federal nº 14.133/2021.
+Para fins de habilitação técnica, deverão ser exigidos atestados de capacidade técnico-operacional, em nome da licitante, e atestados de capacidade técnico-profissional, em nome do(s) profissional(is) responsável(is) técnico(s) indicado(s), acompanhados dos respectivos registros, Certidões de Acervo Técnico - CAT, Anotações de Responsabilidade Técnica - ART ou documentos equivalentes, quando aplicável, que comprovem execução prévia de serviços similares aos itens abaixo, observados os quantitativos mínimos indicados.
+As parcelas foram definidas a partir da análise da planilha orçamentária e de sua relevância para a estabilidade, durabilidade, funcionalidade, segurança e desempenho da edificação escolar. A exigência deverá ser reproduzida no edital de licitação, vedadas limitações indevidas quanto a local, época ou quantidade superior ao necessário para comprovação da aptidão técnica.
+Observação: os quantitativos mínimos acima correspondem aos parâmetros indicados para exigência no edital, devendo a redação final da habilitação técnica manter coerência com a planilha orçamentária, com o projeto básico, com a matriz de riscos e com a minuta contratual.
+DIÁRIO DE OBRAS
+Diário de Obras é o livro, fornecido pela CONTRATADA, que deve ser mantido, permanentemente, em seu escritório de campo e onde serão anotadas:
+As informações do andamento das obras e serviços;
+As ordens, observações e informações da CONTRATANTE; e
+Observações e comunicações da CONTRATADA.
+As folhas do Diário serão numeradas seguidamente e deverão conter os nomes da CONTRATADA e da CONTRATANTE, o número do Contrato, o número do Diário e a data das anotações, e deverão ser rubricadas pela CONTRATADA e pela CONTRATANTE.
+O Diário de Obras terá suas folhas em 3 (três) vias. As 2 (duas) primeiras vias serão picotadas para serem facilmente removidas, ficando a 1ª via em poder da CONTRATADA, a 2ª via com a CONTRATANTE. A 3ª via, que não será picotada, permanecerá no Diário. Serão empregadas folhas de papel-carbono, fornecidas pela CONTRATADA, para preenchimento das 2ª e 3ª vias das folhas.
+A substituição do Diário totalmente preenchido deve ser rotineira, procedida pela CONTRATADA, às suas expensas e sob sua responsabilidade, cabendo à mesma sua guarda e conservação até sua entrega à CONTRATANTE.
+
+8. CONCLUSÃO
+A construçã
+=== D03 PAGE 13 ===
+o da Escola de Tempo Integral 13 salas, padrão FNDE, representa investimento público de caráter estruturante para o Município de Nova Redenção, com potencial de ampliar a oferta de educação em tempo integral, qualificar o ambiente escolar, fortalecer a aprendizagem e oferecer à comunidade equipamento público moderno, acessível e compatível com as necessidades educacionais atuais.
+O presente Projeto Básico, juntamente com seus anexos, planilhas, cronogramas, memoriais, projetos complementares, estudo técnico preliminar e mapa de riscos, deverá orientar a fase preparatória da licitação, a seleção da proposta mais vantajosa e a execução contratual com segurança técnica, transparência, economicidade e observância ao interesse público.
+
+9. ANEXOS
+Memorial Descritivo
+Localização
+Implantação
+Planilha Orçamentária
+Cronograma físico financeiro
+Composições de custo unitário
+BDI
+Curva ABC
+Projetos técnicos em arquivo .RAR
+
+Nova Redenção - BA, 22 de maio de 2026
+
+Victor Chaves Santana
+Engenheiro Civil
+REA nº 0514846844
+
+Aprovado em _____________.
+
+Arnold Pires dos Santos
+Secretário Municipal Infraestrutura e Serviços Urbanos
+
+ITEM | Objeto | Prazo Execução
+1 | Contratação de empresa para construção de uma Escola de Tempo Integral 13 Salas, padrão FNDE, no Município de Nova Redenção – Bahia |         24 ( vinte e quatro ) meses
+ITEM | DOCUMENTO
+1 | Cópias do livro de registro; 
+2 | Cópias das carteiras de trabalho; 
+3 | Certidão ou recibo do Cadastro Geral de Empregados e Desempregados – CAGED; 
+4 | Comprovação do depósito bancário dos salários e folha de pagamento ou contracheques com devida comprovação de recebimento pelos empregados; 
+5 | Guia de recolhimento do INSS; 
+6 | Guia de recolhimento do FGTS; 
+7 | GFIP (com discriminação dos recolhimentos INSS e FGTS por empregado); 
+LG = | Ativo Circulante + Realizável a Longo Prazo
+LG = | Passivo Circulante + Passivo Não Circulante
+SG = | Ativo Total
+SG = | Passivo Circulante + Passivo Não Circulante
+LC = | Ativo Circulante
+LC = | Passivo Circulante
+ITEM /
+ CÓDIGO | BANCO | DESCRIÇÃO DA PARCELA | UNID. | QTD. DA
+ PLANILHA | QTD. MÍNIMA
+ A EXIGIR
+4.11.1
+104314 | SINAPI | Trama de aço composta por terças para telhados de até 2 águas para telha ondulada de fibrocimento, metálica, plástica ou termoacústica, incluso transporte vertical (em kg), exclusive pintura. AF_10/2025_PS
+Justificativa: Item com valor superior a 4% do valor total do objeto | kg | 78.851,30 | 39.425,65
+7.1.1
+ITAN08 | Próprio | Telha metálica termoacústica trapezoidal com preenchimento em PIR 30 mm, 0,5 x 0,43 mm
+Justificativa: Relevância técnica | m² | 2.471,29 | 1.235,645
+10.1.2
+104162 | SINAPI | Piso em granilite, marmorite ou granitina em ambientes internos, com espessura de 8 mm, incluso mistura em betoneira, colocação das juntas, aplicação do piso, 4 polimentos com politriz, estucamento, selador e cera. AF_06/2022
+Justificativa: Relevância técnica | m² | 2.740,76 | 1.370,38
+5.2.1
+103324 | SINAPI | Alvenaria de vedação de blocos cerâmicos furados na vertical de 14x19x39 cm (espessura 14 cm) e argamassa de assentamento com preparo em betoneira. AF_12/2021
+Justificativa: Relevância técnica | m² | 2.336,19 | 1.168,095
+4.4.10
+103683 | SINAPI | Concretagem de vigas e lajes, FCK=25 MPa, para qualquer tipo de laje com baldes em edificação de multipavimentos até 04 andares - lançamento, adensamento e acabamento. AF_02/2022
+Justificativa: Relevância técnica | m³ | 141,50 | 70,75

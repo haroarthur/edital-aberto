@@ -1,0 +1,995 @@
+=== D03 PAGE 1 ===
+ams
+bc
+
+Er
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 1 de 20
+
+PROCESSO: 249/2026
+OBJETO: Contratação de empresa especializada visando fazer o Levantamento Hidrográfico
+no Rio Sergipe é BATIMETRIA.
+
+TERMO DE REFERÊNCIA
+
+1. DO OBJETO
+
+1.1. Contratação de empresa especializada para a execução de levantamento hidrográfico
+(batimetria) no Rio Sergipe, compreendendo o trecho situado entre a isóbata de 05 (cinco)
+metros na barra até 24 (vinte e quatro) quilômetros rio acima, conforme especificações
+detalhadas neste Termo de Referência.
+
+1.2. A contratação é caracterizada como serviço técnico especializado, fundamentada na Lei nº
+14.133/2021 e no Decreto Estadual nº 342/2023, dada a complexidade técnica e a necessidade
+de profissionais com habilitação específica junto à Marinha do Brasil e conselhos de classe.
+
+1.3. O detalhamento do item objeto desta contratação segue na tabela abaixo:
+
+Descrição/Especificação Técnica Quantidade
+
+01 Execução de levantamento hidrográfico Serviço 01
+monofeixe no Rio Sergipe (Barra até km 24),
+
+incluindo mobilização, coleta de dados,
+
+processamento, marégrafo e emissão de
+
+plantas/relatórios com ART.
+
+2.0 DA VIGÊNCIA E VALOR ESTIMADO DA CONTRATAÇÃO
+
+2.1. O prazo total de execução do objeto será de 65 (sessenta e cinco) dias corridos,
+contados a partir da assinatura do contrato ou da emissão da Ordem de Serviço (OS),
+conforme cronograma previsto nos modelos de execução do objeto e de execução do contrato,
+assim como, os critérios de medição e de pagamento abaixo explicitados.
+
+2.2. A natureza do serviço não é de caráter continuado, exaurindo-se com a entrega e aceite
+definitivo de todos os produtos previstos.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 2 ===
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 2 de 20
+
+2.3. A vigência contratual poderá ser estendida em caso de atrasos motivados por condições
+climáticas adversas (força maior), desde que devidamente comprovados e aprovados pela
+fiscalização.
+
+2.4. O valor estimado para a presente contratação é de R$ 560.666,67 (quinhentos e
+sessenta mil, seiscentos e sessenta e seis reais e sessenta e sete centavos), obtido por meio
+de Pesquisa de Preços e Mapa Comparativo, conforme documentação constante nos autos do
+processo administrativo.
+
+2.4.1. O valor acima servirá como preço máximo aceitável para efeitos de julgamento das
+propostas, nos termos do Art. 23, 81º, da Lei nº 14.133/2021.
+
+3.0 FUNDAMENTAÇÃO E DESCRIÇÃO DA NECESSIDADE DA CONTRATAÇÃO
+3.1. Descrição da Necessidade
+
+A presente contratação visa atender à necessidade premente de atualização cartográfica
+e batimétrica do leito do Rio Sergipe. A ausência de dados recentes compromete a segurança
+da navegação e o planejamento de intervenções estruturais na região.
+
+3.2. Problema a ser Solucionado
+
+Identificou-se um processo acelerado de assoreamento em pontos críticos do canal de
+navegação, o que tem gerado riscos de encalhe para embarcações de médio porte e dificultado
+o acesso ao porto e terminais pesqueiros. Os dados atuais estão defasados, impossibilitando
+cálculos precisos de volume para futuras dragagens.
+
+3.3. Demanda Primária
+
+A demanda origina-se da necessidade de garantir a trafegabilidade segura no Rio
+Sergipe, servindo como subsídio técnico para a Secretaria de Estado do Desenvolvimento
+Econômico e da Ciência e Tecnologia (SEDETEC), para os demais órgãos, especialmente aos
+ambientais, assim como, para a Autoridade Marítima (Diretoria de Hidrografia e Navegação —
+DHN)
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 3 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 3 de 20
+
+3.4. Análise da Demanda e Riscos
+
+A análise técnica aponta que a não realização do levantamento resultará na interrupção
+de rotas comerciais e turísticas. Os riscos incluem danos ambientais por acidentes de
+navegação e prejuízos econômicos diretos ao Estado devido à ineficiência logística do canal.
+
+3.5. Benefícios Mínimos Esperados
+
+e Garantia da segurança da navegação conforme normas da Autoridade Marítima;
+e Disponibilização de base de dados precisa para projetos de engenharia e dragagem;
+e Otimização dos recursos públicos através de intervenções baseadas em dados reais;
+
+e Atualização da batimetria oficial do trecho entre a barra e o km 24.
+
+4.0 DESCRIÇÃO DA SOLUÇÃO COMO UM TODO
+
+4.1. A solução requerida consiste na contratação de empresa especializada em levantamento
+hidrográfico/batimétrico para a execução de serviços no Rio Sergipe, no trecho compreendido
+entre a isóbata de 05 (cinco) metros, na região da barra, e até 24 km (vinte e quatro
+quilômetros) rio acima, conforme limites técnicos e coordenadas constantes na documentação
+oficial.
+
+4.2. O levantamento deverá ser executado por meio de seções transversais paralelas e/ou
+perpendiculares ao canal, com linhas adicionais diagonais ou ortogonais de controle, quando
+necessário para garantir a integridade, a consistência e a confiabilidade dos dados obtidos.
+
+4.3. A aquisição de dados deverá ser realizada com ecobatímetro monofeixe de registro
+contínuo, nas frequências de 200/210 kHz, admitida a utilização de dupla frequência quando a
+carga de sedimentos assim justificar, com precisão inferior a 10 cm.
+
+4.4. Deverá ser utilizado posicionamento por DGPS, com precisão submétrica, adotando-se o
+sistema de referência WGS-84 e projeção UTM/Mercator, conforme aplicável.
+
+4.5. As correções batimétricas deverão ser realizadas com base em marégrafo instalado no
+trecho de interesse, com nível de redução pertinente e compatível com as condições locais.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 4 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 4 de 20
+
+4.6. Deverão ser utilizadas embarcações compatíveis com o trecho abrigado do rio e, quando
+necessário, embarcação mais robusta para a área exposta da barra.
+
+4.7. Os produtos finais deverão incluir arquivos brutos e processados, nuvem de pontos nos
+formatos x, y, z, plantas ou cartas batimétricas georreferenciadas e relatório técnico detalhado,
+todos acompanhados da respectiva Anotação de Responsabilidade Técnica — ART.
+
+4.8. Os produtos cartográficos resultantes deverão observar escala compatível com a extensão
+do trecho, a precisão dos dados e a finalidade do levantamento, adotando-se,
+preferencialmente, escala de 1:2.000 para o trecho principal e de 1:1.000 nas áreas críticas,
+tais como a barra, zonas de assoreamento e setores de maior complexidade geomorfológica,
+admitindo-se escalas complementares quando tecnicamente justificadas.
+
+4.9. Para fins de dimensionamento técnico do levantamento, adota-se, como premissa
+operacional, o espaçamento de 50 (cinquenta) metros entre as linhas de sondagem,
+considerando a extensão aproximada do canal de 24 (vinte e quatro) quilômetros e o
+comprimento máximo estimado de 01 (um) quilômetro para as linhas transversais, podendo tais
+parâmetros ser ajustados no planejamento executivo da contratada, desde que preservadas a
+qualidade, a cobertura e a consistência dos dados obtidos.
+
+4.10. Para fins de estimativa do prazo de execução, consideram-se como premissas
+operacionais a velocidade aproximada da embarcação de 04 (quatro) nós, a jornada diária de
+até 10 (dez) horas e o prazo de até 10 (dez) dias para mobilização e instalação dos
+marégrafos, parâmetros que poderão ser compatibilzados pela contratada em seu
+planejamento executivo, desde que mantidos a qualidade técnica do levantamento e o prazo
+global previsto.
+
+4.11. Como Produtos Finais (Entregáveis) deverão ser entregues:
+
+e Relatório Técnico contendo metodologia, calibração (Patch Test/Bar Check) e análise de
+incertezas;
+
+e Arquivos brutos e processados em formato digital;
+e Nuvem de pontos em formato XYZ;
+
+e Plantas batimétricas nas escalas 1:2.000 (geral) e 1:1.000 (trechos críticos); e,
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 5 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 5 de 20
+
+e Anotação de Responsabilidade Técnica (ART) ou Registro de Responsabilidade Técnica
+(RRT).
+
+5.0 REQUISITOS DA CONTRATAÇÃO
+
+5.1. Da Subcontratação
+
+E expressamente vedada a subcontratação, total ou parcial, do núcleo técnico da
+execução, compreendendo as seguintes atividades:
+
+e Planejamento executivo do levantamento;
+
+e Operação técnica especializada dos equipamentos hidrográficos;
+e Aquisição e coleta de dados batimétricos;
+
+e Processamento, tratamento e validação dos dados;
+
+e Elaboração dos produtos finais (plantas, cartas e relatórios); e,
+
+e Emissão da responsabilidade técnica (ART/RRT).
+
+Tal vedação visa garantir a integridade, a consistência e a qualidade dos dados
+hidrográficos, bem como a responsabilidade técnica integral pela execução.
+
+Admite-se, sem caracterização de subcontratação do objeto, a contratação,
+locação ou disponibilização de meios acessórios, instrumentais ou logísticos
+necessários à execução dos serviços, tais como transporte, passagens, hospedagem,
+alimentação, combustível, veículo de apoio e embarcação, desde que tais recursos não
+impliquem transferência da execução técnica do objeto a terceiros, permanecendo a
+contratada como única responsável pela coordenação, supervisão, execução especializada,
+qualidade dos produtos e responsabilidade técnica do serviço.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 6 ===
+aa,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 6 de 20
+
+5.2. Requisitos Técnicos Mínimos (Contratada)
+
+Para garantir a qualidade, a precisão dos dados e a segurança operacional do
+levantamento hidrográfico, a empresa licitante deverá comprovar:
+
+5.2.1. Capacidade Técnico-Operacional
+
+A contratada deverá comprovar capacidade técnico-operacional para execução do
+objeto, por meio de atestado(s) de capacidade técnica emitido(s) por pessoa jurídica de direito
+público ou privado, compatível(is) em nível proporcional com o prazo, o porte e a complexidade
+do serviço a ser contratado, vedadas exigências genéricas de tempo mínimo de mercado
+dissociadas da efetiva comprovação de experiência em serviços similares. E ainda:
+
+e comprovação de aptidão para execução de serviços de batimetria em
+ambiente estuarino/marinho;
+
+e Registro ativo no Conselho Regional de Engenharia e Agronomia (CREA)
+ou Conselho de Arquitetura e Urbanismo (CAU);
+
+5.2.2. Infraestrutura e Equipamentos Essenciais
+
+Comprovação de disponibilidade (própria ou por locação) dos seguintes equipamentos
+críticos:
+
+e ecobatímetro monofeixe de registro contínuo, com frequência de 200/210 kHz e precisão
+inferior a 10 cm;
+
+e equipamento DGPS com precisão submétrica;
+
+e computadores e softwares para processamento, tratamento e validação dos dados
+batimétricos;
+
+e marégrafo(s) para correção batimétrica.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 7 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 7 de 20
+
+Os certificados de calibração dos equipamentos deverão ter validade inferior a 12 (doze)
+meses, ou conforme dispuser a regulamentação específica de cada equipamento.
+
+5.2.3. Capacidade Operacional e Logística
+
+A contratada deverá demonstrar capacidade operacional e logística para mobilizar
+equipe, equipamentos e meios de apoio necessários à execução do levantamento no trecho de
+24 quilômetros do rio Sergipe, incluindo a disponibilização de embarcação compatível com
+trecho abrigado e, quando necessário, embarcação mais robusta para a área exposta da barra.
+
+5.2.4. Exigências Técnico-profissionais da Equipe
+
+5.2.4.1 Responsável Técnico (RT)
+
+e A contratada deverá indicar responsável técnico com registro no conselho
+profissional competente e atribuição legal compatível com o objeto, devidamente
+habilitado para responder pela execução do levantamento hidrográfico/batimétrico
+e pelos produtos técnicos dele decorrentes.
+
+e A qualificação técnico-profissional deverá ser comprovada por meio da
+documentação de habilitação pertinente e de experiência prévia em serviços
+similares, em nível proporcional à complexidade da contratação, admitindo-se,
+quando cabível, a apresentação de ART (Anotação de Responsabilidade Técnica),
+CAT (Certidão de Acervo Técnico), acervo técnico ou atestado compatível com o
+objeto.
+
+e O responsável técnico deverá responder pela supervisão, coordenação e
+validação técnica das atividades centrais do levantamento.
+
+5.2.4.2. Equipe Mínima Obrigatória
+
+A contratada deverá dispor de equipe mínima compatível com o porte do
+serviço, compreendendo, no mínimo:
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 8 ===
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 8 de 20
+
+e profissional(is) capacitado(s) para operação dos equipamentos de aquisição de
+dados (ecobatímetro e DGPS);
+
+e profissional(is) capacitado(s) para processamento, tratamento e validação dos
+dados batimétricos;
+
+e profissional(is) de apoio para logística de campo e operação da embarcação.
+
+5.3. Exigências Técnicas Relativas ao Produto Final
+5.3.1. Produtos Obrigatórios
+Ao final da execução, a contratada deverá entregar os seguintes produtos:
+
+a) Relatório Técnico Final: documento assinado por responsável técnico
+habilitado, contendo descrição detalhada da metodologia empregada, equipamentos
+utilizados, calibrações realizadas (Patch Test/Bar Check), registros de maré,
+processamento executado, análise de incertezas e precisão dos dados, e resultados
+obtidos.
+
+b) Arquivos Brutos de Aquisição: arquivos digitais conforme gerados pelos
+equipamentos de sondagem, em seu formato original, sem qualquer tratamento ou
+processamento.
+
+c) Arquivos Processados: arquivos digitais com correções batimétricas
+aplicadas e validadas, incluindo redução de maré, filtragem de ruídos e tratamento dos
+dados.
+
+d) Nuvem de Pontos em Formato XYZ: arquivo georreferenciado de nuvem de
+pontos, em formato XYZ, referenciado ao datum WGS-84 (ou SIRGAS 2000) e projeção
+UTM/Mercator.
+
+e) Plantas ou Cartas  Batimétricas  Georreferenciadas: cartas
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 9 ===
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 9 de 20
+
+georreferenciadas em formato compatível com softwares de SIG (DWG/DXF ou
+equivalente), apresentando isóbatas e pontos cotados, nas seguintes escalas mínimas:
+
+e 1:2.000 — para o trecho geral (principal);
+
+e 1:1.000 — para trechos críticos (barra, zonas de assoreamento e setores
+de maior complexidade geomorfológica).
+
+f) Anotação de Responsabilidade Técnica (ART) ou Registro de
+Responsabilidade Técnica (RRT) ART ou RRT devidamente quitada, abrangendo a
+totalidade dos serviços executados, emitida pelo responsável técnico da contratada.
+
+5.3.2. Padrões de Qualidade
+
+Os produtos deverão observar os padrões da Diretoria de Hidrografia e Navegação
+(NORMAM-25) e da Organização Hidrográfica Internacional (S-44/1HO0), quanto a:
+
+Precisão do posicionamento (DGPS com precisão submétrica);
+
+e Precisão das leituras de profundidade (erro vertical inferior a 10 em);
+
+e Consistência dos dados processados (ruído < 5%);
+
+e Cobertura do levantamento (falhas < 5% da área);
+
+e Georreferenciamento adequado;
+
+e Apresentação gráfica e documentação técnica.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 10 ===
+ams
+bc
+
+Er
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 10 de 20
+
+5.4. Requisitos Administrativos e de sustentabilidade
+
+A empresa deverá apresentar regularidade fiscal, trabalhista e jurídica plena, conforme
+exigido na Lei nº 14.133/2021.
+
+A contratada deverá adotar medidas para mitigação de impactos ambientais durante a
+operação das embarcações, incluindo o descarte adequado de resíduos e manutenção
+preventiva para evitar vazamentos de hidrocarbonetos.
+
+Da Garantia Contratual
+
+Não será exigida garantia contratual para a presente contratação, nos termos da
+fundamentação constante do Estudo Técnico Preliminar — ETP, amparada no Art. 96, caput, da
+Lei nº 14.133/2021.
+
+A ausência de garantia não desobriga a contratada do integral cumprimento das
+obrigações contratuais, respondendo esta pela qualidade, precisão e conformidade dos
+produtos entregues, nos termos da legislação aplicável e das cláusulas contratuais.
+
+A fiscalização realizará verificação técnica rigorosa de todos os produtos (arquivos
+brutos e processados, nuvem de pontos XYZ, plantas batimétricas, relatório técnico e
+ART/RRT) antes da emissão do aceite definitivo e autorização de pagamento, mitigando os
+riscos inerentes à inexigência de garantia.
+
+6.0 MODELO DE EXECUÇÃO DO OBJETO
+
+6.1. O serviço será executado no Rio Sergipe, iniciando-se na isóbata de 5m na barra até o km
+24 (coordenadas de referência: 709736.95 / 8806870.39).
+
+6.2. Cronograma Detalhado de Execução:
+
+Etapa Atividade Prazo (Dias)
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 11 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 11 de 20
+
+01 Mobilização, instalação de marégrafo e calibração de 10 dias
+sistemas.
+
+02 Execução da coleta de dados em campo (Sondagem). 25 dias
+
+03 Processamento de dados, redução de maré e 20 dias
+
+elaboração de plantas.
+
+04 Entrega do relatório final, produtos e desmobilização. 10 dias
+
+Total Acumulado 65 dias
+
+6.3. A contratada deverá fornecer todos os materiais, softwares, combustíveis e logística
+necessários para a execução integral do objeto, sem custos adicionais à Administração.
+
+6.4. A contratação, locação ou disponibilização de meios acessórios, instrumentais ou logísticos
+necessários à execução dos serviços, tais como: transporte, passagens, hospedagem,
+alimentação, combustível, veículo de apoio e embarcação etc, e, desde que sejam
+devidamente realizadas por meios regulares e conforme normas vigentes, e ainda, que não
+impliquem transferência da execução técnica a terceiros, permanecerá sob responsabilidade
+exclusiva, que será a única responsável pela coordenação, supervisão, execução
+especializada, qualidade dos produtos e responsabilidade técnica do serviço.
+
+7.0 MODELO DE GESTÃO DO CONTRATO
+
+7.1. O contrato será executado conforme a Lei nº 14.133/2021, admitindo-se comunicações oficiais via
+mensagem eletrônica. Eventuais ordens de paralisação ou suspensão ensejarão a prorrogação
+automática do cronograma por simples apostilamento.
+
+7.2. A execução será monitorada por um Fiscal e Gestor a ser designado pelo Secretário de
+Estado da SEDETEC. Estes terão poderes para interromper os serviços caso identifiquem
+desconformidade com as normas técnicas, com as seguintes atribuições:
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 12 ===
+ara,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 12 de 20
+
+e Fiscal do Contrato: monitorar o cumprimento de prazos e a conformidade
+técnica dos relatórios; registrar ocorrências no histórico de gerenciamento;
+notificar irregularidades e verificar a manutenção das condições de habilitação e
+garantias.
+
+e Gestor do Contrato: coordenar a fiscalização; sanear questões que extrapolem
+a competência do fiscal; emitir a avaliação de desempenho da contratada e
+formalizar processos de responsabilização administrativa perante a comissão do
+Art. 221 do Decreto Estadual nº 342/2023.
+
+7.3. Rito de Recebimento:
+
+e Recebimento Provisório: pelo Fiscal, em até 05 (cinco) dias úteis da entrega do
+relatório, para conferência de integridade e escopo básico.
+
+e Recebimento Definitivo: pelo Gestor, em até 10 (dez) dias úteis após o
+provisório, mediante nota técnica de aprovação de qualidade e aderência total ao
+Termo de Referência.
+
+7.2. A contratada deverá indicar um Preposto em até 05 (cinco) dias após a assinatura do
+contrato, com autonomia para tomar decisões e responder formalmente às notificações da
+fiscalização.
+
+7.3. Todas as ocorrências relevantes serão registradas no histórico de gerenciamento do
+contrato, servindo de base para avaliações de desempenho e aplicação de sanções, se
+necessário.
+
+8.0 CRITÉRIOS DE MEDIÇÃO E DE PAGAMENTO
+
+8.1. O PAGAMENTO será realizado em PARCELA ÚNICA, condicionado à entrega final
+integral do objeto e ao ateste do fiscal do contrato do pleno atendimento do item “5.3”
+(Exigências Técnicas Relativas ao Produto Final), aos critérios de aceitação e às demais
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 13 ===
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 13 de 20
+
+condições aqui estabelecidas assim como no contrato.
+
+8.2. A medição do resultado contratual será aferida pela conformidade técnica do produto final,
+considerada a entrega dos arquivos brutos e processados, nuvem de pontos, plantas ou cartas
+batimétricas georreferenciadas, relatório técnico e ART, sem prejuízo da validação pela
+fiscalização quanto à integridade, consistência e aderência aos requisitos previstos. (vide item
+atendimento do item “5.3” deste Termo de Referência)
+
+8.3. O pagamento será dimensionado pela qualidade e completude do item “5.3” (Exigências
+Técnicas Relativas ao Produto Final), sendo admitida a retenção ou glosa proporcional em
+caso de:
+
+a) Não entrega dos resultados pactuados;
+
+b) Execução com qualidade inferior aos padrões técnicos exigidos;
+
+8.4. O fluxo de recebimento observará os prazos e competências definidos no Modelo de
+Gestão (Tópico 7.0), conforme o Art. 138, |, do Decreto Estadual nº 342/2028.
+
+8.4.1. A fiscalização não atestará a medição enquanto restarem pendências técnicas ou
+inconsistências nas disposições contidas no item “5.3” (Exigências Técnicas Relativas ao
+
+Produto Final).
+
+8.4.2. O pagamento será efetuado em até 30 (trinta) dias após a liquidação da despesa,
+mediante Nota Fiscal devidamente atestada pelo Fiscal e Gestor.
+
+8.4.2. O recebimento definitivo não exclui a responsabilidade civil da contratada pela solidez do
+serviço e pela segurança das premissas técnicas adotadas.
+
+8.4.3. Eventuais atrasos imputáveis à Administração ensejarão atualização monetária pelo
+IPCA, nos termos da legislação vigente.
+
+9.0. FORMA E CRITÉRIOS DE SELEÇÃO DO FORNECEDOR
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 14 ===
+ara,
+
+E
+
+Gqncg
+SERGIPE
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 14 de 20
+
+9.1. A seleção do fornecedor para o presente objeto dar-se-á mediante CONCORRÊNCIA
+ELETRÔNICA, modalidade licitatória prevista no Art. 6º, inciso XLI, da Lei nº 14.133/2021,
+adotando-se o critério de julgamento por TÉCNICA E PREÇO, nos termos do art. 6º, inciso XLI
+c/c Art. 36, 82º, ambos da Lei nº 14.133/2021 e do Decreto Estadual nº 342/2023.
+
+9.2. A opção pela Concorrência Eletrônica com critério Técnica e Preço justifica-se pela
+natureza de serviço técnico especializado do objeto, conforme classificação detalhada no
+Estudo Técnico Preliminar — ETP, em que a qualidade técnica da execução influencia
+decisivamente o resultado final, sem prejuízo da necessária observância à economicidade e da
+ampla competitividade proporcionada pelo meio eletrônico.
+
+9.3. A ponderação adotada será de 70% (setenta por cento) para a Nota Técnica e 30% (trinta
+por cento) para a Nota de Preço, conforme matriz de julgamento abaixo detalhada:
+
+1) Da Matriz de Julgamento da Proposta Técnica e de Preço
+a) Critérios técnicos
+
+a.1) Experiência da licitante na execução de serviços similares — até 35
+pontos
+
+lrá avaliada a experiência comprovada por atestados de capacidade
+técnica compatíveis com o objeto, observando-se a aderência material, a
+complexidade e a similaridade dos serviços executados.
+
+a.1.1) Critério de apuração:
+e 01 atestado compatível: 05 pontos
+
+e 02 atestados compatíveis: 20 pontos
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 15 ===
+aa,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 15 de 20
+
+e 03 ou mais atestados compatíveis: 35 pontos
+
+a.1.2) Forma de comprovação:
+e atestados emitidos por pessoa jurídica de direito público ou privado;
+e serviços similares ao objeto;
+
+e identificação clara do objeto, período de execução e desempenho
+satisfatório.
+
+a.2) Qualificação e experiência da equipe técnica — até 25 pontos
+
+Será avaliada a qualificação dos profissionais diretamente vinculados à
+execução do objeto, em especial o responsável técnico e os profissionais-chave.
+
+a.2.1) Critério de apuração:
+
+e responsável técnico com registro profissional e experiência comprovada
+em batimetria/hidrografia: até 10 pontos;
+
+e equipe técnica com experiência comprovada em operação de campo,
+aquisição e processamento de dados: até 15 pontos.
+
+a.2.2) Forma de comprovação:
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 16 ===
+aa,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 16 de 20
+e currículo técnico;
+e ART, CAT, acervo técnico ou documento equivalente;
+
+e vínculo formal com a licitante ou declaração de disponibilidade;
+
+* comprovação de atuação anterior em serviços compatíveis.
+
+a.3) Metodologia de execução — até 25 pontos
+
+Será avaliada a consistência da proposta metodológica apresentada para
+execução do levantamento, processamento e entrega dos produtos.
+
+a.3.1) Critério de apuração:
+e planejamento de campo compatível com o objeto: até 05 pontos;
+e metodologia de aquisição de dados adequada e detalhada: até 10 pontos;
+
+e metodologia de processamento, validação e entrega dos produtos: até 10
+pontos.
+
+a.3.2) Forma de comprovação:
+
+e plano de trabalho ou memorial metodológico;
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 17 ===
+aa,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 17 de 20
+e descrição das etapas de execução;
+
+e indicação dos procedimentos de controle de qualidade;
+
+e demonstração de aderência às exigências do ETP e do TR.
+
+a.4) Infraestrutura e equipamentos disponibilizados — até 15 pontos
+Será avaliada a disponibilidade, própria ou locada, dos equipamentos e
+meios operacionais necessários à execução do objeto.
+
+a.4.1) Critério de apuração:
+
+e ecobatímetro e DGPS compatíveis com as exigências técnicas: até 10 pontos;
+e marégrafo, softwares e demais meios de apoio operacional: até 05 pontos.
+
+a.4.2) Forma de comprovação:
+
+declaração de disponibilidade;
+
+nota fiscal, contrato de locação, termo de cessão ou documento equivalente;
+
+especificação técnica dos equipamentos;
+
+comprovação de compatibilidade com os requisitos mínimos da contratação.
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 18 ===
+aa,
+
+E
+
+«ip
+o
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 18 de 20
+
+a.5) Da Forma de Apuração da Nota Técnica
+
+A nota técnica da licitante será obtida pela soma dos pontos atribuídos em
+cada um dos critérios acima descritos, limitada a 100 pontos.
+
+9.4. Somente serão pontuados os documentos efetivamente apresentados.
+
+9.5. A ausência de comprovação documental implicará pontuação (0) zero no respectivo item.
+
+9.6. Não haverá pontuação por declarações genéricas ou documentos sem vínculo direto com
+o objeto.
+
+9.7. Os critérios de pontuação devem observar pertinência, proporcionalidade e relação direta
+com a execução contratual.
+
+b) Critérios de preço
+
+A nota final da licitante será calculada pela seguinte fórmula:
+
+Nota Final = (Nota Técnica x 0,70) + (Nota de Preço x 0,30)
+
+9.8. Será atribuída nota 100 à proposta de menor preço válido, sendo as demais pontuadas
+proporcionalmente, de forma inversamente proporcional ao valor ofertado.
+
+9.9. Será classificada em primeiro lugar a proposta que obtiver a maior nota final, observado o
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 19 ===
+aaa,
+
+2
+Ci
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+Página: 19 de 20
+
+atendimento integral aos requisitos de habilitação e às exigências técnicas mínimas
+estabelecidas no instrumento convocatório.
+
+9.10. A matriz de pontuação deverá constar do instrumento convocatório, com os critérios
+apontados e sem exigências indevidamente restritivas à competitividade.
+
+Aracaju/SE 05 de maio de 2026.
+
+Maurício Nascimento Filho
+Diretor (a) de Planejamento
+
+Marcony Santos Moura
+Membro da Comissão
+
+Davilla Barros de Almeida
+Assessor(a)
+
+Geraldo Alves de Alcântara Filho
+Diretor (a) de Administração e Finanças
+
+Aracaju, 2 de julho de 2026
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+=== D03 PAGE 20 ===
+Egucg?
+SERGIPE
+
+GOVERNO DO ESTADO
+
+SECRETARIA DE ESTADO DO DESENVOLVIMENTO ECONÔMICO
+E DA CIÊNCIA E TECNOLOGIA
+
+IEIME:
+
+FD.
+
+é
+FRIA
+w
+
+Página: 20 de 20
+
+ANEXO |
+
+RIO SERGIPE
+BATIMETRIAP/ DRAGAGEM
+
+Legenda
+
+& Aeroporto Internacional de Aracaju - Santa Maria
+“> BATIMETRIA- ST
+
+&» BATIMETRIA- RIO SERGIPE / FOZ
+
+0) TOPOGRAFIA- BOTA-FORA
+
+218 47P389"37MÊ
+
+di
+
+Av. Empresário José Carlos Silva, 4.444, Bairro Inácio Barbosa - Aracaju/Sergipe, CEP: 49040-850
+
+e-DOC+ - Documento Virtual válido conforme Decreto nº 40.394/2019
+
+Documento assinado utilizando login/senha do sistema (DOCFLOW) Verificação em: http://edocsergipe.se.gov.br/consultacodigo. Utilize o
+
+código: SGDR-EJAO-DIS8-XC4S
+
+Página 20 de 20
+
+Este documento foi assinado via DocFlow por Geraldo Alves de Alcantara Filho, Marcony Santos Moura e Mauricio Nascimento Filho
+
+=== D03 PAGE 21 ===
+Geraldo Alves de Alcantara Filho ***12884*** DEPARTAMENTO DE ADMINISTRAÇÃO E FINANÇAS SEDETEC Secretaria de Estado do Desenvolvimento Econômico e da Ciência e Tecnologia  02/07/2026
+08:55:26 (Docflow)
+
+
+Marcony Santos Moura ***35979*** DIVISÃO DE SERVIÇOS GERAIS - SEDETEC Secretaria de Estado do
+Desenvolvimento Econômico e da Ciência e Tecnologia  01/07/2026 12:50:25 (Docflow)
+
+
+Mauricio Nascimento Filho ***37509*** ASSESSORIA DE PLANEJAMENTO - SEDETEC Secretaria de Estado do
+Desenvolvimento Econômico e da Ciência e Tecnologia  02/07/2026 08:24:08 (Docflow)
+
+

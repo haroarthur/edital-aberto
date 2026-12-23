@@ -1,0 +1,4971 @@
+=== D01 PAGE 1 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+* ANEXO I
+TERMO DE REFERÊNCIA
+
+1. INTRODUÇÃO
+
+A evolução tecnológica tem proporcionado a Secretaria Municipal de Finanças identificar
+as melhores práticas no mercado voltadas para a constante necessidade do aprimoramento
+dos processos com o objetivo de reduzir a evasão fiscal, através de automações que
+permitem um efetivo controle dos lançamentos dos tributos, acompanhamento da
+arrecadação, cobrança administrativa, controle da execução orçamentária, bem como o
+controle dos processos administrativos e judiciais.
+
+As melhorias dos processos administrativos necessitam de um suporte técnico
+especializado e eficiente no controle específico das receitas e despesas, sempre
+considerando a racionalização dos gastos públicos.
+
+Portanto este documento apresenta as principais orientações e especificações para a
+realização das atividades, objeto deste Termo de Referência.
+
+2. OBJETO
+
+Constitui-se objeto desta licitação a contratação de pessoa jurídica especializada em
+prestação de serviços técnicos, implantação e operacionalização de Sistema de
+informática na gestão do ISSQN, com licença de uso de Software, através da
+disponibilização da Nota Fiscal de Serviço Eletrônica, Controle dos Serviços Tomados,
+Declaração Eletrônica de Serviços Financeiros e fornecimento de Data Center conforme
+este Termo de Referência.
+
+2.1. Requisitos da Contratação
+
+2.1.1. Subcontratação: Não será admitida a subcontratação, salvo anuência do
+Município.
+
+2.1.2. Garantia: Não haverá exigência de garantia da contratação dos artigos 96 e
+seguintes da Lei 14.133/21.
+
+=== D01 PAGE 2 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+2.1.3. Vistoria: A avaliação prévia do local de execução dos serviços é imprescindível
+para o conhecimento pleno das condições e peculiaridades do objeto a ser contratado,
+sendo assegurado ao interessado o direito de vistoria prévia, acompanhado por servidor
+designado para esse fim de segunda à sexta-feira das 07 às 13 horas, que deverá ser
+agendada com antecedência de 3 (três) dias úteis.
+
+2.1.3.1 Serão disponibilizados data e horário diferentes aos interessados em realizar a
+vistoria prévia.
+
+2.1.3.2. Para a vistoria o representante legal da empresa ou responsável técnico deverá
+estar identificado, apresentando documento de identificação civil e documento expedido
+pela empresa comprovando sua habilitação para realização da vistoria.
+
+2.1.3.3. Caso o licitante opte por não realizar a vistoria, deverá prestar declaração formal
+acerca do conhecimento pleno das condições e peculiaridades da contratação.
+
+2.1.3.4. A não realização da vistoria não poderá embasar posteriores alegações de
+desconhecimento das instalações, dúvidas ou esquecimentos de quaisquer detalhes dos
+locais da prestação dos serviços, devendo o contratado assumir os ônus dos serviços
+decorrentes.
+
+2.2. Gestão e fiscalização do Contrato
+
+2.2.1. O contrato deverá ser executado fielmente pelas partes, de acordo com as cláusulas
+avençadas e as normas da Lei nº 14.133, de 2021, e cada parte responderá pelas
+consequências de sua inexecução total ou parcial.
+
+2.2.2. Em caso de impedimento, ordem de paralisação ou suspensão do contrato, o
+cronograma de execução será prorrogado automaticamente pelo tempo correspondente,
+anotadas tais circunstâncias mediante simples apostila.
+
+2.2.3. As comunicações entre o órgão ou entidade e a contratada devem ser realizadas por
+escrito sempre que o ato exigir tal formalidade, admitindo-se o uso de mensagem
+eletrônica para esse fim.
+
+2.2.4. O órgão ou entidade poderá convocar representante da empresa para adoção de
+providências que devam ser cumpridas de imediato.
+
+2.2.5. O presente contrato não poderá ser objeto de cessão ou transferência, ficando o
+mesmo passível de penalidades e sanções, inclusive rescisão.
+
+=== D01 PAGE 3 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+2.2.6. Atendendo às exigências contidas no art 117 da Lei 14.133, de 2021, foi designado
+pela autoridade competente, agente para acompanhar e fiscalizar a execução do contrato,
+como representante da Administração.
+
+2.2.7. O endereço eletrônico e contatos da Secretaria Municipal de Fazenda:
+XXXXXXXX — Telefones .0,/0,0,0,0:0:0/0:0,0:4 de XX:00h às XX:00h e de XX:00h às
+XXX00h e/ou pelo email: XXXXXXKXXX
+
+2.2.8. O Contrato deverá ser executado fielmente pelas partes, de acordo com as cláusulas
+avençadas e as normas da Lei nº 14, 133, de 2021, e cada parte responderá pelas
+consequências de sua inexecução total ou parcial.
+
+2.2.9. As comunicações entre o órgão ou entidade e a contratada devem ser realizadas por
+escrito sempre que o ato exigir tal formalidade, admitindo-se o uso de mensagem
+eletrônica para esse fim.
+
+2.2.10. Atendendo às exigências contidas no art.117 da Lei 14. 133, de 2021, atuará como
+Fiscal do futuro contrato o servidor, indicada pela Secretaria Municipal de Finanças.
+
+2.2.11. A gestão do Contrato será realizada pelo secretário responsável pela Secretaria
+Municipal de Finanças, cabendo a este o controle administrativo/financeiro necessário ao
+pleno cumprimento deste.
+
+2.3. Forma e Critérios de seleção do fornecedor e regime de execução
+
+2.3.1. O fornecedor será selecionado por meio da realização de procedimento de
+LICITAÇÃO, na modalidade PREGÃO, sob a forma ELETRÔNICA, modo de
+disputa ABERTA, com adoção do critério de Julgamento pelo MENOR PREÇO
+GLOBAL.
+
+2.3.2. O regime de execução do contrato será EMPREITADA POR PREÇO UNITÁRIO.
+
+3. CONTEXTO
+
+Espera-se com a implantação dessas novas sistemáticas de relacionamento entre os
+contribuintes e o cidadão e entre os contribuintes e a municipalidade, atingirmos um grau
+maior de automação e controle sobre as prestações de serviços que são executadas por
+contribuintes sediados no Município, bem como os serviços que importamos. Buscamos
+melhores controles e maior transparência, ampliando a capacidade de gestão, com
+processos automatizados que verdadeiramente sustentem a inteligência fiscal e
+proponham ações contra a sonegação, fator adicional de peso na redução da evasão fiscal,
+demonstrando aos contribuintes que o Município possui visibilidade de suas ações
+realizadas na Receita Federal, usando mecanismos de educação fiscal dos contribuintes e
+
+=== D01 PAGE 4 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+como último recurso possibilitar que a autoridade fazendária possa executar as ações
+fiscais que lhes são cabíveis no cumprimento da Lei de Responsabilidade Fiscal.
+
+À estrutura de informática da Prefeitura Municipal, tanto física quanto de pessoal não tem
+condição de assumir a responsabilidade pelo desenvolvimento, implantação e
+manutenção dos serviços pretendidos, especialmente quanto aos critérios de desem penho,
+disponibilidade, escalabilidade, segurança e armazenamento de todos os dados gerados
+no nível de automação desejado. Portanto, a opção foi de adotar o modelo já praticado
+
+por vários Municípios do país na busca de fornecedores que possam atender a nossa
+demanda.
+
+Como diretriz, o Município opta pela contratação de solução própria para a emissão da
+Nota Fiscal de Serviços Eletrônica — NFS-e, com o objetivo de promover a padronização,
+a interoperabilidade e o intercâmbio de informações com os demais entes da Federação.
+Tal opção observa os protocolos de cooperação firmados no âmbito do ENAT — Encontro
+Nacional de Administração Tributária (Protocolos nº 03/2005, nº 01 e 02/2006 e nº
+02/2007). Para a NFS-e, serão adotados o Modelo Conceitual, o Manual de Integração
+divulgados pela ABRASF — Associação Brasileira das Secretarias de Finanças das
+Capitais, disponíveis em seu sítio eletrônico oficial.
+
+A solução deverá estar compatível com a versão 2.02 ou superior da NFS-e considerando
+que, a partir dessa versão, foram incorporadas as regras necessárias ao controle das
+atividades previstas na Lei Complementar nº 116, notadamente quanto à territorialidade
+da incidência do imposto. Nesta versão da ABRASF deverão estar contempladas as
+adequações do layout da Nota Fiscal de Serviço eletrônica — NFS-e padrão nacional
+constantes na última Nota Técnica vigente publicada pelo CGNFS-e., relacionados à
+tributação do Imposto sobre Bens e Serviços — IBS e da Contribuição sobre Bens e
+Serviços — CBS incidentes nas operações de serviços, em atendimento às alterações
+previstas na Emenda Constitucional nº 132 de, 20 de dezembro de 2023, que deu ensejo
+à Reforma Tributária do Consumo — RTC.
+
+O sistema deverá atender também a todas as especificações contidas na documentação
+técnica para comunicação e integração com o Ambiente de Dados Nacional (ADN) da
+Nota Fiscal de Serviços Eletrônica Nacional para o fiel cumprimento do convênio com a
+SEFIN, objetivando o compartilhamento de documentos fiscais com os demais
+conveniados.
+
+Para as operações realizadas por Instituições Financeiras e equiparadas, autorizadas a
+funcionar pelo Banco Central do Brasil - BACEN e obrigadas à utilização do Plano de
+Contas das Instituições do Sistema Financeiro Nacional — COSIF, deverá ser adotado o
+modelo padrão da Declaração Eletrônica de Serviços de Instituições Financeiras — DES-
+
+ep 4
+
+=== D01 PAGE 5 ===
+gue
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+IF, conforme especificações da ABRASF, na versão 3.1 ou superior, para fins de
+declaração do respectivo movimento econômico, de forma independente da Declaração
+
+Eletrônica de Regimes Específicos — DeRE, exigida para esse segmento, nos termos da
+Reforma Tributária.
+
+4. RESULTADOS ESPERADOS
+
+I
+II.
+
+HI.
+
+Iv.
+
+VI.
+
+VII.
+
+VIII.
+
+IX.
+
+XII.
+XHI.
+
+Incremento do número de contribuintes cadastrados;
+
+Fortalecimento do processo de autorização de emissão de Notas Fi scais
+Eletrônicas, com rígido controle e acompanhamento do processo;
+
+Efetivo acompanhamento do recolhimento do ISSQN por parte destes
+contribuintes ou por parte dos responsáveis tributários;
+
+Mecanismos de controle preventivo na reeducação fiscal dos contribuintes:
+Criação de mecanismos que permitam redirecionar a atuação da fiscalização,
+permitindo exercê-la de forma mais preventiva, evitando o critério forçoso via
+emissão de autos de infração;
+
+Criação de mecanismos que propicie integração entre os tomadores de serviços e
+a administração na arrecadação do ISSQN;
+
+Permitir métodos para reduzir a evasão fiscal, observadas a legislação pertinente;
+Geração de instrumentos que permitam agilizar os procedimentos de autuação dos
+inadimplentes (contribuintes que praticam evasão fiscal), via mecanismos de
+inteligência fiscal;
+
+Possibilitar a gestão de todos os processos referentes aos débitos a serem inscritos
+em Divida Ativa, inclusive o envio para protesto;
+
+Ação direcionada para o total controle dos contribuintes do Simples Nacional,
+fonte de grande evasão fiscal devido a sua complexidade de seus controles;
+
+Total automação e controle dos materiais dedutíveis de uma obra;
+
+Incremento da Arrecadação:
+
+Agilidade, praticidade, comodidade e segurança aos contribuintes, com a
+disponibilização de acesso, via Internet, para emissão de Nota Fiscal de Serviços
+Eletrônica — NFS-e, Nota fiscal de Serviços Eletrônica Avulsa — NFS-e Avulsa,
+criação e impressão de Guias, a geração do Livro Fiscal Eletrônico e outras
+funcionalidades pela Internet para os contribuintes;
+
+S. CARACTERÍSTICAS GERAIS DA SOLUÇÃO
+
+5.1. Data Center
+
+=== D01 PAGE 6 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+O Data Center onde o sistema estará instalado, próprio ou em nuvem, deverá ter as
+certificações ISO/IEC 27.001 (Sistema de Gestão de Segurança da Informação) e
+ISO/IEC 27.701 (Sistema de Gestão de Segurança Privada).
+
+O sistema de gestão do ISSQN deve oferecer servidores, infraestrutura de rede, segurança,
+recuperação de dados, gerenciamento e monitoração, destacando-se:
+
+E
+
+H.
+HI.
+Iv.
+VI.
+
+VII.
+
+VII.
+IX.
+
+XI.
+
+Firewall compartilhado e redundante da área de hospedagem do Data Center,
+com recurso de proteção contra ataques de negação (AntiDDosS);
+
+Servidor Web de última geração, escaláveis, com alta capacidade de
+processamento e redundância de fonte de alimentação, interface de rede e
+discos;
+
+Servidor de banco de dados de última geração, escalável, com alta capacidade
+de processamento, discos de alta velocidade e redundância de fonte de
+alimentação, interface de rede e discos;
+
+Sistema operacional Windows Server 2019 ou superior ou Linux para ambos
+os servidores;
+
+SGBD relacional tais como MS SQL Server 2019 ou superior, IBM DB2 ou
+similar que seja capaz de manipular grandes volumes de dados;
+
+Software agente de gerenciamento de dados para backup em servidor próprio;
+Software agente de monitoração de todos os servidores, inclusive processos
+e recursos computacionais, operando de forma proativa para situações
+eventuais de instabilidade, mitigando riscos de impacto para os usuários:
+Reserva mínima de 1 TB em disco para backup;
+
+Rede de dados exclusiva para backup e monitoração dos serviços;
+
+Acesso Internet com links redundantes de no mínimo de 30 Mbps de largura
+de banda dedicada.
+
+A transferência de dados com o servidor de backup deve ser realizada através
+de rede independente e não concorrente com o tráfego externo (acesso Web).
+
+5.2. Requisitos de Tecnologia
+
+Deverá ser integralmente acessível em ambiente Web através de navegadores e possuir o
+idioma português como o idioma de exibição, sem a necessidade de instalação de software
+cliente, exceto no caso da Declaração Eletrônica de Serviço de Instituições Financeiras —
+DES-IF versão 3.1 da ABRASF, que de acordo com o manual conceitual prevê as opções
+do “Aplicativo Validador” via “Website” ou instalado no ambiente do Contribuinte
+
+Possuir compatibilidade com os principais navegadores utilizados no mercado: Microsoft
+Internet Explorer, Mozilla Firefox e Google Chrome.
+
+=== D01 PAGE 7 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+Será permitida a subcontratação dos serviços descritos neste item — Requisitos de
+Ambiente e seus subitens nos termos do artigo 122 da Lei 14.133/21, desde que também
+obedeça aos requisitos previamente definidos, e que os servidores da subcontratada
+estejam instalados no Brasil.
+
+É permitido à licitante o direito de se utilizar de ferramentas e sistemas na modalidade
+SAAS - Software as a Service - para implementação das funcionalidades exigidas neste
+Termo de Referência, desde que isto não incorra em subcontratação direta relacionada ao
+objeto da presente licitação, mas meio de se apresentar as funcionalidades do
+sistema contratado.
+
+O sistema de gestão do ISSQN deverá oferecer funcionalidades Web para acesso, visando
+à simplicidade, funcionalidade e interoperabilidade entre redes de ambientes
+heterogêneos e, ao mesmo tempo, aproveitar os ativos existentes no Município e em seus
+contribuintes.
+
+O sistema deverá atender a todas as especificações contidas na documentação técnica para
+comunicação e integração com o Ambiente de Dados Nacional (ADN) da Nota Fiscal de
+Serviços Eletrônica Nacional para o fiel cumprimento do convênio com a SEFIN,
+objetivando o compartilhamento de documentos fiscais com os demais conveniados.
+
+A definição da utilização da tecnologia Web visa promover a integração social com os
+contribuintes, operando de modo transparente, simples e funcional, através da tecnologia
+e infraestrutura oferecidas pela Internet para acesso ao portal da Prefeitura.
+
+5.3. Requisitos de Segurança de Dados
+
+A solução deve possuir mecanismos de segurança da informação relacionados à
+integridade, privacidade e autenticidade dos dados. Deverá:
+
+I Manter na integra todas as transações mesmo em quedas de energia ou falhas
+de software/hardware;
+IL Garantir a integridade referencial das tabelas durante as transações;
+
+HI. Manter registro das operações efetuadas na base de dados, com no mínimo:
+usuário, data, hora, tipo de operação, conteúdo anterior é conteúdo atual;
+
+IV. | Possuir permissões de acesso individualizadas e por perfis. Poderá ser através
+de usuário e senha (Preferencialmente a senha ser digitada em teclado
+virtual). Opcionalmente, a licitante poderá disponibilizar o acesso também
+através de certificado digital Eai ICP-Brasil;
+
+o
+
+=== D01 PAGE 8 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+V.
+
+VI.
+VII.
+
+Utilizar protocolo SSL que criptografa os dados trafegados através da
+Internet;
+
+Criptografar todas as senhas dos usuários da solução;
+Mostrar ao usuário somente as opções para as quais ele foi autorizado.
+
+5.4. Características Gerais de Utilização
+
+Esta seção descreve os requisitos associados às características d
+
+usuário.
+
+IH
+
+HI
+
+IV.
+
+VI
+vm.
+
+VIII
+
+IX.
+
+XI.
+
+XII.
+
+e uso da interface com o
+
+A interface com o usuário deve ser realizada por meio de um navegador
+(browser) tal como o Google Chrome, Mozilla Firefox, Internet Explorer,
+Safari e similares;
+
+Exibir ao operador somente as opções do sistema para as quais ele foi
+autorizado;
+
+Permitir a visualização dos relatórios em tela, bem como a gravação opcional
+dos mesmos em arquivos;
+
+Possuir atualização on-line dos dados de entrada, permitindo acesso às
+informações atualizadas imediatamente após o término da transação;
+Possuir teste de consistência dos dados de entrada tais como, validade de
+datas, validação de dígitos verificadores, campos com preenchimento
+numérico, etc.;
+
+Utilizar ano com quatro algarismos;
+
+Utilizar a língua portuguesa (Brasil) para toda e qualquer comunicação dos
+sistemas aplicativos com os usuários;
+
+Bloquear a digitação quando o número de caracteres ultrapassarem o número
+máximo permitido para os campos de entrada de dados;
+
+Garantir que os sistemas aplicativos tenham integração total entre seus
+módulos ou funções;
+
+Possuir mecanismo que permita a autoridade fiscal do Município autorizar e
+desautorizar, por contribuinte ou por item de serviço, a utilização de
+Benefícios/Situações Fiscais tais como Isenção, Imunidade, dedução,
+descontos, dentre outros, devendo o sistema impedir a emissão de
+documentos fiscais com qualquer um dos Benefícios/Situações Fiscais
+mencionados quando o contribuinte não estiver autorizado;
+
+Exibir mensagens de advertência ou avisos de erro que indiquem ao usuário
+uma situação de risco ao executar procedimentos. Nesses casos o sistema
+deverá solicitar a confirmação ou, em determinados casos, impedir que o
+usuário execute uma operação inválida;
+
+Ser parametrizável pelo usuário através de interface de fácil compreensão;
+
+
+=== D01 PAGE 9 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XII. Permitir que o usuário desista, a qualquer momento, da operação corrente:
+
+XIV. Possuir help online em português para auxílio ao usuário do sistema:
+
+XV. — Possuir módulo de cadastramento e atualização cadastral de forma a agilizar
+O processo de preenchimento e atualização das informações cadastrais dos
+contribuintes. E obrigatório que o módulo de cadastramento seja compatível
+com o Cadastro Nacional de Atividade Econômica (CNAE 2.2) e eventuais
+atualizações;
+
+XVI. Possibilitar que um usuário autorizado possa emitir uma Procuração
+Eletrônica autorizando o mandatário a ter acesso as funções do sistema;
+
+XVII. | Gerar mensagem eletrônica de informação ao mandatário sobre a Procuração
+Eletrônica emitida e requerer a ciência do usuário;
+
+XVIII. | Permitir o parcelamento de créditos tributários dos contribuintes não optantes
+do Simples Nacional, em atraso, segundo os parâmetros de quantidade de
+parcelas mínima e máxima e valor mínimo de cada parcela definidos pelo
+Código Tributário Municipal;
+
+XIX. — Permitir o parcelamento de créditos tributários dos contribuintes Optantes do
+Simples Nacional oriundos da Receita F ederal, através de convênio, seguindo
+as regras da legislação Federal;
+
+XX. Possibilitar alteração de senha de usuário;
+
+XXI. O sistema deverá conter uma ferramenta de comunicação via texto (Chat on-
+line) para comunicação entre os servidores públicos do Município e a área de
+suporte técnico da licitante;
+
+XXIL | O sistema deverá registrar individualmente cada operação de lançamento do
+ISSQN de forma que permita evidenciar os fatos ligados à administração
+orçamentária, possibilitando a demonstração da apropriação de valores, ou
+reflexo contábil, das receitas lançadas, canceladas e arrecadadas com a
+respectiva conta contábil;
+
+5.5. Requisitos de Emissão de Nota Fiscal de Serviços Eletrônica - NFS-e
+
+Esta seção descreve os requisitos funcionais de emissão de Nota Fiscal de Serviços
+Eletrônica - NFS-e segundo as orientações do Modelo Conceitual, Manual de Integração
+proposta pela Câmara Técnica da ABRASF versão 2.02 ou superior e as regras contidas
+na última Nota Técnica vigente publicada pelo CGNFS-e. A solução deverá:
+
+I | Registrar todas as informações inerentes à emissão de uma nota fiscal
+convencional, em papel e, ainda, permitir que se façam os registros de
+abatimentos e retenções de tributos, sob responsabilidade do contribuinte;
+
+IH. Permitir o registro das informações relativas ao Imposto Sobre Bens e
+Serviços — IBS e da Contribuição Sobre Bens e Serviços — CBS;
+
+=== D01 PAGE 10 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+HI.
+
+Iv.
+
+VI.
+
+vm.
+
+VI.
+
+IX.
+
+XI.
+
+XII.
+
+XT.
+
+XIV.
+
+XV.
+XVI.
+
+Possuir elementos de segurança (alfanuméricos e gráficos) que comprovem
+a sua autenticidade perante a administração fazendária e elementos de
+verificação e conferência dos dados que comprovem sua validade pelos
+tomadores de serviços;
+
+Permitir a consulta de documentos fiscais tomados por período, data de
+competência, CNPJ do tomador do serviço.
+
+Permitir a consulta de NFS-e emitidas, canceladas por inscrição, data de
+emissão, data de competência, número do RPS, CPF/CNPJ do tomador do
+serviço;
+
+A visualização e impressão da imagem das NFS-e emitidas deverá ser feita
+em arquivo formato PDF;
+
+Apresentar no PDF da NFS-e as informações sobre os campos relacionados
+ao IBS e a CBS e o código da chave de acesso;
+
+Possuir recursos para substituição de NFS-e nas modalidades online (via
+browser) e através de interface web service. Neste caso, deverá ser registrado
+um vínculo entre a NF S-e substituída e a substituta;
+
+Possuir recursos para cancelamento de NFS-e nas modalidades online (via
+browser) e através de interface web service. Neste caso, a NFS-e deverá
+possuir algum elemento gráfico que identifique facilmente que a nota está
+cancelada;
+
+Permitir que no processo de cancelamento ou substituição de NFS-e seja
+parametrizado o prazo para que o prestador do serviço possa cancelar ou
+substituir a NFS-e diretamente pelo sistema da licitante sem a necessidade de
+autorização prévia da fiscalização;
+
+O sistema deverá impedir que uma NF'S-e possa ser cancelada ou substituída
+diretamente pelo usuário após o prazo definido pela legislação do Município;
+O sistema deverá possuir recurso para que o prestador de serviço possa
+solicitar eletronicamente o cancelamento de uma NFS-e após o prazo
+permitido para cancelamento direto no sistema com a possibilidade de
+registrar a justificativa da solicitação para análise da fiscalização;
+
+O sistema deverá permitir que a autoridade fiscal receba eletronicamente as
+informações de solicitação de cancelamento de NFS-e possibilitando ao
+usuário aprovar ou rejeitar a solicitação de cancelamento de uma NFS-e
+registrada pelo prestador de serviço;
+
+Permitir a verificação online e pública da autenticidade e validade de uma
+NF'S-e através do fornecimento do CPF/CNPJ do prestador, número da NFS-
+
+eeo código de verificação do selo da NFS-e;
+
+Permitir autorizar e desautorizar um contribuinte a emitir NFS-e;
+
+O sistema da licitante deverá possuir ferramenta que permita aos
+contribuintes selecionar as Notas Fiscais de Serviços Eletrônicas — NF S-e —
+
+10
+
+=== D01 PAGE 11 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XVII.
+XVII.
+
+XIX.
+
+XX.
+
+XXI.
+
+XXIL
+
+XXIII.
+
+XXIV.
+
+XXV.
+
+emitidas de ISS Próprio a fim de se gerar a guia de recolhimento com os
+respectivos valores a serem recolhidos antecipadamente ou no vencimento;
+Possibilitar a geração das informações em arquivos XML:
+
+Enviar automaticamente e-mail para o tomador do serviço, quando
+informado pelo prestador, na emissão da NFS-e para o seu CPF/CNPJ;
+Permitir ao prestador do serviço enviar qualquer NFS-e emitida para um ou
+mais e-mails com a possibilidade da inclusão de comentários;
+
+Possibilitar que o sistema ofereça aos usuários a possibilidade da emissão de
+Notas Fiscais de Serviços Eletrônicas - NES-e, através de dispositivos
+móveis, com todos os campos e funcionalidades existentes quando da
+emissão de uma NFS-e via Desktop e sem exigir do usuário o download de
+nenhum tipo de aplicativo;
+
+O sistema deverá possuir mecanismo para que na emissão da NFS-e a
+definição sobre o local onde o imposto é devido seja controlado
+automaticamente de acordo com as regras da Lei Complementar nº 116 de
+
+31 de Julho de 2003;
+
+O sistema deverá apresentar a alíquota constante na tabela de alíquotas do
+Município no momento da emissão da NFS-e de acordo com o item de
+serviço constante no cadastro do contribuinte, no caso de contribuintes Não
+
+Optanies do Simples Nacional, e não permitir que o usuário faça a alteração
+
+da mesma;
+
+O sistema deverá permitir que o usuário informe a alíquota no momento da
+
+emissão da NF'S-e no caso de contribuintes Optantes do Simples Nacional;
+
+O sistema deverá permitir a emissão das Notas Fiscais atendendo o que
+dispõe na legislação, artigo 59, $ 4º, 8 5º, 4 6º da Resolução CGSN nº
+
+140/2018 conforme descrito abaixo:
+
+a) A inutilização dos campos destinados a base de cálculo e ao imposto
+destacado de obrigação própria;
+
+b) A indicação no corpo do documento a informação "Documento Emitido
+por ME ou EPP Optante pelo Simples Nacional;
+
+c) Não se aplica a inutilização dos campos acima mencionados na letra “a”
+nos contribuintes que superaram o sublimite em cujo documento deverá
+constar a informação "Estabelecimento Impedido de Recolher o ISS
+pelo Simples Nacional";
+
+d) A inutilização dos campos mencionados acima na letra “a” não deve ser
+realizada quando o documento fiscal tiver o imposto retido por
+contribuinte na condição de responsável ou de substituto tributário.
+
+O sistema deverá realizar de forma automatizada a geração dos débitos para
+
+contribuintes optantes do Simples Nacional que ultrapassaram o Sublimite
+
+ho
+UE q
+
+=== D01 PAGE 12 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+utilizando a alíquota constante na Lista de Serviços do Município,
+apresentando no mínimo as seguintes informações:
+
+a)
+b)
+
+c)
+
+Relatório com as informações sobre os contribuintes que ultrapassaram
+o Sublimite.
+
+Relatório com as informações sobre os débitos gerados para os
+contribuintes que ultrapassaram o Sublimite.
+
+Apresentar informações na Nota Fiscal de Serviços Eletrônica para
+identificar que o Contribuinte ultrapassou o Sublimite Nacional.
+
+XXVI. Permitir, a emissão do Recibo Provisório de Serviços — RPS, conforme
+previsto no Manual de Integração da ABRASF. O RPS poderá ser utilizado
+nas seguintes opções:
+
+a)
+
+b)
+
+RPS em bloco de papel com impressão e layout autorizado pelo
+Município que deverá ser convertido pelo contribuinte em NFS-e pelo
+browser através do sistema da licitante disponibilizado no portal
+eletrônico do Município;
+
+RPS eletrônico emitido por aplicação própria do contribuinte utilizando
+a estrutura de web service. O sistema deverá disponibilizar, aos
+contribuintes que optarem por essa modalidade, uma série de interfaces
+para troca de mensagens XML. Essas mensagens deverão estar
+assinadas digitalmente (através de certificados digitais).
+
+RPS eletrônico emitido por aplicação própria do contribuinte, O
+sistema deverá disponibilizar aos contribuintes que optarem por essa
+modalidade, uma interface para upload do arquivo XML. Este arquivo
+deverá estar assinado digitalmente (através de certificados digitais).
+
+5.6. Requisitos de Emissão de Nota Fiscal de Serviços Avulsa — NFS-e Avulsa
+
+O Sistema deverá possuir módulo de solicitação de emissão remota de Nota Fiscal de
+Serviços Eletrônica Avulsa - NFS-e Avulsa contendo as seguintes funcionalidades
+
+I Permitir que o prestador de serviço avulso solicite remotamente o cadastro de
+Contribuinte Avulso para a emissão de Notas Fiscal de Serviços Eletrônica
+
+Avulsa;
+
+IH. Garantir que o usuário somente poderá acessar o sistema para emissão Nota
+Fiscal de Serviços Eletrônica Avulsa após a aprovação do cadastro pela
+autoridade fiscal;
+
+HI. O sistema deverá disponibilizar os campos abaixo para a emissão da Nota Fiscal
+de Serviços Eletrônica Avulsa:
+
+a) Dados do Tomador do Serviço;
+
+q 12
+
+=== D01 PAGE 13 ===
+Adostote 1]
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+Iv.
+
+VI
+
+VIL
+
+VII.
+
+IX.
+
+XI.
+
+Sea
+
+b) Dados do Intermediário;
+
+c) Período de Competência;
+
+d) Dados da Construção (CEI e ART);
+e) Município da Prestação do Serviço;
+f) Tipo de Atividade;
+
+g) Descrição do Serviço;
+
+Possibilitar o preenchimento automático dos dados do Tomador do Serviço
+através do preenchimento do CNPJ ou do CPF;
+
+Possibilitar a importação de todos os dados de uma nota fiscal já emitida;
+Permitir que seja gerado um rascunho com as informações registradas e que o
+mesmo possa ser editado e com possibilidade de impressão, antes da emissão
+Nota Fiscal de Serviços Avulsa;
+
+Permitir a geração e impressão de DAM vinculado à Nota Fiscal de Serviços
+Avulsa no padrão FEBRABAN para que o usuário possa realizar o pagamento
+do imposto em qualquer rede bancária;
+
+Garantir que a Nota Fiscal de Serviços Avulsa somente seja liberada para o
+usuário após o recebimento da baixa bancária contendo o pagamento do imposto
+consignado no DAM a ela vinculado;
+
+Permitir que o usuário do sistema possa consultar e imprimir a Nota Fiscal de
+Serviços Eletrônica Avulsa;
+
+Possibilitar ao Tomador do Serviço comprovar a autenticidade da Nota Fiscal
+de Serviços Eletrônica Avulsa;
+
+Possibilitar que a emissão de Nota Fiscal de Serviços Eletrônica Avulsa também
+possa ser emitida por servidores públicos do Município, cuja emissão deverá
+ocorrer em suas respectivas unidades administrativa, sendo esta atividade
+definida com papel especial autorizado pela administração Municipal, ou seja
+não aplicável a todos os usuários internos.
+
+Serviços Tomados de Fora do Município
+
+O sistema deverá apresentar módulo exclusivo onde trata de forma diferenciada para
+estabelecer a relação mensal entre os prestadores de fora e tomadores do Município,
+permitindo o controle, a apuração e a competência para o recolhimento do ISSQN
+contendo as seguintes funcionalidades mínimas:
+
+1:
+
+Possuir mecanismo que permita ao prestador de fora do Município, via Internet,
+registrar todas as informações inerentes a nota fiscal já emitida para o tomador
+do serviço do Município, ou que o registro destas informações possa ser
+realizado pelo próprio tomador do serviço do Município;
+
++ 13
+
+=== D01 PAGE 14 ===
+TONS] 7
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+IH. A solução apresentada deverá permitir que a definição sobre o local onde o
+imposto é devido seja controlada automaticamente de acordo com as regras da
+Lei Complementar nº 116 de 31 de Julho de 2003;
+
+HI. Possibilitar ao tomador do serviço visualizar eletronicamente as informações da
+nota fiscal registrada pelo prestador de serviços de fora do Município quando
+este for o responsável pelo registro da mesma;
+
+IV. Possibilitar a emissão de guia de recolhimento do ISSQN pelo Tomador do
+Serviço, de qualquer mês em atraso calculando automaticamente os juros,
+multas, atualização monetária é descontos;
+
+V. Possibilitar ao Tomador do Serviço a visualização e impressão de relatório
+contendo as informações que compõem o valor total da Guia de Recolhimento;
+
+VI Permitir ao Tomador do Serviço a visualização e impressão de relatório
+contendo os documentos fiscais de serviços tomados;
+
+VII. Permitir que a autoridade fiscal do Município possa visualizar e imprimir por
+CNPJ/CPF os relatórios de Tomadores de Serviços contendo a relação dos
+serviços tomados.
+
+5.8. Declaração Eletrônica de Serviços de Instituição Financeira — DES-IF
+
+Trata-se de um documento fiscal de existência exclusivamente di gital e tem por objetivo
+registrar a apuração do Imposto Sobre Serviços de Qualquer Natureza - ISSQN e as
+operações das Instituições Financeiras e equiparadas, autorizadas a funcionar pelo Banco
+Central - BACEN, obrigadas a utilizar o Plano de Contas das Instituições do Sistema
+Financeiro Nacional — COSIF.
+
+L A geração da DES-IF será feita por meio de soluções informatizadas,
+disponibilizadas aos contribuintes para a importação de dados que a compõem,
+a sua validação, criticidade dos dados e a assinatura e transmissão através da
+certificação digital, conforme Modelo Conceitual da ABRASF, na versão (3.1)
+ou superior e atenda aos requisitos abaixo:
+
+a) O aplicativo deverá apresentar as informações definidas pelo Município tais
+como: Tipo de Consolidação, Versão do Modelo Conceitual da ABRASF,
+Códigos de Tributação da DES-IF com as respectivas alíquotas do Município
+e Código do IBGE;
+
+b) Importar o arquivo referente ao Módulo 3 - Informações Comuns aos
+Municípios que contenha no mínimo 2 erros de acordo com as descrições
+
+contidas no Modelo Conceitual da ABRASF tais como Códi go e descrição do
+erro; Motivo do erro; Solução para a correção do erro; Informação sobre a
+localização do erro;
+
+I4
+
+=== D01 PAGE 15 ===
+—Tiptnoonom tai] 7
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+c) Importar o arquivo referente ao Módulo 2 - Apuração Mensal do ISSQN que
+contenha no mínimo 2 erros de acordo com as descrições contidas no Modelo
+Conceitual da ABRASF tais como Código e descrição do erro; Motivo do erro;
+Solução para a correção do erro; Informação sobre a localização do erro;
+
+d) Emitir relatórios de erros, quando houver;
+
+e) Importar e validar o arquivo referente ao Módulo 2 - Apuração Mensal do
+ISSQN;
+
+f) Assinar digitalmente o arquivo, com certificação dos tipos Al ou A3;
+
+g) Salvar ou enviar o arquivo assinado para processamento;
+
+h) Emitir protocolo de envio, indicando o recebimento do arquivo a ser
+processado;
+
+IH. | O Sistema de Gestão das Informações da DES-IF deverá possibilitar a consulta
+e identificação dos módulos declarados apresentando no mínimo as seguintes
+informações:
+
+a) O acesso ao Sistema de Gestão das Informações da DES-IF poderá ser por
+certificado digital ou login e senha;
+
+b) Possibilitar a consulta do protocolo de recebimento através do Sistema de
+Gestão das Informações da DES-IF;
+
+e) Possibilitar o download do arquivo assinado declarado pela Instituição;
+
+d) O Plano de Contas da Instituição contendo no mínimo o código PGCC,
+nome e descrição da conta PGCC, código da conta COSIF, código DES-
+IF/Tributação, código da conta superior e desdobramento de conta mista;
+
+e) A Tabela de Tarifas por Instituição Financeira contendo códi go de
+identificação da tarifa, código PGCC, data de vigência do valor tabelado,
+valor unitário, valor percentual, desdobramento de conta mista;
+
+f) O demonstrativo da apuração da receita tributável e do ISSQN mensal
+devido por subtítulos, segregados por dependência (agência) contendo no
+mínimo o período de competência dos dados declarados, o código PGCC,
+desdobramento de conta mista, código de tributação DES-IF, conta
+COSIF, receita tributável, dedução, incentivos, base de cálculo, alíquota,
+crédito e débito e ISS retido;
+
+8) A relação das dependências (agencias) informadas no arquivo contendo as
+informações de CNPJ Próprio e inscrição municipal, ISSQN devido e
+ISSQN a recolher;
+
+h) O Balancete Analítico mensal segregado por dependência (agência)
+contendo o período de competência dos dados declarados, códi go PGCC,
+
+conta COSIF, conta superior, desdobramento de conta mista, saldo inicial,
+valor dos créditos, valor dos débitos e saldo final;
+
+=== D01 PAGE 16 ===
+Ele quai]
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+O)
+
+E)
+
+k)
+
+|)
+
+A relação dos módulos pendentes de entrega por Instituição Financeira,
+contendo no mínimo o nome e CNPJ base da Instituição Financeira, Tipo
+do Módulo e competência pendente de entrega;
+
+A relação das contas tributáveis sem movimento econômico por
+Instituição Financeira, contendo o Cóg. PGCC, Nome da Conta PGCC,
+Cód. COSIF e Cód. DES-IF;
+
+Apresentar as diferenças entre os Planos de Contas declarados pela
+Instituição através dos arquivos “Informações Comuns” contendo no
+minimo o Subtítulo PGCC, Nome PGCC, Conta COSIF e Código DES-
+IF
+
+Apresentar relatório de serviços de Remuneração Variável contendo no
+minimo Subtítulo PGCC, Desdobramento de Conta Mista e Código da
+Tarifa;
+
+m) Apresentar relatório de Demonstrativo de Partida de Lançamentos
+
+p)
+
+o)
+
+Contábeis segregados por dependência contendo data de lançamento,
+valor, subtítulo do PGCC, tipo de partida, códi go do evento e descrição da
+operação:
+
+Apresentar relatório de Declarações com Valores de Incentivo Fiscal,
+Dedução e de Débitos;
+
+Apresentar Relatório de Contas de Resultado Devedoras por Instituição
+Financeira contando no mínimo Subtítulo PGCC, Descrição PGCC, Conta
+Superior e COSIF;
+
+Apresentar Relatório de Apuração Mensal Retroativa por Instituição
+Financeira contendo no mínimo o número do protocolo, competência e
+valor do ISS;
+
+Apresentar Relatório de Detalhamento da Apuração Mensal por
+Instituição Financeira contendo no mínimo o número do protocolo,
+competência, base de cálculo e valor do ISS.
+
+5.9. Módulo de Auditoria da DES-IF
+
+O sistema deverá possibilitar a auditoria dos dados declarados pelas instituições
+financeiras apresentando no mínimo as seguintes informações e funcionalidades:
+
+I.
+
+Disponibilizar recurso para análise do PGCC das Instituições Financeiras
+possibilitando o enquadramento ou reenquadramento no código DES-IF,
+mantendo registro do usuário e data em que os reenquadramentos foram
+realizados;
+
+l6
+
+=== D01 PAGE 17 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+IH.
+
+HI.
+
+IV.
+
+VI.
+
+VI.
+
+VHL
+
+IX.
+
+XI
+
+O sistema deverá manter registro do usuário responsável pela auditoria, a data
+em que a auditoria foi iniciada, o nome da Instituição Financeira que está em
+auditoria e o periodo que está sendo fiscalizado;
+
+O sistema deverá apresentar filtros na análise do PGCC possibilitando a
+
+consulta por código COSIF, título contábil COSIF e por conta interna;
+
+O sistema deverá apresentar filtro na análise do PGCC possibilitando a consulta
+
+por contas com ou sem movimento;
+
+O sistema deverá apresentar a quantidade de contas COSIF's informadas no
+
+Plano de Contas da Instituição e a quantidade de contas internas (PGCC)
+
+relacionadas a cada COSIF;
+
+Disponibilizar informação se o Subtítulo PGCC se refere a Tarifa, indicando
+
+percentual ou valor;
+
+Disponibilizar recurso para análise do PGCC das Instituições Financeiras
+
+possibilitando o reenquadramento na conta COSIF, mantendo registro do
+
+usuário e data em que os reenquadramentos foram realizados;
+
+Permitir utilizar reenquadramento de auditorias já realizadas para a mesma
+
+instituição em anos anteriores.
+
+Permitir exportar em Excel todas as informações do PGCC, incluindo os
+
+reenquadramentos realizados na análise do PGCC;
+
+Disponibilizar recurso que possibilite selecionar para quais Contas COSIF o
+
+sistema deve processar as informações e identificar as divergências;
+
+O sistema deverá realizar o cruzamento dos subtítulos declarados no Balancete
+
+Analítico Mensal e Demonstrativo da Apuração da Receita Tributável,
+
+apresentando para cada competência as seguintes divergências:
+
+a) Subtítulos com divergência no saldo declarado (crédito - débito),
+apresentando no mínimo a competência, o subtítulo PGCC divergente,
+desdobramento de conta mista, a conta COSIF, os valores de crédito e débito
+declarados nos módulos de apuração mensal e demonstrativo contábil;
+
+b) Subtítulos não declarados no módulo de apuração mensal que tiveram saldo
+no demonstrativo contábil apresentando no mínimo a competência, o
+subtítulo PGCC divergente, desdobramento de conta mista, a conta C OSIF,
+os valores de crédito e débito declarados no módulo demonstrativo contábil;
+
+c) Subtítulos tributáveis e não declarados no módulo de apuração mensal que
+tiveram saldo no demonstrativo contábil apresentando no mínimo a
+
+competência, o subtítulo PGCC divergente, desdobramento de conta mista, a
+conta COSIF, a alíquota conforme entendimento do fiscal, alíquota declarada
+
+no módulo de apuração mensal e os valores de crédito e débito declarados no
+módulo de apuração mensal;
+
+d) Subtítulos com divergência de alíquota, devido aos reenquadramentos no
+código DES-IF realizados pelo fisco municipal apresentando no mínimo a
+
+17
+
+=== D01 PAGE 18 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XII
+
+XII.
+
+XIV.
+XV.
+
+XVI
+
+XVII.
+
+XVIII.
+
+XIX.
+
+XX.
+
+XXI.
+
+XXII.
+XXIII.
+
+competência, o subtítulo PGCC divergente, desdobramento de conta mista, a
+conta COSIF, a alíquota conforme entendimento do fiscal, alíquota declarada
+no módulo de apuração mensal e os valores de crédito e débito declarados no
+módulo de apuração mensal;
+
+e) Subtítulos com valores a débito (estornos) apresentando no mínimo a
+competência, o subtítulo PGCC divergente, desdobramento de conta mista, a
+conta COSIF, os valores de crédito e débito declarados nos módulos de
+apuração mensal e demonstrativo contábil;
+
+O sistema deverá possibilitar visualizar as divergências consolidadas por
+
+Instituição Financeira;
+
+O sistema deverá permitir a consulta em cada divergência através dos filtros de
+Conta COSIF, Nome PGCC e Subtítulo PGCC;
+
+O sistema deverá apresentar funcionalidade para glosar valores a débito;
+
+O sistema deverá apresentar funcionalidade para “ignorar” as divergências
+eletrônicas;
+
+Para cada divergência o sistema deverá apresentar o total de contas divergentes
+eo valor da base de cálculo não declarada, além do detalhamento de todos os
+subtítulos enquadrados na divergência;
+
+O sistema deverá permitir o bloqueio de envio de declarações retificadoras para
+a Instituição Financeira que está em auditoria;
+
+O sistema deverá disponibilizar a opção de envio de Notificação para
+Retificação de arquivos DES-IF durante o processo de análise das divergências;
+O sistema deverá permitir realizar o Teprocessamento das divergências;
+
+O sistema deverá apresentar relatório das informações declaradas no módulo
+demonstrativo das partidas dos lançamentos contábeis possibilitando a consulta
+por subtítulo e período dos lançamentos, conforme necessidade do fisco;
+
+O sistema deverá possibilitar exportar para o módulo de ação fiscal as
+divergências eletrônicas por Dependência, contendo os dados dos Subtítulos
+divergentes, Conta COSIF, código de Tributação, base de cálculo não declarada
+e ISS não declarado, cujas informações devem compor o processo
+administrativo fiscal;
+
+O sistema deverá possibilitar exportar as informações da auditoria em planilha;
+O sistema deverá possibilitar realizar o comparativo do Balancete Analítico
+Mensal com o ESTBAN (divulgado pelo Banco Central), apresentando as
+divergências por mês.
+
+5.10. Módulo do Simples Nacional
+
+O sistema a ser fornecido pela licitante deverá permitir o registro e monitoramento dos
+contribuintes enquadrados no regime do Simples Nacional, nos termos da LC 123/06,
+
+EAN
+
+NÁ 18
+
+=== D01 PAGE 19 ===
+ELETRO
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+confrontando e permitindo visualizar os dados das Notas Fiscais de Serviços Eletrônicas
+— NES-e emitidas.
+
+O Sistema deverá ser capaz de realizar automaticamente o cruzamento das informações
+contidas nos arquivos disponibilizados pela Receita Federal do Brasil (PGDASD,
+PGDDASD-DAS, PGDASD2018, DASSENDA e PAG), assim como gerar também
+automaticamente as divergências entre o movimento econômico mensal apurado ou
+declarado e o valor declarado e recolhido constantes nos arquivos acima mencionados,
+apresentando no mínimo as seguintes informações:
+
+I Contribuintes que não realizaram a declaração do Documento de Arrecadação
+do Simples Nacional Declaratória - DAS-D e que não emitiram Nota Fiscal de
+Serviços Eletrônica-NFS-e:
+
+IH. Contribuintes que não realizaram a declaração do Documento de Arrecadação
+do Simples Nacional Declaratória - DAS-D e que emitiram Nota Fiscal de
+Serviços Eletrônica - NFS-e;
+
+HI. | Contribuintes que realizaram a declaração do Documento de Arrecadação do
+Simples Nacional Declaratória - DAS-D e não emitiram Nota Fiscal de Serviços
+Eletrônica - NFS-e;
+
+IV. Contribuintes que realizaram a declaração do Documento de Arrecadação do
+Simples Nacional Declaratória - DAS-D e possuem divergência entre o valor
+declarado e o valor constante na Nota Fiscal de Serviços Eletrônica - NFS-e
+referente ao ISS próprio;
+
+V. Contribuintes que realizaram a declaração do Documento de Arrecadação do
+Simples Nacional Declaratória - DAS-D e possuem divergência entre o valor
+declarado e o valor constante na Nota Fiscal de Serviços Eletrônica - NFS-e
+referente ao ISS retido;
+
+VI. Contribuintes que realizaram a declaração do Documento de Arrecadação do
+Simples Nacional Declaratória - DAS-D cujo pagamento não foi realizado;
+
+VII. Contribuintes que declaram atividade de Escritório de Contabilidade na DAS-
+D, mas que não possuem esta atividade no cadastro;
+VIII. Contribuintes que declararam valor Fixo na DAS-D, mas que não estão
+cadastrados como Estimados;
+
+IX. O sistema deverá apresentar informações sobre o potencial do imposto referente
+as divergências geradas;
+
+X. O sistema deverá possibilitar a emissão, de forma individual ou em lotes
+(contendo uma divergência ou todas as divergências identificadas), de
+Intimações e Termos de Exclusão do Simples Nacional, com redação a ser
+inserida pela autoridade tributária responsável pela emissão;
+
+19
+
+
+=== D01 PAGE 20 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XI.
+
+XII
+
+XII.
+
+XIV.
+
+XV.
+
+XVI.
+
+XVII,
+
+O sistema deverá permitir o envio automático das referidas notificações para a
+
+Caixa Postal Eletrônica do respectivo contribuinte;
+
+O sistema deverá conter o módulo de administração que registre os eventos
+
+associados relativos ao Termo de Exclusão para possibilitar que o corpo de
+
+fiscalização do Município possa fazer a gestão do processo de exclusão do
+
+Contribuinte do Simples Nacional:
+
+O sistema deverá disponibilizar relatórios que possibilitem a visualização das
+
+divergências geradas entre o cruzamento das informações das Notas Fiscais de
+
+Serviços Eletrônicas - NFS-e emitidas com os arquivos disponibilizados pela
+
+Receita Federal, apresentando as informações:
+
+a) Contribuintes com divergências do tipo "Diferença de base de cálculo de ISS
+Próprio"
+
+b) Contribuintes com divergências do tipo "Diferença de base de cálculo de ISS
+Retido"
+
+c) Contribuintes com divergências do tipo "Com DAS-D declarada sem emissão
+de NFS-e"
+
+d) Contribuintes com divergências do tipo "Sem DAS-D declarada com emissão
+de NFS-e"
+
+e) Contribuintes com divergências do tipo "Sem DAS-D declarada e sem
+emissão de NFS-e"
+
+f) Contribuintes com divergências do tipo "Pagamento de DAS-D não
+identificado"
+
+8) Contribuintes com divergências do tipo "Declaração indevida de atividade de
+Escritório Contábil"
+
+Através da importação dos arquivos de parcelamentos realizados na Receita
+
+Federal o sistema deverá identificar e suspender a geração das divergências
+
+identificadas no item VI acima, cujos períodos de apuração estão inseridos em
+
+parcelamentos;
+
+O sistema deverá permitir a geração individual ou em lotes das divergências
+
+para a geração dos arquivos contendo as Intimações e Termos de Exclusão nos
+
+formatos exigidos pelo Domicílio Tributário Eletrônico — DTE da Receita
+
+Federal;
+
+Através da importação dos arquivos de eventos disponibilizados pela receita
+
+federal o sistema deverá permitir a consulta do histórico dos eventos do
+
+contribuinte no Simples Nacional;
+
+O sistema deverá possibilitar a importação dos arquivos DAF607
+
+disponibilizados pelo Banco do Brasil e apresentar no mínimo as seguintes
+
+informações:
+
+a) Permitir a consulta dos valores arrecadados por competência ou por data de
+recebimento;
+
+20
+
+=== D01 PAGE 21 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+b) Permitir a consulta dos valores arrecadados por períodos;
+
+c) Permitir a consulta dos valores arrecadados por tipo de origem da guia;
+
+d) Permitir a consulta dos valores arrecadados por faixa de valores;
+
+e) Apresentar gráficos com informações sobre os valores arrecadados;
+
+f) Apresentar a relação das guias constantes nos arquivos importados contendo
+no mínimo as informações de nº da guia, competência, valor principal, valor
+de juros, valor de multa e data de recebimento;
+
+g) Possibilitar exportar as informações dos valores recebidos em planilha Excel;
+
+5.11. Educação Fiscal
+
+O sistema deverá possuir procedimentos que permitam ao Município executar
+prioritariamente um processo de educação fiscal aos contribuintes permitindo aos
+mesmos a autorregularização de sua situação de acordo com os termos do 83º do art. 34
+da Lei Complementar nº. 123/2006.
+
+O sistema deverá ser capaz de:
+
+E
+
+II.
+
+HI.
+
+Possibilitar ao Contribuinte Optante do Simples Nacional que imediatamente ao
+
+acessar o sistema de gestão do ISSQN com login e senha, visualizar as
+
+informações da quantidade de divergências constantes nas especificações do
+
+módulo do Simples Nacional descrito neste Termo de Referência, possibilitando
+
+aos mesmos o acesso aos detalhes das referidas divergências;
+
+O ambiente de acesso às divergências do Simples Nacional deverá conter as
+
+divergências enquadradas apresentando as seguintes informações:
+
+a) Os critérios utilizados para a geração das divergências;
+
+b) Os valores utilizados nas análises das NFS-e e dados declarados nos
+arquivos disponibilizados pela Receita Federal;
+
+c) A descrição de como regularizar a divergência.
+
+O ambiente de acesso às divergências do Simples Nacional deverá conter
+
+também as informações abaixo sem a necessidade de o usuário ter que navegar
+
+em diversas telas para identificar as demais informações sobre as divergências
+
+geradas:
+
+a) Os principais dados do DAS-D declarado pelo contribuinte contendo no
+
+mínimo as informações de CNPJ, regime de apuração, receita e atividade
+declarada;
+
+b) Acesso ao PDF das Notas Fiscais Eletrônicas de Serviços envolvidas na
+divergência gerada;
+
+5.12. Módulo de Registro Eletrônico para Dedução de Materiais
+
+=== D01 PAGE 22 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+O Sistema deverá disponibilizar um módulo para permitir que o Município possa
+automatizar o controle das deduções de materiais e serviços utilizados no setor da
+construção civil, contendo no mínimo as seguintes funcionalidades:
+
+I Possibilitar que os proprietários das obras possam realizar o cadastramento de
+suas obras e que cada prestador de serviços do setor de construção civil possa
+se vincular a obra, escolhendo a sua opção pelo regime de dedução dos materiais
+aplicados ou pelo regime de estimativa de materiais;
+
+IH. Possibilitar que a autoridade fiscal do Município aprove ou rejeite a solicitação
+de cadastramento da Obra;
+
+HI. Permitir que no regime de estimativa de materiais o Município determine um
+percentual a ser aplicado para a estimativa;
+
+IV. — Impedir que o prestador de serviços adote mais de um regime de dedução de
+materiais na mesma obra;
+
+V. — Impedir que o prestador de serviço proceda com a substituição do tipo de regime
+após a emissão da primeira NFS-e relacionada à obra;
+
+VI Possibilitar que os prestadores de serviços possam realizar o upload e o
+armazenamento do contrato de prestação de serviço no formato digital (PDF)
+ou imagem;
+
+VII. Permitir que os créditos de dedução somente sejam originados por documentos
+eletrônicos tais como da Nota Fiscal de Serviços Eletrônica - NFS-e (ISS), Nota
+Fiscal Eletrônica - NF-e e da Nota Fiscal Consumidor Eletrônica - NFC-e
+(ambas do ICMS) em formato XML, bem como a leitura do XML do documento
+que deverá registrar os dados do prestador de serviços de outro Município
+quando o Tomador de serviços for uma empresa do Município;
+
+VIII. Os arquivos XML dos documentos eletrônicos a serem registrados no módulo
+deverão ter a sua autenticidade e validade comprovada nas esferas Estadual e
+Municipal;
+
+IX. O módulo deverá possibilitar que o Município defina quais produtos e serviços
+terão os valores inseridos no saldo dedutível;
+
+X. Possibilitar que o cálculo dos créditos seja realizado automaticamente e sua
+utilização deverá ser parametrizada nos limites de abatimentos vigentes no
+Município;
+
+XI. Permitir que os contribuintes possam acompanhar os registros de entrada,
+resgates e dos saldos contabilizados;
+
+XIL | Apresentar representações gráficas que permitam aos gestores do Município e
+aos prestadores de serviços visualizarem o histórico de movimentações de cada
+obra;
+
+=== D01 PAGE 23 ===
+FE Tronco ms
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XII.
+
+XIV.
+
+XV.
+
+XVI.
+
+Xv.
+
+XVII.
+
+XIX.
+
+Possibilitar que o contribuinte cadastre um depósito onde será armazenado os
+produtos a serem utilizados em todas as obras da mesma construtora;
+
+Permitir a importação de materiais adquiridos somente através de Nota Fiscal
+Eletrônica — NF-e para o depósito ou obra, previamente cadastrada;
+
+Permitir a transferência de materiais entre obras e/ou depósitos de um mesmo
+prestador, previamente cadastrados, somente através de Nota Fiscal Eletrônica
+de Simples Remessa;
+
+Impedir que seja gerado saldo dedutível de materiais direcionados para
+depósitos:
+
+Garantir que um determinado documento fiscal importado para um depósito ou
+para uma obra, não possa também ser aplicado em um outro depósito ou em uma
+outra obra;
+
+Garantir que as deduções de materiais e subempreitadas utilizadas nas Notas
+Fiscais de Serviços Eletrônicas — NFS-e não ultrapassem o saldo disponível em
+cada obra
+
+Garantir que o saldo dedutível referente ao valor da base de cálculo de uma
+subempreitada seja incluído na respectiva obra.
+
+5.13. Módulo de Business Intelligence — BI — ISSQN
+
+A ferramenta deverá gerenciar e disponibilizar consultas que permitam que a fiscalização
+possa, de forma intuitiva, analisar diversos aspectos da tributação ao longo de
+determinados períodos de tempo, transformando os dados armazenados em informações
+relevantes para a tomada de decisão estratégica. O módulo do BI ISSQN deverá também
+disponibilizar 02 acessos para os usuários do Município e oferecer minimamente os
+seguintes recursos
+
+Análises e relatórios financeiros:
+
+a) Evolução dia a dia da arrecadação do mês corrente comparando com o mesmo
+mês do ano anterior;
+
+b) Arrecadação acumulada até o mês corrente comparada com o mesmo mês no
+ano anterior;
+
+c) Apuração mensal de débitos para um ano selecionado e anual dos últimos 5
+anos, permitindo detalhar por um ranking dos maiores contribuintes e, a partir
+
+do contribuinte, até o detalhe do débito;
+d) Arrecadação mensal de débitos para um ano selecionado e anual dos últimos
+
+5 anos, permitindo detalhar por um ranking dos maiores contribuintes ea
+partir do contribuinte, até o detalhe do pagamento;
+e) Apuração versus Arrecadação por mês para um ano selecionado;
+
+=== D01 PAGE 24 ===
+z
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+H.
+
+f) Variação anual de apuração e arrecadação para um mês selecionado ou
+acumulado do ano, permitindo detalhar por um ranking das maiores variações
+por contribuinte;
+
+8) Comparativo anual mês a mês de apuração dos últimos 4 anos;
+
+h) Comparativo anual mês a mês de arrecadação dos últimos 4 anos:
+
+i) Débitos inadimplentes por faixa de vencimento e mês de vencimento,
+permitindo detalhar por um ranking dos maiores contribuintes e, a partir do
+contribuinte, até o detalhe do débito.
+
+j) Ranking de débitos apurados e arrecadados por tipo de serviço, para um mês
+selecionado ou acumulado no ano, permitindo detalhar por um ranking dos
+maiores contribuintes e, a partir do contribuinte, até o detalhe do débito;
+
+k) Ranking de débitos apurados e arrecadados por CNAE, para um mês
+selecionado ou acumulado no ano, permitindo detalhar por um ranking dos
+maiores contribuintes e, a partir do contribuinte, até o detalhe do débito:
+
+1) Disponibilizar um relatório com ranking dos principais Tomadores,
+permitindo detalhar por um ranking dos maiores prestadores do tomador
+selecionado e, a partir do prestador, até o detalhe do débito;
+
+m) Disponibilizar um relatório com ranking dos principais prestadores,
+permitindo detalhar por um ranking dos maiores tomadores do prestador
+selecionado e, a partir do tomador, até o detalhe do débito;
+
+n) Os relatórios deverão permitir filtros por ano e mês, arrecadação, tipo de
+serviço, CNAE, tipo de débito, origem lançamento e optante/não optante do
+Simples Nacional, dependendo do escopo da informação apresentada;
+
+o) Disponibilizar um link para acesso direto ao espelho da NFS-e em todos os
+relatórios de detalhamento de débito ou pagamento;
+
+p) Todos os valores de débitos em aberto deverão ser atualizados diariamente
+com aplicação de encargos para débitos em atraso, mantendo a possibilidade
+de visualizar o valor principal ou o valor com encargos.
+
+Análise e relatórios fiscais (NFS-e emitidas, canceladas e de serviços tomados):
+
+a) Histórico mensal de valor de ISS, base de cálculo ou quantidades de NFS-e
+do ano corrente e ano anterior;
+
+b) Valor de ISS, base de cálculo ou quantidades de NFS-e por mês ou por ano
+(últimos 5 anos), permitindo detalhar por um ranking dos maiores prestadores
+e, a partir do prestador, até o detalhe da NFS-e:
+
+c) Variação anual valores de ISS, base de cálculo ou quantidades de NF S-e, para
+um mês selecionado ou acumulado do ano, permitindo detalhar por um
+
+ranking das maiores variações por prestador;
+d) Comparativo anual mês a mês de valor de ISS, base de cálculo ou quantidade
+de NFS-e dos últimos 4 anos;
+
+o) nm
+
+=== D01 PAGE 25 ===
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+HI.
+
+Iv.
+
+e)
+f)
+
+8)
+
+h)
+
+E)
+
+Valor de ISS ou quantidades de NFS-e emitidas por UF ou por município,
+permitindo selecionar incidência dentro e fora do município sede;
+
+Análise comparativa por mês de emissão versus mês de competência de NFS-
+e emitidas;
+
+Ranking de valor de ISS ou quantidades de NFS-e emitidas por tipo de
+serviço, para um mês selecionado ou acumulado no ano, permitindo detalhar
+por um ranking dos maiores prestadores e, a partir do prestador, até o detalhe
+da NFS-e;
+
+Ranking de valores de ISS ou quantidades de NFS-e emitidas por CNAE,
+para um mês selecionado ou acumulado no ano, permitindo detalhar por um
+ranking dos maiores prestadores e, a partir do prestador, até o detalhe da NFS-
+e,
+
+Todos os painéis gerenciais, rankings e relatórios de NFS-e deverão permitir
+filtros por ano e mês, tipo de serviço, CNAE, retenção (ISS próprio e ISS
+retido), regime de tributação, exigibilidade, optante/não optante do Simples
+Nacional, incidência (devido dentro e fora do Municí pio) e incentivo fiscal;
+Disponibilizar um link para acesso direto ao espelho da NFS-e a partir dos
+relatórios de detalhamento NFS-e.
+
+Análises e relatórios do cadastro de contribuintes:
+
+a)
+
+b)
+
+d)
+
+Total de pessoas cadastradas, indicando o percentual de contribuintes e não
+contribuintes por tipo de pessoa;
+
+Total de contribuintes cadastrados por regime de tributação, optantes do
+Simples Nacional e não optantes, localidade do contribuinte (dentro ou fora
+do município), permitindo detalhar o total de contribuintes por cidade do
+contribuinte e por contribuinte;
+
+Apresentar geograficamente a quantidade de contribuintes cadastrados em
+mapas por UF ou cidade, identificando as maiores e menores quantidades
+com gradação de cores;
+
+Relatório que faça o cruzamento do cadastro da Receita Federal com o
+cadastro do Município apontando as principais diferenças cadastrais:
+
+Disponibilizar um Portal de Inteligência Fiscal para ser o ponto único de acesso
+dos usuários, que deverá ter os seguintes recursos mínimos:
+
+a)
+b)
+e)
+
+d)
+
+Acesso através de login e senha permitindo que o usuário possa definir a
+própria senha, bem como alterá-la;
+
+Área de trabalho sem permissão de edição pelos usuários, onde todos os
+painéis e relatórios padrões estarão publicados;
+
+Área de trabalho pública para que os usuários autorizados possam publicar
+painéis e relatórios para compartilhar com os demais usuários;
+
+Área de trabalho pessoal para todos os usuários, para que esses possam salvar
+seus painéis e relatórios para consumo próprio.
+
+25
+
+=== D01 PAGE 26 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+VI.
+
+VII.
+
+VHL.
+
+IX.
+
+XI.
+
+Disponibilizar uma base de dados financeiros para que os usuários finais possam
+
+construir seus próprios painéis e relatórios;
+
+Disponibilizar uma base de dados de NFS-e para que os usuários finais possam
+
+construir seus próprios painéis e relatórios;
+
+Disponibilizar uma ferramenta para que o usuário possa elaborar seus próprios
+
+painéis e relatórios, em interface gráfica e intuitiva, de fácil aprendizado, que
+
+não requeira conhecimento técnico, permitindo cruzar e consolidar as
+
+dimensões, atributos e medidas disponibilizadas em modelos de dados por
+
+assunto de fácil compreensão. Os painéis e relatórios construídos pelos usuários
+
+poderão ser salvos no portal para consumo próprio ou para serem
+
+compartilhados com os demais usuários;
+
+A ferramenta para construção de painéis e relatórios deverá oferecer os
+
+seguintes recursos mínimos para os usuários:
+
+a) Permitir combinar gráficos, tabelas, listas, textos, símbolos, imagens na
+mesma página;
+
+b) Disponibilizar diferentes tipos de visualizações gráficas tais como: barras,
+colunas, pizza, linhas, dispersão, cascata e mapa geográfico;
+
+c) Disponibilizar diferentes tipos de visualizações não gráficas tais como:
+tabelas cruzadas, listas e sumário de valor;
+
+d) Permitir criar várias abas no mesmo relatório;
+
+e) Permitir ranquear os valores apresentados;
+
+f) Permitir customizar as paletas de cores dos gráficos;
+
+8) Filtrar automaticamente os dados das demais visualizações selecionando um
+dado de um determinado gráfico ou tabela;
+
+h) Criar cálculos aritméticos, textuais, condicionais, datas e sumarizações;
+
+i) Permitir navegação hierárquica (drill-down);
+
+)) Permitir criar filtros globais aplicados a todas as abas e filtros locais aplicados
+a apenas uma aba;
+
+k) Permitir aplicar diferentes tipos de formação: fontes, fundo, cores, bordas,
+número e data;
+
+1) Permitir criar formação condicional baseado em al gum critério;
+
+m) Permitir criar navegação entre visualizações compartilhando filtros (drill
+through);
+
+Permitir que o usuário possa exportar os resultados dos painéis e relatórios
+
+padrões, bem come os publicados pelo próprio usuário, para Excel, PDF ou
+
+arquivo CSV,
+
+Permitir que o usuário possa enviar resultados dos painéis e relatórios padrões,
+
+bem como os publicados pelo próprio usuário, por e-mail;
+
+Permitir que os relatórios painéis e relatórios padrões, bem como os publicados
+
+pelo próprio usuário, possam ser visualizados em dispositivo móvel;
+
+=== D01 PAGE 27 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XII.
+
+5.14.
+
+Carga diária automática e incremental das bases de dados do sistema Business
+Intelligence, adicionando novas informações e atualizando informações já
+existentes.
+
+Módulo de Ação Fiscal
+
+O sistema deverá conter módulo para permitir a gestão das atividades de fiscalização
+tributária, para uso da autoridade fiscal, possibilitando o planejamento e o controle das
+ações fiscais com base nas informações coletadas, contendo no mínimo as seguintes
+configurações:
+
+1.
+
+H
+
+HI.
+
+IV.
+
+VI.
+
+Possibilitar a criação e configuração de uma Ordem de Serviço contendo no
+mínimo as seguintes informações:
+a) Dados do Contribuinte;
+b) Número;
+c) Data da criação;
+d) Responsável pela criação;
+e) Situação/Status;
+f) Tipo;
+g) Prazo de atendimento;
+h) Assunto;
+i) Número do protocolo ou processo administrativo;
+j) Campo para descrição;
+Possibilitar a delegação do fiscal responsável no momento da abertura da Ordem
+de Serviço;
+Possibilitar a substituição do fiscal responsável pela Ordem e Serviço, sendo
+facultativa a substituição somente ao Fiscal Gestor ou ao Fiscal responsável por
+atua na ordem de serviço;
+Possibilitar cadastrar um grupo de fiscais responsáveis para acompanhamento
+de uma ordem de serviço;
+O sistema deverá permitir que o Fiscal Gestor remova um ou mais fiscais de
+uma ordem de serviço que contenha um grupo, devendo permanecer no mínimo
+um fiscal responsável;
+Permitir as seguintes parametrizações:
+a) Possibilitar a configuração do sistema para bloquear automaticamente
+os débitos existentes referente ao período fiscalizado, impedindo o
+Contribuinte de acessá-los para impressão da guia;
+b) O sistema deverá permitir configurar que a geração da multa punitiva
+por competência do período fiscalizado ou através do registro de único
+
+valor;
+É 29
+
+=== D01 PAGE 28 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+VII
+
+VII.
+
+IX.
+
+XI.
+
+XII.
+
+XII
+
+XIV.
+
+XV.
+
+XVI.
+
+XVII.
+
+XVIII.
+
+XIX,
+
+mesma guia a multa punitiva correspondente;
+
+Possibilitar que no trâmite das Ordens de Serviços contenha os seguintes
+documentos:
+
+a) TIF — Termo de Início de Fiscalização;
+
+b) Intimação/Notificação:
+
+c) Termo de Recepção de Documentos;
+
+d) Termo de Devolução de Documentos;
+
+e) TCF - Termo de Conclusão de F iscalização;
+
+f) Auto de Infração para Obrigação Pri ncipal.
+O sistema deverá possibilitar ao usuário, fiscalizar, numa mesma Ordem de
+Serviço, o ISS próprio e ISS retido;
+Permitir a emissão de Auto de Infração de Obrigação Acessória e geração da
+multa punitiva correspondente;
+
+a Ordem de Serviço;
+
+Possuir mecanismo para o envio de todos os termos emitidos através do DEC —
+Domicílio Eletrônico do Contribuinte;
+
+O sistema deve registrar os dados do usuário que fez a leitura da mensagem
+enviada pelo DEC, contendo data e hora;
+
+O sistema deverá notificar o Contribuinte da existência de uma nova mensagem
+
+Possibilitar o preenchimento dos dados oriundos da ação fiscal em planilhas
+customizadas de acordo com a legislação vigente, contendo no mínimo a
+
+=== D01 PAGE 29 ===
+E Treenassiom us] 7
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XXI.
+
+XXII.
+
+XXIII.
+
+XXIV.
+XXV.
+XXVI.
+XXVII.
+XXVII.
+
+XXIX.
+XXX.
+
+XXXI.
+
+XXXII
+
+XXXIII.
+
+XXXIV.
+
+5.15. Requisitos de Atribuição de
+
+Competência, o ano e o tributo fiscalizado, a base de cálculo, a alíquota e a
+atividade;
+
+O sistema deverá permitir a criação da Ordem de Serviço caso o número do
+Processo/protocolo informado pelo usuário já esteja associado a outra Ordem de
+Serviço;
+
+Permitir o registro de descontos da multa por infração de acordo com a
+legislação municipal;
+
+Permitir a impressão de guias para pagamento do Auto de Infração;
+Possibilitar ao Fiscal Gestor prorrogar uma Ordem de Serviço;
+
+Possibilitar ao Fiscal Gestor suspender uma ordem de serviço:
+
+Possibilitar ao Fiscal Gestor cancelar uma ordem de serviço;
+
+Possibilitar a impressão dos documentos no formato RD
+
+Possibilitar que a fiscalização solicite documentos ao Contribuinte através da
+Ordem de Serviço;
+
+Permitir ao Contribuinte enviar os documentos solicitados pela fiscalização
+através da Ordem de Serviço;
+
+O sistema deverá apresentar para o usuário interno um alerta/pop-up sobre as
+Ordens de Serviços com prazos vencidos, ou que estiverem prestes a vencer,
+contendo a informação das Tespectivas datas;
+
+O sistema deverá conter o módulo de administração que registre os eventos
+associados relativos ao Auto de Infração para possibilitar que o corpo de
+fiscalização do Município possa fazer a gestão do processo, contendo os
+seguintes requisitos:
+
+a) Registrar recursos de primeira e segunda instância;
+
+b) Remover débitos, conforme determinação no Parecer do recurso;
+
+Créditos ao Tomador do Serviço e de Controle e
+
+Gestão de Cam panhas de Premiação
+
+=== D01 PAGE 30 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+Disponibilizar módulo no sistema para permitir o gerenciamento de campanhas de
+premiação e de geração de créditos fiscais de ISSQN para controle e realização de
+sorteios, contendo no mínimo as seguintes funcionalidades:
+
+É Possibilitar o cadastramento do usuário para acesso através de CPF e senha;
+IH. Possibilitar o cadastramento da conta bancária para recebimento do prêmio em
+espécie;
+
+HI Possibilitar o cadastramento da inscrição do Imóvel e o percentual do crédito
+que cada imóvel poderá ser utilizado para abatimento do IPTU:
+
+IV. O sistema deverá permitir a geração do crédito para o tomador do serviço de
+acordo com os dados da respectiva NFS-e emitida;
+
+V. Permitir o armazenamento dos dados das NFS-e emitidas pelo sistema de gestão
+do ISSQN, bem como dos dados dos participantes da campanha;
+
+VI Permitir a geração de relatório (em CSV e PDF) dos créditos gerados filtrando
+pela razão social/nome ou documento do tomador, situação do crédito e período
+de geração do crédito;
+
+VII. — Permitir a parametrização dos cupons que deverão ser gerados de acordo com
+suas séries: mensal, bimestral, trimestral, semestral, anual ou por sorteio;
+
+VII Permitir a geração dos cupons automaticamente, contendo a numeração e
+número de série para realização dos sorteios;
+
+IX. Permitir que cada NFS-e emitida gere apenas um cupom, que deverá ter
+numeração única;
+
+X. Possibilitar a consulta dos cupons pelo documento do tomador, pela situação
+dos cupons e pelos sorteios realizados;
+
+XI. | Permitir cadastrar dados dos sorteios tais como: número e data da realização do
+concurso, valor do prêmio a ser sorteado, descrição e números da loteria federal
+que irão compor o cupom ganhador, séries que irão participar do sorteio e
+quantidade de dígitos que deverá compor o número sorteado;
+
+XII. O sistema deve permitir que o Município realize simulações de testes dos
+sorteios;
+XII Permitir o gerenciamento das informações das pessoas contempladas nos
+sorteios e as entregas de prêmios;
+XIV. Disponibilizar relatório das informações dos sorteios;
+XV. Possibilitar a divulgação das informações dos sorteios na tela inicial do sistema.
+
+5.16. Processamento de Arquivos SIAFI
+
+O Sistema Integrado de Gestão do ISS deverá possuir um módulo que permita o
+tratamento das informações de repasse do ISS obtidas através do Banco do Brasil,
+referente as retenções dos Órgãos Federais.
+
+pra
+
+=== D01 PAGE 31 ===
+ESTADO DE SERGIPE
+PREF EITURA MUNICIPAL DE LARANJEIRAS
+
+O sistema deverá ser capaz de:
+
+IL Utilizar os dados recebidos do Tesouro Nacional através de arquivos de retorno
+enviados pelo Banco do Brasil, relativos às retenções de ISS realizadas pelos
+Órgãos Públicos Federais:
+
+H. Apresentar as informações da consolidação dos dados resultantes da
+escrituração automática dos documentos referentes às retenções pelos órgãos
+públicos federais;
+
+HI Possibilitar a escrituração manual dos documentos referente às retenções pelos
+órgãos públicos federais que não foram escriturados automaticamente;
+
+IV. Permitir a consulta dos documentos de retenção que foram devidamente
+consolidados;
+
+V. Apresentar informações que demonstrem os dados dos documentos fiscais
+emitidos pelos prestadores de serviços estabelecidos dentro ou fora do
+Município, e os dados provenientes do processamento dos arquivos obtidos
+junto ao Banco do Brasil (SIAFI);
+
+VI Possibilitar a impressão do relatório em pdf ou excel.
+
+5.17. Caixa Postal Eletrônica
+
+deverá disponibilizar uma Caixa Postal Eletrônica que permita ao Município enviar
+mensagens eletrônicas aos contribuintes sendo a comunicação considerada pessoal para
+todos os efeitos legais e sendo realizada a mesma na efetivação da consulta eletrônica
+pelo contribuinte ou no prazo máximo definido pela legislação municipal.
+
+A Caixa Postal Eletrônica deverá gerenciar e controlar à comunicação do Município para
+o Contribuinte. As informações de interesse do contribuinte serão enviadas através desta
+Caixa Postal Eletrônica, cujo acesso será restrito aos usuários autorizados de forma a
+garantir o sigilo, a identificação, a autenticidade ea integridade das comunicações e ter
+as seguintes funcionalidades:
+
+L O envio das informações para a Caixa Postal Eletrônica será realizado
+automaticamente, ou de forma manual, após a emissão dos documentos
+
+eletrônicos tais como Notificação, Intimação, Auto de Infração, entre outros,
+gerados através do sistema de gestão do ISSQN;
+
+IH. A Caixa Postal Eletrônica deverá apresentar as informações separadamente e
+deverá permitir que os Prazos para os contribuintes cumprirem as obrigações
+sejam parametrizáveis de acordo com a legislação municipal;
+
+31
+
+=== D01 PAGE 32 ===
+Eneias 7
+
+o cd
+ESTADO DE SERGIPE
+
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+HI.
+
+IV.
+
+VI.
+
+VII.
+
+VHI.
+
+IX.
+
+5.18.
+
+O acesso a Caixa Postal Eletrônica pelos Contribuintes poderá ser realizado por
+Certificado Digital ou por login e senha;
+
+Ao acessar o site do Município o usuário deverá identificar a existência de
+mensagem na Caixa Postal Eletrônica;
+
+Deverá permitir que o contribuinte acesse o teor da mensagem bem como ter à
+visualização e identificação dos documentos já lidos e daqueles que ainda não
+foram lidos;
+
+Deverá apresentar a informação da data/hora/minuto e segundo de
+abertura/leitura da informação que será gravada automaticamente no momento
+em que o contribuinte acessar o conteúdo da respectiva mensagem:
+
+O início da contagem do prazo legal deverá ocorrer a partir da data em que o
+contribuinte acessou o conteúdo da mensagem recebida ou a partir do prazo
+máximo permitido pela legislação;
+
+Deverá permitir a inclusão de um parâmetro que defina qual o prazo que o a
+Caixa Postal Eletrônica deverá considerar como “mensagem recebida
+tacitamente” nos casos de os contribuintes não acessarem a mesma no prazo
+legalmente determinado;
+
+Ao acessar o Domicílio Eletrônico do Contribuinte, permitir que o Contribuinte
+exporte em PDF o documento recebido.
+
+Módulo de Mensageria
+
+O sistema deverá conter opções de comunicação com os Contri buintes, apresentando no
+mínimo as seguintes funcionalidades:
+
+H.
+
+HI
+
+IV.
+
+Permitir o cadastramento de alertas a ser exibido para um Contribuinte ou um
+grupo específico de Contribuintes assim que os usuários autorizados pelos
+mesmos realizarem o acesso ao sistema;
+
+Possibilitar que seja bloqueado o acesso as funcionalidades do sistema enquanto
+O usuário não faça a leitura do alerta e marque como “lido”;
+
+Permitir ao usuário interno o cadastramento de uma mensagem para um
+Contribuinte ou um grupo específico de Contribuintes e que o usuário só possa
+visualizar ao acessar caso o mesmo possua a respectiva autorização;
+
+Permitir ao usuário interno o cadastramento de uma notícia para ser apresentada
+
+na tela inicial do sistema:
+Permitir que o contribuinte responda à mensagem ou alerta enviado através da sua
+
+caixa postal;
+Permitir a inclusão de mensagens de notícias no portal de acesso ao sistema de
+gestão do ISSQN para visualização sem a necessidade do acesso via login e senha;
+
+Lo
+to
+
+=== D01 PAGE 33 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+VII.
+
+Permitir a interação entre o município e o Contribuinte, ou vice e versa,
+possibilitando a realização de um fórum sobre determinado assunto.
+
+5.19. Módulo de Dívida Ativa
+
+O sistema deverá conter o Módulo de Dívida Ativa para o ISSQN apresentando no
+mínimo as seguintes funcionalidades:
+
+Hm
+
+H.
+
+HI.
+
+Iv.
+
+VI.
+VII.
+
+VIII.
+IX.
+
+XI.
+
+Possibilitar a realização automática da análise do cadastro identificando os
+contribuintes que estão com dados cadastrais incompletos permitindo que a
+fiscalização realize as ações necessárias para a correção do cadastro antes de
+liberar a inscrição dos débitos do contribuinte em Dívida Ativa;
+
+Bloquear automaticamente a inscrição de débito Dívida Ativa dos que já estão
+prescritos,
+
+Permitir que a autoridade fiscal possa desbloquear um débito bloqueado
+automaticamente por prescrição e inserir o mesmo em Divida Ativa;
+Possibilitar a seleção dos débitos passíveis de inscrição em Dívida Ativa por
+filtros tais como:
+
+a) CNPJ;
+
+b) Inscrição Municipal;
+
+c) Origem do Lançamento;
+
+d) Número do Débito;
+
+e) Tipo do Tributo;
+
+f) Período de Competência:
+
+8) Período de Vencimento;
+
+h) Faixa de Valores;
+
+i) Situação dos Débitos;
+
+Deverá gerar automaticamente o número da Inscrição e o Livro de Inscrição em
+Dívida Ativa contendo as informações das numerações do livro e da folha;
+Possibilitar a geração do termo de Inscrição em Dívida Ativa;
+
+Permitir a geração do DAM para o pagamento ou parcelamento dos débitos
+Inscritos em Dívida Ativa conforme regras definidas pela legislação munici pal;
+Possibilitar a geração da Certidão de Dívida Ativa;
+
+Possibilitar a geração do Extrato da Certidão de Dívida Ativa contendo os
+
+valores atualizados dos débitos inseridos na Certidão de Divida Ativa;
+Permitir a customização da Certidão de Divida Ativa;
+
+Permitir a geração do DAM para o pagamento a vista pelo contribuinte ou
+parcelamento da Certidão de Dívida Ativa conforme regras definidas pela
+
+legislação municipal:
+E 5
+
+ND)
+
+=== D01 PAGE 34 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XII.
+
+XII.
+
+XIV.
+
+XV.
+
+XVI.
+
+XVII
+
+5.20.
+
+Conter a opção para a inclusão do percentual de honorários na emissão da
+Certidão de Dívida Ativa;
+
+O sistema deverá permitir consultar as situações das Certidões de Dívida Ativa
+emitidas;
+
+Permitir a consulta e a exportação em PDF ou Excel das informações das dívidas
+constantes no módulo de Dívida Ativa;
+
+Permitir que a procuradoria municipal possa acessar as Certidões de Dívida
+Ativa para a emissão da Petição Inicial;
+
+Permitir que a procuradoria gere o Documento de Arrecadação Municipal para
+pagamento do débito encaminhado para a execução fiscal;
+
+Permitir que a Procuradoria possa realizar o parcelamento do débito
+encaminhado para a execução fiscal.
+
+Requisitos de Relatórios e Consultas
+
+O sistema de gestão do ISSQN deve permitir a geração de relatórios que possibilitem ao
+corpo de fiscalização e a administração tributária acompanharem o comportamento da
+evolução de arrecadação do Município através dos históricos comparativos entre os
+exercícios fiscais e períodos de competência, permitindo a realização de análises
+gerenciais e financeiras. Dentre as funcionalidades, destacam-se:
+
+I.
+H.
+HI.
+Iv.
+
+V.
+VI,
+
+VII
+VII.
+IX.
+
+XI.
+XII.
+XI.
+XIV.
+XV.
+XVI.
+
+Consultar os registros do Cadastro Econômico de Contribuintes;
+
+Consultar as tabelas de atividades e alíquotas do Município;
+
+Permitir a realização de consultas da arrecadação por atividade do CNAE;
+Permitir a realização de consultas de arrecadação por tipo de atividade de
+serviço do Município;
+
+Permitir a realização de consultas dos créditos gerados pelo Sistema;
+
+Permitir a consulta de contribuintes por tipo de atividade de serviço do
+Município;
+
+Permitir a consulta de débitos com a situação “Em Aberto”;
+
+Permitir a consulta de débitos com a situação “parcelado”;
+
+Permitir a consulta de débitos com a situação “quitado”;
+
+Permitir a consulta de débitos com a situação “cancelado”
+
+Permitir a consulta dos maiores prestadores e tomadores de serviço;
+
+Permitir a consulta dos maiores contribuintes inadimplentes,
+
+Permitir a consulta de NFS-e “Canceladas” ou “Substituídas”:
+
+Permitir a consulta de NFS-e Avulsas emitidas por pessoas físicas:
+
+Permitir a consulta de NFS-e emitidas com a descrição dos serviços;
+
+Permitir a consulta de parcelamento emitidos;
+
+ME2
+
+=== D01 PAGE 35 ===
+n PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XVII. Permitir a consulta de parcelamentos cancelados;
+
+XVIII. Permitir a consulta de documentos fiscais emitidos por prestadores de serviços
+de outros Municípios.
+
+XIX. Permitir que os arquivos no padrão FEBRABAN ou ficha de compensação
+definida pela Prefeitura, para baixa eletrônica das Guias, enviados pelos agentes
+arrecadadores (instituições financeiras conveniadas) sejam importados e suas
+informações disponibilizadas para consulta de forma amigável;
+
+XX. — Visualizar todos os relatórios em tela, podendo ser impressos e/ou salvos na
+máquina do usuário;
+
+XXI. Osrelatórios deverão ser disponibilizados em Excel ou PDF;
+
+XXII. Respeitar o nível de acesso do usuário quando da geração dos relatórios e
+consultas às informações armazenadas no sistema;
+
+XXIII. — Disponibilizar relatórios que contenham informações sobre registro das receitas
+arrecadadas com suas respectivas contas contábeis.
+
+5.21. Modulo de Instituições de Ensino
+
+O sistema deverá permitir que as Instituições de Ensino gerenciem seus cursos e alunos e
+deverá apresentar no mínimo as seguintes funcionalidades:
+
+I Permitir que o usuário autorizado pela Instituição de Ensino tenha a opção de
+liberar a emissão automática das NF S-e com base nos alunos matriculados é
+valores da mensalidade;
+
+IH. Permitir o cadastro de cursos ministrados com, no mínimo, as seguintes
+informações: código do curso, descrição do curso, tipo do curso
+(mensal/esporádico), código da atividade atrelada ao curso (lista de serviço),
+mensalidade e valor do curso;
+
+HI. Possibilitar a importação dos cursos ministrados através de arquivo;
+IV. | Permitir o cadastro de alunos com, no mínimo, as seguintes informações: nome
+do aluno, CPF, RG, data de nascimento, endereço, telefone e e-mail;
+
+V. Possibilitar a importação dos alunos através de arquivo;
+
+VI. Permitir o vínculo entre o curso e Os alunos, devendo ser possível vincular um
+mesmo aluno em mais de um curso.
+
+5.22. Módulo de Protesto de Certidão de Dívida Ativa
+
+O sistema deverá disponibilizar o Módulo de Protesto de Certidão de Dívida Ativa do
+ISSQN possibilitando a integração com a “Central de Remessas de Arquivos —- CRA”
+
+=== D01 PAGE 36 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+permitindo ao município realizar a gestão da cobrança destes débitos via cartório de
+protestos, apresentando no mínimo as seguintes funcionalidades:
+
+I Permite selecionar as Certidões de Dívida Ativa que devem ser encaminhadas
+para protesto;
+
+IH. Permite solicitar eletronicamente a desistência do envio para protesto das
+Certidões de Dívida Ativa;
+
+HI. Impede que uma Certidão de Dívida Ativa possa ser paga a vista pelo
+contribuinte ou que seja realizado o parcelamento pela autoridade fiscal após o
+envido da mesma para o protesto;
+
+IV. Permite solicitar eletronicamente o cancelamento da Certidão de Dívida Ativa
+protestada.
+
+V. Permite a emissão do Documento de Arrecadação Municipal - DAM para
+Pagamento das Certidões de Divida Ativa protestadas;
+VI. | Permite realizar o parcelamento das Certidões de Dívida Ativa protestadas.
+
+5.23. Módulo de Intimação e Auto de Infração Eletrônico
+
+O Sistema deverá possuir módulo que permita que o usuário possa selecionar os débitos
+pendentes dos contribuintes gerados no Sistema de Gestão do ISSQN e emitir Intimações
+e Autos de Infração eletrônicos, contendo no mínimo as seguintes funcionalidades:
+
+I Permitir a consulta dos contribuintes inadimplentes e seus respectivos débitos
+utilizando os filtros de CPF/CNPJ ou Nome/Razão Social, tipo de débito, valor
+total, período de vencimento e período de criação;
+
+IL Apresentar a relação dos contribuintes inadimplentes selecionados no filtro
+contendo no mínimo as seguintes informações: Nome/Razão Social, número do
+documento, inscrição municipal, valor original do débito, valor residual do débito,
+juros, multa, atualização monetária e valor total do débito;
+
+Hi. Permitir a visualização dos débitos de um contribuinte por competência
+apresentando as informações relativas tais como o mês de competência,
+vencimento e valor total do débito:
+
+IV. Deverá ser disponibilizado a opção para a geração da Intimação Eletrônica de
+forma individual ou em lote;
+
+V. Permitir o envio da Intimação Eletrônica gerada para o Contribuinte através do
+Domicílio Eletrônico do Contribuinte — DEC;
+VI. Possibilitar a configuração do prazo da leitura tácita para a Intimação Eletrônica;
+VIE Permitir a consulta e impressão da Intimação Eletrônica gerada;
+VII. Possibilitar a criação da Ordem de Serviço relacionada a Intimação Eletrônica
+gerada;
+
+9)
+o
+
+=== D01 PAGE 37 ===
+Trago o ir
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+IX.
+
+XI.
+
+XII.
+
+XIII.
+
+XIV.
+
+XV.
+
+XVI
+XVII.
+
+XVIII.
+
+XIX.
+XX.
+
+XXI.
+
+XXIII.
+
+responsável;
+
+Apresentar a relação das Ordens de Serviços Eletrônicas contendo as informações
+de número da ordem de serviço; CPF, CNPJ, Nome ou Razão Social), data de
+criação e tipo da ordem de serviço;
+
+Permitir que o usuário possa suspender e cancelar à suspensão da Ordem de
+Serviço Eletrônica criada pelo si stema;
+
+Permitir que o usuário finalizar e cancelar à Ordem de Serviço Eletrônica criada
+pelo sistema;
+
+Realizar automaticamente a conclusão da Ordem de Serviço Eletrônica nos casos
+em que a inadimplência constante na Intimação Eletrônica tenha sido
+regularizada;
+
+Possibilitar a geração do Auto de Infração Eletrônico de forma individual ou em
+lote;
+
+Permitir o envio do Auto de Infração Eletrônico gerado para o Contribuinte
+através do Domicílio Eletrônico do Contribuinte — DEC;
+
+Permitir que a consulta e impressão do Auto de Infração Eletrônico gerado;
+Permitir a consulta das Intimações ou dos Autos de Infração Eletrônicos enviados
+através do Domicílio Eletrônico do Contribuinte — DEC apresentando no mínimo
+Os seguintes filtros: Tipo (Intimação ou AI), Remetente (CPF /Nome),
+Destinatário (CPF, CNPJ, Nome ou Razão Social), Situação (Todas, Lidas. Não
+Lidas ou Leitura Tácita), Período de Envio, Período de Leitura, Usuário de Leitura
+Possibilitar a configuração dos textos e prazos da Intimação e do Auto de Infração
+Eletrônico;
+
+Possibilitar a configuração do percentual da multa do Auto de Infração Eletrônico;
+Possibilitar a configuração de diferentes percentuais de multas do Auto de
+Infração Eletrônico;
+
+Possibilitar a configuração da multa do Auto de Infração Eletrônico sobre o valor
+principal ou sobre o valor atualizado;
+
+O sistema deverá exibir as informações sobre a Intimação Eletrônica ou o Auto
+de Infração Eletrônico gerado quando do acesso do Contribuinte ao sistema, sendo
+necessário que o mesmo “marque” como “mensagem lida” para que o acesso as
+demais funcionalidades do sistema sejam liberadas.
+
+6. PROVA DE CONCEITO - POC
+
+6.1. Neste certame será exigida prova de conceito que deve ser realizada em sessão
+pública, conforme as condições abaixo:
+
+6.1.1. A prova de conceito é condição par aceitação da proposta do licitante.
+
+=== D01 PAGE 38 ===
+Tosa
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+6.1.2. Após a fase de lances e negociação, o Pregoeiro analisará a documentação de
+habilitação e convocará a licitante classificada em primeiro lugar, via sistema, para
+a realização da POC em data e horário previamente comunicado a todos os licitantes.
+Estando habilitada, deverá encaminhar por e-mail ou plataforma, para o Pregoeiro,
+em até 2 horas da convocação via sistema o descritivo técnico em formato PDF
+(Formato Portátil de Documento), com as seguintes informações:
+
+a) Plano de Implantação: Apresentar o cronograma de atividades e serviços, com
+prazo não superior a 60 (sessenta) dias para implantação do sistema.
+
+b) Plano de Treinamento Interno: Apresentar plano de treinamento, visando
+habilitar os usuários internos do Munici pio ao manuseio e operacionalização dos
+novos sistemas que serão implantados.
+
+c) Plano de Treinamento Externo: Apresentar plano de treinamento, visando
+habilitar os contribuintes do Município ao manuseio e operacionalização dos
+novos sistemas que serão implantados.
+
+d) Plano de Gerenciamento de Projetos: Apresentar descrição da finalidade, do
+escopo e dos objetivos do projeto, produtos e serviços a serem gerados,
+programação dos principais marcos e entregas do projeto e descrição dos riscos
+identificados no projeto e das ações de resposta a estes riscos.
+
+6.1.3. Recebido o descritivo técnico, o Pregoeiro convocará a licitante classificada
+em primeiro lugar, via sistema, para a realização da POC em data é horário
+previamente comunicado a todos os licitantes.
+
+6.1.4. O Pregoeiro suspenderá a sessão, que somente será reaberta após a realização
+da POC, devendo informar as licitantes remanescentes a data e horário para a
+continuidade do processo.
+
+6.1.5. A prova de Conceito será realizada em DUAS F ASES.
+
+6.1.6. A primeira fase engloba a apresentação dos “REQUISITOS MÍNIMOS”,
+onde a licitante deve realizar o passo a passo descrito no item 7, sob pena de
+desclassificação.
+
+6.1.7. Alcançando êxito na Primeira Fase, a classificada passará para a Segunda
+Fase, que contemplará a demonstração das exigências do tipo “OBRIGATÓRIOS”
+contidos no item 8 — Teste de Conformidade deste Termo de Referência, devendo a
+licitante apresentar a integralidade dos itens do tipo “OBRIGATÓRIOS”, sob pena
+de desclassificação.
+
+6.1.8. Ressalta-se que a apresentação dos itens obri atórios representa 80% de
+todos os itens contidos no Termo de Referência.
+
+6.1.9. A licitante classificada provisoriamente em primeiro lugar terá um prazo
+máximo de até 02 (dois) dias úteis para a realização da POC, respeitando o máximo
+de 8 (oito) horas diárias, em virtude da co lexidade dos sistemas requeridos pelo
+
+38
+
+=== D01 PAGE 39 ===
+Er A
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+Município, caso seja necessário a prorrogação deste prazo, a licitante deverá se
+manifestar para posterior análise da Equipe Técnica.
+
+6.1.10. Oportunamente, quando agendada, a reunião de DEMONSTRAÇÃO DA
+PROVA DE CONCEITO será realizada de forma presencial,
+
+6.1.11. Caso seja acordado entre a Equipe Técnica e a licitante responsável pela
+DEMONSTRAÇÃO, os horários podem ser realocados, respeitando o total de 8
+horas diárias.
+
+6.1.12. Após a realização da POC, o Pregoeiro, convocará via e-mail ou plataforma,
+todas as licitantes em data e horário previamente comunicado para a reabertura da
+sessão onde informará o resultado da POC e divulgará o relatório da Equipe Técnica.
+
+6.1.13. O julgamento da POC será de forma única, ou seja, o resultado será
+divulgado após a envio do descritivo e realização das 2 (duas) Fases da Prova de
+Conceito.
+
+6.1.14. Na sessão de reabertura, o pregoeiro abrirá prazo para intenção de recurso,
+conforme prazo previsto no edital e caso haja manifestação será concedido prazo
+legal para as razões de recurso e contrarrazões.
+
+6.1.15. Fica reconhecido o direito das licitantes concorrentes acompanharem os
+procedimentos relativos à prova de conceito.
+
+6.1.16. As licitantes que forem assistir a prova de conceito não poderão interrom pê-
+la de nenhum modo, sendo-lhes permitido fazer constar pronunciamento em Ata é
+posteriormente aberto prazo para interposição de recurso.
+
+6.1.17. Caso a licitante classificada provisoriamente em primeiro lugar seja
+desclassificada na POC, o Pregoeiro convocará a segunda colocada.
+
+7. REQUISITOS MÍNIMOS
+
+Os processos de avaliação dos requisitos expostos neste Termo de Referência serão
+através de apresentação formal dos sistemas e serão realizados conforme descrito a seguir:
+
+7.1. Módulo de Nota Fiscal de Servi os Eletrônica (NFS-e) — Integração
+
+com o Ambiente de Dados Nacional - ADN
+
+Avaliação da conformidade do sistema quanto à integração com o Ambiente de Dados
+Nacional — ADN será realizada por meio de demonstração, mediante a comprovação de
+que o sistema é capaz de compartilhar documentos fiscais eletrônicos no layout da NFS-
+e Nacional, em atendimento as Notas Técnicas é esquema (XSD) oficialmente publicados
+
+39
+
+=== D01 PAGE 40 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+para a NFS-e Nacional. É obrigatório que os arquivos XML utilizados na demonstração
+estejam em conformidade com a versão vigente do padrão da NFS-e Nacional esa
+demonstração deverá evidenciar que o sistema ofertado atende, de forma integrada, aos
+fluxos de emissão, compartilhamento e processamento de NFS-e, conforme exigido pela
+NFS-e Nacional e pela legislação aplicável à Reforma Tributária do Consumo.
+
+LA licitante deverá proceder a demonstração da integração com o Ambiente de
+Dados Nacional conforme passos abaixo descritos, sendo que a Comissão de
+Licitação poderá definir conteúdo específico que deverá ser informado na emissão
+da NFS-e, para fins de verificação no arquivo XML gerado:
+
+a) emitir uma NFS-e utilizando-se de chamada ao Web Service da Licitante,
+com a finalidade de simular à comunicação realizada pela aplicação do
+contribuinte;
+
+b) demonstrar no sistema da Licitante, a visualização da NFS-e emitida via
+Web Service no passo anterior;
+
+c) realizar o download do arquivo XML da NES-e geradas, no formato das
+definições constantes no layout da NFS-e Nacional, correspondente ao
+documento a ser compartilhado entre o Munici pio e o Ambiente de Dados
+Nacional;
+
+d) validar o respectivo arquivo XML contra o esquema (XML Schema
+Definition - XSD) oficial da NFS-e Nacional, utilizando-se de ferramentas
+de validação que sejam de domínio público e não desenvolvida pela
+empresa Licitante.
+
+7.2. Módulo da Declaração Eletrônica de Instituições Financeiras — DES-
+IF
+
+Além da apresentação com relação a Nota Fiscal de Serviços Eletrônica — NFS-e
+ABRASF, a licitante deverá importar, validar e transmitir com certificado digital (para
+efeito de demonstração poderá ser utilizado qualquer certificado digital, CPF ou CNPJ)
+os dados que compõem a DES-IF versão 3.1, modelo conceitual ABRASF, conforme os
+passos adiante descritos:
+
+LO aplicativo deverá apresentar as informações definidas pelo Município tais
+somo: Tipo da Consolidação, Códigos de Tributação da DES-IF com as
+
+respectivas alíquotas do Município, Código do IBGE;
+H. Importar para o aplicativo instalado os arquivos referentes ao “Módulo 3 —
+Informações Comuns aos Municípios” e ao “Módulo 2 — Apuração Mensal do
+
+40
+
+=== D01 PAGE 41 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+HI.
+
+Iv.
+
+VI.
+
+vm.
+
+ISSQN”. Os arquivos a serem importados não deverão constar os nomes das
+Instituições Financeiras;
+Demonstrar nos arquivos importados a versão do Modelo Conceitual da
+ABRASF, no campo definido pelo próprio Modelo Conceitual e também indicar
+O campo específico para preenchimento do desdobramento de conta mista;
+Para os arquivos importados, o aplicativo deverá apresentar o processo de
+validação dos mesmos conforme exposto a seguir:
+
+a) Importar um arquivo com dados incorretos e o aplicativo deverá informar
+
+que o mesmo não foi processado e deverá apresentar no mínimo 03 erros
+constantes da tabela de Mensagens de Erros e Alertas bem como, as
+
+informações sobre as respectivas soluções dos erros de acordo com a tabela
+de soluções dos Erros, todas constantes do Modelo Conceitual DES-IF
+Padrão ABRASF;
+
+b) Importar outro arquivo com dados corretos sendo que o aplicativo deverá,
+ao processar corretamente, permitir que seja assinado digitalmente para o
+envio;
+
+c) Os erros apresentados para o arquivo não validado deverão ser visualizados
+através de relatórios para impressão e no próprio aplicativo:
+
+Para o arquivo processado com sucesso deverá ser realizada a assinatura com um
+
+certificado digital, modelo Al ou A3;
+
+Após a assinatura digital o arquivo deverá ser transmitido para o Sistema de
+
+Gestão das Informações da DES-IF.
+
+Processamento do Sistema de Gestão das Informações da DES-IF:
+
+1- O acesso ao Sistema de Gestão das Informações da DES-IF poderá ser por
+certificado digital ou login e senha;
+
+2- Após a transmissão do arquivo para o Sistema de Gestão das informações da
+DES-IF deverá ser possível consultar o protocolo de recebimento;
+
+3- O Sistema de Gestão das Informações da DES-IF deverá conter filtros para
+facilitar a consulta € identificação dos módulos declarados apresentando no
+mínimo as seguintes informações:
+
+a) A relação do PGCC (Plano Geral de Contas Comentado) por Instituição
+Financeira contendo o códi go do PGCC, nome da conta e função;
+
+b) A relação do PGCC e correspondência COSIF (Plano Contábil das
+Instituições do Sistema Financeiro Nacional) por Instituição Financeira
+
+contendo o código do PGCC, código da conta superior (PGCC) e código
+costr;
+
+c) A Tabela de Tarifas pro Instituição Financeira contendo o código de
+identificação da tarifa, descrição e código PGCC;
+
+d) Demonstrativo da apuração da receita e do ISS mensal devido por
+Subtítulos, segregados por dependência (agência) contendo o periodo de
+
+Mi 41
+
+
+=== D01 PAGE 42 ===
+Er TA
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+competência dos dados declarados, o código PGCC, código de tributação
+DES-IF, receita tributável, dedução, base de cálculo, alíquota, ISS devido,
+
+ISSQN a recolher, crédito e débito;
+
+e) A relação das dependências (agências) informadas no arquivo contendo as
+
+informações de CNPJ próprio, inscrição municipal e tipo
+
+de agência;
+
+f) O Balancete analítico mensal segregado por dependências (agência)
+contendo o período de competência dos dados declarados, código PGCC,
+
+saldo inicial, créditos, débitos, saldo final e competência.
+
+Ressaltamos que a licitante deverá se certificar destas exigências, sendo que em caso de
+não atendimento aos itens 7.1. e 7.2. acima à licitante será DESCLASSIFICADA.
+
+8. TESTE DE CONFORMIDADE
+
+Conforme previsto no item 6.1.7. acima na tabela seguinte constam as funcionalidades
+
+que são classificadas como “OBRIGATÓRIA” e “DESEJÁVEL”.
+
+FUNCIONALIDADES (5.4 - Características Gerais d Utilização)
+
+OBRIGATÓRIA
+
+DESEJÁVEL
+
+Esta seção descreve os requisitos associados às características de uso da interface com o
+usuário:
+
+I- A interface com o usuário deve ser realizada por meio de um navegador (browser) tal como o
+Google Chrome, Mozilla Firefox, Internet Explorer, Safari e similares;
+
+II - Exibir ao operador somente as opções do sistema para as quais ele foi autorizado;
+
+HI - Permitir a visualização dos relatórios em tela, bem como a gravação opcional dos mesmos
+em arquivos;
+
+“*.- Possuir atualização on-line dos dados de entrada, permitindo acesso às informações
+aualizadas imediatamente após o término da transação;
+
+V - Possuir teste de consistência dos dados de entrada tais como, validade de datas, validação de
+dígitos verificadores, campos com preenchimento numérico, etc.:
+
+VI - Utilizar ano com quatro algarismos;
+
+VII - Utilizar a língua Portuguesa (Brasil) para toda e qualquer comunicação dos sistemas
+aplicativos com os usuários:
+
+VIII - Bloquear a digitação quando o número de caracteres ultrapassarem o número máximo
+permitido para os campos de entrada de dados;
+
+IX - Garantir que os sistemas aplicativos tenham integração total entre seus módulos ou
+funções:
+
+X - Possuir mecanismo que permita a autoridade fiscal do Município autorizar e desautorizar.
+por contribuinte ou por item de serviço, a utilização de Benefícios/Situações Fiscais tais como
+Isenção, Imunidade, dedução, descontos, dentre outros, devendo o sistema impedir a emissão de
+documentos fiscais com qualquer um dos Benefícios/Situações Fiscais mencionados quando o
+contribuinte não estiver autorizado:
+
+
+=== D01 PAGE 43 ===
+—roenoerio mer]
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XI - Exibir mensagens de advertência ou avisos de erro que indiquem ao usuário uma situação
+de risco ao executar procedimentos. Nesses casos o sistema deverá solicitar a confirmação ou,
+em determinados casos, impedir que o usuário execute uma operação inválida;
+
+XII - Ser parametrizável pelo usuário através de interface de fácil compreensão;
+
+XII - Permitir que o usuário desista a qualquer momento, da operação corrente;
+
+XIV - Possuir help online em português para auxílio ao usuário do sistema;
+
+XV - Possuir módulo de cadastramento e atualização cadastral de forma a agilizar o processo de
+preenchimento e atualização das informações cadastrais dos contribuintes. É obrigatório que o
+módulo de cadastramento seja compatível com o Cadastro Nacional de Atividade Econômica
+(CNAE 2.2) e eventuais atualizações;
+
+XVI - Possibilitar que um usuário autorizado possa emitir uma Procuração Eletrônica
+autorizando o mandatário a ter acesso as funções do sistema;
+
+«- «Il - Gerar mensagem eletrônica de informação ao mandatário sobre a Procuração Eletrônica
+emitida e requerer a ciência do usuário:
+
+XVIII - Permitir o parcelamento de créditos tributários dos contribuintes não optantes do
+Simples Nacional, em atraso, segundo os parâmetros de quantidade de parcelas mínima e
+máxima e valor mínimo de cada parcela definidos pelo Código Tributário Municipal;
+
+XIX - Permitir o parcelamento de créditos tributários dos contribuintes Optantes do Simples
+Nacional oriundos da Receita Federal, através de convênio, seguindo as regras da legislação
+Federal;
+
+XX - Possibilitar alteração de senha de usuário;
+
+XXI - O sistema deverá conter uma ferramenta de comunicação via texto (Chat on-line) para
+comunicação entre os servidores públicos do Município e a área de suporte técnico da licitante
+vencedora;
+
+XXII - O sistema deverá registrar individualmente cada operação de lançamento do ISSQN de
+forma que permita evidenciar os fatos ligados à administração orçamentária, possibilitando a
+demonstração da apropriação de valores, ou reflexo contábil, das receitas lançadas, canceladas e
+arrecadadas com a respectiva conta contábil;
+
+[+ . SCIONALIDADES (E5= Requisitos de Emissão de Nota Fiscal de Serviços Eletrônica
+
+DESEJÁVEL
+
+Esta seção descreve os requisitos funcionais de emissão de Nota Fiscal de Serviços
+Eletrônica — NFS-e segundo as orientações do Modelo Conceitual, Manual de Integração
+proposta pela Câmara Técnica da ABRASF versão 2.02 ou superior e as regras contidas
+na última Nota Técnica vigente publicada pelo CGNFS-e. A solução deverá:
+
+1 - Registrar todas as informações increntes à emissão de uma nota fiscal convencional, em
+papel e, ainda, permitir que se façam os registros de abatimentos e retenções de tributos. sob
+responsabilidade do contribuinte;
+
+II - Permitir o registro das informações relativas ao Imposto Sobre Bens e Serviços — IBS e da
+Contribuição Sobre Bens e Serviços — CBS;
+
+HH - Possuir elementos de segurança (alfanuméricos e gráficos) que comprovem a sua
+autenticidade perante a administração fazendária e elementos de verificação e conferência dos
+dados que comprovem sua validade pelos tomadores de serviços;
+
+IV - Permitir a consulta de documentos fiscais tomados por período, data de competência,
+
+CNPJ do tomador do serviço:
+
+43
+
+
+=== D01 PAGE 44 ===
+ha ad
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+V - Permitir a consulta de NFS-e emitidas. canceladas por inscrição, data de emissão. data de
+competência, número do RPS, CPF/CNPJ do tomador do serviço:
+
+VI - A visualização e impressão da imagem das NFS-e emitidas deverá ser feita em arquivo
+formato PDF:
+
+VII - Apresentar no PDF da NFS-€ as informações sobre os campos relacionados ao IBS ca
+CBS e o código da chave de acesso:
+
+VIII - Possuir recursos para substituição de NFS-c nas modalidades online (via browser) e
+através de interface web service. Neste caso. deverá ser registrado um vínculo entre a NFS-e
+substituída e a substituta;
+
+IX - Possuir recursos para cancelamento de NFS-e nas modalidades online (via browser) e
+através de interface web service. Neste caso, a NFS-e deverá possuir algum elemento gráfico
+que identifique facilmente que a nota está cancelada:
+
+X - Permitir que no processo de cancelamento ou substituição de NFS-c seja parametrizado o
+prazo para que o prestador do serviço possa cancelar ou substituir a NFS-e diretamente pelo
+iema da licitante sem a necessidade de autorização prévia da fiscalização;
+
+XI - O sistema deverá impedir que uma NFS-e possa ser cancelada ou substituída diretamente
+pelo usuário após o prazo definido pela legislação do Município;
+
+XII - O sistema deverá possuir recurso para que o prestador de serviço possa solicitar
+eletronicamente o cancelamento de uma NFS-e após o prazo permitido para cancelamento
+direto no sistema com a possibilidade de registrar a justificativa da solicitação para análise da
+fiscalização;
+
+XIII - O sistema deverá permitir que a autoridade fiscal receba eletronicamente as informações
+de solicitação de cancelamento de NFS-e possibilitando ao usuário aprovar ou rejeitar a
+solicitação de cancelamento de uma NFS-e registrada pelo prestador de serviço:
+
+XIV - Permitir a verificação online e pública da autenticidade e validade de uma NFS-e através
+do fornecimento do CPF/CNPJ do prestador, número da NFS-e e o código de verificação do
+selo da NFS-e:;
+
+XV - Permitir autorizar e desautorizar um contribuinte a emitir NFS-e;
+
+XVI - O sistema da licitante deverá possuir ferramenta que permita aos contribuintes selecionar
+as Notas Fiscais de Serviços Eletrônicas - NFS-e — emitidas de ISS Próprio a fim de se gerar a
+ra de recolhimento com os respectivos valores a serem recolhidos antecipadamente ou no
+Vescimento;
+
+XVII - Possibilitar a geração das informações em arquivos XML:
+
+XVIII - Enviar automaticamente e-mail para o tomador do serviço, quando informado pelo
+prestador, na emissão da NFS-e para o seu CPF/CNPJ:
+
+XIX - Permitir ao prestador do serviço enviar qualquer NFS-e emitida para um ou mais e-mails
+com a possibilidade da inclusão de comentários:
+
+XX - Possibilitar que o sistema ofereça aos usuários a possibilidade da emissão de Notas Fiscais
+de Serviços Eletrônicas - NFS-e, através de dispositivos móveis, com todos os campos e
+
+funcionalidades existentes quando da emissão de uma NFS-e via Desktop e sem exigir do
+usuário o download de nenhum tipo dc aplicativo;
+
+XXI - O sistema deverá possuir mecanismo para que na emissão da NFS-e a definição sobre o
+local onde o imposto é devido seja controlado automaticamente de acordo com as regras da Lei
+
+Complementar nº 116 de 31 de Julho de 2003:
+
+44
+
+
+=== D01 PAGE 45 ===
+o edil
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XXII - O sistema deverá apresentar a alíquota constante na tabela de alíquotas do Município no
+momento da emissão da NFS-e de acordo com o item de serviço constante no cadastro do
+contribuinte, no caso de contribuintes Não Optantes do Simples Nacional, e não permitir que o
+usuário faça a alteração da mesma:
+
+XXIII - O sistema deverá permitir que o usuário informe a alíquota no momento da emissão da
+NFS-e no caso de contribuintes Optantes do Simples Nacional:
+
+XXIV - O sistema deverá realizar de forma automatizada a geração dos débitos para
+contribuintes optantes do Simples Nacional que ultrapassaram o Sublimite utilizando a
+alíquota constante na Lista de Serviços do Município, apresentando as seguintes
+informações:
+
+a) - Relatório com as informações sobre os contribuintes que ultrapassaram o Sublimite; x
+
+b) - Relatório com as informações sobre os débitos gerados para os contribuintes que
+»trapassaram o Sublimite;
+
+e, - Apresentar informações na Nota Fiscal de Serviços Eletrônica para identificar que o
+Contribuinte ultrapassou o Sublimite Nacional.
+
+XXV- O sistema deverá permitir a emissão das Notas Fiscais atendendo o que dispõe na
+legislação, artigo 59, 8 4º, 8 5º, 8 6º da Resolução CGSN nº 140/2018 conforme descrito -—- =.
+abaixo:
+
+a) À inutilização dos campos destinados a base de cálculo e ao imposto destacado de obrigação
+própria;
+
+b) A indicação no corpo do documento a informação "Documento Emitido por ME ou EPP
+Optante pelo Simples Nacional;
+
+c) Não se aplica a inutilização dos campos acima mencionados na letra “a” nos contribuintes
+que superaram o sublimite em cujo documento deverá constar a informação "Estabelecimento x
+
+Impedido de Recolher o ISS pelo Simples Nacional";
+d) A inutilização dos campos mencionados acima na letra “a” não deve ser realizada quando o
+
+documento fiscal tiver o imposto retido por contribuinte na condição de responsável ou de X
+substituto tributário.
+
+XXVI - Permitir, a emissão do Recibo Provisório de Serviços — RPS, conforme previsto no
+| Manual de Integração da ABRASF. O RPS poderá ser utilizado nas seguintes opções:
+
+«, RPS em bloco de papel com impressão e layout autorizado pelo Município que deverá ser
+convertido pelo contribuinte em NFS-e pelo browser através do sistema da licitante XxX
+disponibilizado no portal eletrônico do Município;
+
+b) RPS eletrônico emitido por aplicação própria do contribuinte utilizando a estrutura de web
+service. O sistema deverá disponibilizar, aos contribuintes que optarem por essa modalidade.
+uma série de interfaces para troca de mensagens XML. Essas mensagens deverão estar
+assinadas digitalmente (através de certificados digitais);
+
+c) RPS eletrônico emitido por aplicação própria do contribuinte, O sistema deverá
+disponibilizar aos contribuintes que optarem por essa modalidade, uma interface para upload do x
+arquivo XML. Este arquivo deverá estar assinado digitalmente (através de certificados digitais).
+
+FUNCIONALIDADES (5. ia Requisitos de Emissão de Nota) seca de. epa Avulsa
+
+NFS-e Avulsa) OBRIGATÓRIA | DESEJÁVEL
+
+O Sistema deverá possuir módulo de solicitação de emissão remota de Nota Fiscal de
+Serviços Eletrônica Avulsa — NFS-e Avulsa contendo as seguintes funcionalidades:
+
+I - Permitir que o prestador de serviço avulso solicite remotamente o cadastro de Contribuinte
+Avulso para a emissão de Notas Fiscal de Serviços Eletrônica Avulsa:
+
+
+=== D01 PAGE 46 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+II - Garantir que o usuário somente poderá acessar o sistema para emissão Nota Fiscal de
+Serviços Eletrônica Avulsa após a aprovação do cadastro pela autoridade fiscal;
+
+HI - O sistema deverá disponibilizar os campos abaixo para a emissão da Nota Fiscal de
+Serviços Eletrônica Avulsa:
+
+a) Dados do Tomador do Serviço: x
+
+b) Dados do Intermediário; x
+
+€) Período de Competência:
+
+x
+
+d) Dados da Construção (CEI e ART): x
+
+e) Município da Prestação do Serviço;
+
+f) Tipo de Atividade:
+
+xIjx|
+
+£&) Descrição do Serviço:
+
+IV - Possibilitar o preenchimento automático dos dados do Tomador do Serviço através do
+| preenchimento do CNPJ ou do CPF:
+
+x
+
+Possibilitar a importação de todos os dados de uma nota fiscal já emitida; x
+
+VI - Permitir que seja gerado um rascunho com as informações registradas e que o mesmo
+possa ser editado e com possibilidade de impressão, antes da emissão Nota Fiscal de Serviços x
+Avulsa;
+
+4II - Permitir a geração e impressão de DAM vinculado à Nota Fiscal de Serviços Avulsa no
+padrão FEBRABAN para que o usuário possa realizar o pagamento do imposto em qualquer X
+rede bancária;
+
+VIII - Garantir que a Nota Fiscal de Serviços Avulsa somente seja liberada para o usuário após
+o recebimento da baixa bancária contendo o pagamento do imposto consignado no DAM a ela X
+vinculado;
+
+IX - Permitir que o usuário do sistema possa consultar c imprimir a Nota Fiscal de Serviços |
+Eletrônica Avulsa:
+
+X - Possibilitar ao Tomador do Serviço comprovar a autenticidade da Nota Fiscal de Serviços
+Eletrônica Avulsa;
+
+XI - Possibilitar que a emissão de Nota Fiscal de Serviços Eletrônica Avulsa também possa ser
+emitida por servidores públicos do Município, cuja emissão deverá ocorrer em suas respectivas
+unidades administrativa, sendo esta atividade definida com papel especial autorizado pela
+
+& inistração Municipal. ou seja não aplicável a todos os usuários interno:
+
+FUNCIONALIDADES (5.7 - Serviços Tomad OBRIGATÓRIA | DESEJÁVEL
+
+O sistema deverá apresentar módulo exclusivo onde trata de forma diferenciada para
+estabelecer a relação mensal entre os prestadores de fora e tomadores do Município,
+permitindo o controle, a apuração e a competência para o recolhimento do ISSQN
+contendo as seguintes funcionalidades mínimas:
+
+1 - Possuir mecanismo que permita ao prestador de fora do Município, via Internet, registrar
+todas as informações inerentes a nota fiscal Já emitida para o tomador do serviço do Município,
+
+ou que o registro destas informações possa ser realizado pelo próprio tomador do serviço do
+Município:
+
+II - A solução apresentada deverá permitir que a definição sobre o local onde o imposto é
+devido seja controlada automaticamente de acordo com as regras da Lei Complementar nº 116 X
+de 31 de Julho de 2003;
+
+HI - Possibilitar ao tomador do serviço visualizar eletronicamente as informações da nota fiscal
+registrada pelo prestador de serviços de fora do Município quando este for o responsável pelo x
+
+registro da mesma: - o ZA o
+46
+
+Ar
+
+=== D01 PAGE 47 ===
+ERREI TA
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+IV - Possibilitar a emissão de guia de recolhimento do ISSQN pelo Tomador do Serviço, de
+qualquer mês em atraso calculando automaticamente os juros, multas, atualização monetária e
+descontos;
+
+V - Possibilitar ao Tomador do Sen iço a visualização e impressão de relatório contendo as
+informações que compõem o valor total da Guia de Recolhimento;
+
+VI - Permitir ao Tomador do Serviço a visualização e impressão de relatório contendo os
+documentos fiscais de serviços tomados;
+
+x
+
+VII - Permitir que a autoridade fiscal do Município possa visualizar e imprimir por CNPJ/CPF
+Os relatórios de Tomadores de Serviços contendo a relação dos serviços tomados.
+
+x
+
+FUNCIONALIDADES (5.8 - Declaração Eletrônica de Serviços de Instituições
+Financeiras - DES-IF) : e e ao mg de
+
+OBRIGATÓRIA
+
+Trata-se de um documento fiscal de existência exclusivamente digital e tem por objetivo
+registrar a apuração do Imposto Sobre Serviços de Qualquer Natureza - ISSQN e as
+
+* rações das Instituições Financeiras e equiparadas, autorizadas a funcionar pelo Banco
+Central - BACEN, obrigadas a utilizar 0 Plano de Contas das Instituições do Sistema
+Financeiro Nacional — COSIF.
+
+I-A geração da DES-IF será feita por meio de soluções informatizadas, disponibilizadas
+aos contribuintes para a importação de dados que a compõem, a sua validação, criticidade
+dos dados e a assinatura e transmissão através da certificação digital, conforme Modelo
+Conceitual da ABRASF, na versão (3.1) ou superior e atenda aos requisitos abaixo:
+
+a) O aplicativo deverá apresentar as informações definidas pelo Município tais como: Tipo de
+Consolidação. Versão do Modelo Conceitual da ABRASF, Códigos de Tributação da DES-IF
+com as respectivas alíquotas do Município c Código do IBGE;
+
+b) Importar o arquivo referente ao Módulo 3 - Informações Comuns aos Municípios que
+contenha no mínimo 2 erros de acordo com as descrições contidas no Modelo Conceitual da
+ABRASF tais como Código e descrição do erro; Motivo do erro; Solução para a correção do
+erro; Informação sobre a localização do erro:
+
+€) Importar o arquivo referente ao Módulo 2 — Apuração Mensal do ISSQN que contenha no
+mínimo 2 erros de acordo com as descrições contidas no Modelo Conceitual da ABRASF tais
+como Código e descrição do erro: Motivo do erro; Solução para a correção do erro; Informação
+s. ea localização do erro:
+
+XxX
+
+d) Emitir relatórios de erros, quando houver;
+
+e) Importar e validar os dados do arquivo referente ao Módulo 2 - Apuração Mensal do ISSQN:
+
+f) Assinar digitalmente o arquivo, com certificação dos tipos Al ou A3:
+
+£) Salvar ou enviar o arquivo assinado para processamento:
+
+h) Emitir protocolo de envio, indicando o recebimento do arquivo a ser processado;
+
+H- O Sistema de Gestão das Informações da DES-IF deverá possibilitar a consulta e
+identificação dos módulos declarados apresentando no mínimo as seguintes informações:
+
+a) O acesso ao Sistema de Gestão das Informações da DES-IF poderá ser por certificado digital
+
+ou login c senha;
+
+b) Possibilitar a consulta do protocolo de recebimento através do Sistema de Gestão das
+Informações da DES-IF;
+
+c) Possibilitar o download do arquivo assinado declarado pela Instituição;
+
+47
+
+DESEJÁVEL
+
+
+=== D01 PAGE 48 ===
+Po Dstgoso sr
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+d) O Plano de Contas da Instituição contendo no mínimo o código PGCC, nome e descrição da
+conta PGCC, código da conta COSIF, código DES-IF/T ributação, código da conta superior e x
+desdobramento de conta mista;
+
+e) À Tabela de Tarifas por Instituição Financeira contendo código de identificação da tarifa,
+código PGCC, data de vigência do valor tabelado, valor unitário, valor percentual, x
+desdolsramento de conta mista:
+
+f) O demonstrativo da apuração da receita tributável e do I SSQN mensal devido por subtítulos,
+segregados por dependência (agência) contendo no mínimo o período de competência dos dados
+declarados, o código PGCC, desdobramento de conta mista, código de tributação DES-IF, conta x
+COSIF, receita tributável, dedução. incentivos, base de cálculo, alíquota, crédito e débito e ISS
+retido;
+
+g) A relação das dependências (agencias) informadas no arquivo contendo as informações de
+CNPJ Próprio e inscrição municipal, ISSQN devido e ISSQN a recolher:
+
+O Balancete Analítico mensal segregado por dependência (agência) contendo o período de
+competência dos dados declarados. código PGCC, conta COSIF, conta superior, desdobramento X
+de conta mista, saldo inicial, valor dos créditos, valor dos débitos e saldo final;
+
+i) A relação dos módulos pendentes de entrega por Instituição Financeira, contendo no mínimo
+o nome e CNPJ base da Instituição Financeira, Tipo do Módulo e competência pendente de x
+entrega:
+
+j) A relação das contas tributáveis sem movimento econômico por Instituição Financeira,
+contendo o Cóg. PGCC, Nome da Conta PGCC, Cód. COSIF e Cód. DES-IF;
+
+k) Apresentar as diferenças entre os Planos de Contas declarados pela Instituição através dos
+arquivos “Informações Comuns” contendo no mínimo o Subtítulo PGCC, Nome PGCC, Conta x
+COSIF e Código DES-IF:;
+
+1) Apresentar relatório de serviços de Remuneração Variável contendo no mínimo Subtítulo
+
+PGCC. Desdobramento de Conta Mista e Código da Tarifa: m
+m) Apresentar relatório de Demonstrativo de Partida de Lançamentos Contábeis segregados por .
+dependência contendo data de lançamento, número do lançamento, valor, subtítulo do PGCC. x
+tipo de partida, código do evento e descrição da operação:
+n) Apresentar relatório de Declarações com Valores de Incentivo Fiscal, Dedução e de Débitos: x
+
+lá Apresentar Relatório de Contas de Resultado Devedoras por Instituição Financeira contando x
+no mínimo Subtítulo PGCC, Descrição PGCC, Conta Superior e COSIF;
+P) Apresentar Relatório de Apuração Mensal Retroativa por Instituição Financeira contendo no x
+mínimo o número do protocolo, competência e valor do ISS; É
+q) Apresentar Relatório de Detalhamento da Apuração Mensal por Instituição Financeira x
+
+contendo no mínimo o número do protocolo, competência, base de cálculo e valor do ISS.
+
+FUNCIONALIDADES (5.9 - Módulo de Auditoria da DES- | OBRIGATÓRIA | DESEJÁVEL
+
+O sistema deverá possibilitar a auditoria dos dados declarados pelas instituições
+financeiras apresentando no mínimo as seguintes informações e funcionalidades:
+
+1 - Disponibilizar recurso para análise do PGCC das Instituições Financeiras possibilitando o
+enquadramento ou reenquadramento no código DES-IF, mantendo registro do usuário e data em X
+que os reenquadramentos foram realizados:
+
+II - O sistema deverá manter registro do usuário responsável pela auditoria, a data em que a
+auditoria foi iniciada, o nome da Instituição Financeira que está em auditoria e o período que x
+está sendo fiscalizado:
+
+48
+
+=== D01 PAGE 49 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+HI - O sistema deverá apresentar filtros na análise do PGCC possibilitando a consulta por
+código COSIF, título contábil COSIF e por conta interna;
+
+IV - O sistema deverá apresentar filtro na análise do PGCC possibilitando a consulta por contas
+com ou sem movimento:
+
+V- O sistema deverá apresentar a quantidade de contas COSIF's informadas no Plano de Contas
+da Instituição e a quantidade de contas internas (PGCC) relacionadas a cada COSIF
+
+VI - Disponibilizar informação se o Subtítulo PGCC se refere a Tarifa, indicando percentual ou
+valor,
+
+VII - Disponibilizar recurso para análise do PGCC das Instituições Financeiras possibilitando o
+reenquadramento na conta COSIF, mantendo registro do usuário e data em que os
+reenquadramentos foram realizados:
+
+VIII - Permitir utilizar reenquadramento de auditorias Já realizadas para a mesma instituição em
+anos anteriores;
+
+Permitir exportar em Excel todas as informações do PGCC. incluindo os reenquadramentos
+realizados na análise do PGCC;
+
+X - Disponibilizar recurso que possibilite selecionar para quais Contas COSIF o sistema deve
+processar as informações e identificar as divergências:
+
+XI - O sistema deverá realizar o cruzamento dos subtítulos declarados no Balancete
+Analítico Mensal e Demonstrativo da Apuração da Receita Tributável, apresentando para
+cada competência as seguintes divergências:
+
+a) Subtítulos com divergência no saldo declarado (crédito - débito), apresentando no mínimo a
+competência, o subtítulo PGCC divergente, desdobramento de conta mista, a conta COSIF, os
+valores de crédito e débito declarados nos módulos de apuração mensal e demonstrativo
+contábil,
+
+b) Subtítulos não declarados no módulo de apuração mensal que tiveram saldo no
+demonstrativo contábil apresentando no mínimo a competência, o subtítulo PGCC divergente,
+desdobramento de conta mista, a conta COSIF, os valores de crédito e débito declarados no
+módulo demonstrativo contábil;
+
+c) Subtítulos tributáveis e não declarados no módulo de apuração mensal que tiveram saldo no
+demonstrativo contábil apresentando no mínimo a competência, o subtítulo PGCC divergente,
+
+€ —“obramento de conta mista, a conta COSIF, a alíquota conforme entendimento do fiscal,
+alíquota declarada no módulo de apuração mensal e os valores de crédito e débito declarados no
+módulo de apuração mensal;
+
+d) Subtítulos com divergência de alíquota, devido aos reenquadramentos no código DES-IF
+realizados pelo fisco municipal apresentando no mínimo à competência, o subtítulo PGCC
+divergente, desdobramento de conta mista, a conta COSIF, a alíquota conforme entendimento
+do fiscal, alíquota declarada no módulo de apuração mensal e os valores de crédito e débito
+declarados no módulo de apuração mensal:
+
+e) Subtítulos com valores a débito (estornos) apresentando no mínimo a competência, o
+subtítulo PGCC divergente, desdobramento de conta mista, a conta COSIF, os valores de
+crédito e débito declarados nos módulos de apuração mensal e demonstrativo contábil:
+
+XII - O sistema deverá possibilitar visualizar as divergências consolidadas por Instituição
+Financeira;
+
+XT - O sistema deverá permitir a consulta em cada divergência através dos filtros de Conta
+COSIF, Nome PGCC e Subtítulo PGCC;
+
+XIV - O sistema deverá apresentar funcionalidade para glosar valores a débito;
+
+49
+
+
+=== D01 PAGE 50 ===
+ESTADO DE SERGIPE
+
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XV - O sistema deverá apresentar funcionalidade para “ignorar” as divergências eletrônicas;
+
+XVI - Para cada divergência o sistema deverá apresentar o total de contas divergentes c o valor
+da base de cálculo não declarada, além do detalhamento de todos os subtítulos enquadrados na
+divergência:
+
+XVII - O sistema deverá permitir o bloqueio de envio de declarações retificadoras para a
+Instituição Financeira que está em auditoria;
+
+XVIII - O sistema deverá disponibilizar a opção de envio de Notificação para Retificação de
+arquivos DES-IF durante o processo de análise das divergências:
+
+XIX - O sistema deverá permitir realizar o reprocessamento das divergências;
+
+XX - O sistema deverá apresentar relatório das informações declaradas no módulo
+demonstrativo das partidas dos lançamentos contábeis possibilitando a consulta por subtítulo é
+=ºríodo dos lançamentos, conforme necessidade do fisco;
+
+XXI - O sistema deverá possibilitar exportar para o módulo de ação fiscal as divergências
+eletrônicas por Dependência, contendo os dados dos Subtítulos divergentes, Conta Cost,
+código de Tributação, base de cálculo não declarada e ISS não declarado, cujas informações
+devem compor o processo administrativo fiscal;
+
+XXII - O sistema deverá possibilitar exportar as informações da auditoria em planilha;
+
+XXIII - O sistema deverá possibilitar realizar o comparativo do Balancete Analítico Mensal
+com o ESTBAN (divulgado pelo Banco Central), apresentando as divergências por mês.
+
+| FUNCIONALIDADES (5.10 - Módulo do Simples Naciona)
+
+OBRIGATÓRIA
+
+DESEJÁVEL
+
+O Sistema deverá ser capaz de realizar automaticamente 9 cruzamento das informações
+contidas nos arquivos disponibilizados pela Receita Federal do Brasil (PGDASD,
+PGDDASD-DAS, PGDASD2018, DASSENDA e PAG), assim como gerar também
+automaticamente as divergências entre o movimento econômico mensal apurado ou
+declarado e o valor declarado e recolhido constantes nos arquivos acima mencionados,
+apresentando no mínimo as seguintes informações:
+
+Contribuintes que não realizaram a declaração do Documento de Arrecadação do Simples
+Nacional Declaratória - DAS-D e que não emitiram Nota Fiscal de Serviços Eletrônica-NFS-e:
+
+II - Contribuintes que não realizaram a declaração do Documento de Arrecadação do Simples
+Nacional Declaratória - DAS-D e que emitiram Nota Fiscal de Serviços Eletrônica - NFS-c:
+
+HI - Contribuintes que realizaram a declaração do Documento de Arrecadação do Simples
+Nacional Declaratória - DAS-D e não emitiram Nota Fiscal de Serviços Eletrônica - NFS-c;
+
+IV - Contribuintes que realizaram a declaração do Documento de Arrecadação do Simples
+Nacional Declaratória - DAS-D e possuem divergência entre o valor declarado e o valor
+constante na Nota Fiscal de Serviços Eletrônica - NFS-e referente ao ISS próprio;
+
+V - Contribuintes que realizaram à declaração do Documento de Arrecadação do Simples
+
+Nacional Declaratória - DAS-D e possuem divergência entre o valor declarado e o valor
+constante na Nota Fiscal de Serviços Eletrônica - NFS-e referente ao ISS retido;
+
+VI - Contribuintes que realizaram a declaração do Documento de Arrecadação do Simples
+Nacional Declaratória - DAS-D cujo pagamento não foi realizado:
+
+VII - Contribuintes que declaram atividade de Escritório de Contabilidade na DAS-D, mas que
+não possuem esta atividade no cadastro;
+
+50
+
+
+=== D01 PAGE 51 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+VIII - Contribuintes que declaram valor Fixo na DAS-D, mas que não estão cadastrados como
+Estimado;
+
+IX - O sistema deverá apresentar informações sobre o potencial do imposto referente as
+divergências geradas;
+
+X - O Sistema deverá possibilitar a emissão, de forma individual ou em lotes (contendo uma
+divergência ou todas as divergências identificadas), de Intimações e Termos de Exclusão do
+
+Simples Nacional, com redação a ser inserida pela autoridade tributária responsável pela
+emissão;
+
+XI - O sistema deverá permitir o envio automático das referidas notificações para a Caixa Postal
+Eletrônica do respectivo contribuinte;
+
+XII - O sistema deverá conter o módulo de administração que registre os eventos associados
+relativos ao Termo de Exclusão para possibilitar que o corpo de fiscalização do Município
+possa fazer a gestão do processo de exclusão do Contribuinte do Simples Nacional;
+
+Atl - O sistema deverá disponibilizar relatórios que possibilitem a visualização das
+divergências geradas entre o cruzamento das informações das Notas Fiscais de Serviços
+Eletrônicas - NFS-e emitidas com os arquivos disponibilizados pela Receita Federal,
+apresentando as informações:
+
+a) Contribuintes com divergências do tipo "Diferença de base de cálculo de ISS Próprio"
+
+b) Contribuintes com divergências do tipo "Diferença de base de cálculo de ISS Retido"
+
+c) Contribuintes com divergências do tipo "Com DAS-D declarada sem emissão de NFS-e"
+
+d) Contribuintes com divergências do tipo "Sem DAS-D declarada com emissão de NFS-e"
+
+e) Contribuintes com divergências do tipo "Sem DAS-D declarada e sem emissão de NFS-e'
+
+f) Contribuintes com divergências do tipo "Pagamento de DAS-D não identificado"
+
+g) Contribuintes com divergências do tipo "Declaração indevida de atividade de Escritório
+Contábil"
+
+XIXIXIM| MIX]
+
+XIV - Através da importação dos arg uivos de parcelamentos realizados na Receita Federal o
+sistema deverá identificar e suspender a geração das divergências identificadas no item VI
+a... na. cujos períodos de apuração estão inseridos em parcelamentos;
+
+XV - O sistema deverá permitir a geração individual ou em lotes das divergências para a
+geração dos arquivos contendo as Intimações e Termos de Exclusão nos formatos exigidos pelo
+Domicílio Tributário Eletrônico - DTE da Receita Federal;
+
+XVI - Através da importação dos arquivos de eventos disponibilizados pela receita federal o
+sistema deverá permitir a consulta do histórico dos eventos do contribuinte no Simples
+Nacional;
+
+XVII - O sistema deverá possibilitar a importação dos arquivos DAF607 disponibilizados
+pelo Banco do Brasil e apresentar no mínimo as seguintes informações:
+
+a) - Permitir a consulta dos valores arrecadados por competência ou por data de recebimento:
+
+b) - Permitir a consulta dos valores arrecadados por períodos;
+
+€) - Permitir a consulta dos valores arrecadados por tipo de origem da guia;
+
+d) - Permitir a consulta dos valores arrecadados por faixa de valores:
+
+
+=== D01 PAGE 52 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+e) - Apresentar gráficos com informações sobre os valores arrecadados,
+
+f) - Apresentar a relação das guias constantes nos arquivos importados contendo no mínimo as
+
+informações de nº da guia, competência, valor principal, valor de juros, valor de multa e data de
+recebimento;
+
+x
+
+XxX
+
+8) Possibilitar exportar as informações dos valores recebidos em planilha Excel.
+
+FUNCIONALIDADES (5.11 - Educação Fiscal)
+
+OBRIGATÓRIA
+
+DESEJÁVEL
+
+O sistema deverá possuir procedimentos que permitam ao Município executar
+prioritariamente um processo de educação fiscal aos contribuintes permitindo aos mesmos
+
+a autorregularização de sua situação de acordo com os termos do $3º do art.34 da Lei
+Complementar nº. 123/2006. O sistema deverá ser capaz de:
+
+1 - Possibilitar ao Contribuinte Optante do Simples Nacional que imediatamente ao acessar o
+““stema de gestão do ISSQN com login e senha, visualizar as informações da quantidade de
+uivergências constantes nas especificações do módulo do Simples Nacional descrito neste
+Termo de Referência, possibilitando aos mesmos o acesso aos detalhes das referidas
+divergências;
+
+II - O ambiente de acesso às divergências do Simples Nacional deverá conter as
+divergências enquadradas apresentando as seguintes informações:
+
+a) Os critérios utilizados para a geração das divergências;
+
+b) Os valores utilizados nas análises das NFS-e e dados declarados nos arquivos
+disponibilizados pela Receita Federal;
+
+c) A descrição de como regularizar a divergência.
+
+HI - O ambiente de acesso às divergências do Simples Nacional deverá conter também as
+informações abaixo sem a necessidade do usuário ter que navegar em diversas telas para
+identificar as demais informações sobre as divergências geradas:
+
+a) Os principais dados do DAS-D declarado pelo contribuinte contendo no mínimo as
+informações de CNPJ, regime de apuração, receita e atividade declarada;
+
+, Acesso ao PDF das Notas Fiscais Eletrônicas de Serviços envolvidas na divergência gerada.
+
+x
+
+FUNCIONALIDADES (5.12 - Módulo de Registro Eletrônico para Dedução de Materiais)
+
+OBRIGATÓRIA
+
+DESEJÁVEL
+
+O Sistema deverá disponibilizar um módulo para permitir que o Município possa
+automatizar o controle das deduções de materiais e serviços utilizados no setor da
+construção civil, contendo no mínimo as seguintes funcionalidades:
+
+1 - Possibilitar que os proprietários das obras possam realizar o cadastramento de suas obras e
+que cada prestador de serviços do setor de construção civil possa se vincular a obra, escolhendo
+
+a sua opção pelo regime de dedução dos materiais aplicados ou pelo regime de estimativa de
+materiais;
+
+II - Possibilitar que a autoridade fiscal do Município aprove ou rejeite a solicitação de
+cadastramento da Obra;
+
+HI - Permitir que no regime de estimativa de materiais o Município determine um percentual a
+ser aplicado para a estimativa;
+
+IV - Impedir que o prestador de serviços adote mais de um regime de dedução de materiais na
+mesma obra;
+
+
+=== D01 PAGE 53 ===
+ESTADO DE SERGIPE
+- PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+V - Impedir que o prestador de serviços proceda com a substituição do tipo de regime após a
+emissão da primeira NFS-e relacionada à obra:
+
+VI - Possibilitar que os prestadores de serviço possam realizar o upload e o armazenamento do
+contrato de prestação de serviço no formato digital (PDF) ou imagem:
+
+VII - Permitir que os créditos de dedução somente sejam originados por documentos eletrônicos
+tais como da Nota Fiscal de Serviços Eletrônica - NFS-e (ISS), Nota Fiscal Eletrônica - NF-e e
+da Nota Fiscal Consumidor Eletrônica - NFC-e (ambas do ICMS) em formato XML, bem como
+a leitura do XML do documento que deverá registrar os dados do prestador de serviços de outro
+Município quando o Tomador de serviços for uma empresa do Município;
+
+VIII - Os arquivos XML dos documentos eletrônicos a serem registrados no módulo deverão ter
+a sua autenticidade e validade comprovada nas esferas Estadual e Municipal;
+
+IX - O módulo deverá possibilitar que o Município defina quais produtos e serviços terão os
+valores inseridos no saldo dedutível:
+
+«+ - Possibilitar que o cálculo dos créditos seja realizado automaticamente e sua utilização
+deverá ser parametrizada nos limites de abatimentos vigentes no Município:
+
+XI - Permitir que os contribuintes possam acompanhar os registros de entrada, resgates e dos
+saldos contabilizados;
+
+XII - Apresentar representações gráficas que permitam aos gestores do Município e aos
+prestadores de serviços visualizarem o histórico de movimentações de cada obra;
+
+XIII - Possibilitar que o contribuinte cadastre um depósito onde será armazenado os produtos a
+serem utilizados em todas as obras da mesma construtora:
+
+XIV - Permitir a importação de materiais adquiridos somente através de Nota Fiscal Eletrônica
+— NF-e para o depósito ou obra, previamente cadastrada:
+
+XV - Permitir a transferência de materiais entre obras e/ou depósitos de um mesmo prestador,
+previamente cadastrados, somente através de Nota Fiscal Eletrônica de Simples Remessa;
+
+XVI - Impedir que seja gerado saldo dedutível de materiais direcionados para depósitos;
+
+XVII - Garantir que um determinado documento fiscal importado para um depósito ou para uma
+obra, não possa também ser aplicado em um outro depósito ou em uma outra obra;
+
+“VIII - Garantir que as deduções de materiais e subempreitadas utilizadas nas Notas Fiscais de
+Serviços Eletrônicas - NFS-e não ultrapassem o saldo disponível em cada obra.;
+
+x
+
+XIX - Garantir que o saldo dedutível referente ao valor da base de cálculo de uma
+subempreitada seja incluído na respectiva obra.
+
+x
+
+FUNCIONALIDADES (5.13 - Módulo de Business Intelligence - BI - ISSQN)
+
+OBRIGATÓRIA
+
+DESEJÁVEL
+
+A ferramenta deverá gerenciar e disponibilizar consultas que permitam que a fiscalização
+possa, de forma intuitiva, analisar diversos aspectos da tributação ao longo de
+determinados períodos de tempo, transformando os dados armazenados em informações
+relevantes para a tomada de decisão estratégica. O sistema do BI Módulo ISSQN deverá
+também disponibilizar 02 acessos para os usuários da Prefeitura e oferecer minimamente
+os seguintes recursos:
+
+I- Análises e relatórios financeiros:
+
+a) Evolução dia a dia da arrecadação do mês corrente comparando com o mesmo mês do ano
+anterior,
+
+b) Arrecadação acumulada até o mês corrente comparada com o mesmo mês no ano anterior.
+
+in
+tu)
+
+
+=== D01 PAGE 54 ===
+ETA Menem] 7
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+c) Apuração mensal de débitos para um ano selecionado € anual dos últimos 5 anos, permitindo
+detalhar por um ranking dos maiores contribuintes e, a partir do contribuinte, até o detalhe do
+débito;
+
+d) Arrecadação mensal de débitos para um ano selecionado e anual dos últimos 5 anos,
+permitindo detalhar por um ranking dos maiores contribuintes e, a partir do contribuinte, até o
+detalhe do pagamento;
+
+e) Apuração versus Arrecadação por mês para um ano selecionado;
+
+f) Variação anual de apuração e arrecadação para um mês selecionado ou acumulado do ano,
+permitindo detalhar por um ranking das maiores variações por contribuinte;
+
+£g) Comparativo anual mês a mês de apuração dos últimos 4 anos;
+
+h) Comparativo anual mês a mês de arrecadação dos últimos 4 anos;
+
+ébitos inadimplentes por faixa de vencimento e mês de vencimento, permitindo detalhar por
+um ranking dos maiores contribuintes e, a partir do contribuinte, até o detalhe do débito;
+
+j) Ranking de débitos apurados e arrecadados por tipo de serviço, para um mês selecionado ou
+acumulado no ano, permitindo detalhar por um ranking dos maiores contribuintes e, a partir do
+contribuinte, até o detalhe do débito:
+
+k) Ranking de débitos apurados e arrecadados por CNAE, para um mês selecionado ou
+acumulado no ano, permitindo detalhar por um ranking dos maiores contribuintes e, a partir do
+contribuinte, até o detalhe do débito:
+
+1) Disponibilizar um relatório com ranking dos principais tomadores, permitindo detalhar por
+um ranking dos maiores prestadores do tomador selecionado e. à partir do prestador, até o
+detalhe do débito;
+
+m) Disponibilizar um relatório com ranking dos principais prestadores, permitindo detalhar por
+um ranking dos maiores tomadores do prestador selecionado e, a partir do tomador, até o
+detalhe do débito;
+
+n) Os relatórios deverão permitir filtros por ano e mês, arrecadação, tipo de serviço. CNAE, tipo
+de débito, origem lançamento e optante/não optante do Simples Nacional, dependendo do
+escopo da informação apresentada;
+
+€ “isponibilizar um link para acesso direto ao espelho da NFS-e em todos relatórios de
+detalhamento de débito ou pagamento;
+
+Pp) Todos os valores de débitos em aberto deverão ser atualizados diariamente com aplicação de
+encargos para débitos em atraso, mantendo a possibilidade de visualizar o valor principal ou o
+valor com encargos.
+
+IH — Analise e Relatórios Fiscais (NFS-e Emitidas, Canceladas e de Serviços Tomados):
+
+a) Histórico mensal de valor de ISS, base de cálculo ou quantidades de NFS-e do ano corrente e
+ano anterior,
+
+b) Valor de ISS, base de cálculo ou quantidades de NFS-e por mês ou por ano (últimos 5 anos),
+
+permitindo detalhar por um ranking dos maiores prestadores e, a partir do prestador, até o
+detalhe da NFS-e;
+
+c) Variação anual valores de ISS, base de cálculo ou quantidades de NFS-e, para um mês
+selecionado ou acumulado do ano, permitindo detalhar por um ranking das maiores variações
+por prestador;
+
+d) Comparativo anual mês a mês de valor de ISS, base de cálculo ou quantidade de NFS-e dos
+últimos 4 anos;
+
+54
+
+
+=== D01 PAGE 55 ===
+Done) 7
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+e) Valor de ISS ou quantidades de NFS-e emitidas por UF ou por município. permitindo
+selecionar incidência dentro e fora do município sede;
+
+f) Análise comparativa por mês de emissão versus mês de competência de NFS-e emitidas:
+
+8) Ranking de valor de ISS ou quantidades de NFS-e emitidas por tipo de serviço, para um mês
+selecionado ou acumulado no ano, permitindo detalhar por um ranking dos maiores prestadores
+e, a partir do prestador, até o detalhe da NFS-e;
+
+h) Ranking de valores de ISS ou quantidades de NFS-e emitidas por CNAE, para um mês
+selecionado ou acumulado no ano, permitindo detalhar por um ranking dos maiores prestadores
+e, a partir do prestador, até o detalhe da NFS-e;
+
+i) Todos os painéis gerenciais, rankings c relatórios de NFS-e deverão permitir filtros por ano e
+mês, tipo de serviço, CNAE, retenção (ISS próprio e ISS retido), regime de tributação,
+-sigibilidade, optante/não optante do Simples Nacional, incidência (devido dentro e fora do
+Município) e incentivo fiscal:
+
+3) Disponibilizar um link para acesso direto ao espelho da NFS-c a partir dos relatórios de
+detalhamento NFS-e.
+
+HI — Análises e Relatórios do Cadastro de Contribuintes:
+
+a) Total de pessoas cadastradas, indicando o percentual de contribuintes e não contribuintes por
+tipo de pessoa;
+
+b) Total de contribuintes cadastrados por regime de tributação, optantes do Simples Nacional e
+não optantes, localidade do contribuinte (dentro ou fora do município), permitindo detalhar o
+total de contribuintes por cidade do contribuinte e por contribuinte;
+
+c) Apresentar geograficamente a quantidade de contribuintes cadastrados em mapas por UF ou
+cidade, identificando as maiores e menores quantidades com gradação de cores:
+
+d) Relatório que faça o cruzamento do cadastro da Receita Federal com o cadastro do
+Município apontando as principais diferenças cadastrais:
+
+IV - Disponibilizar um Portal de Inteligência Fiscal para ser o ponto único de acesso dos
+1ários, que deverá ter os seguintes recursos mínimos:
+
+a) Acesso através de login e senha permitindo que o usuário possa definir a própria senha, bem
+como alterá-la;
+
+b) Área de trabalho sem permissão de edição pelos usuários. onde todos os painéis e relatórios
+padrões estarão publicados;
+
+c) Área de trabalho pública para que os usuários autorizados possam publicar painéis e
+relatórios para compartilhar com os demais usuários:
+
+d) Área de trabalho pessoal para todos os usuários, para que esses possam salvar seus painéis e
+relatórios para consumo próprio.
+
+V - Disponibilizar uma base de dados financeiros para que os usuários finais construírem seus
+próprios painéis e relatórios:
+
+VI - Disponibilizar uma base de dados de NFS-e para os usuários finais construírem seus
+próprios painéis e relatórios;
+
+
+=== D01 PAGE 56 ===
+2 Lora ioomon tas]
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+VII - Disponibilizar uma ferramenta Para que o usuário possa elaborar seus próprios painéis e
+relatórios, em interface gráfica e intuitiva, de fácil aprendizado, que não requeira conhecimento
+técnico, permitindo cruzar e consolidar as dimensões, atributos e medidas disponibilizadas em
+modelos de dados por assunto de fácil compreensão. Os painéis e relatórios construídos pelos
+
+usuários poderão ser salvos no portal Para consumo próprio ou para serem compartilhados com
+os demais usuários;
+
+X
+
+VIII - A ferramenta para construção de painéis e relatórios deverá oferecer os seguintes
+recursos mínimos para os usuários:
+
+a) Permitir combinar gráficos, tabelas, listas. textos, símbolos, imagens na mesma página: X
+
+b) Disponibilizar diferentes tipos de visualizações gráficas tais como: barras, colunas, pizza,
+linhas, dispersão, cascata e mapa geográfico;
+
+c) Disponibilizar diferentes tipos de visualizações não gráficas tais como: tabelas cruzadas,
+Hs e sumário de valor; |
+
+d) Permitir criar várias abas no mesn 10 relatório; x:
+
+e) Permitir ranquear os valores apresentados; x
+
+£) Permitir customizar as paletas de cores dos gráficos; x
+
+£) Filtrar automaticamente os dados das demais visualizações selecionando um dado de um
+determinado gráfico ou tabela;
+
+h) Criar cálculos aritméticos, textuais, condicionais, datas e sumarizações;
+
+i) Permitir navegação hierárquica (drill-down); Dé
+
+)) Permitir criar filtros globais aplicados a todas as abas e filtros locais aplicados a apenas uma
+aba;
+
+k) Permitir aplicar diferentes tipos de formação: fontes, fundo, cores. bordas, número e data; X
+
+| 1) Permitir criar formação condicional baseado em algum critério: X
+
+1P*Permitir criar navegação entre visualizações compartilhando filtros (drill through). x
+
+IX - Permitir que o usuário possa exportar os resultados dos painéis e relatórios padrões, bem
+como os publicados pelo próprio usuário, para Excel, PDF ou arquivo CSV:
+
+X - Permitir que o usuário possa enviar resultados dos painéis e relatórios padrões, bem como
+os publicados pelo próprio usuário, por e-mail;
+
+XI - Permitir que os relatórios painéis e relatórios padrões, bem como os publicados pelo
+
+próprio usuário, possam ser visualizados em dispositivo móvel;
+
+XII - Carga diária automática e incremental das bases de dados do sistema Business
+
+à existentes.
+
+7 R k x
+Intelligence, adicionando novas informações e atualizando informações já
+
+FUNCIONALIDADES (5.14 - Módulo de Ação Fiscal) OBRIGATÓRIA | DESEJÁVEL
+
+O sistema deverá conter módulo para permitir a gestão das atividades de fiscalização
+tributária, para uso da autoridade fiscal, possibilitando o planejamento e o controle das
+ações fiscais com base nas informações coletadas, contendo no mínimo as seguintes
+configurações:
+
+1 - Possibilitar a criação e configuração de uma Ordem de Serviço contendo no minimo as
+seguintes informações:
+
+
+=== D01 PAGE 57 ===
+ESTADO DE SERGIPE
+
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+a) Dados do Contribuinte;
+
+b) Número;
+
+c) Data da criação;
+
+d) Responsável pela criação:
+
+e) Situação/Status:
+
+f) Tipo:
+
+£) Prazo de atendimento;
+
+h) Assunto;
+
+MIXIX|XIXIx]m]
+
+«) Número do protocolo ou processo administrativo:
+
+x
+
+j) Campo para descrição.
+
+II - Possibilitar a delegação do fiscal responsável no momento da abertura da Ordem de
+Serviço:
+
+HI - Possibilitar a substituição do fiscal responsável pela Ordem e Serviço, sendo facultativa a
+substituição somente ao Fiscal Gestor ou ao Fiscal responsável por atua na ordem de serviço:
+
+IV - Possibilitar cadastrar um grupo de fiscais responsáveis para acompanhamento de uma
+ordem de serviço:
+
+V- O sistema deverá permitir que o Fiscal Gestor remova um ou mais fiscais de uma ordem de
+serviço que contenha um grupo, devendo permanecer no mínimo um fiscal responsável;
+
+VI - Permitir as seguintes parametrizações:
+
+a) Possibilitar a configuração do sistema para bloquear automaticamente os débitos existentes
+referente ao período fiscalizado, impedindo o Contribuinte de acessá-los para impressão da
+guia;
+
+") O sistema deverá permitir configurar que a geração da multa punitiva por competência do
+período fiscalizado ou através do registro de único valor;
+
+€) Possibilitar a configuração do sistema para que no momento da geração da guia de um débito
+associado à Ordem de Serviço, seja incluído na mesma guia a multa punitiva correspondente.
+
+VIH - Possibilitar que no trâmite das Ordens de Serviços contenha os seguintes
+documentos:
+
+a) TIF — Termo de Início de Fiscalização: X
+b) Intimação/Notificação: x
+c) Termo de Recepção de Documentos:
+
+d) Termo de Devolução de Documentos:
+
+e) TCF — Termo de Conclusão de Fiscalização: x
+£) Auto de Infração para Obrigação Principal.
+
+VIII - O sistema deverá possibilitar ao usuário, fiscalizar. numa mesma Ordem de Serviço, o x
+
+ISS próprio c ISS retido;
+
+=
+
+
+=== D01 PAGE 58 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+IX - Permitir a emissão de Auto de Infração de Obrigação Acessória e geração da multa
+punitiva correspondente;
+
+X - Possibilitar o cadastro da listagem de documentos que serão exigidos do contribuinte e
+apresenta-los nos termos de Início de F iscalização e Intimação:
+
+XI - Possibilitar que a fiscalização prorrogue os prazos para que o Contribuinte cumpra as
+exigências contidas nos Termos de Início de Fiscalização e Intimação;
+
+XII - Possibilitar a geração de Intimação complementar dentro de uma mesma Ordem de
+Serviço;
+
+XIII - O sistema deve possuir recursos para o cadastro da legislação municipal e possibilitar que
+sejam selecionadas na emissão dos documentos que compõem a Ordem de Serviço;
+
+XIV - Possuir mecanismo para o envio de todos os termos emitidos através do DEC —
+Domicílio Eletrônico do Contribuinte;
+
+XV - O sistema deve registrar os dados do usuário que fez a leitura da mensagem enviada pelo
+“EC, contendo data e hora:
+
+XVI - O sistema deverá notificar o Contribuinte da existência de uma nova mensagem enviada
+pelo DEC, e impedir o acesso as demais funcionalidades do sistema enquanto não houver a
+confirmação da leitura;
+
+XVII - Permitir que as Ordens de Serviços possam ser visualizadas e que contenham no mínimo
+os filtros de pesquisa por CNPJ, número, data de criação, usuário responsável, situação, tipo e
+número de protocolo ou processo administrativo;
+
+XVIII - Permitir a configuração das Tegras necessárias para a aplicação de correção monetária e
+multas, conforme legislação vigente;
+
+XIX - Possibilitar o preenchimento dos dados oriundos da ação fiscal em planilhas
+customizadas de acordo com a legislação vigente, contendo no mínimo a competência. o ano e
+O tributo fiscalizado, a base de cálculo, a alíquota c a atividade;
+
+XX - Possibilitar a customização dos textos nos documentos disponíveis da Ordem de Serviço:
+
+XXI - Possibilitar o preenchimento de informações adicionais nos documentos;
+
+XII - Possibilitar a configuração das multas punitivas conforme legislação municipal;
+
+XXIII - O sistema deverá permitir a criação da Ordem de Serviço caso o número do
+processo/protocolo informado pelo usuário já esteja associado a outra Ordem de Serviço:
+
+XXIV - Permitir o registro de descontos da multa por infração de acordo com a legislação
+municipal;
+
+XXV - Permitir a impressão de guias para pagamento do Auto de Infração;
+
+XXVI - Possibilitar ao Fiscal Gestor prorrogar uma Ordem de Serviço:
+
+XXVII - Possibilitar ao Fiscal Gestor suspender uma ordem de serviço;
+
+XXVIII - Possibilitar ao Fiscal Gestor cancelar uma ordem de serviço;
+
+XXIX - Possibilitar a impressão dos docuraentos no formato “PDF”;
+
+58
+
+
+=== D01 PAGE 59 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XXX - Possibilitar ao usuário interno anexar documentos gerados na Ordem de Serviço,
+
+permitindo o envio do mesmo através do Domicílio Eletrônico do Contribuinte - DEC: *
+
+XXXI - Possibilitar que a fiscalização solicite documentos ao Contribuinte através da Ordem de
+
+Serviço; x
+
+XXXII - Permitir ao Contribuinte enviar os documentos solicitados pela fiscalização através da
+
+Ordem de Serviço: is
+
+XXXIII - O sistema deverá apresentar para o usuário interno um alerta/pop-up sobre as Ordens
+
+de Serviços com prazos vencidos, ou que estiverem prestes a vencer. contendo a informação das X
+
+respectivas datas;
+
+XXXIV - O sistema deverá conter o módulo de administração que registre os eventos
+
+associados relativos ao Auto de Infração para possibilitar que o corpo de fiscalização do -—- -—-
+Município possa fazer a gestão do processo, contendo os seguintes requisitos:
+
+a* Registrar recursos de primeira e segunda instância; x
+
+b) Remover débitos, conforme determinação no parecer do recurso; x
+
+c) Adicionar novos débitos conforme determinação no parecer do recurso; X
+
+d) Anexar documentos dos pareceres na administração do Auto de infração; X
+
+e) Cancelar o Auto de Infração. x
+FUNCIONALIDADES (5.15 - Requisitos de Atribuição de Créditos í
+e de Controle e Gestão de Campanhas de Premiação) o OUNIGATÓRIA | DESEJÁVEL
+Disponibilizar módulo no sistema para permitir o gerenciamento de campanhas de
+
+premiação e de geração de créditos fiscais de ISSQN para controle e realização de -—- -—-
+sorteios, contendo no mínimo as seguintes funcionalidades:
+
+1 - Possibilitar o cadastramento do usuário para acesso através de CPF e senha; x
+
+II - Possibilitar o cadastramento da conta bancária para recebimento do prêmio em espécie: XxX
+
+1 Possibilitar o cadastramento da inscrição do Imóvel e o percentual do crédito que cada x
+
+imóvel poder ser utilizado para abatimento do IPTU;
+
+IV - O sistema deverá permitir a geração do crédito para o tomador do serviço de acordo com os x
+
+dados da respectiva NFS-e emitidas;
+
+V - Permitir o armazenamento dos dados das NFS-c emitidas pelo sistema de gestão do ISSQN, x
+
+bem como dos dados dos participantes da campanha;
+
+VI - Permitir a geração de relatório (em CSV e PDF) dos créditos gerados filtrando pela razão á x
+social/nome ou documento do tomador, situação do crédito e período de geração do crédito:
+
+VII - Permitir a parametrização dos cupons que deverão ser gerados de acordo com suas séries: x
+
+mensal, bimestral, trimestral, semestral, anual ou por sorteio;
+
+VIII - Permitir a geração dos cupons automaticamente, contendo a numeração e número de série
+
+para realização dos sorteios; =
+IX - Permitir que cada NFS-e emitida gere apenas um cupom, que deverá ter numeração única; x
+
+X - Permitir cadastrar dados dos sorteios tais como: número e data da realização do concurso,
+
+valor do prêmio a ser sorteado, descrição e números da loteria federal que irão compor o cupom x
+
+ganhador, séries que irão participar do sorteio e quantidade de dígitos que deverá compor o
+número sorteado;
+
+59
+
+
+=== D01 PAGE 60 ===
+TT emo
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XI - O sistema deve permitir que o Município realize simulações de testes dos sorteios;
+
+XII - Permitir o gerenciamento das informações das pessoas contempladas nos sorteios e as
+entregas de prêmios;
+
+XIII - Disponibilizar relatório das informações dos sorteios;
+
+XIV - Possibilitar a divulgação das informações dos sorteios na tela inicial do sistema.
+
+x
+
+FUNCIONALIDADES (5.16 - Processamento de Arquivos SIAFD
+
+DESEJÁVEL
+
+Este módulo deverá permitir que o município possa gerenciar os repasses do ISS obtidas
+por arquivos disponibilizados pelo Banco do Brasil, referente as retenções dos Órgãos
+Federais, atendendo as seguintes exigências:
+
+I- Utilizar os dados recebidos do Tesouro Nacional através de arquivos de retorno enviados
+pelo Banco do Brasil, relativos às retenções de ISS realizadas pelos Órgãos Públicos Federais;
+
+1 - Apresentar as informações da consolidação dos dados resultantes da escrituração automática
+dos documentos referentes às retenções pelos órgãos públicos federais:
+
+HI - Possibilitar a escrituração manual dos documentos referente às retenções pelos órgãos
+públicos federais que não foram escriturados automaticamente;
+
+IV - Permitir a consulta dos documentos de retenção que foram devidamente consolidados;
+
+V- Apresentar informações que demonstrem os dados dos documentos fiscais emitidos pelos
+
+prestadores de serviços estabelecidos dentro ou fora do município, e os dados provenientes do
+processamento dos arquivos obtidos junto ao Banco do Brasil (SIAFI);
+
+VI - Possibilitar a impressão do relatório em pdf ou excel.
+
+FUNCIONALIDADES (5.17 -Caixa Postal Eletrônica)
+
+DESEJÁVEL
+
+A Caixa Postal Eletrônica deverá gerenciar e controlar a comunicação entre o Município e
+o Contribuinte. As informações de interesse do contribuinte serão enviadas através desta
+Caixa Postal Eletrônica, cujo acesso será restrito aos usuários autorizados de forma à
+garantir o sigilo, a identificação, a autenticidade e a integridade das comunicações e ter as
+seguintes funcionalidades:
+
+- O envio das informações para a Caixa Postal Eletrônica será realizado automaticamente. ou
+de forma manual, após a emissão dos documentos eletrônicos tais como Notificação, Intimação,
+Auto de Infração, entre outros, gerados através do sistema de gestão do ISSQN;
+
+II - A Caixa Postal Eletrônica deverá apresentar as informações separadamente e deverá
+permitir que os prazos para os contribuintes cumprirem as obrigações Sejam parametrizáveis de
+acordo com a legislação municipal:
+
+HI - O acesso a Caixa Postal Eletrônica pelos Contribuintes será realizado por Certificado
+
+Digital ou login e senha, exceto para os Contribuintes do Simples Nacional que deverá ser por
+login e senha;
+
+IV - Ao acessar o site do Município o usuário deverá identificar a existência de mensagem na
+Caixa Postal Eletrônica; E
+
+V - Deverá permitir que o contribuinte acesse o teor da mensagem bem como ter a visualização
+€ identificação dos documentos já lidos e daqueles que ainda não foram lidos:
+
+VI - Deverá apresentar a informação da data/hora/minuto e segundo de abertura/leitura da
+informação que será gravada automaticamente no momento em que o contribuinte acessar o
+conteúdo da respectiva mensagem;
+
+60
+
+
+=== D01 PAGE 61 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+VII - O início da contagem do prazo legal deverá ocorrer a partir da data em que o contribuinte
+
+acessou o conteúdo da mensagem recebida ou a partir do prazo máximo permitido pela x
+legislação:
+
+VIII - Deverá permitir a inclusão de um parâmetro que defina qual o prazo que o a Caixa Postal
+
+Eletrônica deverá considerar como * mensagem recebida tacitamente” nos casos dos x
+
+contribuintes não acessarem a mesma no prazo legalmente determinado.
+
+IX - Ao acessar o Domicílio Eletrônico do Contribuinte. permitir que o Contribuinte exporte em
+PDF o documento recebido.
+
+FUNCIONALIDADES (5.18 - 1
+
+O sistema deverá conter opções de comunicação com os Contribuintes, apresentando no
+mínimo as seguintes funcionalidades:
+
+1 - Permitir o cadastramento de alertas a ser exibido para um Contribuinte ou um grupo
+e seífico de Contribuintes assim que os usuários autorizados pelos mesmos realizarem o
+acesso ao sistema;
+
+HI - Possibilitar que seja bloqueado o acesso as funcionalidades do sistema enquanto o usuário
+não faça a leitura do alerta e marque como “lido”:
+
+II - Permitir ao usuário interno o cadastramento de uma mensagem para um Contribuinte ou
+um grupo específico de Contribuintes e que o usuário só possa visualizar ao acessar caso O
+mesmo possua a respectiva autorização:
+
+IV - Permitir ao usuário interno o cadastramento de uma notícia para ser apresentada na tela
+inicial do sistema:
+
+V - Permitir que o contribuinte responda à mensagem ou alerta enviado através da sua caixa
+postal,
+
+VI - Permitir a inclusão de mensagens « de notícias no portal de acesso ao sistema de gestão do
+ISSQN para visualização sem a necessidade do acesso via login e senha;
+
+x
+
+VII - Permitir a interação entre o município e o Contribuinte, ou vice € versa, possibilitando a
+realização de um fórum sobre determinado assunto.
+
+X
+
+FUNCIONALIDADES (5.19 - Módulo de Dívida Ativa)
+
+OBRIGATÓRIA
+
+' DESEJÁVEL
+
+€ “stema deverá conter o Módulo de Dívida Ativa para o ISSQN apresentando no
+minimo as seguintes funcionalidades:
+
+1 - Possibilitar a realização automática da análise do cadastro identificando os contribuintes que
+estão com dados cadastrais incompletos permitindo que a fiscalização realize as ações
+
+necessárias para a correção do cadastro antes de liberar a inscrição dos débitos do contribuinte
+em Dívida Ativa:
+
+II - Bloquear automaticamente a inscrição de débito Dívida Ativa dos que já estão prescritos;
+
+HI - Permitir que a autoridade fiscal possa desbloquear um débito bloqueado automaticamente
+por prescrição e inserir o mesmo em Dívida Ativa:
+
+IV- Possibilitar a seleção dos débitos passíveis de inscrição em Dívida Ativa por filtros tais
+como; CNPJ, Inscrição Municipal. Origem do Lançamento, Número do Débito, Tipo do
+Tributo, Período de Competência, Período de Vencimento, Faixa de Valores e Situação dos
+Débitos.
+
+V - Deverá gerar automaticamente o número da Inscrição e o Livro de Inscrição em Dívida
+Ativa contendo as informações das numerações do livro e da folha;
+
+61
+
+
+=== D01 PAGE 62 ===
+TTTros memo mei
+
+ESTADO DE SERGIPE
+
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+VI - Possibilitar a geração do termo de Inscrição em Dívida Ativa;
+
+VII - Permitir a geração do DAM para o pagamento ou parcelamento dos débitos Inscritos em
+Divida Ativa conforme regras definidas pela legislação municipal:
+
+VIII - Possibilitar a geração da Certidão de Dívida Ativa:
+
+IX - Possibilitar a geração do Extrato da Certidão de Dívida Ativa contendo os valores
+atualizados dos débitos inseridos na Certidão de Dívida Ativa:
+
+X - Permitir a customização da Certidão de Dívida Ativa:
+
+XI - Permitir a geração do DAM para o pagamento a vista pelo contribuinte ou parcelamento da
+Certidão de Dívida Ativa conforme regras definidas pela legislação municipal;
+
+XII - Conter a opção para a inclusão do percentual de honorários na emissão da Certidão de
+Dívida Ativa;
+
+XIII — O sistema deverá permitir consultar as situações das Certidões de Dívida Ativa emitidas;
+
+XIV - Permitir a consulta e a exportação em PDF ou Excel das informações das dívidas
+constantes no módulo de Dívida Ativa: ;
+
+XV - Permitir que a Procuradoria Municipal possa acessar as Certidões de Divida Ativa para a
+emissão da Petição Inicial:
+
+XVI - Permitir que a Procuradoria gere o Documento de Arrecadação Municipal - DAM para o
+pagamento do débito encaminhado para a execução fiscal;
+
+x
+
+XVII - Permitir que a Procuradoria possa realizar parcelamento do débito encaminhado para a
+execução fiscal.
+
+x
+
+| FUNCIONALIDADES (5.20 - Requisitos de Relatórios e Consultas)
+
+OBRIGATÓRIA
+
+DESEJÁVEL
+
+O sistema de gestão do ISSQN deve permitir a geração de relatórios que possibilitem ao
+corpo de fiscalização e a administração tributária acompanharem o comportamento da
+evolução de arrecadação do Município através dos históricos comparativos entre os
+exercícios fiscais e períodos de competência, permitindo a realização de análises gerenciais
+* financeiras. Dentre as funcionalidades, destacam-se:
+
+1 - Consultar os registros do Cadastro Econômico de Contribuintes;
+
+II - Consultar as tabelas de atividades e alíquotas do Município;
+
+HI - Permitir a realização de consultas da arrecadação por atividade do CNAE;
+
+IV - Permitir a realização de consultas de arrecadação por tipo de atividade de serviço do
+Município;
+
+V'- Permitir a realização de consultas dos créditos gerados pelo Sistema;
+
+VI - Permitir a consulta de contribuintes por tipo de atividade de serviço do município;
+
+VII - Permitir a consulta de débitos com a situação “Em Aberto”:
+
+VIII - Permitir a consulta de débitos com a situação “parcelado”;
+
+IX - Permitir a consulta de débitos com a situação “quitado”;
+
+X - Permitir a consulta de débitos com a situação “cancelado”
+
+|| ||»
+
+XI - Permitir a consulta dos maiores prestadores e tomadores de serviço:
+
+XII - Permitir a consulta dos maiores contribuintes inadimplentes;
+
+x
+
+XIII - Permitir a consulta de NFS-e “Canceladas” ou “Substituídas”;
+
+x
+
+XIV - Permitir a consulta de NFS-c Avulsas emitidas por pessoas físicas;
+
+
+=== D01 PAGE 63 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XV - Permitir a consulta de NFS-e emitidas com a descrição dos serviços;
+
+XVI - Permitir a consulta de parcelamento emitidos:
+
+x
+
+XVII - Permitir a consulta de parcelamentos cancelados;
+
+x
+
+XVIII - Permitir a consulta de documentos fiscais emitidos por prestadores de serviços de
+outros municípios.
+
+XIX - Permitir que os arquivos no padrão FEBRABAN ou ficha de compensação definida pela
+Prefeitura, para baixa eletrônica das Guias, enviados pelos agentes arrecadadores (instituições
+financeiras conveniadas) sejam importados e suas informações disponibilizadas para consulta
+de forma amigável;
+
+XX - Visualizar todos os relatórios em tela, podendo ser impressos e/ou salvos na máquina do
+usuário;
+
+XXI - Os relatórios deverão ser disponibilizados em Excel ou PDF;
+
+XXII - Respeitar o nível de acesso do usuário quando da geração dos relatórios e consultas às
+àrmações armazenadas no sistema;
+
+XxX
+
+XXIII - Disponibilizar relatórios que contenham informações sobre registro das receitas
+arrecadadas com suas respectivas contas contábeis.
+
+x
+
+FUNCIONALIDADES (5.21 — Módulo de Instituições de ino)
+
+OBRIGATÓRIA
+
+DESEJÁVEL
+
+O sistema deverá permitir que as Instituições de Ensino gerenciem seus cursos e alunos e
+deverá apresentar no mínimo as seguintes funcionalidades:
+
+1 - Permitir que o usuário autorizado pela Instituição de Ensino tenha a opção de liberar a
+emissão automática das NFS-e com base nos alunos matriculados e valores da mensalidade
+
+II - Permitir o cadastro de cursos ministrados com, no mínimo, as seguintes informações:
+código do curso. descrição do curso, tipo do curso (mensal/esporádico), código da atividade
+atrelada ao curso (lista de serviço), mensalidade e valor do curso;
+
+HI - Possibilitar a importação dos cursos ministrados através de arquivo:
+
+IV - Permitir o cadastro de alunos com. no mínimo. as seguintes informações: nome do aluno.
+CPF, RG, data de nascimento, endereço, telefone e e-mail;
+
+*-. Possibilitar a importação dos alunos através de arquivo;
+
+VI - Permitir o vínculo entre o curso e os alunos, devendo ser possível vincular um mesmo
+aluno em mais de um Curso.
+
+FUNCIONALIDADES (5.22- Módulo de Protesto de Certid de Dívida Ativa) |
+
+OBRIGATÓRIA
+
+DESEJÁVEL
+
+O sistema deverá disponibilizar o Módulo de Protesto de Certidão de Dívida Ativa do
+ISSQN possibilitando a integração com a “Central de Remessas de Arquivos — CRA”
+
+permitindo ao município realizar a gestão da cobrança destes débitos via cartório de
+protestos, apresentando no mínimo as seguintes funcionalidades:
+
+I- Permite selecionar as Certidões de Dívida Ativa que devem ser encaminhadas para protesto;
+
+T - Permite solicitar eletronicamente a desistência do envio para protesto de Certidões de
+Divida Ativa:
+
+HI - Impede que uma Certidão de Dívida Ativa possa ser paga a vista pelo contribuinte ou que
+seja realizado o parcelamento pela autoridade fiscal enquanto aguarda o retorno do cartório
+
+sobre o protesto:
+
+
+=== D01 PAGE 64 ===
+no
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+IV - Permite solicitar eletronicamente o cancelamento da Certidão de Dívida Ativa protestada; x
+V- Permite a emissão do Documento de Arrecadação Municipal - DAM para pagamento das x
+Certidões de Dívida Ativa protestadas:
+VI - Permite realizar o parcelamento das Certidões de Dívida Ativa protestadas. x
+FUNCIONALIDADES (5.23 - Módulo de Intimação OBRIGATÓRIA | DESEJÁVEL
+O Sistema deverá possuir módulo que permita que o usuário possa selecionar os débitos
+pendentes dos contribuintes gerados no Sistema de Gestão do ISSQN e emitir Intimações e -—- -—-
+Autos de Infração eletrônicos, contendo no mínimo as seguintes funcionalidades:
+I - Permitir a consulta dos contribuintes inadimplentes e seus respectivos débitos utilizando os
+filtros de CPF/CNPJ ou Nome/Razão Social. tipo de débito, valor total, período de vencimento e X
+neríodo de criação: À
+- Apresentar a relação dos contribuintes inadimplentes selecionados no filtro contendo no
+mínimo as seguintes informações: Nome/Razão Social, número do documento. inscrição x
+municipal, valor original do débito. valor residual do débito. juros. multa, atualização monetária
+e valor total do débito;
+HI - Permitir a visualização dos débitos de um contribuinte por competência apresentando as x
+informações relativas tais como o mês de competência, vencimento e valor total do débito; E
+IV - Deverá ser disponibilizado a opção para a geração da Intimação Eletrônica de forma x
+individual ou em lote; a
+V - Permitir o envio da Intimação Eletrônica gerada para o Contribuinte através do Domicílio x
+Eletrônico do Contribuinte - DEC;
+VI - Possibilitar a configuração do prazo da leitura tácita para a Intimação Eletrônica; x
+VII - Permitir a consulta e impressão da Intimação Eletrônica gerada; XxX
+VIII - Possibilitar a criação da Ordem de Serviço relacionada a Intimação Eletrônica gerada; x
+IX - Possibilitar a consulta das Ordens de Serviços Eletrônicas utilizando filtros tais como x
+“ “unto, data de criação, CPF/CNJP, número. inscrição municipal e fiscal responsável:
+» - Apresentar a relação das Ordens de Serviços Eletrônicas contendo as informações de número
+da ordem de serviço; CPF, CNPJ. Nome ou Razão Social), data de criação e tipo da ordem de x
+serviço: o
+XI - Permitir que o usuário possa suspender c cancelar a suspensão da Ordem de Serviço x
+Eletrônica criada pelo sistema; =
+XII - Permitir que o usuário finalizar e cancelar a Ordem de Serviço Eletrônica criada pelo x
+sistema;
+XIII - Realizar automaticamente a conclusão da Ordem de Serviço Eletrônica nos casos em que x
+a inadimplência constante na Intimação Eletrônica tenha sido regularizada;
+XIV - Possibilitar a geração do Auto de Infração Eletrônico de forma individual ou em lote: x
+XV - Permitir o envio do Auto de Infração Eletrônico gerado para o Contribuinte através do x E
+Domicílio Eletrônico do Contribuinte - DEC;
+XVI - Permitir que a consulta e impressão do Auto de Infração Eletrônico gerado; x
+
+64
+
+
+=== D01 PAGE 65 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+XVII - Permitir a consulta das Intimações ou dos Autos de Infração Eletrônicos enviados através
+do Domicílio Eletrônico do Contribuinte - DEC apresentando no mínimo os seguintes filtros:
+Tipo (Intimação ou A.1.), Remetente (CPF/Nome). Destinatário (CPF, CNPJ, Nome ou Razão
+Social). Situação (Todas. Lidas, Não Lidas ou Leitura Tácita). Período de Envio, Período de
+Leitura e Usuário de Leitura;
+
+XVII - Possibilitar a configuração dos textos e prazos da Intimação e do Auto de Infração
+Eletrônico;
+
+XIX - Possibilitar a configuração do percentual da multa do Auto de Infração Eletrônico;
+
+XX - Possibilitar a configuração de diferentes percentuais de multas do Auto de Infração
+Eletrônico;
+
+XXI - Possibilitar a configuração da multa do Auto de Infração Eletrônico sobre o valor principal
+ou sobre o valor atualizado;
+
+“XII - O sistema deverá exibir as informações sobre a Intimação Eletrônica ou o Auto de Infração
+Eletrônico gerado quando do acesso do Contribuinte ao sistema, sendo necessário que o mesmo
+“marque” como “mensagem lida” para que o acesso as demais funcionalidades do sistema sejam
+liberadas.
+
+9. SERVIÇOS DE IMPLANTAÇÃO, TREINAMENTO E CUSTOMIZAÇÕES DO
+
+SISTEMA DE GESTÃO DO ISSQN
+
+9.1. Treinamentos
+
+A licitante vencedora deverá realizar treinamentos a distância de capacitação
+técnica para usuários internos da Prefeitura e contribuintes, devendo ser realizados
+em turmas de no máximo 50 pessoas por treinamento limitado a 5 treinamentos.
+
+9.2. Integração de dados
+
+A solução da licitante vencedora deverá possibilitar a integração de dados entre
+os sistemas do Município, inclusive através de APIs e permitir que o consumo dos
+serviços disponibilizados pela licitante vencedora possa ser realizado pela atual
+empresa fornecedora de tecnologia responsável pela informatização das áreas de
+contabilidade e tributária da CONTRATANTE.
+
+Exportação de informações se refere à capacidade de as soluções da licitante
+vencedora disponibilizar seus dados aos usuários e/ou sistemas do Município.
+Deve permitir exportar o resultado das pesquisas realizadas pelos usuários, nos
+
+formatos .PDF e .CSV. A realização do download do arquivo gerado pela
+exportação, deve permitir ao usuário salvá-lo em um local definido pelo mesmo,
+
+possibilitando definir quais usuários tem acesso à exportação de informações.
+
+Os dados e informações presentes nas bases de dados das soluções deverão estar
+acessíveis via WebService/API"'s a serem desenvolvidos e disponibilizados pela
+
+65
+
+
+=== D01 PAGE 66 ===
+e
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+licitante vencedora. Os dados e informações a serem importados para as bases de
+dados das soluções deverão estar acessíveis via arquivo a ser disponibilizado pelo
+Município, em um layout e formato aberto, definido entre as partes.
+
+A licitante vencedora deverá definir os métodos de conversão e/ou formatação
+necessária para integração dos dados na solução.
+
+Todas as informações obtidas pela licitante vencedora quando da execução dos
+serviços deverão ser tratadas como confidenciais, sendo vedada qualquer
+reprodução, utilização ou divulgação a terceiros, devendo zelar por seus
+representantes, empregados e subcontratados pela manutenção do sigilo absoluto
+de dados, informações, documentos e especificações técnicas, que tenham
+conhecimento em razão dos serviços executados.
+
+9,3. Customizações
+
+Os itens relativos à contratação de serviços referem-se apenas ao fornecimento dos
+serviços especificados neste Termo de Referência para a execução destes. Para serviços
+de desenvolvimento/customizações referentes a funcionalidades específicas para atender
+eventuais demandas de alterações do sistema, a melhor forma de aferição é a utilização
+do tempo necessário para realização do serviço sendo necessário utilizar o conceito
+conhecido como Homem-Hora, cabendo ao fiscal do contrato, acompanhar os valores
+constantes na proposta apresentada e requerer a aprovação formal por parte do Municí pio
+para o desenvolvimento dos serviços requeridos, a fim de garantir a execução.
+
+10. APOIO TÉCNICO
+
+Durante a vigência do contrato a licitante vencedora deverá prestar apoio técnico remoto
+especializado nos seguintes termos:
+
+a) Prestar serviços de apoio técnico especializado para a conversão básica de
+dados existentes para os formatos exigidos pelo novo sistema. Isto requer o
+efetivo envolvimento da licitante para esclarecimentos às adaptações do
+formato dos dados a serem exportados e/ou importados para o sistema de
+informatização tributária do Município;
+
+b) Apoiar a formulação de planos de ações da fiscalização. em conjunto com
+os técnicos do Município, para definição das atividades que visem uma
+melhoria na sistemática dos trabalhos da fiscalização a partir das
+informações extraídas do noyo sistema e à alocação dos recursos disponíveis
+da melhor maneira possível para realizar de forma eficiente a gestão do
+ISSQN;
+
+66
+
+=== D01 PAGE 67 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+c) Apoiar o desenvolvimento das ações fiscais educativas, preventivas e
+punitivas buscando combater a sonegação fiscal através de uma nova relação
+entre o fisco e o contribuinte e, ao mesmo tempo, fortalecer as capacidades:
+gerencial, normativa, operacional e tecnológica dos técnicos da fiscalização
+tributária municipal;
+
+d) Apoiar a identificação pelo sistema através do monitoramento dos
+contribuintes que apresentarem dentre outras, as seguintes situações:
+Omissos da Entrega da Declaração, Sonegação de Serviços Prestados e
+Tomados, Diferença de Pagamento de ISSQN, Maiores Contribuintes,
+Contribuintes Importadores e Exportadores de serviços e Substitutos
+Tributários.
+
+1. SUPORTE TÉCNICO E DISPONIBILIDADE DA SOLUÇÃO
+
+A licitante vencedora deverá manter a solução disponível em regime de 24 X 7, de
+domingo a domingo. Caso seja necessária a indisponibilidade da solução, o Município
+deve ser informado com 48 horas de antecedência.
+
+A licitante vencedora deverá disponibilizar serviços de suporte no Brasil, em português,
+para solução de problemas e dúvidas na utilização da solução na modalidade 8 (oito) horas
+por dia, 5 (cinco) dias por semana (8 X 5).
+
+A licitante vencedora deverá possuir escritório próprio ou representante devidamente
+reconhecido, apto a prestar suporte ao uso do produto. O Centro de Atendimento e
+Suporte deverá disponibilizar no mínimo os seguintes canais de atendimento ao
+Município: Telefone, e-mail, webchat e WhatsApp.
+
+A licitante vencedora deverá iniciar as ações para solução dos problemas reportados, no
+tempo previsto, atendendo aos requisitos de SLA (Service Level Agreement). Os níveis
+de severidade dos chamados, cujo tempo de atendimento deverá levar em consideração o
+tempo de posicionamento e o tempo de resposta, conforme tabela abaixo:
+
+TEMPO DE TEMPO DE
+
+SER ERIDAnE a POSICIONAMENTO | RESPOSTA
+
+Função não pode ser
+
+Crítica usada e não há 2 horas úteis 8 horas úteis
+paliativo
+Função ode ser =
+É di e dad a 12 horas
+Elevada | usada com restrições 2 horas úteis baia |
+| severas ou =
+
+
+=== D01 PAGE 68 ===
+Rrcsisao
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+procedimento
+
+paliativo
+Função pode ser
+nes El 18 horas
+Média usada com poucas 4 horas úteis útei
+ara úteis
+restrições
+Função ode ser
+; ç P Ea 24 horas
+Baixa usada sem impacto na 6 horas úteis Edi
+u
+
+operação
+
+sei
+
+12. ASSESSORIA JURÍDICA
+
+Deverão ser prestados serviços de apoio técnico, remoto ou presencial quando solicitado,
+por especialistas, para a elaboração e atualização da legislação que irá amparar o sistema
+informatizado de registro de serviços e apuração do ISSQN, assessoramento e elaboração
+de pareceres jurídicos em questões relativas à gestão e cobrança do ISSQN.
+
+13. ESTIMATIVAS DO VALOR DA CONTRATAÇÃO
+
+13.1. O custo estimado total da contratação é de R$ 230.997,50 (duzentos e trinta mil,
+novecentos e noventa e sete reais e cinquenta centavos), conforme custos unitários
+apostos na tabela abaixo:
+
+PLANILHA DE VALORES ESTIMADOS
+
+a À Valor
+Item Descrição Unidade | Quant. Unitário Valor Global
+l Licenciamento na modalidade Mês 12 R$ 18.594,00 R$ 223.128,00
+SaaS de acesso de uso
+2 Customização do sistema (sob | Homem/ 50 R$ 157,39 R$ 7.869,50
+demanda) Hora
+VALOR GLOBAL R$ 230.997,50
+
+13.2. A presente contratação adotará como regime de execução a Empreitada por Preço
+Unitário, já que por questões inerentes às características próprias do objeto não é possível
+
+precisar o quantitativo de unidades determinadas de alguns serviços que serão
+efetivamente executados, tampouco de valor global da despesa, por esta razão será aferido
+
+pelo índice Hora/Homem, conforme tabela acima.
+
+68
+
+
+=== D01 PAGE 69 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+14. DA FORMA DE CONTRATAÇÃO E PAGAMENTO DOS MÓDULOS
+
+14.1. Embora a descrição técnica do objeto esteja segmentada por módulos, a presente
+licitação será julgada com base no critério de menor preço global, sendo vedada a
+adjudicação e contratação parcial dos módulos a diferentes fornecedores. A contratação
+será realizada com um único licitante vencedor, que deverá dispor de todos os módulos
+ofertados, de forma integrada e funcional, conforme especificações deste Termo de
+Referência.
+
+14.2. O Município, nos termos do art. 105, $1º, da Lei nº 14.133/2021, poderá contratar
+a totalidade ou parte do objeto licitado, de acordo com a sua conveniência administrativa
+e interesse público, não se obrigando, portanto, à contratação imediata de todos os
+módulos descritos
+
+14.3. A implantação de cada módulo dependerá da capacidade operacional do Município,
+incluindo a disponibilidade de equipe técnica para o recebimento dos treinamentos e o
+início das atividades inerentes a cada funcionalidade, observando-se, ainda, a ordem de
+prioridade definida pela Administração.
+
+14.4. Os pagamentos ocorrerão de forma proporcional à efetiva implantação de cada
+módulo, mediante aceite formai da Administração, não sendo devidos valores por
+módulos que ainda não tenham sido implantados.
+
+14.5. Todos os módulos deverão permanecer disponíveis para contratação durante a
+vigência do contrato, podendo ser implantados sob demanda do Município, respeitados
+os limites e condições previstos nos arts. 124 e 125 da Lei nº 14.133/2021 quanto a
+eventuais alterações contratuais.
+
+15. DOTAÇÃO ORÇAMENTÁRIA
+
+15.1. As despesas decorrentes da presente contratação correrão à conta de recursos
+específicos consignados no Orçamento Geral do município de Laranjeiras
+
+15.1.2. A contratação será atendida pela seguinte dotação:
+
+D | Unidade Gestora: Prefeitura Municipal de Laranjeiras;
+
+ID) Unidade Orçamentária: 17005 — Secretaria Municipal de Finanças;
+
+HT) Função: 04 - Administração
+
+IV) Subfunção: 122 — Administração Geral;
+
+V) Programa: 108 — Laranjeiras 4.0 — Inovação, Transparência e Governança Digital;
+
+VI) Projeto / Atividade: 2156 — Manutenção da Secretaria de Finanças
+
+VII) Classificação: 33904000000 —- Serviços de Tecnologia da Informação e
+Comunicação — Pessoa Jurídica.
+
+VII) Fonte: 15000000 — Recursos não Vinculados de Impostos
+
+69
+
+=== D01 PAGE 70 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+16. DAS OBRIGAÇÕES
+
+16.1. A CONTRATADA obriga-se a:
+
+a)
+
+b)
+
+c)
+
+d)
+
+8)
+
+h)
+
+E)
+
+k)
+
+Executar perfeitamente os serviços, em conformidade com as especificações
+
+técnicas, funcionais e de qualidade estabelecidas, observando rigorosamente os
+prazos fixados;
+
+Dar ciência a CONTRATANTE, imediatamente e por escrito, de qualquer
+anormalidade que verificar na execução dos serviços;
+
+Instalação, manutenção e atualizações do Sistema Contratado, com seus processos
+e procedimentos descritos na geração e controle do Documento F iscal,
+implementação da Nota Fiscal de Serviços eletrônica — NFS-e e demais módulos
+apresentados na proposta que faz parte integrante deste processo de contratação;
+
+Resolver ou corrigir nos prazos estipulados, às suas expensas, as imperfeições e
+omissões referentes a alterações legais. Qualquer alteração de cunho evolutivo
+será alvo de análise por parte da CONTRATADA, a qual enviará proposta que
+poderá ou não ser aceita pela CONTRATANTE;
+
+Solicitações para desenvolvimento ou personalizações específicas deverão ser
+formalizadas a CONTRATADA, que analisará o requerimento e sendo passível
+de desenvolvimento, será apresentada a proposta com os custos relativos.
+
+Disponibilizar apoio técnico especializado jurídico à CONTRAT ANTE, relativos
+exclusivamente ao objeto da presente contratação.
+
+Realizar ações de suporte periódicas de apoio e auxílio á CONTRATANTE nas
+definições de estratégias e ações a serem realizadas pela sua equipe Fiscal, com
+foco no incremento da arrecadação e redução da evasão fiscal.
+
+Elaborar e orientar a CONTRATANTE na elaboração de cartilhas de orientação e
+informações aos contribuintes do Município, e franquear seu acesso para
+download através da página de Internet fornecida pela CONTRATANTE;
+
+Manter corpo técnico especializado de informática, tributário é operacional para
+suporte remoto ao Sistema Contratado;
+
+Fiscalizar o perfeito cumprimento dos serviços, cabendo-lhe integralmente o ônus
+decorrente de qualquer descumprimento, sem prejuízo da fiscalização a ser
+exercida pela CONTRATANTE;
+
+Adotar todos os meios necessários de forma a impedir a interrupção da prestação
+dos serviços;
+
+70
+
+=== D01 PAGE 71 ===
+z
+
+ESTADO DE SERGIPE
+“PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+1)
+
+Não transferir a outrem, no todo ou em parte, o objeto da presente contratação,
+sem a autorização da CONTRATANTE;
+
+m) Disponibilidade do Sistema Contratado através de um Data Center a ser operado
+
+na modalidade ASP com toda a segurança:
+
+16.2. A CONTRATANTE obrigar-se-á:
+
+a)
+
+b)
+
+d)
+
+8)
+
+h)
+
+Disponibilizar todos os recursos, mencionados no processo de contratação, para
+permitir à CONTRATADA, o início dos seus trabalhos.
+
+Disponibilizar, no prazo de 5 (cinco) dias após a assinatura do contrato, tabelas
+com todos os dados existentes nos cadastros municipais, em formato texto e em
+arquivo eletrônico;
+
+Responsabilizar-se pela geração de arquivo de Banco de Dados no layout
+fornecido pela CONTRATADA a serem gerados pela atual empresa fornecedora
+
+de tecnologia responsável pela informatização das áreas de contabilidade e
+tributária da CONTRATANTE, dados estes sobre o Cadastro Mobiliário
+
+necessário para realização do Cadastramento eletrônico Contribuintes.
+
+Responsabilizar-se pelo desenvolvimento de rotinas de importação de dados dos
+arquivos a serem disponibilizados pelo Sistema da CONTRATADA a serem
+
+realizados pela atual empresa fornecedora de tecnologia responsável pela
+informatização das áreas de contabilidade e tributária da CONTRATANTE:
+
+Coordenar, fiscalizar e acompanhar a execução do presente contrato, bem como
+gerenciar todo o processo de arrecadação do ISSQN;
+
+Responsabilizar-se pela confecção e divulgação de publicidade em mídia como
+jornal, outdoor, manuais aos contribuintes para divulgação do novo sistema, além
+do envio de correspondências (mala direta, avisos de cobrança, guia de
+recolhimento, Autos de Infração, etc.);
+
+Aprovar os modelos e padrões dos documentos administrativos e fiscais de uso
+exclusivo do Sistema da CONTRATADA e de normas que alterem procedimentos
+ou formulários vinculados à execução dos serviços contratados;
+
+Designar, sem ônus para a CONTRATADA, 02 (dois) servidores públicos com
+plena capacitação técnica e legal para o acompanhamento e fiscalização dos
+serviços contratados, bem como para realização dos atos indelegáveis previstos
+no Código Tributário Municipal;
+
+Responsabilizar-se por qualquer dano provocado por seus funcionários ao Sistema
+
+da CONTRATADA, ressarcindo-a de todos os prejuízos decorrentes, quando for
+o caso;
+
+n
+
+=== D01 PAGE 72 ===
+Re gta
+
+“a
+
+Fitadowom mi] 7,
+
+= E
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+)) Efetuar os pagamentos à CONTRATADA de acordo com as condições estipuladas
+na Proposta e emitir termo de aceite dos serviços executados no documento de
+cobrança respectivo ou recusá-lo, por meio de manifestação formal, com
+motivação e fundamentação para justificar essa decisão;
+
+k) Promover o acompanhamento, ampla fiscalização e auditando, sempre que julgar
+necessário, todos os documentos, inclusive os de natureza contábil, referentes aos
+serviços executados, por sua conta e em poder da CONTRATADA:
+
+1) Prestar as informações e os esclarecimentos que venham ser solicitados pela
+CONTRATADA, relativos ao sistema, inclusive providenciar contratação de
+serviços de integração de sistemas, sempre que necessário.
+
+17. CONSIDERAÇÕES FINAIS
+
+O amplo leque de ações previstas para ser implementado, assim como suas implicações
+nos âmbitos operacionais, técnico e financeiro exige uma ação conjunta entre todos os
+envolvidos mediante a formação de grupos de trabalho. Caberá a licitante vencedora
+conduzir sua parte do processo com uma equipe que tenha por ocasião da execução
+contratual, técnicos ou contratados especializados nestas áreas, quais sejam: tributação,
+legislação, fiscalização, administração, finanças e tecnologia da informação, realizando
+as seguintes atividades:
+
+a)
+
+b)
+
+d)
+
+A implantação do sistema pela licitante vencedora deverá ocorrer dentro de
+60 (sessenta) dias, contados a partir do recebimento da Ordem de Serviço
+Inicial, e será executada conforme cronograma de ações definido
+conjuntamente pela licitante vencedora e o Município;
+
+A licitante vencedora deverá fornecer modelo do ícone a ser disponibilizado
+no Web site do Município, para acesso de todos os usuários do sistema;
+
+A licitante vencedora deverá fornecer o layout contendo as especificações
+técnicas para o estabelecimento da interface, que contemple garantias de
+segurança e privacidade das informações trocadas além de preservar os
+históricos das movimentações;
+
+O Município designará técnicos das áreas de informática, cadastros técnico
+e fiscal, mobiliários, contabilidade e fiscalização para apoio e suporte aos
+técnicos da licitante vencedora para implantação do sistema, bem como para
+gerir o sistema após sua implantação;
+
+Após a implantação do sistema da licitante vencedora, todos os outros
+mecanismos utilizados pelas empresas para recolhimento de ISSQN e
+emissão de Nota Fiscal, serão retirados de circulação pelo Município de
+acordo com cronograma a ser definido;
+
+=== D01 PAGE 73 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+f) A licitante vencedora deverá analisar a legislação pertinente ao ISSQN
+(Código Tributário Municipal, Leis Complementares, Decretos e Atos
+Normativos) disponibilizada pelo Município;
+
+g) Após análise da Legislação deverá ser realizada reunião entre os técnicos
+das partes para esclarecimentos sobre possíveis dúvidas e/ou interpretações
+sobre a Legislação;
+
+h) O Município se responsabiliza pela geração de arquivo de Banco de Dados
+no layout fornecido pela licitante vencedora, contendo dados sobre o
+Cadastro Mobiliário visando possibilitar a realização do Cadastramento
+Eletrônico dos Contribuintes;
+
+i) | O Município se responsabilizará pelo desenvolvimento de rotinas de
+importação de dados dos arquivos a serem disponibilizados pelo novo
+sistema da licitante vencedora:
+
+j) A licitante vencedora deverá disponibilizar Manuais de Orientação aos
+usuários do novo sistema de gestão do ISSQN;
+
+k) Durante a fase de Implantação, a licitante vencedora deverá reportar ao
+Município qualquer anormalidade observada, principalmente se
+comprometer o cumprimento de cronograma previamente estabelecido.
+
+Laranjeiras/SE, 22 de setembro de 2026.
+
+Secretária Municipal de Finanças
+
+Aprovo o presente o Termo de Referência, conforme previsto na
+legislação, tendo em vista que o mesmo foi Elaborado de forma
+conveniente e oportuna para atender a demanda deste município.
+
+José Araújo Leite Neto
+Prefê unicipal
+
+

@@ -1,0 +1,431 @@
+entity,field,type,filled_share,records,source
+procurement,amparoLegal.codigo,int,1,627,Sergipe sample saved 2026-12-17
+procurement,amparoLegal.descricao,str,1,627,Sergipe sample saved 2026-12-17
+procurement,amparoLegal.nome,str,1,627,Sergipe sample saved 2026-12-17
+procurement,anoCompra,int,1,627,Sergipe sample saved 2026-12-17
+procurement,dataAberturaProposta,str,0.6284,627,Sergipe sample saved 2026-12-17
+procurement,dataAtualizacao,str,1,627,Sergipe sample saved 2026-12-17
+procurement,dataAtualizacaoGlobal,str,1,627,Sergipe sample saved 2026-12-17
+procurement,dataEncerramentoProposta,str,0.6284,627,Sergipe sample saved 2026-12-17
+procurement,dataInclusao,str,1,627,Sergipe sample saved 2026-12-17
+procurement,dataPublicacaoPncp,str,1,627,Sergipe sample saved 2026-12-17
+procurement,emendaParlamentar,bool,0.0207,627,Sergipe sample saved 2026-12-17
+procurement,fontesOrcamentarias,list,0.1882,627,Sergipe sample saved 2026-12-17
+procurement,informacaoComplementar,str,0.3158,627,Sergipe sample saved 2026-12-17
+procurement,justificativaPresencial,str,0.1994,627,Sergipe sample saved 2026-12-17
+procurement,linkProcessoEletronico,str,0.1691,627,Sergipe sample saved 2026-12-17
+procurement,linkSistemaOrigem,str,0.6013,627,Sergipe sample saved 2026-12-17
+procurement,modalidadeId,int,1,627,Sergipe sample saved 2026-12-17
+procurement,modalidadeNome,str,1,627,Sergipe sample saved 2026-12-17
+procurement,modoDisputaId,int,1,627,Sergipe sample saved 2026-12-17
+procurement,modoDisputaNome,str,1,627,Sergipe sample saved 2026-12-17
+procurement,numeroCompra,str,1,627,Sergipe sample saved 2026-12-17
+procurement,numeroControlePNCP,str,1,627,Sergipe sample saved 2026-12-17
+procurement,objetoCompra,str,1,627,Sergipe sample saved 2026-12-17
+procurement,orgaoEntidade.cnpj,str,1,627,Sergipe sample saved 2026-12-17
+procurement,orgaoEntidade.esferaId,str,1,627,Sergipe sample saved 2026-12-17
+procurement,orgaoEntidade.poderId,str,1,627,Sergipe sample saved 2026-12-17
+procurement,orgaoEntidade.razaoSocial,str,1,627,Sergipe sample saved 2026-12-17
+procurement,orgaoSubRogado,null,0.0,627,Sergipe sample saved 2026-12-17
+procurement,processo,str,1,627,Sergipe sample saved 2026-12-17
+procurement,sequencialCompra,int,1,627,Sergipe sample saved 2026-12-17
+procurement,situacaoCompraId,int,1,627,Sergipe sample saved 2026-12-17
+procurement,situacaoCompraNome,str,1,627,Sergipe sample saved 2026-12-17
+procurement,srp,bool,1,627,Sergipe sample saved 2026-12-17
+procurement,tipoInstrumentoConvocatorioCodigo,int,1,627,Sergipe sample saved 2026-12-17
+procurement,tipoInstrumentoConvocatorioNome,str,1,627,Sergipe sample saved 2026-12-17
+procurement,unidadeOrgao.codigoIbge,str,1,627,Sergipe sample saved 2026-12-17
+procurement,unidadeOrgao.codigoUnidade,str,1,627,Sergipe sample saved 2026-12-17
+procurement,unidadeOrgao.municipioNome,str,1,627,Sergipe sample saved 2026-12-17
+procurement,unidadeOrgao.nomeUnidade,str,1,627,Sergipe sample saved 2026-12-17
+procurement,unidadeOrgao.ufNome,str,1,627,Sergipe sample saved 2026-12-17
+procurement,unidadeOrgao.ufSigla,str,1,627,Sergipe sample saved 2026-12-17
+procurement,unidadeSubRogada,null,0.0,627,Sergipe sample saved 2026-12-17
+procurement,usuarioNome,str,1,627,Sergipe sample saved 2026-12-17
+procurement,valorTotalEstimado,float,1,627,Sergipe sample saved 2026-12-17
+procurement,valorTotalHomologado,float,0.7321,627,Sergipe sample saved 2026-12-17
+item,aplicabilidadeMargemPreferenciaAdicional,bool,1,7343,Sergipe sample saved 2026-12-17
+item,aplicabilidadeMargemPreferenciaNormal,bool,1,7343,Sergipe sample saved 2026-12-17
+item,catalogo,null,0.0,7343,Sergipe sample saved 2026-12-17
+item,catalogoCodigoItem,str,0.0039,7343,Sergipe sample saved 2026-12-17
+item,categoriaItemCatalogo,null,0.0,7343,Sergipe sample saved 2026-12-17
+item,codigoRegistroImobiliario,null,0.0,7343,Sergipe sample saved 2026-12-17
+item,criterioJulgamentoId,int,1,7343,Sergipe sample saved 2026-12-17
+item,criterioJulgamentoNome,str,1,7343,Sergipe sample saved 2026-12-17
+item,dataAtualizacao,str,1,7343,Sergipe sample saved 2026-12-17
+item,dataInclusao,str,1,7343,Sergipe sample saved 2026-12-17
+item,descricao,str,1,7343,Sergipe sample saved 2026-12-17
+item,exigenciaConteudoNacional,bool,1,7343,Sergipe sample saved 2026-12-17
+item,imagem,int,1,7343,Sergipe sample saved 2026-12-17
+item,incentivoProdutivoBasico,bool,1,7343,Sergipe sample saved 2026-12-17
+item,informacaoComplementar,null,0.0,7343,Sergipe sample saved 2026-12-17
+item,itemCategoriaId,int,1,7343,Sergipe sample saved 2026-12-17
+item,itemCategoriaNome,str,1,7343,Sergipe sample saved 2026-12-17
+item,materialOuServico,str,1,7343,Sergipe sample saved 2026-12-17
+item,materialOuServicoNome,str,1,7343,Sergipe sample saved 2026-12-17
+item,ncmNbsCodigo,str,0.037,7343,Sergipe sample saved 2026-12-17
+item,ncmNbsDescricao,null,0.0,7343,Sergipe sample saved 2026-12-17
+item,numeroItem,int,1,7343,Sergipe sample saved 2026-12-17
+item,orcamentoSigiloso,bool,1,7343,Sergipe sample saved 2026-12-17
+item,patrimonio,str,0.3155,7343,Sergipe sample saved 2026-12-17
+item,percentualMargemPreferenciaAdicional,float,0.0019,7343,Sergipe sample saved 2026-12-17
+item,percentualMargemPreferenciaNormal,float,0.0125,7343,Sergipe sample saved 2026-12-17
+item,quantidade,float,1,7343,Sergipe sample saved 2026-12-17
+item,situacaoCompraItem,int,1,7343,Sergipe sample saved 2026-12-17
+item,situacaoCompraItemNome,str,1,7343,Sergipe sample saved 2026-12-17
+item,temResultado,bool,1,7343,Sergipe sample saved 2026-12-17
+item,tipoBeneficio,int,1,7343,Sergipe sample saved 2026-12-17
+item,tipoBeneficioNome,str,1,7343,Sergipe sample saved 2026-12-17
+item,tipoMargemPreferencia,null,0.0,7343,Sergipe sample saved 2026-12-17
+item,unidadeMedida,str,1,7343,Sergipe sample saved 2026-12-17
+item,valorTotal,int,1,7343,Sergipe sample saved 2026-12-17
+item,valorUnitarioEstimado,int,1,7343,Sergipe sample saved 2026-12-17
+item,catalogo.dataAtualizacao,str,0.0039,7343,Sergipe sample saved 2026-12-17
+item,catalogo.dataInclusao,str,0.0039,7343,Sergipe sample saved 2026-12-17
+item,catalogo.descricao,str,0.0039,7343,Sergipe sample saved 2026-12-17
+item,catalogo.id,int,0.0039,7343,Sergipe sample saved 2026-12-17
+item,catalogo.nome,str,0.0039,7343,Sergipe sample saved 2026-12-17
+item,catalogo.statusAtivo,bool,0.0039,7343,Sergipe sample saved 2026-12-17
+item,catalogo.url,str,0.0039,7343,Sergipe sample saved 2026-12-17
+item_result,amparoLegalCriterioDesempate,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalMargemPreferencia,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,aplicacaoBeneficioMeEpp,bool,1,4231,Sergipe sample saved 2026-12-17
+item_result,aplicacaoCriterioDesempate,bool,1,4231,Sergipe sample saved 2026-12-17
+item_result,aplicacaoMargemPreferencia,bool,1,4231,Sergipe sample saved 2026-12-17
+item_result,codigoPais,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,dataAtualizacao,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,dataCancelamento,str,0.0031,4231,Sergipe sample saved 2026-12-17
+item_result,dataCotacaoMoedaEstrangeira,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,dataInclusao,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,dataResultado,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,indicadorSubcontratacao,bool,1,4231,Sergipe sample saved 2026-12-17
+item_result,localidadeExterior,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,localidadeFornecedor,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,moedaEstrangeira,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,motivoCancelamento,str,0.0031,4231,Sergipe sample saved 2026-12-17
+item_result,naturezaJuridicaId,str,0.1955,4231,Sergipe sample saved 2026-12-17
+item_result,naturezaJuridicaNome,str,0.1955,4231,Sergipe sample saved 2026-12-17
+item_result,niFornecedor,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,nomeRazaoSocialFornecedor,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,numeroControlePNCPCompra,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,numeroItem,int,1,4231,Sergipe sample saved 2026-12-17
+item_result,ordemClassificacaoSrp,int,0.9329,4231,Sergipe sample saved 2026-12-17
+item_result,paisOrigemProdutoServico,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,percentualDesconto,float,1,4231,Sergipe sample saved 2026-12-17
+item_result,porteFornecedorId,int,1,4231,Sergipe sample saved 2026-12-17
+item_result,porteFornecedorNome,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,quantidadeHomologada,float,1,4231,Sergipe sample saved 2026-12-17
+item_result,reservaRemanescente.codigo,int,1,4231,Sergipe sample saved 2026-12-17
+item_result,reservaRemanescente.nome,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,sequencialResultado,int,1,4231,Sergipe sample saved 2026-12-17
+item_result,situacaoCompraItemResultadoId,int,1,4231,Sergipe sample saved 2026-12-17
+item_result,situacaoCompraItemResultadoNome,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,timezoneCotacaoMoedaEstrangeira,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,tipoPessoa,str,1,4231,Sergipe sample saved 2026-12-17
+item_result,valorNominalMoedaEstrangeira,null,0.0,4231,Sergipe sample saved 2026-12-17
+item_result,valorTotalHomologado,float,1,4231,Sergipe sample saved 2026-12-17
+item_result,valorUnitarioHomologado,float,1,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalCriterioDesempate.descricao,str,0.0012,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalCriterioDesempate.id,int,0.0012,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalCriterioDesempate.nome,str,0.0012,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalCriterioDesempate.statusAtivo,bool,0.0012,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalMargemPreferencia.descricao,str,0.0007,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalMargemPreferencia.id,int,0.0007,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalMargemPreferencia.nome,str,0.0007,4231,Sergipe sample saved 2026-12-17
+item_result,amparoLegalMargemPreferencia.statusAtivo,bool,0.0007,4231,Sergipe sample saved 2026-12-17
+item_result,paisOrigemProdutoServico.id,str,0.0007,4231,Sergipe sample saved 2026-12-17
+item_result,paisOrigemProdutoServico.nome,str,0.0007,4231,Sergipe sample saved 2026-12-17
+price_record,anoAta,int,1,259,Sergipe sample saved 2026-12-17
+price_record,cancelado,bool,1,259,Sergipe sample saved 2026-12-17
+price_record,dataAssinatura,str,1,259,Sergipe sample saved 2026-12-17
+price_record,dataAtualizacao,str,1,259,Sergipe sample saved 2026-12-17
+price_record,dataAtualizacaoGlobal,str,1,259,Sergipe sample saved 2026-12-17
+price_record,dataCancelamento,null,0.0,259,Sergipe sample saved 2026-12-17
+price_record,dataInclusao,str,1,259,Sergipe sample saved 2026-12-17
+price_record,dataPublicacaoPncp,str,1,259,Sergipe sample saved 2026-12-17
+price_record,dataVigenciaFim,str,1,259,Sergipe sample saved 2026-12-17
+price_record,dataVigenciaInicio,str,1,259,Sergipe sample saved 2026-12-17
+price_record,informacaoComplementarCompra,str,0.0579,259,Sergipe sample saved 2026-12-17
+price_record,modalidadeNome,str,1,259,Sergipe sample saved 2026-12-17
+price_record,numeroAtaRegistroPreco,str,1,259,Sergipe sample saved 2026-12-17
+price_record,numeroControlePNCP,str,1,259,Sergipe sample saved 2026-12-17
+price_record,objetoCompra,str,1,259,Sergipe sample saved 2026-12-17
+price_record,orgaoEntidade.cnpj,str,1,259,Sergipe sample saved 2026-12-17
+price_record,orgaoEntidade.esferaId,str,1,259,Sergipe sample saved 2026-12-17
+price_record,orgaoEntidade.poderId,str,1,259,Sergipe sample saved 2026-12-17
+price_record,orgaoEntidade.razaoSocial,str,1,259,Sergipe sample saved 2026-12-17
+price_record,orgaoSubRogado,null,0.0,259,Sergipe sample saved 2026-12-17
+price_record,possibilidadeAdesao,bool,1,259,Sergipe sample saved 2026-12-17
+price_record,sequencialAta,int,1,259,Sergipe sample saved 2026-12-17
+price_record,unidadeOrgao.codigoIbge,str,1,259,Sergipe sample saved 2026-12-17
+price_record,unidadeOrgao.codigoUnidade,str,1,259,Sergipe sample saved 2026-12-17
+price_record,unidadeOrgao.municipioNome,str,1,259,Sergipe sample saved 2026-12-17
+price_record,unidadeOrgao.nomeUnidade,str,1,259,Sergipe sample saved 2026-12-17
+price_record,unidadeOrgao.ufNome,str,1,259,Sergipe sample saved 2026-12-17
+price_record,unidadeOrgao.ufSigla,str,1,259,Sergipe sample saved 2026-12-17
+price_record,unidadeSubRogada,null,0.0,259,Sergipe sample saved 2026-12-17
+price_record,usuarioNome,str,1,259,Sergipe sample saved 2026-12-17
+contract,anoContrato,int,1,237,Sergipe sample saved 2026-12-17
+contract,categoriaProcesso.id,int,1,237,Sergipe sample saved 2026-12-17
+contract,categoriaProcesso.nome,str,1,237,Sergipe sample saved 2026-12-17
+contract,codigoPaisFornecedor,str,0.1772,237,Sergipe sample saved 2026-12-17
+contract,dataAssinatura,str,1,237,Sergipe sample saved 2026-12-17
+contract,dataAtualizacao,str,1,237,Sergipe sample saved 2026-12-17
+contract,dataAtualizacaoGlobal,str,1,237,Sergipe sample saved 2026-12-17
+contract,dataPublicacaoPncp,str,1,237,Sergipe sample saved 2026-12-17
+contract,dataVigenciaFim,str,0.9958,237,Sergipe sample saved 2026-12-17
+contract,dataVigenciaInicio,str,1,237,Sergipe sample saved 2026-12-17
+contract,emendaParlamentar,bool,0.0506,237,Sergipe sample saved 2026-12-17
+contract,frutoAdesao,bool,1,237,Sergipe sample saved 2026-12-17
+contract,identificadorCipi,str,0.0042,237,Sergipe sample saved 2026-12-17
+contract,informacaoComplementar,str,0.0422,237,Sergipe sample saved 2026-12-17
+contract,niFornecedor,str,1,237,Sergipe sample saved 2026-12-17
+contract,niFornecedorSubContratado,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,nomeFornecedorSubContratado,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,nomeRazaoSocialFornecedor,str,1,237,Sergipe sample saved 2026-12-17
+contract,numeroContratoEmpenho,str,1,237,Sergipe sample saved 2026-12-17
+contract,numeroControlePNCP,str,1,237,Sergipe sample saved 2026-12-17
+contract,numeroControlePncpAta,str,0.038,237,Sergipe sample saved 2026-12-17
+contract,numeroControlePncpCompra,str,1,237,Sergipe sample saved 2026-12-17
+contract,numeroParcelas,int,1,237,Sergipe sample saved 2026-12-17
+contract,numeroRetificacao,int,1,237,Sergipe sample saved 2026-12-17
+contract,objetoContrato,str,1,237,Sergipe sample saved 2026-12-17
+contract,orgaoEntidade.cnpj,str,1,237,Sergipe sample saved 2026-12-17
+contract,orgaoEntidade.esferaId,str,1,237,Sergipe sample saved 2026-12-17
+contract,orgaoEntidade.poderId,str,1,237,Sergipe sample saved 2026-12-17
+contract,orgaoEntidade.razaoSocial,str,1,237,Sergipe sample saved 2026-12-17
+contract,orgaoParteEnvolvida,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,orgaoSubRogado,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,processo,str,1,237,Sergipe sample saved 2026-12-17
+contract,receita,bool,1,237,Sergipe sample saved 2026-12-17
+contract,sequencialContrato,int,1,237,Sergipe sample saved 2026-12-17
+contract,temRemanejamento,bool,1,237,Sergipe sample saved 2026-12-17
+contract,tipoContrato.descricao,str,1,237,Sergipe sample saved 2026-12-17
+contract,tipoContrato.id,int,1,237,Sergipe sample saved 2026-12-17
+contract,tipoContrato.nome,str,1,237,Sergipe sample saved 2026-12-17
+contract,tipoContrato.statusAtivo,bool,1,237,Sergipe sample saved 2026-12-17
+contract,tipoParteEnvolvida,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,tipoPessoa,str,1,237,Sergipe sample saved 2026-12-17
+contract,tipoPessoaSubContratada,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,unidadeOrgao.codigoIbge,str,1,237,Sergipe sample saved 2026-12-17
+contract,unidadeOrgao.codigoUnidade,str,1,237,Sergipe sample saved 2026-12-17
+contract,unidadeOrgao.municipioNome,str,1,237,Sergipe sample saved 2026-12-17
+contract,unidadeOrgao.nomeUnidade,str,1,237,Sergipe sample saved 2026-12-17
+contract,unidadeOrgao.ufNome,str,1,237,Sergipe sample saved 2026-12-17
+contract,unidadeOrgao.ufSigla,str,1,237,Sergipe sample saved 2026-12-17
+contract,unidadeOrgaoParteEnvolvida,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,unidadeSubRogada,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,urlCipi,null,0.0,237,Sergipe sample saved 2026-12-17
+contract,usuarioNome,str,1,237,Sergipe sample saved 2026-12-17
+contract,valorAcumulado,float,0.7215,237,Sergipe sample saved 2026-12-17
+contract,valorGlobal,float,1,237,Sergipe sample saved 2026-12-17
+contract,valorInicial,float,1,237,Sergipe sample saved 2026-12-17
+contract,valorParcela,float,1,237,Sergipe sample saved 2026-12-17
+contract_amendment,dataAssinatura,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,dataAtualizacao,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,dataInclusao,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,dataPublicacaoPncp,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,dataVigenciaFim,str,0.6,5,Sergipe sample saved 2026-12-17
+contract_amendment,dataVigenciaInicio,str,0.4,5,Sergipe sample saved 2026-12-17
+contract_amendment,fornecedor.id,int,0.2,5,Sergipe sample saved 2026-12-17
+contract_amendment,fornecedor.niFornecedor,str,0.2,5,Sergipe sample saved 2026-12-17
+contract_amendment,fornecedor.nomeRazaoSocial,str,0.2,5,Sergipe sample saved 2026-12-17
+contract_amendment,fornecedor.tipoPessoaId,str,0.2,5,Sergipe sample saved 2026-12-17
+contract_amendment,fornecedorSubContratado,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,fundamentoLegal,str,0.4,5,Sergipe sample saved 2026-12-17
+contract_amendment,informacaoComplementar,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,informativoObservacao,str,0.2,5,Sergipe sample saved 2026-12-17
+contract_amendment,niFornecedor,str,0.2,5,Sergipe sample saved 2026-12-17
+contract_amendment,niFornecedorSubContratado,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,nomeFornecedorSubContratado,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,nomeRazaoSocialFornecedor,str,0.2,5,Sergipe sample saved 2026-12-17
+contract_amendment,numeroParcelas,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,numeroTermoContrato,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,objetoTermoContrato,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,orgaoEntidade.cnpj,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,orgaoEntidade.esferaId,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,orgaoEntidade.poderId,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,orgaoEntidade.razaoSocial,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,orgaoSubrogado,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,prazoAditadoDias,int,0.6,5,Sergipe sample saved 2026-12-17
+contract_amendment,processo,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,qualificacaoAcrescimoSupressao,bool,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,qualificacaoFornecedor,bool,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,qualificacaoReajuste,bool,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,qualificacaoVigencia,bool,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,sequencialTermoContrato,int,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,tipoPessoa,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,tipoPessoaSubContratada,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,tipoTermoContratoNome,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,unidade.codigoIbge,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,unidade.codigoUnidade,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,unidade.municipioNome,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,unidade.nomeUnidade,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,unidade.ufNome,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,unidade.ufSigla,str,1,5,Sergipe sample saved 2026-12-17
+contract_amendment,unidadeSubrogada,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,valorAcrescido,float,0.4,5,Sergipe sample saved 2026-12-17
+contract_amendment,valorGlobal,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,valorParcela,null,0.0,5,Sergipe sample saved 2026-12-17
+contract_amendment,fornecedor,null,0.0,5,Sergipe sample saved 2026-12-17
+event,categoriaLogManutencao,int,1,34667,Sergipe sample saved 2026-12-17
+event,categoriaLogManutencaoNome,str,1,34667,Sergipe sample saved 2026-12-17
+event,compraAno,int,1,34667,Sergipe sample saved 2026-12-17
+event,compraOrgaoCnpj,str,1,34667,Sergipe sample saved 2026-12-17
+event,compraSequencial,int,1,34667,Sergipe sample saved 2026-12-17
+event,documentoSequencial,int,0.0886,34667,Sergipe sample saved 2026-12-17
+event,documentoTipo,str,0.0886,34667,Sergipe sample saved 2026-12-17
+event,documentoTitulo,str,0.0886,34667,Sergipe sample saved 2026-12-17
+event,itemNumero,int,0.8821,34667,Sergipe sample saved 2026-12-17
+event,itemResultadoNumero,int,0.1671,34667,Sergipe sample saved 2026-12-17
+event,itemResultadoSequencial,int,0.1671,34667,Sergipe sample saved 2026-12-17
+event,justificativa,str,0.161,34667,Sergipe sample saved 2026-12-17
+event,logManutencaoDataInclusao,str,1,34667,Sergipe sample saved 2026-12-17
+event,tipoLogManutencao,int,1,34667,Sergipe sample saved 2026-12-17
+event,tipoLogManutencaoNome,str,1,34667,Sergipe sample saved 2026-12-17
+event,usuarioNome,str,1,34667,Sergipe sample saved 2026-12-17
+plan,itens.descricaoItem,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.nomeClassificacaoCatalogo,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.quantidadeEstimada,number,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.classificacaoCatalogoId,integer,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.categoriaItemPcaNome,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.dataInclusao,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.dataAtualizacao,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.numeroItem,integer,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.valorUnitario,number,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.valorTotal,number,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.classificacaoSuperiorCodigo,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.classificacaoSuperiorNome,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.pdmCodigo,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.pdmDescricao,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.codigoItem,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.unidadeFornecimento,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.valorOrcamentoExercicio,number,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.unidadeRequisitante,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.dataDesejada,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.grupoContratacaoCodigo,string,,,Consulta OpenAPI saved 2026-12-19
+plan,itens.grupoContratacaoNome,string,,,Consulta OpenAPI saved 2026-12-19
+plan,codigoUnidade,string,,,Consulta OpenAPI saved 2026-12-19
+plan,nomeUnidade,string,,,Consulta OpenAPI saved 2026-12-19
+plan,anoPca,integer,,,Consulta OpenAPI saved 2026-12-19
+plan,orgaoEntidadeCnpj,string,,,Consulta OpenAPI saved 2026-12-19
+plan,orgaoEntidadeRazaoSocial,string,,,Consulta OpenAPI saved 2026-12-19
+plan,idPcaPncp,string,,,Consulta OpenAPI saved 2026-12-19
+plan,dataPublicacaoPNCP,string,,,Consulta OpenAPI saved 2026-12-19
+plan,dataAtualizacaoGlobalPCA,string,,,Consulta OpenAPI saved 2026-12-19
+charge,cnpj,string,,,Consulta OpenAPI saved 2026-12-19
+charge,ano,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,sequencialContrato,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,sequencialInstrumentoCobranca,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,tipoInstrumentoCobranca.id,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,tipoInstrumentoCobranca.nome,string,,,Consulta OpenAPI saved 2026-12-19
+charge,tipoInstrumentoCobranca.descricao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,tipoInstrumentoCobranca.dataInclusao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,tipoInstrumentoCobranca.dataAtualizacao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,tipoInstrumentoCobranca.statusAtivo,boolean,,,Consulta OpenAPI saved 2026-12-19
+charge,numeroInstrumentoCobranca,string,,,Consulta OpenAPI saved 2026-12-19
+charge,dataEmissaoDocumento,string,,,Consulta OpenAPI saved 2026-12-19
+charge,observacao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,chaveNFe,string,,,Consulta OpenAPI saved 2026-12-19
+charge,fonteNFe,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,dataConsultaNFe,string,,,Consulta OpenAPI saved 2026-12-19
+charge,statusResponseNFe,string,,,Consulta OpenAPI saved 2026-12-19
+charge,jsonResponseNFe,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.instrumentoCobrancaId,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.chave,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.nfTransparenciaID,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.numero,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.serie,integer,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.dataEmissao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.niEmitente,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.nomeEmitente,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.nomeMunicipioEmitente,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.codigoOrgaoDestinatario,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.nomeOrgaoDestinatario,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.codigoOrgaoSuperiorDestinatario,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.nomeOrgaoSuperiorDestinatario,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.valorNotaFiscal,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.tipoEventoMaisRecente,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.dataTipoEventoMaisRecente,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.dataInclusao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.dataAtualizacao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.numeroItem,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.descricaoProdutoServico,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.codigoNCM,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.descricaoNCM,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.cfop,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.quantidade,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.unidade,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.valorUnitario,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.itens.valorTotal,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.eventos.dataEvento,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.eventos.tipoEvento,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.eventos.evento,string,,,Consulta OpenAPI saved 2026-12-19
+charge,notaFiscalEletronica.eventos.motivoEvento,string,,,Consulta OpenAPI saved 2026-12-19
+charge,dataInclusao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,dataAtualizacao,string,,,Consulta OpenAPI saved 2026-12-19
+charge,recuperarContratoDTO,object,,,Consulta OpenAPI saved 2026-12-19
+price_record_party,dataInclusao,,,,Manual de Integracao 2.5 p285-286
+price_record_party,tipoParteEnvolvida.id,,,,Manual de Integracao 2.5 p285-286
+price_record_party,tipoParteEnvolvida.nome,,,,Manual de Integracao 2.5 p285-286
+price_record_party,tipoParteEnvolvida.descricao,,,,Manual de Integracao 2.5 p285-286
+price_record_party,orgao.cnpj,,,,Manual de Integracao 2.5 p285-286
+price_record_party,orgao.nome,,,,Manual de Integracao 2.5 p285-286
+price_record_party,unidade.codigo,,,,Manual de Integracao 2.5 p285-286
+price_record_party,unidade.nomeUnidade,,,,Manual de Integracao 2.5 p285-286
+price_record_party,unidade.localidade.uf,,,,Manual de Integracao 2.5 p285-286
+price_record_party,unidade.localidade.codigoIbgeMunicipio,,,,Manual de Integracao 2.5 p285-286
+price_record_party,unidade.localidade.nomeMunicipio,,,,Manual de Integracao 2.5 p285-286
+commitment,cnpj,,,,Manual de Integracao 2.5 p355-357
+commitment,ano,,,,Manual de Integracao 2.5 p355-357
+commitment,sequencialContrato,,,,Manual de Integracao 2.5 p355-357
+commitment,sequencialEmpenho,,,,Manual de Integracao 2.5 p355-357
+commitment,numeroEmpenho,,,,Manual de Integracao 2.5 p355-357
+commitment,situacaoEmpenhoId,,,,Manual de Integracao 2.5 p355-357
+commitment,situacaoEmpenhoNome,,,,Manual de Integracao 2.5 p355-357
+commitment,dataSituacaoEmpenho,,,,Manual de Integracao 2.5 p355-357
+commitment,tipoPessoa,,,,Manual de Integracao 2.5 p355-357
+commitment,niCredorFornecedor,,,,Manual de Integracao 2.5 p355-357
+commitment,nomeCredorFornecedor,,,,Manual de Integracao 2.5 p355-357
+commitment,numeroPlanoInterno,,,,Manual de Integracao 2.5 p355-357
+commitment,codigoNaturezaDespesa,,,,Manual de Integracao 2.5 p355-357
+commitment,dataEmissaoEmpenho,,,,Manual de Integracao 2.5 p355-357
+commitment,valorTotal,,,,Manual de Integracao 2.5 p355-357
+commitment,valorSubItem,,,,Manual de Integracao 2.5 p355-357
+commitment,codigoEmenda,,,,Manual de Integracao 2.5 p355-357
+commitment,fonteEmenda,,,,Manual de Integracao 2.5 p355-357
+commitment,statusResponseEmenda,,,,Manual de Integracao 2.5 p355-357
+commitment,jsonResponseEmenda,,,,Manual de Integracao 2.5 p355-357
+commitment,dataConsultaEmenda,,,,Manual de Integracao 2.5 p355-357
+commitment,dataInclusao,,,,Manual de Integracao 2.5 p355-357
+commitment,dataAtualizacao,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.codigoEmenda,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.ano,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.tipoEmenda,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.autor,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.nomeAutor,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.numeroEmenda,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.localidadeDoGasto,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.funcao,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.subFuncao,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.valorEmpenhado,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.valorLiquidado,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.valorPago,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.valorRestoInscrito,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.valorRestoCancelado,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.valorRestoPago,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.dataInclusao,,,,Manual de Integracao 2.5 p355-357
+commitment,emendaParlamentar.dataAtualizacao,,,,Manual de Integracao 2.5 p355-357
+document,uri,str,0.9813,107,five live purchases captured 2026-12-19
+document,anoCompra,int,0.9813,107,five live purchases captured 2026-12-19
+document,cnpj,str,0.9813,107,five live purchases captured 2026-12-19
+document,dataPublicacaoPncp,str,1,107,five live purchases captured 2026-12-19
+document,sequencialCompra,int,0.9813,107,five live purchases captured 2026-12-19
+document,sequencialDocumento,int,1,107,five live purchases captured 2026-12-19
+document,statusAtivo,bool,0.8598,107,five live purchases captured 2026-12-19
+document,tipoDocumentoDescricao,str,0.8598,107,five live purchases captured 2026-12-19
+document,tipoDocumentoId,int,0.8785,107,five live purchases captured 2026-12-19
+document,tipoDocumentoNome,str,1,107,five live purchases captured 2026-12-19
+document,titulo,str,1,107,five live purchases captured 2026-12-19
+document,url,str,1,107,five live purchases captured 2026-12-19
+document,id,int,0.0748,107,five live purchases captured 2026-12-19

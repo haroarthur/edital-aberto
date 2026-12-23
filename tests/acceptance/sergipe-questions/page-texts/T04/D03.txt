@@ -1,0 +1,2271 @@
+=== D03 PAGE 1 ===
+Era
+ESTADO DE SERGIPE
+
+. PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+EDITAL
+
+PREGÃO ELETRÔNICO Nº 24/2026
+- PREFEITURA MUNICIPAL DE LARANJEIRAS - PML
+PROCESSO ADMINISTRATIVO Nº 24X/2026
+
+ntegralmente à Lei nº 14.133, del
+ratos Administrativos] e ainda, |
+cláusulas e condições
+
+A presente Licitação tem por objeto a contratação de pessoa jurídica
+especializada em prestação de serviços técnicos, implantação e
+* operacionalização de Sistema de informática na gestão do ISSQN,
+OBJETO com licença de uso de Software, através da disponibilização da
+a É Nota Fiscal de Serviço Eletrônica, Controle dos Serviços Tomados,
+
+Declaração Eletrônica de Serviços Financeiros e fornecimento de
+Data Center conforme Termo de Referência.
+
+| DIA HORÁRIO
+15/10/2026 09h |
+
+plicitadas neste edital
+
+://wwwlicitanet.com.br e|
+
+“disponível ou na dirigir-se a,
+“acima citado.
+
+As informações complementa
+da plataforma LICITANET.
+
+Página 1 de 36
+
+=== D03 PAGE 2 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+A PREFEITURA MUNICIPAL DE LARANJEIRAS, do município de Laranjeiras, Estado
+de Sergipe, pessoa jurídica de direito público, inscrita no CNPJ/MF sob o nº
+13.120.613/0001-04, com sede à Rua Coração de Jesus, nº 90, Bairro Centro, Laranjeiras,
+Estado de Sergipe, POR SEU(UA) PREGOEIRO(A), designado pela Portaria em anexo,
+torna público que realizará o certame licitatório na modalidade PREGÃO ELETRÔNICO,
+TIPO MENOR PREÇO GLOBAL. Este procedimento administrativo obedecerá aos preceitos
+de direito público e em especial as disposições da Lei nº 14.133, de 1º de abril de 2021 [Lei
+de Licitações e Contratos Administrativos e, ainda, pela Lei Complementar nº 123/2006, e
+será regido pelas condições estabelecidas no presente Edital e nos seus anexos, os quais
+foram examinados pela Consultoria Jurídica, conforme PARECER contido nos autos deste
+Processo Administrativo, observando o seguinte:
+
+1.1 Contratação de pessoa jurídica especializada em prestação de serviços técnicos,
+implantação e operacionalização de Sistema de informática na gestão do ISSQN, com licença
+de uso de Software, através da disponibilização da Nota Fiscal de Serviço Eletrônica, Controle
+dos Serviços Tomados, Declaração Eletrônica de Serviços Financeiros e fornecimento de Data
+Center conforme Termo de Referência.
+
+2.1. As regras referentes ao orgão:
+
+a) DO ÓRGÃO DEMANDANTE: Será a Prefeitura Municipal de Laranjeiras/SE (Secretaria
+Municipal de Finanças). CNPJ nº 13.120.613/0001-04.
+
+3.1 Para participar do pregão eletrônico, o licitante deverá estar credenciado no sistema
+
+“PREGÃO ELETRÔNICO” através do site https://www .licitanet.com.br/;
+
+3.2 O credenciamento dar-se-á pela atribuição de chave de identificação e de senha, pessoal
+e intransferível, para acesso ao sistema eletrônico;
+
+3.3 O credenciamento junto ao provedor do sistema implica na responsabilidade legal do
+licitante ou de seu representante legal e a presunção de sua capacidade técnica para
+realização das transações inerentes ao Pregão na forma eletrônica;
+
+3.4 Aplicam-se nesse edital as disposições constantes dos arts. 42 a 49 da Lei Complementar
+nº 123, de 14 de dezembro de 2006;
+
+3.5 O licitante deve assinalar em campo próprio do sistema a Declaração de ME/EPP e que
+terá direito a usufruir do tratamento favorecido previsto na Lei Complementar nº 123, de
+2006, como microempresa, empresa de pequeno porte e equiparadas;
+
+3.6 A obtenção de benefícios a que se refere o item 3.4 fica limitada às microempresas e
+às empresas de pequeno porte que, no ano-calendário de realização da licitação, ainda não
+tenham celebrado contratos com a Administração Pública cujos valores somados extrapolem
+a receita bruta máxima admitida para fins de enquadramento como empresa de pequeno Jp
+
+Página 2 de 36
+
+=== D03 PAGE 3 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+porte, devendo o licitante apresentar declaração de observância desse limite na licitação;
+
+3.7 O licitante que deixar de apresentar as declarações acima não terá direito a usufruir do
+tratamento favorecido previsto na Lei Complementar nº 123, de 2006, mesmo que
+microempresa, empresa de pequeno porte e equiparadas;
+
+3.8 A empresa que declarar falsamente enquadrada como Microempresa (ME), Empresa de
+Pequeno Porte (EPP), para beneficiar-se do tratamento diferenciado, incorrerá em infração
+penal e estará sujeita às penas previstas na lei de licitações, sem prejuízo das demais
+penalidades cíveis, criminais e administrativa cabíveis;
+
+3.9 O licitante responsabiliza-se exclusiva e formalmente pelas transações efetuadas em seu
+nome, assume como firmes e verdadeiras suas declarações, propostas e seus lances,
+inclusive os atos praticados diretamente ou por seu representante, excluída a
+responsabilidade do provedor do sistema ou do órgão ou entidade promotora da licitação
+por eventuais danos decorrentes de uso indevido das credenciais de acesso, ainda que por
+terceiros
+
+4.1 Poderão participar deste Pregão os interessados do ramo pertinente ao objeto desta
+licitação, que atenderem a todas as exigências, inclusive quanto à documentação, constantes
+deste Edital e seus Anexos;
+
+4.2 A participação nesta licitação importa à proponente na irrestrita aceitação das condições
+estabelecidas no presente Edital, bem como, a observância dos regulamentos, normas
+administrativas e técnicas aplicáveis, inclusive quanto a recursos. A não observância destas
+condições ensejará no sumário IMPEDIMENTO da proponente, no referido certame;
+
+4.3 Não cabe aos licitantes, após sua abertura, alegação de desconhecimento de seus itens
+ou reclamação quanto ao seu conteúdo. Antes de elaborar suas propostas, as licitantes
+deverão ler atentamente o Edital e seus anexos, devendo estar em conformidade com as
+especificações do ANEXO I (TERMO DE REFERÊNCIA);
+
+4.4 Poderão participar deste PREGÃO ELETRÔNICO: Somente poderão participar deste
+PREGÃO ELETRÔNICO, via internet, os interessados cujo objetivo social seja pertinente ao
+objeto do certame, que atendam a todas as exigências deste Edital e da legislação a ele
+correlata, inclusive quanto à documentação, e que estejam devidamente credenciadas,
+
+através do site https://www licitanet.com.br/;
+
+4.4.1A participação no Pregão Eletrônico se dará por meio da digitação da senha pessoal e
+intransferível do licitante e subsequente encaminhamento da proposta de preços,
+exclusivamente por meio da Plataforma Eletrônica, observada data e horário limite
+estabelecidos.
+
+4.4.2 Independentemente de declaração expressa, a simples apresentação de proposta
+implica submissão a todas as condições estipuladas neste Edital e seus Anexos, sem prejuízo
+da estrita observância das normas contidas na legislação mencionada em seu preâmbulo;
+
+4.4.3 Todos os custos decorrentes da elaboração e apresentação de propostas serão de
+responsabilidade exclusiva do licitante, não sendo do órgão licitante, em nenhuma hipótese
+responsável pelos mesmos. O licitante também é o único responsável pelas transações que
+forem efetuadas em seu nome no Sistema Eletrônico, ou pela sua eventual desconexão;
+
+Página 3 de 36
+
+e
+
+=== D03 PAGE 4 ===
+mana a E s
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+4.4.4 As Licitantes interessadas deverão proceder ao credenciamento antes da data marcada
+para início da sessão pública via internet;
+
+4.4.50 credenciamento dar-se-á pela atribuição de chave de identificação e de senha,
+pessoal e intransferível, para acesso ao Sistema Eletrônico, no site:
+
+https://www icitanet.com.br/;
+
+4.4.60 credenciamento junto ao provedor do Sistema implica na responsabilidade legal
+única e exclusiva do Licitante, ou de seu representante legal e na presunção de sua
+capacidade técnica para realização das transações inerentes ao Pregão Eletrônico;
+
+4.4.7 O uso da senha de acesso pelo Licitante é de sua responsabilidade exclusiva, incluindo
+qualquer transação efetuada diretamente ou por seu representante, não cabendo ao
+provedor do Sistema, ou do órgão licitante, promotora da licitação, responsabilidade por
+eventuais danos decorrentes do uso indevido da senha, ainda que, por terceiros;
+
+4.4.8A perda da senha ou a quebra de sigilo deverão ser comunicadas ao provedor do
+Sistema para imediato bloqueio de acesso;
+
+4.5 Não poderão participar direta ou indiretamente desse PREGÃO ELETRÔNICO,
+as empresas enquadradas nos casos a seguir:
+
+a) pessoa física ou jurídica que se encontre, ao tempo da licitação, impossibilitada de
+participar da licitação em decorrência de sanção que lhe foi imposta;
+
+b) aquele que mantenha vínculo de natureza técnica, comercial, econômica, financeira,
+trabalhista ou civil com dirigente do órgão ou entidade contratante ou com agente
+público que desempenhe função na licitação ou atue na fiscalização ou na gestão do
+contrato, ou que deles seja cônjuge, companheiro ou parente em linha reta, colateral
+ou por afinidade, até o terceiro grau;
+
+c) empresas controladoras, controladas ou coligadas, nos termos da Lei nº 6.404, de
+15 de dezembro de 1976, concorrendo entre si;
+
+d) pessoa física ou jurídica que, nos 5 (cinco) anos anteriores à divulgação do edital,
+tenha sido condenada judicialmente, com trânsito em julgado, por exploração de
+trabalho infantil, por submissão de trabalhadores a condições análogas às de escravo
+ou por contratação de adolescentes nos casos vedados pela legislação trabalhista.
+
+4.5.1 O impedimento de que trata a alinea “a” do do item 4.5 será também aplicado ao
+licitante que atue em substituição a outra pessoa, física ou jurídica, com o intuito de burlar
+a efetividade da sanção a ela aplicada, inclusive a sua controladora, controlada ou coligada,
+desde que devidamente comprovado o ilícito ou a utilização fraudulenta da personalidade
+jurídica do licitante
+
+4.5.2 Consórcio de empresas, qualquer que seja sua forma de constituição; empresas que
+estiverem em recuperação judicial, processo de falência ou sob o regime de concordata,
+concurso de credores, dissolução ou liquidação;
+
+4.5.3 Empresa declarada inidônea para licitar ou contratar com a Administração Pública.
+Para verificação das condições definidas neste item, o Pregoeiro, promoverá a consulta
+eletrônica junto ao Cadastro Nacional de Empresas Inidôneas e Suspensas - CEIS;
+
+4.5.4 Empresa suspensa temporariamente do direito de licitar e impedida de contratar com
+este Município;
+
+Página 4 de 36
+
+=== D03 PAGE 5 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+4.5.5. Empresas que, por quaisquer motivos, tenham sido declaradas inidôneas ou punidas
+com suspensão ou impedidas de licitar por órgão da Administração Pública Direta ou Indireta,
+na esfera Municipal, desde que o Ato tenha sido publicado na imprensa oficial;
+
+4.5.6 Servidor de qualquer órgão ou entidade vinculada ao órgão promotor da licitação, bem
+assim empresa da qual tal servidor seja sócio, dirigente ou responsável técnico.
+
+4.6 A participação na sessão pública da internet dar-se-á pela utilização da
+senha privativa do licitante.
+
+4.6.1 Os documentos necessários à participação na presente licitação, compreendendo os
+documentos referentes à proposta de preço e à habilitação (e seus anexos), deverão ser
+apresentados no idioma oficial do Brasil, com valores cotados em moeda nacional do país;
+
+4.6.2 Não serão aceitos documentos apresentados por meio de fitas, discos magnéticos,
+filmes ou cópias em fac-símile, mesmo autenticadas, salvo quando expressamente
+permitidos no Edital;
+
+4.6.3 Admitem-se fotos, gravuras, desenhos, gráficos ou catálogos apenas como forma de
+ilustração dos itens constantes da proposta de preços;
+
+4.6.40s licitantes devem estar cientes das condições para participação no certame e assumir
+a responsabilidade pela autenticidade de todos os documentos apresentados;
+
+4.6.50 contratado deverá manter, durante toda a vigência do contrato, as mesmas
+condições de habilitação e qualificação exigidas na licitação;
+
+4.6.60s licitantes interessados em usufruir dos benefícios estabelecidos pela Lei
+Complementar nº 123/2006 deverão atender às regras de identificação, atos e manifestação
+de interesse, bem como aos demais avisos emitidos pelo Pregoeiro ou pelo sistema
+eletrônico, nos momentos e tempos adequados;
+
+5.1. Os licitantes deverá cadastrar exclusivamente por meio do sistema
+https://www.licitanet.com.br/, a PROPOSTA com a “DESCRIÇÃO DETALHADA DO
+OBJETO OFERTADO”, incluindo QUANTIDADE, PREÇO e a MARCA (CONFORME
+SOLICITA O SISTEMA), até o horário limite de início da Sessão Pública, horário de Brasília,
+exclusivamente por meio do Sistema Eletrônico, quando, então, encerrar-se-á,
+automaticamente, e consequentemente após a etapa de somente o vencedor deverá
+encaminhar a documentação, quando determinado pelo(a) Pregoeiro(a).
+
+5.2. As propostas eletrônicas cadastradas no Sistema no campo específico do valor,
+marca, modelo, NÃO DEVEM CONTER NENHUMA IDENTIFICAÇÃO DA EMPRESA
+PROPONENTE, visando atender o princípio da impessoalidade e preservar o sigilo das
+propostas.
+
+5.3. Em caso de identificação da licitante na proposta cadastrada, esta será
+DESCLASSIFICADA pelo(a) pregoeiro(a);
+
+5.4. A Licitante será responsável por todas as transações que forem efetuadas em seu
+nome no Sistema Eletrônico, assumindo como firmes e verdadeiras sua proposta de preços
+e lances inseridos em sessão pública;
+
+Página 5 de 36
+
+Ea
+
+=== D03 PAGE 6 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+5.5. O licitante deverá obedecer rigorosamente aos termos deste Edital e seus anexos.
+Em caso de discordância existente entre as especificações deste objeto descritas no PORTAL
+
+e as especificações constantes do ANEXO I (TERMO DE REFERÊNCIA), prevalecerão às
+últimas;
+
+5.6. Na Proposta de Preços inserida no sistema deverão estar incluídos todos os insumos
+que o compõem, como despesas com mão-de-obra, materiais, equipamentos, impostos,
+taxas, fretes, descontos e quaisquer outros que incidam direta ou indiretamente na execução
+do objeto desta licitação;
+
+5.7. O envio da proposta da proposta física, contendo as descrição do(s) item(ns) e
+demais elementos exigidos neste Edital, ocorrerá por meio de chave de acesso e senha;
+
+5.8. As Microempresas e Empresas de Pequeno Porte deverão declarar no campo
+específico do sistema que está devidamente enqquadrada de acordo com a Lei
+Complementar nº 123/2006;
+
+5.9. Até abertura da sessão pública, os licitantes poderão retirar ou substituir a proposta
+anteriormente inseridos no sistema;
+
+5.10. Não será estabelecida, nessa etapa do certame, ordem de classificação entre as
+propostas apresentadas, o que somente ocorrerá após a realização dos procedimentos de
+negociação e julgamento da proposta;
+
+5.11. Os documentos que compõem a proposta e a habilitação do licitante melhor
+classificado somente serão incluídos e disponibilizados para avaliação do pregoeiro e para
+acesso público após o encerramento do envio de lances e convocação do Pregoeiro;
+
+5.12. O Licitante será inteiramente responsável por todas as transações assumidas em seu
+nome no sistema eletrônico, assumindo como verdadeiras e firmes suas propostas e
+subsequentes lances, bem como acompanhar as operações no sistema durante a sessão,
+ficando responsável pelo ônus decorrente da perda de negócios diante da inobservância de
+quaisquer mensagens emitidas pelo sistema ou de sua desconexão.
+
+6.1 O licitante deverá enviar sua proposta mediante o preenchimento, no sistema eletrônico,
+dos seguintes campos:
+
+6.1.1 Valor unitário e total;
+
+6.1.2 Descrição detalhada do objeto, contendo as informações similares à especificação
+do Termo de Referência: indicando, no que for aplicável, o modelo, a marca, prazo de
+validade ou de garantia, número do registro ou inscrição do bem no órgão competente,
+quando for o caso;
+
+6.2 Todas as especificações do objeto contidas na proposta vinculam a Contratada;
+6.3 Nos valores propostos estarão inclusos todos os custos operacionais, encargos
+
+previdenciários, trabalhistas, tributários, comerciais e quaisquer outros que incidam direta
+ou indiretamente no fornecimento dos bens;
+
+6.4 Os preços ofertados, tanto na proposta inicial, quanto na etapa de lances, serão de
+exclusiva responsabilidade do licitante, não lhe assistindo o direito de pleitear qualquer
+
+Página 6 de 36
+
+=== D03 PAGE 7 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+alteração, sob alegação de erro, omissão ou qualquer outro pretexto;
+
+6.5 O prazo de validade da proposta não será inferior a 60 (sessenta) dias, a contar da data
+de sua apresentação;
+
+6.6 A proposta deverá ser apresentada conforme modelo disposto no ANEXO II deste Edital.
+
+Zu No horário estabelecido neste Edital, o pregoeiro abrirá a sessão pública, verificando
+as propostas de preços lançadas no sistema, as quais deverão estar em perfeita consonância
+com as especificações e condições detalhadas no item 6.1 do edital;
+
+7.2 O(a) pregoeiro(a) poderá suspender a sessão para visualizar e analisar,
+preliminarmente, a proposta ofertada que se encontra inserida no campo “DESCRIÇÃO
+DETALHADA DO OBJETO” do sistema, confrontando suas características com as exigências
+do Edital e seus anexos (podendo, ainda, ser analisado pelo órgão requerente),
+DESCLASSIFICANDO, motivadamente, aquelas que não estejam em conformidade, que
+forem omissas ou apresentarem irregularidades insanáveis;
+
+7.3 Constatada a existência de proposta incompatível com o objeto licitado ou
+manifestadamente inexequível, o pregoeiro obrigatoriamente justificará, por meio do
+sistema, e então DESCLASSIFICARÁ;
+
+7.4 O proponente que encaminhar o valor inicial de sua proposta comprovadamente
+inexequível, caso o mesmo não honre a oferta encaminhada, terá sua proposta rejeitada na
+fase de aceitabilidade;
+
+7.5 As licitantes deverão manter a impessoalidade, não se identificando, sob pena de serem
+desclassificadas do certame pelo(a) pregoeiro(a);
+
+7.6 Em seguida ocorrerá o início da etapa de lances, via Internet, única e exclusivamente,
+
+no site https://www licitanet.com.br/ conforme Edital;
+
+7.7 Os licitantes poderão oferecer lances sucessivos, observando o horário fixado para
+abertura da sessão e as regras estabelecidas no Edital;
+
+7.8 O licitante somente poderá oferecer lance de valor inferior ou percentual de desconto
+superior ao último por ele ofertado e registrado pelo sistema;
+
+7.9 O intervalo mínimo de diferença de valores ou percentuais entre os lances, que incidirá
+tanto em relação aos lances intermediários quanto em relação à proposta que cobrir a melhor
+oferta será de R$ 0,01 (um centavo);
+
+7.10 Será adotado para o envio de lances no pregão eletrônico o modo de disputa
+“ABERTO”, hipótese em que os licitantes apresentarão suas propostas por meio de lances
+
+públicos e sucessivos, crescentes ou decrescentes;
+
+7.11 A etapa de lances da sessão pública terá duração de 10 (dez) minutos e, após isso,
+será prorrogada automaticamente pelo sistema quando houver lance ofertado nos últimos
+02 (dois) minutos do período de duração da sessão pública;
+
+7.12 A prorrogação automática da etapa de lances, de que trata o item anterior, será de 02
+
+Página 7 de 36
+
+a
+
+=== D03 PAGE 8 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+(dois) minutos e ocorrerá sucessivamente sempre que houver lances enviados nesse
+período de prorrogação, inclusive no caso de lances intermediários;
+
+7.13 Não havendo novos lances na forma estabelecida nos itens anteriores, a sessão pública
+encerrar-se-á automaticamente;
+
+7.14 Encerrada a fase competitiva sem que haja a prorrogação automática pelo sistema,
+poderá o pregoeiro, assessorado pela equipe de apoio, justificadamente, admitir o reinício
+da sessão pública de lances, em prol da consecução do melhor preço;
+
+7.15 Serão aceitos somente lances em moeda corrente nacional (R$), com VALORES
+UNITÁRIOS E TOTAIS com no máximo 02 (duas) casas decimais, considerando as
+quantidades constantes no ANEXO I - TERMO DE REFERÊNCIA. Caso seja encerrada a
+fase de lances e a licitante divergir com o exigido, o pregoeiro, poderá convocar no CHAT
+MENSAGEM para atualização do referido lance, e/ou realizar a atualização dos valores
+arredondando-os PARA MENOS automaticamente caso a licitante permaneça inerte;
+
+7.16 Não serão aceitos dois ou mais lances de mesmo valor, prevalecendo aquele que for
+recebido e registrado em primeiro lugar. Adotado o criterio de julgamento de menor preço,
+poderá ocorrer lances intermédiarios iguais ou superiores ao menor já ofertado.
+
+7.17 Durante o transcurso da sessão pública, as licitantes serão informadas, em tempo real,
+do valor do menor lance registrado que tenha sido apresentado pelas demais licitantes,
+vedada a identificação do detentor do lance;
+
+7.18 Sendo efetuado lance comprovadamente inexequível, o pregoeiro poderá alertar o
+proponente sobre o valor cotado para o respectivo item, através do sistema, o excluirá,
+podendo o mesmo ser confirmado ou reformulado pelo proponente;
+
+7.19 A exclusão de lance é possível somente durante a fase de lances, conforme possibilita
+o sistema eletrônico, ou seja, antes do encerramento do item;
+
+7.20 No caso de desconexão com o pregoeiro, no decorrer da etapa competitiva do Pregão
+Eletrônico, o Sistema Eletrônico poderá permanecer acessível às licitantes para a recepção
+dos lances;
+
+7.21 O pregoeiro, quando possível, dará continuidade a sua atuação no certame, sem
+prejuízo dos atos realizados;
+
+7.22 Quando a desconexão do sistema eletrônico para o pregoeiro persistir por tempo
+superior a dez minutos, a sessão pública será suspensa e reiniciada somente após
+decorridas 24 (vinte e quatro) horas da comunicação do fato pelo Pregoeiro aos
+participantes, no sítio eletrônico utilizado para divulgação no site
+
+https://www licitanet.com.br/;
+
+7.23 Incumbirá à licitante acompanhar as operações no Sistema Eletrônico durante a sessão
+pública do Pregão Eletrônico, ficando responsável pelo ônus decorrente da perda de negócios
+diante da inobservância de quaisquer mensagens emitidas pelo Sistema ou de sua
+desconexão;
+
+7.24 A desistência em apresentar lance implicará exclusão da licitante na etapa de lances e
+
+na manutenção do último preço por ela apresentado, para efeito de ordenação das propostas
+de preços;
+
+“Página 8 de 36
+
+=== D03 PAGE 9 ===
+ELSE
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+7.25 Nos casos específicos, em relação a itens NÃO exclusivos para participação de
+
+microempresas e empresas de pequeno porte ou equiparadas, uma vez encerrada a etapa
+de lances, será efetivada a verificação automática, onde:
+
+7.25.1 O sistema identificará em coluna própria as microempresas e empresas de pequeno
+porte participantes, procedendo à comparação com os valores da primeira colocada, se esta
+for empresa de maior porte, assim como das demais classificadas, para o fim de aplicar-se
+o disposto nos arts. 44 e 45 da LC nº 123, de 2006 e suas alterações;
+
+7.25.2 Entende-se como empate àquelas situações em que as propostas apresentadas
+pelas microempresas e empresas de pequeno porte sejam iguais ou até 5% (cinco
+por cento) superiores a proposta melhor classificada, depois de encerrada a etapa de
+
+lances;
+
+7.25.3 A melhor classificada nos termos do item anterior terá o direito de encaminhar uma
+Última oferta para desempate, obrigatoriamente em valor inferior ao da primeira colocada,
+no prazo de 5 (cinco) minutos controlados pelo sistema, contados após a comunicação
+automática para tanto;
+
+7.25.4 Caso a microempresa ou a empresa de pequeno porte melhor classificada desista ou
+não se manifeste no prazo estabelecido, serão convocadas as demais licitantes
+microempresa e empresa de pequeno porte que se encontrem naquele intervalo de 5%
+(cinco por cento), na ordem de classificação, para o exercício do mesmo direito, no prazo
+estabelecido no subitem anterior;
+
+7.25.5 No caso de equivalência dos valores apresentados pelas microempresas e empresas
+de pequeno porte que se encontrem nos intervalos estabelecidos nos subitens anteriores,
+será realizado sorteio entre elas para que se identifique aquela que primeiro poderá
+apresentar melhor oferta;
+
+7.25.6 Na hipótese de não-contratação nos termos previstos neste item, convocação será
+em favor da proposta originalmente vencedora do certame;
+
+7.26 O disposto no item 7.25 somente se aplicará quando a melhor oferta não tiver sido
+apresentada por microempresa ou empresa de pequeno porte;
+
+7.27 Em caso de empate entre duas ou mais propostas, serão utilizados os seguintes critérios
+de desempate, nesta ordem:
+
+1 - disputa final, hipótese em que os licitantes empatados poderão apresentar nova proposta
+em ato contínuo à classificação;
+
+Il - avaliação do desempenho contratual prévio dos licitantes, para a qual deverão
+preferencialmente ser utilizados registros cadastrais para efeito de atesto de cumprimento
+de obrigações previstos nesta Lei;
+
+III — desenvolvimento pelo licitante de ações de equidade entre homens e mulheres no
+ambiente de trabalho, conforme regulamento;
+
+IV — desenvolvimento pelo licitante de programa de integridade, conforme orientações dos
+órgãos de controle.
+
+7.28 As regras previstas no item 7.27 não prejudicarão a aplicação do disposto no art. 44
+da Lei Complementar nº 123, de 14 de dezembro de 2006. Fi
+
+Página 9 de 36
+
+=== D03 PAGE 10 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+7.29 Encerrada a etapa de envio de lances da sessão pública, o(a) pregoeiro(a) deverá
+encaminhar, pelo sistema eletrônico, contraproposta ao licitante que tenha apresentado o
+melhor preço, para que seja obtida melhor proposta, vedada a negociação em condições
+diferentes das previstas neste Edital. O pregoeiro solicitará ao licitante melhor classificado
+que, NO PRAZO DE 02 (DUAS) HORAS, envie a proposta adequada ao último lance
+ofertado após a negociação realizada, acompanhada, se for o caso, dos documentos
+
+complementares, quando necessários à confirmação daqueles exigidos neste Edital e já
+apresentados.
+
+7.30 Conforme estabelecido no item 7.29, definido o resultado do julgamento, a
+Administração poderá negociar condições mais vantajosas com o primeiro colocado, a
+negociação poderá ser feita com os demais licitantes, segundo a ordem de classificação
+inicialmente estabelecida, quando o primeiro colocado, mesmo após a negociação, for
+desclassificado em razão de sua proposta permanecer acima do preço máximo definido pela
+Administração;
+
+7.31 Após concluida a negociação, terá seu resultado divulgado a todos os licitantes e
+anexado aos autos do processo licitatório.
+
+8.1 Encerrada a etapa de negociação, o(a) pregoeiro(a) examinará a proposta classificada
+em primeiro lugar quanto à adequação ao objeto e à compatibilidade do preço em relação
+ao máximo estipulado para contratação neste Edital e em seus anexos, e verificará a
+habilitação do licitante conforme disposições do edital;
+
+8.2 Serão desclassificadas as propostas que:
+
+I - contiverem vícios insanáveis;
+
+II - não obedecerem às especificações técnicas pormenorizadas no edital;
+
+II - apresentarem preços inexequíveis ou permanecerem acima do orçamento estimado
+para a contratação;
+
+IV - não tiverem sua exequibilidade demonstrada, quando exigido pela Administração;
+
+V - apresentarem desconformidade com quaisquer outras exigências do edital, desde que
+insanável.
+
+8.2.1 A verificação da conformidade das propostas poderá ser feita exclusivamente
+em relação à proposta mais bem classificada;
+
+8.2.2 A Administração poderá realizar diligências para aferir a exequibilidade das propostas
+ou exigir dos licitantes que ela seja demonstrada, conforme disposto no inciso IV do do item
+8.2;
+
+8.2.3 O desatendimento de exigências meramente formais que não comprometam a aferição
+da qualificação do licitante ou a compreensão do conteúdo de sua proposta não importará
+seu afastamento da licitação ou a invalidação do processo;
+
+8.3 Considera-se inexequível a proposta que apresente preços global ou unitários
+simbólicos, irrisórios ou de valor zero, incompatíveis com os preços dos insumos e salários
+de mercado, acrescidos dos respectivos encargos, ainda que o ato convocatório da licitação
+não tenha estabelecido limites mínimos, exceto quando se referirem a materiais e instalações
+
+de propriedade do próprio licitante, para os quais ele renuncie a parcela ou à totalidade da
+remuneração.
+
+Página 10 de 36 €
+
+=== D03 PAGE 11 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+8.4 Qualquer interessado poderá requerer que se realizem diligências para aferir a
+exequibilidade e a legalidade das propostas, devendo apresentar as provas ou os indícios
+que fundamentam a suspeita;
+
+8.5 Na hipótese de necessidade de suspensão da sessão pública para a realização de
+diligências, com vistas ao saneamento das propostas, a sessão pública somente poderá ser
+reiniciada mediante aviso prévio no sistema com, no mínimo, vinte e quatro horas de
+antecedência, e a ocorrência será registrada em ata;
+
+8.6 O(a) pregoeiro(a) poderá convocar o licitante para enviar documento digital
+complementar, por meio de funcionalidade disponível no sistema, no prazo de 02 (duas)
+horas, sob pena de não aceitação da proposta.
+
+8.6.1 O prazo estabelecido poderá ser prorrogado pelo Pregoeiro por solicitação escrita e
+justificada do licitante, formulada antes de findo o prazo, e formalmente aceita pelo
+Pregoeiro;
+
+8.6.2 Dentre os documentos passíveis de solicitação pelo Pregoeiro, destacam-se os que
+contenham as características do material ofertado, tais como marca, modelo, tipo, fabricante
+e procedência, além de outras informações pertinentes, a exemplo de catálogos, folhetos ou
+propostas, encaminhados por meio eletrônico, ou, se for o caso, por outro meio e prazo
+indicados pelo Pregoeiro, sem prejuízo do seu ulterior envio pelo sistema eletrônico, sob
+pena de não aceitação da proposta;
+
+8.6.3Se a proposta ou lance vencedor for desclassificado, o(a) pregoeiro(a) examinará a
+proposta ou lance subsequente, e, assim sucessivamente, na ordem de classificação;
+
+8.6.4 Havendo necessidade, o(a) pregoeiro(a) suspenderá a sessão, informando no “chat” a
+nova data e horário para a sua continuidade;
+
+8.6.50 Pregoeiro poderá encaminhar, por meio do sistema eletrônico, contraproposta ao
+licitante que apresentou o lance mais vantajoso, com o fim de negociar a obtenção de melhor
+preço, vedada a negociação em condições diversas das previstas neste Edital;
+8.6.6Também nas hipóteses em que o Pregoeiro não aceitar a proposta e passar à
+subsequente, poderá negociar com o licitante para que seja obtido preço melhor;
+
+8.6.7 A negociação será realizada por meio do sistema, podendo ser acompanhada pelos
+demais licitantes;
+
+8.6.8 Nos itens não exclusivos para a participação de microempresas e empresas de pequeno
+porte, sempre que a proposta não for aceita, e antes de o Pregoeiro passar à subsequente,
+haverá nova verificação, pelo sistema, da eventual ocorrência do empate ficto, previsto nos
+
+artigos 44 e 45 da LC nº 123, de 2006, seguindo-se a disciplina antes estabelecida, se for o
+caso;
+
+8.6.9 Encerrada a análise quanto à aceitação da proposta, o pregoeiro verificará a habilitação
+do licitante, observado o disposto neste Edital.
+
+)
+
+9.1 Os documentos de habilitação, relacionados no subitem 10, deverão ser cadastrados
+previamente no sistema, no momento em que, o licitante cadastre sua proposta de preços.
+As documentações cadastradas pelas empresas participantes são bloqueadas para os demais
+participantes, inclusive o Pregoeiro.
+
+“ Página 1 de 36
+
+E
+
+=== D03 PAGE 12 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+9.2 Após a etapa competitiva, quando da declaração da empresa vencedora da licitação, os
+documentos de habilitação cadastrados no sistema, serão automaticamente disponibilizados
+para a verificação do(a) Pregoeiro(a).
+
+9.3 Nos procedimentos realizados neste pregão eletrônico, a Administração determina,
+
+como condição de validade e eficácia, que os licitantes pratiquem seus atos em formato
+eletrônico;
+
+9.4 Os documentos eletrônicos produzidos com a utilização de processo de
+certificação disponibilizada pela ICP-Brasil, nos termos da Medida Provisória nº
+2200-2, de 24 de agosto de 2001, serão recebidos e presumidos verdadeiros em
+relação aos signatários, dispensando-se o envio de documentos originais e cópias
+autenticadas em papel.
+
+9.5 A prova de autenticidade de cópia de documento público ou particular, quando
+necessária, poderá ser feita perante um agente da Administração, mediante apresentação
+de original ou de declaração de autenticidade por advogado, sob sua responsabilidade
+pessoal;
+
+9.6 O reconhecimento de firma somente será exigido quando houver dúvida de
+autenticidade, salvo imposição legal;
+
+9.7 Os atos serão digitais, de forma a permitir que sejam produzidos, comunicados,
+armazenados e validados por meio eletrônico;
+
+10.1. Os documentos previstos no item 10 do Termo de Referência, necessários e
+suficientes para demonstrar a capacidade do licitante de realizar o objeto da licitação,
+serão exigidos para fins de habilitação, nos termos da Lei nº 14.133, de 2021.
+
+10.2. Na fase de habilitação o licitante deverá prestar as seguintes declarações:
+
+a) Declaração de que atende aos requisitos de habilitação, e responderá pela
+veracidade das informações prestadas, na forma da lei, nos termos do art. 63, inciso
+I da Lei nº 14.133/2021;
+
+b) Declaração de que cumpre as exigências de reserva de cargos para pessoa
+com deficiência e para reabilitado da Previdência Social, previstas em lei e em
+outras normas específicas, nos termos do art. 63, inciso IV da Lei nº 14.133/2021;
+
+c) Declaração de que suas propostas econômicas compreendem a integralidade
+dos custos para atendimento dos direitos trabalhistas assegurados na Constituição
+Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas de
+
+trabalho e nos termos de ajustamento de conduta vigentes na data de entrega das
+propostas, nos termos do art. 63, 8 1º da Lei nº 14.133/2021.
+
+d) Declaração do licitante de observância do limite na licitação para obtenção
+de benefícios da LC 123/2006, estando limitado às microempresas e às empresas
+de pequeno porte que, no ano-calendário de realização da licitação, ainda não tenham
+celebrado contratos com a Administração Pública cujos valores somados extrapolem
+a receita bruta máxima admitida para fins de enquadramento como empresa de
+
+pequeno porte. (art. 40, 8 2º da Lei nº 14.133/2021). AS
+Página 12 de 36
+
+
+=== D03 PAGE 13 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+10.2.1. Havendo disponilidade no sistema eletrônico de pregão, as declarações acima
+poderão ser feitas eletronicamente, devendo o licitante assinalar em campo próprio do
+sistema, caso inexista campo apropriado no sistema, tais declarações deverão ser produzidas
+por escrito, com data e local de sua realização e assinatura do responsável, e juntadas aos
+documentos de habilitação, sob pena de inabilitação. A declaração falsa sujeitará o licitante
+às sanções previstas em Leis e neste Edital.
+
+10.7 DA ANÁLISE
+
+10.7.1 Como condição prévia ao exame da documentação de habilitação do licitante detentor
+da proposta classificada em primeiro lugar, o Pregoeiro verificará o eventual
+descumprimento das condições de participação, especialmente quanto à existência de
+sanção que impeça a participação no certame ou a futura contratação, mediante a consulta
+aos seguintes cadastros:
+
+a) no Cadastro Nacional de Empresas Inidôneas e Suspensas da Controladoria-Geral da
+União (CGU), disponível no Portal da Transparência
+
+(http://www .portaltransparencia.gov.br);
+
+b) no cadastro de municipal de empresas que estejam com suspensas ou com o
+impedimento do direito de participar de licitação ou contratar com o Município de
+Laranjeiras/SE;
+
+c) por improbidade administrativa no Cadastro Nacional de Condenações Cíveis por Ato
+de Improbidade Administrativa, disponível no Portal do Conselho Nacional de Justiça
+(CNJ), disponíve no Portal
+(https://www.cnj.jus.br/improbidade adm/consultar requerido.php);
+
+10.7.1.1 A consulta aos cadastros será realizada em nome da empresa licitante e também
+de seu sócio majoritário, por força do artigo 12 da Lei nº 8.429, de 1992, que prevê, dentre
+as sanções impostas ao responsável pela prática de ato de improbidade administrativa, a
+proibição de contratar com o Poder Público, inclusive por intermédio de pessoa jurídica da
+qual seja sócio majoritário;
+
+10.7.1.2 Caso conste na Consulta de Situação do Fornecedor a existência de Ocorrências
+Impeditivas Indiretas, o gestor diligenciará para verificar se houve fraude por parte das
+empresas apontadas no Relatório de Ocorrências Impeditivas Indiretas;
+
+10.7.1.3 A tentativa de burla será verificada por meio dos vínculos societários, linhas de
+fornecimento similares, dentre outros;
+
+10.7.2 Constatada a existência de sanção, o Pregoeiro reputará o licitante inabilitado, por
+falta de condição de participação;
+
+10.7.3 Para fins de habilitação, não será admitida complementação ou retificação da
+
+documentação apresentada, exceto para microempresas e empresas de pequeno porte,
+conforme dispõe o Artigo 43, $ 10, da LC nº 123/06.
+
+10.7.4 Após a entrega dos documentos para habilitação, não será permitida a substituição
+ou a apresentação de novos documentos, salvo em sede de diligência, para:
+
+1 - Complementação de informações acerca dos documentos já apresentados pelos licitantes
+e desde que necessária para apurar fatos existentes à época da abertura do certame;
+
+
+=== D03 PAGE 14 ===
+E amem) 7
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+II - Atualização de documentos cuja validade tenha expirado após a data de recebimento
+das propostas.
+
+102,5 Para fins de habilitação, não será admitida complementação ou retificação da
+documentação apresentada, exceto para microempresas e empresas de pequeno porte,
+conforme dispõe o Artigo 43, & 1º, da LC nº 123/06;
+10.7.6 Na análise dos documentos de habilitação, o Pregoeiro poderá sanar erros ou falhas
+que não alterem a substância dos documentos e sua validade jurídica, mediante despacho
+
+fundamentado registrado e acessível a todos, atribuindo-lhes eficácia para fins de habilitação
+e classificação.
+
+10.7.7 Havendo necessidade de analisar minuciosamente os documentos exigidos, o
+
+Pregoeiro suspenderá a sessão, informando no “chat” a nova data e horário para a
+continuidade da mesma.
+
+10.7.8 Será inabilitado o licitante que não comprovar sua habilitação, seja por não
+apresentar quaisquer dos documentos exigidos, ou apresentá-los em desacordo com o
+estabelecido neste Edital.
+
+10.7.9 Não serão aceitos documentos de habilitação com indicação de CNPJ/CPF diferentes,
+salvo aqueles legalmente permitidos;
+
+10.7.10 Se o licitante for a matriz, todos os documentos deverão estar em nome da
+matriz, e se o licitante for a filial, todos os documentos deverão estar em nome da filial,
+exceto aqueles documentos que, pela própria natureza, comprovadamente, forem emitidos
+somente em nome da matriz;
+
+10.7.11 Serão aceitos registros de CNPJ de licitante matriz e filial com diferenças de
+números de documentos pertinentes à Certidão Conjunta de Débitos Relativos a Tributos
+Federais e à Dívida Ativa da União, emitida pela Secretaria da Receita Federal do Brasil ou
+pela Procuradoria-Geral da Fazenda Nacional, por constar no próprio documento que é válido
+para matriz e filiais, bem assim quanto ao Certificado de Regularidade do FGTS, quando o
+licitante tenha o recolhimento dos encargos centralizado, devendo, desta forma, apresentar
+o documento comprobatório de autorização para a centralização.
+
+10.7.12 A verificação pelo órgão ou entidade promotora do certame nos sítios
+eletrônicos oficiais de órgãos e entidades emissores de certidões constitui meio legal de
+prova, para fins de habilitação.
+
+11.1 A proposta final do licitante declarado vencedor deverá ser encaminhada no prazo de
+02 (duas) horas ou superior, a depender do caso, a contar da solicitação do(a)
+Pregoeiro(a) no sistema eletrônico, conforme modelo presente no ANEXO II, e deverá:
+
+11.2 Ser redigida em língua portuguesa, digitada, em uma via, sem emendas, rasuras,
+
+entrelinhas ou ressalvas, devendo a última folha ser assinada e as demais rubricadas pelo
+licitante ou seu representante legal;
+
+11.3 Conter a indicação do banco, número da conta e agência do licitante vencedor, para
+fins de pagamento;
+
+11.4 A proposta final deverá ser documentada nos autos e será levada em contração, Ja
+
+Página 14 de 36
+
+=== D03 PAGE 15 ===
+2
+
+af as +
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+no decorrer da execução do contrato e aplicação de eventual sanção à Contratada, se for o
+caso;
+
+11.5 Todas as especificações do objeto contidas na proposta, tais como, validade da
+proposta, marca, modelo, tipo, fabricante e procedência, vinculam a Contratada;
+
+11.6 Os valores, os preços e os custos utilizados terão como expressão monetária a moeda
+corrente nacional, o valor unitário em algarismos e o valor global em algarismos e por
+extenso (art. 12, inciso II da Lei nº 14.133/2021);
+
+11.7 Ocorrendo divergência entre os preços unitários e o preço global, prevalecerão os
+primeiros; no caso de divergência entre os valores numéricos e os valores expressos por
+extenso, prevalecerão estes últimos;
+
+11.8 A oferta deverá ser firme e precisa, limitada, rigorosamente, ao objeto deste Edital,
+sem conter alternativas de preço ou de qualquer outra condição que induza o julgamento a
+mais de um resultado, sob pena de desclassificação;
+
+11.9 A proposta deverá obedecer aos termos deste Edital e seus Anexos, não sendo
+considerada aquela que não corresponda às especificações ali contidas ou que estabeleça
+vínculo à proposta de outro licitante;
+
+12 RECURSOS ADMINISTRATIVOS:
+12,1 Os atos da Administração decorrentes da aplicação deste Edital cabem:
+
+I - RECURSO, no prazo de 3 (três) dias úteis, contado da data de intimação ou de lavratura
+da ata, em face de:
+
+a) ato que defira ou indefira pedido de pré-qualificação de interessado ou de inscrição em
+registro cadastral, sua alteração ou cancelamento;
+
+b) julgamento das propostas;
+
+c) ato de habilitação ou inabilitação de licitante;
+
+d) anulação ou revogação da licitação;
+
+e) extinção do contrato, quando determinada por ato unilateral e escrito da Administração;
+
+II - PEDIDO DE RECONSIDERAÇÃO, no prazo de 3 (três) dias úteis, contado da data de
+intimação, relativamente a ato do qual não caiba recurso hierárquico.
+
+12.2 Quanto ao recurso apresentado em virtude do disposto nas alíneas “b” e “c” do inciso
+I do Iitem 12.1, serão observadas as seguintes disposições:
+
+I - declarado o vencedor a intenção de recorrer deverá ser manifestada imediatamente, do
+qual será concedido o prazo de no mínimo 10 (dez) minutos, sob pena de preclusão, para
+que qualquer licitante manifeste a intenção de recorrer em campo próprio do sistema, e o
+prazo para apresentação das razões recursais previsto no inciso I do item 12.1 será iniciado
+na data de intimação ou de lavratura da ata de habilitação ou inabilitação;
+
+II - a apreciação dar-se-á em fase única.
+
+12.3 O recurso de que trata o inciso I do item 12.1 será dirigido à autoridade que tiver
+editado o ato ou proferido a decisão recorrida, que, se não reconsiderar o ato ou a decisão
+no prazo de 3 (três) dias úteis, encaminhará o recurso com a sua motivação à autoridade
+superior, a qual deverá proferir sua decisão no prazo máximo de 10 (dez) dias úteis, contado
+do recebimento dos autos.
+
+Página 15 de 36
+
+=== D03 PAGE 16 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+12.4 O acolhimento do recurso implicará invalidação apenas de ato insuscetível de
+aproveitamento.
+
+12.5 O prazo para apresentação de contrarrazões será o mesmo do recurso e terá início na
+
+data de intimação pessoal ou de divulgação da interposição do recurso no Diario
+Oficial do Municipio.
+
+12.6 Será assegurado ao licitante vista dos elementos indispensáveis à defesa de seus
+interesses;
+
+12.7 Havendo quem se manifeste, caberá ao Pregoeiro o juízo de admissibilidade de
+verificação da existência dos requisitos legais necessários para o conhecimento do recurso,
+permitindo a análise das razões, tais requisitos são os pressupostos recursais: sucumbência,
+tempestividade, motivação, legitimidade e interesse, para decidir se admite ou não o
+recurso, fundamentadamente. Nesse momento o Pregoeiro não adentrará no mérito
+recursal, mas apenas verificará as condições de admissibilidade do recurso;
+
+12.8 Afalta de manifestação motivada do licitante quanto à intenção de recorrer importará
+a decadência desse direito;
+
+12.9 Uma vez admitido o recurso, o recorrente terá, a partir de então, o prazo de três dias
+para apresentar as razões, pelo sistema eletrônico, ficando os demais licitantes, desde logo,
+intimados para, querendo, apresentarem contrarrazões também pelo sistema eletrônico, em
+outros três dias, que começarão a contar do término do prazo do recorrente, sendo-lhes
+assegurada vista imediata dos elementos indispensáveis à defesa de seus interesses;
+
+12.10 O acolhimento do recurso invalida tão somente os atos insuscetíveis de
+aproveitamento;
+
+12.11 Os autos do processo permanecerão com vista franqueada aos interessados, no
+endereço constante neste Edital.
+
+13.1 A sessão pública poderá ser reaberta:
+
+13.1.2 Nas hipóteses de provimento de recurso que leve à anulação de atos anteriores à
+realização da sessão pública precedente ou em que seja anulada a própria sessão pública,
+situação em que serão repetidos os atos anulados e os que dele dependam;
+
+13,1.3.Quando houver erro na aceitação do preço melhor classificado ou quando o licitante
+declarado vencedor não assinar o contrato, não retirar o instrumento equivalente ou não
+comprovar a regularização fiscal e trabalhista, nos termos do art. 43, 81º da LC nº 123/2006.
+Nessas hipóteses, serão adotados os procedimentos imediatamente posteriores ao
+encerramento da etapa de lances;
+
+13.1.4. Nos casos de necessidade de verificação dos documentos de habilitação de forma
+minuciosa;
+
+13.2. Todos os licitantes remanescentes deverão ser convocados para acompanhar a sessão
+reaberta;
+
+13.3. A convocação se dará por meio do sistema eletrônico (“chat”). AM
+
+Página 16 de 36
+
+=== D03 PAGE 17 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+14.1 O objeto da licitação será adjudicado ao licitante declarado vencedor, por ato do
+Pregoeiro, caso não haja interposição de recurso, ou pela autoridade competente, após a
+regular decisão dos recursos apresentados;
+
+14.2. A homologação da licitação é de responsabilidade da autoridade competente e só
+poderá ser realizada depois da adjudicação do objeto à licitante vencedora pelo Pregoeiro,
+ou, quando houver recurso, pela autoridade competente.
+
+15.1, Após a homologação e adjudicação, caso se conclua pela contratação, será firmado
+termo de contrato, ou outro instrumento equivalente.
+
+15.2. O adjudicatário terá o prazo de [05] dias úteis, contados a partir da data de sua
+convocação, para assinar o termo de contrato ou instrumento equivalente, sob pena de
+decair o direito à contratação, sem prejuízo das sanções previstas neste Edital.
+
+15.3. Alternativamente à convocação para comparecer perante o órgão ou entidade para a
+assinatura do Termo de Contrato ou instrumento equivalente, a Administração poderá:
+
+a) encaminhá-lo para assinatura, mediante correspondência postal com aviso de
+recebimento (AR), para que seja assinado e devolvido no prazo de [10] dias úteis, a contar
+da data de seu recebimento;
+
+b) disponibilizar acesso a sistema de processo eletrônico para que seja assinado digitalmente
+em até [05] dias úteis; ou
+
+c) outro meio eletrônico, assegurado o prazo de [05] dias úteis para resposta após
+recebimento da notificação pela Administração.
+
+15.4. O Aceite da Nota de Empenho ou do instrumento equivalente, emitida ao fornecedor
+adjudicado, implica o reconhecimento de que:
+
+15.4.1 referida Nota está substituindo o contrato, aplicando-se à relação de negócios ali
+estabelecida as disposições da Lei nº 14.133, de 2021;
+
+15.4.2 a contratada se vincula à sua proposta e às previsões contidas neste Edital;
+
+15.4.3 a contratada reconhece que as hipóteses de rescisão são aquelas previstas nos
+artigos 137 e 138 da Lei nº 14.133, de 2021 e reconhece os direitos da Administração
+previstos nos artigos 137 a 139 da mesma Lei.
+
+15.5. Os prazos dos itens 15,2 e 15.3 poderão ser prorrogados, por igual período, por
+solicitação justificada do adjudicatário e aceita pela Administração.
+
+15.6. O prazo de vigência da contratação é o estabelecido no Termo de Referência.
+
+15.7. Na assinatura do contrato ou instrumento equivalente será exigido a comprovação
+das condições de habilitação e contratação consignadas neste Edital, que deverão ser
+mantidas pelo fornecedor durante a vigência do contrato.
+
+15.7.1 A existência de registro no Cadin constitui fator impeditivo para a contratação.
+15.8. Na contratação de serviços com dedicação exclusiva de mão-de-obra, será exigida da
+
+empresa, como condição para assinatura do contrato, a comprovação de capital social
+integralizado compatível com o número de empregados, na forma do art. 4º-B da Lei nº
+
+Página 17 de 36
+
+a
+
+=== D03 PAGE 18 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+6.019/1974.
+
+10.9. Nas contratações de obras, serviços e fornecimentos de grande vulto, o licitante
+vencedor deverá apresentar programa de integridade, no prazo de 6 (seis) meses, contado
+da celebração do contrato, conforme Decreto nº 12.304, de 9 de dezembro de 2024.
+
+16.1 A execução do objeto será fiscalizada pelo setor competente, com autoridade para
+exercer, em nome do Município, toda e qualquer ação de orientação geral, controle e
+fiscalização objeto do contrato.
+
+17.1 Nos termos dos artigos 92 inciso XVIII e art. 117 da Lei nº 14.133/2021, a
+Administração designará o servidor pertencente ao quadro para acompanhar e fiscalizar a
+execução do mesmo, anotando em registro próprio todas as ocorrências relacionadas com a
+execução e determinando o que for necessário à regularização das falhas ou defeitos
+observados, com o auxilio dos órgãos de assessoramento jurídico e de controle interno da
+Administração.
+
+18.1 O prazo para pagamento da(s) nota(s) fiscal(is) apresentadas será de 30 (trinta) dias
+contados a partir da entrega da nota fiscal, devidamente atestada e acompanhadas das
+certidões negativas, no protocolo da SEFIN (Secretaria de Finanças) devendo esta ser
+apresentada, com o atesto do fiscal do contrato, acompanhadas da seguinte documentação
+hábil à quitação: Nota fiscal; Ordem de Fornecimento/Serviços, com o respectivo termo de
+recebimento, atestado pelo setor competente da Prefeitura; Certidão de Regularidade Fiscal
+com as Fazendas Federal, Estadual, Municipal, INSS, FGTS e Certidão de Débitos
+Trabalhistas.
+
+18.2 Os documentos de cobrança relacionados acima, deverão ser apresentados nas
+Secretarias Solicitantes, dos quais após atestados pela autoridade competente e aprovados
+pelo Fiscal do Contrato serão encaminhados ao Setor Financeiro para fins de liquidação da
+despesa e inclusão na lista classificatória de credores.
+
+18.3 O pagamento das obrigações relativas ao presente contrato deve obedecer e cumprir
+a ordem cronológica das datas das respectivas exigências, a teor do que dispõe o art. 708
+2º, inciso III, da Lei nº 4,320/1964, art. 141 da Lei nº 14.133/2021.
+
+18.4 No ato do pagamento, a CONTRATANTE efetuará a retenção na fonte dos tributos e
+contribuições previstas em lei, desde que os mesmos sejam incidentes sobre os produtos
+fornecidos.
+
+18.5 Não será efetuado qualquer pagamento à CONTRATADA enquanto houver pendência
+de liquidação da obrigação financeira em virtude de penalidade ou inadimplência contratual.
+
+18.6. É vedado qualquer reajuste de preços pelo prazo de 12 (doze) meses do contrato,
+exceto por força de legislação ulterior que o permita, porém, poderá haver revisão de
+valores, visando manter o equilíbrio econômico-financeiro inicial da proposta, nos termos do
+art. 124, II “d”, da Lei nº 14.133/2021, desde que demonstrado, por parte do fornecedor,
+alteração substancial nos preços praticados no mercado, por motivo de força maior, caso
+fortuito, fato do príncipe e /ou fato da administração, desde que imprevisíveis ou de difícil Á
+
+Página 18 de 36
+
+=== D03 PAGE 19 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+previsão, observado em qualquer caso o disposto em lei e nesse Edital.
+
+Parágrafo Unico: O prazo de 30 (trinta) dias para pagamento das notas fiscais, que se trata
+o subitem 19.1 deste edital, será contado a partir da data da entrega da nota fiscal na
+Secretaria de Finanças deste Município, sendo a data da liquidação da Nota Fiscal no Sistema
+de Contabilidade utilizada pelo município, conforme versa a liquidação estabelecida no Art.
+63 da Lei nº 4.320/1964.
+
+20.1 O valor contratado poderá ser reajustado, após 12 (doze) meses contados da data de
+assinatura do contrato, observada a variação do IPC-A para o período ou outro indicador que
+venha a substituí-lo, em conformidade com o prazo estabelecido e mediante acordo formal
+entre as partes;
+
+20.2. O reajuste levará em conta para fins de cálculo a variação do índice pactuado a data
+base de apresentação orçamento, sendo que os reajustes subsequentes ocorrerão sempre
+nos aniversários seguintes, aplicando-se a variação ocorrida no último período;
+
+20.3 Para majorar, visando manter o equilíbrio econômico-financeiro inicial do contrato, nos
+termos do art. 124, II “d”, da Lei nº 14.133/2021, desde que demonstrado, por parte da
+contratada, alteração substancial nos preços praticados no mercado, em caso de força maior,
+caso fortuito ou fato do príncipe ou em decorrência de fatos imprevisíveis ou previsíveis de
+consequências incalculáveis, que inviabilizem a execução do contrato tal como pactuado,
+respeitada, em qualquer caso, a repartição objetiva de risco estabelecida no contrato;
+
+20.4 O pedido de restabelecimento do equilíbrio econômico-financeiro deverá ser formulado
+durante a vigência do contrato e antes de eventual prorrogação;
+
+20.5 O prazo para resposta ao pedido de repactuação de preços será de até 30 (dias),
+contado da data do pedido da documentação.
+
+O DO SERVIÇO
+
+21.1 O seu recebimento dar-se-á de acordo com o art. 140, inciso II, alíneas “a” e “b”, em
+se tratando de compras, ou o inciso I, alineas “a” e “b”, no caso de serviços, ambos descritos
+na Lei nº 14.133/2021, com alterações posteriores e nos termos fixados no Anexo Il;
+observando-se a sua conformidade com as previsões deste Instrumento Convocatório.
+
+22.1. O licitante ou o contratado será responsabilizado administrativamente pelo
+cometimento das infrações previstas no art. 155 da Lei nº 14.133/2021. Serão aplicadas ao
+responsável pelas infrações administrativas as seguintes sanções, conforme disposto no art.
+156 da lei nº 14.133/2021:
+
+I - Advertência;
+
+II - Multa;
+
+III - Impedimento de licitar e contratar;
+
+IV - Declaração de inidoneidade para licitar ou contratar.
+
+22.2 Na aplicação das sanções serão considerados:
+
+Página 19 de 36
+
+Re
+
+=== D03 PAGE 20 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+I - a natureza e a gravidade da infração cometida;
+
+II - as peculiaridades do caso concreto;
+
+III — as circunstâncias agravantes ou atenuantes;
+
+IV - os danos que dela provierem para a Administração Pública;
+
+V - a implantação ou o aperfeiçoamento de programa de integridade, conforme normas e
+orientações dos órgãos de controle.
+
+22.3. Será aplicada a sanção prevista no inciso I do item 22.1 na hipótese de inexecução
+parcial do contrato quando não se justificar a imposição de penalidade mais grave;
+
+22.4. Na hipótese de descumprimento total ou parcial das cláusulas e condições ajustadas
+ou execução em desacordo com a proposta apresentada, será aplicada, garantida a ampla
+defesa, multa da seguinte forma:
+
+22.4.1. De 5% (cinco) a 30% (trinta por cento) do valor do contrato em caso de atraso na
+entrega/prestação do serviço, observada a seguinte gradação:
+
+a) Atraso de 01 a 05 dias: multa de 5%;
+b) Atraso de 06 a 10 dias: multa de 10%;
+c) Atraso de 11 a 15 dias: multa de 15%;
+d) Atraso de 16 a 20 dias: multa de 20%;
+e) Acima de 20 dias: multa de 30%.
+
+22.5. As sanções previstas nos incisos I, III e IV do item 22.1 poderão ser aplicadas
+cumulativamente com a prevista no inciso II do mesmo item;
+
+22.6 Na aplicação da sanção prevista no inciso II do item 22.1 será facultada a defesa do
+interessado no prazo de 15 (quinze) dias úteis, contado da data de sua intimação;
+
+22.7. A aplicação das sanções previstas nos incisos II e IV do item 22.1 requererá a
+instauração de processo de responsabilização, a ser conduzido por comissão composta de 2
+(dois) ou mais servidores estáveis, que avaliará fatos e circunstâncias conhecidos e intimará
+o licitante ou o contratado para, no prazo de 15 (quinze) dias úteis, contado da data de
+intimação, apresentar defesa escrita e especificar as provas que pretenda produzir;
+
+22.8 A sanção prevista no inciso III do item 21.1 será aplicada ao responsável pelas infrações
+administrativas previstas nos incisos II, III, IV, V, VI e VII do art. 155 da Lei nº 14.133/2021,
+quando não se justificar a imposição de penalidade mais grave, e impedirá o responsável de
+licitar ou contratar com o Município de Laranjeiras/SE, pelo prazo máximo de 3 (três) anos.
+
+22.9 A sanção prevista no inciso IV do item 22.1 será aplicada ao responsável pelas infrações
+administrativas previstas nos incisos VIII, IX, X, XI e XII do art. 155 da Lei nº 14.133/2021,
+bem como pelas infrações administrativas previstas nos incisos II, III, IV, V, VI e VII do
+mesmo artigo que justifiquem a imposição de penalidade mais grave que a sanção referida
+no 8 4º deste artigo, e impedirá o responsável de licitar ou contratar no âmbito da
+Administração Pública direta e indireta de todos os entes federativos, pelo prazo mínimo de
+3 (três) anos e máximo de 6 (seis) anos;
+
+22.10 A sanção estabelecida no inciso IV do item 22.1 será precedida de análise jurídica;
+
+22.11 As sanções previstas nos incisos I, III e IV do item 22.1 poderão ser aplicadas
+cumulativamente com a prevista no inciso II do mesmo item;
+
+Página 20 de 36
+
+A
+
+=== D03 PAGE 21 ===
+9 Tiasomromaa)
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+22.12 Se a multa aplicada e as indenizações cabíveis forem superiores ao valor de
+pagamento eventualmente devido pela Administração ao contratado, além da perda desse
+valor, a diferença será descontada da garantia prestada ou será cobrada judicialmente.
+
+ABAS A aplicação das sanções previstas no item 22.1 não exclui, em hipótese alguma, a
+obrigação de reparação integral do dano causado à Administração Pública.
+
+23.1 As despesas decorrentes da contratação objeto desta licitação correrão à conta dos
+recursos consignados no Orçamento Programa do Município :
+
+T) Unidade Gestora: Prefeitura Municipal de Laranjeiras;
+
+II) Unidade Orçamentária: 17005 - Secretaria Municipal de Finanças;
+
+HI) Função: 04 - Administração
+
+Iv) Subfunção: 122 - Administração Geral;
+
+V) Programa: 108 - Laranjeiras 4.0 - Inovação, Transparência e Governança Digital;
+
+VI) Projeto / Atividade: 2156 - Manutenção da Secretaria de Finanças
+
+VII) Classificação: 33904000000 - Serviços de Tecnologia da Informação e
+Comunicação - Pessoa Jurídica.
+
+VIII) Fonte: 15000000 - Recursos não Vinculados de Impostos
+
+24.1 Constatando o descumprimento parcial ou total de obrigações contratuais que ensejem
+a aplicação de penalidades, o responsável pelo departamento ou pela fiscalização do
+fornecimento/serviço, emitirá notificação escrita a CONTRATADA, para regularização da
+situação;
+
+Parágrafo Único: A notificação a que se refere o caput deste artigo será enviada pelo correio,
+com aviso de recebimento, ou entregue a CONTRATADA mediante recibo ou, na sua
+impossibilidade, publicada no Diário Oficial do Município e no quadro de avisos da Prefeitura.
+
+24.2 Não havendo regularização da situação por parte da CONTRATADA, em até 48
+(quarenta e oito) horas, após o recebimento da notificação, o responsável pelo
+departamento ou pela fiscalização do fornecimento/serviço encaminhará a Comissão de
+Processo Administrativo a qual instaurará processo administrativo punitivo;
+
+24.3. O atraso injustificado na execução do contrato sujeitará o contratado a multa de mora,
+na forma prevista no item 24.4 deste edital. A aplicação de multa de mora não impedirá que
+a Administração a converta em compensatória e promova a extinção unilateral do contrato
+com a aplicação cumulada de outras sanções previstas em Lei;
+
+24.4 A aplicação das sanções previstas nos incisos III e IV do item 24.1 deste edital
+requererá a instauração de processo de responsabilização, a ser conduzido por comissão
+
+designada que avaliará os fatos e circunstâncias conhecidos e intimará o licitante ou o
+contratado para, no prazo de 15 (quinze) dias úteis, contados da data de intimação,
+
+apresentar defesa escrita e especificar as provas que pretenda produzir;
+
+24.5 Na hipótese de deferimento de pedido de produção de novas provas ou de juntada de
+provas julgadas indispensáveis pela comissão, o licitante ou o contratado poderá apresentar
+alegações finais no prazo de 15 (quinze) dias úteis, contados da data da intimação;
+
+Página 21 de 36
+
+=== D03 PAGE 22 ===
+a Maas) 7
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+24.6 Serão indeferidas pela comissão, mediante decisão fundamentada, provas ilícitas,
+impertinentes, desnecessárias, protelatórias ou intempestivas.
+
+24.7 Para fins de aplicação das sanções previstas nos incisos 1, II, III e IV do do item 24.1
+deste edital, serão aplicadas de acordo com a Lei Federal nº 14.133/2021, do qual estabelece
+a forma de cômputo e as consequências da soma de diversas sanções aplicadas a uma
+mesma empresa e derivadas de contratos distintos;
+
+24.8 A Administração Municipal, no prazo máximo 15 (quinze) dias úteis, contados da data
+de aplicação da sanção, deverá informar e manter atualizados os dados relativos às sanções
+por aplicadas, para fins de publicidade no Cadastro Nacional de Empresas Inidôneas e
+Suspensas (Ceis) e no Cadastro Nacional de Empresas Punidas (Cnep), instituídos no âmbito
+do Poder Executivo federal, observado o disposto no art. 169, 8 3º da Lei nº 14.133/2021.
+
+25.1 Qualquer pessoa é parte legítima para impugnar edital de licitação por irregularidade
+na aplicação da Lei ou para solicitar esclarecimento sobre os seus termos, devendo
+protocolar o pedido até 03 (três) dias úteis antes da data de abertura do certame.
+
+25.2 A impugnação e pedido de esclarecimento deverão ser realizadas na forma eletrônica
+através do site https://www.licitanet.com.br/.
+
+25.3 A resposta à impugnação ou ao pedido de esclarecimento será divulgada em sítio
+eletrônico oficial no prazo de até 03 (três) dias úteis, limitado ao último dia útil anterior à
+data da abertura do certame;
+
+25.4 Acolhida a impugnação, será definida e publicada nova data para a realização do
+certame;
+
+25.5 As impugnações e pedidos de esclarecimentos não suspendem os prazos previstos no
+certame;
+
+25.6 A concessão de efeito suspensivo à impugnação é medida excepcional e deverá ser
+motivada pelo pregoeiro, nos autos do processo de licitação;
+
+25.7 As respostas aos pedidos de esclarecimentos serão divulgadas pelo sistema e
+vincularão os participantes e a administração.
+
+26.1 Da sessão pública do Pregão divulgar-se-á Ata no sistema eletrônico;
+
+26.2 Não havendo expediente ou ocorrendo qualquer fato superveniente que impeça a
+realização do certame na data marcada, a sessão será automaticamente transferida para o
+primeiro dia útil subsequente, no mesmo horário anteriormente estabelecido, desde que não
+haja comunicação em contrário, pelo Pregoeiro;
+
+26.3 Todas as referências de tempo no Edital, no aviso e durante a sessão pública
+observarão o horário de Brasília — DF;
+
+26.4 No julgamento das propostas e da habilitação, o Pregoeiro poderá sanar erros ou
+falhas que não alterem a substância das propostas, dos documentos e sua validade jurídica,
+mediante despacho fundamentado, registrado em ata e acessível a todos, atribuindo-lhes
+validade e eficácia para fins de habilitação e classificação;
+
+Página 22 de 36
+
+=== D03 PAGE 23 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+26.5 As normas disciplinadoras da licitação serão sempre interpretadas em favor da
+
+ampliação da disputa entre os interessados, desde que não comprometam o interesse da
+Administração, o princípio da isonomia, a finalidade e a segurança da contratação;
+
+26.6 Os licitantes assumem todos os custos de preparação e apresentação de suas
+propostas e a Administração não será, em nenhum caso, responsável por esses custos,
+independentemente da condução ou do resultado do processo licitatório;
+
+26.7. Na contagem dos prazos estabelecidos neste Edital e seus Anexos, excluir-se-á o dia
+do início e incluir-se-á o do vencimento. Só se iniciam e vencem os prazos em dias e horários
+de expediente na Prefeitura Municipal de Laranjeiras/SE;
+
+26.8. O desatendimento de exigências formais não essenciais não importará o afastamento
+do licitante, desde que seja possível o aproveitamento do ato, observados os princípios da
+isonomia e do interesse público;
+
+26.9. Em caso de divergência entre disposições deste Edital e de seus anexos ou demais
+peças que compõem o processo, prevalecerá as deste Edital.
+
+26.10. O Edital está disponibilizado, na íntegra, no endereço eletrônico,
+http://www .laranjeiras.se.gov.br, e https://www .licitanet.com.br/;
+
+26.11, O licitante é responsável pela fidelidade e legitimidade das informações prestadas e
+dos documentos apresentados em qualquer fase desta licitação. A falsidade de qualquer
+documento apresentado ou a inverdade das informações nele contidas implicará na imediata
+desclassificação ou inabilitação do licitante, ou a rescisão contratual, sem prejuízo das
+sanções administrativas, civis e penais cabíveis;
+
+26.12. Uma vez incluído no processo licitatório, nenhum documento será devolvido;
+
+26.13 Na análise da documentação e no julgamento das Propostas Comerciais, o Pregoeiro
+poderá, a seu critério, solicitar o assessoramento técnico de órgãos ou de profissionais
+especializados;
+
+26.14 Toda a documentação apresentada neste edital e seus anexos são complementares
+entre si, de modo que qualquer detalhe que se mencione em um documento e se omita em
+outro será considerado especificado e válido;
+
+26.15 O Pregoeiro, no interesse da Administração, poderá adotar medidas saneadoras,
+durante o certame, e relevar omissões e erros formais, observadas na documentação e
+proposta, desde que não contrariem a legislação vigente, sendo possível a promoção de
+diligências junto aos licitantes, destinadas a esclarecer a instrução do processo, conforme
+disposto na Lei nº 14,133/2021;
+
+26.16 O não cumprimento da diligência poderá ensejar a desclassificação da proposta ou a
+inabilitação do licitante;
+
+26.17 As decisões do Pregoeiro serão publicadas no site da Prefeitura Municipal, no
+endereço: http://www licitanet.com.br e ou http://www .laranjeiras.se.gov.br:
+
+26.18 A participação do licitante nesta licitação implica no conhecimento integral dos termos
+e condições inseridas neste edital, bem como das demais normas legais que disciplinam a
+matéria;
+
+Página 23 de 36
+
+=== D03 PAGE 24 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+26.19 A presente licitação não importa, necessariamente, em contratação, podendo o Órgão
+Solicitante revogá-la, no todo ou em parte, por razões de interesse público, derivadas de
+fato superveniente comprovado, ou anulá-la por ilegalidade, de ofício ou por provocação,
+mediante ato escrito e fundamentado, disponibilizado no sistema para conhecimento dos
+licitantes;
+
+26.20 Para atender a seus interesses, o órgão solicitante poderá alterar quantitativos, sem
+que isto implique alteração dos preços unitários ofertados, assim, o contratado será obrigado
+a aceitar, nas mesmas condições contratuais, acréscimos ou supressões de até 25% (vinte
+e cinco por cento) do valor inicial atualizado do contrato que se fizerem nas obras, nos
+serviços ou nas compras, e, no caso de reforma de edifício ou de equipamento, o limite para
+os acréscimos será de 50% (cinquenta por cento) conforme dispõe o art. 125, da Lei nº
+14.133/2021;
+
+26.21 O órgão solicitante poderá prorrogar, por conveniência exclusiva, a qualquer tempo,
+os prazos para recebimento das propostas ou para sua abertura;
+
+26.22 Os atos praticados no processo licitatório são públicos, ressalvadas as hipóteses de
+informações cujo sigilo seja imprescindível à segurança da sociedade e do Estado, na forma
+da lei. A publicidade será diferida:
+
+I - quanto ao conteúdo das propostas, até a respectiva abertura;
+II - quanto ao orçamento da Administração, quando o mesmo tiver catrater sigiloso.
+
+26.23 Fazem parte integrante deste edital os anexos, como se nele estivessem
+transcritos:
+
+ANEXO 1 - Termo de Referência
+ANEXO II - Modelo de Proposta
+ANEXO III - Minuta do Contrato
+
+edi
+
+eito o Foro da Comarca de Laranjeiras/SE, para dirimir questões oriundas desta
+licitação, não resolvidas na esfera administrativa, com expressa renúncia de qualquer outro,
+por mais privilegiado que seja.
+
+Laranjeiras/SE, 28 de setembro de 2026.
+
+Livya L os Santos
+Pregogjro(a)
+
+>,
+
+Página 24 de 36
+
+=== D03 PAGE 25 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+ANEXO I .
+TERMO DE REFERÊNCIA
+(ANEXO)
+
++
+
+Página 25 de 36
+
+=== D03 PAGE 26 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+(Cidade)/(UF), de — de 2026.
+
+AO
+MUNICÍPIO DE LARANJEIRAS
+PREFEITURA MUNICIPAL
+
+REF.: PREGÃO ELETRÔNICO Nº /2026.
+
+OBJETO: Contratação de pessoa jurídica especializada em prestação de serviços técnicos,
+implantação e operacionalização de Sistema de informática na gestão do ISSQN, com
+licença de uso de Software, através da disponibilização da Nota Fiscal de Serviço Eletrônica,
+Controle dos Serviços Tomados, Declaração Eletrônica de Serviços Financeiros e
+fornecimento de Data Center conforme este Termo de Referência.
+
+HARCA, V. UNIT
+ITEM DESCRIÇÃO UNID QUANT |(conforme| “ V. TOTAL R$
+R$
+o caso)
+|
+
+VALOR TOTAL R$
+
+Prazo de validade da proposta não inferior a 60 (sessenta) dias corridos, contado da data
+de abertura do certame, caso não seja indicado, será considerada de 60 (sessenta) dias
+corridos.
+
+A prestação de serviços será de acordo com o Termo de Referência de acordo com os prazos,
+quantidades de demais exigências.
+
+Forma de pagamento; por nota de empenho, após emissão da nota fiscal, de acordo com as
+quantidades fornecidas, devidamente atestadas pelo setor solicitante.
+
+Declaro que nos preços ora propostos e naqueles que por ventura vierem a ser ofertados,
+por meio de lances, estão incluídos todos os custos que se fizerem indispensáveis ao perfeito
+fornecimento objeto desta proposta, tais como: taxas, fretes, impostos, seguros e tudo
+mais influir direta ou indiretamente no custo do fornecimento, entendido que a falta de
+manifestação implicará em declaração de que todas as despesas já estão inclusas.
+
+Razão Social:
+CNPJ:
+Endereço:
+Fone/Fax:
+
+E-mail:
+
+Banco: Agência:
+Local/Data:
+
+Conta Corrente Nº:
+
+Nome do Representante Legal:
+CPF:
+
+Página 26 de 36
+
+>
+
+=== D03 PAGE 27 ===
+EMGCIIO
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+CONTRATO QUE ENTRE SI CELEBRAM, DE UM
+LADO, O MUNICÍPIO DE XXXXXXXXXXXXX, E, DO
+OUTRO, A EMPRESA DECORRENTE
+DO PREGÃO ELETRÔNICO Nº /2026
+
+Pelo presente instrumento particular, a XXXXXXXXXX, com sede administrativa localizada
+no endereço na XXXXXXXXXXXX, nº XX, Bairro XXXXXXX, CEP XXXXXXXXXXX,
+XXXXXXXXXXXXX/XX, inscrita no CNPJ: XXXXXXXXXXXXXX, representado neste ato pelo(a)
+seu(ua) XXXXXXX o(a) Sr(a). XXXXXXXXXxXX, brasileiro, maior e domiciliada neste
+município de XXXXXXXX, Estado de Sergipe, inscrito no CPF sob nº »000000000000X e R.G.
+nº xxxxxxxxxx  SSP/xx, doravante denominado CONTRATANTE, e a Empresa
+, localizada à , inscrita no CNPJ sobo nº. ;
+doravante denominada CONTRATADA, neste ato representada pelo seu mi OS:
++ CPF nº. + têm justo e acordado entre si o
+presente Contrato, de acordo com as disposições regulamentares contidas na Lei nº
+14.133/2021, mediante cláusulas e condições seguintes:
+
+1. CLÁUSULA PRIMEIRA - OBJETO (ert 92, Té 11):
+
+1.1. O objeto do presente instrumento é a contratação de pessoa jurídica especializada
+em prestação de serviços técnicos, implantação e operacionalização de Sistema de
+informática na gestão do ISSQN, com licença de uso de Software, através da
+disponibilização da Nota Fiscal de Serviço Eletrônica, Controle dos Serviços
+Tomados, Declaração Eletrônica de Serviços Financeiros e fornecimento de Data
+Center conforme este Termo de Referência.
+
+1.2. Objeto da contratação;
+
+1.3. São anexos a este instrumento e vinculam esta contratação, independentemente de
+transcrição:
+
+1.3.1. O Termo de Referência;
+1.3.2. O Edital da Licitação;
+1.3.3. A Proposta do contratado; e
+
+1.3.4. Eventuais anexos dos documentos supracitados.
+2. CLÁUSULA SEGUNDA - VIGÊNCIA E PRORROGAÇÃO:
+
+2.1. O prazo de vigência da contratação é de 12 (doze) meses, contados da assinatura, na
+forma do artigo 105 da Lei nº 14.133, de 2021, podendo ser prorrogado por iguais e
+sucessíveis períodos nos termos do art. 106, Lei nº 14.133/2021
+
+2.1.1. Antes de formalizar ou prorrogar o prazo de vigência do contrato, a Administração
+deverá verificar a regularidade fiscal do contratado, consultar o Cadastro Nacional de
+Empresas Inidôneas e Suspensas (Ceis) e o Cadastro Nacional de Empresas Punidas (Cnep),
+emitir as certidões negativas de inidoneidade, de impedimento e de débitos trabalhistas e
+juntá-las ao respectivo processo.
+
+Página 27 de 36
+
+A
+
+=== D03 PAGE 28 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+3. CLÁUSULA TERCEIRA - MODELOS
+
+3.1. O regime de execução contratual, os modelos de gestão e de execução, assim como os
+prazos e condições de conclusão, entrega, observação e recebimento do objeto constam no
+Termo de Referência, anexo a este Contrato.
+
+TUÇÃO E GESTÃO CONTRATUAIS (art.
+
+4. CLÁUSULA QUARTA - SUBCONTRATAÇÃO:
+4.1. Não será admitida a subcontratação do objeto contratual.
+
+5. CLÁUSULA QUINTA - PREÇO (art: 92; V):
+
+5.1. O valor total da contratação é de R$.......... Cuasi)
+| VALOR
+* UNIDADE Ê VALOR
+| ITEM | ESPECIFICAÇÃO DE MEDIDA QUANT ia TOTAL R$
+|
+
+5.2. No valor acima estão incluídas todas as despesas ordinárias diretas e indiretas
+decorrentes da execução do objeto, inclusive tributos e/ou impostos, encargos sociais,
+trabalhistas, previdenciários, fiscais e comerciais incidentes, taxa de administração, frete,
+seguro e outros necessários ao cumprimento integral do objeto da contratação.
+
+5.3. O valor acima é meramente estimativo, de forma que os pagamentos devidos ao
+contratado dependerão dos quantitativos efetivamente fornecidos
+
+6. CLÁUSULA SEXTA - PAGAMENTO (art. 92, Ve VI):
+
+6.1. O prazo para pagamento ao contratado e demais condições:
+
+$1º - O pagamento será efetuado após liquidação da despesa, por meio de crédito em conta
+corrente indicada pelo licitante vencedor, no prazo de até 30 (trinta) dias, mediante a
+apresentação de Nota Fiscal/Fatura, devidamente certificada pelo setor responsável pelo
+recebimento do objeto.
+
+82º - Para fazer jus ao pagamento, a Contratada deverá apresentar, juntamente com o
+documento de cobrança, prova de regularidade para com a Fazenda Estadual e prova de
+regularidade perante o Instituto Nacional do Seguro Social - INSS e perante o FGTS - CRF,
+CNDT.
+
+83º - Nenhum pagamento será efetuado à Contratada enquanto houver pendência de
+liquidação de obrigação financeira, em virtude de penalidade ou inadimplência contratual.
+84º - Não haverá, sob hipótese alguma, pagamento antecipado.
+
+85º - Não haverá reajuste de preços durante o período contratado.
+
+86º - No caso de atraso de pagamento, será utilizado, para atualização do valor mencionado
+no caput desta Cláusula, o Indice Nacional de Preços ao Consumidor - INPC/IBGE.
+
+87º - Nestes preços estão incluídos todas as despesas que, direta ou indiretamente,
+decorram da execução deste Contrato, inclusive custos com pessoal, encargos sociais,
+
+trabalhistas e previdenciários, administração, tributos, emolumentos e contribuições de
+qualquer natureza.
+
+“Página 28 de 36
+
+À
+
+=== D03 PAGE 29 ===
+o
+
+Ea 7
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+7.1, Os preços inicialmente contratados são fixos e irreajustáveis no prazo de um ano
+contado da assinatura. Ocorrendo ausência da data da(s) assinatura(s), deverá iniciar a
+partir da data da nota de empenho.
+
+7.2. Após o interregno de um ano, e independentemente de pedido do contratado, os preços
+iniciais serão reajustados, mediante a aplicação, pelo contratante, do índice (IPCA),
+exclusivamente para as obrigações iniciadas e concluídas após a ocorrência da anualidade.
+
+7.3. Nos reajustes subsequentes ao primeiro, o interregno mínimo de 01 (um) ano será
+contado a partir dos efeitos financeiros do último reajuste.
+
+7.4. No caso de atraso ou não divulgação do(s) índice (s) de reajustamento, o contratante
+pagará ao contratado a importância calculada pela última variação conhecida, liquidando a
+diferença correspondente tão logo seja(m) divulgado(s) o(s) índice(s) definitivo(s).
+
+7.5, Nas aferições finais, o(s) índice(s) utilizado(s) para reajuste será(ão), obrigatoriamente,
+o(s) definitivo(s).
+
+7.6. Caso o(s) índice(s) estabelecido(s) para reajustamento venha(m) a ser extinto(s) ou de
+qualquer forma não possa(m) mais ser utilizado(s), será(ão) adotado(s), em substituição,
+o(s) que vier(em) a ser determinado(s) pela legislação então em vigor.
+
+7.7. Na ausência de previsão legal quanto ao índice substituto, as partes elegerão novo
+índice oficial, para reajustamento do preço do valor remanescente, por meio de termo
+aditivo.
+
+7.8. O reajuste será realizado por apostilamento.
+
+8. CLÁUSULA OITAVA - OBRIGAÇÕES DO CONTRATANTE (art. 92, X, XI e XIV):
+8.1. São obrigações do Contratante:
+
+8.2. Exigir o cumprimento de todas as obrigações assumidas pelo Contratado, de acordo
+com o contrato e seus anexos;
+
+8.3. Receber o objeto no prazo e condições estabelecidas no Termo de Referência;
+
+8.4. Notificar o Contratado, por escrito, sobre vícios, defeitos ou incorreções verificadas no
+objeto fornecido, para que seja por ele substituído, reparado ou corrigido, no total ou em
+parte, às suas expensas;
+
+8.5. Acompanhar e fiscalizar a execução do contrato e o cumprimento das obrigações pelo
+Contratado;
+
+8.6. Efetuar o pagamento ao Contratado do valor correspondente a execução do objeto, no
+prazo, forma e condições estabelecidos no presente Contrato e no Termo de Referência.
+
+8.7. Aplicar ao Contratado as sanções previstas na lei e neste Contrato;
+
+8.8. Cientificar o órgão de representação judicial do Município para adoção das medidas
+cabíveis quando do descumprimento de obrigações pelo Contratado;
+
+Página 29 de 36
+
+=== D03 PAGE 30 ===
+À ga,
+
+Fe 4
+Ei > A
+Raio j
+
+add
+ic ad
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+8.9. Explicitamente emitir decisão sobre todas as solicitações e reclamações relacionadas à
+execução do presente Contrato, ressalvados os requerimentos manifestamente
+
+impertinentes, meramente protelatórios ou de nenhum interesse para a boa execução do
+ajuste.
+
+8.10. A Administração terá o prazo de 01 (um) mês, a contar da data do protocolo do
+requerimento para decidir, admitida a prorrogação motivada, por igual período.
+
+8.11. Responder eventuais pedidos de reestabelecimento do equilíbrio econômico-financeiro
+feitos pelo contratado no prazo máximo de 01 (um) mês.
+
+8.12. Notificar os emitentes das garantias quanto ao início de processo administrativo para
+apuração de descumprimento de cláusulas contratuais.
+
+8.13. A Administração não responderá por quaisquer compromissos assumidos pelo
+Contratado com terceiros, ainda que vinculados à execução do contrato, bem como por
+qualquer dano causado a terceiros em decorrência de ato do Contratado, de seus
+empregados, prepostos ou subordinados.
+
+9. CLÁUSULA NONA - OBRIGAÇÕES DO CONTRATADO (art. 92, XIV, XVI e XVII):
+
+9.1. O Contratado deve cumprir todas as obrigações constantes deste Contrato e em seus
+anexos, assumindo como exclusivamente seus os riscos e as despesas decorrentes da boa
+e perfeita execução do objeto, observando, ainda, as obrigações a seguir dispostas:
+
+9.2. Responsabilizar-se pelos vícios e danos decorrentes do objeto, de acordo com o Código
+de Defesa do Consumidor (Lei nº 8.078, de 1990);
+
+9.3. Comunicar ao contratante, no prazo máximo de 24 (vinte e quatro) horas que antecede
+a data da entrega, os motivos que impossibilitem o cumprimento do prazo previsto, com a
+devida comprovação;
+
+9.4. Atender às determinações regulares emitidas pelo fiscal ou gestor do contrato ou
+autoridade superior (art. 137, II, da Lei n.º 14.133, de 2021) e prestar todo esclarecimento
+ou informação por eles solicitados;
+
+9.5. Reparar, corrigir, remover, reconstruir ou substituir, às suas expensas, no total ou em
+parte, no prazo fixado pelo fiscal do contrato, os serviços nos quais se verificarem vícios,
+defeitos ou incorreções resultantes da execução ou dos materiais empregados;
+
+9.6. Responsabilizar-se pelos vícios e danos decorrentes da execução do objeto, bem como
+por todo e qualquer dano causado à Administração ou terceiros, não reduzindo essa
+responsabilidade a fiscalização ou o acompanhamento da execução contratual pelo
+contratante, que ficará autorizado a descontar dos pagamentos devidos ou da garantia, caso
+exigida, o valor correspondente aos danos sofridos;
+
+9.7. Quando não for possível a verificação da regularidade nos sítios correspondentes, o
+contratado deverá entregar ao setor responsável pela fiscalização do contrato, junto com a
+Nota Fiscal para fins de pagamento, os seguintes documentos:
+
+1) prova de regularidade relativa à Seguridade Social;
+
+2) certidão conjunta relativa aos tributos federais e à Dívida Ativa da União;
+
+3) certidões que comprovem a regularidade perante a Fazenda Municipal do domicílio ou
+sede do contratado;
+
+Página 30 de 36
+
+=== D03 PAGE 31 ===
+ESTADO DE SERGIPE
+
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+4) Certidão de Regularidade do FGTS - CRF; e
+
+5) Certidão Negativa de Débitos Trabalhistas — CNDT;
+
+9.8. Responsabilizar-se pelo cumprimento de todas as obrigações trabalhistas,
+previdenciárias, fiscais, comerciais e as demais previstas em legislação específica, cuja
+
+inadimplência não transfere a responsabilidade ao contratante e não poderá onerar o objeto
+do contrato;
+
+9.9. Comunicar ao Fiscal do contrato, no prazo de 24 (vinte e quatro) horas, qualquer
+ocorrência anormal ou acidente que se verifique no local da execução do objeto contratual.
+
+9.10. Paralisar, por determinação do contratante, qualquer atividade que não esteja sendo
+executada de acordo com a boa técnica ou que ponha em risco a segurança de pessoas ou
+bens de terceiros.
+
+9.11. Manter durante toda a vigência do contrato, em compatibilidade com as obrigações
+assumidas, todas as condições exigidas para habilitação na licitação;
+
+9.12. Cumprir, durante todo o período de execução do contrato, a reserva de cargos prevista
+em lei para pessoa com deficiência, para reabilitado da Previdência Social ou para aprendiz,
+bem como as reservas de cargos previstas na legislação (art. 116, da Lei n.º 14.133, de
+2021);
+
+9.13. Comprovar a reserva de cargos a que se refere a cláusula acima, no prazo fixado pelo
+fiscal do contrato, com a indicação dos empregados que preencheram as referidas vagas
+(art. 116, parágrafo único, da Lei n.º 14.133, de 2021);
+
+9.14. Guardar sigilo sobre todas as informações obtidas em decorrência do cumprimento do
+contrato;
+
+9.15. Arcar com o ônus decorrente de eventual equívoco no dimensionamento dos
+quantitativos de sua proposta, inclusive quanto aos custos variáveis decorrentes de fatores
+futuros e incertos, devendo complementá-los, caso o previsto inicialmente em sua proposta
+não seja satisfatório para o atendimento do objeto da contratação, exceto quando ocorrer
+algum dos eventos arrolados no art. 124, II, d, da Lei nº 14.133, de 2021.
+
+9.16. Cumprir, além dos postulados legais vigentes de âmbito federal, estadual ou municipal,
+as normas de segurança do contratante.
+
+10.CLÁUSULA DÉCIMA- GARANTIA DE EXECUÇÃO (art. 92, XII):
+10.1. Não haverá exigência de garantia contratual da execução.
+
+11.CLÁUSULA DÉCIMA PRIMEIRA = INFRAÇÕES E SANÇÕES ADMINISTRATIVAS
+(art. 92, XIV): fm
+
+11.1, Comete infração administrativa, nos termos da Lei nº 14.133, de 2021, o contratado
+que:
+
+a) der causa à inexecução parcial do contrato;
+
+b) der causa à inexecução parcial do contrato que cause grave dano à Administração ou
+ao funcionamento dos serviços públicos ou ao interesse coletivo;
+
+c) der causa à inexecução total do contrato;
+
+d) ensejar o retardamento da execução ou da entrega do objeto da contratação sem
+motivo justificado;
+
+“Página 31 de 36
+
+=== D03 PAGE 32 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+e) apresentar documentação falsa ou prestar declaração falsa durante a execução do
+contrato;
+
+f) praticar ato fraudulento na execução do contrato;
+
+9) comportar-se de modo inidôneo ou cometer fraude de qualquer natureza;
+
+h) praticar ato lesivo previsto no art. 5º da Lei nº 12.846, de 1º de agosto de 2013.
+
+11.2. Serão aplicadas ao contratado que incorrer nas infrações acima descritas as seguintes
+sanções:
+
+I. Advertência, quando o contratado der causa à inexecução parcial do contrato, sempre
+que não se justificar a imposição de penalidade mais grave (art. 156, 82º, da Lei nº 14.133,
+de 2021);
+
+II. Impedimento de licitar e contratar, quando praticadas as condutas descritas nas
+alíneas “b”, “c” e “d” do subitem acima deste Contrato, sempre que não se justificar a
+imposição de penalidade mais grave (art. 156, 8 4º, da Lei nº 14.133, de 2021);
+
+III. Declaração de inidoneidade para licitar e contratar, quando praticadas as
+condutas descritas nas alíneas “e”, “f”, “g” e “h” do subitem acima deste Contrato, bem
+como nas alíneas “b”, “c” e “d”, que justifiquem a imposição de penalidade mais grave (art.
+156, 85º, da Lei nº 14,133, de 2021).
+
+IV. Multa:
+
+1. Moratória de 1% (um por cento) por dia de atraso injustificado sobre o valor da parcela
+inadimplida, até o limite de 30 (trinta) dias;
+
+2. Moratória de 1% (um por cento) por dia de atraso injustificado sobre o valor total do
+contrato, até o máximo de 30% (trinta por cento), pela inobservância do prazo fixado
+para apresentação, suplementação ou reposição da garantia.
+
+2.1. O atraso superior a 15 (quinze) dias autoriza a Administração a promover a extinção do
+contrato por descumprimento ou cumprimento irregular de suas cláusulas, conforme
+dispõe o inciso I do art. 137 da Lei n. 14.133, de 2021.
+
+3. Compensatória, para as infrações descritas nas alíneas “e” a “hn” do subitem 12.1, de 1%
+a 30% do valor do Contrato.
+
+4. Compensatória, para a inexecução total do contrato prevista na alínea “c” do subitem
+12.1, de 1% a 30% do valor do Contrato.
+
+5. Para infração descrita na alínea “b” do subitem 12.1, a multa será de 1% a 30% do valor
+do Contrato.
+
+6. Para infrações descritas na alínea “d” do subitem 12.1, a multa será de 1% a 30% do
+valor do Contrato.
+
+7. Para a infração descrita na alínea “a” do subitem 12.1, a multa será de 1% a 30% do
+valor do Contrato.
+
+11.3. A aplicação das sanções previstas neste Contrato não exclui, em hipótese alguma, a
+obrigação de reparação integral do dano causado ao Contratante (art. 156, 89º, da Lei nº
+14.133, de 2021).
+
+11.3.1. Todas as sanções previstas neste Contrato poderão ser aplicadas cumulativamente
+com a multa (art. 156, 87º, da Lei nº 14.133, de 2021).
+
+Página 32 de 36
+
+=== D03 PAGE 33 ===
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+11.3.2. Antes da aplicação da multa será facultada a defesa do interessado no prazo de 15
+(quinze) dias úteis, contado da data de sua intimação (art. 157, da Lei nº 14.133, de 2021).
+
+11,3.3. Se a multa aplicada e as indenizações cabíveis forem superiores ao valor do
+pagamento eventualmente devido pelo Contratante ao Contratado, além da perda desse
+valor, a diferença será descontada da garantia prestada ou será cobrada judicialmente (art.
+156, 88º, da Lei nº 14.133, de 2021).
+
+11.3.4. Previamente ao encaminhamento à cobrança judicial, a multa poderá ser recolhida
+administrativamente no prazo máximo de 15 (quinze) dias, a contar da data do recebimento
+da comunicação enviada pela autoridade competente.
+
+11.4. A aplicação das sanções realizar-se-á em processo administrativo que assegure o
+contraditório e a ampla defesa ao Contratado, observando-se o procedimento previsto no
+caput e parágrafos do art. 158 da Lei nº 14.133, de 2021, para as penalidades de
+impedimento de licitar e contratar e de declaração de inidoneidade para licitar ou contratar.
+
+11.5. Na aplicação das sanções serão considerados (art. 156, 81º, da Lei nº 14.133, de
+2021):
+
+a) a natureza e a gravidade da infração cometida;
+
+b) as peculiaridades do caso concreto;
+
+c) as circunstâncias agravantes ou atenuantes;
+
+d) os danos que dela provierem para o Contratante;
+
+e) a implantação ou o aperfeiçoamento de programa de integridade, conforme normas e
+orientações dos órgãos de controle.
+
+11.6. Os atos previstos como infrações administrativas na Lei nº 14.133, de 2021, ou em
+outras leis de licitações e contratos da Administração Pública que também sejam tipificados
+como atos lesivos na Lei nº 12.846, de 2013, serão apurados e julgados conjuntamente, nos
+mesmos autos, observados o rito procedimental e autoridade competente definidos na
+referida Lei (art. 159).
+
+11.7. A personalidade jurídica do Contratado poderá ser desconsiderada sempre que
+utilizada com abuso do direito para facilitar, encobrir ou dissimular a prática dos atos ilícitos
+previstos neste Contrato ou para provocar confusão patrimonial, e, nesse caso, todos os
+efeitos das sanções aplicadas à pessoa jurídica serão estendidos aos seus administradores e
+sócios com poderes de administração, à pessoa jurídica sucessora ou à empresa do mesmo
+ramo com relação de coligação ou controle, de fato ou de direito, com o Contratado,
+observados, em todos os casos, o contraditório, a ampla defesa e a obrigatoriedade de
+análise jurídica prévia (art. 160, da Lei nº 14.133, de 2021).
+
+11.8. O Contratante deverá, no prazo máximo de 15 (quinze) dias Úteis, contado da data de
+aplicação da sanção, informar e manter atualizados os dados relativos às sanções por ela
+
+aplicadas, para fins de publicidade no Cadastro Nacional de Empresas Inidôneas e Suspensas
+(Ceis) e no Cadastro Nacional de Empresas Punidas (Cnep).
+
+11.9. As sanções de impedimento de licitar e contratar e declaração de inidoneidade para
+licitar ou contratar são passíveis de reabilitação na forma do art. 163 da Lei nº 14.133/21.
+
+11.10. Os débitos do contratado para com a Administração contratante, resultantes de multa
+
+administrativa e/ou indenizações, não inscritos em dívida ativa, poderão ser compensados,
+total ou parcialmente, com os créditos devidos pelo referido órgão decorrentes deste mesmo
+
+Página 33 de 36
+
+nl
+
+=== D03 PAGE 34 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+contrato ou de outros contratos administrativos que o contratado possua com o mesmo
+
+órgão ora contratante, na forma da Instrução Normativa SEGES/ME nº 26, de 13 de abril de
+2022.
+
+12.CLÁUSULA DÉCIMA SEGUNDA- DA EXTINÇÃO CONTRATUAL (art. 92, XIX):
+
+12.1. O contrato será extinto quando cumpridas as obrigações de ambas as partes, ainda
+que isso ocorra antes do prazo estipulado para tanto.
+
+12.2. Se as obrigações não forem cumpridas no prazo estipulado, a vigência ficará
+prorrogada até a conclusão do objeto, caso em que deverá a Administração providenciar a
+readequação do cronograma fixado para o contrato.
+
+12.2.1. Quando a não conclusão do contrato referida no item anterior decorrer de culpa do
+contratado:
+
+a) ficará ele constituído em mora, sendo-lhe aplicáveis as respectivas sanções
+administrativas; e
+
+b) poderá a Administração optar pela extinção do contrato e, nesse caso, adotará as medidas
+admitidas em lei para a continuidade da execução contratual.
+
+12.3. O contrato poderá ser extinto antes de cumpridas as obrigações nele estipuladas, ou
+antes do prazo nele fixado, por algum dos motivos previstos no artigo 137 da Lei nº
+14.133/21, bem como amigavelmente, assegurados o contraditório e a ampla defesa.
+12.3.1. Nesta hipótese, aplicam-se tarnbém os artigos 138 e 139 da mesma Lei.
+
+12.3.2. A alteração social ou a modificação da finalidade ou da estrutura da empresa não
+ensejará a extinção se não restringir sua capacidade de concluir o contrato.
+
+12.3.2.1. Se a operação implicar mudança da pessoa jurídica contratada, deverá ser
+formalizado termo aditivo para alteração subjetiva.
+
+12.4. O termo de extinção, sempre que possível, será precedido:
+12.4.1. Balanço dos eventos contratuais já cumpridos ou parcialmente cumpridos;
+12.4.2. Relação dos pagamentos já efetuados e ainda devidos;
+
+12.4.3. Indenizações e multas.
+
+12.5. A extinção do contrato não configura óbice para o reconhecimento do desequilíbrio
+econômico-financeiro, hipótese em que será concedida indenização por meio de termo
+indenizatório (art. 131, caput, da Lei n.º 14.133, de 2021).
+
+12.6. O contrato poderá ser extinto caso se constate que o contratado mantém vínculo de
+natureza técnica, comercial, econômica, financeira, trabalhista ou civil com dirigente do
+órgão ou entidade contratante ou com agente público que tenha desempenhado função na
+licitação ou atue na fiscalização ou na gestão do contrato, ou que deles seja cônjuge,
+companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau (art.
+14, inciso IV, da Lei n.º 14.133, de 2021).
+
+13.CLÁUSULA DÉCIMA TERCEIRA - DOTAÇÃO ORÇAMENTÁRIA (art. 92, VIII):
+
+“ágina 34 de 36
+
+=== D03 PAGE 35 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+13.1. As despesas decorrentes da presente contratação correrão à conta de recursos
+específicos consignados no Orçamento deste exercício, nas dotações abaixo discriminadas:
+
+Unidade Gestora: Prefeitura Municipal de Laranjeiras;
+
+Unidade Orçamentária: 17005 - Secretaria Municipal de Finanças;
+
+Função: 04 - Administração
+
+Subfunção: 122 - Administração Geral;
+
+Programa: 108 - Laranjeiras 4.0 - Inovação, Transparência e Governança Digital;
+Projeto / Atividade: 2156 - Manutenção da Secretaria de Finanças
+
+Classificação: 33904000000 - Serviços de Tecnologia da Informação e Comunicação
+- Pessoa Jurídica.
+
+Fonte: 15000000 - Recursos não Vinculados de Impostos
+
+14.CLÁUSULA DÉCIMA QUARTA — DOS CASOS OMISSOS (art. 92, III):
+
+14.1. Os casos omissos serão decididos pelo contratante, segundo as disposições contidas
+na Lei nº 14.133, de 2021, e demais normas federais aplicáveis e, subsidiariamente,
+segundo as disposições contidas na Lei nº 8.078, de 1990 - Código de Defesa do Consumidor
+— e normas e princípios gerais dos contratos.
+
+15.CLÁUSULA DÉCIMA QUINTA - ALTERAÇÕES:
+
+15.1. Eventuais alterações contratuais reger-se-ão pela disciplina dos arts. 124 e seguintes
+da Lei nº 14.133, de 2021.
+
+15.2. O contratado é obrigado a aceitar, nas mesmas condições contratuais, os acréscimos
+ou supressões que se fizerem necessários, até o limite de 25% (vinte e cinco por cento) do
+valor inicial atualizado do contrato.
+
+15.3. As alterações contratuais deverão ser promovidas mediante celebração de termo
+aditivo, submetido à prévia aprovação da consultoria jurídica do contratante, salvo nos casos
+de justificada necessidade de antecipação de seus efeitos, hipótese em que a formalização
+do aditivo deverá ocorrer no prazo máximo de 1 (um) mês (art. 132 da Lei nº 14,133, de
+2021).
+
+15.4. Registros que não caracterizam alteração do contrato podem ser realizados por simples
+apostila, dispensada a celebração de termo aditivo, na forma do art. 136 da Lei nº 14.133,
+de 2021.
+
+16. CLÁUSULA DÉCIMA SEXTA - DO ACOMPANHAMENTO E DA FISCALIZAÇÃO
+Na forma do que dispõe o artigo 117 da Lei nº. 14.133/2021 fica designado o servidor
+
+- CPF nº. , lotado na deste Orgão,
+para acompanhar e fiscalizar execução do presente Contrato.
+
+81º - À fiscalização compete, entre outras atribuições, verificar a conformidade da execução
+do Contrato com as normas especificadas, se os procedimentos são adequados para garantir
+a qualidade desejada.
+
+82º - A ação da fiscalização não exonera a Contratada de suas responsabilidades
+contratuais.
+
+Página 35 de 36
+
+=== D03 PAGE 36 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+17. CLÁUSULA DÉCIMA SEXTA - PUBLIC
+
+17.1. Incumbirá ao contratante divulgar o presente instrumento no Portal Nacional de
+Contratações Públicas (PNCP), na forma prevista no art. 94 da Lei 14.133, de 2021, bem
+como no respectivo sítio oficial na Internet, em atenção ao art. 91, caput, da Lei n.º 14.133,
+de 2021, e ao art. 8º, 820, da Lei. 12.527, de 2011.
+
+18. CLÁUSULA DÉCIMA OITAVA — FORO (art. 92, 81º):
+Fica eleito o Foro da Comarca de Santo Amaro das Brotas, Estado de Sergipe para dirimir os
+
+litígios que decorrerem da execução deste Termo de Contrato que não puderem ser
+compostos pela conciliação, conforme art. 92, 81º, da Lei nº 14,133/21.
+
+XXXXX, XX (dia), de XXX (mês) de 2026.
+
+CONTRATANTE
+CONTRATADO
+TESTEMUNHAS:
+1)
+CPF
+2)
+CPF
+
+Página 36 de 36
+
+
+=== D03 PAGE 37 ===
+AVISO(S)
+DE
+PUBLICAÇÃO(ÕES)!
+
+2 Art. 54. A publicidade do edital de licitação será realizada mediante divulgação e manutenção do
+inteiro teor do ato convocatório e de seus anexos no Portal Nacional de Contratações Públicas (PNCP).
+
+$ 1º Sem prejuízo do disposto no caput, é obrigatória a publicação de extrato do edital no Diário Oficial
+da União, do Estado, do Distrito Federal ou do Município, ou, no caso de consórcio público, do ente de
+maior nível entre eles, bem como em jornal diário de grande circulação.
+
+& 2º É facultada a divulgação adicional e a manutenção do inteiro teor do edital e de seus anexos em
+sítio eletrônico oficial do ente federativo do órgão ou entidade responsável pela licitação ou, no caso de
+consórcio público, do ente de maior nível entre eles, admitida, ainda, a divulgação direta a interessados
+devidamente cadastrados para esse fim.
+
+8 3º Após a homologação do processo licitatório, serão disponibilizados no Portal Nacional de
+Contratações Públicas (PNCP) e, se o órgão ou entidade responsável pela licitação entender cabível,
+também no sítio referido no & 2º deste artigo, os documentos elaborados na fase preparatória que
+porventura não tenham integrado o edital e seus anexos.
+
+
+=== D03 PAGE 38 ===
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+AVISO DE LICITAÇÃO
+
+PREGÃO ELETRÔNICO Nº 24/2026
+A Pregoeira e Equipe de Apoio da Prefeitura Municipal de
+Laranjeiras, Estado de Sergipe, instituída pela Portaria anexo
+nos autos, em atendimento às disposições legais, toma
+público, para conhecimento de todos, a realização de licitação,
+na modalidade acima especificada, e mediante informações a
+seguir:
+OBJETO: Contratação de pessoa jurídica especializada em
+prestação de serviços técnicos, implantação e
+operacionalização de Sistema de informática na gestão do
+ISSQN, com licença de uso de Software, através da
+disponibilização da Nota Fiscal de Serviço Eletrônica, Controle
+dos Serviços Tomados, Declaração Eletrônica de Serviços
+Financeiros e fornecimento de Data Center, conforme este
+Termo de Referência.
+DATA E HORÁRIO DA SESSÃO: 15/10/2026, às 09h, SITE:
+CLASSIFICAÇÃO ORÇAMENTÁRIA: As despesas
+decorrentes da presente contratação correrão à conta de
+recursos específicos consignados no Orçamento Geral do
+município de Laranjeiras: Unidade Gestora: Prefeitura
+Municipal de Laranjeiras; Unidade Orçamentária: 17005 -
+Secretaria Municipal de Finanças; Função: 04 -—
+Administração; Subfunção: 122 - Administração Geral;;
+Programa: 108 - Laranjeiras 4.0 - Inovação, Transparência e
+Governança Digital, Projeto / Atividade: 2156 - Manutenção
+da Secretaria de Finanças; Classificação: 33904000000 -
+Serviços de Tecnologia da Informação e Comunicação -
+Pessoa Jurídica.; Fonte: 15000000 - Recursos não Vinculados
+de Impostos.
+BASE LEGAL: Lei nº 14,133, de 1º de abril de 2021 [Lei de
+Licitações e Contratos Administrativos], e Decreto Municipal
+nº 36, de 27 de dezembro de 2023.
+INFORMAÇÕES: O Edital, e informações complementares,
+encontra-se à disposição dos interessados, na sala da
+Comissão Permanente de Licitação, situada à Rua Sagrado
+Coração de Jesus nº 90, Centro, nesta Cidade, Estado de
+Sergipe, de Segunda-feira à Sexta-feira, em dias de
+expediente, no horário das 07:00hs às 12:00hs, ou através do
+
+site https://laranjeiras.se.gov.br/ ou e-mail:
+licitacaoOlaranjeiras.se.gov.br /
+taranjeiraslicitacaoQOgmail.com ou na plataforma
+
+https://www .licitanet.com.br/
+Laranjeiras) 28 de setembro de 2026.
+
+Livya s dos Santos
+Pregoeira Oficial
+
+=== D03 PAGE 39 ===
+Segunda-feira DIÁRIO (QFICIAL DO
+
+Re O E wo ii PREFEITURA MUNICIPAL DE LARANJEIRAS MUNICÍPIO
+
+AVISO
+
+ESTADO DE SERGIPE
+PREFEITURA MUNICIPAL DE LARANJEIRAS
+
+PREGÃO ELETRÔNICO Nº 24/2026
+
+A Pregoeira e Equipe de Apoio da Prefeitura Municipal de
+Laranjeiras, Estado de Sergipe, instituída pela Portaria anexo
+nos autos, em atendimento às disposições legais, torna
+público, para conhecimento de todos, a realização de licitação,
+na modalidade acima especificada, e mediante informações a
+seguir:
+
+OBJETO: Contratação de pessoa jurídica especializada em
+prestação de serviços técnicos, implantação e
+operacionalização de Sistema de informática na gestão do
+ISSQN, com licença de uso de Software, através da
+disponibilização da Nota Fiscal de Serviço Eletrônica, Controle
+dos Serviços Tomados, Declaração Eletrônica de Serviços
+Financeiros e fornecimento de Data Center, conforme este
+Termo de Referência.
+
+DATA E HORÁRIO DA SESSÃO: 15/10/2026, às 09h, SITE:
+https://www.licitanet.com,br
+
+CLASSIFICAÇÃO ORÇAMENTÁRIA: As despesas
+decorrentes da presente contratação correrão à conta de
+recursos específicos consignados no Orçamento Geral do
+município de Laranjeiras: Unidade Gestora: Prefeitura
+Municipal de Laranjeiras; Unidade Orçamentária: 17005 -
+Secretaria Municipal de Finanças; Função: 04 -
+Administração; Subfunção: 122 - Administração Geral;;
+Programa: 108 - Laranjeiras 4,0 - Inovação, Transparência e
+Governança Digital; Projeto / Atividade: 2156 - Manutenção
+da Secretaria de Finanças; Classificação: 33904000000 -
+Serviços de Tecnologia da Informação e Comunicação -
+Pessoa Jurídica.; Fonte: 15000000 - Recursos não Vinculados
+de Impostos.
+
+BASE LEGAL: Lei nº 14.133, de 1º de abril de 2021 [Lei de
+Licitações e Contratos Administrativos], e Decreto Municipal
+nº 36, de 27 de dezembro de 2023.
+
+INFORMAÇÕES: O Edital, e informações complementares,
+encontra-se à disposição dos interessados, na sala da
+Comissão Permanente de Licitação, situada à Rua Sagrado
+Coração de Jesus nº 90, Centro, nesta Cidade, Estado de
+Sergipe, de Segunda-feira à Sexta-feira, em dias de
+expediente, no horário das 07:00hs às 12:00hs, ou através do
+
+site https: //laranjeiras.se.gov.br/ ou e-mail:
+licitacaoQlaranjeiras.se.gov.br |
+laranjeiraslicitacao gmail.com ou na plataforma
+
+Laranjeiras, 28 de setembro de 2026.
+
+Livya Lays dos Santos
+Pregoeira Oficial
+
+Gestor: - Endereço: RUA SAGRADO CORACAO DE JESUS Nº: 90, Bairro CENTRO
+CEP: 49.170-000 LARANJEIRAS/SE
+CERTIFICAÇÃO DIGITAL: 14C38EE9584D41A4CDB926
+

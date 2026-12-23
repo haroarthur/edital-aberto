@@ -1,0 +1,650 @@
+=== D03 PAGE 1 ===
+OBRA
+B.D.I.
+ENCARGOS SOCIAIS
+CENTRO DO FOLCLORE
+ONERADO ( ) DESONERADO (x)
+ENDEREÇO
+Data
+R. José de Souza, 174 - São Francisco, Catalão - GO, 75701-460
+18/05/2026
+Item
+Unidade
+Memória de Cálculo
+1
+1.1
+m2   
+ÁREA
+m
+2,00
+m
+1,50
+3,00
+1.2
+m2   
+ÁREA
+A
+m2
+110,40
+B
+Und.
+6,00
+C
+m2
+80,18
+742,58
+1.3
+m2
+ÁREA
+m2
+162,72
+m2
+129,49
+292,21
+1.4
+m2
+COMPRIMENTO
+m2
+292,21
+%
+30,00
+87,66
+1.5
+m2
+COMPRIMENTO
+m2
+21,76
+21,76
+1.6
+m2
+QUANTIDADE
+m2
+24,98
+m2
+13,20
+m2
+8,39
+m2
+3,65
+m2
+61,91
+m2
+5,16
+m2
+13,09
+m2
+15,91
+146,28
+1.7
+m
+Comprimento
+m
+100,00
+100,00
+1.8
+m
+Comprimento
+SECRETARIA DE OBRAS PÚBLICAS                                                                   
+MUNICÍPIO DE CATALÃO-GO
+22,54%
+Memória de Cálculo
+TOTAL = 
+DEMOLIÇÃO MANUAL DE CALHA/RUFO EM CHAPA COM TRANSPORTE ATÉ CAÇAMBA E 
+CARGA
+TOTAL = 
+REMOÇÃO MANUAL DE TUBULAÇÃO (TUBO E CONEXÃO) COM TRANSPORTE ATÉ CAÇAMBA E 
+CARGA (EXCLUSO RASGOS E ESCAVAÇÕES)
+Instalações a serem refeitas
+TOTAL = 
+SERVIÇOS PRELIMINARES
+Largura
+DEMOLIÇÃO MANUAL ESTRUTURA EM MADEIRA TELHADO COM TRANSPORTE ATÉ CAÇAMBA 
+E CARGA
+REMOÇÃO MANUAL DE ELETRODUTO (ELETRODUTO E CONEXÃO) COM TRANSPORTE ATÉ 
+CAÇAMBA E CARGA (EXCLUSO RASGOS E ESCAVAÇÕES)
+Área de cobertura a ser substituída - banheiros
+TOTAL = 
+Forro com sinais de umidade elevada, presença de forro que precisa de substituição 
+DEMOLIÇÃO MANUAL DE FORRO GESSO COM TRANSPORTE ATÉ CAÇAMBA E CARGA
+DEMOLIÇÃO MANUAL - COBERTURA TELHA METÁLICA COM TRANSPORTE ATÉ CAÇAMBA E 
+CARGA
+TOTAL =
+TOTAL = (A x B) + C 
+Área de cobertura a ser substituída - recepção frontal e banheiros
+TOTAL = 
+Galpão principal - calha
+Recepção - calha
+Banheiros - rufo
+Cozinha - rufo
+Galpão principal - rufo
+Recepção - rufo
+Descrição
+Área de cobertura a ser substituída - galpão principal
+PLACA DE OBRA PLOTADA EM CHAPA METÁLICA 26 , AFIXADA EM CAVALETES DE MADEIRA 
+DE LEI (VIGOTAS 6X12CM) - PADRÃO GOINFRA
+Área de cobertura a ser substituída - recepção frontal
+Área de cobertura a ser substituída - cozinha fundos
+Altura
+Quantidade de lances
+DEMOLICAO MANUAL COBERTURA TELHA FIBROCIMENTO/FIBRA DE VIDRO/ SIMILARES C/ 
+TRANSP. ATÉ CB. E CARGA
+Percentual a ser substituído por fragilidade
+Banheiros - calha
+Cozinha - calha
+Página 1
+
+=== D03 PAGE 2 ===
+OBRA
+B.D.I.
+ENCARGOS SOCIAIS
+CENTRO DO FOLCLORE
+ONERADO ( ) DESONERADO (x)
+ENDEREÇO
+Data
+R. José de Souza, 174 - São Francisco, Catalão - GO, 75701-460
+18/05/2026
+SECRETARIA DE OBRAS PÚBLICAS                                                                   
+MUNICÍPIO DE CATALÃO-GO
+22,54%
+Memória de Cálculo
+m
+416,40
+416,40
+1.9
+Un
+QUANTIDADE
+Und.
+15,00
+15,00
+1.10
+m2
+QUANTIDADE
+m2
+0,99
+0,99
+2
+2.1
+m3    
+VOLUME
+m3
+65,35
+m3
+25,71
+m3
+7,36
+m3
+12,87
+m3
+21,57
+132,86
+2.2
+m3    
+VOLUME
+m3
+18,13
+18,13
+3
+3.1
+m2    
+ÁREA
+m2
+37,95
+37,95
+3.2
+ m2
+ÁREA
+m2
+13,65
+m2
+49,00
+62,65
+4
+4.1
+m2
+ÁREA
+m2
+1.065,83
+1.065,83
+4.2
+m2
+ÁREA
+m2
+99,94
+99,94
+4.3
+m2
+ÁREA
+m2
+62,77
+62,77
+Remoção das instalações danificadas em decorrência do colapso do forro de gesso
+TOTAL =
+COBERTURA
+Telhas fibrocimento
+TRANSPORTE DE ENTULHO CAÇAMBA ESTACIONÁRIA SEM CARGA
+TOTAL = 
+Telhas metálicas
+TOTAL = 
+TRANSPORTES
+PAREDE COM SISTEMA EM CHAPAS DE GESSO PARA DRYWALL, USO INTERNO, COM DUAS 
+FACES SIMPLES E ESTRUTURA METÁLICA COM GUIAS SIMPLES, SEM VÃOS. AF_07/2023_PS
+Substituição das paredes de acesso aos banheiso - danificada por umidade
+Acréscimo platibanda
+TOTAL =
+CALHA DE CHAPA GALVANIZADA Nº 26
+Quantitativo total para rede de pluvial
+Estrutura de madeira da cobertura
+Calhas e rufos
+Instalações elétricas
+Área total a ser substituída
+TOTAL =
+TOTAL = 
+TOTAL = 
+TOTAL =
+FECHAMENTOS
+ALVENARIA DE TIJOLO FURADO 1/2 VEZ 9X14X29 - 6 FUROS - ARG. (1CALH:4ARML+ 100KG DE 
+CI/M3)
+COBERTURA COM TELHA GALVANIZADA ONDULADA 0,5 MM COM ACESSÓRIOS
+TOTAL =
+REMOÇÃO MANUAL DE LUMINÁRIA COM TRANSPORTE ATÉ CAÇAMBA E CARGA
+Remoção das luminárias danificadas em decorrência do colapso do forro de gesso
+FECHAMENTO LATERAL COM TELHA METÁLICA COM PINTURA ELETROSTÁTICA 0,65MM COM 
+ACESSÓRIOS
+Fechamento do shed
+TRANSPORTE DE ENTULHO EM CAÇAMBA ESTACIONÁRIA INCLUSO A CARGA MANUAL
+Gesso já colapsado ao chão
+Divisão de ambientes
+DEMOLIÇÃO MANUAL DE PISO CERÂMICO SOBRE LASTRO DE CONCRETO COM TRANSPORTE 
+ATÉ CAÇAMBA E CARGA
+Passagem de tubulação do dreno do climatizador
+TOTAL = 
+Página 2
+
+=== D03 PAGE 3 ===
+OBRA
+B.D.I.
+ENCARGOS SOCIAIS
+CENTRO DO FOLCLORE
+ONERADO ( ) DESONERADO (x)
+ENDEREÇO
+Data
+R. José de Souza, 174 - São Francisco, Catalão - GO, 75701-460
+18/05/2026
+SECRETARIA DE OBRAS PÚBLICAS                                                                   
+MUNICÍPIO DE CATALÃO-GO
+22,54%
+Memória de Cálculo
+4.4
+m2
+ÁREA
+m2
+120,09
+120,09
+4.5
+m
+COMPRIMENTO
+m
+150,00
+150,00
+4.6
+Un
+QUANTIDADE
+Und.
+25,00
+25,00
+4.7
+Un
+QUANTIDADE
+Und.
+25,00
+25,00
+4.8
+Kg
+PESO
+Kg
+1.000,00
+1.000,00
+4.9
+Hr
+Quantidade
+Hr
+80,00
+80,00
+4.10
+m2
+ÁREA
+m2
+40,00
+40,00
+4.11
+m2
+ÁREA
+m2
+40,00
+40,00
+5.1
+5.1.1
+m2
+ÁREA
+m2
+37,95
+37,95
+5.1.2
+m2
+ÁREA
+m2
+37,95
+m2
+124,70
+162,65
+5.1.3
+m2
+ÁREA
+m2
+125,30
+m2
+87,41
+212,71
+5.2
+5.2.1
+m2
+ÁREA
+m2
+226,13
+226,13
+Reposicionamento de terças para calhas
+TOTAL =
+Reforço da estrutura existente
+TOTAL =
+GRADEADO CAIBROS/RIPAS
+Reposicionamento de terças para calhas
+TOTAL =
+CHAPISCO COMUM
+TOTAL =
+Acréscimo platibanda
+Recomposição de áreas danificadas
+TOTAL =
+FORRO DE GESSO ACARTONADO PARA ÁREAS SECAS ESPESSURA DE 12,5MM
+Cozinha
+REBOCO (1 CALH:4 ARFC+100kgCI/M3)
+TOTAL =
+EMASSAMENTO ACRILICO 2 DEMAOS
+TOTAL =
+Acréscimo platibanda
+TUBO SOLDAVEL PARA ESGOTO DIAMETRO 100 MM
+Quantitativo total para rede de pluvial
+TOTAL =
+LUVA SIMPLES DIAMETRO 100 mm - (ESGOTO
+Recuperação pé de parede
+Paredes novas - internas (x2)
+PAREDE
+SERRALHEIRO
+RUFO DE CHAPA GALVANIZADA Nº 26
+Quantitativo total para rede de pluvial
+TOTAL =
+Quantitativo total para rede de pluvial
+TOTAL =
+JOELHO 45 GRAUS DIAMETRO 100 MM (ESGOTO)
+Quantitativo total para rede de pluvial
+TOTAL =
+ESTRUTURA METÁLICA CONVENCIONAL EM AÇO DO TIPO MR-250 / ASTM A36 COM FUNDO 
+ANTICORROSIVO
+Reforço da estrutura existente
+TOTAL =
+ESTRUTURA DE MADEIRA PARA TELHA DE FIBROCIMENTO (C/TESOURA) C/ FERRAGENS
+TETO
+Página 3
+
+=== D03 PAGE 4 ===
+OBRA
+B.D.I.
+ENCARGOS SOCIAIS
+CENTRO DO FOLCLORE
+ONERADO ( ) DESONERADO (x)
+ENDEREÇO
+Data
+R. José de Souza, 174 - São Francisco, Catalão - GO, 75701-460
+18/05/2026
+SECRETARIA DE OBRAS PÚBLICAS                                                                   
+MUNICÍPIO DE CATALÃO-GO
+22,54%
+Memória de Cálculo
+5.2.2
+m2
+ÁREA
+m2
+132,19
+132,19
+5.2.3
+m
+COMPRIMENTO
+m
+46,00
+46,00
+5.2.4
+m2
+ÁREA
+m2
+57,49
+57,49
+6
+6.1
+Un
+QUANTIDADE
+Und.
+2,00
+2,00
+7
+7.1
+Un
+14,00
+7.2
+Un
+12,00
+7.3
+m
+360,00
+7.4
+m
+260,00
+7.5
+m
+72,00
+7.6
+m
+280,00
+7.7
+m
+180,00
+7.8
+m
+30,00
+7.9
+m
+30,00
+7.10
+Un
+1,00
+8
+8.1
+m
+QUANTIDADE
+m
+6,00
+6,00
+8.2
+Un    
+QUANTIDADE
+Und.
+1,00
+1,00
+8.3
+Un    
+QUANTIDADE
+Und.
+2,00
+2,00
+8.4
+Un    
+QUANTIDADE
+Und.
+1,00
+1,00
+9
+ADMINISTRAÇÃO - MENSALISTAS
+LUMINÁRIA PLAFON LED QUADRADA DE EMBUTIR, 18W, 20X20 CM (MEDIDAS APROXIMADAS) - 
+INCLUSO CORTE NO FORRO
+Perfil em alumínio tipo slim de embutir para fita de LED, cores P/B/C, e=23mm
+Execução de dreno para climatizador
+TOTAL =
+Execução de dreno para climatizador
+TOTAL =
+GESSO CORRIDO EM TETO
+Banheiros
+TOTAL =
+FORRO DE GESSO ACARTONADO PARA ÁREAS MOLHADAS, ESPESSURA DE 12,5 M
+Salão principal
+TOTAL =
+TABICA PARA FORRO DE GESSO 
+Forro novo
+Execução de dreno para climatizador
+TUBO SOLDAVEL PARA ESGOTO DIAMETRO 50 MM
+INSTALAÇÕES HIDROSSANITÁRIAS
+Fita de LED auto colante, e = 2mm, 3000k (luz amarela), g-light ou similar. Exclusive fonte
+FOLHA DE PORTA LISA 90 X 210
+TOTAL =
+INSTALAÇÕES ELÉTRICAS
+LUMINÁRIA PLAFON LED QUADRADA DE EMBUTIR, 30W, 40X40 CM (MEDIDAS APROXIMADAS) - 
+INCLUSO CORTE NO FORRO
+TOTAL =
+Fonte de alimentação 15w (24V)
+Banheiros PCD
+ESQUADRIAS
+LUVA SIMPLES DIAMETRO 50 MM - (ESGOTO)
+TE SANITARIO DIAMETRO 50 X 50 MM (ESGOTO)
+TOTAL =
+Execução de dreno para climatizador
+TOTAL =
+JUNCAO SIMPLES DIAMETRO 50 X 50 MM (ESGOTO)
+CABO FLEXÍVEL, PVC (70° C), 450/750 V, 2,5 MM2
+CABO FLEXÍVEL PVC (70° C), 0,6/1 KV, 1,5 MM2
+CABO FLEXÍVEL PVC (70° C), 0,6/1 KV, 6 MM2
+ELETRODUTO PVC FLEXÍVEL - MANGUEIRA CORRUGADA LEVE - DIAM. 25MM
+ELETRODUTO PVC FLEXÍVEL - MANGUEIRA CORRUGADA LEVE - DIAM. 20MM
+Página 4
+
+=== D03 PAGE 5 ===
+OBRA
+B.D.I.
+ENCARGOS SOCIAIS
+CENTRO DO FOLCLORE
+ONERADO ( ) DESONERADO (x)
+ENDEREÇO
+Data
+R. José de Souza, 174 - São Francisco, Catalão - GO, 75701-460
+18/05/2026
+SECRETARIA DE OBRAS PÚBLICAS                                                                   
+MUNICÍPIO DE CATALÃO-GO
+22,54%
+Memória de Cálculo
+9.1
+Mês
+QUANTIDADE
+-
+0,35
+0,35
+9.2
+Mês
+QUANTIDADE
+-
+1,00
+1,00
+10
+10.1
+m2    
+QUANTIDADE
+m2
+3,78
+3,78
+10.2
+m2    
+QUANTIDADE
+m2
+1.732,27
+m2
+429,98
+2.162,25
+10.3
+m2    
+QUANTIDADE
+m2
+620,43
+620,43
+10.4
+m2
+ÁREA
+m2
+429,98
+429,98
+11
+11.1
+m2    
+QUANTIDADE
+Und.
+1.116,00
+1.116,00
+11.2
+Un    
+QUANTIDADE
+Und.
+1,00
+1,00
+11.3
+mxmes
+QUANTIDADE
+-
+40,00
+40,00
+11.4
+TXKM
+QUANTIDADE
+-
+500,00
+500,00
+ANDAIME METALICO TORRE (ALUGUEL/MES) 
+Pintura, instalação de luminárias, calhas
+TOTAL =
+TRANSPORTE COM CAMINHÃO CARROCERIA COM GUINDAUTO (MUNCK), MOMENTO MÁXIMO 
+DE CARGA 11,7TM, EM VIA URBANA PAVIMENTADA, ADICIONAL PARA DMT EXCEDENTE A 30 
+KM (UNIDADE: TXKM). AF_02/2026
+Telhas e calhas
+TOTAL =
+PINTURA PVA LATEX 2 DEMAOS SEM SELADOR
+Paredes internas
+TOTAL =
+PINTURA LATEX ACRILICA 2 DEMAOS C/SELADOR
+Externas (parcial)
+TOTAL =
+Teto
+TOTAL =
+EMASSAMENTO COM MASSA PVA DUAS DEMAOS
+Área total + reparos
+ENGENHEIRO - (OBRAS CIVIS)
+Quantidade total necessário - conforme PL-GECOC (GOINFRA)
+TOTAL =
+ENCARREGADO - (OBRAS CIVIS)
+Quantidade total necessário - conforme PL-GECOC (GOINFRA)
+PINTURA
+PINTURA ESMALTE SINTETICO 2 DEMÃOS EM ESQ. MADEIRA
+Portas novas banheiros PCD
+TOTAL =
+TOTAL =
+TOTAL =
+Placa de inauguração 
+LIMPEZA FINAL DE OBRA - (OBRAS CIVIS) 
+Área construida 
+DIVERSOS E LIMPEZA
+TOTAL =
+PLACA DE INAUGURAÇÃO EM DURALUMÍNIO 80 X 60 CM 
+Página 5
+

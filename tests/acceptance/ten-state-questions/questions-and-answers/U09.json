@@ -1,0 +1,161 @@
+{
+ "tender": "U09",
+ "questions": [
+  {
+   "id": "U09-cro1",
+   "type": "cross",
+   "question": "Minha oficina fica a mais de 50 km da Prefeitura de Castro: posso me credenciar para a manutenção da frota e, se puder, o que terei de assumir?",
+   "answer": "Sim. Empresa fora do raio de 50 km pode participar, desde que retire o veículo na sede do município, faça a manutenção e o entregue no mesmo local, arcando com todos os custos. O Estudo Técnico Preliminar (anexo do edital) exige ainda que assine termo responsabilizando-se pelos custos de deslocamento e comprove ter meios de produção suficientes para atender no tempo exigido.",
+   "groups": [
+    {
+     "fact": "Empresas acima de 50 km podem participar se retirarem e devolverem o bem na sede do município, arcando com os custos",
+     "pages": [
+      [
+       "D05",
+       2
+      ],
+      [
+       "D01",
+       22
+      ],
+      [
+       "D06",
+       3
+      ]
+     ],
+     "quote": "Caso a empresa esteja situada num raio acima do mencionado, a mesma deverá retirar o bem na sede"
+    },
+    {
+     "fact": "Empresas acima da distância devem assinar termo de responsabilidade pelos custos de deslocamento e comprovar meios de produção suficientes",
+     "pages": [
+      [
+       "D06",
+       3
+      ],
+      [
+       "D06",
+       4
+      ]
+     ],
+     "quote": "Empresas eventualmente sediadas em distância acima da estipulada"
+    }
+   ]
+  },
+  {
+   "id": "U09-cro2",
+   "type": "cross",
+   "question": "Para me credenciar como oficina em Castro, que estrutura física e de segurança preciso ter, e tenho de comprová-la entre os documentos de habilitação?",
+   "answer": "O Estudo Técnico Preliminar (anexo do edital) exige, no mínimo, área murada e coberta com alarme e monitoramento 24 h ou empresa de segurança 24 h, elevadores hidráulicos, boxes, máquina de limpeza de bicos, análise de injeção eletrônica, equipamentos de aferição de motores, guincho 24 h e plantão em fins de semana e feriados, entre outros. A lista de documentos de habilitação do edital não pede comprovação dessa estrutura; na qualificação técnica pede apenas um ou mais atestados de capacidade técnica.",
+   "groups": [
+    {
+     "fact": "Requisitos mínimos de estrutura da oficina: área murada e coberta, segurança 24 h, elevadores, boxes, equipamentos, guincho e plantão",
+     "pages": [
+      [
+       "D06",
+       3
+      ]
+     ],
+     "quote": "Área murada e coberta para a guarda e a realização dos serviços da contratante"
+    },
+    {
+     "fact": "A qualificação técnica na habilitação pede apenas atestado(s) de capacidade técnica",
+     "pages": [
+      [
+       "D05",
+       4
+      ],
+      [
+       "D05",
+       3
+      ]
+     ],
+     "quote": "atestado de capacidade técnica, que comprove já ter executado o objeto deste credenciamento"
+    }
+   ]
+  },
+  {
+   "id": "U09-hie1",
+   "type": "hierarchy",
+   "question": "Se eu fizer uma retífica de motor em um veículo da Prefeitura de Castro, por quanto tempo tenho de garantir o serviço?",
+   "answer": "No mínimo 6 meses ou 10.000 km, o que ocorrer primeiro, contados da efetiva prestação do serviço. O prazo geral de 3 meses não vale para serviços em motor, caixa, diferenciais e transmissão.",
+   "groups": [
+    {
+     "fact": "Garantia geral mínima de 3 meses para serviços e peças",
+     "pages": [
+      [
+       "D05",
+       15
+      ],
+      [
+       "D01",
+       26
+      ],
+      [
+       "D05",
+       16
+      ],
+      [
+       "D01",
+       27
+      ]
+     ],
+     "quote": "que não poderá ser inferior a"
+    },
+    {
+     "fact": "Para motor, caixa, diferenciais e transmissão a garantia mínima é de 6 meses ou 10.000 km",
+     "pages": [
+      [
+       "D05",
+       16
+      ],
+      [
+       "D01",
+       27
+      ]
+     ],
+     "quote": "A garantia para serviços em motor, caixa, diferenciais e transmissão"
+    }
+   ]
+  },
+  {
+   "id": "U09-hie2",
+   "type": "hierarchy",
+   "question": "No credenciamento de oficinas de Castro, depois de um ano o reajuste pelo INPC vale tanto para a mão de obra quanto para as peças?",
+   "answer": "Não. Embora o edital e a minuta de contrato falem genericamente em reajuste dos preços e contratos pelo INPC após 1 ano, o Termo de Referência (anexo do edital) diz que o reajuste só é permitido para a mão de obra; nas peças, as próprias tabelas de referência se mantêm atualizadas.",
+   "groups": [
+    {
+     "fact": "Regra geral: preços e contratos podem ser reajustados pelo INPC após 1 ano",
+     "pages": [
+      [
+       "D05",
+       9
+      ],
+      [
+       "D05",
+       24
+      ],
+      [
+       "D01",
+       40
+      ],
+      [
+       "D01",
+       29
+      ]
+     ],
+     "quote": "Os preços registrados e os contratos deles decorrente poderão ser reajustado"
+    },
+    {
+     "fact": "O reajuste só é permitido para mão de obra; peças seguem as tabelas de referência atualizadas",
+     "pages": [
+      [
+       "D01",
+       40
+      ]
+     ],
+     "quote": "O reajuste somente será permitido para mão-de-obra"
+    }
+   ]
+  }
+ ]
+}

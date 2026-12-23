@@ -1,0 +1,80 @@
+=== D04 PAGE 1 ===
+B.D.I.
+ONERADO ( ) DESONERADO (x)
+3,00%
+6,16%
+1,19%
+0,12%
+0,97%
+2,40%
+0,65%
+3,00%
+2,70%
+22,54%
+Administração Central
+Valores definidos a partir dos limites no Acórdão nº 2.622/2013 - TCU – Plenário. Valores 1° quartil.
+Lucro
+Valores definidos a partir dos limites definidos no Acórdão nº 2.622/2013 - TCU – Plenário.  Valores 1° quartil.
+Despesas financeiras
+Valor calculado pela expressão matemática do acórdão 2.369/2011 – TCU – Plenário. (Foi utilizado o valor da Taxa 
+SELIC, estabelecida pela 271ª reunião do COPOM nos dias 17 e 18/06/2025 e ata de publicação em 24/06/2025)
+Seguros + garantias
+Valores definidos a partir dos limites no Acórdão nº2.622/2013 - TCU – Plenário. Valores médios. (Seguros contra erros 
+de execução, incêndio e explosão, danos danos da natureza (vendaval, destelhamento, alagamento, inundação, 
+desmoronamento, geadas etc.), emprego de material defeituoso ou inadequado, roubo e/ou furto qualificado, quebra de 
+equipamentos, desmoronamento de estrutura, nas modalidades de Obras Civis em Construção (OCC); Instalação e 
+Montagem (IM); e Obras Civis em Construção e Instalação e Montagem (OCC/IM). Bem como coberturas adicionais para 
+ampliação dessas coberturas básicas, como: cobertura de responsabilidade civil geral, cobertura de responsabilidade 
+civil cruzada, cobertura de despesas extraordinárias, cobertura de tumultos, cobertura de desentulho do local, cobertura 
+de riscos do fabricante, dentre outras, incluindo o seguro de vida em grupo regido pela convenção coletiva dos 
+trabalhadores na indústria da construção civil). Apartir de 24/02/2015 por intermédio da Portaria 449/2015 a Presidência 
+desta casa, na pessoa do Senhor Jayme Eduardo Rincon, determinou a exclusão dos valores referentes aos Seguros de 
+Risco de Engenharia e Responsabilidade Civil do Profissional na composição do cálculo do B.D.I..
+Riscos
+Valores definidos a partir dos limites no Acórdão nº 2.622/2013 - TCU – Plenário. Valores 1º quartil. Caso o regime de 
+contratação seja por empreitada global, avaliar a aplicação do percentual médio do referido acórdão (1,27%)
+18/05/2026
+ACÓRDÃO 2.622/2013 – TCU – PLENÁRIO / PORTARIA 449/2015 PR-AGETOP
+SECRETARIA DE OBRAS PÚBLICAS                                                                                        
+MUNICÍPIO DE CATALÃO-GO
+OBRA
+Bancos
+ENCARGOS SOCIAIS
+R. José de Souza, 174 - São Francisco, Catalão - GO, 75701-460
+GOINFRA -  T. C. OBRAS CIVIS - T333 - 
+FEVEREIRO/2026 - COM DESONERAÇÃO
+SINAPI/GO - C/ DESONERAÇÃO - 04/2026
+22,54%
+Data
+Tributos
+ISS
+8,75%
+Alíquota e base de cálculo definida pela legislação municipal, Lei 3.952 de 16 de dezembro de 2021.
+PIS
+Alíquota definida por lei (lucro presumido).
+COFINS
+CPRB
+Alíquota definida pelas leis 12.546/11, 12844/13, 13.161/15 e 14.973/24. Esta última estabelece o regime de 
+transição para a contribuição substitutiva prevista nos arts. 7º e 8º da Lei nº 12.546 (CPRB - Contribuição 
+Previdenciária sobre a Receita Bruta). Dessa forma, para o período de 01º de janeiro a 31 de dezembro de 
+2025, as empresas sob o regime da desoneração da folha de pagamento serão tributadas com as seguintes 
+proporções:
+a) 80% (oitenta por cento) das alíquotas estabelecidas nos arts. 7º-A e 8º-A da Lei 12.546/11;
+b) 25% (vinte e cinco por cento) das alíquotas previstas para o INSS nos encargos sociais;
+Resultado
+A fórmula para estipulação da taxa de BDI estimado adotado é a mesma que foi aplicada para aobtenção das tabelas 
+contidas no Acórdão n.2.622/2013 – TCU - Plenário.
+22,54
+Onde:
+AC = taxa de administração central
+S = taxa de seguros
+R = taxa de riscos
+G = Taxa de garantias
+DF = taxa de despesas financeiras
+L = taxa de lucro/remuneração
+I = taxa de incidência de impostos (PIS, COFINS, CPRB e ISS)
+𝐁𝐃𝐈= (𝟏+ 𝑨𝑪+ 𝑺+ 𝑹+ 𝑮)(𝟏+ 𝑫𝑭)(𝟏+ 𝑳)
+(𝟏+ 𝑰)
+−𝟏
+Página 1 de 1
+

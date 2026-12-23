@@ -2,6 +2,8 @@
 
 Confira o que mudou em uma contratação do Portal Nacional de Contratações Públicas (PNCP), de onde veio cada valor e quais dados ainda faltam. O catálogo consulta o modelo local SQLite. Esta versão não opera uma coleta nacional nem publica arquivos.
 
+A [visão](VISION.md) e as [especificações](specs/README.md) descrevem o acervo nacional e a consulta por MCP planejados. Os [dados de aceite](tests/acceptance/README.md) registram as perguntas, fontes e medidas que vão orientar a construção. As instruções abaixo são para a versão atual.
+
 ## Primeira consulta sem rede
 
 Use Python 3.13 ou posterior em macOS ou Linux. A instalação pode precisar de rede. O exemplo usa somente respostas salvas e um trecho de página já identificado. Não requer conta, chave nem consulta ao PNCP.

@@ -1,0 +1,33 @@
+=== D06 PAGE 1 ===
+### Materiais e insumos
+
+|  | Discriminação | Quantidade/mesal | Unid. Controle | Preço Unitário | VALOR TOTAL |
+|---|---|---|---|---|---|
+|  | Terra vegetal | 25 | m³ | 0 | 0 |
+|  | Adubo Orgânico (Esterco) | 12 | m³ | 0 | 0 |
+|  | Adubo Químico (NPK) | 20 | Kg | 0 | 0 |
+|  | Grama esmeralda em tapete | 2500 | m² | 0 | 0 |
+|  | Plantas de Pequeno Porte (50 cm - a exemplo de mini Ixora, Dracena, Clusia, Cofea, Pingo de Ouro, Diomelia, Croto Gema de Ovo, Croto Roxo) | 6000 | und | 0 | 0 |
+|  | Plantas de médio porte (50 à 100 cm - a exemplo de Dracena Tricolor, Dracena Variegada, Tumbergia) | 2000 | und | 0 | 0 |
+|  | Plantas de Grande Porte (Acima de 100 cm - a exemplo de Lea, Luca Manga, Ibisco, Morea, Mini Palmeira Imperial, Palmeira Oreca) | 2000 | und | 0 | 0 |
+|  | Defensivos Agrícolas P/ Pragas de insetos | 20 | Kg | 0 | 0 |
+|  | Argila expandida (50l) 20kg | 5 | und | 0 | 0 |
+|  | Pedras marmorizados Tipo I (saco 15 kg) | 10 | saco | 0 | 0 |
+|  | Aspersores 4,0 x 5,0 mm | 15 | und | 0 | 0 |
+|  | Mangueira trançada 3/4 (50m) | 3 | und | 0 | 0 |
+|  | Conexões tipo válvula de engate rápido 3/4 | 20 | und | 0 | 0 |
+|  | Sacos de lixo de 200L | 55000 | und | 0 | 0 |
+|  | Sacos para mudas | 1000 | Und | 0 | 0 |
+|  | Vasos de fibra (altura = 50cm) | 10 | Und | 0 | 0 |
+|  | Brita 3/4 (Caçamba 12m³) | 12 | m³ | 0 | 0 |
+|  | Fardos de papel higiênico (com 16 unidades cada) | 24 | und | 0 | 0 |
+|  | Pacotes de papel toalha | 40 | und | 0 | 0 |
+|  | Litros de Sabão Geleia (500g) | 40 | und | 0 | 0 |
+|  | Litros de Desinfetante 5L | 40 | und | 0 | 0 |
+|  | Litros de água sanitária 5L | 40 | und | 0 | 0 |
+|  | Litros de Detergente | 40 | und | 0 | 0 |
+|  | Litro de álcool | 8 | und | 0 | 0 |
+|  | Total do Montante |  |  |  | 0 |
+|  | BDI |  | 0 |  | 0 |
+|  | CUSTO GLOBAL (60 meses) |  |  |  | 0 |
+|  | Custo Mensal |  |  |  | 0 |

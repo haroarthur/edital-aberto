@@ -1,0 +1,1540 @@
+=== D05 PAGE 1 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 1 de 26
+TERMO DE REFERÊNCIA
+SERVIÇOS - CREDENCIAMENTO, LEI 14.133/2021.
+1.
+DO OBJETO
+1.1.
+O presente termo de referência tem por objetivo estabelecer os requisitos mínimos a serem 
+observados na Realização de CREDENCIAMENTO de pessoa jurídica para futura e eventual 
+contratação de empresa especializada na prestação de serviços de cirurgias de catarata, incluindo 
+consultas e exames, cirurgia e pós-operatório, para atender às necessidades do Município do Cabo 
+de Santo Agostinho - PE, considerando especificação e quantidade constantes deste Termo de 
+Referência.
+1.2.
+ A presente contratação visa ampliar a oferta e reduzir a fragmentação da linha de cuidado, uma vez que 
+o atendimento é disponibilizado não são suficientes para atender a demanda do município, resultando em 
+descontinuidade assistencial e atrasos diagnósticos, acompanhamentos e correções realizadas por cirurgia;
+1.3.
+1.1 Após a entrega dos documentos, os mesmos serão analisados para verificar se os interessados 
+atendem, as normas vigentes do Edital de Chamamento Público e nos termos da Lei Federal nº 
+14.133/2021, aqueles que forem habilitados são incluídos no rol de credenciados para prestarem os 
+serviços conforme demanda;
+1.4.
+ Os procedimentos a serem ofertados pela contratada deverão contemplar especificações e estimativas 
+de consumo.
+2.
+ESPECIFICAÇÕES E ESTIMATIVA DE CONSUMO
+2.1.
+O custo estimado total da contratação é de R$ 6.505.193,28 (Seis milhões, quinhentos e cinco mil, cento 
+e noventa e três reais e vinte e oito centavos), os procedimentos a serem ofertados pela contratada 
+deverão
+ 
+contemplar
+ 
+conforme
+ 
+custos
+ 
+unitários
+ 
+descritos
+ 
+na
+ 
+tabela
+ 
+abaixo.
+ESPECIFICAÇÕES E ESTIMATIVA DA CONTRATAÇÃO
+Código
+Forma de 
+Organização 
+Descrição (PROCEDIMENTO)
+Quant.
+R$ Unit.
+R$ TOTAL Anual
+30101
+CONSULTA 
+MÉDICA
+03.01.01.007-2
+ 
+CONSULTA 
+MÉDICA EM OFTALMOLOGIA
+18.000
+10,00
+180.000,00
+03.01.01.007-2
+ 
+CONSULTA 
+MÉDICA EM OFTALMOLOGIA 
+(RETORNO)
+7.200
+10,00
+72.000,00
+20502
+DIAGNÓSTICO 
+02.05.02.002-0 - PAQUIMETRIA 
+2.000
+R$ 14,81
+R$ 29.620,00
+
+=== D05 PAGE 2 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 2 de 26
+POR USG
+ULTRASSÔNICA
+02.05.02.008-9 - 
+ULTRASSONOGRAFIA DE GLOBO 
+OCULAR / ORBITA 
+(MONOCULAR)
+1.800
+R$ 24,20
+R$ 43.560,00
+02.11.06.001-1 
+- BIOMETRIA 
+ULTRASSÔNICA (MONOCULAR)
+5.000
+R$ 24,24
+R$ 121.200,00
+21106
+DIAGNÓSTICO 
+POR 
+OFTALMOLOGI
+A
+02.11.06.002-0 
+- 
+BIOMICROSCOPIA DE FUNDO DE 
+OLHO
+2.000
+R$ 12,34
+R$ 24.680,00
+02.11.06.003-8 - CAMPIMETRIA 
+COMPUTADORIZADA
+ 
+OU 
+MANUAL COM GRÁFICO
+1.800
+R$ 40,00
+R$ 72.000,00
+02.11.06.005-4 - CERATOMETRIA
+18.000
+R$ 3,37
+R$ 60.660,00
+02.11.06.008-9   
+ELETRORETINOGRAFIA
+120
+R$ 24,24
+R$ 2.908,80
+02.11.06.010-0 - FUNDOSCOPIA
+18.000
+R$ 3,37
+R$ 60.660,00
+02.11.06.011-9 - GONIOSCOPIA
+2.000
+R$ 6,74
+R$ 13.480,00
+02.11.06.012-7 MAPEAMENTO 
+DE RETINA
+18.000
+R$ 24,24
+R$ 436.320,00
+02.11.06.014-3 MICROSCOPIA 
+ESPECULAR DE CÓRNEA
+1.800
+R$ 24,24
+R$ 43.632,00
+02.11.06.017-8- RETINOGRAFIA 
+COLORIDA BINOCULAR
+18.000
+R$ 24,68
+R$ 444.240,00
+02.11.06.023-2  TESTE 
+ORTÓPTICO
+500
+R$ 12,34
+R$ 6.170,00
+02.11.06.025-9 - TONOMETRIA
+18.000
+R$ 3,37
+R$60.660,00
+02.11.06.026-7 TOMOGRAFÍA 
+COMPUTADORIZADA DE CÓRNEA
+2.000
+R$ 24,24
+R$ 48.480,00
+02.11.06.028-3 TOMOGRAFIA DE 
+COERÊNCIA ÓPTICA
+600
+R$ 48,00
+R$ 28.800,00
+40505
+CIRURGIA DO 
+APARELHO DA 
+VISÃO
+04.05.01.001-0 CORRECAO 
+CIRURGICA DE ENTROPIO E 
+ECTROPIO
+60
+R$ 203,74
+R$ 12.224,40
+04.05.01.012-5 RECONSTITUICAO 
+PARCIAL DE PALPEBRA COM 
+TARSORRAFIA
+12
+R$ 311,04
+R$ 3.732,48
+04.05.03.014-2 
+VITRECTOMIA 
+POSTERIOR
+24
+R$ 2.667,29
+R$ 64.014,96
+04.05.03.017-7 
+VITRECTOMIA 
+POSTERIOR COM INFUSÃO DE 
+PERFLUOCARBONO/ÓLEO
+ 
+DE 
+SILICONE/ENDOLASER
+12
+R$ 4.701,84
+R$ 56.422,08
+04.05.04.020-2 TRATAMENTO DE 
+PTOSE PALPEBRAL
+24
+R$ 449,44
+R$ 10.786,56
+04.05.05.002-0 CAPSULOTOMIA 
+A YAG LASER
+1.800
+R$ 112,77
+R$202.986,00 
+04.05.05.021-6 RECOBRIMENTO 
+CONJUNTIVAL
+1.800
+R$ 172,27
+R$ 310.086,00
+
+=== D05 PAGE 3 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 3 de 26
+04.05.05.025-9 
+RETIRADA DE 
+CORPO ESTRANHO DA CORNEA
+600
+R$ 25,00
+R$ 15.000,00
+04.05.05.036-4 
+TRATAMENTO 
+CIRURGICO DE PTERIGIO
+1.800
+R$ 209,55
+R$ 377.190,00
+04.05.05.037-2 
+FACOEMULSIFICACAO C/ 
+IMPLANTE DE LENTE INTRA- 
+OCULAR DOBRAVEL
+4.800
+R$ 771,60
+R$ 3.703.680,00
+Valor Total
+R$ 6.505.193,28
+Fontes: SIGPTAP/TABWIN-SIA/ PT 1.631
+ 
+3.
+DA FUNDAMENTAÇÃO E DESCRIÇÃO DA NECESSIDADE DA CONTRATAÇÃO
+3.1.
+O município do Cabo de Santo Agostinho possui uma população estimada em 218.049 pessoas (IBGE 
+2024), das quais 80% são usuárias exclusivas do Sistema Único de Saúde – SUS.
+3.2.
+A Constituição Federal de 1988 estabelece que a saúde é um direito de todos e um dever do Estado, 
+garantido por meio de políticas sociais e econômicas que visem à redução do risco de doenças e outros 
+agravos, bem como ao acesso universal e igualitário às ações e serviços de saúde para sua promoção, 
+proteção e recuperação.
+3.3.
+As ações e serviços de saúde obedecem aos princípios de: (I) universalidade do acesso aos serviços em 
+todos os níveis de assistência; (II) integralidade da assistência em todos os níveis de complexidade do 
+sistema; e (III) igualdade da assistência à saúde, mediante a conjugação dos recursos financeiros, 
+tecnológicos, materiais e humanos do estado e dos municípios na prestação de serviços à população.
+3.4.
+A oftalmologia é a especialidade médica dedicada ao estudo e tratamento das doenças e erros de 
+refração oculares. A visão é a capacidade humana de perceber o mundo circundante através dos olhos. 
+Estima-se que oitenta por cento da interação humana com o ambiente se realize pelo sentido da visão. Para 
+que a capacidade visual seja plenamente utilizada, é fundamental a integridade de toda a via sensorial 
+visual: ambos os olhos, os nervos ópticos e o cérebro, especificamente o córtex cerebral occipital.
+3.5.
+Doenças oculares são problemas oftalmológicos provocados por inúmeros motivos, desde causas 
+genéticas até a hábitos e estilos de vida a médio e longos prazos podem causar, entre outras coisas, 
+dificuldade na visão e até mesmo, em casos mais graves, a cegueira. Importante destacar a importância da 
+consulta médica especializada oftalmológica, que tem como um de seus objetivos a prevenção doenças 
+potencialmente graves que podem afetar os olhos.
+3.6.
+A inclusão da oferta de cirurgias oftalmológicas, principalmente a cirurgia de catarata, no município do 
+Cabo de Santo Agostinho é uma medida fundamental e urgente, justificável por diversos aspectos sociais, 
+econômicos e de saúde pública. Atualmente, a dependência de deslocamento para Recife impõe barreiras 
+significativas ao acesso da população a esse serviço essencial, considerando:
+3.7.
+Necessidade Epidemiológica e Impacto Social
+●Alta Prevalência de Catarata: A catarata é a principal causa de cegueira reversível no mundo. A 
+população do Cabo de Santo Agostinho, assim como a brasileira em geral, apresenta uma parcela 
+significativa de idosos, grupo etário mais suscetível ao desenvolvimento da doença. A ausência de dados 
+específicos para O Cabo de Santo Agostinho pode ser suprida com dados epidemiológicos nacionais e 
+
+=== D05 PAGE 4 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 4 de 26
+estaduais, que demonstram a alta incidência e prevalência da catarata, impactando diretamente a 
+qualidade de vida e a capacidade funcional dos indivíduos.
+●Perda da Qualidade de Vida e Autonomia: A progressão da catarata leva à perda gradual da visão, 
+comprometendo atividades básicas do dia a dia, como ler, dirigir, cozinhar e até mesmo se locomover 
+com segurança. Isso resulta em perda de autonomia, isolamento social, e em muitos casos, dependência 
+de cuidadores.
+●Impacto na População Ativa: A catarata não afeta apenas idosos. Casos de catarata congênita, 
+traumática ou secundária podem impactar a população em idade produtiva, diminuindo a capacidade de 
+trabalho e gerando custos indiretos para a sociedade e o sistema de saúde.
+●Redução da Produtividade e Aumento de Acidentes: A visão comprometida pode levar a acidentes 
+domésticos e de trânsito, sobrecarregando ainda mais os serviços de urgência e emergência e gerando 
+custos adicionais.
+3.8.
+Barreiras de Acesso e Equidade
+●
+Deslocamento Geográfico e Financeiro: A necessidade de se deslocar para Recife representa um 
+ônus significativo para a população do Cabo de Santo Agostinho. Isso inclui custos com 
+transporte, alimentação e, em alguns casos, hospedagem, além do tempo de deslocamento. 
+Essa barreira financeira e logística impede que muitos pacientes, especialmente os de baixa 
+renda ou com dificuldades de mobilidade, tenham acesso ao tratamento.
+●
+Longas Filas de Espera: A centralização do serviço em Recife pode gerar longas filas de espera, 
+resultando no agravamento da doença e na deterioração da qualidade de vida dos pacientes.
+●
+Impacto em Populações Vulneráveis: Idosos, pessoas com deficiência e famílias de baixa renda 
+são os mais prejudicados pela falta de acessibilidade ao serviço, aprofundando as desigualdades 
+sociais e de saúde.
+3.9.
+Benefícios e Retorno do Investimento
+●
+Restabelecimento da Visão e Autonomia: A cirurgia de catarata é um procedimento rápido e 
+com alta taxa de sucesso, que permite o restabelecimento da visão e, consequentemente, a 
+autonomia dos pacientes.
+●
+Melhora na Qualidade de Vida: A recuperação da visão melhora significativamente a qualidade 
+de vida, permitindo que os indivíduos retomem suas atividades diárias, sociais e de lazer.
+●
+Redução de Custos Indiretos: Ao evitar o agravamento da doença e a necessidade de cuidados 
+prolongados ou acidentes, a oferta do serviço localmente pode gerar economia para o sistema 
+de saúde a médio e longo prazo.
+●
+Impacto Socioeconômico Positivo: Pacientes que recuperam a visão podem retornar ao 
+mercado de trabalho, contribuindo para a economia local e reduzindo a dependência de 
+benefícios sociais.
+
+=== D05 PAGE 5 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 5 de 26
+●
+Fortalecimento da Rede de Saúde Municipal: A implantação do serviço no Cabo de Santo 
+Agostinho fortalece a rede de atenção à saúde do município, tornando-o mais auto suficiente e 
+menos dependente de outras cidades para procedimentos de alta complexidade.
+●
+Descentralização e Otimização de Recursos: A oferta local contribui para a descentralização dos 
+serviços de saúde, otimizando o uso de recursos e reduzindo a sobrecarga em centros maiores.
+3.10.
+Estimativas da OMS apontam que a catarata atinge 17% das pessoas entre 55 e 65 anos, 47% entre 65 e 
+75 anos e 73% após os 80 anos (https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-
+impairment).
+3.11.
+Os dados epidemiológicos disponíveis para o Brasil mostram que 30% das crianças em idade escolar e 
+100% dos adultos com mais de 40 anos apresentam problemas de refração que interferem em seu 
+desempenho diário e, consequentemente, na sua autoestima, na sua inserção social e na qualidade de vida. 
+3.12.
+Segundo a Organização Mundial da Saúde (OMS), cerca de 285 milhões de pessoas no mundo de 
+deficiência visual, sendo que 60% a 80% dos casos são evitáveis ou tratáveis. sofrem No Brasil, o IBGE (2019) 
+estimou que aproximadamente 35 milhões de indivíduos apresentam algum tipo de problema visual 
+(https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/
+31445-pns-2019-pais-tem-17-3-milhoes-de-pessoas-com-algum-tipo-de-deficiencia).
+3.13.
+A visão, um dos sentidos mais cruciais e complexos do corpo humano, é responsável por cerca de 85% 
+das informações processadas pelo cérebro. Embora o diagnóstico médico seja insubstituível, hábitos diários 
+podem contribuir para a qualidade e o conforto visual, bem como para a prevenção de doenças oculares 
+graves. A detecção precoce de problemas oculares é fundamental para evitar a cegueira, reforçando a 
+importância de consultas oftalmológicas regulares e cuidados diários.
+3.14.
+Diante da relevância do acesso dos usuários do SUS aos serviços oftalmológicos e considerando a 
+crescente demanda por atendimento e a incidência de agravos visuais na população do município do Cabo 
+de Santo Agostinho, torna-se evidente a necessidade de fortalecer a oferta nesta especialidade. A demanda 
+reprimida registrada no Sistema de Regulação aponta para 2.551 (duas mil, quinhentos e cinquenta e uma) 
+solicitações (dados de 07/01/2025).
+3.15.
+Considerando a baixa quantidade de médicos oftalmologistas efetivos na rede própria, a oferta 
+insuficiente de exames diagnósticos e a ausência de cirurgias nessa rede, a aquisição de serviços 
+complementares se mostra essencial.
+3.16.
+Diversos fatores justificam a necessidade de contratação de empresas especializadas para a prestação 
+dos serviços oftalmológicos, dentre os quais destacam-se:
+●
+Cumprimento dos princípios da Universalidade e da Integralidade previstos no Sistema Único de 
+Saúde (SUS), assegurando o acesso igualitário e abrangente aos serviços de saúde;
+●
+Garantia de condições adequadas para diagnóstico e tratamento, proporcionando aos usuários 
+atendimento de qualidade, com base em protocolos técnicos e científicos atualizados;
+
+=== D05 PAGE 6 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 6 de 26
+●
+Atendimento à demanda reprimida existente na rede pública, contribuindo para a redução de 
+filas e do tempo de espera;
+●
+Ampliação da capacidade assistencial do município, complementando a estrutura própria da 
+rede municipal de saúde;
+●
+Efetivação do direito constitucional à saúde, conforme disposto no art. 196 da Constituição 
+Federal.
+3.17.
+Considerando que a contratação de empresa especializada na realização de serviços médicos com base 
+no art. 199 da Constituição Federal de 1988, na Lei Orgânica do SUS (Lei Federal nº 8.080/90), e na portaria 
+nº 1.286 de 26 de outubro de 1993 do Ministério da Saúde, incluindo consultas, avaliação de exames, 
+cirurgias eletivas, se faz necessário, visto que os mesmos são imprescindíveis para o atendimento universal 
+e igualitário dos cidadãos referenciados ou residentes em nossa cidade e região que necessitam realizar 
+procedimentos na área de Oftalmologia.
+3.18.
+Diante da importância do acesso do usuário aos serviços desta especialidade oferecidos pelo SUS e, 
+considerando a demanda crescente por atendimento em oftalmologia e a incidência desde agravo e com 
+sobrecarga da demanda dos municípios aos serviços de referência Estadual.
+3.19.
+A prestação dos serviços pelo credenciado não gerará vínculo empregatício entre os empregados da 
+contratada e o município, vedando-se qualquer relação entre estes que caracterize pessoalidade e 
+subordinação direta.
+4.
+DO ALINHAMENTO COM O PLANEJAMENTO DA ORGANIZAÇÃO
+4.1.
+A demanda postulada não se encontra prevista no Plano de Contratações Anual de 2026. A referida 
+demanda não foi planejada anteriormente porque envolve fatores que não tinham como ser previstos pela 
+Unidade Requisitante.
+5.
+DESCRIÇÃO DA  SOLUÇÃO COMO UM TODO DA PRESTAÇÃO DE SERVIÇO
+5.1.
+A contratação cujo objeto compreende a contratação de empresa especializada na prestação de serviços 
+de oftalmologia, a fim de atender as demandas de saúde do Cabo de Santo Agostinho - PE, deverá prover 
+uma prestação de serviços com alta qualidade, eficácia, efetividade, economicidade e melhor 
+aproveitamento dos recursos humanos, materiais e financeiros. 
+6.
+REQUISITOS DA CONTRATAÇÃO
+6.1.
+ O serviço deve ser realizado obrigatoriamente no Município do Cabo de Santo Agostinho - PE.
+6.2.
+Conforme Portaria de Consolidação n° 1/2017 do Ministério da Saúde, a participação da iniciativa 
+privada de forma complementar ao SUS deverá seguir as diretrizes estabelecidas, sendo dado o direito de 
+preferência a entidades filantrópicas e sem fins lucrativos.
+7.
+GARANTIA DA CONTRATAÇÃO
+7.1 Não haverá exigência da garantia da contratação dos artigos 96 e seguintes da Lei nº 14.133, de 2021.
+
+=== D05 PAGE 7 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 7 de 26
+8.
+DA SUBCONTRATAÇÃO
+8.1.
+Não é admitida a subcontratação do objeto contratual.
+9.
+DAS MICRO E PEQUENAS EMPRESAS
+9.1.
+Considerando que o procedimento de credenciamento possui natureza não competitiva, não se aplicam 
+neste caso as disposições relativas à reserva de cotas ou exclusividade previstas nos arts. 47 e 48 da LC nº 
+123/2006. Todavia, é assegurado o tratamento diferenciado previsto na Lei Complementar nº 123/2006, 
+para fins de comprovação da regularidade fiscal e trabalhista.
+10.
+DA VIGÊNCIA CONTRATUAL 
+10.1.
+O prazo de vigência da contratação é de 12 (doze) meses contados da assinatura do contrato, na forma 
+do artigo 105 da Lei n° 14.133, de 2021.
+10.2.
+O contrato oferece maior detalhamento das regras que serão aplicadas em relação à vigência da 
+contratação.
+11.
+DAS OBRIGAÇÕES DO CREDENCIANTE
+11.1.
+Acompanhar a execução do objeto deste Termo de Referência e efetivar a satisfação do crédito do 
+CREDENCIADA nos termos dispostos neste Termo de Credenciamento e respectivo Edital;
+11.2.
+Prestar quaisquer esclarecimentos que venham a ser formalmente solicitados pelo CREDENCIADA e que 
+sejam pertinentes ao objeto do presente Termo de Referência;
+11.3.
+Facilitar por todos os meios ao cumprimento da execução dos serviços pelo CREDENCIADA, dando-lhe 
+acesso e promovendo o bom entendimento entre seus funcionários e empregados, cumprindo com as 
+obrigações pré-estabelecidas;
+11.4.
+Notificar por escrito o CREDENCIADA qualquer irregularidade relacionada ao cumprimento dos serviços 
+objeto deste Termo de Referência;
+11.5.
+Promover o DESCREDENCIAMENTO por razões devidamente fundamentados em fatos supervenientes 
+ou conhecidos após o credenciamento, preservando-se o Princípio da Ampla Defesa e Contraditório, desde 
+que importe em comprometimento da sua capacidade jurídica, técnica fiscal ou da postura profissional, ou 
+ainda, que venha a interferir no padrão ético e/ou operacional dos serviços contratados, sem que haja lugar 
+a qualquer direito a indenização, compensação ou reembolso à CREDENCIADA seja a que título for;
+11.6.
+O CREDENCIANTE reserva-se ao direito de, quando possível à ampliação de oferta na rede própria na 
+região demandante, reduzir as cotas da CREDENCIADA.
+11.7.
+Após o processamento da produção, a Regulação, Controle e Avaliação disponibilizará os relatórios dos 
+serviços extraídos do Sistema de Informação Ambulatorial (SIA/SUS) para fins de pagamento à 
+CREDENCIADA.
+12.
+DAS OBRIGAÇÕES DA CREDENCIADA
+12.1.
+A CREDENCIADA deve cumprir todas as obrigações constantes deste Termo e de seus anexos, assumindo 
+como exclusivamente seus os riscos e as despesas decorrentes da boa e perfeita execução do objeto, 
+observando, ainda, as obrigações a seguir dispostas:
+12.2.
+Atender às disposições legais e se submeter às normas técnicas e administrativas e aos princípios e 
+diretrizes do SUS;
+
+=== D05 PAGE 8 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 8 de 26
+12.3.
+Os equipamentos, que se façam necessários ao perfeito e bom desempenho dos serviços deverão ser 
+disponibilizados pelo CREDENCIADA, sem ônus para a CREDENCIANTE.
+12.4.
+Submeter-se às avaliações sistemáticas da gestão do SUS.
+12.5.
+Submeter-se à regulação instituída pelo gestor.
+12.6.
+Permanecer registrado no Cadastro Nacional de Estabelecimentos de Saúde (CNES) durante toda a 
+vigência do Credenciamento.
+12.7.
+Cumprir as diretrizes da Política Nacional de Humanização (PNH) do Ministério da Saúde.
+12.8.
+Prestar os serviços credenciados de acordo com as quantidades e especificações exigidas e em 
+conformidade com as normas legais pertinentes.
+12.9.
+Eximir-se de cobrar diretamente do usuário/beneficiário qualquer importância concernente aos 
+procedimentos realizados e responsabilizar-se por cobrança indevida feita ao paciente ou seu 
+representante, por profissional empregado ou preposto, em razão da execução do Termo de 
+Credenciamento firmado.
+12.10.
+Indicar ao Gestor do Termo de Credenciamento, designado pela CREDENCIANTE:
+12.11.
+O Responsável Técnico pelos serviços prestados, que deverá ser médico, com registro no conselho de 
+classe, outorgado pelo seu órgão de classe específico, e ser formalmente designado pelo titular do serviço;
+12.12.
+O intermediador do Termo de Credenciamento para figurar como seu interlocutor perante a 
+CREDENCIANTE;
+12.13.
+Atender com presteza as reclamações sobre a qualidade dos serviços executados, providenciando sua 
+imediata correção, sem ônus para a CREDENCIANTE.
+12.14.
+Responsabilizar-se por arcar com todo e qualquer dano ou prejuízo de qualquer natureza causado à 
+CREDENCIANTE, à administração e/ou a terceiros, por sua culpa ou em consequência de erros, imperícia 
+própria ou de pessoas que estejam sob sua responsabilidade na execução dos serviços credenciados.
+12.15.
+Garantir que o procedimento credenciado seja regulado integralmente pela CREDENCIANTE.
+12.16.
+Responder perante a CREDENCIANTE por sua conduta na execução dos serviços objeto do Termo de 
+Referência e Edital.
+12.17.
+Entregar ao usuário ou responsável, num prazo de 05 (cinco) dias úteis, o resultado do exame, em que 
+conste, também, a informação da gratuidade do atendimento prestado, com a indicação de que o mesmo 
+será pago com recursos públicos.
+12.18.
+Responsabilizar-se por todas as despesas decorrentes do Termo de Credenciamento, inclusive materiais 
+de consumo e equipamentos necessários à execução dos trabalhos, bem como encargos trabalhistas, 
+previdenciários e tributários decorrentes da execução do Termo de Credenciamento.
+12.19.
+Responsabilizar-se integralmente e em todas as esferas por quaisquer acidentes de que possam vir a ser 
+vítimas os seus empregados quando em serviço.
+12.20.
+Informar ao responsável legal pelo paciente as condutas clínicas e procedimentos a que o mesmo será 
+submetido.
+
+=== D05 PAGE 9 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 9 de 26
+12.21.
+Apresentar a documentação exigida, a qualquer tempo pela CREDENCIANTE.
+12.22.
+Informar à CREDENCIANTE, com antecedência mínima de 30 (trinta) dias, qualquer alteração que 
+importe a perda total ou parcial, dos requisitos técnicos exigidos como condição para o presente 
+credenciamento, indicando prazo para regularização da alteração.
+12.23.
+Manter atualizado o Cadastro Nacional de Estabelecimentos de Saúde (CNES) mensalmente, conforme 
+orientação da Portaria SAS Nº 118 de 18 de fevereiro de 2014, devendo o CNES estar compatível com o 
+objeto do Termo de Credenciamento e Edital.
+12.24.
+Garantir acessibilidade no atendimento para as pessoas portadoras de deficiência (visual, física, auditiva, 
+intelectual e múltipla).
+12.25.
+Obedecer às normas da Vigilância Sanitária, mantendo licença de funcionamento vigente.
+12.26.
+Manter-se, durante a execução do Termo de Credenciamento, em compatibilidade com as obrigações 
+assumidas, devendo ser mantidas todas as condições de qualificação e habilitação exigidas no Termo de 
+Referência e Edital.
+12.27.
+Guardar em sua unidade sede os prontuários, independente do diagnóstico, considerando o período 
+determinado pela legislação.
+12.28.
+Garantir recursos humanos (equipe multiprofissional) e materiais (insumos e equipamentos) 
+compatíveis com os procedimentos a serem executados, buscando assegurar a assistência com equipe 
+profissional preparada para atender com eficiência e presteza, contemplando o atendimento de forma 
+humanizada, durante toda vigência do Termo de Credenciamento.
+12.29.
+Executar o objeto do Termo de Credenciamento, garantindo a qualidade no atendimento à população 
+usuária do SUS, e se sujeitar a fiscalização permanente da CREDENCIANTE, durante toda a vigência do 
+instrumento, observando-se todos os termos do Edital e seus anexos.
+12.30.
+Manter preposto aceito pela Administração no local da obra ou do serviço para representá-lo na 
+execução do contrato. A indicação ou a manutenção do preposto da empresa poderá ser recusada pelo 
+órgão ou entidade, desde que devidamente justificada, devendo a empresa designar outro para o exercício 
+da atividade.
+13.
+FORMA E CRITÉRIOS DE SELEÇÃO E REGIME DE EXECUÇÃO
+Forma de seleção e critério de julgamento da proposta 
+13.1.
+O fornecedor será selecionado por meio da realização de procedimento de CREDENCIAMENTO, não 
+podendo, portanto, a empresa apresentar valores superiores ao preço estimado.
+13.2.
+Julgado apto ao Credenciamento, e havendo necessidade da Administração, o processo será 
+encaminhado à Secretaria Municipal de Administração e Finanças que verificará a regularidade do processo 
+adotando as ações cabíveis aos procedimentos de inexigibilidade de licitação, previstos no art. 74 da lei 
+14.133/2021 para formalização do processo de contratação.
+13.3.
+A Proponente será convocada para assinar o Termo de Credenciamento, no prazo de até 05 (cinco) dias, 
+a contar do recebimento da comunicação, sob pena de decair do direito ao Credenciamento (art. 90 da Lei 
+nº 14.133/2021), sem prejuízo das sanções previstas na referida Lei.
+
+=== D05 PAGE 10 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 10 de 26
+13.4.
+Havendo mais de um prestador credenciado apto à execução dos serviços, a distribuição dos usuários e 
+dos procedimentos observará os critérios de regionalização, acessibilidade, disponibilidade assistencial e 
+eficiência da regulação municipal.
+13.5.
+Os encaminhamentos serão realizados pela Central de Regulação da Secretaria Municipal de Saúde, 
+observando, preferencialmente:
+I – a localização geográfica da unidade credenciada em relação à residência do usuário, visando reduzir 
+deslocamentos e ampliar o acesso ao tratamento;
+II – a disponibilidade de agenda e capacidade operacional do credenciado para realização dos 
+procedimentos necessários;
+III – a necessidade clínica do paciente e a adequação da estrutura disponível para o atendimento 
+demandado;
+IV – a livre escolha do usuário, quando houver mais de um credenciado apto a realizar o procedimento na 
+mesma região e em condições equivalentes de atendimento.
+13.6.
+A distribuição dos procedimentos não gerará qualquer expectativa de demanda mínima, exclusividade 
+ou garantia de quantitativos aos credenciados, podendo a Administração realizar os encaminhamentos 
+conforme as necessidades assistenciais, critérios de regulação do SUS e interesse público.
+13.7.
+A Administração poderá redistribuir os encaminhamentos entre os credenciados sempre que necessário 
+para assegurar a continuidade dos serviços, a redução do tempo de espera dos usuários e a eficiência da 
+rede assistencial.
+13.8.
+O número de procedimentos contratados por credenciado pode ser reduzido ou alterado a qualquer 
+momento, no interesse da Administração, sempre que houver a inclusão de novos credenciados ou o 
+descredenciamento de alguns prestadores ou a ampliação da oferta dos serviços na rede própria.
+Regime de execução
+13.9.
+ O regime de execução do contrato será empreitada por preço unitário.
+14.
+PROPOSTA DE PREÇOS
+14.1.
+Conter a discriminação detalhada dos serviços oftalmológicos oferecidos, com a descrição do exame, o 
+valor unitário correspondente (em reais) e, quando couber, os critérios de quantificação de atendimentos 
+por paciente ou por laudo emitido; 
+14.2.
+ Estar expressa em moeda corrente nacional (R$), com valores numéricos e por extenso, sendo 
+remunerados exclusivamente os serviços efetivamente prestados e atestados pela Administração;
+14.3.
+ Incluir todos os custos diretos e indiretos, tais como insumos, equipamentos, encargos trabalhistas, 
+tributos, despesas administrativas e demais custos incidentes sobre a execução dos serviços; 
+14.4.
+ Indicar o prazo de validade da proposta, que deverá ser de no mínimo 90 (noventa) dias contados da 
+data de sua apresentação.
+15.
+EXIGÊNCIAS DE HABILITAÇÃO
+
+=== D05 PAGE 11 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 11 de 26
+15.1.
+Previamente à celebração do contrato, a Administração verificará o eventual descumprimento das 
+condições para contratação, especialmente quanto à existência de sanção que a impeça, mediante a 
+consulta a cadastros informativos oficiais, tais como:  
+a) Cadastro Nacional de Empresas Inidôneas e Suspensas - CEIS, mantido pela Controladoria-
+Geral da União (www.portaldatransparencia.gov.br/ceis);  
+b) Cadastro Nacional de Empresas Punidas – CNEP, mantido pela Controladoria-Geral da União 
+(https://www.portaltransparencia.gov.br/sancoes/cnep)
+c) Consulta Consolidada de Pessoa Jurídica do TCU ( https://certidoesapf.apps.tcu.gov.br/ )
+15.2.
+ A consulta aos cadastros será realizada em nome da empresa interessada e de seu sócio majoritário, por 
+força do artigo 12 da Lei n° 8.429, de 1992, que prevê, dentre as sanções impostas ao responsável pela 
+prática de ato de improbidade administrativa, a proibição de contratar com o Poder Público, inclusive por 
+intermédio de pessoa jurídica da qual seja sócio majoritário.
+15.3.
+Caso conste na Consulta de Situação do interessado a existência de Ocorrências Impeditivas Indiretas, o 
+gestor diligenciará para verificar se houve fraude por parte das empresas apontadas no Relatório de 
+Ocorrências Impeditivas Indiretas.
+15.4.
+A tentativa de burla será verificada por meio dos vínculos societários, linhas de fornecimento similares, 
+dentre outros.
+15.5.
+ O interessado será convocado para manifestação previamente a uma eventual negativa de contratação.
+15.6.
+ Caso atendidas as condições para contratação, a habilitação do interessado será verificada por meio dos 
+documentos de habilitação solicitados.
+15.7.
+É dever do interessado manter atualizada a respectiva documentação e encaminhar, quando solicitado 
+pela Administração, a respectiva documentação atualizada.
+15.8.
+ Não serão aceitos documentos de habilitação com indicação de CNPJ/CPF diferentes, salvo aqueles 
+legalmente permitidos.
+15.9.
+Se o interessado for a matriz, todos os documentos deverão estar em nome da matriz, e se o fornecedor 
+for a filial, todos os documentos deverão estar em nome da filial, exceto para atestados de capacidade 
+técnica, caso exigidos, e no caso daqueles documentos que, pela própria natureza, comprovadamente, 
+forem emitidos somente em nome da matriz.
+15.10.
+ Serão aceitos registros de CNPJ de fornecedor matriz e filial com diferenças de números de documentos 
+pertinentes ao CND e ao CRF/FGTS, quando for comprovada a centralização do recolhimento dessas 
+contribuições.
+15.11.
+ Para fins de habilitação, deverá o interessado comprovar os seguintes requisitos, que serão exigidos 
+conforme sua natureza jurídica:
+A HABILITAÇÃO JURÍDICA 
+15.12.
+Cédula de Identidade do representante legal da proponente;
+
+=== D05 PAGE 12 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 12 de 26
+15.13.
+Registro comercial, no caso de empresa individual; ato constitutivo, estatuto ou contrato social em 
+vigor, devidamente registrado e com alterações consolidadas, em se tratando de sociedades comerciais, e, 
+no caso de sociedades por ações, acompanhado de documentos de eleição de seus administradores; ou 
+inscrição do ato constitutivo, no caso de sociedades civis, acompanhada de prova de diretoria em exercício;
+15.14.
+Decreto de autorização, em se tratando de empresa ou sociedade estrangeira em funcionamento no 
+País, e ato de registro ou autorização para funcionamento expedido pelo órgão competente, quando a 
+atividade assim o exigir;
+15.15.
+ Declaração de comprovação do cumprimento do disposto no art. 68, VI, da Lei nº 14.133/21;
+15.16.
+Licença válida para funcionamento, contemplando o objeto deste CREDENCIAMENTO, fornecida pelos 
+órgãos sanitários competentes, se for o caso;
+15.17.
+Autorização de Funcionamento Especial, se necessário;
+15.18.
+Os documentos apresentados deverão estar acompanhados de todas as alterações ou da consolidação 
+respectiva.
+HABILITAÇÃO FISCAL, SOCIAL E TRABALHISTA 
+15.19.
+Prova de inscrição no Cadastro Nacional de Pessoas Jurídicas ou no Cadastro de Pessoas Físicas, 
+conforme o caso;
+15.20.
+ Prova de regularidade fiscal perante a Fazenda Nacional, mediante apresentação de certidão expedida 
+conjuntamente pela Secretaria da Receita Federal do Brasil (RFB) e pela Procuradoria-Geral da Fazenda 
+Nacional (PGFN), referente a todos os créditos tributários federais e à Dívida Ativa da União (DAU) por elas 
+administrados, ou Certidão Positiva com Efeitos de Negativa;
+15.21.
+Prova de regularidade com o Fundo de Garantia do Tempo de Serviço (FGTS);
+15.22.
+declaração de que não emprega menor de 18 anos em trabalho noturno, perigoso ou insalubre e não 
+emprega menor de 16 anos, salvo menor, a partir de 14 anos, na condição de aprendiz, nos termos do artigo 
+7°, XXXIII, da Constituição;
+15.23.
+Certidão Negativa de Débitos Trabalhistas, expedidas pela Justiça do Trabalho;
+15.24.
+Prova de regularidade com a Fazenda Estadual do domicílio ou sede do fornecedor, relativa à atividade 
+em cujo exercício contrata ou concorre;
+15.25.
+Prova de regularidade com a Fazenda Municipal do domicílio ou sede do fornecedor, relativa à atividade 
+em cujo exercício contrata ou concorre;
+15.26.
+Caso o fornecedor seja considerado isento dos tributos Estadual ou Municipal relacionados ao objeto 
+contratual, deverá comprovar tal condição mediante a apresentação de declaração da Fazenda respectiva 
+do seu domicílio ou sede, ou outra equivalente, na forma da lei.
+15.27.
+O fornecedor enquadrado como microempreendedor individual que pretenda auferir os benefícios do 
+tratamento diferenciado previstos na Lei Complementar n. 123, de 2006, estará dispensado da prova de 
+inscrição nos cadastros de contribuintes estadual e municipal.
+HABILITAÇÃO ECONÔMICO-FINANCEIRA
+
+=== D05 PAGE 13 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 13 de 26
+15.28.
+Certidão negativa de falência expedida pelo distribuidor da sede do fornecedor - Lei nº 14.133, de 2021, 
+art. 69, caput, inciso II); Quando no texto da certidão a que se refere, excluir os processos do PJE, será 
+obrigatória, também, a apresentação Certidão negativa de falência 1º e 2º Grau emitidas na forma da 
+Instrução Normativa do TJPE nº 07 de 02/06/2014, na Resolução do CNJ nº 185 e na Lei 11.419/2006, ou de 
+sua jurisdição, expedida pelo distribuidor da sede do licitante em processo judicial eletrônico;
+15.29.
+Balanço patrimonial, demonstração de resultado de exercício e demais demonstrações contábeis do 
+exercício social de 2024;
+ QUALIFICAÇÃO TÉCNICA 
+15.30.
+Atestado(s) de Capacidade Técnica fornecido(s) por pessoa jurídica de direito público ou privado, 
+comprovando que a interessada executou ou executa satisfatoriamente serviços compatíveis em 
+características, complexidade e natureza com o objeto deste credenciamento, devendo o atestado conter, 
+no mínimo, a identificação do emitente, endereço, telefone e demais informações necessárias para 
+eventual diligência da Administração.
+15.31.
+Comprovante de inscrição ativa da pessoa jurídica no Cadastro Nacional de Estabelecimentos de Saúde – 
+CNES, compatível com os serviços objeto deste credenciamento.
+15.32.
+Certificado de Registro e Regularidade da Pessoa Jurídica perante o Conselho Regional de Medicina – 
+CRM da jurisdição competente.
+15.33.
+Comprovação de que o Responsável Técnico indicado pela interessada possui inscrição regular junto ao 
+Conselho Regional de Medicina – CRM.
+15.34.
+ Comprovação de Registro de Qualificação de Especialista – RQE em Oftalmologia do Responsável 
+Técnico indicado para a execução dos serviços.
+15.35.
+Relação nominal dos profissionais médicos que atuarão na execução dos serviços, contendo nome 
+completo, número de inscrição no CRM e respectivo Registro de Qualificação de Especialista – RQE em 
+Oftalmologia.
+15.36.
+Comprovação de vínculo entre a interessada e os profissionais indicados para execução dos serviços, 
+mediante apresentação de contrato social, registro em carteira de trabalho, contrato de prestação de 
+serviços, termo de compromisso ou outro documento juridicamente válido.
+15.37.
+Caso o Responsável Técnico ou demais profissionais indicados não possuam registro no Estado de 
+Pernambuco, deverá ser apresentado o respectivo visto ou registro secundário perante o Conselho Regional 
+de Medicina de Pernambuco – CREMEPE, até a assinatura do Termo de Credenciamento.
+15.38.
+Licença Sanitária ou Alvará Sanitário vigente, expedido pelo órgão competente da Vigilância Sanitária 
+Estadual ou Municipal, compatível com as atividades objeto deste credenciamento.
+
+=== D05 PAGE 14 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 14 de 26
+15.39.
+Declaração da interessada de que dispõe de estrutura física, equipamentos, recursos humanos 
+especializados e condições operacionais adequadas para realização das consultas oftalmológicas, exames 
+diagnósticos, procedimentos cirúrgicos de catarata e acompanhamento pós-operatório previstos neste 
+Termo de Referência.
+15.40.
+Declaração de disponibilidade de centro cirúrgico devidamente licenciado e apto à realização dos 
+procedimentos oftalmológicos objeto deste credenciamento, quando os procedimentos forem realizados 
+em estrutura própria ou mediante parceria formalmente constituída.
+15.41.
+A Administração poderá promover diligências, inspeções técnicas e solicitar documentos 
+complementares, a qualquer tempo, para verificar a manutenção das condições de habilitação, da 
+capacidade operacional, da regularidade sanitária e da estrutura necessária à adequada execução dos 
+serviços credenciados
+16.
+MODELO DE EXECUÇÃO DO OBJETO
+Condições de execução
+ 16.1. A execução do objeto seguirá as seguintes dinâmicas:
+1.
+Início da execução do objeto: de imediato após assinatura de contrato.
+2.
+Os serviços serão prestados aos usuários que forem devidamente encaminhados regulação mediante 
+formulário de requisição específico, contendo autorização expressa.
+3.
+Os serviços serão executados mediante agendamento do dia, hora, local determinados, com o 
+fornecimento de preparos, orientações para a execução do procedimento, exames laboratoriais 
+específicos, quando necessário, para a realização dos procedimentos.
+4.
+O resultado do respectivo exame deverá ser analisado pelo profissional solicitante e caso seja necessário 
+realizar algum outro procedimento, o profissional deverá preencher corretamente o encaminhamento.
+5.
+Na execução do objeto deste credenciamento a empresa credenciada deverá manter cadastro dos 
+usuários do SUS encaminhados pela mesma, que permita o monitoramento, o controle e a supervisão 
+dos serviços.
+6.
+A empresa credenciada não poderá cobrar do paciente, ou seu acompanhante, qualquer 
+complementação aos valores fixados para os serviços prestados neste regulamento.
+7.
+As quantidades previstas neste Termo de Referência são estimativas, não obrigando o município 
+CREDENCIANTE a efetuar a contratação da totalidade estimada para cada categoria. SEGUIR 
+RENUMERANDO.
+8.
+Os serviços serão executados mediante agendamento do dia, hora, local determinados pela 
+CONTRATANTE, com o fornecimento de preparos, orientações para a execução do procedimento, 
+exames laboratoriais específicos, quando necessário, para a realização dos procedimentos.
+9.
+Não serão aceitos documentos de habilitação com indicação de CNPJ/CPF diferentes, salvo aqueles 
+legalmente permitidos.
+
+=== D05 PAGE 15 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 15 de 26
+10. Se o interessado for a matriz, todos os documentos deverão estar em nome da matriz, e se o fornecedor 
+for a filial, todos os documentos deverão estar em nome da filial, exceto para atestados de capacidade 
+técnica, caso exigidos, e no caso daqueles documentos que, pela própria natureza, comprovadamente, 
+forem emitidos somente em nome da matriz.
+11. O atendimento deverá ocorrer no período de até cinco dias, sendo três dias de consultas, exames, 
+cirurgias e dois dias para consulta do pós-operatório.
+12. A realização de consultas, exames e cirurgias, poderá ocorrer de forma concomitante. A cirurgia  deverá 
+ser iniciada logo após a realização da consulta e dos exames pré operatórios.
+13. A Contratada deverá informar ao paciente submetido ao procedimento cirúrgico, todas as datas de 
+retorno em material impresso.
+14. O local de atendimento dos pacientes submetidos ao procedimento cirúrgico, após 30 (trinta) dias, será 
+preferencialmente no local da realização do procedimento, mas poderá ser alterado e comunicado à 
+Contratada, de acordo com a decisão da Secretaria Municipal de Saúde, com obrigatoriedade de 
+comunicação prévia à Contratada.
+15. As consultas realizadas na fase pós-operatória não serão remuneradas, ficando na responsabilidade da 
+Contratada a realização desse procedimento no mesmo local da realização do atendimento itinerante, 
+excepcionalmente, na Sede da Contratada, nos casos de não comparecimento do paciente na data e 
+local agendado para o pós-operatório, devendo prevalecer a qualidade do atendimento ao paciente.
+16. Critérios de Inclusão no Atendimento:
+a.
+ O atendimento dos usuários a partir de 60 (sessenta) anos para consulta e realização de cirurgias de 
+catarata, se dará através, Avaliação e Auditoria da Secretaria Municipal de Saúde que deverá 
+obedecer aos critérios de acesso definidos, quais sejam:
+b.
+ Ter 60 (sessenta) anos ou mais;
+c.
+Ser residente ou domiciliado no município do Cabo de Santo Agostinho - PE;
+d.
+Apresentar as condições clínicas que justifiquem a necessidade do procedimento.
+17. Seguimento do Tratamento Pós-Cirúrgico:
+a.
+ A Unidade de Saúde definida pela Secretaria Municipal de Saúde deverá monitorar e orientar os 
+usuários contemplados com procedimento cirúrgico eletivo quanto à necessidade de possível 
+retorno para reavaliação da cirurgia realizada bem como, em caso de urgência, a qual serviço de 
+saúde recorrer a depender da complexidade do quadro. Ficando de responsabilidade do prestador 
+realizar o acompanhamento e tratamento das intercorrências que possam aparecer.
+b.
+A Contratada deve apresentar à Secretaria Municipal de Saúde protocolo que assegure garantia de 
+assistência na atenção pós-operatória continuada a todos os pacientes submetidos a cirurgias, 
+dando conhecimento ao paciente verbalmente e por escrito, das instruções relativas aos cuidados 
+pós-operatórios, bem como a informação da Unidade para atendimento de eventuais ocorrências, 
+não ultrapassando às 48 (quarenta e oito) horas desde a sinalização do usuário e o atendimento 
+propriamente dito.
+
+=== D05 PAGE 16 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 16 de 26
+c.
+ Todos os pacientes operados terão direito a pós-operatório, pelo prazo de 06 (seis) meses, para 
+qualquer intercorrência diretamente relacionada com o procedimento cirúrgico realizado, 
+inclusive, cirurgias secundárias (retina, glaucoma).
+16.2 Local e horário da prestação dos serviços:
+1.
+ Serviços serão executados de forma indireta, em regime de empreitada, por preço unitário, sem vínculo 
+empregatício, nas instalações próprias da CREDENCIANTE. Não poderão os pacientes sofrer qualquer 
+tipo de discriminação ou cobrança pelos serviços.
+2.
+Os serviços serão executados na Rede Municipal conforme definição da Secretaria de Saúde. 
+3.
+ O resultado do exame deve ser entregue ao usuário ou responsável, num prazo de 05 (cinco) dias úteis.
+17.
+MODELO DE GESTÃO DO CONTRATO
+17.1.
+O contrato deverá ser executado fielmente pelas partes, de acordo com as cláusulas avençadas e as 
+normas da Lei nº 14.133, de 2021, e cada parte responderá pelas consequências de sua inexecução total ou 
+parcial.
+17.2.
+Em caso de impedimento, ordem de paralisação ou suspensão do contrato, o cronograma de execução 
+será prorrogado automaticamente pelo tempo correspondente, anotadas tais circunstâncias mediante 
+simples apostila.
+17.3.
+As comunicações entre o órgão ou entidade e a contratada devem ser realizadas por escrito sempre que 
+o ato exigir tal formalidade, admitindo-se o uso de mensagem eletrônica para esse fim.
+17.4.
+O órgão ou entidade poderá convocar representante da empresa para adoção de providências que 
+devam ser cumpridas de imediato.
+17.5.
+Após a assinatura do contrato o órgão ou entidade poderá convocar o representante da empresa 
+contratada para reunião inicial para apresentação do plano de fiscalização, que conterá informações acerca 
+das obrigações contratuais, dos mecanismos de fiscalização, das estratégias para execução do objeto, do 
+plano complementar de execução da contratada, quando houver, do método de aferição dos resultados e 
+das sanções aplicáveis, dentre outros.
+17.6.
+Vistoria
+Não há necessidade de realização de avaliação prévia do local de execução dos serviços.
+Fiscalização
+17.7.
+A execução do contrato deverá ser acompanhada e fiscalizada pelo(s) fiscal(is) do contrato, ou pelos 
+respectivos substitutos.
+Fiscalização Técnica
+17.8.
+O fiscal técnico do contrato acompanhará a execução do contrato, para que sejam cumpridas todas as 
+condições estabelecidas no contrato, de modo a assegurar os melhores resultados para a Administração. 
+(Decreto nº 11.246, de 2022, art. 22, VI);
+17.9.
+O fiscal técnico do contrato anotará no histórico de gerenciamento do contrato todas as ocorrências 
+relacionadas à execução do contrato, com a descrição do que for necessário para a regularização das faltas 
+ou dos defeitos observados. (Lei nº 14.133, de 2021, art. 117, §1º e Decreto nº 11.246, de 2022, art. 22, II);
+
+=== D05 PAGE 17 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 17 de 26
+17.10.
+Identificada qualquer inexatidão ou irregularidade, o fiscal técnico do contrato emitirá notificações para 
+a correção da execução do contrato, determinando prazo para a correção. (Decreto nº 11.246, de 2022, art. 
+22, III); 
+17.11.
+O fiscal técnico do contrato informará ao gestor do contato, em tempo hábil, a situação que demandar 
+decisão ou adoção de medidas que ultrapassem sua competência, para que adote as medidas necessárias e 
+saneadoras, se for o caso. (Decreto nº 11.246, de 2022, art. 22, IV);
+17.12.
+No caso de ocorrências que possam inviabilizar a execução do contrato nas datas aprazadas, o fiscal 
+técnico do contrato comunicará o fato imediatamente ao gestor do contrato. (Decreto nº 11.246, de 2022, 
+art. 22, V);
+17.13.
+O fiscal técnico do contrato comunicará ao gestor do contrato, em tempo hábil, o término do contrato 
+sob sua responsabilidade, com vistas à tempestiva renovação ou à prorrogação contratual (Decreto nº 
+11.246, de 2022, art. 22, VII).
+Fiscalização Administrativa
+17.14.
+O fiscal administrativo do contrato verificará a manutenção das condições de habilitação da contratada, 
+acompanhará o empenho, o pagamento, as garantias, as glosas e a formalização de apostilamento e termos 
+aditivos, solicitando quaisquer documentos comprobatórios pertinentes, caso necessário (Art. 23, I e II, do 
+Decreto nº 11.246, de 2022).
+17.15.
+Caso ocorra descumprimento das obrigações contratuais, o fiscal administrativo do contrato atuará 
+tempestivamente na solução do problema, reportando ao gestor do contrato para que tome as 
+providências cabíveis, quando ultrapassar a sua competência; (Decreto nº 11.246, de 2022, art. 23, IV).
+Gestor do Contrato
+17.16.
+O gestor do contrato coordenará a atualização do processo de acompanhamento e fiscalização do 
+contrato contendo todos os registros formais da execução no histórico de gerenciamento do contrato, a 
+exemplo da ordem de serviço, do registro de ocorrências, das alterações e das prorrogações contratuais, 
+elaborando relatório com vistas à verificação da necessidade de adequações do contrato para fins de 
+atendimento da finalidade da administração. (Decreto nº 11.246, de 2022, art. 21, IV).
+17.17.
+O gestor do contrato acompanhará os registros realizados pelos fiscais do contrato, de todas as 
+ocorrências relacionadas à execução do contrato e as medidas adotadas, informando, se for o caso, à 
+autoridade superior àquelas que ultrapassarem a sua competência. (Decreto nº 11.246, de 2022, art. 21, II). 
+17.18.
+O gestor do contrato acompanhará a manutenção das condições de habilitação da contratada, para fins 
+de empenho de despesa e pagamento, e anotará os problemas que obstem o fluxo normal da liquidação e 
+do pagamento da despesa no relatório de riscos eventuais. (Decreto nº 11.246, de 2022, art. 21, III). 
+17.19.
+O gestor do contrato emitirá documento comprobatório da avaliação realizada pelos fiscais técnico, 
+administrativo e setorial quanto ao cumprimento de obrigações assumidas pelo contratado, com menção 
+ao seu desempenho na execução contratual, baseado nos indicadores objetivamente definidos e aferidos, e 
+a eventuais penalidades aplicadas, devendo constar do cadastro de atesto de cumprimento de obrigações. 
+(Decreto nº 11.246, de 2022, art. 21, VIII). 
+17.20.
+ O gestor do contrato tomará providências para a formalização de processo administrativo de 
+responsabilização para fins de aplicação de sanções, a ser conduzido pela comissão de que trata o art. 158 
+da Lei nº 14.133, de 2021, ou pelo agente ou pelo setor com competência para tal, conforme o caso. 
+(Decreto nº 11.246, de 2022, art. 21, X). 
+
+=== D05 PAGE 18 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 18 de 26
+17.21.
+O gestor do contrato deverá elaborar relatório final com informações sobre a consecução dos objetivos 
+que tenham justificado a contratação e eventuais condutas a serem adotadas para o aprimoramento das 
+atividades da Administração. (Decreto nº 11.246, de 2022, art. 21, VI). 
+17.22.
+O gestor do contrato deverá enviar a documentação pertinente ao setor de contratos para a 
+formalização dos procedimentos de liquidação e pagamento, no valor dimensionado pela fiscalização e 
+gestão nos termos do contrato.
+18.
+DA DOTAÇÃO ORÇAMENTÁRIA
+18.1.
+As despesas decorrentes da presente contratação correrão à conta de recursos específicos consignados 
+no Orçamento.
+1. A contratação será atendida pela seguinte dotação:
+As despesas decorrentes desta contratação estão programadas em dotação orçamentária própria, 
+prevista no orçamento da Secretaria Municipal de Saúde do Cabo de Santo Agostinho, na seguinte 
+classificação:
+ 
+PROGRAMA
+ 
+(2033)
+ 
+–
+ 
+MÉDIA
+ 
+COMPLEXIDADE:
+ 
+ 
+SUS/MS
+FUNÇÃO: 10 - SAÚDE
+SUB-FUNÇÃO: 302- ASSISTÊNCIA HOSPITALAR E LABORATORIAL 
+PROGRAMA: 160 - ATENÇÃO ESPECIALIZADA À SAÚDE DA POPULAÇÃO
+AÇÃO: 4.1530 - MANUTENÇÃO QUALIFICAÇÃO E FORTALECIMENTO DAS POLÍTICAS DA REDE DE 
+ATENÇÃO ESPECIALIZADA.
+DESPESA: 219  
+ 
+ELEMENTO
+ 
+DE
+ 
+DESPESA:
+ 
+3390-39
+18.2.
+A dotação relativa aos exercícios financeiros subsequentes será indicada após aprovação da Lei 
+Orçamentária respectiva e liberação dos créditos correspondentes, mediante apostilamento.
+19.
+DAS PENALIDADE E SANÇÕES
+19.1.
+ Comete infração administrativa, nos termos da Lei nº 14.133, de 2021, a CREDENCIADA que:
+A.
+der causa à inexecução parcial do credenciamento;
+B.
+der causa à inexecução parcial do credenciamento que cause grave dano à Administração ou ao 
+funcionamento dos serviços públicos ou ao interesse coletivo;
+C.
+der causa à inexecução total do credenciamento;
+D.
+ensejar o retardamento da execução ou da entrega do objeto da contratação sem motivo 
+justificado;
+E.
+apresentar documentação falsa ou prestar declaração falsa durante a execução do credenciamento
+F.
+praticar ato fraudulento na execução do credenciamento;
+G.
+comportar-se de modo inidôneo ou cometer fraude de qualquer natureza;
+H.
+praticar ato lesivo previsto no art. 5º da Lei nº 12.846, de 1º de agosto de 2013.
+I.
+Serão aplicadas à CREDENCIADA que incorrer nas infrações acima descritas as seguintes sanções:
+
+=== D05 PAGE 19 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 19 de 26
+J.
+Advertência, quando a CREDENCIADA der causa à inexecução parcial do contrato, sempre que não 
+se justificar a imposição de penalidade mais grave (art. 156, §2º, da Lei nº 14.133, de 2021);
+K.
+Impedimento de licitar e contratar, quando praticadas as condutas descritas nas alíneas “b”, “c” e 
+“d” do subitem acima deste Contrato, sempre que não se justificar a imposição de penalidade mais 
+grave (art. 156, § 4º, da Lei nº 14.133, de 2021);
+L.
+Declaração de inidoneidade para licitar e contratar, quando praticadas as condutas descritas nas 
+alíneas “e”, “f”, “g” e “h” do subitem acima deste Contrato, bem como nas alíneas “b”, “c” e “d”, que 
+justifiquem a imposição de penalidade mais grave (art. 156, §5º, da Lei nº 14.133, de 2021).
+2. Multa, por descumprimento de prazos e condições ajustados, conforme classificação da gravidade da 
+inconformidade diagnosticada pelo Contratante, seguindo, ainda, a tabela de classificação de 
+inconformidades, nos seguintes termos:
+a) para inconformidade LEVE, será aplicada multa na razão de 0,05% (cinco centésimos por cento) ao dia, 
+sobre o valor global do item/grupo, até 30 (trinta) dias de atraso, podendo, justificadamente, ser cancelada a 
+nota de empenho e/ou rescindido o contrato, nas seguintes situações:
+1. Pela não entrega de qualquer documentação solicitada/exigida, nos prazos previstos, e
+2. Pelo retardamento da execução ou da entrega do objeto da contratação sem motivo justificado.
+b) para inconformidade LEVE, quando do descumprimento de qualquer outra obrigação convencionada, será 
+aplicada multa na razão de 1% (um por cento), sobre o valor global do item/grupo, dentre elas:
+1. não enviar a proposta adequada ao último lance ofertado ou após a negociação;
+2. recusar-se a enviar o detalhamento da proposta, quando exigível;
+3. pedir para ser desclassificado, quando encerrada a fase competitiva;
+4. deixar de apresentar amostra, quando exigível;
+5. apresentar amostra ou proposta em desacordo com as especificações do Edital.
+c) para inconformidade MODERADA, será aplicada multa de 10% (dez por cento), sobre o valor da parcela 
+inadimplida, podendo, justificadamente, ser cancelada a nota de empenho e/ou rescindido o contrato, nas 
+seguintes situações:
+1. pela entrega do objeto em desacordo com o solicitado, quando não houver a pronta adequação no 
+prazo fixado, e pela não manutenção da proposta, salvo em decorrência de fato superveniente, 
+devidamente justificado.
+d) para inconformidade GRAVE:
+1. será aplicada multa de 15% (quinze por cento), sobre o valor global do item/grupo, pela não 
+celebração do contrato ou não entrega da documentação exigida para a contratação, quando 
+convocado dentro do prazo de validade de sua proposta;
+2. será aplicada multa de 0,1% (um décimo por cento), ao dia, sobre o valor da parcela inadimplida, 
+até o limite de 30% (trinta por cento), pelo atraso injustificado na entrega, em prazo superior a 30 
+
+=== D05 PAGE 20 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 20 de 26
+(trinta) dias consecutivos, podendo, justificadamente, ser cancelada a nota de empenho e/ou 
+rescindido o contrato;
+3. será aplicada multa de 15% (quinze por cento) da parcela inadimplida, podendo, também, ser 
+cancelada a nota de empenho e/ou rescindido o contrato, pela inexecução parcial do objeto, salvo 
+quando causar grave dano à Administração, ao funcionamento dos serviços públicos ou ao interesse 
+coletivo, será aplicada a penalidade correspondente, e
+4. será aplicada multa na razão de 15% (quinze por cento), sobre o valor global do item/grupo quando 
+da subcontratação não permitida, podendo, também, ser cancelada a nota de empenho e/ou 
+rescindido o contrato.
+e) para inconformidade GRAVÍSSIMA:
+1. será aplicada multa de 20% (vinte por cento) da parcela inadimplida, podendo, também, ser 
+cancelada a nota de empenho e/ou rescindido o contrato, pela inexecução total do objeto, e
+2. será aplicada multa de 30% (trinta por cento) da parcela inadimplida, podendo, também, ser 
+cancelada a nota de empenho e/ou rescindido o contrato, pela inexecução parcial do objeto que 
+cause grave dano à Administração, ao funcionamento dos serviços públicos ou ao interesse coletivo.
+Além das multas previstas acima, a Contratada, quando aplicável, estará sujeita às seguintes, por ocorrência, 
+fixadas com base no valor total da contratação:
+   INFRAÇÃO
+PERCENTUAL
+Pessoa não credenciada na obra/serviço
+0,2% (DOIS DÉCIMOS POR CENTO) DO VALOR 
+TOTAL DA CONTRATAÇÃO.
+Utilização de material em desacordo com as especificações
+Não preenchimento de diário de obra/serviço
+Utilização de pessoal sem uniforme que identifique a 
+Contratada
+Utilização de equipamentos em más condições
+Desatendimento de instrução da fiscalização de contrato
+Não comparecimento na obra do responsável técnico indicado 
+na atestação de qualificação técnico-profissional quando 
+convocado pela fiscalização
+Veículos e equipamentos em quantidades inadequadas à 
+execução da obra/serviço
+Não manter o local da obra/serviço livre de entulhos e sobras
+Não efetuar a limpeza do local de realização da obra/serviço
+19.2 Quando da reincidência em irregularidades, será dobrada a multa correspondente à infração cometida, 
+conforme subitens anteriores, até o limite de 30% (trinta por cento)
+
+=== D05 PAGE 21 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 21 de 26
+19.3 A aplicação das sanções previstas neste Contrato não exclui, em hipótese alguma, a obrigação de reparação 
+integral do dano causado ao Contratante (art. 156, §9º, da Lei nº 14.133, de 2021)
+19.4 Todas as sanções previstas neste Contrato poderão ser aplicadas cumulativamente com a multa (art. 156, 
+§7º, da Lei nº 14.133, de 2021).
+19.5 Antes da aplicação da multa será facultada a defesa do interessado no prazo de 15 (quinze) dias úteis, 
+contado da data de sua intimação (art. 157, da Lei nº 14.133, de 2021)
+19.6 Se a multa aplicada e as indenizações cabíveis forem superiores ao valor do pagamento eventualmente 
+devido pelo Contratante ao Contratado, além da perda desse valor, a diferença será descontada da garantia 
+prestada ou será cobrada judicialmente (art. 156, §8º, da Lei nº 14.133, de 2021).
+19.7 Previamente ao encaminhamento à cobrança judicial, a multa poderá ser recolhida administrativamente no 
+prazo máximo de 30 (trinta) dias, a contar da data do recebimento da comunicação enviada pela autoridade 
+competente.
+19.8 A aplicação das sanções realizar-se-á em processo administrativo que assegure o contraditório e a ampla 
+defesa ao Contratado, observando-se o procedimento previsto no caput e parágrafos do art. 158 da Lei nº 
+14.133, de 2021, para as penalidades de impedimento de licitar e contratar e de declaração de inidoneidade para 
+licitar ou contratar
+19.9 Na aplicação das sanções serão considerados (art. 156, §1º, da Lei nº 14.133, de 2021):
+a)
+A natureza e a gravidade da infração cometida;
+b)
+As peculiaridades do caso concreto;
+c)
+As circunstâncias agravantes ou atenuantes;
+d)
+Os danos que dela provierem para o Contratante;
+e)
+A implantação ou o aperfeiçoamento de programa de integridade, conforme normas e orientações dos 
+órgãos de controle.
+19.10 Os atos previstos como infrações administrativas na Lei nº 14.133, de 2021, ou em outras leis de licitações 
+e contratos da Administração Pública que também sejam tipificados como atos lesivos na Lei nº 12.846, de 2013, 
+serão apurados e julgados conjuntamente, nos mesmos autos, observados o rito procedimental e autoridade 
+competente definidos na referida Lei (art. 159).
+19.11 A personalidade jurídica do Contratado poderá ser desconsiderada sempre que utilizada com abuso do 
+direito para facilitar, encobrir ou dissimular a prática dos atos ilícitos previstos neste Contrato ou para provocar 
+confusão patrimonial, e, nesse caso, todos os efeitos das sanções aplicadas à pessoa jurídica serão estendidos 
+aos seus administradores e sócios com poderes de administração, à pessoa jurídica sucessora ou à empresa do 
+mesmo ramo com relação de coligação ou controle, de fato ou de direito, com o Contratado, observados, em 
+todos os casos, o contraditório, a ampla defesa e a obrigatoriedade de análise jurídica prévia (art. 160, da Lei nº 
+14.133, de 2021)
+
+=== D05 PAGE 22 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 22 de 26
+19.12 O Contratante deverá, no prazo máximo 15 (quinze) dias úteis, contado da data de aplicação da sanção, 
+informar e manter atualizados os dados relativos às sanções por ela aplicadas, para fins de publicidade no 
+Cadastro Nacional de Empresas Inidôneas e Suspensas (Ceis) e no Cadastro Nacional de Empresas Punidas 
+(Cnep), instituídos no âmbito do Poder Executivo Federal. (Art. 161, da Lei nº 14.133, de 2021).
+19.13 As sanções de impedimento de licitar e contratar e declaração de inidoneidade para licitar ou contratar são 
+passíveis de reabilitação na forma do art. 163 da Lei nº 14.133/21.
+19.14 Os débitos do contratado para com a Administração contratante, resultantes de multa administrativa e/ou 
+indenizações, não inscritos em dívida ativa, poderão ser compensados, total ou parcialmente, com os créditos 
+devidos pelo referido órgão decorrentes deste mesmo contrato ou de outros contratos administrativos que o 
+contratado possua com o mesmo órgão ora contratante, na forma da Instrução Normativa SEGES/ME nº 26, de 
+13 de abril de 2022.
+20.
+DOS CRITÉRIOS PARA PAGAMENTO
+20.1.
+A avaliação da execução do objeto será aferida da qualidade da prestação dos serviços.
+20.2.
+O(s) pagamento(s) será(ão) realizado(s) em até 30 (trinta) dias após a entrega do objeto/prestação dos 
+serviços, observado o cronograma de pagamento estabelecido pela Prefeitura Municipal do Cabo de Santo 
+Agostinho - PE, em conformidade com art. 141 da Lei 14.133/2021.
+20.3.
+ A credenciada deverá apresentar mensalmente, até o 5º (quinto) dia útil após a realização do serviço a 
+produção em BPA (Boletim de Produção Ambulatorial), referentes aos serviços efetivamente realizados e 
+autorizados no mês de referência.
+20.4.
+Após a emissão do relatório consolidado do arquivo TXT do SIA/SUS, o Fiscal do Contrato autorizará a 
+emissão da Nota Fiscal dos serviços realizados, a qual deverá ser encaminhada, no prazo máximo de 05 
+(cinco) dias úteis à Secretaria Municipal de Saúde, para as providências necessárias no prazo e só serão 
+efetuados pagamentos das Notas Fiscais já devidamente atestadas pelo servidor responsável pela 
+fiscalização.
+20.5.
+A rejeição dos procedimentos pelo Programa SIA/SUS será notificada à contratada para correção, se for 
+o caso, devendo eles serem reapresentados num prazo máximo de 03 (três) meses, sendo o pagamento 
+realizado no mês subsequente ao da reapresentação;
+20.6.
+Nenhum pagamento será efetuado à Contratada enquanto pendente de liquidação em qualquer 
+obrigação que lhe tenha sido imposta, em decorrência de penalidade ou inadimplemento, sem que isso 
+gere direito a qualquer compensação.
+20.7.
+Apresentada a Nota Fiscal caberá ao fiscal do contrato atestar a regular a prestação dos serviços, 
+encaminhando documento para as providencias relativas ao pagamento aprovados pela fiscalização.
+20.8.
+7.7 O CONTRATANTE não se responsabiliza pelo pagamento de notas fiscais sem a apresentação das 
+respectivas requisições expedidas e assinadas pelo Departamento responsável
+20.9.
+Liquidação
+
+=== D05 PAGE 23 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 23 de 26
+20.10.
+A Nota Fiscal ou Fatura deverá ser obrigatoriamente acompanhada da comprovação da regularidade 
+fiscal, constatada mediante consulta aos sítios eletrônicos oficiais ou à documentação mencionada no art. 
+68 da Lei nº 14.133/2021.
+20.11.
+A Administração deverá realizar consulta para: a) verificar a manutenção das condições de habilitação 
+exigidas; b) identificar possível razão que impeça a contratação no âmbito do órgão ou entidade, tais como 
+a proibição de contratar com a Administração ou com o Poder Público, bem como ocorrências impeditivas 
+indiretas (INSTRUÇÃO NORMATIVA Nº 3, DE 26 DE ABRIL DE 2018).
+20.12.
+Constatando-se, a situação de irregularidade do contratado, será providenciada sua notificação, por 
+escrito, para que, no prazo de 5 (cinco) dias úteis, regularize sua situação ou, no mesmo prazo, apresente 
+sua defesa. O prazo poderá ser prorrogado uma vez, por igual período, a critério do contratante.
+20.13.
+Não havendo regularização ou sendo a defesa considerada improcedente, o contratante deverá 
+comunicar aos órgãos responsáveis pela fiscalização da regularidade fiscal quanto à inadimplência do 
+contratado, bem como quanto à existência de pagamento a ser efetuado, para que sejam acionados os 
+meios pertinentes e necessários para garantir o recebimento de seus créditos. 
+20.14.
+Persistindo a irregularidade, o contratante deverá adotar as medidas necessárias à rescisão contratual 
+nos autos do processo administrativo correspondente, assegurada ao contratado a ampla defesa.
+20.15.
+Havendo a efetiva execução do objeto, os pagamentos serão realizados normalmente, até que se decida 
+pela rescisão do contrato, caso o contratado não regularize sua situação. 
+Prazo de pagamento
+20.16.
+O pagamento será mensal e efetuado em até 30 (trinta) dias após o recebimento e o atesto/aprovação 
+das Notas Fiscais/Fatura, decorrentes da efetiva prestação dos serviços.
+20.17.
+O pagamento correspondente aos serviços efetivamente prestados dar-se-á através de crédito em conta 
+corrente indicada pela CONTRATADA;
+20.18.
+A Secretaria Municipal de Saúde reserva-se no direito de suspender cautelarmente o pagamento, caso 
+os serviços estejam sendo realizados em desacordo com as especificações constantes no Termo de 
+Referência, no Edital e no Termo de Credenciamento, sem prejuízo de abertura de processo administrativo 
+específico para apuração das responsabilidades.
+20.19.
+Para fazer jus ao pagamento o CREDENCIADO deverá comprovar a sua adimplência com a Seguridade 
+Social (CND), com o FGTS (CRF) e apresentar Certidão da Dívida Ativa da União expedida pela PGFN, Certidão 
+Negativa de Débitos Trabalhistas e a Certidão Negativa de Débitos Tributos e Contribuições Federais 
+expedida pela SRF.
+20.20.
+A Nota Fiscal deverá ser emitida em nome do Fundo Municipal de Saúde do Cabo de Santo Agostinho - 
+PE.
+20.21.
+ Nos casos de eventuais atrasos de pagamento, verificados por culpa única e exclusiva da 
+CONTRATANTE, a taxa de atualização financeira sobre os valores devidos à CONTRATADA será calculada 
+mediante a aplicação da seguinte fórmula:
+
+=== D05 PAGE 24 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 24 de 26
+EM = I x N x VP
+20.22.
+Onde:  
+20.23.
+ A atualização financeira será incluída na Nota Fiscal/Fatura do mês seguinte ao da ocorrência
+21.
+DA EXTINÇÃO CONTRATUAL
+21.1.
+ O credenciamento será extinto quando vencido o prazo nele estipulado, independentemente de terem 
+sido cumpridas ou não as obrigações de ambas as partes contraentes.
+21.2.
+ O credenciamento poderá ser extinto antes do prazo nele fixado, sem ônus para o contratante, quando 
+este não dispuser de créditos orçamentários para sua continuidade ou quando entender que o contrato não 
+mais lhe oferece vantagem.
+21.3.
+ A extinção nesta hipótese ocorrerá na próxima data de aniversário do contrato, desde que haja a 
+notificação do contratado pelo contratante nesse sentido com pelo menos 2 (dois) meses de antecedência 
+desse dia.
+21.4.
+ Caso a notificação da não-continuidade do contrato de que trata este subitem ocorra com menos de 2 
+(dois) meses da data de aniversário, a extinção contratual ocorrerá após 2 (dois) meses da data da 
+comunicação.
+21.5.
+ O contrato pode ser extinto antes de cumpridas as obrigações nele estipuladas, ou antes do prazo nele 
+fixado, por algum dos motivos previstos no artigo 137 da Lei nº 14.133/21, bem como amigavelmente, 
+assegurados o contraditório e a ampla defesa. Nesta hipótese, aplicam-se também os artigos 138 e 139 da 
+mesma Lei.
+
+=== D05 PAGE 25 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 25 de 26
+21.6.
+ A alteração social ou a modificação da finalidade ou da estrutura da empresa não ensejará a rescisão se 
+não restringir sua capacidade de concluir o contrato. Se a operação implicar mudança da pessoa jurídica 
+contratada, deverá ser formalizado termo aditivo para alteração subjetiva.
+21.7.
+ O termo de rescisão, sempre que possível, será precedido:
+21.8.
+a) Balanço dos eventos contratuais já cumpridos ou parcialmente cumpridos;
+21.9.
+b) Relação dos pagamentos já efetuados e ainda devidos;
+21.10.
+c) Indenizações e multas.
+21.11.
+O contrato poderá ser extinto:
+21.12.
+ Caso se constate que o contratado mantém vínculo de natureza técnica, comercial, econômica, 
+financeira, trabalhista ou civil com dirigente do órgão ou entidade contratante ou com agente público que 
+tenha desempenhado função na licitação no processo de contratação direta ou atue na fiscalização ou na 
+gestão do contrato, ou que deles seja cônjuge, companheiro ou parente em linha reta, colateral ou por 
+afinidade, até o terceiro grau (art. 14, inciso IV, da Lei n.º 14.133, de 2021);
+21.13.
+Caso se constate que a pessoa jurídica contratada possui administrador ou sócio com poder de direção, 
+familiar de detentor de cargo em comissão ou função de confiança que atue na área responsável pela 
+demanda ou contratação ou de autoridade a ele hierarquicamente superior no âmbito do órgão 
+contratante (art. 3º, § 3º, do Decreto n.º 7.203, de 4 de junho de 2010).
+22.
+ESTIMATIVAS DO VALOR DA CONTRATAÇÃO
+22.1.
+ O valor estimado desta contratação é de R$6.505.193,28 (Seis milhões, quinhentos e cinco mil, 
+cento e noventa e três reais e vinte e oito centavos).
+22.2.
+ O pagamento dos itens fornecidos ocorrerá de acordo com o estabelecido na Minuta de 
+Contrato de Credenciamento.
+22.3.
+ O contratado regularmente optante pelo Simples Nacional, nos termos da Lei Complementar nº 123, de 
+2006, não sofrerá a retenção tributária quanto aos impostos e contribuições abrangidos por aquele regime. 
+No entanto, o pagamento ficará condicionado à apresentação de comprovação, por meio de documento 
+oficial, de que faz jus ao tratamento tributário favorecido previsto na referida Lei Complementar.
+ 
+Cabo de Santo Agostinho - PE, 11 de Março de 2026
+_______________________________________
+Joabe da Silva 
+Superintendência da atenção primária 
+
+=== D05 PAGE 26 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+SECRETARIA MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 26 de 26
+________________________________________ 
+Kátia Simony de Sá Carvalho 
+Diretora Geral 
+________________________________________
+Antônio Fernando Amato
+Secretário Executivo 
+

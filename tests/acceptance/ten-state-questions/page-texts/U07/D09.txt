@@ -1,0 +1,151 @@
+=== D09 PAGE 1 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 1 de 3
+MEMÓRIA DE CÁLCULO
+ 
+PROCESSO Nº 4100047/2026
+ 
+OBJETO: Credenciamento de pessoa jurídica para prestação de serviços de cirurgias de catarata, incluindo 
+consultas, exames, procedimentos cirúrgicos e acompanhamento pós-operatório.
+1. BASES UTILIZADAS PARA O DIMENSIONAMENTO
+O dimensionamento dos quantitativos previstos no Termo de Referência foi realizado com base nos seguintes 
+critérios:
+I
+ 
+–
+ 
+Demanda
+ 
+reprimida
+ 
+registrada
+ 
+no
+ 
+sistema
+ 
+de
+ 
+regulação
+ 
+municipal;
+II – Projeção de crescimento da demanda ao longo da vigência contratual;
+III
+ 
+–
+ 
+Parâmetro
+ 
+populacional
+ 
+do
+ 
+município;
+IV – Critério assistencial relacionado à natureza dos procedimentos oftalmológicos.
+2. DEMANDA REPRIMIDA ATUAL
+Conforme dados extraídos do sistema de regulação, o município apresenta, atualmente, aproximadamente:
+●
+ 3.881 solicitações pendentes para atendimento oftalmológico.
+Ressalta-se que este quantitativo representa a demanda existente em determinado momento, sendo esta 
+dinâmica e sujeita a crescimento contínuo.
+3. PROJEÇÃO DA DEMANDA
+Considerando:
+●
+O ingresso contínuo de novos pacientes na rede;
+●
+O envelhecimento populacional (fator diretamente relacionado à incidência de catarata);
+●
+ A necessidade de redução da demanda reprimida;
+Adotou-se uma estimativa ampliada para cobertura anual da demanda, evitando a manutenção de filas 
+assistenciais.
+Documento assinado eletronicamente por RICARDA SAMARA DA SILVA BEZERRA, em 08/06/2026 - 16:06:20, conforme horário oficial de Brasília. Com fundamento no art. 6º, § 1º, do Decreto nº 8.539, de 8
+de outubro de 2015. Autenticidade do documento pode ser verificada em https://www.bid.startgov.com.br/validacao, informando o código verificador: f9730ff2-2b42-4f19-8ed0-9761402ef41e
+
+=== D09 PAGE 2 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 2 de 3
+4. CRITÉRIO ASSISTENCIAL
+Os procedimentos oftalmológicos possuem características específicas que impactam diretamente o quantitativo 
+estimado:
+●
+Um mesmo paciente pode demandar múltiplos atendimentos (consulta inicial, exames diagnósticos, 
+cirurgia e retornos);
+●
+Os procedimentos podem ser realizados por olho, sendo comum a necessidade de tratamento bilateral;
+●
+Um paciente pode realizar exames em ambos os olhos, ainda que apenas um necessite de intervenção 
+cirúrgica.
+Dessa forma, a quantidade de procedimentos é superior ao número de pacientes cadastrados.
+5. ESTIMATIVA DE ATENDIMENTOS
+Considerando a demanda atual (3.881 pacientes) e a necessidade de cobertura ampliada ao longo de 12 meses, 
+foi adotada a seguinte lógica simplificada:
+●
+ Média estimada de 3 a 5 procedimentos por paciente ( exames e cirurgia);
+●
+Possibilidade de atendimento bilateral (até 2 procedimentos cirúrgicos por paciente, quando indicado);
+●
+ Inclusão de novos casos ao longo do período.
+Com base nesses parâmetros, projetou-se quantitativo suficiente para:
+●
+Eliminação da demanda reprimida existente;
+●
+Atendimento da demanda futura durante a vigência contratual;
+●
+ Garantia de continuidade do cuidado (pré, intra e pós-operatório).
+6. VALOR ESTIMADO
+O valor global estimado de R$ 6.505.193,28 refere-se ao custo anual projetado, considerando:
+●
+ Quantitativos estimados de procedimentos;
+Documento assinado eletronicamente por RICARDA SAMARA DA SILVA BEZERRA, em 08/06/2026 - 16:06:20, conforme horário oficial de Brasília. Com fundamento no art. 6º, § 1º, do Decreto nº 8.539, de 8
+de outubro de 2015. Autenticidade do documento pode ser verificada em https://www.bid.startgov.com.br/validacao, informando o código verificador: f9730ff2-2b42-4f19-8ed0-9761402ef41e
+
+=== D09 PAGE 3 ===
+ESTADO DE PERNAMBUCO
+PREFEITURA MUNICIPAL DO CABO DE SANTO AGOSTINHO
+FUNDO MUNICIPAL DE SAÚDE
+Prefeitura Municipal do Cabo de Santo Agostinho – PE | CNPJ: 11.294.402/0001-62
+Rua Manoel Queirós da Silva, nº 145, Torrinha, Cabo de Santo Agostinho, Pernambuco, Brasil
+www.cabo.pe.gov.br
+Página 3 de 3
+●
+ Valores unitários baseados na Tabela SUS (SIGTAP);
+●
+ Pagamento condicionado à produção efetivamente realizada e validada.
+Ressalta-se que o valor estimado não implica obrigatoriedade de execução total, sendo utilizado exclusivamente 
+para fins de planejamento e reserva orçamentária.
+7. CONSIDERAÇÕES FINAIS
+A presente memória de cálculo foi elaborada com base em critérios técnicos e assistenciais, visando garantir a 
+adequada cobertura da demanda oftalmológica do município, com foco na redução da fila de espera e ampliação 
+do acesso aos serviços de saúde.
+Os quantitativos estimados refletem a necessidade real da rede pública, considerando não apenas a demanda 
+atual, mas também sua evolução ao longo do tempo.
+ 
+Cabo de Santo Agostinho - PE, 8 de Junho de 2026
+ 
+________________________________________
+Ricarda Samara da Silva Bezerra
+Secretaria
+Documento assinado eletronicamente por RICARDA SAMARA DA SILVA BEZERRA, em 08/06/2026 - 16:06:20, conforme horário oficial de Brasília. Com fundamento no art. 6º, § 1º, do Decreto nº 8.539, de 8
+de outubro de 2015. Autenticidade do documento pode ser verificada em https://www.bid.startgov.com.br/validacao, informando o código verificador: f9730ff2-2b42-4f19-8ed0-9761402ef41e
+
+=== D09 PAGE 4 ===
+VERIFICAÇÃO DAS ASSINATURAS
+Este documento foi assinado digitalmente/eletronicamente pelos seguintes signatários nas datas indicadas
+Código: f9730ﬀ2-2b42-4f19-8ed0-9761402ef41e
+URL: https://www.bid.startgov.com.br/validacao
+Lista de Assinaturas
+Ricarda Samara da Silva Bezerra
+CPF: 326.XXX.XXX-00
+Tipo de assinatura: Assinatura Simples
+Assinado em: 08/06/2026 16:06:20 (GMT-03:00)
+

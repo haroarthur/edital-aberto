@@ -1,0 +1,112 @@
+=== D11 PAGE 1 ===
+ÁREA= 744,00m2
+TRECHO A - RUA JOSÉ CENCI
+ÁREA= 1.716,00m2
+TRECHO B - RUA ITÁLIA
+ÁREA= 384,00m2
+TRECHO E - RUA SETE DE SETEMBRO
+ÁREA= 912,00m2
+TRECHO D - RUA 15 DE NOVEMBRO
+ÁREA= 324,00m2
+TRECHO C - RUA DE ACESSO VILSON BAMPI
+64.00
+60.00
+124.00
+6.00
+6.00
+6.00
+54.00
+6.00
+6.00
+6.00
+6.00
+6.00
+6.00
+64.00
+80.00
+72.00
+152.00
+67.00
+40.00
+43.64
+74.36
+61.00
+150.64
+135.36
+286.00
+Extensão= 54,00m
+Largura= 6,00m
+Meio-fio= 108,00m
+Extensão= 124,00m
+Largura= 6,00m
+Meio-fio= 248,00m
+Extensão= 152,00m
+Largura= 6,00m
+Meio-fio= 292,00m
+Extensão= 64,00m
+Largura= 6,00m
+Meio-fio= 128,00m
+Extensão= 286,00m
+Largura= 6,00m
+Meio-fio= 560,00m
+Área= 700,00m2
+TRECHO F - LINHA SELLA
+Extensão= 100,00m
+Largura= 7,00m
+Meio-fio de travamento= 200,00m
+35,00
+35,00
+30,00
+100,00
+7.00
+7.00
+N
+O
+E
+S
+RUA MARIZ DE BARROS, 138, CENTRO, PALMEIRA DAS MISSÕES- RS.
+FRANCIS CAMPAGNOLO ENGENHARIA
+Responsável Técnico:                               
+MAIO/2026
+FRANCIS CAMPAGNOLO
+        Eng. civil - CREA/RS 236.817
+indicação fiscal
+Obra:
+A103
+INDICADA
+PROJETO DE PAVIMENTAÇÃO
+URBANA
+Local:
+Zona:
+Localização:
+CNPJ: 92.005.545/0001-09
+CERRO GRANDE/RS
+Prancha:
+Nesta prancha:
+Escala:
+Data:
+Proprietário(a):
+STÉFANI MARCOTTO
+Projetista/Desenhista:
+Arquiteta e Urbanista - CAU-RS A271310-1
+PREF. MUNICIPAL DE CERRO GRANDE
+IMPLANTAÇÃO COM 
+Área:
+TOTAL= 4.780,00m2
+EM PEDRAS POLIÉDRICAS
+DIVERSAS RUAS
+IMPLANTAÇÃO COM SINALIZAÇÕES
+ESCALA 1:600
+SINALIZAÇÕES
+FRANCIS 
+CAMPAGNOLO:0
+3499140012
+Assinado de forma digital por FRANCIS 
+CAMPAGNOLO:03499140012 
+DN: c=BR, o=ICP-Brasil, ou=Certificado Digital 
+PF A1, ou=Videoconferencia, 
+ou=43339476000164, ou=AC SyngularID 
+Multipla, cn=FRANCIS 
+CAMPAGNOLO:03499140012 
+Dados: 2026.05.27 10:24:17 -03'00'
+
