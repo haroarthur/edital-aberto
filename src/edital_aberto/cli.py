@@ -38,6 +38,33 @@ def example(destination, folder=None):
     return dict(de=de, ate=ate, banco=str(database), site=str(site))
 
 
+def documents(args):
+    from hashlib import sha256
+
+    try:
+        import pyarrow.parquet as parquet
+        from .documents.run import run
+    except ImportError as error:
+        raise ValueError("instale o extra edital-aberto[documents] e a libarchive") from error
+
+    def responses():
+        for path in args.responses:
+            with parquet.ParquetFile(path) as source:
+                for batch in source.iter_batches(columns=["route", "url", "seen_at", "status", "body"]):
+                    yield from batch.to_pylist()
+
+    if args.offline_files:
+        def transport(url, method="GET"):
+            path = args.offline_files / sha256(url.encode()).hexdigest()
+            if not path.is_file():
+                return 503, {}, b""
+            return 200, {}, path.read_bytes() if method == "GET" else b""
+    else:
+        from .pncp.client import fetch as transport
+    return run(responses(), args.destination, args.private, transport=transport,
+               reread=args.reread, seconds=args.seconds)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
@@ -66,10 +93,21 @@ def main(argv=None):
     compare.add_argument("control", metavar="controle")
     compare.add_argument("before", metavar="de")
     compare.add_argument("after", metavar="ate")
+    docs = modes.add_parser("documents", help="acrescentar ao registro o texto dos documentos publicados")
+    docs.add_argument("destination", type=Path, metavar="registro")
+    docs.add_argument("private", type=Path, metavar="área-privada")
+    docs.add_argument("responses", type=Path, nargs="*", metavar="respostas.parquet")
+    source = docs.add_mutually_exclusive_group(required=True)
+    source.add_argument("--pncp", action="store_true", help="permitir chamadas ao PNCP")
+    source.add_argument("--offline-files", type=Path, help="ler cópias locais, sem rede")
+    docs.add_argument("--reread", action="store_true", help="acrescentar uma leitura dos arquivos fracos")
+    docs.add_argument("--seconds", type=int, help="tempo para iniciar leituras, em segundos")
     args = parser.parse_args(argv)
     try:
         if args.mode == "exemplo":
             output = example(args.destination, args.folder)
+        elif args.mode == "documents":
+            output = documents(args)
         elif args.mode == "ingerir":
             output = ingest(args.source, args.controls, budget=args.limite)
         elif args.mode == "congelar":
