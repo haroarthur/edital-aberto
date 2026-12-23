@@ -71,7 +71,8 @@ def rows_of(captures, number):
 
 def observed_rows(path):
     with duckdb.connect() as db:
-        return db.execute("SELECT * FROM read_parquet(?)", [str(path)]).fetchall()
+        return db.execute("SELECT route, url, epoch_us(seen_at), status, body FROM read_parquet(?)",
+                          [str(path)]).fetchall()
 
 
 def test_closed_list_reads_backwards_and_uses_the_last_total(tmp_path, captures):
@@ -92,6 +93,8 @@ def test_closed_list_reads_backwards_and_uses_the_last_total(tmp_path, captures)
 
 def test_joins_one_day_without_replacing_it_and_recovers_after_state_loss(tmp_path, captures, monkeypatch, capsys):
     """Collection acceptance: proposal window admission and reconstruction from the immutable record."""
+    tmp_path = tmp_path / "acervo d'abril"
+
     class ReplayDateTime(datetime):
         @classmethod
         def now(cls, tz=None):
@@ -114,7 +117,7 @@ def test_joins_one_day_without_replacing_it_and_recovers_after_state_loss(tmp_pa
     raw = parquet.read_bytes()
     [(route, url, seen_at, status, body)] = observed_rows(parquet)
     assert (route, url, status) == ("updates", "https://www.pncp.gov.br" + captures[69]["url"], 200)
-    assert seen_at.utcoffset() is not None
+    assert seen_at == int(NOW.timestamp()) * 1_000_000
     assert hashlib.sha256(body).hexdigest() == captures[69]["sha"]
     (tmp_path / "state.json").unlink()
     transport.trace.clear()
