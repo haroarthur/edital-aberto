@@ -9,11 +9,11 @@ from tempfile import NamedTemporaryFile
 import duckdb
 
 
-COLUMNS = "route, url, seen_at, status, body"
+COLUMNS = {"route": "VARCHAR", "url": "VARCHAR", "seen_at": "TIMESTAMPTZ", "status": "INTEGER", "body": "VARCHAR"}
 
 
 def encode(response):
-    return json.dumps(dict(zip(COLUMNS.split(", "), response[:-1])) | {
+    return json.dumps(dict(zip(COLUMNS, response[:-1])) | {
         "body": None if response[-1] is None else base64.b64encode(response[-1]).decode("ascii")
     }, default=lambda date: date.isoformat(), separators=(",", ":")).encode() + b"\n"
 
@@ -71,9 +71,7 @@ def join_day(root, day):
     try:
         with duckdb.connect(config={"threads": 2}) as db:
             # DuckDB versions bind COPY's destination and its source query in different orders.
-            rows = db.read_json(logs, format="newline_delimited", columns={
-                "route": "VARCHAR", "url": "VARCHAR", "seen_at": "TIMESTAMPTZ", "status": "INTEGER", "body": "VARCHAR",
-            })
+            rows = db.read_json(logs, format="newline_delimited", columns=COLUMNS)
             rows.project("route, url, seen_at, status, from_base64(body) AS body").write_parquet(
                 str(temporary), compression="zstd")
         with temporary.open("rb") as stream:
@@ -90,7 +88,7 @@ def join_day(root, day):
 def archived_responses(root, routes):
     with duckdb.connect(config={"threads": 2}) as db:
         for path in sorted((root / "responses").glob("*/*/*.parquet")):
-            # Convert in SQL so versions that use pytz for Python TIMESTAMPTZ values can replay without it.
+            # DuckDB 1.5 uses pytz when fetching TIMESTAMPTZ into Python; convert to UTC in SQL instead.
             cursor = db.execute("""SELECT route, url, timezone('UTC', seen_at), status, body
                 FROM read_parquet(?) WHERE route IN (SELECT unnest(?)) ORDER BY seen_at""", [str(path), routes])
             while batch := cursor.fetchmany(256):

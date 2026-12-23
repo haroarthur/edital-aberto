@@ -193,7 +193,7 @@ class Collector:
     def scan(self, route, filters, *, compare=False):
         state = self.state
         key = scan_key(route, filters)
-        scanner = state["scans"].setdefault(key, dict(page=None, rows={}, total=None, stable=True))
+        scanner = state["scans"].setdefault(key, dict(page=None, rows={}, total=None))
         rows = scanner["rows"]
 
         def retain(status, body):
@@ -213,7 +213,7 @@ class Collector:
 
         def remember(received):
             rows.update(received)
-            if route.endswith("updates") and not compare:
+            if not compare:
                 integrate(state, route, received, self.now().astimezone(UTC).isoformat())
 
         if scanner["page"] is None:
@@ -232,13 +232,12 @@ class Collector:
             if data is None:
                 return None, scan_result(scanner["total"], rows, f"página {page} incompleta")
             _, total, received = data
-            scanner["stable"] &= scanner["total"] == total
             scanner["total"] = total
             remember(received)
             scanner["page"] = page - 1
         total = scanner["total"]
-        valid = len(rows) >= total and (not compare or (len(rows) == total and scanner["stable"]))
-        # A moving or short list starts a fresh pass, never a missing-record comparison.
+        # The live open list keeps changing even after the count probe. Finish the traversal and confirm absences by history.
+        valid = route == "open_proposals" or len(rows) >= total
         del state["scans"][key]
         return (rows if valid else None), scan_result(total, rows, None if valid else "lista mudou ou ficou incompleta")
 
@@ -284,15 +283,14 @@ class Collector:
         filters = open_filters(day)
         cutoff = date.fromisoformat(filters["dataFinal"])
         expected = {control for control, row in state["catalog"].items() if row["kind"] == "compra"
-                    and now.isoformat() < row["deadline"] < (cutoff + DAY).isoformat()}
+                    and row["status"] == 1 and row["opening"]
+                    and row["opening"] <= now.isoformat() < row["deadline"] < (cutoff + DAY).isoformat()}
         if last:
             complete = self.compare("open", "open_proposals", filters, expected)
         else:
             rows, result = self.scan("open_proposals", filters)
             state["comparisons"]["open"] = result
             complete = rows is not None
-            if complete:
-                integrate(state, "open_proposals", rows, self.now().astimezone(UTC).isoformat())
         if complete:
             state["open_checked"] = today.isoformat()
             state.pop("open_survey")
@@ -339,19 +337,13 @@ class Collector:
         state = self.state
         job = state["pending"][key]
         route = job["route"]
-        endpoint = e.REGISTRY[route]
-        answer = payload(status, body)
-        if status in endpoint.empty_statuses:
-            answer = []
-        if endpoint.not_found_message and status == 404:
-            try:
-                message = json.loads(body).get("message", "")
-                if endpoint.not_found_message in message.casefold():
-                    answer = []
-            except (ValueError, AttributeError):
-                pass
-        if not isinstance(answer, list) or not all(isinstance(row, dict) for row in answer):
-            return False
+        disposition, rows, _ = e.payload_rows(e.REGISTRY[route], status, payload(body))
+        if disposition not in {"ok", "empty"}:
+            if status not in {404, 410, 422}:
+                return False
+            del state["pending"][key]
+            return True
+        answer = [row for _, row in rows]
         signature = hash_json(answer) if route in PAGED else None
         if signature and signature == job["previous"]:
             return False
@@ -448,6 +440,12 @@ class Collector:
                 state["closed"][scope] = day.isoformat()
                 day += DAY
 
+    def linked_lists_waiting_for(self):
+        waiting = [] if self.state.get("open_checked") else ["open_proposals"]
+        day = self.day.isoformat()
+        return waiting + [f"updates:{mode}" for mode in MODALITIES
+                          if self.state["closed"].get(f"updates:{mode}", "") < day]
+
     def run(self):
         root, day = self.root, self.day
         while record.record_path(root, day).exists():
@@ -462,7 +460,8 @@ class Collector:
                 bootstrap = not self.state.get("open_checked")
                 if bootstrap:
                     self.weekly()
-                self.update_lists(tenders=False)
+                if not self.linked_lists_waiting_for():
+                    self.update_lists(tenders=False)
                 self.work(attempted, open_only=True)
                 if not bootstrap:
                     self.weekly()
@@ -495,7 +494,8 @@ class Collector:
         for stats in self.calls.values():
             stats["calls_per_second"] = stats["calls"] / stats["seconds"] if stats["seconds"] else 0
         output = dict(day=self.day.isoformat(), staged_day=day.isoformat(), interrupted=stopped is not None, stop=stopped, certificate=certificate,
-                      lists=self.state["lists"], comparisons=self.state["comparisons"], backlog=backlog,
+                      lists=self.state["lists"], linked_lists_waiting_for=self.linked_lists_waiting_for(),
+                      comparisons=self.state["comparisons"], backlog=backlog,
                       open_checked=self.state.get("open_checked"), month=self.state.get("month"),
                       scans={key: {"next_page": scan["page"], "distinct": len(scan["rows"]), "total": scan["total"]}
                              for key, scan in self.state["scans"].items()}, missing=self.state["missing"], deleted=self.state["deleted"],

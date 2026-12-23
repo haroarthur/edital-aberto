@@ -3,6 +3,8 @@ import argparse
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import duckdb
+
 from .collect import collect
 from .collection_record import join_day
 from .collection_source import BRAZIL
@@ -69,7 +71,7 @@ def main(argv=None):
             output = documents(args)
     except KeyboardInterrupt:
         parser.exit(130, "Consulta interrompida.\n")
-    except (ValueError, OSError, KeyError, TypeError) as error:
+    except (ValueError, OSError, KeyError, TypeError, duckdb.Error) as error:
         parser.exit(1, f"Não foi possível concluir: {error}\n")
     print(canonical_json(output))
     if args.mode == "collect":

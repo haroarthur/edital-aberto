@@ -238,3 +238,110 @@ def test_weekly_open_check_does_not_turn_a_partial_page_into_absence(tmp_path, c
     assert collector.state["open_checked"] == "2026-12-17"
     assert not collector.state["missing"] and not collector.state["deleted"]
     assert [query["pagina"] for _, query in replay.trace] == ["1", "536"]
+
+
+@pytest.mark.parametrize("blocked", ["tender_updates", "first_open_list"])
+def test_linked_lists_wait_for_tender_admission(tmp_path, captures, monkeypatch, blocked):
+    """Review: do not close linked lists before their tenders can enter the archive."""
+    monkeypatch.setattr(collection, "MODALITIES", (3,))
+    truncated = lambda: (200, captures[95]["body"].encode()[:-10])
+    script = [truncated, 95, truncated] if blocked == "tender_updates" else [69, 95, truncated]
+    collector, replay = make_collector(tmp_path, captures, *script)
+    result = collector.run()
+    reached = {path for path, _ in replay.trace}
+    assert "/api/consulta/v1/contratos/atualizacao" not in reached
+    assert "/api/consulta/v1/atas/atualizacao" not in reached
+    assert not collector.state.get("open_checked")
+    assert ("updates:3" in collector.state["closed"]) == (blocked == "first_open_list")
+    assert result["linked_lists_waiting_for"] == (
+        ["open_proposals", "updates:3"] if blocked == "tender_updates" else ["open_proposals"])
+
+
+def recorded_page(captures, number, *, page, pages, total, rows):
+    original = json.loads(captures[number]["body"])
+    return lambda: (200, json.dumps(original | dict(numeroPagina=page, totalPaginas=pages,
+                    paginasRestantes=pages-page, totalRegistros=total, data=rows)).encode())
+
+
+def test_first_open_load_admits_pages_before_an_interruption(tmp_path, captures):
+    """Review: a successful page contributes tenders even when a later page cannot finish."""
+    observed = rows_of(captures, 95)[0]
+    suffix = recorded_page(captures, 95, page=536, pages=536, total=26765, rows=[observed])
+    collector, _ = make_collector(tmp_path, captures, 95, suffix, None)
+    with pytest.raises(collection.TimeBudget), (tmp_path / "weekly.jsonl").open("wb") as collector.log:
+        collector.weekly()
+    assert observed["numeroControlePNCP"] in collector.state["catalog"]
+    assert not collector.state.get("open_checked")
+
+
+@pytest.mark.parametrize("route", ["open_proposals", "publications"])
+def test_comparison_finishes_a_moving_list(tmp_path, captures, route):
+    """Review: changed totals do not discard a complete backward traversal."""
+    first, last = rows_of(captures, 73), rows_of(captures, 216)
+    shorter = route == "open_proposals"
+    def page(n, rows, total):
+        return recorded_page(captures, 73, page=n, pages=2, total=total, rows=rows)
+    collector, replay = make_collector(tmp_path, captures, page(1, first, 87), page(2, last, 87),
+                                       page(1, first, 88 if shorter else 86))
+    filters = {"dataFinal": "20281231"} if shorter else dates(DAY, DAY) | {"codigoModalidadeContratacao": 7}
+    with (tmp_path / "comparison.jsonl").open("wb") as collector.log:
+        assert collector.compare("moving", route, filters, set())
+    report = collector.state["comparisons"]["moving"]
+    assert (report["distinct"], report["difference"]) == (87, -1 if shorter else 1)
+    assert [query["pagina"] for _, query in replay.trace] == ["1", "2", "1"]
+
+
+def test_weekly_absence_excludes_unopened_and_revoked_tenders(tmp_path, captures):
+    """Review: a future deadline alone does not mean a tender is receiving proposals."""
+    unopened = "87613113000140-1-000145/2026"
+    revoked = "91987669000174-1-000124/2023"
+    open_rows = rows_of(captures, 95)
+    retained = [row for row in open_rows if row["numeroControlePNCP"] != revoked]
+    collector, _ = make_collector(tmp_path, captures,
+                                  recorded_page(captures, 95, page=1, pages=1, total=49, rows=retained))
+    collector.state["open_checked"] = "2026-12-16"
+    rows = [r for r in rows_of(captures, 73) + open_rows + rows_of(captures, 315)
+            if r["numeroControlePNCP"] in {unopened, revoked, OPEN}]
+    collection.integrate(collector.state, "updates", dict(summary("compra", row) for row in rows), NOW.isoformat())
+    with (tmp_path / "comparison.jsonl").open("wb") as collector.log:
+        collector.weekly()
+    assert set(collector.state["missing"]) == {OPEN}
+
+
+def test_confirmed_missing_items_are_recorded_and_not_retried(tmp_path, captures):
+    """Review: HTTP 404 for a removed tender's items is evidence of a gap, not an endless job."""
+    collector, replay = make_collector(tmp_path, captures, 21, None)
+    control = "13107180000157-1-000088/2026"
+    collector.state["catalog"][control] = {"deadline": ""}
+    collection.queue(collector.state, "items", control, NOW.isoformat())
+    folder = record.staged(tmp_path, DAY)
+    folder.mkdir(parents=True)
+    with (folder / "terminal.jsonl").open("wb") as collector.log:
+        collector.work(set())
+        collector.work(set())
+    assert collector.state["pending"] == {} and collector.state["deleted"] == {}
+    assert len(replay.trace) == 1
+    assert [(row[3], row[4]) for row in observed_rows(record.join_day(tmp_path, DAY))] == [
+        (404, captures[21]["body"].encode())]
+
+
+def test_join_day_reports_a_duckdb_error_without_a_traceback(tmp_path, capsys):
+    """Review: a malformed staged observation fails the command without exposing a driver traceback."""
+    folder = record.staged(tmp_path, DAY)
+    folder.mkdir(parents=True)
+    (folder / "corrupt.jsonl").write_bytes(b'{"route":\n')
+    with pytest.raises(SystemExit) as failure:
+        cli.main(["join-day", str(tmp_path), str(DAY)])
+    assert failure.value.code == 1 and not record.record_path(tmp_path, DAY).exists()
+    assert capsys.readouterr().err.startswith("Não foi possível concluir:")
+
+
+def test_linked_lists_resume_after_tender_admission(tmp_path, captures, monkeypatch):
+    """Review: the hold clears as soon as the tender prerequisites close."""
+    monkeypatch.setattr(collection, "MODALITIES", (3,))
+    open_page = recorded_page(captures, 95, page=1, pages=1, total=50, rows=rows_of(captures, 95))
+    collector, replay = make_collector(tmp_path, captures, 69, open_page, None)
+    assert not collector.run()["linked_lists_waiting_for"]
+    assert replay.trace[-1][0] == "/api/consulta/v1/contratos/atualizacao"
+    assert collector.state["open_checked"] == "2026-12-23"
+    assert CLOSED_ON_DAY in collector.state["catalog"]
