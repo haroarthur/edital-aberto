@@ -1,4 +1,4 @@
-"""Collect closed PNCP lists into local staging, with an independent Parquet join."""
+"""Collect what PNCP published or changed into local staging."""
 import calendar
 import json
 import os
@@ -8,22 +8,28 @@ import ssl
 import sys
 import time
 from datetime import UTC, date, datetime, timedelta
+from functools import cached_property
 from heapq import heapify, heappop, heappush
+from itertools import count
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import parse_qs, urlsplit
 
 from . import collection_record as record
-from .collection_source import (BRAZIL, DEFERRED, HISTORIES, HISTORY_KIND, LIST_KINDS, PAGED,
-                                anniversary, dates, history_events, list_page, open_filters, payload, request)
+from .collection_index import Index
+from .collection_recovery import recover
+from .collection_source import (ADDRESSES, BRAZIL, DELETION, HISTORIES, HISTORY_KIND, LIST_KINDS, PAGED, UPDATE_LISTS,
+                                anniversary, changes, dates, kind_of, list_page, open_filters, payload, request)
 from .pncp import client, endpoints as e
-from .pncp.identifiers import hash_json
 
 
 DAY = timedelta(days=1)
 INEXIGIBILIDADE = 9
 MODALITIES = tuple(mode for mode in range(1, 21) if mode != INEXIGIBILIDADE)
 PRICE_GAP = "O PNCP não oferece lista de atas por publicação. A lista por vigência não foi validada para detectar ausências."
+NOT_SERVED = {404, 410, 422}
+LINKED_SCOPES = "contract_updates:", "price_record_updates:"
+OPEN, CLOSED, LINKED = range(3)
 
 
 class TimeBudget(Exception):
@@ -31,118 +37,46 @@ class TimeBudget(Exception):
 
 
 def new_state(since):
-    return dict(since=since.isoformat(), catalog={}, pending={}, closed={}, scans={}, lists={},
-                missing={}, deleted={}, comparisons={}, history_gaps={})
+    return dict(since=since.isoformat(), closed={}, scans={}, lists={}, comparisons={}, differences=[], recent={},
+                pending={}, oldest=None, open={}, month=None)
 
 
-def eligible(row, start):
-    return (row["publication"] and row["deadline"]
-            and row["deadline"] > max(row["publication"], start))
+def day_of(moment):
+    """The Brazilian day of a moment, or nothing when there is none: the whole history is then news."""
+    return datetime.fromisoformat(moment).astimezone(BRAZIL).date().isoformat() if moment else ""
 
 
-def queue(state, route, control, seen, argument=None, mark=None, triggers=()):
-    key = f"{route}:{control}:{argument or ''}"
-    pending = state["pending"]
-    current = pending.get(key)
-    if current is None or (mark is not None and mark != current.get("mark")):
-        pending[key] = dict(route=route, control=control, argument=argument, mark=mark, triggers=list(triggers), page=1,
-                            since=current["since"] if current else seen, latest={}, previous=None)
-    return key
-
-
-def integrate(state, route, rows, seen):
-    kind = LIST_KINDS[route]
-    catalog = state["catalog"]
-    for control, row in rows.items():
-        previous = catalog.get(control)
-        if kind == "compra":
-            if not previous and not eligible(row, state["since"] + "T00:00:00"):
-                continue
-        elif row["parent"] not in catalog:
-            continue
-        catalog[control] = row | {"kind": kind, "history": previous["history"] if previous else None}
-        state["missing"].pop(control, None)
-        if not previous or row["hash"] != previous["hash"]:
-            queue(state, HISTORIES[kind], control, seen, mark=row["hash"])
-
-
-def complete_history(state, job, seen):
-    control, route = job["control"], job["route"]
-    archive = state["catalog"][control]
-    latest, prior = job["latest"], archive["history"]
-    boundary, signatures = prior or ("", [])
-    signatures = set(signatures)
-    kind = HISTORY_KIND[route]
-    event = latest.get({"compra": "1", "ata": "2", "contrato": "3"}[kind])
-    if event and event[1] == 2:
-        state["deleted"][control] = {"date": event[0], "reason": event[-1]}
-        for key, work in list(state["pending"].items()):
-            if work["control"] == control and work["route"] != route:
-                del state["pending"][key]
-    elif event:
-        state["deleted"].pop(control, None)
-    groups = {}
-    for key, value in latest.items():
-        if key.startswith("unmapped:"):
-            state["history_gaps"].setdefault(control, [])
-            if key not in state["history_gaps"][control]:
-                state["history_gaps"][control].append(key)
-        if (part := value[3]) is not None:
-            groups.setdefault((part, value[4]), {})[key] = value
-    if control not in state["deleted"]:
-        for (part, arg), events in groups.items():
-            # A removal must cancel a queued read without hiding another changed result for the same item.
-            added = {key: value[2] for key, value in events.items() if value[1] in (0, 1) and
-                     (value[0] > boundary or (value[0] == boundary and value[2] not in signatures))}
-            key = f"{part}:{control}:{arg or ''}"
-            pending = state["pending"].get(key)
-            triggers = set(pending["triggers"]) if pending else set()
-            surviving = {trigger for trigger in triggers if trigger not in events or events[trigger][1] != 2}
-            if added:
-                queue(state, part, control, seen, arg, hash_json(added), sorted(surviving | added.keys()))
-            elif triggers and not surviving and part not in {"items", "contract_amendments"}:
-                del state["pending"][key]
-        if kind == "compra" and not prior:
-            queue(state, "items", control, seen)
-    newest = max((value[0] for value in latest.values()), default="")
-    if newest and newest >= boundary:
-        archive["history"] = [newest, sorted({value[2] for value in latest.values() if value[0] == newest}
-                                             | (signatures if newest == boundary else set()))]
-
-
-def scan_key(route, filters):
-    return f"{route}:{json.dumps(filters, sort_keys=True, separators=(',', ':'))}"
-
-
-def partition(route, filters):
+def scope_of(route, filters):
     return f"{route}:{filters.get('codigoModalidadeContratacao', '')}"
 
 
-def scan_result(total, rows, error=None):
-    return dict(total=total, distinct=len(rows), difference=None if total is None else len(rows) - total, error=error)
-
-
 class Collector:
-    def __init__(self, root, day, since, seconds, transport, now):
+    def __init__(self, root, day, seconds, transport, now):
         self.root, self.day, self.transport, self.now = root, day, transport, now
         self.started, self.cpu = time.monotonic(), time.process_time()
         self.limit = self.started + seconds
         self.calls, self.next_call = {}, {}
-        self.refusal_until = 0
-        self.start_day = since
+        self.failed, self.unread = set(), set()
         self.state_file = root / "state.json"
-        if self.state_file.exists():
-            self.state = json.loads(self.state_file.read_bytes())
-            if self.state["since"] != since.isoformat():
-                raise ValueError("use a data inicial já gravada no estado")
-        else:
-            self.state = new_state(since)
-            self.recover()
+        self.lost = not self.state_file.exists()
+        self.state = new_state(day) if self.lost else json.loads(self.state_file.read_bytes())
+        self.refusal_until = 0
         if until := self.state.get("refusal_until"):
             self.refusal_until = time.monotonic() + (datetime.fromisoformat(until) - now()).total_seconds()
         if self.refusal_until <= time.monotonic():
             self.state["intervals"] = {}
         self.intervals = self.state.setdefault("intervals", {})
+
+    @cached_property
+    def index(self):
+        """Opened only by a run that reads a list. What the tables already show then leaves the state."""
+        index = Index(self.root / "public", self.root / ".spill")
+        newest = index.newest()
+        self.state["recent"] = {control: seen for control, seen in self.state["recent"].items() if seen > newest}
+        return index
+
+    def clock(self):
+        return self.now().astimezone(BRAZIL).replace(tzinfo=None).isoformat()
 
     def remaining(self):
         seconds = self.limit - time.monotonic()
@@ -155,11 +89,11 @@ class Collector:
             raise TimeBudget
         time.sleep(seconds)
 
-    def read(self, route, control, page, filters, retain):
-        url, params = request(route, control, page, filters)
-        # Detail routes share the measured throughput, not one allowance per endpoint.
-        band = route if route in e.COLLECTION_INTERVALS else "detail"
+    def read(self, route, control, page, argument, *, retries=3, keep=lambda status, body, seen: True):
+        url, params = request(route, control, page, argument)
+        # Routes measured at one pace share it. It is not an allowance per route.
         interval = e.COLLECTION_INTERVALS.get(route, e.DETAIL_INTERVAL)
+        band = str(interval)
         stats = self.calls.setdefault(route, dict(calls=0, refusals=0, bytes=0, seconds=0.0))
 
         def throttle():
@@ -176,78 +110,153 @@ class Collector:
                 self.intervals[band] = min(60, self.intervals.get(band, interval) * 2)
                 self.refusal_until = time.monotonic() + 60
                 self.state["refusal_until"] = (self.now().astimezone(UTC) + timedelta(seconds=60)).isoformat()
-            observed_at = self.now().astimezone(UTC)
-            row = record.encode((route, address, observed_at, status if status >= 0 else None,
-                                 body if retain(status, body) else None))
-            self.log.write(row)
+            seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
+            kept = keep(status, body, seen)
+            self.log.write(record.encode((route, address, seen, status if status >= 0 else None, body if kept else None)))
 
         start = time.monotonic()
         try:
-            status, _, body = self.transport(url, params, max_retries=3, throttle=throttle, pause=self.pause,
+            status, _, body = self.transport(url, params, max_retries=retries, throttle=throttle, pause=self.pause,
                                               timeout=lambda: min(120, self.remaining()),
                                               before_attempt=self.remaining, on_attempt=observed)
             return status, body
         finally:
             stats["seconds"] += time.monotonic() - start
 
-    def scan(self, route, filters, *, compare=False):
-        state = self.state
-        key = scan_key(route, filters)
-        scanner = state["scans"].setdefault(key, dict(page=None, rows={}, total=None))
-        rows = scanner["rows"]
+    # Lists
 
-        def retain(status, body):
-            if not compare:
-                return True
-            view = list_page(route, status, body, scanner["page"] or 1)
-            return view is None or any(
-                state["catalog"].get(control, {}).get("hash") != row["hash"]
-                and (control in state["catalog"] or (LIST_KINDS[route] == "compra" and
-                     eligible(row, state["since"] + "T00:00:00"))
-                     or (LIST_KINDS[route] != "compra" and row["parent"] in state["catalog"]))
-                for control, row in view[2].items())
+    def sighted(self, route, rows, seen, body):
+        """The rows of a page, each with when it was read and, in a list that is only compared, what tells it from the archive's."""
+        digests = {} if route in UPDATE_LISTS else self.index.digests(body)
+        return {control: row | {"seen": seen, "digest": digests.get(control)} for control, row in rows.items()}
 
-        def read(page):
-            status, body = self.read(route, None, page, filters, retain)
-            return list_page(route, status, body, page)
+    def scan(self, route, filters, expected=None):
+        """Read a list from its last page to its first until its rows cover the last total PNCP reported.
 
-        def remember(received):
-            rows.update(received)
-            if not compare:
-                integrate(state, route, received, self.now().astimezone(UTC).isoformat())
+        Rows that enter or leave move the others between pages. A pass that falls short is followed by another, which stops
+        as soon as the total is covered; one that finds nothing new shows that PNCP serves no more than was read. Returns
+        the rows seen, or None while a page is missing, and what the reading proved. A list read only to be compared leaves
+        the body out of the record on a page without news.
 
-        if scanner["page"] is None:
-            first = read(1)
-            if first is None:
-                return None, scan_result(None, rows, "página inicial incompleta")
-            pages, scanner["total"], initial = first
-            if pages <= 1:
-                remember(initial)
-                scanner["page"] = 0
-            else:
-                scanner["page"] = pages
-        while scanner["page"]:
-            page = scanner["page"]
-            data = read(page)
-            if data is None:
-                return None, scan_result(scanner["total"], rows, f"página {page} incompleta")
-            _, total, received = data
-            scanner["total"] = total
-            remember(received)
-            scanner["page"] = page - 1
-        total = scanner["total"]
-        # The live open list keeps changing even after the count probe. Finish the traversal and confirm absences by history.
-        valid = route == "open_proposals" or len(rows) >= total
-        del state["scans"][key]
-        return (rows if valid else None), scan_result(total, rows, None if valid else "lista mudou ou ficou incompleta")
+        Only the list of open proposals also gains rows while it is read. A row that enters pushes another one onto a page
+        already read, and a row that left hides it from the count, so an expected row is absent only after a second pass.
+        """
+        key = f"{route}:{json.dumps(filters, sort_keys=True, separators=(',', ':'))}"
+        cursor = self.state["scans"].setdefault(key, dict(page=None, total=None, seen={}, before=None))
+        seen, unvisited = cursor["seen"], {}
+
+        def read(page, *, probe=False):
+            view = None
+
+            def visit(status, body, when):
+                nonlocal view
+                view = list_page(route, status, body, page)
+                if view is None or not view.rows:
+                    return True
+                if probe and view.pages > 1:
+                    return False
+                seen.update((control, row["deadline"]) for control, row in view.rows.items())
+                rows = self.sighted(route, view.rows, when, body)
+                if expected is None:
+                    unvisited.update(rows)
+                    return True
+                return self.visit(route, rows, expected)
+
+            self.read(route, None, page, filters, keep=visit)
+            # A page past the end of a list that shrank is empty and says nothing about the total.
+            if view and (view.pages or page == 1):
+                cursor["total"] = view.total
+            return view
+
+        def absent():
+            now, recent = self.clock(), self.state["recent"]
+            return route == "open_proposals" and any(entry.deadline > now for control, entry in expected.items()
+                                                     if control not in seen and control not in recent)
+
+        def covered():
+            now = self.clock()
+            rows = sum(deadline > now for deadline in seen.values()) if route == "open_proposals" else len(seen)
+            return rows - cursor["total"]
+
+        def result(**extra):
+            total = cursor["total"]
+            return dict(total=total, distinct=len(seen), difference=None if total is None else covered(),
+                        traversed=False, verified=False, error=None) | extra
+
+        try:
+            while True:
+                if cursor["page"] is None:
+                    view = read(1, probe=True)
+                    if view is None:
+                        return None, result(error="página 1 incompleta")
+                    cursor["page"] = view.pages if view.pages > 1 else 0
+                while page := cursor["page"]:
+                    if read(page) is None:
+                        return None, result(error=f"página {page} incompleta")
+                    cursor["page"] = 0 if cursor["before"] is not None and covered() >= 0 and not absent() else page - 1
+                if covered() >= 0 and (cursor["before"] is not None or not absent()) or len(seen) == cursor["before"]:
+                    del self.state["scans"][key]
+                    outcome = result(traversed=True, verified=covered() >= 0)
+                    if not outcome["verified"]:
+                        self.state["differences"].append(dict(list=key, total=cursor["total"], distinct=len(seen), read_at=self.clock()))
+                    return seen, outcome
+                cursor.update(page=None, before=len(seen))
+        finally:
+            # An update list always keeps its pages, so one look at the archive serves all of them.
+            self.visit(route, unvisited, {})
+
+    def visit(self, route, rows, expected):
+        """Queue the history of each archived row that is new or changed, and say whether there was any."""
+        if not rows:
+            return False
+        state, index = self.state, self.index
+        recent, kind, compared = state["recent"], LIST_KINDS[route], route not in UPDATE_LISTS
+
+        def admitted(row):
+            return row["publication"] and row["deadline"] > max(row["publication"], state["since"] + "T00:00:00")
+
+        def settled(entry, row):
+            # The tables show a contract listed minutes before its tender entered, and nobody has read its history.
+            return entry.history_at and entry.digest == row["digest"]
+
+        if compared:
+            # A row that changed after the closed day comes with the update list of its own day.
+            rows = {control: row for control, row in rows.items()
+                    if control not in recent and row["updated"][:10] <= self.day.isoformat()
+                    and (not settled(expected[control], row) if control in expected else kind != "compra" or admitted(row))}
+        if kind != "compra":
+            held = index.tenders({row["parent"] for row in rows.values()})
+            rows = {control: row for control, row in rows.items() if row["parent"] in recent or row["parent"] in held}
+        known = expected | index.known(rows.keys() - expected.keys())
+        news = False
+        for control, row in rows.items():
+            if control in known:
+                if compared and settled(known[control], row):
+                    continue
+            elif control not in recent and kind == "compra":
+                if not admitted(row):
+                    continue
+                state["oldest"] = min(state["oldest"] or "9999", row["publication"][:10])
+            # The tables may show a record whose history nobody has read, so having seen it is not enough.
+            after = recent.get(control) or (known[control].history_at if control in known else "")
+            self.queue(control, HISTORIES[kind], row["seen"], row["deadline"], day_of(after))
+            recent[control] = row["seen"]
+            news = True
+        return news
+
+    def queue(self, control, part, seen, deadline, after):
+        """Ask for a part. The history then brings what changed since `after`, the day it was last asked for."""
+        group = self.state["pending"].setdefault(control, dict(since=seen, after=after, parts={}))
+        group.update(deadline=deadline, after=min(after, group["after"]) if group["after"] is not None else after)
+        group["parts"].setdefault(part, 0)
 
     def update_lists(self, *, tenders):
         state = self.state
         specs = ([("updates", {"codigoModalidadeContratacao": mode}) for mode in MODALITIES] if tenders
                  else [("contract_updates", {}), ("price_record_updates", {})])
         for route, extra in specs:
-            scope = partition(route, extra)
-            day = date.fromisoformat(state["closed"][scope]) + DAY if scope in state["closed"] else self.start_day
+            scope = scope_of(route, extra)
+            day = date.fromisoformat(state["closed"][scope]) + DAY if scope in state["closed"] else date.fromisoformat(state["since"])
             while day <= self.day:
                 rows, result = self.scan(route, dates(day, day) | extra)
                 state["lists"][scope] = result | {"day": day.isoformat()}
@@ -257,219 +266,197 @@ class Collector:
                 day += DAY
 
     def compare(self, name, route, filters, expected):
-        rows, result = self.scan(route, filters, compare=True)
-        finished = self.now().astimezone(BRAZIL)
-        seen = finished.astimezone(UTC).isoformat()
+        """Compare a list with the archive and look into every archived record the list no longer shows."""
+        rows, result = self.scan(route, filters, expected)
+        seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
         self.state["comparisons"][name] = result | {"filters": filters, "checked_at": seen}
         if rows is None:
             return False
-        integrate(self.state, route, rows, seen)
-        for control in expected - rows.keys():
-            if route == "open_proposals" and self.state["catalog"][control]["deadline"] <= finished.isoformat():
+        now, history, missing = self.clock(), HISTORIES[LIST_KINDS[route]], 0
+        for control, entry in expected.items():
+            if control in rows or control in self.state["recent"] or route == "open_proposals" and entry.deadline <= now:
                 continue
-            self.state["missing"].setdefault(control, finished.date().isoformat())
-            queue(self.state, HISTORIES[LIST_KINDS[route]], control, seen)
+            missing += 1
+            self.queue(control, history, seen, entry.deadline, day_of(entry.history_at))
+            self.state["pending"][control]["absent"] = True
+        self.state["comparisons"][name]["missing"] = missing
         return True
 
     def weekly(self):
-        state = self.state
-        now = self.now().astimezone(BRAZIL)
-        today = now.date()
-        last = state.get("open_checked")
-        survey = state.get("open_survey")
-        if not survey and last and today < date.fromisoformat(last) + 7 * DAY:
-            return
-        # A tender that opens after its page was read cannot be considered missing from the survey.
-        if not survey:
-            survey = state["open_survey"] = now.isoformat()
-        filters = open_filters(datetime.fromisoformat(survey).date())
-        cutoff = (date.fromisoformat(filters["dataFinal"]) + DAY).isoformat()
-        expected = {control for control, row in state["catalog"].items() if row["kind"] == "compra"
-                    and row["status"] == 1 and row["opening"]
-                    and row["opening"] <= survey < row["deadline"] < cutoff}
-        if last:
-            complete = self.compare("open", "open_proposals", filters, expected)
-        else:
-            rows, result = self.scan("open_proposals", filters)
-            state["comparisons"]["open"] = result
-            complete = rows is not None
-        if complete:
-            state["open_checked"] = self.now().astimezone(BRAZIL).date().isoformat()
-            state.pop("open_survey")
+        survey = self.state["open"]
+        today = self.now().astimezone(BRAZIL).date()
+        if "started" not in survey:
+            if "checked" in survey and today < date.fromisoformat(survey["checked"]) + 7 * DAY:
+                return
+            # A tender that opens after its page was read cannot be considered missing from the survey.
+            survey["started"] = self.clock()
+        started = survey["started"]
+        filters = open_filters(date.fromisoformat(started[:10]))
+        end = (date.fromisoformat(filters["dataFinal"]) + DAY).isoformat()
+        if self.compare("open", "open_proposals", filters, self.index.open_at(started, end)):
+            self.state["open"] = dict(checked=self.now().astimezone(BRAZIL).date().isoformat())
 
     def monthly(self):
         state = self.state
-        if not state["catalog"]:
+        if "checked" not in state["open"]:
             return
         today = self.now().astimezone(BRAZIL).date()
-        month = today.replace(day=1)
-        if not (cycle := state.get("month")) or cycle["month"] != month.isoformat() and cycle["done"]:
-            start = (anniversary(today, -1) if cycle else date.fromisoformat(min(
-                row["publication"][:10] for row in state["catalog"].values()
-                if row["kind"] == "compra" and row["publication"])))
-            state["month"] = cycle = dict(month=month.isoformat(), start=start.isoformat(), end=today.isoformat(), slice=0, cursor=0, done=False)
+        month = today.replace(day=1).isoformat()
+        if not (cycle := state["month"]) or cycle["month"] != month and cycle["done"]:
+            year = anniversary(today, -1).isoformat()
+            # A tender published before the archive began may already have contracts that no update list will bring.
+            cycle = state["month"] = dict(month=month, year=year, oldest=min(year, state["oldest"] or year),
+                                          end=today.isoformat(), slice=0, cursor=0, done=False)
+            state["oldest"] = None
         if cycle["done"] or cycle.get("worked") == today.isoformat():
             return
-        month, first = date.fromisoformat(cycle["month"]), date.fromisoformat(cycle["start"])
-        width = calendar.monthrange(month.year, month.month)[1]
-        distance = max(0, (date.fromisoformat(cycle["end"]) - first).days)
-        start = first + cycle["slice"] * distance // width * DAY
-        stop = first + (cycle["slice"] + 1) * distance // width * DAY
-        specs = [("publications", {"codigoModalidadeContratacao": mode}) for mode in MODALITIES]
-        specs.append(("contract_publications", {}))
-        if start < stop:
-            while cycle["cursor"] < len(specs):
-                route, extra = specs[cycle["cursor"]]
-                expected = {control for control, row in state["catalog"].items() if row["kind"] == LIST_KINDS[route]
-                            and start.isoformat() <= row["publication"] < stop.isoformat()
-                            and (not extra or row["mode"] == extra["codigoModalidadeContratacao"])}
-                if not self.compare(partition(route, extra), route, dates(start, stop - DAY) | extra, expected):
-                    return
-                cycle["cursor"] += 1
+        width = calendar.monthrange(*map(int, cycle["month"].split("-")[:2]))[1]
+        specs = [("publications", {"codigoModalidadeContratacao": mode}, cycle["year"]) for mode in MODALITIES]
+        specs.append(("contract_publications", {}, cycle["oldest"]))
+        while cycle["cursor"] < len(specs):
+            route, extra, first = specs[cycle["cursor"]]
+            first = date.fromisoformat(first)
+            distance = (date.fromisoformat(cycle["end"]) - first).days
+            # Newest first: what was published during a round is then compared within days of the next one.
+            stop, start = (first + (width - cycle["slice"] - step) * distance // width * DAY for step in (0, 1))
+            if start < stop and not self.compare(
+                    scope_of(route, extra), route, dates(start, stop - DAY) | extra,
+                    self.index.published(LIST_KINDS[route], extra.get("codigoModalidadeContratacao"), start, stop)):
+                return
+            cycle["cursor"] += 1
         cycle.update(slice=cycle["slice"] + 1, cursor=0, worked=today.isoformat())
         cycle["done"] = cycle["slice"] == width
 
-    def priority(self, job):
-        row = self.state["catalog"][job["control"]]
-        now = self.now().astimezone(BRAZIL).isoformat()
-        level = 2 if job["route"] in DEFERRED else (0 if row["deadline"] > now else 1)
-        return level, row["deadline"] if level == 0 else job["since"], job["route"] != "procurement_history"
+    # Unread parts
 
-    def consume(self, key, status, body, seen):
-        state = self.state
-        job = state["pending"][key]
-        route = job["route"]
-        disposition, rows, _ = e.payload_rows(e.REGISTRY[route], status, payload(body))
-        if disposition not in {"ok", "empty"}:
-            if status not in {404, 410, 422}:
-                return False
-            del state["pending"][key]
-            return True
-        answer = [row for _, row in rows]
-        signature = hash_json(answer) if route in PAGED else None
-        if signature and signature == job["previous"]:
-            return False
-        if route in HISTORY_KIND and not history_events(route, job["control"], answer, job["latest"]):
-            return False
-        if route in PAGED and len(answer) >= e.COLLECTION_PAGE_SIZE:
-            job["page"] += 1
-            job["previous"] = signature
-        else:
-            if route in HISTORY_KIND:
-                complete_history(state, job, seen)
-            del state["pending"][key]
-        return True
+    def rank(self, control, part):
+        """Open tenders by deadline, then closed ones, then results, contracts and atas. What failed waits for the rest."""
+        group = self.state["pending"][control]
+        level = (LINKED if kind_of(control) != "compra" or part.startswith("item_results")
+                 else OPEN if group["deadline"] > self.clock() else CLOSED)
+        return level, group["parts"][part], group["deadline"] if level == OPEN else group["since"], part not in HISTORY_KIND
 
-    def work(self, attempted, *, open_only=False):
+    def due(self, group, part):
+        """What keeps failing is asked for again 1, 4, 9, 16 hours after the first time, and so on, ever less often."""
+        tries = group["parts"][part]
+        return not tries or self.now() - datetime.fromisoformat(group["since"]) >= timedelta(hours=tries ** 2)
+
+    def read_part(self, control, part, tries):
+        """Every row of a part, none when PNCP no longer serves it, or None when it could not be read whole."""
+        route, _, argument = part.partition(":")
+        rows, previous = [], None
+        for page in count(1):
+            status, body = self.read(route, control, page, argument, retries=1 if tries else 3)
+            disposition, received, _ = e.payload_rows(e.REGISTRY[route], status, payload(body))
+            if disposition not in {"ok", "empty"}:
+                return [] if status in NOT_SERVED else None
+            received = [row for _, row in received]
+            if received and received == previous:
+                return None
+            rows += received
+            if route not in PAGED or len(received) < e.COLLECTION_PAGE_SIZE:
+                return rows
+            previous = received
+
+    def settle(self, control, part):
+        """Read one part, take it off the queue and queue what a history says has changed."""
+        group = self.state["pending"][control]
+        rows = self.read_part(control, part, group["parts"][part])
+        news = changes(control, rows, group["after"]) if rows is not None and part in HISTORY_KIND else None
+        if rows is None or part in HISTORY_KIND and news is None:
+            group["parts"][part] += 1
+            self.failed.add((control, part))
+            return ()
+        del group["parts"][part]
+        added = set()
+        if news:
+            added, (changed, action), unread = news
+            kind = kind_of(control)
+            self.unread |= {(kind, category) for category in unread}
+            if kind == "compra" and not group["after"]:
+                added.add("items")
+            # An absence that the history does not explain is dated by PNCP's answer at the record's own address. After a
+            # change made today, the update list of today tells the rest.
+            if group.pop("absent", False) and changed[:10] <= self.day.isoformat():
+                added.add(ADDRESSES[kind])
+            if action == DELETION:
+                added = set()
+                group["parts"].clear()
+            group["parts"] = dict.fromkeys(added, 0) | group["parts"]
+            group["after"] = None
+        if not group["parts"]:
+            del self.state["pending"][control]
+        return added
+
+    def work(self, *, open_only=False):
         pending = self.state["pending"]
-        # A history can add higher-priority parts. Reinsert those before choosing the next tender.
-        heap = [(self.priority(job), key) for key, job in pending.items()
-                if key not in attempted and (not open_only or self.priority(job)[0] == 0)]
+        heap = [(self.rank(control, part), control, part) for control, group in pending.items() for part in group["parts"]
+                if (control, part) not in self.failed and self.due(group, part)]
         heapify(heap)
         while heap:
-            _, key = heappop(heap)
-            if key not in pending or key in attempted:
-                continue
-            job = pending[key]
-            seen = self.now().astimezone(UTC).isoformat()
-            route, control = job["route"], job["control"]
-            status, body = self.read(route, control, job["page"], job["argument"], lambda *_: True)
-            if not self.consume(key, status, body, seen):
-                attempted.add(key)
-            elif key in pending:
-                heappush(heap, (self.priority(pending[key]), key))
-            elif route in HISTORY_KIND:
-                for part, arg in {(value[3], value[4]) for value in job["latest"].values() if value[3]} | {("items", None)}:
-                    part_key = f"{part}:{control}:{arg or ''}"
-                    if part_key in pending and (not open_only or self.priority(pending[part_key])[0] == 0):
-                        heappush(heap, (self.priority(pending[part_key]), part_key))
-
-    def recover(self):
-        state = self.state
-        scans = {}
-        completed = {}
-        start = self.start_day
-        for route, url, seen, status, body in record.archived_responses(self.root, list(LIST_KINDS) +
-                                                                sorted(set(HISTORY_KIND) | DEFERRED | PAGED | {"procurement_documents"})):
-            parts = urlsplit(url)
-            filters = {key: value[0] for key, value in parse_qs(parts.query).items()}
-            page = int(filters.pop("pagina", 1))
-            filters.pop("tamanhoPagina", None)
-            if route not in LIST_KINDS:
-                path = parts.path.split("/")
-                if len(path) < 9:
-                    continue
-                _, _, _, _, _, cnpj, kind, year, sequence, *tail = path
-                prefix = "2" if kind == "contratos" else "1"
-                if not (sequence.isdecimal() and year.isdecimal()):
-                    continue
-                control = f"{cnpj}-{prefix}-{int(sequence):06}/{year}"
-                if route.startswith("price_record_") and len(tail) >= 2 and tail[1].isdecimal():
-                    control += f"-{int(tail[1]):06}"
-                arg = tail[1] if route in {"item_results", "amendment_documents"} and len(tail) >= 2 else ""
-                key = f"{route}:{control}:{arg}"
-                if route in HISTORY_KIND and page == 1 and control in state["catalog"]:
-                    queue(state, route, control, seen.astimezone(UTC).isoformat())
-                if key in state["pending"] and page == state["pending"][key]["page"]:
-                    self.consume(key, status, body, seen.astimezone(UTC).isoformat())
-                continue
-            parsed = list_page(route, status, body, page)
-            if parsed is None:
-                continue
-            pages, total, rows = parsed
-            if not route.endswith("updates"):
-                integrate(state, route, rows, seen.astimezone(UTC).isoformat())
-                continue
-            key = scan_key(route, filters)
-            scanner = scans.get(key)
-            if scanner is None or page == 1 and scanner["next"] != 1:
-                scanner = scans[key] = dict(next=pages if pages > 1 else 1, rows={})
-                if pages > 1:
-                    continue
-            if page != scanner["next"]:
-                continue
-            scanner["rows"].update(rows)
-            integrate(state, route, rows, seen.astimezone(UTC).isoformat())
-            scanner["next"] = page - 1
-            if page != 1:
-                continue
-            del scans[key]
-            if len(scanner["rows"]) >= total and filters.get("dataInicial") == filters.get("dataFinal") and filters.get("dataFinal"):
-                completed.setdefault(partition(route, filters), set()).add(date.fromisoformat(filters["dataFinal"]))
-        for scope, days in completed.items():
-            day = start
-            while day in days:
-                state["closed"][scope] = day.isoformat()
-                day += DAY
+            (level, *_), control, part = heappop(heap)
+            if open_only and level != OPEN:
+                return
+            if control in pending and part in pending[control]["parts"]:
+                for added in self.settle(control, part):
+                    if (control, added) not in self.failed:
+                        heappush(heap, (self.rank(control, added), control, added))
 
     def linked_lists_waiting_for(self):
-        waiting = [] if self.state.get("open_checked") else ["open_proposals"]
+        waiting = [] if "checked" in self.state["open"] else ["open_proposals"]
         day = self.day.isoformat()
-        return waiting + [f"updates:{mode}" for mode in MODALITIES
-                          if self.state["closed"].get(f"updates:{mode}", "") < day]
+        return waiting + [scope for mode in MODALITIES
+                          if self.state["closed"].get(scope := f"updates:{mode}", "") < day]
 
-    def run(self):
-        root, day = self.root, self.day
-        while record.record_path(root, day).exists():
-            day += DAY
-        folder = record.staged(root, day)
-        folder.mkdir(parents=True, exist_ok=True)
+    def backlog(self):
+        now, levels = self.now(), {}
+        for control, group in self.state["pending"].items():
+            age = max(0, int((now - datetime.fromisoformat(group["since"])).total_seconds()))
+            for part, tries in group["parts"].items():
+                level = levels.setdefault(str(self.rank(control, part)[0]), dict(count=0, failing=0, oldest_seconds=0))
+                level["count"] += 1
+                level["failing"] += tries > 0
+                level["oldest_seconds"] = max(level["oldest_seconds"], age)
+        return levels
+
+    def recover(self):
+        seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
+        recover(self.root, self.index, self.state, {f"updates:{mode}" for mode in MODALITIES} | set(LINKED_SCOPES),
+                lambda control, after, deadline: self.queue(control, HISTORIES[kind_of(control)], seen, deadline, after))
+
+    def adopt(self, log):
+        """Queue what a log saw when its run ended before the state was saved: the tables will show those rows as seen."""
+        record.repair_tail(log)
+        with log.open("rb") as lines:
+            for route, url, seen, status, body in map(record.decode, lines):
+                if route not in LIST_KINDS:
+                    continue
+                query = parse_qs(urlsplit(url).query)
+                if route in UPDATE_LISTS:
+                    # A state lost before the first day was joined leaves only these logs to tell where the archive starts.
+                    self.state["since"] = min(self.state["since"], date.fromisoformat(query["dataInicial"][0]).isoformat())
+                if body and (view := list_page(route, status, body, int(query["pagina"][0]))):
+                    self.visit(route, self.sighted(route, view.rows, seen, body), {})
+
+    def run(self, staged):
         stopped, certificate = None, None
-        with NamedTemporaryFile(dir=folder, suffix=".jsonl", buffering=0, delete=False) as self.log:
-            attempted = set()
+        if self.lost and record.record_files(self.root):
+            self.recover()
+        for log in [*sorted(staged.glob("*.partial")), *(record.unjoined(self.root, staged) if self.lost else ())]:
+            self.adopt(log)
+        name = self.now().astimezone(UTC).strftime("%Y%m%dT%H%M%S.%f-")
+        with NamedTemporaryFile(dir=staged, prefix=name, suffix=".partial", buffering=0, delete=False) as self.log:
             try:
                 self.update_lists(tenders=True)
-                bootstrap = not self.state.get("open_checked")
-                if bootstrap:
+                if "checked" not in self.state["open"]:
                     self.weekly()
                 if not self.linked_lists_waiting_for():
                     self.update_lists(tenders=False)
-                self.work(attempted, open_only=True)
-                if not bootstrap:
-                    self.weekly()
-                    self.work(attempted, open_only=True)
+                self.work(open_only=True)
+                self.weekly()
+                self.work(open_only=True)
                 self.monthly()
-                self.work(attempted)
+                self.work()
             except TimeBudget:
                 stopped = "time_budget"
             except KeyboardInterrupt:
@@ -479,41 +466,41 @@ class Collector:
             finally:
                 self.log.flush()
                 os.fsync(self.log.fileno())
-            log = Path(self.log.name)
-        size = log.stat().st_size
-        if not size:
-            log.unlink()
+        size = Path(self.log.name).stat().st_size
         record.save_state(self.state_file, self.state)
-        now = self.now()
-        backlog = {}
-        for job in self.state["pending"].values():
-            level = str(self.priority(job)[0])
-            age = max(0, int((now - datetime.fromisoformat(job["since"])).total_seconds()))
-            bucket = backlog.setdefault(level, dict(count=0, oldest_seconds=0))
-            bucket["count"] += 1
-            bucket["oldest_seconds"] = max(bucket["oldest_seconds"], age)
-        usage = resource.getrusage(resource.RUSAGE_SELF)
+        # Only now can a log enter the record, because the state has what it saw. The oldest goes first: a kill between
+        # two of them then leaves only answers newer than any the next day of the record can already have.
+        for log in sorted(staged.glob("*.partial")):
+            log.rename(log.with_suffix(".jsonl")) if log.stat().st_size else log.unlink()
+        return self.report(stopped, certificate, size)
+
+    def report(self, stopped, certificate, written):
+        state, backlog = self.state, self.backlog()
         for stats in self.calls.values():
             stats["calls_per_second"] = stats["calls"] / stats["seconds"] if stats["seconds"] else 0
-        output = dict(day=self.day.isoformat(), staged_day=day.isoformat(), interrupted=stopped is not None, stop=stopped, certificate=certificate,
-                      lists=self.state["lists"], linked_lists_waiting_for=self.linked_lists_waiting_for(),
-                      comparisons=self.state["comparisons"], backlog=backlog,
-                      open_checked=self.state.get("open_checked"), month=self.state.get("month"),
-                      scans={key: {"next_page": scan["page"], "distinct": len(scan["rows"]), "total": scan["total"]}
-                             for key, scan in self.state["scans"].items()}, missing=self.state["missing"], deleted=self.state["deleted"],
-                      gaps={"price_record_publications": PRICE_GAP, "history": self.state["history_gaps"]},
-                      usage=dict(routes=self.calls, refusals=sum(s["refusals"] for s in self.calls.values()),
-                                 downloaded_gb=sum(s["bytes"] for s in self.calls.values()) / 1e9,
-                                 seconds=time.monotonic() - self.started, cpu_seconds=time.process_time() - self.cpu,
-                                 peak_memory_bytes=usage.ru_maxrss * (1 if sys.platform == "darwin" else 1024),
-                                 disk_bytes_written=size + self.state_file.stat().st_size,
-                                 disk_bytes_free=shutil.disk_usage(root).free))
-        record.save_state(log.with_suffix(".usage.json"), output["usage"])
-        return output
+        waiting, urgent = self.linked_lists_waiting_for(), backlog.get(str(OPEN), dict(count=0, failing=0))
+        day = self.day.isoformat()
+        # What always fails is a gap the record already shows. It does not hold the day back.
+        ready = (not waiting and urgent["count"] == urgent["failing"]
+                 and all(state["closed"].get(scope, "") >= day for scope in LINKED_SCOPES))
+        return dict(
+            day=day, ready_to_join=ready, stop=stopped, certificate=certificate, lists=state["lists"],
+            linked_lists_waiting_for=waiting, comparisons=state["comparisons"], open=state["open"], month=state["month"],
+            scans={key: dict(next_page=scan["page"], distinct=len(scan["seen"]), total=scan["total"])
+                   for key, scan in state["scans"].items()},
+            backlog=backlog, awaiting_tables=len(state["recent"]),
+            gaps=dict(price_record_publications=PRICE_GAP, differences=state["differences"], unread_events=sorted(map(list, self.unread), key=str)),
+            usage=dict(routes=self.calls, refusals=sum(stats["refusals"] for stats in self.calls.values()),
+                       downloaded_gb=sum(stats["bytes"] for stats in self.calls.values()) / 1e9,
+                       seconds=time.monotonic() - self.started, cpu_seconds=time.process_time() - self.cpu,
+                       peak_memory_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024),
+                       disk_bytes_written=written + self.state_file.stat().st_size,
+                       disk_bytes_free=shutil.disk_usage(self.root).free))
 
 
-def collect(root, day, since, seconds, *, transport=None, now=None):
+def collect(root, day, seconds, *, transport=None, now=None):
     now = now or (lambda: datetime.now(UTC))
-    if since > day or day >= now().astimezone(BRAZIL).date() or seconds <= 0:
-        raise ValueError("use um dia fechado, uma data inicial não posterior e um tempo positivo")
-    return Collector(root, day, since, seconds, transport or client.fetch, now).run()
+    if day >= now().astimezone(BRAZIL).date() or seconds <= 0:
+        raise ValueError("use um dia fechado e um tempo positivo")
+    with record.staging(root) as staged:
+        return Collector(root, day, seconds, transport or client.fetch, now).run(staged)

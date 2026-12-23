@@ -29,16 +29,17 @@ python scripts/replay_tables.py saida
 
 ## Coletar alterações e fechar um dia
 
-`collect` faz consultas reais ao PNCP. Use a mesma pasta e a mesma data inicial nas execuções seguintes. Por padrão, lê até ontem no horário de Brasília. `--seconds` reserva o tempo da execução, incluindo as esperas da API.
+`collect` faz consultas reais ao PNCP. Use a mesma pasta em todas as execuções. Por padrão, lê até ontem no horário de Brasília; na primeira, o acervo começa nesse dia, ou no de `--day`. `--seconds` reserva o tempo da execução, incluindo as esperas da API.
 
 ```sh
-edital-aberto collect acervo --since AAAA-MM-DD --seconds 3000
+edital-aberto collect acervo --seconds 3000
 edital-aberto join-day acervo AAAA-MM-DD
+tables acervo/public --day acervo/responses/AAAA/MM/DD.parquet
 ```
 
-Confira a diferença entre o total do PNCP e a contagem distinta em `lists`, e a idade em segundos do trabalho pendente em `backlog`. `linked_lists_waiting_for` mostra as listas de contratações ainda incompletas; a coleta de contratos e atas só começa quando esse campo fica vazio. O coletor escreve as respostas novas em `staged`, o progresso privado em `state.json` e o uso de recursos ao lado das respostas. Um original de documento não é baixado pelo coletor.
+Em `lists` e `comparisons`, `traversed` diz se todas as páginas foram lidas e `verified`, se os registros cobrem o total do PNCP; o que faltou fica em `gaps`. `backlog` mostra o trabalho pendente e a idade dele em segundos, e `usage`, o que a execução gastou. `linked_lists_waiting_for` mostra as listas de contratações ainda incompletas; a coleta de contratos e atas só começa quando esse campo fica vazio. O coletor escreve as respostas novas em `staged` e o progresso privado em `state.json`, e lê de `public` o que o acervo já tem. Um original de documento não é baixado pelo coletor.
 
-`join-day` junta as respostas locais da data informada em `responses/AAAA/MM/DD.parquet`, sem mudar um arquivo já fechado. Só junte o dia quando tiver conferido as listas e o trabalho aberto. A coleta posterior grava em uma data ainda não fechada. Não execute `collect` e `join-day` simultaneamente na mesma pasta.
+`join-day` junta as respostas locais da data informada em `responses/AAAA/MM/DD.parquet`, sem mudar um arquivo já fechado. Junte o dia quando `ready_to_join` for verdadeiro: as listas dele estão lidas e as contratações abertas, em dia. A coleta posterior grava em uma data ainda não fechada. Os dois comandos não rodam ao mesmo tempo na mesma pasta. `tables` publica o dia em `acervo/public`, e a coleta seguinte já o lê de lá.
 ## Contribuir
 
 Com o ambiente ativo, o comando `openssl` disponível e Node.js 22 ou posterior:

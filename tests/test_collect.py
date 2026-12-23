@@ -1,27 +1,34 @@
-"""Collection acceptance in specs/collection.md, on recorded PNCP answers."""
-from collections import deque
-from datetime import UTC, date, datetime, timedelta
+"""What the collector promises in specs/collection.md, on answers recorded from PNCP."""
 import gzip
 import hashlib
 import json
+import re
+from collections import Counter
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 import duckdb
 import pytest
 
-from edital_aberto import cli, collect as collection
+from edital_aberto import cli
+from edital_aberto import collect as collection
 from edital_aberto import collection_record as record
-from edital_aberto.collection_source import dates, summary
 from edital_aberto.pncp import client
+from edital_aberto.tables.__main__ import build
 
 
 DAY = date(2026, 12, 22)
+EVE = date(2026, 12, 21)
 NOW = datetime(2026, 12, 23, 6, tzinfo=UTC)
+READ = datetime(2026, 12, 22, 9, tzinfo=UTC)
+UPDATES, OPEN_LIST, PUBLICATIONS = (f"contratacoes/{name}" for name in ("atualizacao", "proposta", "publicacao"))
+CONTRACT_UPDATES, CONTRACTS, ATA_UPDATES = "contratos/atualizacao", "contratos", "atas/atualizacao"
 CLOSED_ON_DAY = "06928790000156-1-000051/2026"
-OLD_CLOSED = "92963560000160-1-001683/2026"
+CLOSED_BEFORE = "92963560000160-1-001683/2026"
 OPEN = "77778819000109-1-000043/2026"
-GONE = "13099395000173-1-000112/2026"
+DELETED = "13099395000173-1-000112/2026"
+ORIGIN = "https://www.pncp.gov.br"
 SAMPLE = Path(__file__).parent / "fixtures/pncp/collection/december-22.json.gz"
 
 
@@ -31,351 +38,658 @@ def captures():
         return {int(n): row for n, row in json.load(stream).items()}
 
 
-class Replay:
-    def __init__(self, captures, *script):
-        self.captures = captures
-        self.script = deque(script)
-        self.trace = []
+class Killed(BaseException):
+    """The end of a process that nothing can catch."""
+
+
+class Pncp:
+    """PNCP at one moment: its recorded answers by address, lists made of recorded rows, and 204 where it has nothing."""
+
+    def __init__(self, captures, *recorded):
+        self.captures, self.now, self.calls, self.answered = captures, NOW, [], Counter()
+        self.answers = {captures[n]["url"]: (captures[n]["status"], captures[n].get("body", "").encode()) for n in recorded}
+        self.lists = {}
+        self.stop = lambda path: None
 
     def __call__(self, url, params, *, before_attempt, on_attempt, **_):
-        address = client.request_url(url, params)
-        parsed = urlsplit(address)
-        self.trace.append((parsed.path, dict(parse_qsl(parsed.query))))
         before_attempt()
-        if not self.script:
-            raise collection.TimeBudget
-        selected = self.script.popleft()
-        if selected is None:
-            raise collection.TimeBudget
-        if callable(selected):
-            status, body = selected()
-        else:
-            capture = self.captures[selected]
-            status, body = capture["status"], capture.get("body", "").encode()
-            original = urlsplit(capture["url"])
-            assert parsed.path == original.path
-            assert dict(parse_qsl(parsed.query)) == dict(parse_qsl(original.query))
+        address = client.request_url(url, params)
+        parts = urlsplit(address)
+        path, query = parts.path.split("/v1/")[1], dict(parse_qsl(parts.query))
+        self.stop(path)
+        self.calls.append((path, query))
+        answer = self.answers.get(address.removeprefix(ORIGIN))
+        if answer is None and (path, query.get("codigoModalidadeContratacao")) in self.lists:
+            answer = self.lists[path, query.get("codigoModalidadeContratacao")](int(query["pagina"]), int(query["tamanhoPagina"]))
+        status, body = answer or (204, b"")
+        self.answered[address.split("/v1/")[1], status, body] += 1
         on_attempt(address, status, {}, body, None)
         return status, {}, body
 
+    def show(self, path, rows, *, mode=None, total=None):
+        """Serve a list. A callable in place of the rows sees each page asked for."""
+        def answer(page, size):
+            found = rows(page) if callable(rows) else rows
+            return listed(found[size * (page - 1):size * page], len(found) if total is None else total, page, size)
+        self.lists[path, mode and str(mode)] = answer
 
-def make_collector(tmp_path, captures, *script):
-    replay = Replay(captures, *script)
-    collector = collection.Collector(tmp_path, DAY, DAY, 30, replay, lambda: NOW)
-    return collector, replay
+    def history(self, control, *events):
+        self.answers[address(control, "historico?pagina=1&tamanhoPagina=500")] = 200, json.dumps(
+            [event(self.captures, control, *one) for one in events]).encode()
+
+    def paths(self, *, details=False):
+        return [path for path, _ in self.calls if path.startswith("orgaos/") == details]
+
+    def details(self):
+        """The parts asked for, by the record's address."""
+        return [tuple(path.removeprefix("orgaos/").rsplit("/", 1)) for path in self.paths(details=True)]
+
+
+def listed(rows, total, page, size):
+    pages = -(-total // size)
+    if not rows:
+        return 204, b""
+    return 200, json.dumps(dict(data=rows, totalRegistros=total, totalPaginas=pages, numeroPagina=page,
+                                paginasRestantes=pages - page, empty=False)).encode()
+
+
+def address(control, tail=""):
+    cnpj, sequence, year, ata = re.fullmatch(r"(\d{14})-[12]-(\d{6})/(\d{4})(?:-(\d{6}))?", control).groups()
+    path = f"/api/pncp/v1/orgaos/{cnpj}/{'contratos' if '-2-' in control else 'compras'}/{year}/{int(sequence)}"
+    return "/".join(filter(None, [path, ata and f"atas/{int(ata)}", tail]))
+
+
+def asked(control, part):
+    return address(control, part).removeprefix("/api/pncp/v1/orgaos/").rsplit("/", 1)
+
+
+def event(captures, control, category, action, when, numbers={}):
+    """A recorded event with the identity, the kind and the date of another."""
+    contract = "-2-" in control
+    recorded = json.loads(captures[53 if contract else 385]["body"])[0]
+    prefix = "contrato" if contract else "compra"
+    ata = {"ataSequencial": int(control[-6:])} if control.count("-") == 3 else {}
+    return recorded | ata | {
+        f"{prefix}OrgaoCnpj": control[:14], f"{prefix}Sequencial": int(control[17:23]), f"{prefix}Ano": int(control[24:28]),
+        "categoriaLogManutencao": category, "tipoLogManutencao": action, "logManutencaoDataInclusao": when} | numbers
 
 
 def rows_of(captures, number):
     return json.loads(captures[number]["body"])["data"]
 
 
-def observed_rows(path):
+def row_of(captures, control):
+    return next(row for number in (69, 73, 216, 95, 315) for row in rows_of(captures, number) if row["numeroControlePNCP"] == control)
+
+
+def open_rows(captures):
+    """The recorded rows that the list of open proposals shows at NOW."""
+    return [row for number in (95, 315, 216, 73) for row in rows_of(captures, number)
+            if row["situacaoCompraId"] == 1 and row["dataEncerramentoProposta"]
+            and row["dataAberturaProposta"] < "2026-12-23T03:00:00" < row["dataEncerramentoProposta"]]
+
+
+def run(folder, pncp, *, day=DAY):
+    return collection.collect(folder, day, 30, transport=pncp, now=lambda: pncp.now)
+
+
+def told(rows, *, seen_at=READ, history_at=READ):
+    """The answers that bring these rows and their histories to the tables."""
+    for row in rows:
+        control = row.get("numeroControlePNCPAta") or row["numeroControlePNCP"]
+        yield ("contract_updates" if "-2-" in control else "updates",
+               f"https://pncp.gov.br/api/consulta/v1/lista?dataInicial=20261220&pagina=1", seen_at, 200, json.dumps(dict(data=[row])).encode())
+        if history_at:
+            yield "contract_history" if "-2-" in control else "procurement_history", ORIGIN + address(control, "historico?pagina=1"), history_at, 204, b""
+
+
+def tables(folder, *answers, day=DAY):
+    """Publish a day with these answers, read by an earlier collection."""
+    earlier = folder / "earlier"
+    with record.staging(earlier) as staged:
+        (staged / f"{day}.jsonl").write_bytes(b"".join(map(record.encode, answers)))
+    build(folder / "public", [record.join_day(earlier, day)])
+
+
+def removal(folder, day, control):
+    """How the tables tell that a record left, once this day of the record is in them."""
+    build(folder / "public", [record.join_day(folder, day)])
     with duckdb.connect() as db:
-        return db.execute("SELECT route, url, epoch_us(seen_at), status, body FROM read_parquet(?)",
-                          [str(path)]).fetchall()
+        return db.execute("SELECT gone_by, strftime(gone AT TIME ZONE 'America/Sao_Paulo', '%Y-%m-%dT%H:%M:%S') FROM read_parquet(?) WHERE control = ?",
+                          [str(folder / f"public/index/{day}/*.parquet"), control]).fetchone()
 
 
-def test_closed_list_reads_backwards_and_uses_the_last_total(tmp_path, captures):
-    """Collection acceptance: a closed list shifting during the pass loses no row still in scope."""
-    first = json.loads(captures[73]["body"])
-    last = json.loads(captures[216]["body"])
-    removed = first["data"][0]["numeroControlePNCP"]
-    # The first row's new timestamp moves it off the day; PNCP pulls page two's first row into page one.
-    moved = first | {"data": first["data"][1:] + last["data"][:1], "totalRegistros": 86}
-    collector, replay = make_collector(tmp_path, captures, 73, 216, lambda: (200, json.dumps(moved).encode()))
-    with (tmp_path / "run.jsonl").open("wb") as collector.log:
-        rows, count = collector.scan("updates", dates(DAY, DAY) | {"codigoModalidadeContratacao": 7})
-    assert [int(query["pagina"]) for _, query in replay.trace] == [1, 2, 1]
-    assert count == {"total": 86, "distinct": 86, "difference": 0, "error": None}
-    expected = {row["numeroControlePNCP"] for row in first["data"] + last["data"]} - {removed}
-    assert rows.keys() == expected
+def at_rest(folder, pncp, **changes):
+    """Leave a folder as the runs of the day before would: every list closed and nothing to compare this month."""
+    lists, now, pncp.lists, pncp.now = pncp.lists, pncp.now, {}, pncp.now - timedelta(days=1)
+    run(folder, pncp, day=EVE)
+    pncp.lists, pncp.now = lists, now
+    pncp.calls.clear()
+    file = folder / "state.json"
+    file.write_text(json.dumps(json.loads(file.read_text()) | dict(month=dict(month="2026-12-01", done=True)) | changes))
 
 
-def test_joins_one_day_without_replacing_it_and_recovers_after_state_loss(tmp_path, captures, monkeypatch, capsys):
-    """Collection acceptance: proposal window admission and reconstruction from the immutable record."""
-    tmp_path = tmp_path / "acervo d'abril"
+def recorded(folder):
+    """Every answer kept, joined or still staged, as (path and query, status, body)."""
+    with duckdb.connect() as db:
+        rows = [row for path in record.record_files(folder)
+                for row in db.execute("SELECT url, status, body FROM read_parquet(?)", [str(path)]).fetchall()]
+    for log in [*folder.glob("staged/*.jsonl"), *folder.glob("staged/*.partial")]:
+        with log.open("rb") as lines:
+            rows += [(url, status, body) for _, url, _, status, body in map(record.decode, lines)]
+    return [(url.split("/v1/")[1], status, body) for url, status, body in rows]
 
-    class ReplayDateTime(datetime):
+
+# What a run costs
+
+
+def test_an_hour_without_news_calls_nothing_and_does_not_open_the_archive(tmp_path, captures):
+    """Review: recurring work follows what changed and what is outstanding, not the size of the archive."""
+    pncp = Pncp(captures, 69)
+    run(tmp_path, pncp)
+    before = (tmp_path / "state.json").read_bytes()
+    pncp.calls.clear()
+    (tmp_path / "public").mkdir()
+    (tmp_path / "public/catalog.json").write_text("an index that cannot be opened")
+    pncp.now += timedelta(hours=1)
+    assert run(tmp_path, pncp)["usage"]["routes"] == {}
+    assert pncp.calls == [] and (tmp_path / "state.json").read_bytes() == before
+
+
+def test_the_state_forgets_what_the_tables_show(tmp_path, captures):
+    """Review: no second catalogue of the archive in the operational state."""
+    pncp = Pncp(captures, 69, 73, 216)
+    at_rest(tmp_path, pncp)
+    admitted = [row for number in (69, 73, 216) for row in rows_of(captures, number)
+                if (row["dataEncerramentoProposta"] or "") > max(row["dataPublicacaoPncp"], "2026-12-21T00:00:00")]
+    assert run(tmp_path, pncp)["awaiting_tables"] == len(admitted) > 0
+    build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
+    pncp.show(UPDATES, [row_of(captures, CLOSED_BEFORE)], mode=3)
+    pncp.now += timedelta(days=1)
+    assert run(tmp_path, pncp, day=DAY + timedelta(days=1))["awaiting_tables"] == 0
+    assert not re.findall(r"\d{14}-\d-\d{6}/\d{4}", (tmp_path / "state.json").read_text())
+
+
+# What a list proves
+
+
+@pytest.mark.parametrize("total", [2, 60])
+def test_a_page_with_fewer_rows_than_it_reports_does_not_close_the_first_open_list(tmp_path, captures, total):
+    """Review: an answer that reported two records and brought one was accepted and released the lists that depend on it."""
+    pncp, rows = Pncp(captures), open_rows(captures)[:total]
+    pncp.show(OPEN_LIST, rows[:-1], total=total)
+    result = run(tmp_path, pncp)
+    assert "checked" not in result["open"] and result["linked_lists_waiting_for"] == ["open_proposals"]
+    assert not result["ready_to_join"]
+    assert not {CONTRACT_UPDATES, ATA_UPDATES, PUBLICATIONS, CONTRACTS} & set(pncp.paths())
+    pncp.show(OPEN_LIST, rows)
+    result = run(tmp_path, pncp)
+    assert result["open"] == {"checked": "2026-12-23"} and result["linked_lists_waiting_for"] == []
+    assert (result["comparisons"]["open"]["total"], result["comparisons"]["open"]["verified"]) == (total, True)
+    assert {CONTRACT_UPDATES, ATA_UPDATES, PUBLICATIONS, CONTRACTS} <= set(pncp.paths())
+
+
+def test_the_first_monthly_round_waits_for_the_open_list_and_reaches_the_oldest_tender(tmp_path, captures):
+    """Review: the monthly range was set from a partial catalogue after the first open list had failed."""
+    pncp, rows = Pncp(captures, 69), open_rows(captures)[:100]
+    # The last page answers, and then the first one fails.
+    pncp.lists[OPEN_LIST, None] = lambda page, size: (
+        (500, b"") if pncp.paths().count(OPEN_LIST) > 2 else listed(rows[size * (page - 1):size * page], len(rows), page, size))
+    result = run(tmp_path, pncp)
+    assert result["awaiting_tables"] > 1 and result["month"] is None
+    assert not {PUBLICATIONS, CONTRACTS} & set(pncp.paths())
+    pncp.show(OPEN_LIST, rows)
+    assert run(tmp_path, pncp)["month"]["oldest"] == "2023-03-24"
+    for _ in range(30):
+        pncp.now += timedelta(days=1)
+        month = run(tmp_path, pncp)["month"]
+    assert month["done"]
+    ranges = [(query["dataInicial"], query["dataFinal"]) for path, query in pncp.calls if path == CONTRACTS]
+    first, last = map(sorted, zip(*ranges))
+    assert (len(ranges), first[0], last[-1]) == (31, "20230324", "20261222")
+    assert ranges == sorted(ranges, reverse=True)
+    following = [(datetime.strptime(day, "%Y%m%d") + timedelta(days=1)).strftime("%Y%m%d") for day in last]
+    assert first[1:] == following[:-1]
+
+
+def test_a_row_that_leaves_a_closed_day_is_not_lost_and_the_last_total_counts(tmp_path, captures):
+    """specs/collection.md: a list that changes while it is read loses no record."""
+    rows = rows_of(captures, 73) + rows_of(captures, 216)
+    pncp = Pncp(captures)
+    # A tender that changes again leaves the day before the first page is read the second time, and the rest moves back.
+    pncp.lists[UPDATES, "7"] = lambda page, size: (
+        listed(rows[:size], len(rows), 1, size) if len([q for p, q in pncp.calls if p == UPDATES and q["codigoModalidadeContratacao"] == "7"]) == 1
+        else listed(rows[50:], len(rows), 2, size) if page == 2 else listed(rows[1:51], len(rows) - 1, 1, size))
+    result = run(tmp_path, pncp)["lists"]["updates:7"]
+    assert result == dict(day="2026-12-22", total=86, distinct=86, difference=0, traversed=True, verified=True, error=None)
+    assert [query["pagina"] for path, query in pncp.calls if query.get("codigoModalidadeContratacao") == "7" and path == UPDATES] == ["1", "2", "1"]
+
+
+def test_an_open_tender_pushed_onto_a_page_already_read_is_not_missing(tmp_path, captures):
+    """Review: a moving list hid open tenders, and the count alone did not show it."""
+    rows = open_rows(captures)[:62]
+    moved, entered, left = rows[49]["numeroControlePNCP"], rows[61], rows[60]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
+    tables(tmp_path, *told(row for row in rows if row is not entered))
+    before = rows[:60] + [left]
+    # After the last page, one tender is revoked there and a new one enters at the top: the total stays the same.
+    after = [entered] + rows[:60]
+    pncp.show(OPEN_LIST, lambda page: after if pncp.paths().count(OPEN_LIST) > 2 else before)
+    result = run(tmp_path, pncp)["comparisons"]["open"]
+    assert (result["total"], result["verified"], result["missing"]) == (61, True, 0)
+    assert asked(moved, "historico") not in map(list, pncp.details())
+
+
+def test_a_total_that_the_rows_never_reach_is_declared_and_does_not_block(tmp_path, captures):
+    """Review: tell reading every page from having every record."""
+    rows = open_rows(captures)[:59]
+    pncp = Pncp(captures)
+    pncp.show(OPEN_LIST, rows + rows[:1])
+    result = run(tmp_path, pncp)
+    comparison = result["comparisons"]["open"]
+    assert (comparison["total"], comparison["distinct"], comparison["traversed"], comparison["verified"]) == (60, 59, True, False)
+    [difference] = result["gaps"]["differences"]
+    assert (difference["list"].partition(":")[0], difference["total"], difference["distinct"]) == ("open_proposals", 60, 59)
+    assert result["linked_lists_waiting_for"] == [] and CONTRACT_UPDATES in pncp.paths()
+    # One whole pass more, and no other: two pages twice, after the first page that tells how many there are.
+    assert [query["pagina"] for path, query in pncp.calls if path == OPEN_LIST] == ["1", "2", "1", "1", "2", "1"]
+
+
+def test_absence_needs_a_tender_open_during_the_whole_survey(tmp_path, captures):
+    """specs/collection.md: a missing row counts only when the list had to show it at every moment of its reading."""
+    unopened, revoked = "87613113000140-1-000145/2026", "91987669000174-1-000124/2023"
+    closes_during = "04011805000191-1-000066/2026"
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
+    known = [row_of(captures, control) for control in (unopened, closes_during, OPEN)]
+    tables(tmp_path, *told(known + [row_of(captures, revoked) | {"situacaoCompraId": 2}]))
+    shown = [row for row in open_rows(captures) if row["numeroControlePNCP"] != OPEN][:60]
+    pncp.now = datetime.fromisoformat(row_of(captures, closes_during)["dataEncerramentoProposta"] + "-03:00") - timedelta(minutes=5)
+
+    def stop(path):
+        if path == OPEN_LIST and pncp.paths().count(OPEN_LIST) == 2:
+            raise collection.TimeBudget
+
+    pncp.show(OPEN_LIST, shown)
+    pncp.stop = stop
+    assert run(tmp_path, pncp, day=DAY)["stop"] == "time_budget"
+    pncp.stop, pncp.now = lambda path: None, pncp.now + timedelta(minutes=10)
+    result = run(tmp_path, pncp, day=DAY)["comparisons"]["open"]
+    assert result["missing"] == 1 and {tuple(asked(OPEN, "historico"))} == {
+        path for path in pncp.details() if path[1] == "historico" and path[0] in {asked(row["numeroControlePNCP"], "historico")[0] for row in known}}
+
+
+# Interrupted, killed and lost
+
+
+def test_a_killed_run_loses_neither_an_answer_nor_the_work_it_found(tmp_path, captures):
+    """Review: the tables showed a change that only a killed run had seen, and nobody read its history."""
+    seen = row_of(captures, OPEN) | {"dataAtualizacaoGlobal": "2026-12-20T10:00:00"}
+    pncp = Pncp(captures, 385, 585)
+    at_rest(tmp_path, pncp)
+    tables(tmp_path, *told([seen | {"valorTotalEstimado": 1}]), day=EVE)
+    run(tmp_path, pncp)
+    file = tmp_path / "state.json"
+    file.write_text(json.dumps(json.loads(file.read_text()) | dict(open=dict(checked="2026-12-16"))))
+    pncp.show(OPEN_LIST, [seen, *(row for row in open_rows(captures)[:60] if row["numeroControlePNCP"] != OPEN)])
+
+    def kill(path):
+        if pncp.paths().count(OPEN_LIST) == 3:
+            raise Killed
+
+    pncp.stop = kill
+    before = file.read_bytes()
+    with pytest.raises(Killed):
+        run(tmp_path, pncp)
+    [unfinished] = tmp_path.glob("staged/*.partial")
+    with unfinished.open("ab") as log:
+        log.write(b'{"route":"open_proposals","url":"https://')
+    assert file.read_bytes() == before
+
+    def out_of_time(path):
+        raise collection.TimeBudget
+
+    pncp.stop = out_of_time
+    assert run(tmp_path, pncp)["stop"] == "time_budget"
+    build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
+    pncp.stop, pncp.now = lambda path: None, NOW + timedelta(hours=1)
+    run(tmp_path, pncp)
+    assert tuple(asked(OPEN, "historico")) in pncp.details()
+    assert Counter(address for address, _, _ in recorded(tmp_path)) == Counter(address for address, _, _ in pncp.answered.elements())
+
+
+@pytest.mark.parametrize("lost", [False, True])
+def test_an_answer_never_enters_a_later_day_than_a_newer_one(tmp_path, captures, monkeypatch, lost):
+    """specs/mcp.md: the index keeps what the last file says, so an older answer would bring an old deadline back."""
+    pncp, row = Pncp(captures, 385), row_of(captures, OPEN)
+
+    def kill(path):
+        if path.endswith("/historico"):
+            raise Killed
+
+    pncp.stop = kill
+    for later in range(6):
+        # The deadline moves every day, and the tender leaves the list of one day for the list of the next.
+        day, pncp.now = DAY + timedelta(days=later), NOW + timedelta(days=later)
+        pncp.show(UPDATES, lambda page: [row | {"dataEncerramentoProposta": f"{day.replace(year=2027)}T09:00:00"}]
+                  if pncp.calls[-1][1]["dataInicial"] == f"{day:%Y%m%d}" else [], mode=8)
+        with pytest.raises(Killed):
+            run(tmp_path, pncp, day=day)
+    pncp.stop, pncp.now = lambda path: None, pncp.now + timedelta(hours=1)
+    rename, renamed = Path.rename, []
+
+    def killed_halfway(log, target):
+        if len(renamed) == 3:
+            raise Killed
+        renamed.append(rename(log, target))
+
+    with monkeypatch.context() as patch, pytest.raises(Killed):
+        patch.setattr(Path, "rename", killed_halfway)
+        run(tmp_path, pncp, day=day)
+    first = record.join_day(tmp_path, day)
+    build(tmp_path / "public", [first])
+    if lost:
+        (tmp_path / "state.json").unlink()
+    after, pncp.now = day + timedelta(days=1), pncp.now + timedelta(days=1)
+    run(tmp_path, pncp, day=after)
+    second = record.join_day(tmp_path, after)
+    build(tmp_path / "public", [second])
+    edition = json.loads((tmp_path / "public/catalog.json").read_bytes())["index"][0]
+    with duckdb.connect() as db:
+        newest, oldest = (db.execute(f"SELECT epoch_us({which}(seen_at)) FROM read_parquet(?)", [str(file)]).fetchone()[0]
+                          for which, file in (("max", first), ("min", second)))
+        deadline, = db.execute("SELECT deadline::DATE::VARCHAR FROM read_parquet(?) WHERE control = ?",
+                               [str(tmp_path / "public" / edition / "*.parquet"), OPEN]).fetchone()
+    assert deadline == "2027-12-27" and newest < oldest
+
+
+def test_a_partial_answer_is_kept_as_evidence_and_the_list_resumes_at_its_page(tmp_path, captures):
+    """specs/collection.md: a reading that comes in half changes nothing, and the next run goes on from there."""
+    pncp = Pncp(captures, 73, 216)
+    whole, partial = pncp.answers[captures[216]["url"]], captures[216]["body"].encode()[:-20]
+    pncp.answers[captures[216]["url"]] = 200, partial
+    first = run(tmp_path, pncp)["lists"]["updates:7"]
+    assert (first["error"], first["traversed"], first["verified"]) == ("página 2 incompleta", False, False)
+    pncp.answers[captures[216]["url"]] = whole
+    pncp.calls.clear()
+    second = run(tmp_path, pncp)["lists"]["updates:7"]
+    assert (second["distinct"], second["verified"], second["error"]) == (87, True, None)
+    assert [query["pagina"] for path, query in pncp.calls if path == UPDATES] == ["2", "1"]
+    assert partial in [body for *_, body in recorded(tmp_path)]
+
+
+def test_a_lost_state_comes_back_from_the_record_and_the_tables(tmp_path, captures):
+    """specs/architecture.md: without the state, the record tells which days are closed and which parts nobody read."""
+    pncp = Pncp(captures, 69, 385, 585)
+    half_read, changed = row_of(captures, OPEN), row_of(captures, CLOSED_ON_DAY)
+    new = changed | {"numeroControlePNCP": DELETED}
+    finished = min(open_rows(captures), key=lambda row: row["dataEncerramentoProposta"])
+    tables(tmp_path, *told([changed | {"valorTotalEstimado": 1}]), day=EVE)
+    for mode, row in enumerate((finished, half_read, changed, new), start=7):
+        pncp.show(UPDATES, [row], mode=mode)
+    stopped_at = "/arquivos"
+
+    def stop(path):
+        if path.endswith(stopped_at):
+            raise collection.TimeBudget
+
+    pncp.stop = stop
+    run(tmp_path, pncp)
+    assert tuple(asked(finished["numeroControlePNCP"], "itens")) in pncp.details()
+    joined = record.join_day(tmp_path, DAY)
+    (tmp_path / "state.json").unlink()
+    pncp.calls.clear()
+    with pytest.raises(ValueError, match="refaça as tabelas"):
+        run(tmp_path, pncp)
+    assert pncp.calls == [] and not (tmp_path / "state.json").exists()
+    build(tmp_path / "public", [joined])
+    pncp.show(OPEN_LIST, [finished, half_read])
+    # The monthly comparison would also find a tender without a history, so the run ends before it.
+    stopped_at = PUBLICATIONS
+    backlog = run(tmp_path, pncp)["backlog"]
+    assert UPDATES not in pncp.paths()
+    assert pncp.details() == [tuple(asked(OPEN, part)) for part in ("historico", "arquivos")]
+    assert {level: waiting["count"] for level, waiting in backlog.items()} == {"1": 2}
+
+
+# What changed and what left
+
+
+def test_a_history_brings_only_what_changed_since_it_was_last_read(tmp_path, captures):
+    """Review: a later sighting in a list moved the date from which events were read, and what came between was lost."""
+    row = row_of(captures, OPEN)
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    tables(tmp_path, *told([row | {"valorTotalEstimado": 1}], seen_at=datetime(2026, 12, 21, 9, tzinfo=UTC),
+                           history_at=datetime(2026, 12, 10, 9, tzinfo=UTC)))
+    pncp.history(OPEN, (1, 0, "2026-12-01T10:00:00"), (6, 0, "2026-12-01T10:00:00"), (4, 1, "2026-12-15T10:00:00"),
+                 (5, 0, "2026-12-16T10:00:00", dict(itemNumero=7)), (1, 1, "2026-12-22T10:00:00"))
+    pncp.show(UPDATES, [row], mode=8)
+    run(tmp_path, pncp)
+    assert pncp.details() == [tuple(asked(OPEN, part)) for part in ("historico", "itens", "itens/7/resultados")]
+
+
+def test_a_result_taken_back_is_read_again(tmp_path, captures):
+    """Review: a removal also changes its part, and only a newer answer from the address shows that the row is gone."""
+    row = row_of(captures, OPEN)
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    tables(tmp_path, *told([row | {"valorTotalEstimado": 1}]))
+    pncp.history(OPEN, (5, 0, "2026-12-15T10:00:00", dict(itemNumero=3)), (5, 2, "2026-12-22T10:00:00", dict(itemNumero=3)))
+    pncp.show(UPDATES, [row], mode=8)
+    run(tmp_path, pncp)
+    assert pncp.details() == [tuple(asked(OPEN, part)) for part in ("historico", "itens/3/resultados")]
+    assert (address(OPEN, "itens/3/resultados").removeprefix("/api/pncp/v1/"), 204, b"") in recorded(tmp_path)
+
+
+def test_a_deleted_tender_is_told_by_its_history_and_read_no_further(tmp_path, captures):
+    """specs/collection.md: a tender that leaves the lists gets the date and the reason of its deletion."""
+    row = row_of(captures, OPEN) | {"numeroControlePNCP": DELETED}
+    pncp = Pncp(captures, 774)
+    at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
+    tables(tmp_path, *told([row], history_at=datetime(2026, 9, 24, 9, tzinfo=UTC)), day=EVE)
+    result = run(tmp_path, pncp)
+    assert result["comparisons"]["open"]["missing"] == 1 and result["backlog"] == {}
+    assert pncp.details() == [tuple(asked(DELETED, "historico"))]
+    [history] = [body for path, _, body in recorded(tmp_path) if path.startswith("orgaos/")]
+    assert history == captures[774]["body"].encode()
+    assert removal(tmp_path, DAY, DELETED) == ("history", "2026-09-29T11:38:02")
+
+
+def test_an_absence_without_an_event_is_dated_by_the_address_of_the_record(tmp_path, captures):
+    """specs/collection.md: a contract may leave its list without any event, and the archive must tell it from a short list."""
+    contract = rows_of(captures, 144)[0] | {"numeroControlePncpCompra": OPEN, "dataPublicacaoPncp": "2026-12-20T10:00:00"}
+    control = contract["numeroControlePNCP"]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp, month=None)
+    tables(tmp_path, *told([row_of(captures, OPEN) | {"dataPublicacaoPncp": "2025-01-01T10:00:00"}, contract]), day=EVE)
+    pncp.history(control, (3, 0, "2026-12-20T10:00:00"), (8, 0, "2026-12-20T10:00:00"))
+    pncp.answers[address(control)] = captures[21]["status"], captures[21]["body"].encode()
+    result = run(tmp_path, pncp)
+    assert result["comparisons"]["contract_publications:"]["missing"] == 1
+    assert pncp.details() == [tuple(asked(control, "historico")), tuple(address(control).removeprefix("/api/pncp/v1/orgaos/").rsplit("/", 1))]
+    assert result["backlog"] == {}
+    assert removal(tmp_path, DAY, control) == ("address", "2026-12-23T03:00:00")
+
+
+def test_a_comparison_keeps_the_page_only_when_a_row_differs(tmp_path, captures):
+    """specs/collection.md: a page without news enters the record without its body, and a correction without a date is found."""
+    same, corrected, back, vanished, unread = open_rows(captures)[:5]
+    controls = [row["numeroControlePNCP"] for row in (same, corrected, back, unread)]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
+    november = datetime(2026, 11, 30, 9, tzinfo=UTC)
+    tables(tmp_path, *told([same, corrected, back, vanished], seen_at=november, history_at=november),
+           *told([unread], seen_at=november, history_at=None), day=november.date())
+    # In December no list shows two of them any more, and only one of the two still answers at its own address.
+    tables(tmp_path, *(("procurement", ORIGIN + address(row["numeroControlePNCP"]), READ, status, body)
+                       for row, status, body in ((back, 200, json.dumps(back).encode()), (vanished, 410, b"{}"))))
+    pncp.show(OPEN_LIST, [same])
+    result = run(tmp_path, pncp)
+    assert result["comparisons"]["open"]["missing"] == 3
+    bodies = lambda: [body for path, status, body in recorded(tmp_path) if path.startswith(OPEN_LIST) and status == 200]
+    assert set(bodies()) == {None}
+    asked_for = {path for path in pncp.details() if path[1] == "historico"}
+    assert asked_for == {tuple(asked(control, "historico")) for control in controls[1:]}
+    file = tmp_path / "state.json"
+    file.write_text(json.dumps(json.loads(file.read_text()) | dict(open=dict(checked="2026-12-16"), recent={}, pending={})))
+    pncp.calls.clear()
+    pncp.show(OPEN_LIST, [same, corrected | {"objetoCompra": "corrigido"}, back, unread])
+    run(tmp_path, pncp)
+    assert {path for path in pncp.details() if path[1] == "historico"} == asked_for
+    assert [json.loads(body)["totalRegistros"] for body in bodies() if body] == [4]
+
+
+def test_what_changed_today_is_left_to_the_list_of_its_own_day(tmp_path, captures):
+    """Review: an open tender that changed after the closed day was recorded and read twice."""
+    row = row_of(captures, OPEN) | {"dataAtualizacaoGlobal": "2026-12-23T01:00:00"}
+    pncp = Pncp(captures, 385, 585)
+    at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
+    pncp.show(OPEN_LIST, [row])
+    run(tmp_path, pncp)
+    assert pncp.details() == []
+    pncp.now += timedelta(days=1)
+    pncp.show(UPDATES, [row], mode=8)
+    run(tmp_path, pncp, day=DAY + timedelta(days=1))
+    assert pncp.details()[0] == tuple(asked(OPEN, "historico"))
+
+
+def test_contracts_and_atas_enter_only_with_their_tender(tmp_path, captures):
+    """specs/collection.md: a contract or an ata is read only for a tender of the archive."""
+    tender = row_of(captures, OPEN)
+    linked = [row | {"numeroControlePNCPCompra": OPEN, "numeroControlePncpCompra": OPEN} for row in (rows_of(captures, 144)[0], rows_of(captures, 152)[0])]
+    ata = linked[1] | {"numeroControlePNCPAta": f"{OPEN}-000001"}
+    del ata["numeroControlePncpCompra"], linked[0]["numeroControlePNCPCompra"]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    tables(tmp_path, *told([tender]))
+    pncp.show(CONTRACT_UPDATES, [linked[0], *rows_of(captures, 144)[1:]])
+    pncp.show(ATA_UPDATES, [ata, *rows_of(captures, 152)[1:]])
+    run(tmp_path, pncp)
+    assert pncp.details() == [tuple(asked(control, "historico")) for control in (linked[0]["numeroControlePNCP"], f"{OPEN}-000001")]
+
+
+# The queue
+
+
+def test_open_tenders_go_first_by_deadline_and_a_failing_part_waits_ever_longer(tmp_path, captures):
+    """Review: parts that always fail were asked for in every run, for ever, before the work of the day."""
+    urgent, later = sorted(open_rows(captures), key=lambda row: row["dataEncerramentoProposta"])[:2]
+    closed = row_of(captures, CLOSED_ON_DAY)
+    order = [tuple(asked(row["numeroControlePNCP"], "historico")) for row in (urgent, later, closed)]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    for mode, row in enumerate((closed, later, urgent), start=1):
+        pncp.show(UPDATES, [row], mode=mode)
+    pncp.stop = lambda path: setattr(pncp, "now", pncp.now + timedelta(seconds=1))
+    pncp.answers[address(urgent["numeroControlePNCP"], "historico?pagina=1&tamanhoPagina=500")] = 500, b""
+    result = run(tmp_path, pncp)
+    assert [path for path in pncp.details() if path in order] == order
+    # What PNCP does not answer is a gap that the record already shows, so it does not hold the day.
+    assert result["ready_to_join"] and (result["backlog"]["0"]["count"], result["backlog"]["0"]["failing"]) == (1, 1)
+    asked_at = []
+    for hour in range(1, 27):
+        pncp.calls.clear()
+        pncp.now += timedelta(hours=1)
+        run(tmp_path, pncp)
+        asked_at += [hour] * (order[0] in pncp.details())
+    assert asked_at == [1, 4, 9, 16, 25]
+
+
+def test_what_pncp_no_longer_serves_is_recorded_and_not_asked_again(tmp_path, captures):
+    """Review: a 404 for the items of a removed tender is evidence of a gap, not an endless job."""
+    control = "13107180000157-1-000088/2026"
+    pncp = Pncp(captures, 21)
+    at_rest(tmp_path, pncp)
+    pncp.show(UPDATES, [row_of(captures, OPEN) | {"numeroControlePNCP": control}], mode=8)
+    assert run(tmp_path, pncp)["backlog"] == {}
+    assert run(tmp_path, pncp)["backlog"] == {}
+    assert pncp.details() == [tuple(asked(control, part)) for part in ("historico", "itens")]
+    assert (captures[21]["url"].split("/v1/")[1], 404, captures[21]["body"].encode()) in recorded(tmp_path)
+
+
+def test_a_refusal_spends_the_pause_and_is_in_the_usage(tmp_path, captures):
+    """specs/collection.md: a refusal is a recorded answer and a cost, never an empty list."""
+    pncp = Pncp(captures, 77)
+    result = run(tmp_path, pncp)
+    assert result["lists"]["updates:11"]["error"] == "página 1 incompleta"
+    usage, refusal = result["usage"], captures[77]["body"].encode()
+    assert usage["refusals"] == usage["routes"]["updates"]["refusals"] == 1
+    assert usage["downloaded_gb"] == len(refusal) / 1e9
+    assert usage["seconds"] > 0 and usage["cpu_seconds"] > 0 and usage["peak_memory_bytes"] > 0
+    assert (429, refusal) in [(status, body) for _, status, body in recorded(tmp_path)]
+
+
+# The day
+
+
+def test_every_answer_enters_one_day_and_a_closed_file_never_changes(tmp_path, captures, monkeypatch, capsys):
+    """Review: the boundaries of a published day, with work after it, a day without a file and a second join."""
+    folder, pncp = tmp_path / "acervo d'abril", Pncp(captures, 69, 385, 585)
+    pncp.show(UPDATES, [row_of(captures, OPEN)], mode=8)
+
+    class Clock(datetime):
         @classmethod
         def now(cls, tz=None):
-            return NOW.astimezone(tz)
+            return pncp.now.astimezone(tz)
 
-    monkeypatch.setattr(collection, "datetime", ReplayDateTime)
-    monkeypatch.setattr(cli, "datetime", ReplayDateTime)
-    transport = Replay(captures, 69, None)
-    monkeypatch.setattr(collection, "MODALITIES", (3,))
-    monkeypatch.setattr(client, "fetch", transport)
-    args = ["collect", str(tmp_path), "--since", str(DAY), "--day", str(DAY), "--seconds", "30"]
-    assert cli.main(args) == 0
-    result = json.loads(capsys.readouterr().out)
-    assert result["lists"]["updates:3"]["distinct"] == 2
-    state = json.loads((tmp_path / "state.json").read_text())
-    assert set(state["catalog"]) == {CLOSED_ON_DAY}
-    assert OLD_CLOSED not in state["catalog"]
-    assert cli.main(["join-day", str(tmp_path), str(DAY)]) == 0
-    parquet = Path(json.loads(capsys.readouterr().out)["arquivo"])
-    raw = parquet.read_bytes()
-    [(route, url, seen_at, status, body)] = observed_rows(parquet)
-    assert (route, url, status) == ("updates", "https://www.pncp.gov.br" + captures[69]["url"], 200)
-    assert seen_at == int(NOW.timestamp()) * 1_000_000
-    assert hashlib.sha256(body).hexdigest() == captures[69]["sha"]
-    (tmp_path / "state.json").unlink()
-    transport.trace.clear()
-    assert cli.main(args) == 0
-    assert transport.trace[0][0].endswith("/contratacoes/proposta")
-    assert json.loads(capsys.readouterr().out)["staged_day"] == "2026-12-23"
-    state = json.loads((tmp_path / "state.json").read_text())
-    assert set(state["catalog"]) == {CLOSED_ON_DAY}
-    assert set(state["pending"]) == {f"procurement_history:{CLOSED_ON_DAY}:"}
-    assert cli.main(["join-day", str(tmp_path), str(DAY)]) == 0
-    assert parquet.read_bytes() == raw
+    def main(*args):
+        code = cli.main([args[0], str(folder), *args[1:]])
+        assert code == 0
+        return json.loads(capsys.readouterr().out)
 
+    monkeypatch.setattr(collection, "datetime", Clock)
+    monkeypatch.setattr(cli, "datetime", Clock)
+    monkeypatch.setattr(client, "fetch", pncp)
 
-def test_partial_and_interrupted_list_resumes_without_confirming_incomplete_rows(tmp_path, captures, monkeypatch):
-    """Collection acceptance: resume a descending scan, preserving a partial response as evidence only."""
-    partial = captures[216]["body"].encode()[:-20]
-    monkeypatch.setattr(collection, "MODALITIES", (7,))
-    first, _ = make_collector(tmp_path, captures, 73, lambda: (200, partial))
-    output = first.run()
-    assert output["lists"]["updates:7"]["error"] == "página 2 incompleta"
-    assert not first.state["catalog"] and not first.state["deleted"]
-    second, replay = make_collector(tmp_path, captures, 216, None)
-    assert second.run()["interrupted"]
-    assert replay.trace[0][1]["pagina"] == "2"
-    third, replay = make_collector(tmp_path, captures, 73, None)
-    assert third.run()["lists"]["updates:7"]["distinct"] == 87
-    assert replay.trace[0][1]["pagina"] == "1"
-    path = record.join_day(tmp_path, DAY)
-    assert partial in [row[-1] for row in observed_rows(path)]
-    assert "04011805000191-1-000066/2026" in third.state["catalog"]
+    def stop(path):
+        if path.endswith("/arquivos"):
+            raise collection.TimeBudget
+
+    pncp.stop = stop
+    assert not main("collect", "--seconds", "30")["ready_to_join"]
+    pncp.stop = lambda path: None
+    assert main("collect", "--seconds", "30")["ready_to_join"]
+    first = Path(main("join-day", str(DAY))["arquivo"])
+    raw, until = first.read_bytes(), pncp.answered.total()
+    assert first == folder / "responses/2026/12/22.parquet"
+    pncp.now += timedelta(days=2)
+    main("collect", "--seconds", "30")
+    assert Path(main("join-day", str(DAY))["arquivo"]).read_bytes() == raw
+    second = Path(main("join-day", "2026-12-24")["arquivo"])
+    with pytest.raises(SystemExit):
+        cli.main(["join-day", str(folder), "2026-12-23"])
+    assert "o registro já tem um dia posterior" in capsys.readouterr().err
+    with duckdb.connect() as db:
+        rows = [db.execute("SELECT url, status, body, seen_at < '2026-12-24' FROM read_parquet(?)", [str(path)]).fetchall() for path in (first, second)]
+    assert len(rows[0]) == until and {row[-1] for row in rows[0]} == {True} and {row[-1] for row in rows[1]} == {False}
+    assert Counter((url.split("/v1/")[1], status, body or b"") for day in rows for url, status, body, _ in day) == pncp.answered
+    kept = {hashlib.sha256(body).hexdigest() for _, _, body, _ in rows[0] if body}
+    assert {captures[69]["sha"], captures[385]["sha"], captures[585]["sha"]} <= kept
 
 
-def test_history_selects_parts_and_prioritizes_the_open_tender(tmp_path, captures):
-    """Collection acceptance: use the row's deadline and follow only live changes named in its history."""
-    collector, replay = make_collector(tmp_path, captures, 385, 585, None)
-    open_row = next(row for row in rows_of(captures, 315) if row["numeroControlePNCP"] == OPEN)
-    closed_row = next(row for row in rows_of(captures, 69) if row["numeroControlePNCP"] == CLOSED_ON_DAY)
-    collection.integrate(collector.state, "updates", dict(summary("compra", row) for row in (closed_row, open_row)),
-                         (NOW - timedelta(hours=1)).isoformat())
-    with pytest.raises(collection.TimeBudget), (tmp_path / "details.jsonl").open("wb") as collector.log:
-        collector.work(set())
-    assert [path.rsplit("/", 1)[-1] for path, _ in replay.trace] == ["historico", "itens", "arquivos"]
-    assert all("77778819000109/compras/2026/43/" in path for path, _ in replay.trace)
-    assert replay.trace[1][1]["tamanhoPagina"] == "500"
-    assert set(collector.state["pending"]) == {f"procurement_history:{CLOSED_ON_DAY}:", f"procurement_documents:{OPEN}:"}
+def test_two_runs_do_not_share_a_folder(tmp_path, captures):
+    """Review: a join beside a running collection would leave the answers still being written out of every day."""
+    pncp, refused = Pncp(captures), []
+
+    def intrude(path):
+        for other in (lambda: run(tmp_path, Pncp(captures)), lambda: record.join_day(tmp_path, DAY)):
+            with pytest.raises(ValueError, match="outra execução") as error:
+                other()
+            refused.append(error)
+        pncp.stop = lambda path: None
+
+    pncp.stop = intrude
+    assert run(tmp_path, pncp)["stop"] is None
+    assert len(refused) == 2
 
 
-def test_comparison_retains_only_differences_and_requires_deletion_in_history(tmp_path, captures):
-    """Collection acceptance: distinguish a missing tender from a deletion and omit identical comparison bodies."""
-    collector, _ = make_collector(tmp_path, captures, 69, 69, 68, 774)
-    state = collector.state
-    folder = record.staged(tmp_path, DAY)
-    folder.mkdir(parents=True)
-    with (folder / "compare.jsonl").open("wb") as collector.log:
-        filters = dates(DAY, DAY) | {"codigoModalidadeContratacao": 3}
-        assert collector.compare("changed", "updates", filters, set())
-        assert collector.compare("same", "updates", filters, {CLOSED_ON_DAY})
-            # The prior observation is no longer served. The catalog carries its control, not a fabricated HTTP body.
-        state["catalog"][GONE] = dict(kind="compra", deadline="", history=None, parent=GONE)
-        assert collector.compare("missing", "updates", dates(DAY, DAY) | {"codigoModalidadeContratacao": 2}, {GONE})
-        assert state["missing"][GONE] == "2026-12-23" and GONE not in state["deleted"]
-        collector.work({f"procurement_history:{CLOSED_ON_DAY}:"})
-    assert state["deleted"][GONE] == {"date": "2026-09-29T11:38:02-03:00", "reason": "Ajuste de itens"}
-    responses = observed_rows(record.join_day(tmp_path, DAY))
-    assert responses[0][-1] == captures[69]["body"].encode()
-    assert responses[1][-1] is None
-    assert responses[2][-1] is None
-
-
-def test_refusal_and_usage_are_visible_when_the_recording_ends(tmp_path, captures, monkeypatch):
-    """Collection acceptance: a refusal consumes the budget and remains in usage, not deletion evidence."""
-    monkeypatch.setattr(collection, "MODALITIES", (11,))
-    collector, _ = make_collector(tmp_path, captures, 77)
-    output = collector.run()
-    usage = output["usage"]
-    assert output["lists"]["updates:11"]["error"] == "página inicial incompleta"
-    assert not output["deleted"]
-    assert usage["routes"]["updates"]["calls"] == usage["refusals"] == 1
-    assert usage["downloaded_gb"] == len(captures[77]["body"].encode()) / 1e9
-    assert usage["seconds"] > 0 and usage["cpu_seconds"] > 0 and usage["peak_memory_bytes"] > 0
-    path = record.join_day(tmp_path, DAY)
-    assert [(row[3], row[4]) for row in observed_rows(path)] == [(429, captures[77]["body"].encode())]
-    assert json.loads(next(record.staged(tmp_path, DAY).glob("*.usage.json")).read_text()) == usage
-
-
-def test_first_monthly_round_starts_at_the_oldest_publication(tmp_path, captures, monkeypatch):
-    """Collection acceptance: date slices cover the old open archive without running twice in one day."""
-    monkeypatch.setattr(collection, "MODALITIES", (12,))
-    collector, replay = make_collector(tmp_path, captures, *([lambda: (204, b"")] * 4))
-    old_open = rows_of(captures, 95)[0]
-    since = date(2023, 3, 24)
-    collection.integrate(collector.state, "open_proposals", dict([summary("compra", old_open)]), NOW.isoformat())
-    span = (NOW.date() - since).days // 31
-    with (tmp_path / "monthly.jsonl").open("wb") as collector.log:
-        collector.monthly()
-        collector.monthly()
-        assert len(replay.trace) == 2
-        collector.now = lambda: NOW + timedelta(days=1)
-        collector.monthly()
-    assert replay.trace[0][1]["dataInicial"] == "20230324"
-    assert replay.trace[0][1]["dataFinal"] == (since + timedelta(days=span - 1)).strftime("%Y%m%d")
-    assert replay.trace[1][1]["dataInicial"] == "20230324"
-    assert replay.trace[2][1]["dataInicial"] == (since + timedelta(days=span)).strftime("%Y%m%d")
-
-
-def test_weekly_open_check_does_not_turn_a_partial_page_into_absence(tmp_path, captures):
-    """Collection acceptance: weekly open comparison does not infer absence from an interrupted list."""
-    collector, replay = make_collector(tmp_path, captures, 95, None)
-    open_row = next(row for row in rows_of(captures, 315) if row["numeroControlePNCP"] == OPEN)
-    collection.integrate(collector.state, "updates", dict([summary("compra", open_row)]), NOW.isoformat())
-    collector.state["open_checked"] = "2026-12-17"
-    with (tmp_path / "weekly.jsonl").open("wb") as collector.log:
-        collector.weekly()
-        assert replay.trace == []
-        collector.now = lambda: NOW + timedelta(days=1)
-        with pytest.raises(collection.TimeBudget):
-            collector.weekly()
-    assert collector.state["open_checked"] == "2026-12-17"
-    assert not collector.state["missing"] and not collector.state["deleted"]
-    assert [query["pagina"] for _, query in replay.trace] == ["1", "536"]
-
-
-@pytest.mark.parametrize("blocked", ["tender_updates", "first_open_list"])
-def test_linked_lists_wait_for_tender_admission(tmp_path, captures, monkeypatch, blocked):
-    """Review: do not close linked lists before their tenders can enter the archive."""
-    monkeypatch.setattr(collection, "MODALITIES", (3,))
-    truncated = lambda: (200, captures[95]["body"].encode()[:-10])
-    script = [truncated, 95, truncated] if blocked == "tender_updates" else [69, 95, truncated]
-    collector, replay = make_collector(tmp_path, captures, *script)
-    result = collector.run()
-    reached = {path for path, _ in replay.trace}
-    assert "/api/consulta/v1/contratos/atualizacao" not in reached
-    assert "/api/consulta/v1/atas/atualizacao" not in reached
-    assert not collector.state.get("open_checked")
-    assert ("updates:3" in collector.state["closed"]) == (blocked == "first_open_list")
-    assert result["linked_lists_waiting_for"] == (
-        ["open_proposals", "updates:3"] if blocked == "tender_updates" else ["open_proposals"])
-
-
-def recorded_page(captures, number, *, page, pages, total, rows):
-    original = json.loads(captures[number]["body"])
-    return lambda: (200, json.dumps(original | dict(numeroPagina=page, totalPaginas=pages,
-                    paginasRestantes=pages-page, totalRegistros=total, data=rows)).encode())
-
-
-def test_first_open_load_admits_pages_before_an_interruption(tmp_path, captures):
-    """Review: a successful page contributes tenders even when a later page cannot finish."""
-    observed = rows_of(captures, 95)[0]
-    suffix = recorded_page(captures, 95, page=536, pages=536, total=26765, rows=[observed])
-    collector, _ = make_collector(tmp_path, captures, 95, suffix, None)
-    with pytest.raises(collection.TimeBudget), (tmp_path / "weekly.jsonl").open("wb") as collector.log:
-        collector.weekly()
-    assert observed["numeroControlePNCP"] in collector.state["catalog"]
-    assert not collector.state.get("open_checked")
-
-
-@pytest.mark.parametrize("route", ["open_proposals", "publications"])
-def test_comparison_finishes_a_moving_list(tmp_path, captures, route):
-    """Review: changed totals do not discard a complete backward traversal."""
-    first, last = rows_of(captures, 73), rows_of(captures, 216)
-    shorter = route == "open_proposals"
-    def page(n, rows, total):
-        return recorded_page(captures, 73, page=n, pages=2, total=total, rows=rows)
-    collector, replay = make_collector(tmp_path, captures, page(1, first, 87), page(2, last, 87),
-                                       page(1, first, 88 if shorter else 86))
-    filters = {"dataFinal": "20281231"} if shorter else dates(DAY, DAY) | {"codigoModalidadeContratacao": 7}
-    with (tmp_path / "comparison.jsonl").open("wb") as collector.log:
-        assert collector.compare("moving", route, filters, set())
-    report = collector.state["comparisons"]["moving"]
-    assert (report["distinct"], report["difference"]) == (87, -1 if shorter else 1)
-    assert [query["pagina"] for _, query in replay.trace] == ["1", "2", "1"]
-
-
-def test_weekly_absence_excludes_unopened_and_revoked_tenders(tmp_path, captures):
-    """Review: a future deadline alone does not mean a tender is receiving proposals."""
-    unopened = "87613113000140-1-000145/2026"
-    revoked = "91987669000174-1-000124/2023"
-    open_rows = rows_of(captures, 95)
-    retained = [row for row in open_rows if row["numeroControlePNCP"] != revoked]
-    collector, _ = make_collector(tmp_path, captures,
-                                  recorded_page(captures, 95, page=1, pages=1, total=49, rows=retained))
-    collector.state["open_checked"] = "2026-12-16"
-    rows = [r for r in rows_of(captures, 73) + open_rows + rows_of(captures, 315)
-            if r["numeroControlePNCP"] in {unopened, revoked, OPEN}]
-    collection.integrate(collector.state, "updates", dict(summary("compra", row) for row in rows), NOW.isoformat())
-    with (tmp_path / "comparison.jsonl").open("wb") as collector.log:
-        collector.weekly()
-    assert set(collector.state["missing"]) == {OPEN}
-
-
-def test_confirmed_missing_items_are_recorded_and_not_retried(tmp_path, captures):
-    """Review: HTTP 404 for a removed tender's items is evidence of a gap, not an endless job."""
-    collector, replay = make_collector(tmp_path, captures, 21, None)
-    control = "13107180000157-1-000088/2026"
-    collector.state["catalog"][control] = {"deadline": ""}
-    collection.queue(collector.state, "items", control, NOW.isoformat())
-    folder = record.staged(tmp_path, DAY)
-    folder.mkdir(parents=True)
-    with (folder / "terminal.jsonl").open("wb") as collector.log:
-        collector.work(set())
-        collector.work(set())
-    assert collector.state["pending"] == {} and collector.state["deleted"] == {}
-    assert len(replay.trace) == 1
-    assert [(row[3], row[4]) for row in observed_rows(record.join_day(tmp_path, DAY))] == [
-        (404, captures[21]["body"].encode())]
-
-
-def test_join_day_reports_a_duckdb_error_without_a_traceback(tmp_path, capsys):
-    """Review: a malformed staged observation fails the command without exposing a driver traceback."""
-    folder = record.staged(tmp_path, DAY)
-    folder.mkdir(parents=True)
-    (folder / "corrupt.jsonl").write_bytes(b'{"route":\n')
+def test_join_day_reports_a_damaged_log_without_a_traceback(tmp_path, capsys):
+    """Review: a malformed answer fails the command without a driver's traceback and writes no file."""
+    (tmp_path / "staged").mkdir()
+    (tmp_path / "staged/damaged.jsonl").write_bytes(b'{"route":\n')
     with pytest.raises(SystemExit) as failure:
         cli.main(["join-day", str(tmp_path), str(DAY)])
-    assert failure.value.code == 1 and not record.record_path(tmp_path, DAY).exists()
+    assert failure.value.code == 1 and record.record_files(tmp_path) == []
     assert capsys.readouterr().err.startswith("Não foi possível concluir:")
-
-
-def test_linked_lists_resume_after_tender_admission(tmp_path, captures, monkeypatch):
-    """Review: the hold clears as soon as the tender prerequisites close."""
-    monkeypatch.setattr(collection, "MODALITIES", (3,))
-    open_page = recorded_page(captures, 95, page=1, pages=1, total=50, rows=rows_of(captures, 95))
-    collector, replay = make_collector(tmp_path, captures, 69, open_page, None)
-    assert not collector.run()["linked_lists_waiting_for"]
-    assert replay.trace[-1][0] == "/api/consulta/v1/contratos/atualizacao"
-    assert collector.state["open_checked"] == "2026-12-23"
-    assert CLOSED_ON_DAY in collector.state["catalog"]
-
-
-def test_open_absence_uses_the_whole_resumed_survey_window(tmp_path, captures, monkeypatch):
-    """Review: a tender must be open throughout a survey to infer absence from its pages."""
-    monkeypatch.setattr(collection, "MODALITIES", (7,))
-    closes_during = "04011805000191-1-000066/2026"
-    opens_between = "00396895000125-1-000610/2026"
-    opened_at_start = NOW + timedelta(hours=4, minutes=55)
-    clock = [opened_at_start]
-    open_rows = rows_of(captures, 95)
-    first_page = recorded_page(captures, 95, page=1, pages=2, total=50, rows=open_rows[:25])
-    last_page = recorded_page(captures, 95, page=2, pages=2, total=50, rows=open_rows[25:])
-    collector, _ = make_collector(tmp_path, captures, first_page, last_page, None)
-    collector.now = lambda: clock[0]
-    state = collector.state
-    state["open_checked"] = "2026-12-16"
-    state["closed"] = {scope: DAY.isoformat() for scope in ("updates:7", "contract_updates:", "price_record_updates:")}
-    state["month"] = {"month": "2026-12-01", "done": True}
-    before = [r for r in rows_of(captures, 216) + rows_of(captures, 315)
-              if r["numeroControlePNCP"] in {closes_during, opens_between, OPEN}]
-    collection.integrate(state, "updates", dict(summary("compra", row) for row in before), NOW.isoformat())
-    state["pending"].clear()
-    assert collector.run()["interrupted"]
-
-    def finish_page():
-        clock[0] = opened_at_start + timedelta(minutes=45)
-        return first_page()
-
-    clock[0] = opened_at_start + timedelta(minutes=10)
-    resumed, _ = make_collector(tmp_path, captures, finish_page, None)
-    resumed.now = lambda: clock[0]
-    resumed.run()
-    assert resumed.state["open_checked"] == "2026-12-23"
-    assert set(resumed.state["missing"]) == {OPEN}

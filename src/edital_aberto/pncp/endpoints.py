@@ -153,7 +153,7 @@ def payload_rows(endpoint, status, payload):
 
 
 COLLECTION_PAGE_SIZE = 500
-COLLECTION_INTERVALS = {"updates": 3.1, "publications": 3.1, "open_proposals": 3.1,
+COLLECTION_INTERVALS = {"updates": 3.1, "publications": 3.1, "open_proposals": 3.1, "procurement": 3.1,
                         "contract_updates": 1.05, "price_record_updates": 1.05,
                         "contract_publications": 1.05}
 DETAIL_INTERVAL = 1 / 2.8

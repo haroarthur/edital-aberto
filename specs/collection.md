@@ -15,9 +15,10 @@ A coleta traz o que o PNCP publicou ou mudou e declara o que não conseguiu traz
 | `body` | corpo como veio |
 
 - Um arquivo publicado nunca é reescrito nem apagado.
+- As linhas ficam em grupos de 4.096, para que juntar um dia não o guarde inteiro na memória. Juntar o dia útil do acervo completo, 91.700 respostas, leva 3 segundos e 1,6 GB (medido com corpos gravados, fora do GitHub).
 - Uma falha também é uma linha. É ela que declara a lacuna.
 - Uma resposta repetida não atrapalha: as tabelas usam a mais recente de cada endereço e só veem mudança quando o conteúdo muda.
-- Uma página lida só para comparar entra sem o corpo quando nenhuma linha difere do acervo. Guardá-las inteiras quase dobraria o registro.
+- Uma página lida só para comparar entra sem o corpo quando não traz nada a ler: cada linha é igual à do acervo, já foi vista depois das tabelas, não entra no acervo ou mudou depois do dia fechado. Guardá-las inteiras quase dobraria o registro.
 - Uma rota nova do PNCP é um valor novo em `route`.
 
 ## O que a coleta faz
@@ -25,35 +26,53 @@ A coleta traz o que o PNCP publicou ou mudou e declara o que não conseguiu traz
 1. Depois da meia-noite, lê as três listas de atualização do dia que fechou: contratações, contratos e atas. Lê da última página para a primeira. Não lê a lista de inexigibilidades, que não abrem para propostas.
 2. Lê o histórico de cada contratação do acervo que mudou e busca só as partes que ele cita.
 3. Trabalha em ordem: contratações abertas, pelo prazo mais próximo; depois as encerradas; por último, resultados de item, contratos e atas. Só as listas e as abertas têm hora: cerca de 13.200 chamadas em um dia útil, em qualquer idade do acervo.
-4. Compara as listas com o acervo: as contratações abertas toda semana; as contratações, contratos e atas do último ano todo mês, um pedaço por dia. De quem sumiu, lê o histórico. Quem falta ou tem outra data volta à lista do que ler. A primeira volta recua até a publicação da contratação mais antiga do acervo, porque uma contratação já aberta pode ter contratos e atas anteriores à primeira carga.
+4. Compara as listas com o acervo: as contratações abertas toda semana; as contratações e os contratos do último ano todo mês, um pedaço por dia, do mais novo para o mais antigo. Quem falta ou tem outra linha volta à lista do que ler. De quem sumiu, lê o histórico e, se ele não explicar a falta, o endereço do próprio registro. A volta mensal só começa depois da primeira lista de abertas inteira. A dos contratos recua então até a publicação da contratação mais antiga que entrou, porque uma contratação já aberta pode ter contratos anteriores à primeira carga.
 5. Grava as respostas, depois o estado, e sai quando acaba o tempo que recebeu. A execução seguinte continua. Uma vez por dia, as respostas do dia entram no registro como um arquivo.
 6. Anota o que gastou: chamadas e ritmo por rota, recusas, GB, segundos, processador, memória e disco.
 
 Entra a contratação cujo prazo de proposta termina depois da publicação e depois do início do acervo, mesmo que já tenha encerrado quando a lista é lida. Ela é seguida depois de encerrar. A primeira carga é a mesma coleta com o registro vazio, a partir da lista de abertas.
 
-O estado é um arquivo só: o que falta ler, o último dia fechado de cada lista e onde parou a comparação. Sem ele, a coleta relê as listas desde o último dia que o registro mostra fechado.
+O estado é um arquivo só: o que falta ler, o último dia fechado de cada lista, onde parou a comparação e o que foi visto depois do último dia das tabelas. O que o acervo já tem não se repete nele: a coleta consulta o [índice das tabelas](mcp.md#tabelas), e só quando lê uma lista. Uma execução sem nada a fazer não chama o PNCP, não abre o índice e grava 1 KB, com duzentos mil ou sete milhões de registros (medido).
+
+Sem o estado, o registro diz quais dias estão fechados e quais partes um histórico cita sem que alguém as tenha lido, e o índice das tabelas diz o que está no acervo. Nada disso chama o PNCP. As tabelas têm de chegar ao último dia do registro; se não chegam, a coleta pede que sejam refeitas. Com 44 mil respostas por dia, leva 31 segundos e 3 GB de memória para um mês de registro, 4,5 minutos e 6,1 GB para um ano e 12 minutos e 7,9 GB para três (medido em dados sintéticos, fora do GitHub).
+
+## O que uma lista prova
+
+Ler todas as páginas e ter todos os registros são duas coisas, e a coleta responde às duas em cada lista:
+
+| Campo | Quer dizer |
+| --- | --- |
+| `traversed` | cada página até a primeira trouxe as linhas que o próprio cabeçalho anuncia |
+| `verified` | os registros distintos cobrem o último total informado. Na lista de abertas, contam só os que seguem abertos |
+
+- Uma página com menos linhas do que anuncia não vale: a lista para nela, e a execução seguinte recomeça dali.
+- Uma lista percorrida a que ainda falta registro é percorrida outra vez, até cobrir o total. Se uma volta inteira não traz ninguém novo, a diferença entra em `gaps.differences` e a coleta segue.
+- Na lista de abertas também entram linhas durante a leitura, e elas empurram outras para páginas já lidas sem que o total acuse. Por isso ninguém é dado como ausente antes de uma segunda volta. Em listas simuladas que andam, uma volta só acusou por engano 9,7 contratações abertas por leitura; duas, nenhuma.
+- As listas de contratos e de atas esperam a primeira lista de abertas e as listas de contratações do dia, porque só entram com a contratação delas.
 
 ## Chamadas necessárias
 
 | Chamada | Quando | Por que não dá para poupar |
 | --- | --- | --- |
-| A contratação em si | nunca | a lista traz o registro inteiro; o sigilo do orçamento vem nos itens |
+| O registro em si | só de quem sumiu de uma lista sem que o histórico explique | a lista traz o registro inteiro, e o sigilo do orçamento vem nos itens. Mas só o endereço do registro diz se ele ainda existe e data a falta |
 | Histórico | uma por contratação que mudou | só ele diz quais partes mudaram. Pulá-lo quando a data da própria contratação é a mais recente perderia mudanças em 12 de 32 casos |
 | Itens | contratação nova, ou histórico que cita um item | uma chamada traz até 500 |
 | Resultado | uma por item com resultado novo ou corrigido | não se conhece rota que traga todos. Esperar sete dias para juntar correções pouparia no máximo 7% |
 | Arquivo | uma por documento novo | em 200 históricos, documentos foram incluídos e excluídos, nunca alterados: nenhum é baixado duas vezes |
 | Contrato e ata | um histórico por registro que mudou, só de contratação do acervo; do contrato, também os arquivos ou os termos quando mudam | o histórico cita o que mudou, mas só a lista de arquivos do contrato diz o tipo de cada um |
 
-Resultado ou arquivo cujo último evento é a exclusão não é lido.
+Um evento de exclusão também manda ler a parte: só a resposta nova do mesmo endereço mostra que a linha saiu. De uma contratação, de um contrato ou de uma ata excluídos, nada mais se lê.
 
 ## O que poderia escapar
 
 | Caso | Como se pega |
 | --- | --- |
 | Página que anda durante a leitura | A lista vem em ordem de atualização. Um registro que muda sai do dia fechado e puxa os seguintes para trás, para páginas ainda não lidas. No fim, os registros distintos não podem ser menos que o último total informado |
-| Contratação excluída, aberta ou encerrada | Some das listas. A comparação semanal ou a mensal nota a falta, e o histórico dá a data e o motivo |
-| Contrato ou ata excluídos | A comparação mensal nota a falta. O manual do PNCP diz que o histórico guarda a exclusão, o que ainda não foi visto. Se o histórico não a mostrar, o acervo escreve "fora da lista desde" e a data, nunca "excluído". A ata só tem lista por vigência, ainda não testada: até lá, é uma lacuna declarada |
+| Contratação excluída, aberta ou encerrada | Some das listas. A comparação semanal nota a falta de uma aberta em até 7 dias; a mensal, a das outras em até cerca de 36. O histórico dá a data e o motivo |
+| Contrato ou ata excluídos | A comparação mensal nota a falta. O manual do PNCP diz que o histórico guarda a exclusão, o que ainda não foi visto. Se o histórico não a mostrar, a resposta do endereço do contrato data a falta, e o acervo escreve "fora da lista desde" e a data, nunca "excluído". A ata só tem lista por vigência, ainda não testada: até lá, é uma lacuna declarada |
 | Correção antiga | Aparece na lista de atualização no dia em que é feita, qualquer que seja a idade. Se não mover a data, a comparação mensal confere a linha inteira |
+| Mudança entre a última leitura do histórico e uma aparição em outra lista | O histórico é lido desde a última vez que ele mesmo foi lido, nunca desde a última aparição |
+| Registro excluído que volta | A linha volta a uma lista, e a coleta guarda a página e lê o histórico, que decide. Nenhum caso foi visto ainda |
 | Arquivo ou contratação que nasce e é excluído no mesmo dia | Não chega a ser lido. O histórico da contratação guarda o título do arquivo, a data e o motivo |
 | Duas mudanças no mesmo dia | O acervo guarda o valor do fim do dia, e o histórico lista as duas |
 | Valor anterior à primeira leitura | Não volta. Aparece como "mudou", sem valor antigo |
@@ -98,9 +117,9 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 
 | Acontece | A coleta |
 | --- | --- |
-| Queda, 429 ou 5xx | tenta de novo com espera crescente; esgotadas as tentativas, registra a falha e segue |
-| Execução morta antes de gravar o estado | a seguinte relê o que faltou confirmar; nada se perde |
-| Duas execuções ao mesmo tempo | gastam chamadas repetidas; o registro continua correto |
+| Queda, 429 ou 5xx | tenta de novo com espera crescente; esgotadas as tentativas, registra a falha e segue. A parte volta a ser pedida 1, 4, 9 e 16 horas depois da primeira vez, e assim por diante, e não segura o dia |
+| Execução morta antes de gravar o estado | as respostas ficam em um arquivo `.partial`, que não entra no registro. A seguinte devolve à fila o que ele mostra, relê o que faltou confirmar e só então o libera, do mais antigo para o mais novo; nada se perde, e nenhuma resposta entra no registro depois de uma mais nova |
+| Duas execuções ao mesmo tempo | na mesma pasta, a segunda é recusada. Em máquinas diferentes, gastam chamadas repetidas, e uma resposta que entra no registro depois de uma mais nova faz as tabelas voltarem ao valor antigo. O projeto roda uma coleta por vez |
 | Dia que não cabe no tempo | abertas em dia; o resto espera e aparece como atraso |
 | Certificado inválido | para e avisa |
 
@@ -115,6 +134,7 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 
 ## Limites da implementação
 
-- Enquanto as tabelas derivadas não ficam disponíveis, a coleta mantém no estado um resumo das linhas comparadas. Sem o estado, recompõe o resumo lendo Parquet. Não grava uma tabela própria.
-- A comparação mensal de atas permanece sem cobertura. Cancelamento, erro e falta em uma lista não provam exclusão.
-- `collect` usa uma conexão por vez. Os números de ritmo sustentado e de uso em produção continuam sem medida.
+- A comparação mensal de atas permanece sem cobertura. Uma ata alterada antes de a contratação dela entrar no acervo só tem o histórico lido quando muda de novo. Cancelamento, erro e falta em uma lista não provam exclusão.
+- Se um dia fechado também ganhasse registros durante a leitura, o que nunca foi visto, uma lista poderia cobrir o total sem um deles. A comparação semanal ou mensal o acharia.
+- Uma volta que atravessa duas execuções não é uma leitura contínua. A diferença que ela declara pode ser só o movimento da lista entre as duas.
+- `collect` usa uma conexão por vez, e quatro são o teto do projeto, não uma exigência. No acervo completo, sem os arquivos, que são de `documents`, um dia útil pede de 9 a 15 horas das 16,7 que vinte execuções de 50 minutos dão, conforme a demora medida das respostas, e o trabalho com hora marcada, de 1 a 4. Uma conexão basta enquanto um histórico demorar em média até 1,4 s em dia útil. Se todo dia fosse como o pior trecho medido, 1,9 s, o atraso chegaria a um dia e sumiria no fim de semana (projetado). `documents` roda ao lado, com a própria conexão. O ritmo por horas e o uso em produção continuam sem medida.

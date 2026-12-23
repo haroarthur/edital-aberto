@@ -52,8 +52,7 @@ def main(argv=None):
     docs.add_argument("--seconds", type=int, help="tempo para iniciar leituras, em segundos")
     collection = modes.add_parser("collect", help="coletar listas fechadas e alterações do PNCP")
     collection.add_argument("directory", type=Path, metavar="pasta")
-    collection.add_argument("--since", type=date.fromisoformat, required=True, help="primeiro dia do acervo (AAAA-MM-DD)")
-    collection.add_argument("--day", type=date.fromisoformat, help="último dia fechado a coletar (padrão: ontem em Brasília)")
+    collection.add_argument("--day", type=date.fromisoformat, help="último dia fechado a coletar; na primeira execução, o início do acervo (padrão: ontem em Brasília)")
     collection.add_argument("--seconds", type=int, required=True, help="tempo disponível, em segundos")
     join = modes.add_parser("join-day", help="juntar as respostas de um dia fechado em Parquet")
     join.add_argument("directory", type=Path, metavar="pasta")
@@ -62,7 +61,7 @@ def main(argv=None):
     try:
         if args.mode == "collect":
             day = args.day or datetime.now(BRAZIL).date() - timedelta(days=1)
-            output = collect(args.directory, day, args.since, args.seconds)
+            output = collect(args.directory, day, args.seconds)
         elif args.mode == "join-day":
             if args.day >= datetime.now(BRAZIL).date():
                 raise ValueError("só é possível juntar um dia fechado")

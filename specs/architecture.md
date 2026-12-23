@@ -13,9 +13,9 @@ PNCP ─┬─▶ coleta ────▶ REGISTRO ─┬─▶ tabelas ─┬─
 
 | | Registro | Derivados | Estado |
 | --- | --- | --- | --- |
-| O que é | O que o PNCP respondeu e o texto lido dos documentos | Tabelas, mudanças, trechos, índice | O que falta ler, o último dia fechado, os originais à espera de leitor melhor |
+| O que é | O que o PNCP respondeu e o texto lido dos documentos | Tabelas, mudanças, trechos, índice | O que falta ler, o último dia fechado, o que as tabelas ainda não mostram, os originais à espera de leitor melhor |
 | Regra | Só recebe arquivos novos | Cada dia acrescenta o seu; um comando refaz tudo | Sobrescrito a cada execução |
-| Se for perdido | Não volta: o PNCP não guarda versões | Refaz-se do registro, sem chamar o PNCP | Refaz-se com novas leituras do PNCP, menos os originais que ele já retirou |
+| Se for perdido | Não volta: o PNCP não guarda versões | Refaz-se do registro, sem chamar o PNCP | O da coleta refaz-se do registro e das tabelas, sem chamar o PNCP; os originais, com novas leituras, menos os que ele já retirou |
 | Formato | Estável: é a única promessa do projeto | De quem o constrói; muda quando preciso | Privado |
 | Onde fica | Conjunto de dados versionado, público | Área sem versões, pública | Área sem versões; os originais, em área privada |
 
@@ -34,6 +34,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 | `search` | `pages` do dia, tabelas | trechos e índice |
 
 - As partes só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
+- O estado não repete o acervo: guarda só o que falta ler e o que as tabelas ainda não mostram. O seu tamanho segue o trabalho pendente, não os anos de acervo.
 - Uma parte nova lê o registro e acrescenta os próprios derivados. Não pede mudança às outras.
 - A pasta e a especificação de uma parte nascem no pull request que a constrói. Não existe pasta, tabela nem coluna reservada para depois.
 
