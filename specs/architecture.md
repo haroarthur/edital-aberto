@@ -75,7 +75,7 @@ O dia médio conta fins de semana e feriados: um ano são 365 deles. O dia útil
 
 - **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
 - **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s.
-- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Refazer as tabelas de um ano lê de 9 a 11 GB e leva de duas a cinco horas, com a memória e o disco de um dia por vez (projetado do que cada dia pede, abaixo).
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, a semana leva de 10 a 16 dias (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva de duas a cinco horas, com a memória e o disco de um dia por vez (projetado do que cada dia pede, abaixo).
 
 O que fica guardado, com o acervo completo:
 
@@ -90,12 +90,12 @@ O que fica guardado, com o acervo completo:
 
 O que se baixa do PNCP não fica, fora os originais à espera. As licitações abertas, cerca de 80 MB, são regravadas todo dia e não acumulam.
 
-O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma chamada a ele. As contratações são inventadas, nos tamanhos medidos. `collect` seguiu as demoras gravadas do PNCP, com uma conexão. `tables` rodou em um computador Apple com quatro linhas de execução e, no primeiro dia, com páginas cheias, de 500 itens.
+O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma chamada a ele. As contratações são inventadas, nos tamanhos medidos. `collect` seguiu as demoras gravadas do PNCP, com uma conexão e uma execução de 50 minutos por hora; as linhas dele contam até não restar nada a ler, e as horas são de relógio. `tables` rodou em um computador Apple com quatro linhas de execução e, no primeiro dia, com páginas cheias, de 500 itens.
 
 | | Primeiro dia nacional | Dia médio completo | Dia útil completo |
 | --- | ---: | ---: | ---: |
 | **Coletar e fechar o dia, `collect`** | | | |
-| Chamadas | 86.749, em 26 horas | não medido | 70.928, em 17 horas |
+| Chamadas | 86.749, em 29,5 horas | não medido | 70.928, em 20,5 horas |
 | Baixa do PNCP | 1,9 GB | não medido | 0,9 GB |
 | Memória, coletando e fechando | 0,2 e 1,4 GB | não medido | 0,6 e 1,4 GB |
 | Disco temporário | 1,9 GB | não medido | 1,5 GB |
@@ -104,11 +104,11 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | Tempo | 40 a 90 s | 25 a 50 s | 20 a 70 s |
 | Memória | até 8,5 GB | até 6,5 GB | até 6 GB |
 | Disco temporário | até 6,5 GB | até 4,5 GB | até 4,5 GB |
-| Baixa da edição publicada | nada | 90 MB | 90 MB |
+| Baixa da edição publicada | nada | 90 a 100 MB | 90 a 100 MB |
 | Publica | 190 MB | 100 a 110 MB | 100 a 110 MB |
 | Fica nas tabelas | 107 MB | 17 MB | 25 MB |
 
-- O que se baixa da edição publicada são as abertas da véspera, o índice do mês, que chega a 11 MB, e os dias de quem reabriu. `tables` lê também o índice dos meses anteriores, 0,1 a 0,2 GB por ano de acervo, em 1.200 arquivos. Eles não mudam: se a pasta do que foi baixado passa de uma execução à outra, só voltam a ser baixados uma vez por mês.
+- O que se baixa da edição publicada são as abertas da véspera, o índice do mês, que chega a 11 MB em um acervo montado e a 19 MB em outro, e os dias de quem reabriu. `tables` lê também o índice dos meses anteriores, 0,1 a 0,2 GB por ano de acervo, em 1.200 arquivos. Eles não mudam: se a pasta do que foi baixado passa de uma execução à outra, só voltam a ser baixados uma vez por mês.
 - `collect` lê esse mesmo índice, também só no que mudou.
 
 | Recurso gratuito | Oferece | O dia médio completo pede |
