@@ -99,9 +99,12 @@ def add_day(root, archive, path, differences):
 
 
 def build(root, paths, published=None, differences=None):
+    archive = Archive(root if published is None else published)
+    if published is not None:
+        archive.catalog()  # a mistyped folder has none, and would start another archive in silence
     root.mkdir(parents=True, exist_ok=True)
     for path in paths:
-        add_day(root, Archive(published or root), path, differences)
+        add_day(root, archive, path, differences)
 
 
 def main():

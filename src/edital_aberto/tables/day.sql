@@ -5,26 +5,32 @@ CREATE VIEW both_days AS SELECT kind, purchase, entity, url, seen_at, data FROM 
 UNION ALL SELECT kind, purchase, entity, url, seen_at, data FROM today WHERE kind <> 'event' OR data IS NULL;
 CREATE TABLE state AS FROM current_rows('both_days');
 
--- A row changed when its content is not what the archive had. A list record is compared by digest, because its
--- own address answers in another shape. Each history repeats the old events. A closed tender's earlier items
--- and documents are not at hand: its history says which of them changed.
+-- The fields that both rows have and that differ: a record's own address answers in another shape than its lists.
+CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR <> (new->field)::VARCHAR)) > 0;
+
+-- A row changed when its content is not what the archive had. Two list rows are compared by digest. An event is news
+-- once, when its history is read whole. Of a closed tender the archive has no more at hand than the index says: a
+-- record's previous value holds only those fields, and its history says which parts changed.
 CREATE TABLE day_rows AS
 WITH followed AS (SELECT DISTINCT purchase FROM before),
 compared AS (
-    SELECT t.*, coalesce(b.data, CASE WHEN t.kind = 'purchase' AND k.control IS NOT NULL THEN json_object(
-               'dataEncerramentoProposta', strftime(k.deadline, '%Y-%m-%dT%H:%M:%S'), 'situacaoCompraId', k.status)::VARCHAR END) AS previous,
+    SELECT t.*, CASE WHEN t.kind IN ('purchase', 'contract', 'price_record') AND k.control IS NOT NULL THEN coalesce(b.data,
+               if(t.kind = 'purchase', json_object('dataEncerramentoProposta', strftime(k.deadline, '%Y-%m-%dT%H:%M:%S'),
+                                                   'situacaoCompraId', k.status), '{}')::VARCHAR) ELSE b.data END AS previous,
+           coalesce(k.gone_by IN ('history', 'address'), false) AS absent,
            CASE WHEN t.kind = 'gap' OR t.kind = 'event' AND t.data IS NULL THEN false
-                WHEN t.kind = 'event' THEN k.history_at IS NULL
-                    OR try_cast(t.data->>'logManutencaoDataInclusao' AS TIMESTAMP) > k.history_at AT TIME ZONE 'America/Sao_Paulo'
-                WHEN t.scope <> 'part' THEN k.gone IS NOT NULL OR t.data IS NULL OR coalesce(r.digest <> k.digest, true)
-                WHEN NOT n.known OR f.purchase IS NOT NULL THEN t.data IS DISTINCT FROM b.data AND t.entity IS NOT NULL
-                ELSE t.kind IN ('result', 'amendment', 'commitment') END AS changed
+                WHEN t.kind = 'event' THEN coalesce(try_cast(t.data->>'logManutencaoDataInclusao' AS TIMESTAMP)
+                    <= h.history_at AT TIME ZONE 'America/Sao_Paulo', false)
+                WHEN t.scope <> 'part' AND t.data IS NULL THEN NOT absent OR r.control IS NOT NULL
+                WHEN t.scope <> 'part' THEN k.control IS NULL OR absent
+                    OR if(r.digest IS NULL, differ(previous, t.data), r.digest IS DISTINCT FROM k.digest)
+                ELSE (NOT n.known OR f.purchase IS NOT NULL) AND t.entity IS NOT NULL AND t.data IS DISTINCT FROM b.data END AS changed
     FROM today t JOIN tenders n USING (purchase) LEFT JOIN known k ON k.control = t.owner LEFT JOIN followed f USING (purchase)
-    LEFT JOIN records r ON r.control = t.owner
+    LEFT JOIN records r ON r.control = t.owner LEFT JOIN histories h ON h.owner = t.owner
     LEFT JOIN before b ON b.kind = t.kind AND b.purchase = t.purchase AND b.entity = t.entity
 )
 SELECT kind, purchase, entity, url, seen_at, data, if(changed, previous, NULL) AS previous, changed
-FROM compared WHERE changed OR scope = 'part' AND (kind <> 'event' OR data IS NULL)
+FROM compared WHERE changed OR scope <> 'list'
 UNION ALL  -- a part that left the address where it was
 SELECT b.kind, b.purchase, b.entity, b.url, r.seen_at, NULL, b.data, true
 FROM before b JOIN (SELECT split_part(url, '?', 1) AS path, max(seen_at) AS seen_at FROM today WHERE kind <> 'gap' GROUP BY path) r
@@ -34,25 +40,13 @@ WHERE b.kind NOT IN ('purchase', 'contract', 'price_record', 'gap')
 
 -- The newest facts of each record the day touched; what the day did not say is carried forward.
 CREATE TABLE index_rows AS
-WITH histories AS (  -- read whole: from the first page to one that is not full, and only as new as the first
-    SELECT owner, max(began) AS history_at FROM (
-        SELECT owner, coalesce(found, 0) < coalesce(try_cast(regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER), 2147483647) AS ends,
-               max(CASE WHEN coalesce(try_cast(regexp_extract(url, '[?&]pagina=([0-9]+)', 1) AS INTEGER), 1) = 1 THEN seen_at END)
-                   OVER (PARTITION BY owner ORDER BY seen_at) AS began
-        FROM answers WHERE kind = 'event' AND outcome IN ('read', 'empty')) WHERE ends GROUP BY owner
-), deletions AS (  -- the record's own last event: category 1 is the tender, 2 the price record, 3 the contract; type 2 deletes
-    SELECT owner, max_by((data->>'tipoLogManutencao') = '2', data->>'logManutencaoDataInclusao') AS deleted,
-           max(data->>'logManutencaoDataInclusao')::TIMESTAMP AT TIME ZONE 'America/Sao_Paulo' AS at
-    FROM objects WHERE kind = 'event' AND owner IN (SELECT owner FROM histories WHERE history_at IS NOT NULL)
-      AND (data->>'categoriaLogManutencao') = CASE WHEN length(owner) > 28 THEN '2' WHEN owner[16] = '2' THEN '3' ELSE '1' END
-    GROUP BY owner
-), absences AS (SELECT owner, max(seen_at) AS at FROM answers WHERE outcome = 'absent' GROUP BY owner),
+WITH absences AS (SELECT owner, max(seen_at) AS at FROM answers WHERE outcome = 'absent' GROUP BY owner),
 touched AS (
     SELECT purchase AS control, NULL AS parent FROM today UNION SELECT owner, purchase FROM today WHERE owner <> purchase
     UNION SELECT control, purchase FROM records WHERE purchase IN (SELECT purchase FROM tenders)
 ), settled AS (
     SELECT t.*, d.at AS deleted_at, a.at AS absent_at,
-           CASE WHEN d.deleted THEN 'history'
+           CASE WHEN d.owner IS NOT NULL THEN 'history'
                 WHEN a.at > coalesce(r.seen_at, '-infinity') THEN if(k.gone_by = 'history', 'history', 'address')
                 WHEN r.digest IS NOT NULL THEN NULL
                 WHEN r.scope = 'own' AND k.digest IS NOT NULL THEN 'list'

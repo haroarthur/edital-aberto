@@ -1,7 +1,7 @@
 """The published tables and the four structured MCP tools, on answers recorded from PNCP.
 
-The intents are the approved acceptance of the tables and of the local program, and the faults the owner
-reported in the first version of both.
+The intents are the rules of specs/mcp.md, the capabilities of specs/product.md and the national proof of
+specs/architecture.md.
 """
 import io
 import json
@@ -40,6 +40,8 @@ SAVED = json.loads((LIVE / 'school-food.json').read_bytes())
 ITEMS = json.loads(SAVED['items']['body'])  # 13 has no benefit; 23, 51 and 57 are only for small companies
 PURCHASE = 'https://pncp.gov.br/api/pncp/v1/orgaos/00918900000112/compras/2027/1'
 ITEMS_URL = PURCHASE + '/itens?pagina={}&tamanhoPagina=3'
+ADDRESS_OF_FOOD = PURCHASE.replace('/api/pncp/', '/api/consulta/')
+ROW = json.dumps(json.loads(SAVED['updates']['body'])['data'][0])
 ADDRESS = 'https://acervo.example/publico'
 
 
@@ -115,7 +117,7 @@ class Site:
     """A published folder behind an address, read through Python's own HTTP answers, and what was asked of it."""
 
     def __init__(self, folder, kept):
-        self.folder, self.kept, self.asked, self.cut = folder, kept, [], None
+        self.folder, self.kept, self.asked, self.cut, self.sized = folder, kept, [], None, True
 
     def __call__(self, address, timeout):
         path = address.removeprefix(ADDRESS + '/')
@@ -123,7 +125,8 @@ class Site:
         if not (self.folder / path).exists():
             raise HTTPError(address, 404, 'Not Found', {}, None)
         content = (self.folder / path).read_bytes()
-        self.stream = io.BytesIO(b'HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n' % len(content) + content[:self.cut and len(content) // self.cut])
+        size = b'Content-Length: %d\r\n' % len(content) if self.sized else b''
+        self.stream = io.BytesIO(b'HTTP/1.1 200 OK\r\n' + size + b'\r\n' + content[:self.cut and len(content) // self.cut])
         response = HTTPResponse(self)
         response.begin()
         response.url = address
@@ -162,9 +165,8 @@ def test_tables_grown_by_day_without_earlier_answers_equal_a_rebuild(sergipe):
 
 
 def test_full_pages_do_not_multiply_the_answer(tmp_path, monkeypatch):
-    """PNCP gives up to 500 items in a page. One version kept the whole page beside each of its records, and the first
-    national day wrote 237 GB of temporary files without finishing. Another read, checked and listed the pages in one
-    step, and that day ran out of memory."""
+    """PNCP gives up to 500 items in a page. A day needs memory and disk for its answers, never for a whole page beside
+    each of its records."""
     monkeypatch.setattr(tables, 'LIMITS', tables.LIMITS | dict(memory_limit='512MB', max_temp_directory_size='512MB'))
     pages = [('items', f'{PURCHASE}/itens?pagina={page + 1}&tamanhoPagina=500', 200, json.dumps(
         [ITEMS[n % len(ITEMS)] | dict(numeroItem=page * 500 + n + 1) for n in range(500)])) for page in range(40)]
@@ -173,8 +175,8 @@ def test_full_pages_do_not_multiply_the_answer(tmp_path, monkeypatch):
 
 
 def test_a_question_does_not_hold_every_item_in_memory(food, monkeypatch):
-    """The owner asked for the first question to be tried at national size. There a search kept the content of every item
-    with a common word, and DuckDB, guessing the country from its small first state, held all the items to join them."""
+    """A question about the whole country fits in the memory of the program: neither a common word nor a small first
+    state makes it hold the content of all the items."""
     path = food / 'published/open/2026-12-22/TO.parquet'
     with duckdb.connect() as db:
         db.execute(f"CREATE TABLE rows AS FROM '{path}'")
@@ -229,7 +231,7 @@ def test_stdio_answers_carry_control_address_and_last_check(sergipe):
 
 
 def test_closed_tender_is_answered_from_its_index_part_and_days(sergipe, tmp_path):
-    """The first version read every open file of the chosen states before an older tender."""
+    """An older tender needs its part of the index and its own days, whatever states were chosen."""
     root, _ = sergipe
     for path in ('catalog.json', 'index/2026-12-22/00.parquet', 'index/2026-12-22/52.parquet', 'tables/2026-12-19/SE.parquet'):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
@@ -245,7 +247,7 @@ def test_number_not_in_the_archive_is_answered_without_claiming_it_does_not_exis
 
 
 def test_words_and_benefit_meet_in_one_item(food):
-    """The first version matched the benefit in one item and the words in another."""
+    """The benefit is asked of the item that has the words."""
     folder = food / 'published'
     assert found(folder, words='patinho', beneficio=1) == []
     assert found(folder, words='patinho', beneficio=5) == [(FOOD, [13])]
@@ -256,13 +258,13 @@ def test_words_and_benefit_meet_in_one_item(food):
 
 
 def test_total_over_many_tenders_is_not_given_one_address(food):
-    """The first version cited the sum of every tender as if it were one tender's."""
+    """A number that comes from many tenders belongs to none of them."""
     answer = reader(food / 'published').ask('query', dict(sql='SELECT count(*) AS n FROM item'))
     assert answer['linhas'] == [dict(n=4)] and answer['enderecos'] == {} and answer['cobertura']['licitacoes'] == 1
 
 
 def test_query_returns_every_column_whatever_its_name(food):
-    """A column called t came back alone, without the others, because the program had given that name to the question."""
+    """The names that the program gives inside the question never meet those of who asks."""
     one = reader(food / 'published')
     for name in (*ascii_lowercase, 'T', 'unnamed_subquery', 'COLUMNS', 'a.b', '*'):
         answer = one.ask('query', dict(sql=f'SELECT purchase, count(*) AS "{name}" FROM item GROUP BY purchase'))
@@ -270,7 +272,7 @@ def test_query_returns_every_column_whatever_its_name(food):
 
 
 def test_changes_keep_the_limit_and_pages_cover_each_once(food):
-    """The first version returned a whole day whatever the limit. A revocation comes before new tenders."""
+    """A page has at most the tenders asked for. A revocation comes before new tenders."""
     folder = publish(food, '2026-12-23', recorded('pe-open-update.json'), recorded('mixed-update.json'),
                      listed(situacaoCompraId=2, situacaoCompraNome='Revogada'))
     pages, offset = [], 0
@@ -284,14 +286,14 @@ def test_changes_keep_the_limit_and_pages_cover_each_once(food):
 
 
 def test_days_without_a_collection_do_not_count_towards_the_limit(sergipe, monkeypatch):
-    """A question from the 19th to the 22nd was refused as four days of files, and only two of them exist."""
+    """The limit is of files to download, and a day without a collection has none."""
     monkeypatch.setattr(service, 'FILES', 2 * 27)
     answer = reader(sergipe[0] / 'published').ask('list_changes', dict(since='2026-12-19'))
     assert {change['dia'] for change in answer['resultados']} == {'2026-12-19', '2026-12-22'}
 
 
 def test_open_is_judged_at_the_question_and_a_late_edition_says_so(food):
-    """The first version hid tenders that open tomorrow and kept expired ones."""
+    """Open means published and with a deadline still ahead at the moment of the question, even before proposals begin."""
     folder = food / 'published'
     [hit] = reader(folder, '2026-12-23T07:00').ask('search', dict(words='alimentícios'))['resultados']
     assert hit['dataAberturaProposta'] == '2026-12-23T08:30:00'
@@ -300,7 +302,7 @@ def test_open_is_judged_at_the_question_and_a_late_edition_says_so(food):
 
 
 def test_running_program_sees_a_new_edition(food):
-    """The first version kept the morning's edition until midnight. A tender that reopens brings its items back."""
+    """Each question reads the edition published now. A tender that reopens brings its items back."""
     folder = food / 'published'
     running = reader(folder)
     totals = [running.ask('search', dict(words='patinho'))['total']]
@@ -311,7 +313,7 @@ def test_running_program_sees_a_new_edition(food):
 
 
 def test_a_new_session_downloads_only_what_changed(food, site):
-    """The owner's challenge: the program deleted every download when it closed, and each session began again."""
+    """Published files never change within a build, so what one session downloaded serves the next ones."""
     assert site.session().ask('search', dict(words='patinho'))['total'] == 1
     assert site.asked == ['catalog.json', 'open/2026-12-22/TO.parquet']
     again = site.session()
@@ -358,12 +360,13 @@ def test_a_question_goes_on_when_another_session_drops_its_edition(food, site):
     assert (answer['total'], answer['cobertura']['ultimo_dia']) == (1, '2026-12-23') and len(moments) > 2
 
 
-def test_a_download_cut_halfway_is_said_and_not_kept(site):
-    """What stays for the next session must be whole. A cut connection also ended the program."""
+@pytest.mark.parametrize('sized', [True, False])
+def test_a_download_cut_halfway_is_said_and_not_kept(site, sized):
+    """What stays for the next session is whole, and a cut connection is an answer to the assistant, not the end of the program."""
     one, output = site.session(), io.StringIO()
     question = json.dumps(dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='get_tender', arguments=dict(control=FOOD))))
     one.archive.catalog()
-    site.cut = 2
+    site.cut, site.sized = 2, sized
     one.archive.catalog = lambda: json.loads((site.folder / 'catalog.json').read_bytes())
     serve(one, io.StringIO(question), output)
     assert json.loads(output.getvalue())['result']['isError'] and not [*site.kept.rglob('*.*')]
@@ -382,7 +385,7 @@ def test_names_in_the_catalog_stay_inside_the_folder(food, site, name):
 
 
 def test_removed_items_leave_the_open_set_and_stay_in_the_history(food):
-    """The first version kept what PNCP had removed. A shorter first page also ends the second one."""
+    """What PNCP removed leaves the open tenders and stays as removed. A shorter first page also ends the second one."""
     folder = publish(food, '2026-12-23', items(1, 23, 51))
     assert reader(folder).ask('query', dict(sql='SELECT entity FROM item ORDER BY entity'))['linhas'] == [dict(entity='23'), dict(entity='51')]
     removed = [change['campo'] for change in reader(folder).ask('get_tender', dict(control=FOOD, tabela='mudanca'))['dados']]
@@ -390,7 +393,7 @@ def test_removed_items_leave_the_open_set_and_stay_in_the_history(food):
 
 
 def test_deleted_tender_is_not_offered_and_says_when_it_left(food):
-    """The first version kept offering it. The deletion is another tender's real history, under this one's address."""
+    """The deletion is another tender's real history, under this one's address."""
     history = 'procurement_history', ITEMS_URL.split('/itens')[0] + '/historico', 200, SAVED['deleted_history']['body']
     folder = publish(food, '2026-12-23', history)
     assert found(folder, words='alimentícios') == []
@@ -400,8 +403,8 @@ def test_deleted_tender_is_not_offered_and_says_when_it_left(food):
 
 @pytest.mark.parametrize('news', [{}, dict(dataEncerramentoProposta='2027-01-22T08:30:00')])
 def test_reading_the_own_address_after_the_list_keeps_what_the_list_said(food, news):
-    """The collector reads both on one day and compares the next list with the digest kept here. The tables took the
-    second reading as proof that the tender had left the lists, and lost what the list had shown."""
+    """The collector reads both on one day and compares the next list with the digest kept here. The second reading does
+    not prove that the tender left the lists."""
     address = PURCHASE.replace('/api/pncp/', '/api/consulta/')
     row = json.dumps(json.loads(listed(**news)[3])['data'][0])
     shutil.copytree(food / 'published', food / 'listed_only/published')
@@ -431,14 +434,78 @@ def test_answer_in_another_shape_is_a_gap_and_removes_nothing(food):
 
 
 def test_history_counts_only_when_read_to_its_last_page(food):
-    """The collector asks a history for what came after the moment kept here. PNCP does not give it in order of time."""
+    """The collector asks a history for what came after the moment kept here. PNCP does not give it in order of time.
+    Until the last page is read its events are shown, and then each one is a change once, however often it was read."""
     events = json.loads(SAVED['deleted_history']['body'])
     page = PURCHASE + '/historico?pagina={}&tamanhoPagina=' + str(len(events))
     first = 'procurement_history', page.format(1), 200, json.dumps(events)
     folder = publish(food, '2026-12-23', first, ('procurement_history', page.format(2), 503, None))
     assert indexed(folder, FOOD)[1:] == (None, None)
-    publish(food, '2026-12-24', first, ('procurement_history', page.format(2), 200, '[]'))
-    assert indexed(folder, FOOD)[1:] == ('2026-12-24 23:00:00-03', 'history')
+    assert reader(folder).ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['event'] == len(events)
+    assert reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados'] == []
+    publish(food, '2026-12-24', first, first, ('procurement_history', page.format(2), 200, '[]'))
+    assert indexed(folder, FOOD)[1:] == ('2026-12-24 23:01:00-03', 'history')
+    assert reader(folder).ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['event'] == len(events)
+    [changed] = reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados']
+    assert changed['mudancas_por_tabela'] == dict(event=len(events), purchase=1)
+
+
+def test_a_tender_that_only_left_the_lists_is_open_and_says_so(food):
+    """Its own address still answers, so it did not leave PNCP, and reading the same facts there is no change."""
+    folder = publish(food, '2026-12-23', ('procurement', ADDRESS_OF_FOOD, 200, ROW))
+    tender = reader(folder).ask('get_tender', dict(control=FOOD))
+    assert tender['aberta'] and 'fora_do_pncp' not in tender and tender['fora_das_listas']['desde'] == '2026-12-23 23:00:00-03'
+    assert found(folder, words='patinho') == [(FOOD, [13])]
+    assert reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados'] == []
+
+
+def test_a_closed_tender_says_what_changed_from_what_to_what(sergipe, tmp_path):
+    """Its day does not hold the earlier values, and building it reads no older day. The day calls nothing new that the
+    archive already had, and the tender compares its own days. A deleted contract leaves it."""
+    captures = [json.loads(line).get('capture') or {} for line in SERGIPE.read_text().splitlines()]
+
+    def again(end, edit):
+        [saved] = [capture for capture in captures if capture.get('url', '').endswith(end)]
+        return saved['endpoint'], saved['url'], 200, json.dumps(edit(json.loads(b64decode(saved['body']))))
+
+    def in_list(route, end, **corrected):
+        return route, 'https://pncp.gov.br/api/consulta/v1/lista?pagina=1', 200, again(end, lambda row: dict(data=[row | corrected]))[3]
+
+    def deleted(events):
+        [own] = [event for event in events if event['categoriaLogManutencao'] == 3]
+        return [*events, own | dict(tipoLogManutencao=2, tipoLogManutencaoNome='Exclusão', logManutencaoDataInclusao='2026-12-22T10:00:00')]
+
+    shutil.copytree(sergipe[0] / 'published', tmp_path / 'published')
+    folder = publish(
+        tmp_path, '2026-12-23', in_list('contract_updates', '/contratos/2025/72', valorGlobal=1.5),
+        in_list('price_record_updates', '/compras/2026/7/atas/1', cancelado=True),
+        again('/compras/2025/136/itens/1/resultados', lambda rows: [rows[0] | dict(valorTotalHomologado=2.5)]),
+        again('/contratos/2025/72/termos', lambda rows: rows[:-1]), again('/contratos/2026/14/historico', deleted))
+    listed_changes = [change for tender in reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados']
+                      for change in tender['primeiras_mudancas']]
+    assert sorted((change['tabela'], *(word for word in ('novo', 'agora', 'retirado') if word in change)) for change in listed_changes) == [
+        ('contract', 'agora'), ('contract', 'retirado'), ('event', 'novo'), ('price_record', 'agora')]
+    told = {}
+    for control in (BOQUIM, '13098736000196-1-000136/2025'):
+        tender = reader(folder).ask('get_tender', dict(control=control, tabela='mudanca'))
+        told |= {(row['campo']['tabela'], row['campo']['registro']): row['campo'] for row in tender['dados']}
+        assert tender['linhas_por_tabela']['contract'] == 1
+    assert {key: change['mudou'] for key, change in told.items() if 'mudou' in change} == {
+        ('contract', '13098736000196-2-000072/2025'): dict(valorGlobal=dict(antes=2323648.64, depois=1.5)),
+        ('price_record', '11270608000152-1-000007/2026-000001'): dict(cancelado=dict(antes=False, depois=True)),
+        ('result', '1/1'): dict(valorTotalHomologado=dict(antes=1912356.0, depois=2.5))}
+    assert sorted(key for key, change in told.items() if 'retirado' in change) == [
+        ('amendment', '13098736000196-2-000072/2025/7'), ('contract', '11270608000152-2-000014/2026')]
+
+
+def test_a_published_folder_without_a_catalog_is_refused(food):
+    """The first day has no published edition and names none. A mistyped folder, or a name left empty, must not start
+    another archive with a single day."""
+    day = write_day(food, '2026-12-23', [items(1, 13)])
+    for published in (food / 'publised', ''):
+        with pytest.raises(FileNotFoundError):
+            build(food / 'new', [day], published)
+    assert not (food / 'new').exists()
 
 
 def test_commitments_of_a_contract_are_followed(sergipe, tmp_path):
@@ -486,6 +553,25 @@ def test_answers_name_the_gaps_they_touch_until_they_are_read(tmp_path):
     publish(tmp_path, '2026-12-23', items(1, 13, 23), ('updates', SAVED['updates']['_url'] + '&falhou', 200, '{"data": []}'))
     answer = reader(folder).ask('search', dict(words='alimentícios'))
     assert answer['resultados'][0]['lacunas'] == [] and answer['cobertura']['listas_sem_resposta']['total'] == 0
+
+
+@pytest.mark.parametrize('route, url, status, body', [
+    ('procurement', ADDRESS_OF_FOOD, 200, ROW), ('procurement', ADDRESS_OF_FOOD, 404, None),
+    ('procurement_contracts', PURCHASE.replace('compras', 'contratos/contratacao'), 404,
+     '{"message": "Não há contrato publicado no PNCP para esta contratação."}')])
+def test_an_address_without_rows_is_a_gap_only_until_it_answers(food, route, url, status, body):
+    """The address of a record and the list of its contracts may answer with nothing that stays in the tables."""
+    failed, answered = (route, url, 503, None), (route, url, status, body)
+
+    def gaps(day, *answers):
+        folder = publish(food, day, *answers)
+        hits = reader(folder).ask('search', dict(words='patinho'))['resultados']
+        sides = [reader(folder).ask('get_tender', dict(control=FOOD))['lacunas'], *(hit['lacunas'] for hit in hits)]
+        return [[gap['status'] for gap in side] for side in sides]
+
+    assert gaps('2026-12-23', failed, answered, listed()) == [[], []]
+    assert gaps('2026-12-24', failed) == [[503], [503]]
+    assert not any(gaps('2026-12-25', answered))
 
 
 def test_failed_read_does_not_move_the_last_check(food):

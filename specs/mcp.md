@@ -4,11 +4,11 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 
 ## Tabelas
 
-`tables destino --day responses/AAAA/MM/DD.parquet` lê as respostas de um dia, o índice e as licitações abertas da véspera. Se uma licitação reabre, lê também as tabelas dela. Nunca lê respostas de dias anteriores. `--published` diz onde estão as tabelas da véspera, quando não estão no destino, e `--report` traz o resultado da coleta do dia. `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem, e dá os mesmos arquivos.
+`tables destino --day responses/AAAA/MM/DD.parquet` lê as respostas de um dia, o índice e as licitações abertas da véspera. Se uma licitação reabre, lê também as tabelas dela. Nunca lê respostas de dias anteriores. `--published` diz onde estão as tabelas da véspera, quando não estão no destino, e recusa um lugar sem catálogo; `--report` traz o resultado da coleta do dia. `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem, e dá os mesmos arquivos.
 
 | Arquivo | Conteúdo | Vida |
 | --- | --- | --- |
-| `tables/DIA/UF.parquet` | o que o dia mudou, e o valor anterior de cada linha | fica |
+| `tables/DIA/UF.parquet` | o que o dia leu e mudou, e o valor anterior de cada mudança | fica |
 | `open/DIA/UF.parquet` | tudo das licitações que ainda recebem ou vão receber propostas, menos o histórico | só a edição mais nova |
 | `index/DIA/00` a `99.parquet` | onde está cada registro: estado, prazo, situação, exclusão e os dias em que mudou | uma edição por mês |
 | `catalog.json` | `build`, a construção do acervo; `first_day`, `last_day`, `days` e `index`; `gaps`, as listas sem resposta; `differences`, as listas que o PNCP entregou com menos registros do que anunciou, ou nulo sem `--report` | escrito por último |
@@ -21,14 +21,16 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 - Um dia só entra depois do último publicado, com todas as respostas do arquivo, qualquer que seja a data delas. Nenhuma pode ser mais velha que as dos dias já publicados, porque o índice fica com a do último arquivo.
 - Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai das abertas e fica no dia como retirado.
 - Só o PNCP tira um registro ou uma linha, e a tabela abaixo diz como. Qualquer outra resposta é falha: vira lacuna e não apaga nada, mesmo com código 200, se a forma não é a do endereço. Os empenhos vêm em páginas que dizem quantas faltam, e a lista só conta depois de lida a última.
-- Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior.
+- Uma falha é lacuna só até o mesmo endereço responder, ainda que com nada.
+- Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior. Um evento do histórico é mudança uma vez, quando o histórico é lido até a última página.
+- O dia não relê os anteriores, e por isso não tem os valores antigos de uma licitação encerrada. Se a compra, um contrato ou uma ata mudou, a linha diz que mudou e só traz de antes o prazo e a situação da compra, que o índice guarda. O que mudou nos itens, arquivos, resultados, termos e empenhos está nos eventos do histórico. `get_tender` compara os dias da licitação e diz de quê para quê, e o que saiu.
 - Entram as compras com prazo de proposta depois do primeiro dia do registro. O que já entrou continua.
 
 | O PNCP respondeu | O que sai |
 | --- | --- |
 | Histórico lido inteiro, com a exclusão do próprio registro no fim | o registro, na data do evento (`gone_by` = `history`) |
 | 404, 410 ou 422 no endereço do registro | o registro, na hora da resposta (`address`) |
-| O endereço do registro responde, e nenhuma lista o mostrou nesse dia | nada; o índice anota que saiu das listas (`list`) |
+| O endereço do registro responde, e nenhuma lista o mostrou nesse dia | nada: a licitação continua aberta. O índice anota que saiu das listas (`list`), e `get_tender` diz isso em `fora_das_listas` |
 | Lista de itens, arquivos, resultados, termos ou empenhos sem uma linha que tinha, ou 204, 404, 410 ou 422 nesse endereço | a linha, como retirada |
 
 ## Consulta

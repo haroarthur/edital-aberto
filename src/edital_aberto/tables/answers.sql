@@ -97,6 +97,24 @@ SELECT control AS purchase, coalesce(k.uf, r.uf) AS uf, k.control IS NOT NULL AS
 FROM (FROM records WHERE kind = 'purchase') r FULL JOIN (FROM known WHERE purchase IS NULL) k USING (control)
 WHERE k.control IS NOT NULL OR r.scope = 'own' OR r.deadline > greatest(getvariable('first_day')::TIMESTAMP, r.publication);
 
+-- Histories read whole: from the first page to one that is not full, and only as new as the first.
+CREATE TABLE histories AS
+SELECT owner, max(began) AS history_at FROM (
+    SELECT owner, coalesce(found, 0) < coalesce(try_cast(regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER), 2147483647) AS ends,
+           max(CASE WHEN coalesce(try_cast(regexp_extract(url, '[?&]pagina=([0-9]+)', 1) AS INTEGER), 1) = 1 THEN seen_at END)
+               OVER (PARTITION BY owner ORDER BY seen_at) AS began
+    FROM answers WHERE kind = 'event' AND outcome IN ('read', 'empty')) WHERE ends AND began IS NOT NULL GROUP BY owner;
+
+-- The records whose own last event is their deletion: category 1 is the tender, 2 the price record, 3 the contract; type 2 deletes.
+CREATE TABLE deletions AS
+WITH own AS (
+    SELECT owner, url, seen_at, {'at': data->>'logManutencaoDataInclusao', 'type': data->>'tipoLogManutencao'} AS event
+    FROM objects SEMI JOIN histories USING (owner) WHERE kind = 'event'
+      AND (data->>'categoriaLogManutencao') = CASE WHEN length(owner) > 28 THEN '2' WHEN owner[16] = '2' THEN '3' ELSE '1' END
+)
+SELECT owner, max(event).at::TIMESTAMP AT TIME ZONE 'America/Sao_Paulo' AS at, max(seen_at) AS seen_at, arg_max(url, seen_at) AS url
+FROM own GROUP BY owner HAVING max(event).type = '2';
+
 CREATE TABLE owners AS
 SELECT DISTINCT owner, CASE WHEN owner[16] = '2' THEN coalesce(r.purchase, k.purchase) ELSE left(owner, 28) END AS purchase
 FROM answers a LEFT JOIN records r ON r.control = owner LEFT JOIN known k ON k.control = owner WHERE owner IS NOT NULL;
@@ -116,12 +134,24 @@ UNION ALL  -- an address that answered with nothing still replaces what it broug
 SELECT kind, scope, purchase, NULL, owner, url, seen_at, NULL FROM answers a JOIN owners USING (owner)
 WHERE scope = 'part' AND outcome IN ('read', 'empty')
   AND (kind = 'event' OR NOT EXISTS (FROM objects o WHERE o.url = a.url AND o.seen_at = a.seen_at))
-UNION ALL  -- a record whose own address no longer answers
-SELECT kind, scope, purchase, owner, owner, url, seen_at, NULL FROM answers JOIN owners USING (owner) WHERE outcome = 'absent'
+UNION ALL  -- a record that left PNCP: its history ends in its deletion, or its address stopped answering after any list showed it
+SELECT CASE WHEN length(owner) > 28 THEN 'price_record' WHEN owner[16] = '2' THEN 'contract' ELSE 'purchase' END, 'own', o.purchase,
+       owner, owner, d.url, greatest(d.seen_at, r.seen_at), NULL
+FROM deletions d JOIN owners o USING (owner) LEFT JOIN records r ON r.control = owner
 UNION ALL
-SELECT 'gap', scope, purchase, url, owner, url, seen_at, json_object('status', status, 'tabela', kind)::VARCHAR
-FROM answers JOIN owners USING (owner) WHERE outcome = 'failed';
+SELECT a.kind, a.scope, o.purchase, owner, owner, a.url, a.seen_at, NULL
+FROM answers a JOIN owners o USING (owner) ANTI JOIN deletions USING (owner) LEFT JOIN records r ON r.control = owner
+WHERE outcome = 'absent' AND a.seen_at > coalesce(r.seen_at, '-infinity')
+UNION ALL  -- a failed address is a gap until it answers. The rows above say when a part did, and a row without data says it of the others.
+SELECT 'gap', scope, purchase, url, owner, url, seen_at,
+       CASE WHEN outcome = 'failed' THEN json_object('status', status, 'tabela', kind)::VARCHAR END
+FROM answers JOIN owners USING (owner) WHERE outcome = 'failed' OR scope IN ('own', 'linked');
 DELETE FROM today WHERE purchase NOT IN (SELECT purchase FROM tenders);
+-- Every reading of a history repeats its old events, so an event stays once, and only until the archive has counted it.
+DELETE FROM today WHERE rowid IN (
+    SELECT t.rowid FROM today t LEFT JOIN known k ON k.control = t.owner WHERE t.kind = 'event' AND t.data IS NOT NULL
+    QUALIFY row_number() OVER (PARTITION BY t.owner, t.data ORDER BY t.seen_at, t.entity) > 1
+         OR try_cast(t.data->>'logManutencaoDataInclusao' AS TIMESTAMP) <= k.history_at AT TIME ZONE 'America/Sao_Paulo');
 
 -- The rows of those tenders that were open yesterday. A tender that opens again brings its rows from older days.
 CREATE TABLE before AS SELECT * EXCLUDE (uf) FROM open_before SEMI JOIN today USING (purchase);

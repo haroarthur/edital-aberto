@@ -19,7 +19,8 @@ KEPT_DAYS = 30
 
 # An answer is the whole of its address: the newest one replaces what the address brought before, and a page
 # that is not full also ends the pages after it. A record stands alone, whatever list brought it. A history only
-# grows, so its events add up; each reading leaves a row without data, which also ends an earlier failure.
+# grows, so its events add up, each one once; each reading leaves a row without data, which also ends an earlier
+# failure. A tender keeps its last facts after it leaves PNCP; a contract or a price record leaves with its own.
 CURRENT_ROWS = r"""CREATE MACRO current_rows(source) AS TABLE
 WITH pages AS (
     SELECT *, split_part(url, '?', 1) AS path,
@@ -33,17 +34,20 @@ WITH pages AS (
     GROUP BY path, page
 )
 SELECT kind, purchase, entity, url, seen_at, data FROM query_table(source)
-WHERE kind IN ('purchase', 'contract', 'price_record') AND data IS NOT NULL
-QUALIFY row_number() OVER (PARTITION BY kind, entity ORDER BY seen_at DESC) = 1
+WHERE kind IN ('contract', 'price_record') OR kind = 'purchase' AND data IS NOT NULL
+QUALIFY row_number() OVER (PARTITION BY kind, entity ORDER BY seen_at DESC, data IS NOT NULL) = 1 AND data IS NOT NULL
+UNION ALL
+SELECT kind, purchase, arg_min(entity, seen_at), arg_min(url, seen_at), min(seen_at), data FROM pages
+WHERE kind = 'event' AND data IS NOT NULL GROUP BY kind, purchase, path, data
 UNION ALL
 SELECT kind, purchase, entity, url, p.seen_at, data FROM pages p JOIN readings r USING (path, page)
-WHERE data IS NOT NULL AND (kind = 'event' OR kind <> 'gap' AND r.seen_at = p.seen_at AND NOT EXISTS (
-    FROM readings e WHERE e.path = p.path AND e.page < p.page AND e.ends AND e.seen_at > p.seen_at))
+WHERE data IS NOT NULL AND kind NOT IN ('event', 'gap') AND r.seen_at = p.seen_at AND NOT EXISTS (
+    FROM readings e WHERE e.path = p.path AND e.page < p.page AND e.ends AND e.seen_at > p.seen_at)
 UNION ALL
 SELECT kind, purchase, entity, url, p.seen_at, data FROM pages p LEFT JOIN readings r USING (path, page)
 WHERE kind = 'gap' AND p.seen_at > coalesce(r.seen_at, '-infinity') AND NOT EXISTS (
     FROM readings e WHERE e.path = p.path AND e.page < p.page AND e.ends AND e.seen_at > p.seen_at)
-QUALIFY row_number() OVER (PARTITION BY url ORDER BY p.seen_at DESC) = 1"""
+QUALIFY row_number() OVER (PARTITION BY url ORDER BY p.seen_at DESC, data IS NOT NULL) = 1 AND data IS NOT NULL"""
 
 
 def read_files(paths):

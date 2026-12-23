@@ -46,8 +46,8 @@ SELECT purchase, secret, items, list_bool_and(words) AND ($beneficio IS NULL OR 
             END AS valued
 FROM tender LEFT JOIN matched USING (purchase) WHERE titled OR items IS NOT NULL"""
 
-GONE = dict(history='excluída do PNCP, segundo o histórico do próprio PNCP',
-            address='o endereço no PNCP deixou de responder', list='saiu das listas do PNCP, sem explicação no histórico')
+GONE = dict(history='excluída do PNCP, segundo o histórico do próprio PNCP', address='o endereço no PNCP deixou de responder')
+INDEXED = {'dataEncerramentoProposta', 'situacaoCompraId'}  # all that a day knows of the earlier value of a closed tender
 
 
 def fit(rows, offset, total):
@@ -80,8 +80,12 @@ def summary(data, secret=None):
 def change(kind, entity, url, seen_at, data, previous):
     """What a row says now, what left, or each field from what to what."""
     new, old = (json.loads(text) if text else None for text in (data, previous))
-    said = (dict(retirado=old) if new is None else dict(novo=summary(new) if kind == 'purchase' else new) if old is None else
+    shown = summary(new) if new and kind == 'purchase' else new
+    said = (dict(retirado=old) if new is None else dict(novo=shown) if old is None else
             dict(mudou={k: dict(antes=old[k], depois=v) for k, v in new.items() if k in old and old[k] != v}))
+    if new and old is not None and old.keys() <= INDEXED:
+        said |= dict(agora=shown, aviso='O acervo já tinha este registro, de uma contratação encerrada, e o dia não guarda o valor '
+                                        'anterior dos outros campos: get_tender compara os dias.')
     return dict(tabela=kind, registro=entity, **said, origem=url, visto_em=seen_at)
 
 
@@ -172,6 +176,28 @@ class Reader:
         return dict(resultados=hits, total=total, proximo_offset=following, cobertura=coverage,
                     **(dict(fora_por_nao_ter_valor=unpriced) if unpriced else {}))
 
+    def rows(self, days, states):
+        """SQL that reads the rows of these days and states."""
+        return rf"""(SELECT * EXCLUDE (filename), regexp_extract(filename, '([0-9-]{{10}})[/\\][A-Z]{{2}}\.parquet$', 1) AS day
+            FROM {read_files(self.archive.files(table_file(day, state) for day in days for state in states))})"""
+
+    def changes(self, days):
+        """What each of these days changed or removed in the tender of table seen, the newest first. Each day is compared with
+        the one before, because the rows of a closed tender do not say what the archive had."""
+        self.db.execute("CREATE OR REPLACE TEMP VIEW so_far AS SELECT * FROM seen WHERE day <= getvariable('day')")
+        self.db.execute("CREATE OR REPLACE TEMP TABLE before AS SELECT kind, entity, url, data FROM seen LIMIT 0")
+        found = []
+        for day in days:
+            self.db.execute('SET VARIABLE day = ?', [day])
+            self.db.execute("CREATE OR REPLACE TEMP TABLE state AS FROM current_rows('so_far') WHERE kind NOT IN ('event', 'gap')")
+            found[:0] = self.db.execute("""SELECT kind, entity, coalesce(s.url, r.url), coalesce(s.seen_at, r.seen_at)::VARCHAR, s.data, b.data
+                FROM before b LEFT JOIN state s USING (kind, entity), LATERAL (
+                    SELECT arg_max(url, seen_at) AS url, max(seen_at) AS seen_at FROM seen WHERE day = getvariable('day') AND kind <> 'gap'
+                        AND (kind = b.kind AND entity = b.entity OR split_part(url, '?', 1) = split_part(b.url, '?', 1))) r
+                WHERE s.data IS DISTINCT FROM b.data ORDER BY 4 DESC, kind, entity""").fetchall()
+            self.db.execute('CREATE OR REPLACE TEMP TABLE before AS SELECT kind, entity, url, data FROM state')
+        return [row for row in (change(*row) for row in found) if row.get('mudou') != {}]
+
     def get_tender(self, control, tabela=None, offset=0):
         year, known = int(control_parts('compra', control)[2]), None
         # A number belongs to the year of the notice or to the next one, so no older month can hold it.
@@ -179,7 +205,7 @@ class Reader:
             if int(folder[6:10]) < year - 1:
                 break
             known = self.db.execute("""SELECT uf, days::VARCHAR[], greatest(seen_at, history_at)::VARCHAR, gone_by, gone::VARCHAR,
-                    gone IS NULL AND status = 1 AND deadline > getvariable('now')
+                    (gone IS NULL OR gone_by = 'list') AND status = 1 AND deadline > getvariable('now')
                 FROM read_parquet(?) WHERE control = ?""", [self.archive.file(index_file(folder, control[12:14])), control]).fetchone()
             if known:
                 break
@@ -187,15 +213,12 @@ class Reader:
             return dict(**head(control, None), encontrada=False, dados=[], aviso='Não está no acervo, que guarda só licitações vistas '
                         'abertas desde o primeiro dia. Isso não prova que não exista no PNCP.', cobertura=self.coverage(UFS))
         uf, days, seen_at, gone_by, gone, is_open = known
-        self.db.execute(f"""CREATE OR REPLACE TEMP TABLE seen AS SELECT * EXCLUDE (filename)
-            FROM {read_files(self.archive.files(table_file(day, uf) for day in days))} WHERE purchase = ?""", [control])
+        self.db.execute(f'CREATE OR REPLACE TEMP TABLE seen AS FROM {self.rows(days, [uf])} WHERE purchase = ?', [control])
         current = self.db.execute("""SELECT kind, entity, url, seen_at::VARCHAR, data FROM current_rows('seen')
             ORDER BY kind, url, try_cast(entity AS INTEGER), entity""").fetchall()
-        changes = self.db.execute("""SELECT kind, entity, url, seen_at::VARCHAR, data, previous FROM seen
-            WHERE changed AND previous IS NOT NULL ORDER BY seen_at DESC, kind, entity""").fetchall()
         rows = [dict(tabela=kind, campo=json.loads(data), origem=url, visto_em=at)
                 for wanted in KINDS for kind, _, url, at, data in current if kind == wanted]
-        rows += [dict(tabela='mudanca', campo=change(*row)) for row in changes]
+        rows += [dict(tabela='mudanca', campo=row) for row in self.changes(days)]
         totals = {}
         for row in rows:
             totals[row['tabela']] = totals.get(row['tabela'], 0) + 1
@@ -203,9 +226,12 @@ class Reader:
         secret = any(row['campo'].get('orcamentoSigiloso') for row in rows if row['tabela'] == 'item')
         rows = [row for row in rows if tabela in (None, row['tabela'])]
         page, following = fit(rows[offset:], offset, len(rows))
-        [checked] = self.db.execute("SELECT greatest(?::TIMESTAMPTZ, max(seen_at) FILTER (kind <> 'gap'))::VARCHAR FROM seen", [seen_at]).fetchone()
+        [checked] = self.db.execute("""SELECT greatest(?::TIMESTAMPTZ, max(seen_at) FILTER (kind <> 'gap' OR data IS NULL))::VARCHAR
+            FROM seen""", [seen_at]).fetchone()
         return dict(**head(control, checked), encontrada=True, aberta=is_open, **(summary(purchase, secret) if purchase else {}),
-                    **(dict(fora_do_pncp=dict(motivo=GONE[gone_by], desde=gone)) if gone_by else {}),
+                    **(dict(fora_do_pncp=dict(motivo=GONE[gone_by], desde=gone)) if gone_by in GONE else {}),
+                    **(dict(fora_das_listas=dict(motivo='o endereço no PNCP responde, mas as listas deixaram de mostrá-la', desde=gone))
+                       if gone_by == 'list' else {}),
                     lacunas=[dict(json.loads(data), origem=url, visto_em=at) for kind, _, url, at, data in current if kind == 'gap'],
                     linhas_por_tabela=totals, dados=page, proximo_offset=following, cobertura=self.coverage([uf], dias_lidos=days))
 
@@ -220,8 +246,7 @@ class Reader:
         coverage = self.coverage(states, desde=str(start), ate=str(end), dias_sem_dados=[day for day in asked if day not in published])
         if not published:
             return dict(resultados=[], total=0, proximo_offset=None, cobertura=coverage)
-        rows = f"""(SELECT *, regexp_extract(filename, '([0-9-]{{10}})[/\\\\][A-Z]{{2}}\\.parquet$', 1) AS day
-            FROM {read_files(self.archive.files(table_file(day, state) for day in published for state in states))} WHERE changed)"""
+        rows = f'(FROM {self.rows(published, states)} WHERE changed)'
         # A new deadline, a suspension, a revocation, an annulment or a deletion comes first; tenders never seen before, last.
         self.db.execute(f"""CREATE OR REPLACE TEMP TABLE ranked AS
             SELECT day, purchase, max(seen_at)::VARCHAR AS seen_at, histogram(kind) AS totals,
