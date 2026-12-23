@@ -10,24 +10,29 @@ readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
 license-files = ["LICENSE", "DATA.md", "DEPENDENCIES.md"]
-dependencies = []
+dependencies = ["duckdb==1.5.0", "tzdata==2026.2"]
 
 [project.optional-dependencies]
 documents = ["pypdfium2>=5.16,<6", "Pillow>=11", "pyarrow>=20", "libarchive-c>=5.3", "defusedxml>=0.7", "openpyxl>=3.1", "xlrd>=2"]
 test = ["pytest>=8", "edital-aberto[documents]"]
+pack = ["pyinstaller==6.22.3"]
 
 [project.scripts]
 edital-aberto = "edital_aberto.cli:main"
+tables = "edital_aberto.tables.__main__:main"
+mcp = "edital_aberto.mcp.__main__:main"
 
 [tool.setuptools]
 include-package-data = false
 package-dir = {"" = "src", "edital_aberto.examples" = "examples"}
 packages = [
   "edital_aberto", "edital_aberto.pncp", "edital_aberto.raw", "edital_aberto.model",
-  "edital_aberto.documents", "edital_aberto.pipeline", "edital_aberto.catalog", "edital_aberto.examples",
+  "edital_aberto.documents", "edital_aberto.tables", "edital_aberto.mcp",
+  "edital_aberto.pipeline", "edital_aberto.catalog", "edital_aberto.examples",
 ]
 
 [tool.setuptools.package-data]
+"edital_aberto.tables" = ["day.sql"]
 "edital_aberto.model" = ["schema.sql", "fields.csv"]
 "edital_aberto.catalog" = ["web/index.html", "web/catalog.css", "web/app.mjs", "web/data.mjs", "web/history.mjs"]
 "edital_aberto.examples" = [
