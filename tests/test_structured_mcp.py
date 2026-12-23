@@ -239,6 +239,18 @@ def test_answers_name_the_gaps_they_touch_until_they_are_read(tmp_path):
     assert answer['resultados'][0]['lacunas'] == [] and answer['cobertura']['listas_sem_resposta']['total'] == 0
 
 
+def test_failed_read_does_not_move_the_last_check(food):
+    """Every answer promises the last check: the last reading PNCP answered, even with nothing, and never an attempt that failed."""
+    purchase = ITEMS_URL.split('/itens')[0]
+    folder = publish(food, '2026-12-23', listed(dataEncerramentoProposta='2027-01-22T08:30:00'),
+                     ('procurement_documents', purchase + '/arquivos', 204, None), ('procurement_history', purchase + '/historico', 503, None))
+    tender = reader(folder).ask('get_tender', dict(control=FOOD))
+    assert [(gap['tabela'], gap['status'], gap['visto_em']) for gap in tender['lacunas']] == [('event', 503, '2026-12-23 23:02:00-03')]
+    assert tender['ultima_verificacao'] == '2026-12-23 23:01:00-03'
+    [changed] = reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados']
+    assert changed['ultima_verificacao'] == '2026-12-23 23:00:00-03'
+
+
 def test_long_answers_stop_at_the_size_an_assistant_accepts(sergipe):
     root, _ = sergipe
     one = reader(root / 'published')

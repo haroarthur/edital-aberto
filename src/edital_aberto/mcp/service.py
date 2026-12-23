@@ -201,8 +201,8 @@ class Reader:
         secret = any(row['campo'].get('orcamentoSigiloso') for row in rows if row['tabela'] == 'item')
         rows = [row for row in rows if tabela in (None, row['tabela'])]
         page, following = fit(rows[offset:], offset, len(rows))
-        seen_at = max(at for at in (seen_at, *(row[3] for row in current + changes)) if at)
-        return dict(**head(control, seen_at), encontrada=True, aberta=is_open, **(summary(purchase, secret) if purchase else {}),
+        [checked] = self.db.execute("SELECT greatest(?::TIMESTAMPTZ, max(seen_at) FILTER (kind <> 'gap'))::VARCHAR FROM seen", [seen_at]).fetchone()
+        return dict(**head(control, checked), encontrada=True, aberta=is_open, **(summary(purchase, secret) if purchase else {}),
                     **(dict(fora_do_pncp=dict(motivo=GONE[gone_by], desde=gone)) if gone_by else {}),
                     lacunas=[dict(json.loads(data), origem=url, visto_em=at) for kind, _, url, at, data in current if kind == 'gap'],
                     linhas_por_tabela=totals, dados=page, proximo_offset=following, cobertura=self.coverage([uf], dias_lidos=days))
