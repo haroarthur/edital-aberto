@@ -1,0 +1,74 @@
+name: Prova hospedada do MCP
+
+on:
+  push:
+    branches: [inf/provide-clean-claude-desktop-validation-2fd0]
+  pull_request:
+    paths:
+      - '.github/workflows/hosted-mcp.yml'
+      - 'tests/hosted-mcp/**'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Medições (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.2.0
+        with:
+          node-version: '24'
+      - name: Montar o arquivo de teste no macOS
+        if: runner.os == 'macOS'
+        run: zip -j fixture.zip tests/hosted-mcp/fixture.mjs
+      - name: Montar o arquivo de teste no Windows
+        if: runner.os == 'Windows'
+        run: Compress-Archive -LiteralPath tests/hosted-mcp/fixture.mjs -DestinationPath fixture.zip
+      - name: Medir a instalação isolada e a resposta por stdio
+        run: node tests/hosted-mcp/smoke.mjs fixture.zip
+      - name: Verificar o instalador oficial do Claude Desktop no macOS
+        if: runner.os == 'macOS'
+        run: |
+          pkg="$RUNNER_TEMP/claude.pkg"
+          trap 'rm -f "$pkg"' EXIT
+          status=$(curl --silent --show-error --location --max-time 150 --output "$pkg" --write-out '%{http_code}' \
+            https://claude.ai/api/desktop/darwin/universal/pkg/latest/redirect)
+          if [ "$status" = 403 ]; then
+            echo '::warning::Instalador oficial indisponível neste runner: HTTP 403. Claude Desktop não instalado.'
+          elif [ "$status" = 200 ]; then
+            sudo installer -pkg "$pkg" -target /
+            test -d /Applications/Claude.app
+          else
+            echo "Resposta HTTP inesperada: $status" >&2
+            exit 1
+          fi
+      - name: Verificar o instalador oficial do Claude Desktop no Windows
+        if: runner.os == 'Windows'
+        run: |
+          $pkg = Join-Path $env:RUNNER_TEMP claude.msix
+          try {
+            $status = curl.exe --silent --show-error --location --max-time 150 --output $pkg --write-out '%{http_code}' `
+              https://claude.ai/api/desktop/win32/x64/msix/latest/redirect
+            if ($LASTEXITCODE -ne 0) { throw "Falha do curl: $LASTEXITCODE" }
+            if ($status -eq '403') {
+              Write-Host '::warning::Instalador oficial indisponível neste runner: HTTP 403. Claude Desktop não instalado.'
+            } elseif ($status -eq '200') {
+              Add-AppxPackage -Path $pkg -ErrorAction Stop
+              if (-not (Get-AppxPackage | Where-Object Name -Match '^Claude(?:$|\.)')) {
+                throw 'O pacote Claude não foi registrado'
+              }
+            } else {
+              throw "Resposta HTTP inesperada: $status"
+            }
+          } finally {
+            Remove-Item -LiteralPath $pkg -ErrorAction SilentlyContinue
+          }
