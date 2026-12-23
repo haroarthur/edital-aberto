@@ -36,7 +36,7 @@ WHERE b.kind NOT IN ('purchase', 'contract', 'price_record', 'gap')
 CREATE TABLE index_rows AS
 WITH histories AS (  -- read whole: from the first page to one that is not full, and only as new as the first
     SELECT owner, max(began) AS history_at FROM (
-        SELECT owner, coalesce(len(found), 0) < coalesce(try_cast(regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER), 2147483647) AS ends,
+        SELECT owner, coalesce(found, 0) < coalesce(try_cast(regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER), 2147483647) AS ends,
                max(CASE WHEN coalesce(try_cast(regexp_extract(url, '[?&]pagina=([0-9]+)', 1) AS INTEGER), 1) = 1 THEN seen_at END)
                    OVER (PARTITION BY owner ORDER BY seen_at) AS began
         FROM answers WHERE kind = 'event' AND outcome IN ('read', 'empty')) WHERE ends GROUP BY owner

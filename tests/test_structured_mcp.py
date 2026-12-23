@@ -162,13 +162,14 @@ def test_tables_grown_by_day_without_earlier_answers_equal_a_rebuild(sergipe):
 
 
 def test_full_pages_do_not_multiply_the_answer(tmp_path, monkeypatch):
-    """The first version kept the whole page beside each of its records, and the first national day wrote 237 GB of
-    temporary files without finishing. PNCP gives up to 500 items in a page."""
+    """PNCP gives up to 500 items in a page. One version kept the whole page beside each of its records, and the first
+    national day wrote 237 GB of temporary files without finishing. Another read, checked and listed the pages in one
+    step, and that day ran out of memory."""
     monkeypatch.setattr(tables, 'LIMITS', tables.LIMITS | dict(memory_limit='512MB', max_temp_directory_size='512MB'))
     pages = [('items', f'{PURCHASE}/itens?pagina={page + 1}&tamanhoPagina=500', 200, json.dumps(
-        [ITEMS[n % len(ITEMS)] | dict(numeroItem=page * 500 + n + 1) for n in range(500)])) for page in range(4)]
+        [ITEMS[n % len(ITEMS)] | dict(numeroItem=page * 500 + n + 1) for n in range(500)])) for page in range(40)]
     folder = publish(tmp_path, '2026-12-22', listed(), *pages)
-    assert reader(folder).ask('query', dict(sql='SELECT count(*) AS n FROM item'))['linhas'] == [dict(n=2000)]
+    assert reader(folder).ask('query', dict(sql='SELECT count(*) AS n FROM item'))['linhas'] == [dict(n=20000)]
 
 
 def test_current_rows_match_the_current_model(sergipe):
