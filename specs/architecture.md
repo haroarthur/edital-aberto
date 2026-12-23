@@ -1,0 +1,108 @@
+# Arquitetura
+
+O Edital Aberto lê o PNCP, guarda o que a fonte não devolve depois e deixa cada pessoa consultar o acervo no próprio computador.
+
+```
+PNCP ─┬─▶ coleta ────▶ REGISTRO ─┬─▶ tabelas ─┬─▶ programa MCP ─▶ assistente
+      │                 ▲        │            │   no computador    de quem lê
+      └─▶ leitura de ───┘        └─▶ busca ───┘   de quem lê
+          documentos
+```
+
+## Três tipos de dado, três regras
+
+| | Registro | Derivados | Estado |
+| --- | --- | --- | --- |
+| O que é | O que o PNCP respondeu e o texto lido dos documentos | Tabelas, mudanças, trechos, índice | O que falta ler, o último dia fechado, os originais à espera de leitor melhor |
+| Regra | Só recebe arquivos novos | Cada dia acrescenta o seu; um comando refaz tudo | Sobrescrito a cada execução |
+| Se for perdido | Não volta: o PNCP não guarda versões | Refaz-se do registro, sem chamar o PNCP | Refaz-se com novas leituras do PNCP, menos os originais que ele já retirou |
+| Formato | Estável: é a única promessa do projeto | De quem o constrói; muda quando preciso | Privado |
+| Onde fica | Conjunto de dados versionado, público | Área sem versões, pública | Área sem versões; os originais, em área privada |
+
+O registro tem dois formatos: `responses` ([collection.md](collection.md)) e `pages`, que entra com a leitura de documentos. O texto das páginas é registro, não derivado: o PNCP pode retirar o original.
+
+Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for apagado hoje, dá para obtê-lo amanhã?** Se dá, é derivado.
+
+## Partes
+
+| Parte | Lê | Escreve |
+| --- | --- | --- |
+| `collect` | PNCP, estado | `responses`, estado |
+| `tables` | `responses` do dia | tabelas para consulta |
+| `mcp` | tabelas; depois, páginas e índice | nada |
+| `documents` | lista de documentos nas tabelas, arquivos do PNCP | `pages`, originais à espera |
+| `search` | `pages` do dia, tabelas | trechos e índice |
+
+- As partes só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
+- Uma parte nova lê o registro e acrescenta os próprios derivados. Não pede mudança às outras.
+- A pasta e a especificação de uma parte nascem no pull request que a constrói. Não existe pasta, tabela nem coluna reservada para depois.
+
+## O trabalho segue o que mudou
+
+- **A cada hora**, a execução só coleta e lê documentos. Deixa as respostas e as páginas ao lado do estado.
+- **Uma vez por dia**, quando as abertas do dia fechado estão em dia, as respostas viram um arquivo do registro, e só elas viram linhas novas nas tabelas e no índice. O conjunto de abertas, um arquivo por estado, é regravado.
+- **Uma vez por mês**, os arquivos diários das tabelas e do índice são unidos em um só, ordenado. Os do registro ficam como estão.
+- **Refazer tudo** é o mesmo SQL aplicado ao registro inteiro, um dia de cada vez. Serve para recuperar, corrigir ou acrescentar uma coluna, nunca para o trabalho diário. As tabelas refeitas têm de ser iguais às do dia a dia.
+
+Medido em respostas reais: transformar um dia custa o mesmo no primeiro e no centésimo dia. Refazer tudo de hora em hora baixaria o registro inteiro 24 vezes por dia: 180 GB por dia depois do primeiro ano (projetado).
+
+## Originais dos documentos
+
+| Como o arquivo foi lido | O original |
+| --- | --- |
+| Todas as páginas tinham texto | é apagado depois da leitura |
+| Alguma página foi lida de imagem, ou não pôde ser lida | vai para uma área privada de 100 GB, a que a conta gratuita oferece |
+
+- Com a área cheia, sai primeiro o mais antigo que o PNCP ainda serve. O que ele retirou e o que ninguém conseguiu ler saem por último.
+- De todo arquivo ficam o endereço, o resumo criptográfico, o tamanho, o leitor e o modo de leitura de cada página. Um leitor melhor relê essa lista, da área privada ou do PNCP, e acrescenta o texto novo sem apagar o antigo.
+- Guardar só as páginas de imagem não economiza: os arquivos digitalizados são digitalizados inteiros. Reduzir a imagem muda de 23% a 30% dos números lidos (medido em 61 páginas).
+
+## Orçamento
+
+Um só modelo para a cadeia inteira. Os volumes nacionais são **medidos**; as cargas são **projetadas** deles e de amostras pequenas. O acervo só segue o que viu aberto, por isso a carga cresce até ficar completa, em cerca de dois anos e meio.
+
+| Idade do acervo | Chamadas, dia médio | Dia útil | Dia mais cheio | GB baixados, dia médio | Páginas lidas | Horas de processador |
+| --- | --- | --- | --- | --- | --- | --- |
+| Primeiro dia | 9.600 | 13.200 | 14.700 | 8 | 57 mil | 1 a 3 |
+| Uma semana | 13.300 | 18.600 | 20.900 | 8 | 64 mil | 1 a 3 |
+| Um mês | 23.100 | 32.800 | 36.900 | 12 | 95 mil | 2 a 5 |
+| Três meses | 37.100 | 53.100 | 59.900 | 15 | 120 mil | 3 a 6 |
+| Seis meses | 48.200 | 69.400 | 78.300 | 20 | 160 mil | 4 a 7 |
+| Um ano | 54.200 | 78.100 | 88.100 | 23 | 190 mil | 4 a 9 |
+| Completo | 63.600 | 91.700 | 103.600 | 28 | 235 mil | 5 a 11 |
+
+- **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
+- **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s.
+- **Armazenamento:** cerca de 40 GB no primeiro ano e de 60 a 65 GB por ano com o acervo completo: texto, 29 a 32; índice, 17 a 19; respostas, 11; tabelas, 1 a 2,5. O que se baixa não fica, fora os originais à espera.
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Refazer as tabelas de um ano pede 11 GB de leitura, menos de uma hora e cerca de 1 GB de memória.
+
+| Recurso gratuito | Oferece | O dia médio completo pede |
+| --- | --- | --- |
+| Processador do GitHub, 4 por máquina, 20 horas por dia | 80 horas | 5 a 11 |
+| Memória e disco da máquina | 16 e 14 GB | 1 GB de memória; no disco, um arquivo de cada vez |
+| Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
+| Espaço público do Hugging Face | nenhum número prometido | 0,17 GB |
+
+**Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar e ler, e quanto espaço público a conta gratuita aceita. Antes do início, o trabalho do dia e o comando que refaz tudo são cronometrados nas máquinas do GitHub: histórico transferido, cálculo e publicação. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
+
+Se faltar recurso, esperam primeiro os arquivos de contratos e atas, 12 dos 28 GB; depois encolhe a área de originais. O registro nunca encolhe.
+
+## Decisões
+
+| Decisão | Por quê | O que a faria mudar |
+| --- | --- | --- |
+| Guardar a resposta como veio, sem tabela por entidade no registro | As tabelas refazem-se das respostas; um campo ou uma rota nova não muda o formato | - |
+| Parquet lido com DuckDB, sem servidor | Formato aberto; a consulta roda em quem lê e não custa ao projeto | Consultas lentas demais, medidas em escala nacional |
+| Registro em conjunto de dados do Hugging Face, um arquivo por dia; derivados e estado em um bucket | Gratuito para dados públicos; poucas versões por ano; o bucket sobrescreve sem acumular versões | Um limite de espaço. O registro então vai para os Releases do GitHub, sem limite total publicado |
+| Coleta como um comando comum, iniciado de hora em hora pelo GitHub Actions | Gratuito para repositório público, com cada execução à vista nele; o mesmo comando roda em qualquer Linux | Uma restrição do GitHub, ou uma máquina gratuita melhor |
+| MCP local, só leitura, sem modelo de IA do projeto | Custo não cresce com leitores; o assistente de quem lê já raciocina | Pedido real de acesso pelo celular |
+| Busca por palavras em trechos curtos, com formulações escritas pelo assistente | Em 1.336 editais, achou 86% das correspondências conhecidas com 5 formulações e 92% com 13; a frase do usuário achou 45%. Nenhuma pessoa conferiu o gabarito | Ganho de vetores provado em dados nacionais |
+| Nenhum serviço que possa cobrar | Custo zero é obrigatório | - |
+
+## Risco em aberto
+
+Os termos do GitHub restringem o Actions a desenvolver e testar o projeto do repositório. Nenhuma máquina gratuita fora dos serviços de CI está garantida. Se o GitHub restringir a coleta, o acervo continua legível, mostra a idade do último dia fechado e o comando recomeça em outra máquina a partir do registro.
+
+## O que entra neste repositório
+
+Código, estas especificações e testes de regressão com respostas e arquivos reais do PNCP. Estudos, textos de páginas e conjuntos de avaliação ficam fora; um comando de avaliação baixa a versão de que precisa e confere o resumo criptográfico.
