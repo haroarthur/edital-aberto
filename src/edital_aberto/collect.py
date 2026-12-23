@@ -257,14 +257,17 @@ class Collector:
                 day += DAY
 
     def compare(self, name, route, filters, expected):
-        seen = self.now().astimezone(UTC).isoformat()
         rows, result = self.scan(route, filters, compare=True)
+        finished = self.now().astimezone(BRAZIL)
+        seen = finished.astimezone(UTC).isoformat()
         self.state["comparisons"][name] = result | {"filters": filters, "checked_at": seen}
         if rows is None:
             return False
         integrate(self.state, route, rows, seen)
         for control in expected - rows.keys():
-            self.state["missing"].setdefault(control, self.now().astimezone(BRAZIL).date().isoformat())
+            if route == "open_proposals" and self.state["catalog"][control]["deadline"] <= finished.isoformat():
+                continue
+            self.state["missing"].setdefault(control, finished.date().isoformat())
             queue(self.state, HISTORIES[LIST_KINDS[route]], control, seen)
         return True
 
@@ -276,15 +279,14 @@ class Collector:
         survey = state.get("open_survey")
         if not survey and last and today < date.fromisoformat(last) + 7 * DAY:
             return
-        # Freeze the comparison scope across hourly resumes.
+        # A tender that opens after its page was read cannot be considered missing from the survey.
         if not survey:
-            survey = state["open_survey"] = today.isoformat()
-        day = date.fromisoformat(survey)
-        filters = open_filters(day)
-        cutoff = date.fromisoformat(filters["dataFinal"])
+            survey = state["open_survey"] = now.isoformat()
+        filters = open_filters(datetime.fromisoformat(survey).date())
+        cutoff = (date.fromisoformat(filters["dataFinal"]) + DAY).isoformat()
         expected = {control for control, row in state["catalog"].items() if row["kind"] == "compra"
                     and row["status"] == 1 and row["opening"]
-                    and row["opening"] <= now.isoformat() < row["deadline"] < (cutoff + DAY).isoformat()}
+                    and row["opening"] <= survey < row["deadline"] < cutoff}
         if last:
             complete = self.compare("open", "open_proposals", filters, expected)
         else:
@@ -292,7 +294,7 @@ class Collector:
             state["comparisons"]["open"] = result
             complete = rows is not None
         if complete:
-            state["open_checked"] = today.isoformat()
+            state["open_checked"] = self.now().astimezone(BRAZIL).date().isoformat()
             state.pop("open_survey")
 
     def monthly(self):
