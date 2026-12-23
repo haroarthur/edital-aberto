@@ -70,7 +70,7 @@ export async function measure(url, entry, method, params, check, native) {
     const installedFileBytes = await fileBytes(install);
 
     const env = Object.fromEntries(Object.entries(process.env)
-      .filter(([key]) => !['path', 'node_options', 'pythonpath', 'pythonhome'].includes(key.toLowerCase())));
+      .filter(([key]) => !/^(?:path$|node_options$|python|ssl_cert_(?:file|dir)$)/i.test(key)));
     env.PATH = emptyPath;
     start = performance.now();
     const launcher = resolve(install, entry);

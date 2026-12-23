@@ -75,7 +75,7 @@ jobs:
       - name: Obter a revisão do pacote
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: 8a1e70888abf413c102ac61b825c0b467e986953
+          ref: 2f78ddf49efd80aa592903a8580aecad7940a409
           path: candidate
           persist-credentials: false
       - name: Preparar Python para o build
@@ -84,15 +84,24 @@ jobs:
           python-version: '3.13'
       - name: Construir o MCPB e gerar os dados de teste
         working-directory: candidate
+        shell: bash
         run: |
-          python -m pip install ".[pack]"
-          python scripts/build_mcpb.py edital-aberto.mcpb
-          python scripts/replay_tables.py fixture
+          python -m venv .proof-venv
+          if [ "$RUNNER_OS" = Windows ]; then
+            py=.proof-venv/Scripts/python.exe
+          else
+            py=.proof-venv/bin/python
+          fi
+          "$py" -m pip install ".[pack]"
+          "$py" scripts/build_mcpb.py edital-aberto.mcpb
+          "$py" scripts/replay_tables.py fixture
       - name: Medir o pacote nativo e executar get_tender
         run: node tests/hosted-mcp/native.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public
       - name: Medir o pacote com caminho absoluto no Windows
         if: runner.os == 'Windows'
         run: node tests/hosted-mcp/native.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public --absolute
+      - name: Verificar HTTPS no pacote nativo
+        run: node tests/hosted-mcp/native.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public --https
       - name: Guardar o MCPB testado e os dados de teste
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
