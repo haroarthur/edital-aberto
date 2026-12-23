@@ -27,14 +27,8 @@ jobs:
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.2.0
         with:
           node-version: '24'
-      - name: Montar o arquivo de teste no macOS
-        if: runner.os == 'macOS'
-        run: zip -j fixture.zip tests/hosted-mcp/fixture.mjs
-      - name: Montar o arquivo de teste no Windows
-        if: runner.os == 'Windows'
-        run: Compress-Archive -LiteralPath tests/hosted-mcp/fixture.mjs -DestinationPath fixture.zip
-      - name: Medir a instalação isolada e a resposta por stdio
-        run: node tests/hosted-mcp/smoke.mjs fixture.zip
+      - name: Instalar as bibliotecas de pacote e de cliente MCP da Anthropic
+        run: npm install --no-save --no-package-lock --ignore-scripts @anthropic-ai/mcpb@2.1.2 @modelcontextprotocol/sdk@1.32.3
       - name: Verificar o instalador oficial do Claude Desktop no macOS
         if: runner.os == 'macOS'
         run: |
@@ -75,7 +69,7 @@ jobs:
       - name: Obter a revisão do pacote
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: 6091a65bb37f03fc2b53398d42b5557f690b3a80
+          ref: e08463af04fcc458063dff7e0ad7068c48d182e4
           path: candidate
           persist-credentials: false
       - name: Preparar Python para o build
@@ -95,13 +89,16 @@ jobs:
           "$py" -m pip install ".[pack]"
           "$py" scripts/build_mcpb.py edital-aberto.mcpb
           "$py" scripts/replay_tables.py fixture
-      - name: Medir o pacote nativo e executar get_tender
-        run: node tests/hosted-mcp/native.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public
-      - name: Medir o pacote com caminho absoluto no Windows
-        if: runner.os == 'Windows'
-        run: node tests/hosted-mcp/native.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public --absolute
-      - name: Verificar HTTPS no pacote nativo
-        run: node tests/hosted-mcp/native.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public --https
+      - name: Registrar a revisão de origem e o SHA-256 do pacote
+        working-directory: candidate
+        shell: bash
+        run: |
+          git rev-parse HEAD
+          git diff --exit-code HEAD
+          openssl dgst -sha256 edital-aberto.mcpb
+      - name: Instalar o pacote e consultar o acervo sem o Claude Desktop
+        shell: bash
+        run: node tests/hosted-mcp/desktop.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public
       - name: Guardar o MCPB testado e os dados de teste
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
