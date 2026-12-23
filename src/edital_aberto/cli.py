@@ -6,6 +6,8 @@ from datetime import date, datetime, timedelta
 from importlib.resources import files
 from pathlib import Path
 
+import duckdb
+
 from .catalog.history import Snapshot
 from .catalog.projection import generate
 from .collect import collect
@@ -105,7 +107,7 @@ def main(argv=None):
                 output = Snapshot(db, args.after).comparison(args.control, args.before)
     except KeyboardInterrupt:
         parser.exit(130, "Consulta interrompida. As respostas já gravadas permanecem no banco.\n")
-    except (ValueError, OSError, KeyError, TypeError, sqlite3.Error) as error:
+    except (ValueError, OSError, KeyError, TypeError, sqlite3.Error, duckdb.Error) as error:
         parser.exit(1, f"Não foi possível concluir: {error}\n")
     print(canonical_json(output))
     if args.mode == "collect":

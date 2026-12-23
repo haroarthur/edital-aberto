@@ -26,9 +26,7 @@ def timestamp(value):
     return (moment.replace(tzinfo=BRAZIL) if moment.tzinfo is None else moment.astimezone(BRAZIL)).isoformat()
 
 
-def payload(status, body):
-    if status != 200:
-        return None
+def payload(body):
     try:
         return read_json(body)
     except (ValueError, TypeError):
@@ -42,22 +40,25 @@ def summary(kind, row):
     return number, {
         "parent": parent, "hash": hash_json(row), "publication": timestamp(row.get("dataPublicacaoPncp")),
         "deadline": timestamp(row.get("dataEncerramentoProposta")),
-        "mode": row.get("modalidadeId"),
+        "opening": timestamp(row.get("dataAberturaProposta")),
+        "mode": row.get("modalidadeId"), "status": row.get("situacaoCompraId"),
     }
 
 
 def list_page(route, status, body, page):
     if status == 204:
         return 0, 0, {}
-    answer = payload(status, body)
-    if not isinstance(answer, dict) or not isinstance(answer.get("data"), list):
+    answer = payload(body) if status == 200 else None
+    if not isinstance(answer, dict):
         return None
     pages, total = answer.get("totalPaginas"), answer.get("totalRegistros")
-    if (type(pages) is not int or pages < 0 or type(total) is not int or total < 0
-            or answer.get("numeroPagina") != page or (page <= pages and total and not answer["data"])):
+    disposition, received, _ = e.payload_rows(e.REGISTRY[route], status, answer)
+    if (disposition not in {"ok", "empty"} or type(pages) is not int or pages < 0
+            or type(total) is not int or total < 0 or answer.get("numeroPagina") != page
+            or (page <= pages and total and not received)):
         return None
     try:
-        rows = dict(summary(LIST_KINDS[route], row) for row in answer["data"])
+        rows = dict(summary(LIST_KINDS[route], row) for _, row in received)
     except (ValueError, AttributeError):
         return None
     return pages, total, rows
