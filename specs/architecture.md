@@ -44,7 +44,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 - **Uma vez por mês**, os arquivos diários das tabelas e do índice são unidos em um só, ordenado. Os do registro ficam como estão.
 - **Refazer tudo** é o mesmo SQL aplicado ao registro inteiro, um dia de cada vez. Serve para recuperar, corrigir ou acrescentar uma coluna, nunca para o trabalho diário. As tabelas refeitas têm de ser iguais às do dia a dia.
 
-Medido em respostas reais: transformar um dia custa o mesmo no primeiro e no centésimo dia. Refazer tudo de hora em hora baixaria o registro inteiro 24 vezes por dia: 180 GB por dia depois do primeiro ano (projetado).
+Em 100 execuções ao longo de cinco dias simulados, com dados montados a partir de respostas reais, a transformação levou em média 0,099 s por execução no primeiro dia e 0,083 s no quinto. Refazer tudo de hora em hora baixaria o registro inteiro 24 vezes por dia: 180 GB por dia depois do primeiro ano (projetado).
 
 ## Originais dos documentos
 
