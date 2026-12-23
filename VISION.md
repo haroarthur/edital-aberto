@@ -63,5 +63,5 @@ Fala português com quem lê, com o vocabulário de quem licita, dos documentos 
 `edital-aberto` é o acervo, não o portal: não substitui o PNCP e não tem valor oficial, e todo registro leva o número de controle que aponta para a fonte.
 Não é, hoje, plataforma de disputa: não envia proposta nem dá lances no lugar de ninguém, e passar a fazê-lo é decisão que se escreve nesta visão antes de se escrever em código.
 Não acusa ninguém: pode mostrar padrões que chamam atenção, como o mesmo vencedor em várias licitações seguidas de um órgão, sempre com os registros à vista, e a conclusão fica com quem lê.
-Não guarda cópia dos arquivos: de cada documento ficam o texto e o endereço no PNCP, onde qualquer um abre o original para conferir.
+Não oferece cópia dos arquivos: de cada documento ficam o texto e o endereço no PNCP, onde qualquer um abre o original para conferir. Só o que foi lido de imagem, ou não pôde ser lido, espera em uma área privada e limitada por um leitor melhor.
 O projeto cobra de si o mesmo rigor que promete a quem lê: cada erro de coleta corrigido ganha um teste automático com respostas reais do PNCP, para que o erro não volte.
