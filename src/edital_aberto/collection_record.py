@@ -2,6 +2,7 @@
 import base64
 import json
 import os
+from datetime import UTC
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -69,10 +70,12 @@ def join_day(root, day):
         temporary = Path(stream.name)
     try:
         with duckdb.connect(config={"threads": 2}) as db:
-            db.execute("""COPY (SELECT route, url, seen_at, status, from_base64(body) AS body
-                FROM read_ndjson(?, columns={route:'VARCHAR', url:'VARCHAR', seen_at:'TIMESTAMPTZ',
-                    status:'INTEGER', body:'VARCHAR'}))
-                TO ? (FORMAT PARQUET, COMPRESSION ZSTD)""", [logs, str(temporary)])
+            # DuckDB versions bind COPY's destination and its source query in different orders.
+            rows = db.read_json(logs, format="newline_delimited", columns={
+                "route": "VARCHAR", "url": "VARCHAR", "seen_at": "TIMESTAMPTZ", "status": "INTEGER", "body": "VARCHAR",
+            })
+            rows.project("route, url, seen_at, status, from_base64(body) AS body").write_parquet(
+                str(temporary), compression="zstd")
         with temporary.open("rb") as stream:
             os.fsync(stream.fileno())
         try:
@@ -87,7 +90,9 @@ def join_day(root, day):
 def archived_responses(root, routes):
     with duckdb.connect(config={"threads": 2}) as db:
         for path in sorted((root / "responses").glob("*/*/*.parquet")):
-            cursor = db.execute(f"SELECT {COLUMNS} FROM read_parquet(?) WHERE route IN (SELECT unnest(?)) "
-                                "ORDER BY seen_at", [str(path), routes])
+            # Convert in SQL so versions that use pytz for Python TIMESTAMPTZ values can replay without it.
+            cursor = db.execute("""SELECT route, url, timezone('UTC', seen_at), status, body
+                FROM read_parquet(?) WHERE route IN (SELECT unnest(?)) ORDER BY seen_at""", [str(path), routes])
             while batch := cursor.fetchmany(256):
-                yield from batch
+                for route, url, seen_at, status, body in batch:
+                    yield route, url, seen_at.replace(tzinfo=UTC), status, body
