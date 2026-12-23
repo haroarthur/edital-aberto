@@ -11,7 +11,10 @@ ADDRESS = "'/orgaos/([^/]+)/(compras|contratos)/([0-9]+)/([0-9]+)(?:/atas/([0-9]
 PARTS = f"""
     INSERT INTO parts
     WITH answers AS (
-        SELECT route, timezone('America/Sao_Paulo', seen_at) AS read_at, status, try_cast(try(decode(body)) AS JSON) AS body,
+        SELECT route, timezone('America/Sao_Paulo', seen_at) AS read_at, status,
+               -- In DuckDB 1.5.0, try(decode()) under a filter returns the text of other rows or ends the process,
+               -- and a decode() that replaces bytes changes its argument, so it receives a copy.
+               try_cast(CASE WHEN encode(decode(body || ''::BLOB, 'replace')) = body THEN decode(body) END AS JSON) AS body,
                regexp_extract(url, {ADDRESS}, ['cnpj', 'kind', 'year', 'sequence', 'ata', 'argument']) AS a
         FROM read_parquet($file) WHERE route IN (SELECT unnest($routes)) AND status IN (200, 204, 404, 410, 422)),
     addressed AS (

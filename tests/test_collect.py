@@ -481,8 +481,13 @@ def test_a_refused_answer_does_not_stop_the_recovery_and_is_asked_for_again(tmp_
     undecoded, undated, uncategorized, no_items, no_files = controls = [row["numeroControlePNCP"] for row in tenders]
     pncp = Pncp(captures)
     at_rest(tmp_path, pncp)
-    (tmp_path / "staged/earlier.jsonl").write_bytes(record.encode(
-        ("items", ORIGIN + address(undated, "itens?pagina=1&tamanhoPagina=500"), READ, 200, b"[]")))
+    # DuckDB 1.5.0's try() ended the process that recovered a day with this many answers of other tenders.
+    others = [(route, f"{ORIGIN}/api/pncp/v1/orgaos/{undated[:14]}/compras/2025/{number}/{part}", READ, status, body)
+              for number in range(3000) for route, part, status, body in (
+                  ("items", "itens?pagina=1&tamanhoPagina=500", 200, b"[]"), ("procurement_documents", "arquivos", 404, b""),
+                  ("procurement_history", "historico?pagina=1&tamanhoPagina=500", 200, b"[]"))]
+    (tmp_path / "staged/earlier.jsonl").write_bytes(b"".join(map(record.encode, [
+        ("items", ORIGIN + address(undated, "itens?pagina=1&tamanhoPagina=500"), READ, 200, b"[]"), *others])))
     pncp.show(UPDATES, tenders, mode=8)
     pncp.show(OPEN_LIST, tenders + half_read[50:])
     pncp.history(undated, (4, 1, "ontem"))
