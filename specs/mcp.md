@@ -13,7 +13,10 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 | `index/DIA/00` a `99.parquet` | onde está cada registro: estado, prazo, situação, exclusão e os dias em que mudou | uma edição por mês |
 | `catalog.json` | `first_day`, `last_day`, `days`, `index` e `gaps`, as listas sem resposta | escrito por último |
 
-- Quem lê segue o `catalog.json`, nunca uma listagem da pasta. Em `index`, o mês mais novo vale. A parte do índice são os dois últimos dígitos do CNPJ no número de controle.
+- Quem lê segue o `catalog.json`, nunca uma listagem da pasta. A parte do índice são os dois últimos dígitos do CNPJ no número de controle.
+- Em `index`, a linha do mês mais novo vale, qualquer que seja o `seen_at`. `seen_at` é a última resposta guardada em que uma lista ou o endereço do registro o mostrou, ou em que o endereço disse que ele não existe. `history_at` é a última vez que o histórico foi lido inteiro. O histórico não move `seen_at`.
+- Um registro fora do PNCP volta quando uma lista o mostra, mesmo com a linha de antes. Se o histórico lido nesse dia ou depois ainda termina em exclusão, ele continua excluído.
+- Um dia só entra depois do último publicado, com todas as respostas do arquivo, qualquer que seja a data delas. Nenhuma pode ser mais velha que as dos dias já publicados, porque o índice fica com a do último arquivo.
 - Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai das abertas e fica no dia como retirado. Uma falha não apaga nada.
 - Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior.
 - Entram as compras com prazo de proposta depois do primeiro dia do registro. O que já entrou continua.
@@ -62,4 +65,4 @@ Com o índice de mais 12 meses, 3,3 milhões de linhas, o dia baixa mais 93 MB e
 
 `get_tender` baixa 3,4 MB na mediana e até 29 MB em 95% dos casos, e responde em menos de 0,1 s. Juntar os dias de um mês em um arquivo por estado aumentaria muito esse volume: cada pergunta baixaria o mês inteiro.
 
-O pacote macOS tem 23 MB, ocupa 64 MB instalado e responde em 0,1 s depois de aberto.
+O pacote macOS tem 31 MB e ocupa 84 MB instalado; o do Windows, 23 e 60 MB, ambos construídos no GitHub. No computador Apple, responde em 0,1 s depois de aberto.
