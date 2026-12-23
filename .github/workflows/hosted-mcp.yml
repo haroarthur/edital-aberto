@@ -75,7 +75,7 @@ jobs:
       - name: Obter a revisão do pacote
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: 85362d5e0a107a34569d2a976c6abfcae170ebda
+          ref: 8a1e70888abf413c102ac61b825c0b467e986953
           path: candidate
           persist-credentials: false
       - name: Preparar Python para o build
@@ -90,10 +90,15 @@ jobs:
           python scripts/replay_tables.py fixture
       - name: Medir o pacote nativo e executar get_tender
         run: node tests/hosted-mcp/native.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public
-      - name: Guardar o MCPB testado
+      - name: Medir o pacote com caminho absoluto no Windows
+        if: runner.os == 'Windows'
+        run: node tests/hosted-mcp/native.mjs candidate/edital-aberto.mcpb candidate/fixture/derived/public --absolute
+      - name: Guardar o MCPB testado e os dados de teste
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: edital-aberto-${{ matrix.os }}
-          path: candidate/edital-aberto.mcpb
+          path: |
+            candidate/edital-aberto.mcpb
+            candidate/fixture/derived/public/
           if-no-files-found: error
           retention-days: 14
