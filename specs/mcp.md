@@ -62,13 +62,13 @@ O que montar as tabelas pede, e quanto elas crescem, está no [orçamento](archi
 | --- | ---: | ---: | ---: |
 | Licitações abertas | 244 | 4.635 | 22.662 |
 | A primeira pergunta baixa | 0,8 MB | 17 MB | 80 MB |
-| A primeira resposta, sem contar a rede | 0,1 a 0,3 s | 0,6 a 1 s | 2 a 5 s |
+| A primeira resposta, sem contar a rede | 0,1 s | 0,4 a 0,6 s | 2 a 3 s |
 | Outra sessão no mesmo dia baixa | só o catálogo, 1 KB | só o catálogo | só o catálogo |
 | No dia seguinte, a primeira pergunta baixa | 0,8 MB | 16 MB | 77 MB |
 | Mudanças de um dia útil baixam | 0,3 MB | 4,7 MB | 25 MB |
 | Pico de memória | 0,2 GB | 0,6 GB | 0,9 GB |
 | Fica no computador, com a busca, as mudanças e três contratações | 2 MB | 45 MB | 137 MB |
 
-`get_tender` baixa as tabelas do estado em cada dia em que a contratação mudou: por dia, cerca de 0,5 MB no estado mediano e até 4,7 MB em São Paulo. O primeiro dia nacional pesa mais, 2,3 e 21 MB. Na segunda vez, não baixa nada e responde em 0,1 s. Juntar os dias de um mês em um arquivo por estado faria cada pergunta baixar o mês inteiro.
+`get_tender` baixa as tabelas do estado em cada dia em que a contratação mudou: por dia, cerca de 0,5 MB no estado mediano e até 4,7 MB em São Paulo. O primeiro dia nacional pesa mais, 2,3 e 21 MB. Um número antigo pede também a parte dele no índice de cada mês, até 6 MB em três anos. Na segunda vez, não baixa nada e responde em 0,1 s. Juntar os dias de um mês em um arquivo por estado faria cada pergunta baixar o mês inteiro.
 
 O pacote macOS tem 31 MB e ocupa 84 MB instalado; o do Windows, 23 e 60 MB, ambos construídos no GitHub. No computador Apple, responde em 0,1 s depois de aberto.

@@ -95,14 +95,14 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | | Primeiro dia nacional | Dia médio completo | Dia útil completo |
 | --- | ---: | ---: | ---: |
 | **Coletar e fechar o dia, `collect`** | | | |
-| Chamadas | 86.652, em 26 horas | não medido | não medido |
-| Baixa do PNCP | 1,9 GB | não medido | não medido |
-| Memória, coletando e fechando | 0,2 e 1,5 GB | não medido | não medido |
-| Disco temporário | 1,9 GB | não medido | não medido |
+| Chamadas | 86.749, em 26 horas | não medido | 70.928, em 17 horas |
+| Baixa do PNCP | 1,9 GB | não medido | 0,9 GB |
+| Memória, coletando e fechando | 0,2 e 1,4 GB | não medido | 0,6 e 1,4 GB |
+| Disco temporário | 1,9 GB | não medido | 1,5 GB |
 | **Montar as tabelas, `tables`** | | | |
 | Respostas | 81 a 84 mil, até 2,4 GB | 47 mil, 0,3 GB | 67 mil, 0,5 GB |
-| Tempo | 1 a 1,5 min | 0,5 a 1 min | cerca de 1 min |
-| Memória | até 8,5 GB | até 6 GB | até 5,5 GB |
+| Tempo | 40 a 90 s | 25 a 50 s | 20 a 70 s |
+| Memória | até 8,5 GB | até 6,5 GB | até 6 GB |
 | Disco temporário | até 6,5 GB | até 4,5 GB | até 4,5 GB |
 | Baixa da edição publicada | nada | 90 MB | 90 MB |
 | Publica | 190 MB | 100 a 110 MB | 100 a 110 MB |
