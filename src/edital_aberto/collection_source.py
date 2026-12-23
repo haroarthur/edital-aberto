@@ -50,10 +50,11 @@ def kind_of(control):
 def summary(kind, row):
     number = row.get("numeroControlePNCPAta" if kind == "ata" else "numeroControlePNCP")
     control_parts(kind, number)
+    publication = local(row.get("dataPublicacaoPncp"))
     return number, {
         "parent": number if kind == "compra" else linked_procurement(row),
-        "publication": local(row.get("dataPublicacaoPncp")), "updated": local(row.get("dataAtualizacaoGlobal")),
-        "deadline": local(row.get("dataEncerramentoProposta")),
+        "publication": publication, "updated": local(row.get("dataAtualizacaoGlobal")),
+        "opening": max(publication, local(row.get("dataAberturaProposta"))), "deadline": local(row.get("dataEncerramentoProposta")),
     }
 
 

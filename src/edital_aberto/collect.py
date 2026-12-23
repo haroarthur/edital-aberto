@@ -135,17 +135,18 @@ class Collector:
         """Read a list from its last page to its first until its rows cover the last total PNCP reported.
 
         Rows that enter or leave move the others between pages. A pass that falls short is followed by another, which stops
-        as soon as the total is covered; one that finds nothing new shows that PNCP serves no more than was read. Returns
-        the rows seen, or None while a page is missing, and what the reading proved. A list read only to be compared leaves
-        the body out of the record on a page without news.
+        as soon as the total is covered; one that comes no closer to it shows that PNCP serves no more than was read.
+        Returns the rows seen, or None while a page is missing, and what the reading proved. A list read only to be compared
+        leaves the body out of the record on a page without news.
 
-        Only the list of open proposals also gains rows while it is read. A row that enters pushes another one onto a page
-        already read, and a row that left hides it from the count, so an expected row is absent only after a second pass.
-        The first such list has no archive to tell what it hid, so it always takes the second pass, and whole.
+        Only the list of open proposals also gains rows while it is read, all day long, so the total to cover is the one at
+        the start of each pass, by the rows that were open then. A row that enters pushes another one onto a page already
+        read, and a row that left hides it from the count, so an expected row is absent only after a second pass. The first
+        such list has no archive to tell what it hid, so it always takes the second pass, and whole.
         """
         key = f"{route}:{json.dumps(filters, sort_keys=True, separators=(',', ':'))}"
-        cursor = self.state["scans"].setdefault(key, dict(page=None, total=None, seen={}, before=None))
-        seen, unvisited = cursor["seen"], {}
+        cursor = self.state["scans"].setdefault(key, dict(page=None, total=None, at=None, seen={}, before=None))
+        seen, unvisited, moving = cursor["seen"], {}, route == "open_proposals"
 
         def read(page, *, probe=False):
             view = None
@@ -157,7 +158,7 @@ class Collector:
                     return True
                 if probe and view.pages > 1:
                     return False
-                seen.update((control, row["deadline"]) for control, row in view.rows.items())
+                seen.update((control, (row["opening"], row["deadline"])) for control, row in view.rows.items())
                 rows = self.sighted(route, view.rows, when, body)
                 if expected is None:
                     unvisited.update(rows)
@@ -165,18 +166,17 @@ class Collector:
                 return self.visit(route, rows, expected)
 
             self.read(route, None, page, filters, keep=visit)
-            if view and view.total is not None:
-                cursor["total"] = view.total
+            if view and view.total is not None and (probe or not moving):
+                cursor.update(total=view.total, at=self.clock())
             return view
 
         def hidden():
             now, recent = self.clock(), self.state["recent"]
-            return route == "open_proposals" and ("checked" not in self.state["open"] or any(
+            return moving and ("checked" not in self.state["open"] or any(
                 entry.deadline > now for control, entry in expected.items() if control not in seen and control not in recent))
 
         def covered():
-            now = self.clock()
-            rows = sum(deadline > now for deadline in seen.values()) if route == "open_proposals" else len(seen)
+            rows = sum(opening <= cursor["at"] < deadline for opening, deadline in seen.values()) if moving else len(seen)
             return rows - cursor["total"]
 
         def result(**extra):
@@ -195,10 +195,11 @@ class Collector:
                     if read(page) is None:
                         return None, result(error=f"página {page} incompleta")
                     cursor["page"] = 0 if cursor["before"] is not None and covered() >= 0 and not hidden() else page - 1
-                if covered() >= 0 and (cursor["before"] is not None or not hidden()) or len(seen) == cursor["before"]:
+                before, gap = cursor["before"], covered()
+                if gap >= 0 and (before is not None or not hidden()) or before is not None and gap <= before:
                     del self.state["scans"][key]
-                    return seen, result(traversed=True, verified=covered() >= 0)
-                cursor.update(page=None, before=len(seen))
+                    return seen, result(traversed=True, verified=gap >= 0)
+                cursor.update(page=None, before=gap)
         finally:
             # Which pages of an update list to keep does not depend on the archive, so one look at it serves all of them.
             self.visit(route, unvisited, {})

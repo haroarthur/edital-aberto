@@ -285,6 +285,32 @@ def test_an_open_tender_pushed_onto_a_page_already_read_is_not_missing(tmp_path,
     assert (tuple(asked(moved, "historico")) in pncp.details()) == first
 
 
+@pytest.mark.parametrize("first", [False, True])
+def test_the_open_list_ends_while_tenders_keep_entering(tmp_path, captures, first):
+    """A simulated national day: in working hours a tender always enters during a reading, and the first list never ended."""
+    rows, pncp = open_rows(captures), Pncp(captures)
+    gone, rows = rows[0], rows[1:]
+    if not first:
+        at_rest(tmp_path, pncp, open=dict(checked="2026-12-16"))
+        tables(tmp_path, *told([gone] + rows[:60]))
+    midnight = datetime(2026, 12, 23)
+    for n, row in enumerate(rows[60:]):
+        opens = (midnight + timedelta(hours=8, minutes=12 + 10 * n)).isoformat()
+        rows[60 + n] = row | dict(dataPublicacaoPncp=opens, dataAberturaProposta=opens)
+    pncp.now = NOW + timedelta(hours=5)
+
+    def shown(page):
+        pncp.now += timedelta(minutes=10)
+        clock = (pncp.now - timedelta(hours=3)).replace(tzinfo=None).isoformat()
+        return [row for row in rows if row["dataAberturaProposta"] <= clock < row["dataEncerramentoProposta"]]
+
+    pncp.show(OPEN_LIST, shown)
+    result = run(tmp_path, pncp)["comparisons"]["open"]
+    assert (result["traversed"], result["verified"], result["missing"]) == (True, True, 0 if first else 1)
+    # Two whole readings, each after the first page that tells how many there are.
+    assert [query["pagina"] for path, query in pncp.calls if path == OPEN_LIST] == ["1", "2", "1"] * 2
+
+
 def test_a_total_that_the_rows_never_reach_is_declared_and_does_not_block(tmp_path, captures):
     """Review: tell reading every page from having every record."""
     rows = open_rows(captures)[:59]
