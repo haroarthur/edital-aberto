@@ -345,3 +345,37 @@ def test_linked_lists_resume_after_tender_admission(tmp_path, captures, monkeypa
     assert replay.trace[-1][0] == "/api/consulta/v1/contratos/atualizacao"
     assert collector.state["open_checked"] == "2026-12-23"
     assert CLOSED_ON_DAY in collector.state["catalog"]
+
+
+def test_open_absence_uses_the_whole_resumed_survey_window(tmp_path, captures, monkeypatch):
+    """Review: a tender must be open throughout a survey to infer absence from its pages."""
+    monkeypatch.setattr(collection, "MODALITIES", (7,))
+    closes_during = "04011805000191-1-000066/2026"
+    opens_between = "00396895000125-1-000610/2026"
+    opened_at_start = NOW + timedelta(hours=4, minutes=55)
+    clock = [opened_at_start]
+    open_rows = rows_of(captures, 95)
+    first_page = recorded_page(captures, 95, page=1, pages=2, total=50, rows=open_rows[:25])
+    last_page = recorded_page(captures, 95, page=2, pages=2, total=50, rows=open_rows[25:])
+    collector, _ = make_collector(tmp_path, captures, first_page, last_page, None)
+    collector.now = lambda: clock[0]
+    state = collector.state
+    state["open_checked"] = "2026-12-16"
+    state["closed"] = {scope: DAY.isoformat() for scope in ("updates:7", "contract_updates:", "price_record_updates:")}
+    state["month"] = {"month": "2026-12-01", "done": True}
+    before = [r for r in rows_of(captures, 216) + rows_of(captures, 315)
+              if r["numeroControlePNCP"] in {closes_during, opens_between, OPEN}]
+    collection.integrate(state, "updates", dict(summary("compra", row) for row in before), NOW.isoformat())
+    state["pending"].clear()
+    assert collector.run()["interrupted"]
+
+    def finish_page():
+        clock[0] = opened_at_start + timedelta(minutes=45)
+        return first_page()
+
+    clock[0] = opened_at_start + timedelta(minutes=10)
+    resumed, _ = make_collector(tmp_path, captures, finish_page, None)
+    resumed.now = lambda: clock[0]
+    resumed.run()
+    assert resumed.state["open_checked"] == "2026-12-23"
+    assert set(resumed.state["missing"]) == {OPEN}

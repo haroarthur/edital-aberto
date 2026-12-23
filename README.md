@@ -36,7 +36,7 @@ edital-aberto collect acervo --since AAAA-MM-DD --seconds 3000
 edital-aberto join-day acervo AAAA-MM-DD
 ```
 
-Confira a diferença entre o total do PNCP e a contagem distinta em `lists`, e a idade em segundos do trabalho pendente em `backlog`. O coletor escreve as respostas novas em `staged`, o progresso privado em `state.json` e o uso de recursos ao lado das respostas. Um original de documento não é baixado pelo coletor.
+Confira a diferença entre o total do PNCP e a contagem distinta em `lists`, e a idade em segundos do trabalho pendente em `backlog`. `linked_lists_waiting_for` mostra as listas de contratações ainda incompletas; a coleta de contratos e atas só começa quando esse campo fica vazio. O coletor escreve as respostas novas em `staged`, o progresso privado em `state.json` e o uso de recursos ao lado das respostas. Um original de documento não é baixado pelo coletor.
 
 `join-day` junta as respostas locais da data informada em `responses/AAAA/MM/DD.parquet`, sem mudar um arquivo já fechado. Só junte o dia quando tiver conferido as listas e o trabalho aberto. A coleta posterior grava em uma data ainda não fechada. Não execute `collect` e `join-day` simultaneamente na mesma pasta.
 ## Contribuir
