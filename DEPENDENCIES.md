@@ -5,8 +5,7 @@ O pacote Python instala suas dependências separadamente. A extensão MCP declar
 | Pacote | Uso | Licença da distribuição |
 | --- | --- | --- |
 | [setuptools](https://pypi.org/project/setuptools/) | Construir a distribuição | MIT |
-| [SQLite](https://sqlite.org/) (via `sqlite3` do Python) | Armazenar capturas, observações e o modelo local | Domínio público |
-| [Node.js](https://nodejs.org/) | Testes do leitor estático, sem pacotes adicionais | MIT e avisos da distribuição |
+| [Node.js](https://nodejs.org/) | Testes da extensão MCP | MIT e avisos da distribuição |
 | [DuckDB](https://duckdb.org/) | Derivar e ler Parquet | MIT |
 | [tzdata](https://pypi.org/project/tzdata/) | Fuso horário da coleta e do acervo | Apache-2.0 |
 | [Python](https://www.python.org/) | Runtime do pacote e da extensão | PSF |

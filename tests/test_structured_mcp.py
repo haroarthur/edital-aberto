@@ -16,7 +16,6 @@ from base64 import b64decode
 from datetime import datetime
 from http.client import HTTPResponse
 from pathlib import Path
-from sqlite3 import connect
 from string import ascii_lowercase
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
@@ -27,7 +26,6 @@ import pytest
 from edital_aberto.mcp import service
 from edital_aberto.mcp.__main__ import serve
 from edital_aberto.mcp.service import ANSWER, Reader
-from edital_aberto.pipeline.run import rebuild
 from edital_aberto.tables import __main__ as tables
 from edital_aberto.tables.__main__ import build
 from edital_aberto.tables.archive import CURRENT_ROWS, Archive
@@ -198,16 +196,14 @@ def test_a_question_does_not_hold_every_item_in_memory(food, monkeypatch):
     assert small.ask('query', dict(sql=sql))['linhas'] == [dict(n=80000)]
 
 
-def test_current_rows_match_the_current_model(sergipe):
-    root, [first, _] = sergipe
-    rebuild(SERGIPE, root / 'model.sqlite3', fixture=True)
-    names = dict(purchase='procurement', item='item', result='item_result', document='document', event='event',
-                 contract='contract', price_record='price_record', amendment='contract_amendment')
-    with connect(root / 'model.sqlite3') as model, duckdb.connect() as db:
+def test_current_rows_count_each_record_once(sergipe):
+    """specs/mcp.md: one row for each record. The counts are those the retired SQLite model gave for these captures."""
+    root, _ = sergipe
+    with duckdb.connect() as db:
         db.execute(CURRENT_ROWS)
         db.execute(f"CREATE TABLE day AS FROM read_parquet('{root}/published/tables/2026-12-19/*.parquet')")
         counts = dict(db.execute("SELECT kind, count(*) FROM current_rows('day') WHERE kind <> 'gap' GROUP BY kind").fetchall())
-        assert counts == {kind: model.execute(f'SELECT count(*) FROM current_{table}').fetchone()[0] for kind, table in names.items()}
+    assert counts == dict(purchase=5, item=9, result=8, document=107, event=158, contract=4, price_record=2, amendment=7)
 
 
 def test_stdio_answers_carry_control_address_and_last_check(sergipe):
