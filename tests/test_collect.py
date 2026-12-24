@@ -586,6 +586,23 @@ def test_a_history_brings_only_what_changed_since_it_was_last_read(tmp_path, cap
     assert pncp.details() == [tuple(asked(OPEN, part)) for part in ("historico", "itens", "itens/7/resultados")]
 
 
+def test_a_record_the_tables_do_not_show_yet_is_still_known(tmp_path, captures):
+    """Review: with the tables a day behind, the next collection reads only what changed."""
+    row, entered = row_of(captures, OPEN), [(1, 0, "2026-12-01T10:00:00"), (4, 0, "2026-12-01T10:00:00"), (6, 0, "2026-12-01T10:00:00")]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    tables(tmp_path, *told([row_of(captures, CLOSED_BEFORE)]), day=EVE)
+    pncp.show(UPDATES, [row], mode=8)
+    pncp.history(OPEN, *entered)
+    run(tmp_path, pncp)
+    assert pncp.details() == [tuple(asked(OPEN, part)) for part in ("historico", "itens", "arquivos")]
+    pncp.calls.clear()
+    pncp.now += timedelta(days=1)
+    pncp.history(OPEN, *entered, (6, 0, "2026-12-23T10:00:00"))
+    run(tmp_path, pncp, day=DAY + timedelta(days=1))
+    assert pncp.details() == [tuple(asked(OPEN, part)) for part in ("historico", "arquivos")]
+
+
 def test_a_result_taken_back_is_read_again(tmp_path, captures):
     """Review: a removal also changes its part, and only a newer answer from the address shows that the row is gone."""
     row = row_of(captures, OPEN)
