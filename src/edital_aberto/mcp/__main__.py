@@ -5,7 +5,8 @@ import sys
 
 import duckdb
 
-from edital_aberto.mcp.service import FILES, KINDS, SECONDS, Reader
+from edital_aberto.mcp.service import ENTITIES, FILES, SECONDS, Reader
+from edital_aberto.model import KINDS
 
 VERSIONS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
 INSTRUCTIONS = ('Licitações do PNCP, lidas de um acervo local e público. Cite numeroControlePNCP, enderecoPNCP e ultima_verificacao. '
@@ -34,7 +35,7 @@ TOOLS = {
     'get_tender': ('Abre uma contratação do acervo, aberta ou encerrada, de qualquer estado: dados, itens, resultados, arquivos, contratos, '
                    'atas, termos, empenhos, histórico e o que mudou, de quê para quê.', dict(
                        control=CONTROL,
-                       tabela=TEXT | dict(enum=[*KINDS, 'mudanca'], description='Traz só essa tabela. Sem ela, todas, nessa ordem.'),
+                       tabela=TEXT | dict(enum=[*ENTITIES, 'mudanca'], description='Traz só essa tabela. Sem ela, todas, nessa ordem.'),
                        offset=OFFSET), ['control']),
     'list_changes': ('Lista o que mudou nas licitações, de quê para quê, por dia da coleta. Novo prazo, suspensão, revogação, anulação e '
                      'exclusão vêm primeiro; licitações novas no acervo, por último.', dict(
@@ -43,10 +44,15 @@ TOOLS = {
                              'e estado: uma semana do país inteiro. Repita o mesmo ao continuar.'),
                          uf=STATE, limit=LIMIT, offset=OFFSET), ['since']),
     'query': ('Executa um SELECT do DuckDB sobre as licitações que ainda recebem ou vão receber propostas. Tabelas: purchase, item, result, '
-              'document, contract, price_record, amendment, commitment e gap. Colunas de todas: purchase (número de controle), entity, url, seen_at e data, '
-              "o JSON do PNCP. Exemplo: SELECT data->>'modalidadeNome' AS modalidade, count(*) AS n FROM purchase GROUP BY ALL ORDER BY n DESC. "
-              "Veja os campos com SELECT json_keys(data) FROM item LIMIT 1 e compare assim: (data->>'tipoBeneficio') = '1'. "
+              'document, contract, price_record, amendment, commitment, gap, price e contract_item_deduced. Cada tabela do PNCP tem purchase (número de '
+              'controle), entity, url, seen_at, uma coluna por campo, com o nome do PNCP e _ no lugar do ponto (unidadeOrgao_ufSigla), e data, o JSON '
+              'como o PNCP o deu. price traz cada preço com tipo, unidade, quantidade e data: não some nem compare tipos diferentes, e termos ficam ao '
+              'lado do valor contratado. contract_item_deduced é dedução do projeto, nunca informação do PNCP. Veja o sentido das colunas com fields. '
+              'Exemplo: SELECT modalidadeNome, count(*) AS n FROM purchase GROUP BY ALL ORDER BY n DESC. '
               f'Devolve até 100 linhas, em até {SECONDS} segundos.', dict(sql=TEXT), ['sql']),
+    'fields': ('Dicionário de campos: cada coluna de uma tabela, o campo do PNCP de onde vem, o tipo, o sentido e a página do manual 2.6 que o '
+               'define. Um campo sem definição oficial diz isso.', dict(
+                   entity=TEXT | dict(enum=list(ENTITIES)), limit=LIMIT, offset=OFFSET), ['entity']),
 }
 PYTHON = dict(string=str, integer=int, number=(int, float))
 

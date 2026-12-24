@@ -27,8 +27,9 @@ include-package-data = false
 package-dir = {"" = "src"}
 packages = [
   "edital_aberto", "edital_aberto.pncp",
-  "edital_aberto.documents", "edital_aberto.tables", "edital_aberto.mcp",
+  "edital_aberto.documents", "edital_aberto.tables", "edital_aberto.mcp", "edital_aberto.model",
 ]
 
 [tool.setuptools.package-data]
 "edital_aberto.tables" = ["answers.sql", "day.sql"]
+"edital_aberto.model" = ["fields.csv", "views.sql"]

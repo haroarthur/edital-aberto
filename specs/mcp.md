@@ -8,8 +8,9 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 
 | Arquivo | Conteúdo | Vida |
 | --- | --- | --- |
-| `tables/DIA/UF.parquet` | o que o dia leu e mudou, e o valor anterior de cada mudança | fica |
-| `open/DIA/UF.parquet` | tudo das licitações que ainda recebem ou vão receber propostas, menos o histórico | só a edição mais nova |
+| `tables/DIA/ENTIDADE/UF.parquet` | o que o dia leu e mudou, e o valor anterior de cada mudança | fica |
+| `open/DIA/ENTIDADE/UF.parquet` | tudo das licitações que ainda recebem ou vão receber propostas, menos o histórico | só a edição mais nova |
+| `fields.csv` | o [dicionário de campos](model.md#campos) | reescrito a cada dia |
 | `index/DIA/00` a `99.parquet` | onde está cada registro: estado, prazo, situação, exclusão e os dias em que mudou | uma edição por mês |
 | `catalog.json` | `build`, a construção do acervo; `first_day`, `last_day`, `days` e `index`; `gaps`, as listas sem resposta; `differences`, as listas incompletas declaradas por `--report`: as de um dia ficam nos dias seguintes, e as comparações sem dia valem só até o próximo `--report`, ou nulo se não restar nenhuma | escrito por último |
 
@@ -19,6 +20,7 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 - Em `index`, a linha do mês mais novo vale, qualquer que seja o `seen_at`. `seen_at` é a última resposta guardada em que uma lista ou o endereço do registro o mostrou, ou em que o endereço disse que ele não existe. `digest` resume a linha da última lista que o mostrou. `history_at` é a última vez que o histórico foi lido até a última página, com a hora da primeira. O histórico não move `seen_at`.
 - Um registro fora do PNCP volta quando uma lista o mostra, mesmo com a linha de antes. Se o histórico lido nesse dia ou depois ainda termina em exclusão, ele continua excluído.
 - Um dia só entra depois do último publicado, com todas as respostas do arquivo, qualquer que seja a data delas. Nenhuma pode ser mais velha que as dos dias já publicados, porque o índice fica com a do último arquivo.
+- Há um arquivo por entidade do [modelo](model.md#entidades) e um de `gap`, as lacunas, com uma coluna tipada para cada campo do dicionário. As abertas não têm `event`.
 - Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai das abertas e fica no dia como retirado.
 - Só o PNCP tira um registro ou uma linha, e a tabela abaixo diz como. Qualquer outra resposta é falha: vira lacuna e não apaga nada, mesmo com código 200, se a forma não é a do endereço. Os empenhos vêm em páginas que dizem quantas faltam, e a lista só conta depois de lida a última.
 - Uma falha é lacuna só até o mesmo endereço responder, ainda que com nada.
@@ -43,8 +45,11 @@ O que baixou fica no computador para as próximas sessões: em `~/Library/Caches
 | --- | --- |
 | `search`: palavras e filtros de lugar, órgão, modalidade, prazo, valor e benefício | as abertas dos estados pedidos |
 | `get_tender`: número de controle, de qualquer estado e época | a parte do índice e os dias em que a contratação mudou |
-| `list_changes`: desde uma data | os dias e estados pedidos, até 200 arquivos |
+| `list_changes`: desde uma data | os dias e estados pedidos, até 200 pares de dia e estado |
 | `query`: um `SELECT` sobre as abertas | as abertas dos estados escolhidos |
+| `fields`: os campos de uma entidade e o significado de cada um | nada: o dicionário vai no programa |
+
+`query` alcança as tabelas do [modelo](model.md), com as colunas tipadas, e as duas formas calculadas, `price` e `contract_item_deduced`. `get_tender` devolve as mesmas, cada linha com o nome da sua.
 
 - Aberta quer dizer divulgada e com prazo que não venceu na hora da pergunta, mesmo que as propostas ainda não tenham começado.
 - As palavras estão no objeto, ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item.
@@ -54,7 +59,7 @@ O que baixou fica no computador para as próximas sessões: em `~/Library/Caches
 
 ## Instalação
 
-O `.mcpb` usa o formato 0.4 com o runtime `uv`: um único arquivo serve para macOS (Intel e Apple silicon), Windows e Linux. Ele carrega o manifesto, `pyproject.toml` (Python 3.13, DuckDB e `tzdata`) e o código do servidor MCP. Na primeira instalação, o runtime `uv` do assistente baixa o Python 3.13 e as dependências em um ambiente isolado, sem exigir Python pré-instalado. Para gerar o arquivo em qualquer sistema com Python 3.13: `python scripts/build_mcpb.py edital-aberto.mcpb`. Abra o arquivo no Claude Desktop e informe o endereço do acervo e as siglas dos estados, ou `BR`. O endereço público depende da primeira publicação.
+O `.mcpb` usa o formato 0.4 com o runtime `uv`: um único arquivo serve para macOS (Intel e Apple silicon), Windows e Linux. Ele carrega o manifesto, `pyproject.toml` (Python 3.13, DuckDB e `tzdata`), o código do servidor MCP e o dicionário de campos. Na primeira instalação, o runtime `uv` do assistente baixa o Python 3.13 e as dependências em um ambiente isolado, sem exigir Python pré-instalado. Para gerar o arquivo em qualquer sistema com Python 3.13: `python scripts/build_mcpb.py edital-aberto.mcpb`. Abra o arquivo no Claude Desktop e informe o endereço do acervo e as siglas dos estados, ou `BR`. O endereço público depende da primeira publicação.
 
 ## Medidas
 
@@ -73,4 +78,19 @@ O que montar as tabelas pede, e quanto elas crescem, está no [orçamento](archi
 
 `get_tender` baixa as tabelas do estado em cada dia em que a contratação mudou: por dia, cerca de 0,5 MB no estado mediano e até 4,7 MB em São Paulo. O primeiro dia nacional pesa mais, 2,3 e 21 MB. Um número antigo pede também a parte dele no índice de cada mês, até 6 MB em três anos. Na segunda vez, não baixa nada e responde em 0,1 s. Juntar os dias de um mês em um arquivo por estado faria cada pergunta baixar o mês inteiro.
 
-O pacote `.mcpb` único tem 22 KB. Cada frase é uma execução nas máquinas do GitHub, sem Python no caminho. O que o `uv` baixou, o que ficou em disco e a memória da resposta são medidas distintas. No Mac Intel baixou 38,5 MB (21,5 MiB de Python e 15,2 MiB de DuckDB), gravou 109 MB de Python e ambiente em disco, mais 91 MB de cache, e usou 129 MB de memória ao responder, em 4,8 s. No Mac Apple silicon baixou 37,2 MB (21,9 MiB e 13,6 MiB), gravou 106 MB de Python e ambiente, mais 83 MB de cache, e usou 138 MB de memória, em 1,7 s. No Windows baixou 35,4 MB (21,4 MiB de Python e 12,4 MiB de DuckDB), gravou 103 MB de Python e ambiente, mais 78 MB de cache, e usou 125 MB de memória, em 6,0 s. Depois de instalado, abre e responde em 0,36 s com 69 MB de memória no Mac Intel, 0,20 s com 93 MB no Mac Apple silicon e 0,45 s com 79 MB no Windows; no computador Apple local, em 0,1 s.
+O pacote `.mcpb` único tem 35 KB. Cada frase é uma execução nas máquinas do GitHub, sem Python no caminho. O que o `uv` baixou, o que ficou em disco e a memória da resposta são medidas distintas. No Mac Intel baixou 38,5 MB (21,5 MiB de Python e 15,2 MiB de DuckDB), gravou 109 MB de Python e ambiente em disco, mais 91 MB de cache, e usou 129 MB de memória ao responder, em 4,8 s. No Mac Apple silicon baixou 37,2 MB (21,9 MiB e 13,6 MiB), gravou 106 MB de Python e ambiente, mais 83 MB de cache, e usou 138 MB de memória, em 1,7 s. No Windows baixou 35,4 MB (21,4 MiB de Python e 12,4 MiB de DuckDB), gravou 103 MB de Python e ambiente, mais 78 MB de cache, e usou 125 MB de memória, em 6,0 s. Depois de instalado, abre e responde em 0,36 s com 69 MB de memória no Mac Intel, 0,20 s com 93 MB no Mac Apple silicon e 0,45 s com 79 MB no Windows; no computador Apple local, em 0,1 s.
+
+Um arquivo por entidade, com as colunas do dicionário ao lado de `data`, pesa mais que um arquivo por estado só com `data`. Os dois formatos foram montados e consultados com o primeiro dia nacional e um dia comum, de respostas gravadas, no mesmo computador:
+
+| | Só `data` | Um por entidade, com colunas |
+| --- | ---: | ---: |
+| `tables`, primeiro dia: tempo, memória, disco temporário | 25 s, 4,9 GB, 4,3 GB | 34 s, 5,6 GB, 4,4 GB |
+| `tables`, dia comum: tempo, memória, disco temporário | 10 s, 5,0 GB, 3,3 GB | 16 s, 5,3 GB, 2,9 GB |
+| Publica no primeiro dia e no dia comum | 58 e 30 MB, em 155 arquivos | 95 e 51 MB, em 615 arquivos |
+| Primeira busca no país: baixa e pedidos | 22 MB, 28 | 37 MB, 244 |
+| Primeira busca em São Paulo: baixa | 4,9 MB | 8,0 MB |
+| Mudanças desde o dia comum, no país | 6,6 MB | 13 MB |
+| Pico de memória da consulta no país | 0,75 GB | 0,99 GB |
+
+Os volumes publicados do [orçamento](architecture.md#orçamento) foram medidos com só `data` e sobem na mesma proporção, de 1,6 a 1,7 vez.
+

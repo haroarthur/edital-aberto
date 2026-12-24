@@ -12,6 +12,9 @@ RUNTIME_FILES = (
     'src/edital_aberto/tables/__init__.py',
     'src/edital_aberto/tables/archive.py',
     'src/edital_aberto/mcp/__init__.py',
+    'src/edital_aberto/model/__init__.py',
+    'src/edital_aberto/model/fields.csv',
+    'src/edital_aberto/model/views.sql',
     'src/edital_aberto/mcp/__main__.py',
     'src/edital_aberto/mcp/service.py',
 )

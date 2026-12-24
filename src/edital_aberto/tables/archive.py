@@ -52,24 +52,24 @@ WHERE kind = 'gap' AND p.seen_at > coalesce(r.seen_at, '-infinity') AND NOT EXIS
 QUALIFY row_number() OVER (PARTITION BY url ORDER BY p.seen_at DESC, data IS NOT NULL) = 1 AND data IS NOT NULL"""
 
 
-def read_files(paths):
+def read_files(paths, by_name=False):
     """SQL that reads these files. A file's path says its edition and its state. DuckDB guesses the rows of a set of files
     from the first one, often the smallest state, and holds the smaller side of a join in memory: the number keeps it
-    from ever choosing the files."""
+    from ever choosing the files. The files of different kinds have different columns, which are then matched by name."""
     return ("read_parquet([" + ', '.join("'" + path.replace("'", "''") + "'" for path in paths)
-            + "], filename = true, explicit_cardinality = 1000000000)")
+            + f"], filename = true, explicit_cardinality = 1000000000{', union_by_name = true' if by_name else ''})")
 
 
-def table_file(day, uf):
-    return f'tables/{day}/{uf}.parquet'
+def table_file(day, kind, uf):
+    return f'tables/{day}/{kind}/{uf}.parquet'
 
 
 def open_folder(day):
     return f'open/{day}'
 
 
-def open_file(day, uf):
-    return f'{open_folder(day)}/{uf}.parquet'
+def open_file(day, kind, uf):
+    return f'{open_folder(day)}/{kind}/{uf}.parquet'
 
 
 def index_file(folder, part):

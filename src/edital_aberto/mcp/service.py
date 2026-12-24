@@ -6,11 +6,13 @@ from zoneinfo import ZoneInfo
 
 import duckdb
 
+from edital_aberto.model import DAY_KINDS, FIELDS, KINDS, OPEN_KINDS, named, shaped, views
 from edital_aberto.pncp.identifiers import CONTROL_PATTERNS, UFS, control_parts
 from edital_aberto.tables.archive import CURRENT_ROWS, Archive, index_file, open_file, read_files, table_file
 
 BRASILIA = ZoneInfo('America/Sao_Paulo')
-KINDS = ('purchase', 'item', 'result', 'document', 'contract', 'price_record', 'amendment', 'commitment', 'event')
+DERIVED = ('price', 'contract_item_deduced')
+ENTITIES = (*KINDS, *DERIVED)
 SETTINGS = dict(TimeZone=BRASILIA.key, threads=4, memory_limit='1GB', temp_directory='', preserve_insertion_order=False,
                 python_enable_replacements=False, autoload_known_extensions=False, autoinstall_known_extensions=False,
                 allow_community_extensions=False)
@@ -79,7 +81,7 @@ def summary(data, secret=None):
 
 def change(kind, entity, url, seen_at, data, previous):
     """What a row says now, what left, or each field from what to what."""
-    new, old = (json.loads(text) if text else None for text in (data, previous))
+    new, old = (named(kind, json.loads(text)) if text else None for text in (data, previous))
     shown = summary(new) if new and kind == 'purchase' else new
     said = (dict(retirado=old) if new is None else dict(novo=shown) if old is None else
             dict(mudou={k: dict(antes=old[k], depois=v) for k, v in new.items() if k in old and old[k] != v}))
@@ -132,12 +134,14 @@ class Reader:
 
     def show_open(self, states):
         """Name the rows of the tenders open at this moment: the tenders in a table, the other kinds left in the files."""
-        rows = read_files(self.archive.files(open_file(self.catalog['last_day'], uf) for uf in states))
-        self.db.execute(f"""CREATE OR REPLACE TABLE purchase AS SELECT purchase, entity, url, seen_at, data FROM {rows}
-            WHERE kind = 'purchase' AND (data->>'dataEncerramentoProposta')::TIMESTAMP > getvariable('now')""")
-        for kind in (*KINDS[1:-1], 'gap'):
-            self.db.execute(f"""CREATE OR REPLACE VIEW {kind} AS SELECT purchase, entity, url, seen_at, data
-                FROM {rows} WHERE kind = '{kind}' AND purchase IN (SELECT purchase FROM purchase)""")
+        rows = {kind: read_files(self.archive.files(open_file(self.catalog['last_day'], kind, uf) for uf in states))
+                for kind in OPEN_KINDS}
+        self.db.execute(f"""CREATE OR REPLACE TABLE purchase AS SELECT * EXCLUDE (kind, filename) FROM {rows.pop('purchase')}
+            WHERE (data->>'dataEncerramentoProposta')::TIMESTAMP > getvariable('now')""")
+        for kind, found in rows.items():
+            self.db.execute(f"""CREATE OR REPLACE VIEW {kind} AS SELECT * EXCLUDE (kind, filename)
+                FROM {found} WHERE purchase IN (SELECT purchase FROM purchase)""")
+        self.db.execute(views())
         total, oldest, unread = self.db.execute("""SELECT count(*), min(seen_at)::VARCHAR,
             count(*) FILTER (purchase NOT IN (SELECT purchase FROM item)) FROM purchase""").fetchone()
         return self.coverage(states, escopo='licitações que ainda recebem ou vão receber propostas', licitacoes=total,
@@ -178,8 +182,10 @@ class Reader:
 
     def rows(self, days, states):
         """SQL that reads the rows of these days and states."""
-        return rf"""(SELECT * EXCLUDE (filename), regexp_extract(filename, '([0-9-]{{10}})[/\\][A-Z]{{2}}\.parquet$', 1) AS day
-            FROM {read_files(self.archive.files(table_file(day, state) for day in days for state in states))})"""
+        paths = self.archive.files(table_file(day, kind, state) for day in days for kind in DAY_KINDS for state in states)
+        return rf"""(SELECT kind, purchase, entity, url, seen_at, data, previous, changed,
+            regexp_extract(filename, '([0-9-]{{10}})[/\\][a-z_]+[/\\][A-Z]{{2}}\.parquet$', 1) AS day
+            FROM {read_files(paths, by_name=True)})"""
 
     def changes(self, days):
         """What each of these days changed, added or removed in the tender of table seen, the newest first. Each day after
@@ -218,8 +224,12 @@ class Reader:
         self.db.execute(f'CREATE OR REPLACE TEMP TABLE seen AS FROM {self.rows(days, [uf])} WHERE purchase = ?', [control])
         current = self.db.execute("""SELECT kind, entity, url, seen_at::VARCHAR, data FROM current_rows('seen')
             ORDER BY kind, url, try_cast(entity AS INTEGER), entity""").fetchall()
-        rows = [dict(tabela=kind, campo=json.loads(data), origem=url, visto_em=at)
+        rows = [dict(tabela=kind, campo=named(kind, json.loads(data)), origem=url, visto_em=at)
                 for wanted in KINDS for kind, _, url, at, data in current if kind == wanted]
+        for row in rows:
+            if row['tabela'] == 'contract' and row['campo'].get('receita'):
+                row['governo_recebe'] = True
+        rows += self.derived()
         rows += [dict(tabela='mudanca', campo=row) for row in self.changes(days)]
         totals = {}
         for row in rows:
@@ -236,6 +246,21 @@ class Reader:
                        if gone_by == 'list' else {}),
                     lacunas=[dict(json.loads(data), origem=url, visto_em=at) for kind, _, url, at, data in current if kind == 'gap'],
                     linhas_por_tabela=totals, dados=page, proximo_offset=following, cobertura=self.coverage([uf], dias_lidos=days))
+
+    def derived(self):
+        """The prices and deduced links of the one tender in table seen, under the same definitions as the open ones."""
+        self.db.execute("""CREATE OR REPLACE TABLE tender_rows AS
+            SELECT kind, purchase, entity, url, seen_at::VARCHAR AS seen_at, data FROM current_rows('seen')""")
+        with self.db.cursor() as one:
+            for kind in ('item', 'result', 'contract', 'amendment'):
+                one.execute(f'CREATE TEMP VIEW {kind} AS ' + shaped(kind, f"(FROM tender_rows WHERE kind = '{kind}')"))
+            one.execute(views().replace('c.url, c.seen_at', 'c.url, c.seen_at::VARCHAR'))
+            found = [dict(tabela=name, campo=json.loads(text), origem=url, visto_em=at)
+                     for name, order, source in (('price', 'tipo, numeroItem, registro', 'url, seen_at'),
+                                                 ('contract_item_deduced', 'contrato, numeroItemDeduzido', 'NULL, NULL'))
+                     for text, url, at in one.execute(
+                         f'SELECT to_json(struct_pack(*COLUMNS(*)))::VARCHAR, {source} FROM {name} ORDER BY {order}').fetchall()]
+        return found
 
     def list_changes(self, since, until=None, uf=None, limit=20, offset=0):
         states, days = self.chosen(uf), self.catalog['days']
@@ -271,6 +296,11 @@ class Reader:
                 entries[day, control]['primeiras_mudancas'].append(change(*row))
         page, following = fit([*entries.values()], offset, total)
         return dict(resultados=page, total=total, proximo_offset=following, cobertura=coverage)
+
+    def fields(self, entity, limit=100, offset=0):
+        found = [{k: row[k] for k in ('column', 'field', 'type', 'meaning', 'source')} for row in FIELDS if row['entity'] == entity]
+        page, following = fit(found[offset:offset + limit], offset, len(found))
+        return dict(resultados=page, total=len(found), proximo_offset=following)
 
     def query(self, sql):
         coverage = self.show_open(self.states)
