@@ -12,6 +12,8 @@ python3 -m venv .venv
 python -m pip install .
 ```
 
+Para extrair documentos, instale também os leitores com `python -m pip install '.[documents]'`. O OCR usa o Tesseract.
+
 Os comandos principais do pacote são:
 
 - `tables`: gera e atualiza as tabelas derivadas em Parquet a partir das respostas gravadas.
