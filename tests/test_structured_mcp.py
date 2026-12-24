@@ -7,7 +7,11 @@ import io
 import json
 import os
 import shutil
+import subprocess
+import sys
 import time
+import tomllib
+from zipfile import ZipFile
 from base64 import b64decode
 from datetime import datetime
 from http.client import HTTPResponse
@@ -27,6 +31,7 @@ from edital_aberto.pipeline.run import rebuild
 from edital_aberto.tables import __main__ as tables
 from edital_aberto.tables.__main__ import build
 from edital_aberto.tables.archive import CURRENT_ROWS, Archive
+from scripts.build_mcpb import build_bundle
 from scripts.replay_tables import prepare
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -630,3 +635,48 @@ def test_archive_accepts_windows_absolute_folder_and_requires_https_for_urls():
     for address in ('http://example.org/derived/public', 'ftp://example.org/derived/public', 'file:/derived/public'):
         with pytest.raises(ValueError, match='HTTPS'):
             Archive(address)
+
+
+def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
+    """Specs/mcp.md: one MCPB 0.4 uv bundle works across macOS (Intel/Apple silicon) and Windows using pyproject.toml."""
+    root_project = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['project']
+    first = build_bundle(tmp_path / 'a.mcpb')
+    second = build_bundle(tmp_path / 'b.mcpb')
+    assert first.read_bytes() == second.read_bytes()
+
+    unpacked = tmp_path / 'unpacked'
+    with ZipFile(first) as archive:
+        archive.extractall(unpacked)
+    manifest = json.loads((unpacked / 'manifest.json').read_text(encoding='utf-8'))
+    assert manifest['manifest_version'] == '0.4'
+    assert manifest['server']['type'] == 'uv'
+    assert manifest['server']['entry_point'] == 'server.py'
+    assert manifest['server']['mcp_config']['command'] == 'uv'
+    assert '--python' in manifest['server']['mcp_config']['args']
+    assert set(manifest['compatibility']['platforms']) >= {'darwin', 'win32'}
+    assert manifest['compatibility']['runtimes']['python'] == root_project['requires-python']
+    assert (unpacked / '.python-version').read_text(encoding='utf-8').strip() == '3.13'
+
+    bundled_project = tomllib.loads((unpacked / 'pyproject.toml').read_text(encoding='utf-8'))
+    assert bundled_project['project']['dependencies'] == root_project['dependencies']
+    assert bundled_project['project']['requires-python'] == root_project['requires-python']
+    assert bundled_project['tool']['uv']['package'] is False
+
+    sergipe_root, _ = sergipe
+    site_paths = [p for p in sys.path if 'site-packages' in p]
+    env = {k: v for k, v in os.environ.items() if k != 'PYTHONPATH'}
+    env['PYTHONPATH'] = os.pathsep.join(site_paths)
+    calls = '\n'.join(json.dumps(item) for item in [
+        dict(jsonrpc='2.0', id=1, method='initialize', params=dict(protocolVersion='2025-11-25')),
+        dict(jsonrpc='2.0', id=2, method='tools/list', params={}),
+        dict(jsonrpc='2.0', id=3, method='tools/call', params=dict(name='get_tender', arguments=dict(control=BOQUIM))),
+    ]) + '\n'
+    run = subprocess.run(
+        [sys.executable, str(unpacked / 'server.py'), '--data', str(sergipe_root / 'published'), '--states', 'SE'],
+        input=calls, text=True, capture_output=True, cwd=tmp_path, env=env, check=True,
+    )
+    replies = [json.loads(line) for line in run.stdout.splitlines()]
+    assert [tool['name'] for tool in replies[1]['result']['tools']] == ['search', 'get_tender', 'list_changes', 'query']
+    tender = replies[2]['result']['structuredContent']
+    assert tender['numeroControlePNCP'] == BOQUIM
+    assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'

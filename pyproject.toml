@@ -7,7 +7,7 @@ name = "edital-aberto"
 version = "0.1.0"
 description = "Histórico verificável de contratações do PNCP"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.15"
 license = "MIT"
 license-files = ["LICENSE", "DATA.md", "DEPENDENCIES.md"]
 dependencies = ["duckdb==1.5.0", "tzdata==2026.2"]
@@ -15,7 +15,6 @@ dependencies = ["duckdb==1.5.0", "tzdata==2026.2"]
 [project.optional-dependencies]
 documents = ["pypdfium2>=5.16,<6", "Pillow>=11", "pyarrow>=20", "libarchive-c>=5.3", "defusedxml>=0.7", "openpyxl>=3.1", "xlrd>=2"]
 test = ["pytest>=8", "edital-aberto[documents]"]
-pack = ["pyinstaller==6.22.3"]
 
 [project.scripts]
 edital-aberto = "edital_aberto.cli:main"

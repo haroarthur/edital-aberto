@@ -1,6 +1,6 @@
 # Avisos de dependências
 
-O pacote Python instala suas dependências separadamente. A extensão MCP inclui o runtime e as bibliotecas que usa. O arquivo `pyproject.toml` lista os pacotes Python instalados separadamente. Cada distribuição conserva suas próprias licenças e avisos:
+O pacote Python instala suas dependências separadamente. A extensão MCP declara suas dependências em `pyproject.toml` para o runtime `uv` do assistente instalar o Python e as bibliotecas na máquina de quem usa. Cada distribuição conserva suas próprias licenças e avisos:
 
 | Pacote | Uso | Licença da distribuição |
 | --- | --- | --- |
@@ -9,8 +9,7 @@ O pacote Python instala suas dependências separadamente. A extensão MCP inclui
 | [Node.js](https://nodejs.org/) | Testes do leitor estático, sem pacotes adicionais | MIT e avisos da distribuição |
 | [DuckDB](https://duckdb.org/) | Derivar e ler Parquet | MIT |
 | [tzdata](https://pypi.org/project/tzdata/) | Fuso horário da coleta e do acervo | Apache-2.0 |
-| [Python](https://www.python.org/) | Runtime da extensão | PSF |
-| [PyInstaller](https://pyinstaller.org/) | Empacotar o executável | GPL-2.0-or-later com exceção para o bootloader |
+| [Python](https://www.python.org/) | Runtime do pacote e da extensão | PSF |
 | [pytest](https://pypi.org/project/pytest/) | Executar testes | MIT |
 | [OpenSSL](https://www.openssl.org/) | Gerar um certificado temporário para o teste TLS local | Apache-2.0 nas versões atuais |
 | [iniconfig](https://pypi.org/project/iniconfig/) e [pluggy](https://pypi.org/project/pluggy/) | Dependências do pytest | MIT |
