@@ -15,7 +15,9 @@ import pytest
 from edital_aberto import cli
 from edital_aberto import collect as collection
 from edital_aberto import collection_record as record
+from edital_aberto.mcp.service import Reader
 from edital_aberto.pncp import client
+from edital_aberto.tables import __main__ as table_cli
 from edital_aberto.tables.__main__ import build
 
 
@@ -347,6 +349,55 @@ def test_a_run_that_closes_several_days_declares_each_one_that_fell_short(tmp_pa
     result = run(tmp_path, pncp, day=date(2026, 12, 24))
     assert [(short["list"], short["day"], short["total"], short["distinct"]) for short in result["gaps"]["differences"]] == [
         ("updates:7", "2026-12-22", 4, 3), ("updates:7", "2026-12-24", 4, 3)]
+
+
+def test_undated_differences_from_collect_report_do_not_pile_up_and_clear_when_whole(tmp_path, captures, monkeypatch):
+    """Review: tables --report keeps dated differences, replaces undated comparisons on the next report, and keeps both without one."""
+    open_list = [row for row in open_rows(captures) if row["dataEncerramentoProposta"] > "2027-01-01"][:59]
+    updated = rows_of(captures, 73)[:3]
+    pncp = Pncp(captures)
+    public = tmp_path / "public"
+
+    def publish(day, report=None):
+        joined = record.join_day(tmp_path, day)
+        argv = ["tables", str(public), "--day", str(joined)]
+        if report is not None:
+            path = tmp_path / f"report-{day}.json"
+            path.write_text(json.dumps(report), encoding="utf-8")
+            argv += ["--report", str(path)]
+        monkeypatch.setattr("sys.argv", argv)
+        table_cli.main()
+        catalog = json.loads((public / "catalog.json").read_text(encoding="utf-8"))
+        answer = Reader(str(public), "BR", lambda: pncp.now).ask("list_changes", dict(since=DAY.isoformat()))
+        return catalog["differences"], answer["cobertura"]["listas_incompletas"]
+
+    pncp.show(OPEN_LIST, open_list + open_list[:1])
+    pncp.show(UPDATES, updated + updated[:1], mode=7)
+    day1 = run(tmp_path, pncp, day=DAY)
+    diffs, shown = publish(DAY, day1)
+    assert [(d["list"], d.get("day")) for d in diffs] == [("updates:7", "2026-12-22"), ("open", None)]
+    assert shown["total"] == 2
+
+    pncp.now += timedelta(days=1)
+    pncp.show(UPDATES, updated, mode=7)
+    day2 = run(tmp_path, pncp, day=date(2026, 12, 23))
+    diffs, shown = publish(date(2026, 12, 23), day2)
+    assert [(d["list"], d.get("day")) for d in diffs] == [("updates:7", "2026-12-22"), ("open", None)]
+    assert shown["total"] == 2
+
+    pncp.now += timedelta(days=1)
+    run(tmp_path, pncp, day=date(2026, 12, 24))
+    diffs, shown = publish(date(2026, 12, 24))
+    assert [(d["list"], d.get("day")) for d in diffs] == [("updates:7", "2026-12-22"), ("open", None)]
+    assert shown["total"] == 2
+
+    pncp.now += timedelta(days=5)
+    pncp.show(OPEN_LIST, open_list)
+    day4 = run(tmp_path, pncp, day=date(2026, 12, 29))
+    assert day4["gaps"]["differences"] == []
+    diffs, shown = publish(date(2026, 12, 29), day4)
+    assert [(d["list"], d.get("day")) for d in diffs] == [("updates:7", "2026-12-22")]
+    assert shown == dict(total=1, primeiras=[dict(lista="updates:7", informados=4, lidos=3)])
 
 
 def test_absence_needs_a_tender_open_during_the_whole_survey(tmp_path, captures):

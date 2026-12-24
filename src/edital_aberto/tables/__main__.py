@@ -42,10 +42,13 @@ def write(db, root, select, path, value):
 
 
 def kept_differences(before, today, day):
-    """Keep each day's incomplete lists. A day with no report, or a report that names none, does not erase an earlier day."""
-    kept = [row for row in (before or []) if row.get('day') != day]
-    if today is not None:
-        kept.extend(today)
+    """Keep each day's incomplete lists and only the latest undated comparison readings."""
+    if today is None:
+        return list(before) if before else None
+    replaced = {(row.get('list'), row.get('day')) for row in today if row.get('day')}
+    kept = [row for row in (before or [])
+            if row.get('day') and row.get('day') != day and (row.get('list'), row.get('day')) not in replaced]
+    kept.extend(today)
     return kept or None
 
 
