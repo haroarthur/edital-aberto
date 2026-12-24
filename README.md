@@ -4,7 +4,7 @@ Confira o que mudou em uma contratação do Portal Nacional de Contratações P�
 
 ## Primeira consulta sem rede
 
-Use Python 3.13 ou posterior em macOS ou Linux. A instalação pode precisar de rede. O exemplo usa somente respostas salvas e um trecho de página já identificado. Não requer conta, chave nem consulta ao PNCP.
+Use Python 3.13 ou 3.14 em macOS ou Linux. A instalação pode precisar de rede. O exemplo usa somente respostas salvas e um trecho de página já identificado. Não requer conta, chave nem consulta ao PNCP.
 
 ```sh
 python3 -m venv .venv
@@ -60,6 +60,6 @@ rm -rf "$raiz"
 ```
 
 - [Visão](VISION.md) e [arquitetura do pacote](docs/architecture.md)
-- Especificações do que ainda será construído: [produto](specs/product.md), [arquitetura](specs/architecture.md) e [coleta e registro](specs/collection.md) e [documentos](specs/documents.md)
+- Especificações: [produto](specs/product.md), [arquitetura](specs/architecture.md), [coleta e registro](specs/collection.md), [documentos](specs/documents.md) e [consulta local por MCP](specs/mcp.md)
 - [Histórico observado](docs/history.md) e [catálogo estático](docs/catalog.md)
 - [Licença MIT do código](LICENSE), [dependências](DEPENDENCIES.md) e [termos e origem dos dados](DATA.md)

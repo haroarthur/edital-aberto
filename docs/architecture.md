@@ -9,10 +9,13 @@ A unidade de consulta é o controle completo de uma contratação. Um novo contr
 | `model` | Carrega respostas em tabelas SQLite estritas. Define os vínculos, o dicionário e os cortes do histórico. |
 | `pipeline` | Percorre vínculos por controle, controla o limite de tentativas, reproduz as amostras salvas e reconstrói o modelo. |
 | `catalog` | Gera o site estático a partir de um corte SQLite. Exibe as mudanças, a fonte, os cálculos e as lacunas, sem fazer consultas ao PNCP. |
+| `documents` | Lê o texto dos documentos publicados e acrescenta as páginas ao registro ([especificação](../specs/documents.md)). |
+| `tables` | Transforma cada dia de respostas do registro nas tabelas públicas, em Parquet ([especificação](../specs/mcp.md#tabelas)). |
+| `mcp` | Responde a um assistente, no computador de quem pergunta, direto das tabelas públicas ([especificação](../specs/mcp.md#consulta)). |
 
-A ordem do núcleo é `pncp`, `raw`, `model`, `documents`, `pipeline`. Cada camada do núcleo só pode importar as anteriores. `documents` fica reservado para a extração futura. `cli.py` liga o modelo e o catálogo ao processamento.
+A ordem do núcleo é `pncp`, `raw`, `model`, `documents`, `pipeline`. Cada camada do núcleo só pode importar as anteriores. `tables` só importa `pncp`, e `mcp` só importa `pncp` e `tables`. `cli.py` liga o modelo, o catálogo e os documentos ao processamento; `tables` e `mcp` são comandos próprios.
 
-A [linha de comando](../README.md) funciona com um banco local e com as amostras incluídas no pacote. Capturas de pesquisa e testes ficam em `tests/fixtures`, fora da distribuição. O pacote não depende de Parquet.
+A [linha de comando](../README.md) funciona com um banco local e com as amostras incluídas no pacote. Capturas de pesquisa e testes ficam em `tests/fixtures`, fora da distribuição. As tabelas e a consulta usam Parquet com DuckDB, instalado com o pacote; a leitura de documentos, opcional, usa também PyArrow.
 
 ## Contrato da comparação JSON
 
