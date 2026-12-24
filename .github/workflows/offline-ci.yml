@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   tests:
-    name: Python and Node catalog tests
+    name: Python and Node tests
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
@@ -36,9 +36,3 @@ jobs:
         run: python -m pip install '.[test]'
       - name: Run pytest
         run: python -m pytest
-      - name: Run the Node catalog tests against the fixture replay
-        run: |
-          replay_dir=$(mktemp -d)
-          trap 'rm -rf "$replay_dir"' EXIT
-          python tests/test_catalog.py "$replay_dir/replay"
-          CATALOG_REPLAY="$replay_dir/replay" node --test tests/catalog.test.mjs

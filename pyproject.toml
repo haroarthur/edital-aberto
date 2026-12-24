@@ -25,15 +25,13 @@ mcp = "edital_aberto.mcp.__main__:main"
 include-package-data = false
 package-dir = {"" = "src", "edital_aberto.examples" = "examples"}
 packages = [
-  "edital_aberto", "edital_aberto.pncp", "edital_aberto.raw", "edital_aberto.model",
+  "edital_aberto", "edital_aberto.pncp", "edital_aberto.raw",
   "edital_aberto.documents", "edital_aberto.tables", "edital_aberto.mcp",
-  "edital_aberto.pipeline", "edital_aberto.catalog", "edital_aberto.examples",
+  "edital_aberto.examples",
 ]
 
 [tool.setuptools.package-data]
 "edital_aberto.tables" = ["answers.sql", "day.sql"]
-"edital_aberto.model" = ["schema.sql", "fields.csv"]
-"edital_aberto.catalog" = ["web/index.html", "web/catalog.css", "web/app.mjs", "web/data.mjs", "web/history.mjs"]
 "edital_aberto.examples" = [
   "sergipe/order.json", "sergipe/award_page.json", "sergipe/captures/*.json", "sergipe/captures/boquim/*.json",
 ]
