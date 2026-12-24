@@ -13,7 +13,8 @@ permissions:
   contents: read
 
 jobs:
-  # GitHub turns a schedule off after 60 days without activity in the repository. Enabling it again restarts that count.
+  # GitHub turns a schedule off after 60 days without activity in the repository; enabling it again is meant to restart
+  # that count, which has not been verified.
   keep-enabled:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
