@@ -20,8 +20,9 @@ CONTROL = TEXT | dict(description='Número de controle completo da compra, como 
 DAY = dict(type='string', format='date')
 TOOLS = {
     'search': ('Busca licitações que ainda recebem ou vão receber propostas, no objeto, nos itens e, se o índice estiver publicado, nos documentos. '
-               'As palavras precisam estar todas no objeto, ou em um mesmo item junto com o objeto. Nos documentos, cada formulação precisa estar no mesmo trecho. '
-               'Compara palavras inteiras, sem acento: tente também o plural e sinônimos.', dict(
+               'As palavras precisam estar todas no objeto, ou em um mesmo item junto com o objeto. Nos documentos, um trecho entra se tiver qualquer palavra da formulação; '
+               'palavras raras pesam mais, até 13 formulações se combinam, e singular e plural em s valem o mesmo. '
+               'No objeto e nos itens, compara palavras inteiras, sem acento: tente também o plural e sinônimos.', dict(
                    words=TEXT | dict(description='Uma ou mais palavras do que se compra.'), uf=STATE,
                    municipio=TEXT | dict(description='Nome do município do órgão.'), cnpj=TEXT | dict(description='CNPJ do órgão.'),
                    modalidade=WHOLE | dict(description='1 leilão eletrônico, 2 diálogo competitivo, 3 concurso, 4 concorrência eletrônica, '
@@ -37,7 +38,8 @@ TOOLS = {
                                     'Sem isto, words é a única formulação, e acha menos.'),
                    controles=dict(type='array', minItems=1, maxItems=200, items=CONTROL,
                                   description='Limita a busca nos documentos a estas contratações, abertas ou não. Sem isto, valem os filtros.'),
-                   limit=LIMIT, offset=OFFSET), ['words']),
+                   limit=LIMIT, offset=OFFSET,
+                   offset_trechos=OFFSET | dict(description='Continue os trechos daqui com o trechos_proximo_offset da resposta anterior.')), ['words']),
     'fetch': ('Abre o texto de uma página já lida. Uma citação só é aceita se estiver nessa página.', dict(
         control=CONTROL, url=TEXT | dict(description='Endereço do arquivo no PNCP, como a busca o devolveu.'),
         pagina=WHOLE | dict(minimum=1, description='Número da página.'),

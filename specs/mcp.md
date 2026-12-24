@@ -1,6 +1,6 @@
 # Tabelas e consulta local
 
-Atende à busca e à consulta estruturada de [produto](product.md#capacidades). Não lê texto de documentos nem chama o PNCP. A coleta diária publica os arquivos.
+Atende à busca e à consulta estruturada de [produto](product.md#capacidades). Lê o texto de um documento quando a pergunta precisa dele, do índice publicado, e não chama o PNCP. A coleta diária publica os arquivos.
 
 ## Tabelas
 
@@ -74,4 +74,4 @@ O que montar as tabelas pede, e quanto elas crescem, está no [orçamento](archi
 
 `get_tender` baixa as tabelas do estado em cada dia em que a contratação mudou: por dia, cerca de 0,5 MB no estado mediano e até 4,7 MB em São Paulo. O primeiro dia nacional pesa mais, 2,3 e 21 MB. Um número antigo pede também a parte dele no índice de cada mês, até 6 MB em três anos. Na segunda vez, não baixa nada e responde em 0,1 s. Juntar os dias de um mês em um arquivo por estado faria cada pergunta baixar o mês inteiro.
 
-O pacote `.mcpb` único tem 22 KB. Cada frase é uma execução nas máquinas do GitHub, sem Python no caminho. O que o `uv` baixou, o que ficou em disco e a memória da resposta são medidas distintas. No Mac Intel baixou 38,5 MB (21,5 MiB de Python e 15,2 MiB de DuckDB), gravou 109 MB de Python e ambiente em disco, mais 91 MB de cache, e usou 129 MB de memória ao responder, em 4,8 s. No Mac Apple silicon baixou 37,2 MB (21,9 MiB e 13,6 MiB), gravou 106 MB de Python e ambiente, mais 83 MB de cache, e usou 138 MB de memória, em 1,7 s. No Windows baixou 35,4 MB (21,4 MiB de Python e 12,4 MiB de DuckDB), gravou 103 MB de Python e ambiente, mais 78 MB de cache, e usou 125 MB de memória, em 6,0 s. Depois de instalado, abre e responde em 0,36 s com 69 MB de memória no Mac Intel, 0,20 s com 93 MB no Mac Apple silicon e 0,45 s com 79 MB no Windows; no computador Apple local, em 0,1 s.
+O pacote `.mcpb` único tem 29 KB. Cada frase é uma execução nas máquinas do GitHub, sem Python no caminho. O que o `uv` baixou, o que ficou em disco e a memória da resposta são medidas distintas. No Mac Intel baixou 38,5 MB (21,5 MiB de Python e 15,2 MiB de DuckDB), gravou 109 MB de Python e ambiente em disco, mais 91 MB de cache, e usou 129 MB de memória ao responder, em 4,8 s. No Mac Apple silicon baixou 37,2 MB (21,9 MiB e 13,6 MiB), gravou 106 MB de Python e ambiente, mais 83 MB de cache, e usou 138 MB de memória, em 1,7 s. No Windows baixou 35,4 MB (21,4 MiB de Python e 12,4 MiB de DuckDB), gravou 103 MB de Python e ambiente, mais 78 MB de cache, e usou 125 MB de memória, em 6,0 s. Depois de instalado, abre e responde em 0,36 s com 69 MB de memória no Mac Intel, 0,20 s com 93 MB no Mac Apple silicon e 0,45 s com 79 MB no Windows; no computador Apple local, em 0,1 s.

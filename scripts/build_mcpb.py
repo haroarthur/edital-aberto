@@ -16,7 +16,6 @@ RUNTIME_FILES = (
     'src/edital_aberto/mcp/service.py',
     'src/edital_aberto/search/__init__.py',
     'src/edital_aberto/search/passages.py',
-    'src/edital_aberto/search/index.py',
     'src/edital_aberto/search/query.py',
 )
 LEGAL_FILES = ('LICENSE', 'DATA.md', 'DEPENDENCIES.md')
@@ -80,6 +79,7 @@ def build_bundle(output, root=None):
                 'args': [
                     'run', '--directory', '${__dirname}', '--python', '3.13', 'server.py',
                     '--data', '${user_config.acervo}', '--states', '${user_config.estados}',
+                    '--pages', '${user_config.paginas}',
                 ],
             },
         },
@@ -95,6 +95,12 @@ def build_bundle(output, root=None):
                 'title': 'Estados',
                 'required': True,
                 'description': 'Siglas separadas por vírgula, ou BR para o país inteiro.',
+            },
+            'paginas': {
+                'type': 'string',
+                'title': 'Páginas',
+                'required': False,
+                'description': 'Endereço HTTPS das páginas, se não estiverem dentro do acervo.',
             },
         },
     }

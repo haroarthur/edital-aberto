@@ -7,6 +7,7 @@ on:
       - 'scripts/build_mcpb.py'
       - 'scripts/replay_tables.py'
       - 'src/edital_aberto/mcp/**'
+      - 'src/edital_aberto/search/**'
       - 'src/edital_aberto/tables/archive.py'
       - 'src/edital_aberto/pncp/identifiers.py'
       - 'pyproject.toml'

@@ -130,8 +130,8 @@ class Archive:
                 if path.is_file() and path.stat().st_mtime < time.time() - KEPT_DAYS * 86400:
                     path.unlink()
 
-    def file(self, path):
-        local = self.build / path
+    def file(self, path, local=None):
+        local = local or self.build / path
         if not local.exists():
             if not self.remote:
                 raise FileNotFoundError(path)

@@ -25,11 +25,7 @@ SEARCH = r"""CREATE OR REPLACE TEMP TABLE found AS
 WITH tender AS (
     SELECT purchase, strip_accents(lower(data->>'objetoCompra')) AS text, <words in text> AS words,
            (data->>'valorTotalEstimado')::DOUBLE AS value
-    FROM purchase
-    WHERE ($municipio IS NULL OR strip_accents(lower(data->>'$.unidadeOrgao.municipioNome')) = strip_accents(lower($municipio)))
-      AND ($cnpj IS NULL OR (data->>'$.orgaoEntidade.cnpj') = upper(regexp_replace($cnpj, '\W', '', 'g')))
-      AND ($modalidade IS NULL OR (data->>'modalidadeId')::INTEGER = $modalidade)
-      AND ($prazo_ate IS NULL OR (data->>'dataEncerramentoProposta')::DATE <= $prazo_ate::DATE)
+    FROM open_filtered JOIN purchase USING (purchase)
 ), judged AS (
     SELECT purchase, entity::INTEGER AS number, data->>['descricao', 'orcamentoSigiloso', 'tipoBeneficio'] AS said,
            strip_accents(lower(said[1])) AS text, <words in text> AS words, coalesce(said[2]::BOOLEAN, false) AS secret,
@@ -50,12 +46,12 @@ GONE = dict(history='excluída do PNCP, segundo o histórico do próprio PNCP', 
 INDEXED = {'dataEncerramentoProposta', 'situacaoCompraId'}  # all that a day knows of the earlier value of a closed tender
 
 
-def fit(rows, offset, total):
+def fit(rows, offset, total, budget=ANSWER):
     """The rows that fit in one answer, and where the next one starts."""
     size = kept = 0
     for row in rows:
         size += len(json.dumps(row, ensure_ascii=False))
-        if kept and size > ANSWER:
+        if kept and size > budget:
             break
         kept += 1
     return rows[:kept], offset + kept if kept and offset + kept < total else None
@@ -144,15 +140,15 @@ class Reader:
                              sem_itens_lidos=unread, verificacao_mais_antiga=oldest)
 
     def search(self, words, uf=None, municipio=None, cnpj=None, modalidade=None, prazo_ate=None, valor_minimo=None,
-               valor_maximo=None, beneficio=None, limit=20, offset=0, formulacoes=None, controles=None):
+               valor_maximo=None, beneficio=None, limit=20, offset=0, offset_trechos=0, formulacoes=None, controles=None):
         [needles] = self.db.execute(r"SELECT list_distinct(regexp_extract_all(strip_accents(lower(?)), '[a-z0-9]+'))", [words]).fetchone()
         if not needles:
             raise ValueError('informe ao menos uma palavra')
         coverage = self.show_open(self.chosen(uf))
+        self._open_filtered(municipio, cnpj, modalidade, prazo_ate, beneficio)
         words_in_text = '[' + ', '.join(rf"coalesce(regexp_matches(text, '\b{word}\b'), false)" for word in needles) + ']'
         self.db.execute(SEARCH.replace('<words in text>', words_in_text), dict(
-            municipio=municipio, cnpj=cnpj, modalidade=modalidade, prazo_ate=prazo_ate, beneficio=beneficio,
-            valor_minimo=valor_minimo, valor_maximo=valor_maximo))
+            beneficio=beneficio, valor_minimo=valor_minimo, valor_maximo=valor_maximo))
         total, unpriced = self.db.execute('SELECT count(*) FILTER (valued), count(*) FILTER (valued IS NULL) FROM found').fetchone()
         self.db.execute("""CREATE OR REPLACE TEMP TABLE shown AS
             SELECT p.*, secret, titled, items FROM found JOIN purchase p USING (purchase) WHERE valued
@@ -175,54 +171,99 @@ class Reader:
         hits, following = fit(hits, offset, total)
         answer = dict(resultados=hits, total=total, proximo_offset=following, cobertura=coverage,
                       **(dict(fora_por_nao_ter_valor=unpriced) if unpriced else {}))
-        return self._with_documents(answer, words, uf, municipio, cnpj, modalidade, prazo_ate, valor_minimo,
-                                    valor_maximo, beneficio, formulacoes, controles, offset)
+        try:
+            return self._with_documents(answer, words, valor_minimo, valor_maximo, formulacoes, controles, limit,
+                                        offset_trechos)
+        except OSError as error:
+            return answer | dict(avisos=[f'os documentos não puderam ser lidos agora: {error}'])
 
-    def _with_documents(self, answer, words, uf, municipio, cnpj, modalidade, prazo_ate, valor_minimo, valor_maximo,
-                        beneficio, formulacoes=None, controles=None, offset=0):
-        """Document passages, when an index was published beside the tables. Absent index leaves the answer as it was."""
-        catalog = self.archive.folder / 'search' / 'catalog.json'
-        if not catalog.is_file():
-            if formulacoes or controles:
-                raise ValueError('o índice de busca não está nesta pasta')
-            return answer
-        from edital_aberto.search.query import Index, phrasings_of, search_documents
-        index = Index(self.archive.folder, self.pages)
-        if controles:
-            chosen = controles
-        else:
-            self._filter_open(uf, municipio, cnpj, modalidade, prazo_ate, valor_minimo, valor_maximo, beneficio)
-            chosen = [row[0] for row in self.db.execute('SELECT purchase FROM narrowed').fetchall()]
-        passages, downloaded = search_documents(index, phrasings_of(None if formulacoes else words, formulacoes), chosen)
-        shown, following = fit(passages[offset:], offset, len(passages))
-        extra = dict(trechos=shown, trechos_total=len(passages), trechos_proximo_offset=following, baixado_bytes=downloaded)
-        if formulacoes is None:
-            extra['aviso_formulacoes'] = 'Uma formulação só. Várias formas de escrever acham mais.'
-        return answer | extra
-
-    def _filter_open(self, uf, municipio, cnpj, modalidade, prazo_ate, valor_minimo, valor_maximo, beneficio):
-        """Open tenders matching the filters, whether or not the words are in the title."""
-        self.show_open(self.chosen(uf))
-        self.db.execute(r"""CREATE OR REPLACE TEMP TABLE narrowed AS
+    def _open_filtered(self, municipio, cnpj, modalidade, prazo_ate, beneficio):
+        """One filtered table. The title search and the document search both read it."""
+        self.db.execute(r"""CREATE OR REPLACE TEMP TABLE open_filtered AS
             SELECT purchase FROM purchase
             WHERE ($municipio IS NULL OR strip_accents(lower(data->>'$.unidadeOrgao.municipioNome')) = strip_accents(lower($municipio)))
               AND ($cnpj IS NULL OR (data->>'$.orgaoEntidade.cnpj') = upper(regexp_replace($cnpj, '\W', '', 'g')))
               AND ($modalidade IS NULL OR (data->>'modalidadeId')::INTEGER = $modalidade)
               AND ($prazo_ate IS NULL OR (data->>'dataEncerramentoProposta')::DATE <= $prazo_ate::DATE)
-              AND ($valor_minimo IS NULL AND $valor_maximo IS NULL OR (data->>'valorTotalEstimado')::DOUBLE > 1
-                   AND (data->>'valorTotalEstimado')::DOUBLE >= coalesce($valor_minimo, 0)
-                   AND (data->>'valorTotalEstimado')::DOUBLE <= coalesce($valor_maximo, 'infinity'::DOUBLE))
               AND ($beneficio IS NULL OR purchase IN (SELECT purchase FROM item
                    WHERE (data->>'tipoBeneficio')::INTEGER = $beneficio))""",
-                        dict(municipio=municipio, cnpj=cnpj, modalidade=modalidade, prazo_ate=prazo_ate,
-                             valor_minimo=valor_minimo, valor_maximo=valor_maximo, beneficio=beneficio))
+                        dict(municipio=municipio, cnpj=cnpj, modalidade=modalidade, prazo_ate=prazo_ate, beneficio=beneficio))
+
+    def _with_documents(self, answer, words, valor_minimo, valor_maximo, formulacoes, controles, limit, offset):
+        """Document passages, when an index was published beside the tables. Absent index leaves the answer as it was."""
+        index = self._index()
+        if index is None:
+            if formulacoes or controles:
+                raise ValueError('o índice de busca não está nesta pasta')
+            return answer
+        from edital_aberto.search.query import excerpts, file_share, search_documents
+        if controles:
+            chosen = controles
+        else:
+            chosen = [row[0] for row in self.db.execute(r"""SELECT purchase FROM open_filtered JOIN purchase USING (purchase)
+                WHERE ($valor_minimo IS NULL AND $valor_maximo IS NULL OR (data->>'valorTotalEstimado')::DOUBLE > 1
+                   AND (data->>'valorTotalEstimado')::DOUBLE >= coalesce($valor_minimo, 0)
+                   AND (data->>'valorTotalEstimado')::DOUBLE <= coalesce($valor_maximo, 'infinity'::DOUBLE))""",
+                dict(valor_minimo=valor_minimo, valor_maximo=valor_maximo)).fetchall()]
+        found = search_documents(index, formulacoes if formulacoes is not None else [words], chosen)
+        window = found['ordenados'][offset:offset + limit]
+        remaining = ANSWER - len(json.dumps(answer, ensure_ascii=False))
+        shown = excerpts(index, window) if remaining > 0 else []
+        shown, following = fit(shown, offset, len(found['ordenados']), max(remaining, 0))
+        listed = self._listed_files([hit['numeroControlePNCP'] for hit in shown])
+        for hit in shown:
+            address = head(hit['numeroControlePNCP'], hit.get('lido_em'))
+            hit['enderecoPNCP'] = address['enderecoPNCP']
+            hit['ultima_verificacao'] = hit.get('lido_em')
+            hit['parcela_lida'] = file_share(hit.get('arquivos'), listed.get(hit['numeroControlePNCP'], []))
+            hit.pop('arquivos', None)
+            hit.pop('trecho_id', None)
+            hit.pop('pontos', None)
+        extra = dict(trechos=shown, trechos_total=len(found['ordenados']), trechos_proximo_offset=following,
+                     baixado_bytes=sum(index.read.values()), indice_ate=found['indice_ate'],
+                     licitacoes_sem_texto=found['licitacoes_sem_texto'])
+        if found['avisos']:
+            extra['avisos'] = found['avisos']
+        if found['lista_cortada']:
+            extra['lista_cortada'] = True
+        if formulacoes is None:
+            extra['aviso_formulacoes'] = 'Uma formulação só. Várias formas de escrever acham mais.'
+        return answer | extra
+
+    def _listed_files(self, controls):
+        if not controls:
+            return {}
+        try:
+            rows = self.db.execute('SELECT purchase, url FROM document WHERE purchase IN (SELECT unnest(?))', [controls]).fetchall()
+        except duckdb.CatalogException:
+            self.show_open(self.states)
+            rows = self.db.execute('SELECT purchase, url FROM document WHERE purchase IN (SELECT unnest(?))', [controls]).fetchall()
+        found = {}
+        for control, url in rows:
+            found.setdefault(control, []).append(url)
+        return found
+
+    def _index(self):
+        from edital_aberto.search.query import Index
+        index = Index(self.archive.folder, self.pages, archive=self.archive)
+        try:
+            index.catalog()
+        except FileNotFoundError:
+            return None
+        return index
 
     def fetch(self, control, url, pagina, membro=None, citacao=None):
-        catalog = self.archive.folder / 'search' / 'catalog.json'
-        if not catalog.is_file():
+        index = self._index()
+        if index is None:
             raise ValueError('o índice de busca não está nesta pasta')
-        from edital_aberto.search.query import Index, open_page
-        return open_page(Index(self.archive.folder, self.pages), control, url, pagina, membro, citacao)
+        from edital_aberto.search.query import file_share, open_page
+        answer = open_page(index, control, url, pagina, membro, citacao)
+        address = head(control, answer.get('lido_em'))
+        answer['enderecoPNCP'] = address['enderecoPNCP']
+        answer['ultima_verificacao'] = answer.get('lido_em')
+        answer['parcela_lida'] = file_share(answer.get('arquivos'), self._listed_files([control]).get(control, []))
+        answer.pop('arquivos', None)
+        return answer
 
     def rows(self, days, states):
         """SQL that reads the rows of these days and states."""

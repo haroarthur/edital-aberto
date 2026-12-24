@@ -316,10 +316,10 @@ def test_running_program_sees_a_new_edition(food):
 def test_a_new_session_downloads_only_what_changed(food, site):
     """Published files never change within a build, so what one session downloaded serves the next ones."""
     assert site.session().ask('search', dict(words='patinho'))['total'] == 1
-    assert site.asked == ['catalog.json', 'open/2026-12-22/TO.parquet']
+    assert site.asked == ['catalog.json', 'open/2026-12-22/TO.parquet', 'search/catalog.json']
     again = site.session()
     assert again.ask('search', dict(words='patinho'))['total'] == 1 and again.ask('get_tender', dict(control=FOOD))['encontrada']
-    assert site.asked == ['catalog.json', 'catalog.json', 'index/2026-12-22/12.parquet', 'tables/2026-12-22/TO.parquet']
+    assert site.asked == ['catalog.json', 'search/catalog.json', 'catalog.json', 'index/2026-12-22/12.parquet', 'tables/2026-12-22/TO.parquet']
     publish(food, '2026-12-23', items(1, 23, 51))
     later = site.session()
     assert later.ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['mudanca'] == 2

@@ -1,18 +1,21 @@
 """Cut a page into passages that point at its text. The text stays in the page record."""
+import hashlib
 import re
 import unicodedata
 
 LIMIT = 1000
 # A change of this id is the only reason to rebuild days already indexed. The daily command refuses a mismatch.
-METHOD = 'clause-1000-1'
-# A fixed cut of 1,000 characters split two amounts in the earlier measurement. A passage ends at a clause, or
-# before a number that would not fit, and never past LIMIT.
+METHOD = 'window-1000-1'
+# A fixed cut of 1,000 characters split two amounts in the earlier measurement. The passage ends at the last
+# clause end inside the window, so a heading such as 'Art.' does not end it while a later clause still fits.
 CLAUSE = re.compile(r'(?<!\d)[.!?;](?!\d)(?:\s+|$)|\n\s*\n')
 NUMBER = re.compile(r'R\$\s*\d{1,3}(?:\.\d{3})+(?:,\d+)?%?|R\$\s*\d+(?:,\d+)?%?|\d{1,3}(?:\.\d{3})+(?:,\d+)?%?|\d+(?:,\d+)?%?')
 TOKEN = re.compile(r'[a-z0-9]+')
-# Function words are not indexed: their lists are most of a day, and an AND query is carried by the content words.
-STOP = frozenset('de da do das dos e a o as os para com que em no na nos nas um uma por se ao ou nao'.split())
-
+# Function words are not indexed: their lists are most of a day, and a content word carries the match.
+# This list and the dropped plural "s" are the ones of the measure that chose this search. Without the plural rule
+# the share found in the first 20 results fell from 72% to 68%.
+STOP = frozenset('a o as os de da do das dos em no na nos nas um uma uns umas e ou que se por para com sem ao aos eu meu '
+                 'minha me ele ela isso ser ter ja mais mas nao quando qual como so ate pela pelo'.split())
 
 def fold(text):
     stripped = unicodedata.normalize('NFD', text.casefold())
@@ -20,7 +23,22 @@ def fold(text):
 
 
 def words(text):
-    return [word for word in TOKEN.findall(fold(text)) if len(word) >= 2 and word not in STOP]
+    return [word[:-1] if len(word) > 4 and word.endswith('s') else word
+            for word in TOKEN.findall(fold(text)) if len(word) >= 2 and word not in STOP]
+
+
+def document(url):
+    """A file's address as a number, so a word list can drop the readings a later one replaced."""
+    return int(hashlib.sha256(url.encode()).hexdigest()[:15], 16)
+
+
+def prefix(word):
+    return word[:2]
+
+
+def suffix(control):
+    """The last two digits of the CNPJ, which is how the tender tables are already split."""
+    return control[12:14] if len(control) >= 14 and control[12:14].isdigit() else 'xx'
 
 
 def cut(text):
@@ -32,12 +50,13 @@ def cut(text):
         if index >= length:
             break
         window_end = min(index + LIMIT, length)
-        boundary = CLAUSE.search(text, index, window_end)
-        if boundary:
-            end = boundary.end()
+        ends = [match.end() for match in CLAUSE.finditer(text, index, window_end) if match.end() > index]
+        if ends:
+            end = ends[-1]
         elif window_end < length:
-            space = text.rfind(' ', index + 1, window_end)
-            end = space if space > index else window_end
+            end = max(text.rfind('\n', index + 1, window_end), text.rfind(' ', index + 1, window_end))
+            if end <= index:
+                end = window_end
         else:
             end = window_end
         end = _keep_number_whole(text, index, end)
