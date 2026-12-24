@@ -5,8 +5,8 @@ CREATE VIEW both_days AS SELECT kind, purchase, entity, url, seen_at, data FROM 
 UNION ALL SELECT kind, purchase, entity, url, seen_at, data FROM today WHERE kind <> 'event' OR data IS NULL;
 CREATE TABLE state AS FROM current_rows('both_days');
 
--- The fields that both rows have and that differ: a record's own address answers in another shape than its lists.
-CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR <> (new->field)::VARCHAR)) > 0;
+-- A field the earlier row does not have also differs: NULL <> value is NULL, and a closed contract's earlier row is empty.
+CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR IS DISTINCT FROM (new->field)::VARCHAR)) > 0;
 
 -- A row changed when its content is not what the archive had. Two list rows are compared by digest. An event is news
 -- once, when its history is read whole. Of a closed tender the archive has no more at hand than the index says: a

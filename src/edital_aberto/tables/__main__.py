@@ -41,6 +41,14 @@ def write(db, root, select, path, value):
                [str(target), value])
 
 
+def kept_differences(before, today, day):
+    """Keep each day's incomplete lists. A day with no report, or a report that names none, does not erase an earlier day."""
+    kept = [row for row in (before or []) if row.get('day') != day]
+    if today is not None:
+        kept.extend(today)
+    return kept or None
+
+
 def list_gaps(db, before):
     """List pages with no answer yet. They belong to no tender, so the catalog names them."""
     answered = {url for (url,) in db.execute("SELECT url FROM answers WHERE scope = 'list' AND outcome <> 'failed'").fetchall()}
@@ -90,7 +98,8 @@ def add_day(root, archive, path, differences):
                 f' UNION ALL SELECT * EXCLUDE (filename) FROM {earlier} ANTI JOIN index_rows USING (control)' if month else '') + ') ORDER BY control',
                   index_file(folder, part), part)
         catalog = dict(build=before['build'] or uuid4().hex, first_day=first, last_day=str(day), days=[*before['days'], str(day)],
-                       index=[folder, *(f for f in before['index'] if f not in month)], gaps=list_gaps(db, before['gaps']), differences=differences)
+                       index=[folder, *(f for f in before['index'] if f not in month)], gaps=list_gaps(db, before['gaps']),
+                       differences=kept_differences(before['differences'], differences, str(day)))
     draft = root / '.catalog.json'
     draft.write_text(json.dumps(catalog, ensure_ascii=False), encoding='utf-8')
     draft.replace(root / CATALOG)

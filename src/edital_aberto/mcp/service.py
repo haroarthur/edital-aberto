@@ -182,16 +182,18 @@ class Reader:
             FROM {read_files(self.archive.files(table_file(day, state) for day in days for state in states))})"""
 
     def changes(self, days):
-        """What each of these days changed or removed in the tender of table seen, the newest first. Each day is compared with
-        the one before, because the rows of a closed tender do not say what the archive had."""
+        """What each of these days changed, added or removed in the tender of table seen, the newest first. Each day after
+        the first is compared both ways, because a row that did not exist the day before is still a change."""
         self.db.execute("CREATE OR REPLACE TEMP VIEW so_far AS SELECT * FROM seen WHERE day <= getvariable('day')")
         self.db.execute("CREATE OR REPLACE TEMP TABLE before AS SELECT kind, entity, url, data FROM seen LIMIT 0")
         found = []
-        for day in days:
+        for index, day in enumerate(days):
             self.db.execute('SET VARIABLE day = ?', [day])
             self.db.execute("CREATE OR REPLACE TEMP TABLE state AS FROM current_rows('so_far') WHERE kind NOT IN ('event', 'gap')")
-            found[:0] = self.db.execute("""SELECT kind, entity, coalesce(s.url, r.url), coalesce(s.seen_at, r.seen_at)::VARCHAR, s.data, b.data
-                FROM before b LEFT JOIN state s USING (kind, entity), LATERAL (
+            # The first day has no earlier rows. A later day must also keep a row that exists only now.
+            join = 'LEFT' if index == 0 else 'FULL'
+            found[:0] = self.db.execute(f"""SELECT kind, entity, coalesce(s.url, r.url), coalesce(s.seen_at, r.seen_at)::VARCHAR, s.data, b.data
+                FROM before b {join} JOIN state s USING (kind, entity), LATERAL (
                     SELECT arg_max(url, seen_at) AS url, max(seen_at) AS seen_at FROM seen WHERE day = getvariable('day') AND kind <> 'gap'
                         AND (kind = b.kind AND entity = b.entity OR split_part(url, '?', 1) = split_part(b.url, '?', 1))) r
                 WHERE s.data IS DISTINCT FROM b.data ORDER BY 4 DESC, kind, entity""").fetchall()

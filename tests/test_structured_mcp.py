@@ -397,6 +397,25 @@ def test_removed_items_leave_the_open_set_and_stay_in_the_history(food):
     assert [(change['registro'], change['retirado']['numeroItem']) for change in removed] == [('13', 13), ('57', 57)]
 
 
+def test_a_row_added_after_the_first_day_is_a_change(food):
+    """A row that was not in the tender the day before is a change, not only a row that left or was edited."""
+    added = dict(next(item for item in ITEMS if item['numeroItem'] == 51), numeroItem=99, descricao='item novo')
+    kept = next(item for item in ITEMS if item['numeroItem'] == 57)
+    document = dict(sequencialDocumento=1, titulo='Edital', url=PURCHASE + '/arquivos/1')
+    folder = publish(
+        food, '2026-12-23',
+        ('items', ITEMS_URL.format(2), 200, json.dumps([kept, added])),
+        ('procurement_documents', PURCHASE + '/arquivos', 200, json.dumps([document])))
+    names = {(change['tabela'], change['registro'])
+             for tender in reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados']
+             for change in tender['primeiras_mudancas']}
+    assert ('item', '99') in names and ('document', 'orgaos/00918900000112/compras/2027/1/arquivos/1') in names
+    found = {(row['campo']['tabela'], row['campo']['registro']): row['campo']
+              for row in reader(folder).ask('get_tender', dict(control=FOOD, tabela='mudanca'))['dados']}
+    assert found[('item', '99')]['novo']['numeroItem'] == 99
+    assert found[('document', 'orgaos/00918900000112/compras/2027/1/arquivos/1')]['novo']['titulo'] == 'Edital'
+
+
 def test_deleted_tender_is_not_offered_and_says_when_it_left(food):
     """The deletion is another tender's real history, under this one's address."""
     history = 'procurement_history', ITEMS_URL.split('/itens')[0] + '/historico', 200, SAVED['deleted_history']['body']
@@ -503,6 +522,30 @@ def test_a_closed_tender_says_what_changed_from_what_to_what(sergipe, tmp_path):
         ('amendment', '13098736000196-2-000072/2025/7'), ('contract', '11270608000152-2-000014/2026')]
 
 
+@pytest.mark.parametrize('end, edit', [
+    ('/contratos/2025/72', lambda row: row | dict(valorGlobal=1.5)),
+    ('contratacao/2025/136?pagina=1&tamanhoPagina=50',
+     lambda page: page | dict(data=[page['data'][0] | dict(valorGlobal=1.5)])),
+])
+def test_a_closed_contract_read_at_its_address_is_a_change(sergipe, tmp_path, end, edit):
+    """A closed contract's own address and its contract list have no earlier fields, and a missing field is not the same value."""
+    captures = [json.loads(line).get('capture') or {} for line in SERGIPE.read_text().splitlines()]
+
+    def again(suffix, change):
+        [saved] = [capture for capture in captures if capture.get('url', '').endswith(suffix)]
+        return saved['endpoint'], saved['url'], 200, json.dumps(change(json.loads(b64decode(saved['body']))))
+
+    shutil.copytree(sergipe[0] / 'published', tmp_path / 'published')
+    folder = publish(tmp_path, '2026-12-23', again(end, edit))
+    changes = [change for tender in reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados']
+               for change in tender['primeiras_mudancas']
+               if change['tabela'] == 'contract' and change['registro'] == '13098736000196-2-000072/2025']
+    assert changes and 'agora' in changes[0]
+    told = reader(folder).ask('get_tender', dict(control='13098736000196-1-000136/2025', tabela='mudanca'))
+    contract = next(row['campo'] for row in told['dados'] if row['campo']['registro'] == '13098736000196-2-000072/2025')
+    assert contract['mudou']['valorGlobal'] == dict(antes=2323648.64, depois=1.5)
+
+
 def test_a_published_folder_without_a_catalog_is_refused(food):
     """The first day has no published edition and names none. A mistyped folder, or a name left empty, must not start
     another archive with a single day."""
@@ -548,6 +591,25 @@ def test_lists_read_short_are_named_in_every_answer(food, monkeypatch):
     tables.main()
     assert reader(food / 'published').ask('search', dict(words='patinho'))['cobertura']['listas_incompletas'] == dict(
         total=1, primeiras=[dict(lista='updates:6', informados=1043, lidos=1041)])
+
+
+def test_a_later_day_keeps_an_unresolved_incomplete_list(food, monkeypatch):
+    """A day without a report, and a report that names no list, leave an earlier incomplete list in every answer."""
+    short = dict(list='updates:6', day='2026-12-23', total=1043, distinct=1041, difference=-2, traversed=True, verified=False, error=None)
+    expected = dict(total=1, primeiras=[dict(lista='updates:6', informados=1043, lidos=1041)])
+    first, report = write_day(food, '2026-12-23', [items(1, 13, 23, 51)]), food / 'report.json'
+    report.write_text(json.dumps(dict(gaps=dict(differences=[short]))))
+    monkeypatch.setattr('sys.argv', ['tables', str(food / 'published'), '--day', str(first), '--report', str(report)])
+    tables.main()
+    second = write_day(food, '2026-12-24', [listed()])
+    monkeypatch.setattr('sys.argv', ['tables', str(food / 'published'), '--day', str(second)])
+    tables.main()
+    assert reader(food / 'published').ask('search', dict(words='patinho'))['cobertura']['listas_incompletas'] == expected
+    clean, third = food / 'clean.json', write_day(food, '2026-12-25', [listed()])
+    clean.write_text(json.dumps(dict(gaps=dict(differences=[]))))
+    monkeypatch.setattr('sys.argv', ['tables', str(food / 'published'), '--day', str(third), '--report', str(clean)])
+    tables.main()
+    assert reader(food / 'published').ask('search', dict(words='patinho'))['cobertura']['listas_incompletas'] == expected
 
 
 def test_answers_name_the_gaps_they_touch_until_they_are_read(tmp_path):
