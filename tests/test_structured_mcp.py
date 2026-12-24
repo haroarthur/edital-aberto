@@ -475,8 +475,9 @@ def test_history_counts_only_when_read_to_its_last_page(food):
 
 
 def test_a_tender_that_only_left_the_lists_is_open_and_says_so(food):
-    """Its own address still answers, so it did not leave PNCP, and reading the same facts there is no change."""
-    folder = publish(food, '2026-12-23', ('procurement', ADDRESS_OF_FOOD, 200, ROW))
+    """Its own address still answers, so it did not leave PNCP, and a field only that address has is no change."""
+    own = json.dumps(json.loads(ROW) | dict(existeResultado=False))
+    folder = publish(food, '2026-12-23', ('procurement', ADDRESS_OF_FOOD, 200, own))
     tender = reader(folder).ask('get_tender', dict(control=FOOD))
     assert tender['aberta'] and 'fora_do_pncp' not in tender and tender['fora_das_listas']['desde'] == '2026-12-23 23:00:00-03'
     assert found(folder, words='patinho') == [(FOOD, [13])]

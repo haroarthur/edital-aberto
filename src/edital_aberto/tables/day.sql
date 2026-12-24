@@ -5,8 +5,8 @@ CREATE VIEW both_days AS SELECT kind, purchase, entity, url, seen_at, data FROM 
 UNION ALL SELECT kind, purchase, entity, url, seen_at, data FROM today WHERE kind <> 'event' OR data IS NULL;
 CREATE TABLE state AS FROM current_rows('both_days');
 
--- A field the earlier row does not have also differs: NULL <> value is NULL, and a closed contract's earlier row is empty.
-CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR IS DISTINCT FROM (new->field)::VARCHAR)) > 0;
+-- A key only the own address has is not a change: NULL <> value is NULL. A closed record with no earlier row is.
+CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR <> (new->field)::VARCHAR)) > 0;
 
 -- A row changed when its content is not what the archive had. Two list rows are compared by digest. An event is news
 -- once, when its history is read whole. Of a closed tender the archive has no more at hand than the index says: a
@@ -23,7 +23,7 @@ compared AS (
                     <= h.history_at AT TIME ZONE 'America/Sao_Paulo', false)
                 WHEN t.scope <> 'part' AND t.data IS NULL THEN NOT absent OR r.control IS NOT NULL
                 WHEN t.scope <> 'part' THEN k.control IS NULL OR absent
-                    OR if(r.digest IS NULL, differ(previous, t.data), r.digest IS DISTINCT FROM k.digest)
+                    OR if(r.digest IS NULL, b.data IS NULL OR differ(previous, t.data), r.digest IS DISTINCT FROM k.digest)
                 ELSE (NOT n.known OR f.purchase IS NOT NULL) AND t.entity IS NOT NULL AND t.data IS DISTINCT FROM b.data END AS changed
     FROM today t JOIN tenders n USING (purchase) LEFT JOIN known k ON k.control = t.owner LEFT JOIN followed f USING (purchase)
     LEFT JOIN records r ON r.control = t.owner LEFT JOIN histories h ON h.owner = t.owner
