@@ -31,7 +31,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 | `tables` | `responses` do dia | tabelas para consulta |
 | `mcp` | tabelas; depois, páginas e índice | nada |
 | `documents` | `responses` do dia, documentos pendentes no estado, arquivos do PNCP | `pages`, originais à espera |
-| `search` | `pages` do dia, tabelas | trechos e índice |
+| `search` ([search.md](search.md)) | `pages` do dia, tabelas | trechos e índice |
 
 - As partes só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
 - O estado não repete o acervo: guarda só o que falta ler e o que as tabelas ainda não mostram. O seu tamanho segue o trabalho pendente, não os anos de acervo.

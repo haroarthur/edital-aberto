@@ -20,13 +20,15 @@ test = ["pytest>=8", "edital-aberto[documents]"]
 edital-aberto = "edital_aberto.cli:main"
 tables = "edital_aberto.tables.__main__:main"
 mcp = "edital_aberto.mcp.__main__:main"
+search = "edital_aberto.search.__main__:main"
+search-measure = "edital_aberto.search.measure:main"
 
 [tool.setuptools]
 include-package-data = false
 package-dir = {"" = "src"}
 packages = [
   "edital_aberto", "edital_aberto.pncp",
-  "edital_aberto.documents", "edital_aberto.tables", "edital_aberto.mcp",
+  "edital_aberto.documents", "edital_aberto.tables", "edital_aberto.search", "edital_aberto.mcp",
 ]
 
 [tool.setuptools.package-data]

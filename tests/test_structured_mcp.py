@@ -1,4 +1,4 @@
-"""The published tables and the four structured MCP tools, on answers recorded from PNCP.
+"""The published tables and the structured MCP tools, on answers recorded from PNCP.
 
 The intents are the rules of specs/mcp.md, the capabilities of specs/product.md and the national proof of
 specs/architecture.md.
@@ -219,7 +219,7 @@ def test_stdio_answers_carry_control_address_and_last_check(sergipe):
     serve(reader(root / 'published', states='PE, ce'), io.StringIO('\n'.join(map(json.dumps, messages))), output)
     answers = {answer['id']: answer['result'] for answer in map(json.loads, output.getvalue().splitlines())}
     assert answers['start']['protocolVersion'] == '2025-06-18'
-    assert [tool['name'] for tool in answers['tools']['tools']] == ['search', 'get_tender', 'list_changes', 'query']
+    assert [tool['name'] for tool in answers['tools']['tools']] == ['search', 'fetch', 'get_tender', 'list_changes', 'query']
     search, tender, changes, query = (answers[n]['structuredContent'] for n in range(4))
     [hit] = search['resultados']
     assert (hit['numeroControlePNCP'], hit['enderecoPNCP']) == (IPOJUCA, 'https://pncp.gov.br/app/editais/11294386000108/2026/206')
@@ -735,7 +735,7 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
         input=calls, text=True, capture_output=True, cwd=tmp_path, env=env, check=True,
     )
     replies = [json.loads(line) for line in run.stdout.splitlines()]
-    assert [tool['name'] for tool in replies[1]['result']['tools']] == ['search', 'get_tender', 'list_changes', 'query']
+    assert [tool['name'] for tool in replies[1]['result']['tools']] == ['search', 'fetch', 'get_tender', 'list_changes', 'query']
     tender = replies[2]['result']['structuredContent']
     assert tender['numeroControlePNCP'] == BOQUIM
     assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'

@@ -14,6 +14,10 @@ RUNTIME_FILES = (
     'src/edital_aberto/mcp/__init__.py',
     'src/edital_aberto/mcp/__main__.py',
     'src/edital_aberto/mcp/service.py',
+    'src/edital_aberto/search/__init__.py',
+    'src/edital_aberto/search/passages.py',
+    'src/edital_aberto/search/index.py',
+    'src/edital_aberto/search/query.py',
 )
 LEGAL_FILES = ('LICENSE', 'DATA.md', 'DEPENDENCIES.md')
 SERVER = """\"\"\"Start the Edital Aberto MCP stdio server from an unpacked MCPB bundle.\"\"\"

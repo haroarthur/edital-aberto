@@ -41,13 +41,14 @@ O que baixou fica no computador para as próximas sessões: em `~/Library/Caches
 
 | Ferramenta | Lê |
 | --- | --- |
-| `search`: palavras e filtros de lugar, órgão, modalidade, prazo, valor e benefício | as abertas dos estados pedidos |
+| `search`: palavras e filtros de lugar, órgão, modalidade, prazo, valor e benefício; até 13 formulações e uma lista de contratações para os documentos | as abertas dos estados pedidos, e os trechos do índice de busca quando ele está publicado |
+| `fetch`: número de controle, endereço do arquivo e página; uma citação, se houver | o texto dessa página no registro, e se a citação está nela |
 | `get_tender`: número de controle, de qualquer estado e época | a parte do índice e os dias em que a contratação mudou |
 | `list_changes`: desde uma data | os dias e estados pedidos, até 200 arquivos |
 | `query`: um `SELECT` sobre as abertas | as abertas dos estados escolhidos |
 
 - Aberta quer dizer divulgada e com prazo que não venceu na hora da pergunta, mesmo que as propostas ainda não tenham começado.
-- As palavras estão no objeto, ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item.
+- As palavras estão no objeto, ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item. Nos documentos, cada formulação precisa estar inteira no mesmo trecho; a resposta traz o melhor trecho de cada contratação. Sem as formulações, vale só `words`, e a resposta avisa que acha menos. Uma citação só vale se `fetch` a aceitar na página citada.
 - Toda resposta diz os estados, os dias, o atraso da edição, as listas sem resposta ou incompletas e as lacunas. Cada contratação traz número de controle, endereço no PNCP e última verificação. Um total de `query` não recebe endereço de contratação.
 - Uma resposta tem até 40.000 caracteres e diz de onde continuar.
 - O SQL alcança só os arquivos baixados. O DuckDB fecha outros arquivos, rede e extensões, e tranca a própria configuração antes da primeira pergunta. Limites: 1 GB de memória do DuckDB, nenhum arquivo temporário e 20 segundos.

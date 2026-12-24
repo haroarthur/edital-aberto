@@ -90,12 +90,12 @@ def change(kind, entity, url, seen_at, data, previous):
 
 
 class Reader:
-    def __init__(self, source, states, now=lambda: datetime.now(BRASILIA), cache=None):
+    def __init__(self, source, states, now=lambda: datetime.now(BRASILIA), cache=None, pages=None):
         chosen = {state.strip().upper() for state in states.split(',')}
         self.states = sorted(UFS if chosen == {'BR'} else chosen)
         if not UFS.issuperset(self.states):
             raise ValueError('informe siglas de estados, ou BR para o país inteiro')
-        self.archive, self.now = Archive(source, cache), now
+        self.archive, self.now, self.pages = Archive(source, cache), now, pages
         self.db = duckdb.connect()
         # The order matters: the last two lines close the disk and the network, then forbid changing any of it.
         for name, value in (SETTINGS | dict(allowed_directories=[str(self.archive.folder)])).items():
@@ -144,7 +144,7 @@ class Reader:
                              sem_itens_lidos=unread, verificacao_mais_antiga=oldest)
 
     def search(self, words, uf=None, municipio=None, cnpj=None, modalidade=None, prazo_ate=None, valor_minimo=None,
-               valor_maximo=None, beneficio=None, limit=20, offset=0):
+               valor_maximo=None, beneficio=None, limit=20, offset=0, formulacoes=None, controles=None):
         [needles] = self.db.execute(r"SELECT list_distinct(regexp_extract_all(strip_accents(lower(?)), '[a-z0-9]+'))", [words]).fetchone()
         if not needles:
             raise ValueError('informe ao menos uma palavra')
@@ -173,8 +173,56 @@ class Reader:
                      lacunas=[dict(json.loads(g['data']), origem=g['url'], visto_em=g['seen_at']) for g in gaps or []])
                 for control, seen_at, data, url, secret, titled, count, gaps in rows]
         hits, following = fit(hits, offset, total)
-        return dict(resultados=hits, total=total, proximo_offset=following, cobertura=coverage,
-                    **(dict(fora_por_nao_ter_valor=unpriced) if unpriced else {}))
+        answer = dict(resultados=hits, total=total, proximo_offset=following, cobertura=coverage,
+                      **(dict(fora_por_nao_ter_valor=unpriced) if unpriced else {}))
+        return self._with_documents(answer, words, uf, municipio, cnpj, modalidade, prazo_ate, valor_minimo,
+                                    valor_maximo, beneficio, formulacoes, controles, offset)
+
+    def _with_documents(self, answer, words, uf, municipio, cnpj, modalidade, prazo_ate, valor_minimo, valor_maximo,
+                        beneficio, formulacoes=None, controles=None, offset=0):
+        """Document passages, when an index was published beside the tables. Absent index leaves the answer as it was."""
+        catalog = self.archive.folder / 'search' / 'catalog.json'
+        if not catalog.is_file():
+            if formulacoes or controles:
+                raise ValueError('o índice de busca não está nesta pasta')
+            return answer
+        from edital_aberto.search.query import Index, phrasings_of, search_documents
+        index = Index(self.archive.folder, self.pages)
+        if controles:
+            chosen = controles
+        else:
+            self._filter_open(uf, municipio, cnpj, modalidade, prazo_ate, valor_minimo, valor_maximo, beneficio)
+            chosen = [row[0] for row in self.db.execute('SELECT purchase FROM narrowed').fetchall()]
+        passages, downloaded = search_documents(index, phrasings_of(None if formulacoes else words, formulacoes), chosen)
+        shown, following = fit(passages[offset:], offset, len(passages))
+        extra = dict(trechos=shown, trechos_total=len(passages), trechos_proximo_offset=following, baixado_bytes=downloaded)
+        if formulacoes is None:
+            extra['aviso_formulacoes'] = 'Uma formulação só. Várias formas de escrever acham mais.'
+        return answer | extra
+
+    def _filter_open(self, uf, municipio, cnpj, modalidade, prazo_ate, valor_minimo, valor_maximo, beneficio):
+        """Open tenders matching the filters, whether or not the words are in the title."""
+        self.show_open(self.chosen(uf))
+        self.db.execute(r"""CREATE OR REPLACE TEMP TABLE narrowed AS
+            SELECT purchase FROM purchase
+            WHERE ($municipio IS NULL OR strip_accents(lower(data->>'$.unidadeOrgao.municipioNome')) = strip_accents(lower($municipio)))
+              AND ($cnpj IS NULL OR (data->>'$.orgaoEntidade.cnpj') = upper(regexp_replace($cnpj, '\W', '', 'g')))
+              AND ($modalidade IS NULL OR (data->>'modalidadeId')::INTEGER = $modalidade)
+              AND ($prazo_ate IS NULL OR (data->>'dataEncerramentoProposta')::DATE <= $prazo_ate::DATE)
+              AND ($valor_minimo IS NULL AND $valor_maximo IS NULL OR (data->>'valorTotalEstimado')::DOUBLE > 1
+                   AND (data->>'valorTotalEstimado')::DOUBLE >= coalesce($valor_minimo, 0)
+                   AND (data->>'valorTotalEstimado')::DOUBLE <= coalesce($valor_maximo, 'infinity'::DOUBLE))
+              AND ($beneficio IS NULL OR purchase IN (SELECT purchase FROM item
+                   WHERE (data->>'tipoBeneficio')::INTEGER = $beneficio))""",
+                        dict(municipio=municipio, cnpj=cnpj, modalidade=modalidade, prazo_ate=prazo_ate,
+                             valor_minimo=valor_minimo, valor_maximo=valor_maximo, beneficio=beneficio))
+
+    def fetch(self, control, url, pagina, membro=None, citacao=None):
+        catalog = self.archive.folder / 'search' / 'catalog.json'
+        if not catalog.is_file():
+            raise ValueError('o índice de busca não está nesta pasta')
+        from edital_aberto.search.query import Index, open_page
+        return open_page(Index(self.archive.folder, self.pages), control, url, pagina, membro, citacao)
 
     def rows(self, days, states):
         """SQL that reads the rows of these days and states."""
