@@ -107,24 +107,26 @@ def test_a_run_that_dies_while_publishing_is_finished_by_the_next(tmp_path, capt
     assert recorded.items() <= machines.files("record").items()
 
 
-def test_a_run_that_dies_while_collecting_loses_no_day(tmp_path, captures, monkeypatch):
-    """Goal: a killed run is continued by the next, from the state the run before saved."""
+def test_a_run_that_dies_while_saving_leaves_the_state_before_it(tmp_path, captures, monkeypatch):
+    """Goal: a killed run is continued by the next, from the last state saved whole."""
     machines = Machines(tmp_path, source(captures))
+    assert machines.run() == 0
+    upload = stores.Folder.upload
 
-    def kill(path):
-        if len(machines.pncp.calls) == 40:
-            patch.setattr(stores.Folder, "upload", lambda *_: (_ for _ in ()).throw(Killed()))
+    def dying(store, pairs):
+        if any(key == daily.MANIFEST for _, key in pairs):
             raise Killed
+        upload(store, pairs)
 
+    machines.pncp.now += timedelta(days=1)
     with monkeypatch.context() as patch:
-        machines.pncp.stop = kill
+        patch.setattr(stores.Folder, "upload", dying)
         with pytest.raises(Killed):
             machines.run()
-    assert not (machines.store / "public/catalog.json").exists()
-    machines.pncp.stop = lambda path: None
     machines.pncp.now += timedelta(hours=2)  # after the maintenance hour
     assert machines.run() == 0
-    assert machines.catalog()["days"] == ["2026-12-22"] and machines.open_controls()
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+    assert list(machines.files("record")) == ["responses/2026/12/22.parquet", "responses/2026/12/23.parquet"]
 
 
 def test_a_refusal_of_the_first_calls_stops_the_collection(tmp_path, captures):
@@ -180,9 +182,15 @@ def test_pages_enter_the_record_and_originals_stay_private(tmp_path, captures):
     assert scan not in [*machines.files("record").values(), *machines.files("public").values()]
     assert not [path for path in machines.saved() if path.startswith("documents/pages")]
 
+    # The tender changes and names the same file again.
     pncp.now = NOW + timedelta(days=2)
+    pncp.history(OPEN, (6, 0, "2026-12-22T10:00:00"), (6, 0, "2026-12-24T23:00:00"))
+    pncp.show(UPDATES, [row_of(captures, OPEN) | dict(dataAtualizacaoGlobal="2026-12-24T23:00:00")], mode=8)
     assert machines.run() == 0
-    assert "pages/2026/12/24.parquet" not in machines.files("record")
+    pncp.now += timedelta(days=1)
+    assert machines.run() == 0
+    assert [path for path, _ in pncp.calls].count("orgaos/77778819000109/compras/2026/43/arquivos") == 2
+    assert not {"pages/2026/12/24.parquet", "pages/2026/12/25.parquet"} & set(machines.files("record"))
 
 
 def test_a_weak_reading_without_its_original_is_read_again_from_the_record(tmp_path):
