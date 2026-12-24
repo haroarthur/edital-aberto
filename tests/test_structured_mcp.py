@@ -739,3 +739,30 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
     tender = replies[2]['result']['structuredContent']
     assert tender['numeroControlePNCP'] == BOQUIM
     assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'
+
+
+def test_a_day_reads_three_years_of_index_within_the_open_file_limit(tmp_path):
+    """specs/architecture.md, the national proof: a normal day runs on the free machine, on the whole index. Linux
+    starts a process with a limit of 1,024 open files, and three years of index are 3,600 files."""
+    pytest.importorskip('resource')
+    row, page = json.loads(ROW), json.loads(SAVED['updates']['body'])
+
+    def pages(numbers):
+        return [('updates', f"{SAVED['updates']['_url']}&pagina={start}", 200, json.dumps(page | dict(data=[
+            row | dict(numeroControlePNCP=f'00918900000112-1-{number:06}/2027') for number in numbers[start:start + 500]])))
+                for start in range(0, len(numbers), 500)]
+
+    folder = publish(tmp_path, '2026-12-21', *pages(range(5000)))
+    catalog = json.loads((folder / 'catalog.json').read_bytes())
+    [newest] = catalog['index']
+    for month in range(36):
+        earlier = f'index/{2023 + month // 12}-{month % 12 + 1:02}-28'
+        shutil.copytree(folder / newest, folder / earlier)
+        catalog['index'].append(earlier)
+    (folder / 'catalog.json').write_text(json.dumps(catalog))
+    second = write_day(tmp_path, '2026-12-22', pages(range(5000)))
+    limited = ('import resource; resource.setrlimit(resource.RLIMIT_NOFILE, (1024, 1024)); '
+               'from edital_aberto.tables.__main__ import main; main()')
+    run = subprocess.run([sys.executable, '-c', limited, folder, '--day', second], capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr[-2000:]
+    assert json.loads((folder / 'catalog.json').read_bytes())['last_day'] == '2026-12-22'
