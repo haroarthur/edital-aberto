@@ -4,7 +4,7 @@ Confira o que mudou em uma contratação do Portal Nacional de Contratações P�
 
 ## Primeira consulta sem rede
 
-Use Python 3.13 ou posterior em macOS ou Linux. A instalação pode precisar de rede. O exemplo usa somente respostas salvas e um trecho de página já identificado. Não requer conta, chave nem consulta ao PNCP.
+Use Python 3.13 ou 3.14 em macOS ou Linux. A instalação pode precisar de rede. O exemplo usa somente respostas salvas e um trecho de página já identificado. Não requer conta, chave nem consulta ao PNCP.
 
 ```sh
 python3 -m venv .venv
