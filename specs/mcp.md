@@ -73,4 +73,4 @@ O que montar as tabelas pede, e quanto elas crescem, está no [orçamento](archi
 
 `get_tender` baixa as tabelas do estado em cada dia em que a contratação mudou: por dia, cerca de 0,5 MB no estado mediano e até 4,7 MB em São Paulo. O primeiro dia nacional pesa mais, 2,3 e 21 MB. Um número antigo pede também a parte dele no índice de cada mês, até 6 MB em três anos. Na segunda vez, não baixa nada e responde em 0,1 s. Juntar os dias de um mês em um arquivo por estado faria cada pergunta baixar o mês inteiro.
 
-O pacote macOS tem 31 MB e ocupa 84 MB instalado; o do Windows, 23 e 60 MB, ambos construídos no GitHub. No computador Apple, responde em 0,1 s depois de aberto.
+O pacote `.mcpb` único tem 22 KB. Na primeira abertura nas máquinas do GitHub, sem Python no caminho, o `uv` baixa Python 3.13, DuckDB e `tzdata` (36 a 39 MB) e responde em 4,8 s no Mac Intel, 1,7 s no Mac Apple silicon e 6,0 s no Windows, ocupando de 103 a 109 MB (mais 78 a 91 MB de cache do `uv`). Depois de instalado, abre e responde em 0,36 s (69 MB) no Mac Intel, 0,20 s (93 MB) no Mac Apple silicon e 0,45 s (79 MB) no Windows; no computador Apple local, em 0,1 s.
