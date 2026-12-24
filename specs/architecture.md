@@ -13,9 +13,9 @@ PNCP ─┬─▶ coleta ────▶ REGISTRO ─┬─▶ tabelas ─┬─
 
 | | Registro | Derivados | Estado |
 | --- | --- | --- | --- |
-| O que é | O que o PNCP respondeu e o texto lido dos documentos | Tabelas, mudanças, trechos, índice | O que falta ler, o último dia fechado, os originais à espera de leitor melhor |
+| O que é | O que o PNCP respondeu e o texto lido dos documentos | Tabelas, mudanças, trechos, índice | O que falta ler, o último dia fechado, o que as tabelas ainda não mostram, os originais à espera de leitor melhor |
 | Regra | Só recebe arquivos novos | Cada dia acrescenta o seu; um comando refaz tudo | Sobrescrito a cada execução |
-| Se for perdido | Não volta: o PNCP não guarda versões | Refaz-se do registro, sem chamar o PNCP | Refaz-se com novas leituras do PNCP, menos os originais que ele já retirou |
+| Se for perdido | Não volta: o PNCP não guarda versões | Refaz-se do registro, sem chamar o PNCP | O da coleta refaz-se do registro e das tabelas, sem chamar o PNCP; os originais, com novas leituras, menos os que ele já retirou |
 | Formato | Estável: é a única promessa do projeto | De quem o constrói; muda quando preciso | Privado |
 | Onde fica | Conjunto de dados versionado, público | Área sem versões, pública | Área sem versões; os originais, em área privada |
 
@@ -34,6 +34,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 | `search` | `pages` do dia, tabelas | trechos e índice |
 
 - As partes só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
+- O estado não repete o acervo: guarda só o que falta ler e o que as tabelas ainda não mostram. O seu tamanho segue o trabalho pendente, não os anos de acervo.
 - Uma parte nova lê o registro e acrescenta os próprios derivados. Não pede mudança às outras.
 - A pasta e a especificação de uma parte nascem no pull request que a constrói. Não existe pasta, tabela nem coluna reservada para depois.
 
@@ -74,8 +75,8 @@ O dia médio conta fins de semana e feriados: um ano são 365 deles. O dia útil
 | Completo | 63.600 | 91.700 | 103.600 | 28 | 235 mil | 5 a 11 |
 
 - **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
-- **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s.
-- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, a semana leva de 10 a 16 dias (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva de uma a cinco horas, com a memória e o disco de um dia por vez (projetado do que cada dia pede, abaixo).
+- **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s. Com uma só conexão, a coleta fecha o primeiro dia na segunda noite, depois de 26 execuções de hora em hora (medido em um dia simulado do começo ao fim). Os arquivos levam, a 0,97 MB por segundo, dois a três dias de `documents` (projetado).
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, um dia parado some da fila em cerca de dois dias, e uma semana, em cerca de 16, ou 10 com uma execução por hora o dia todo, com as abertas na frente; os arquivos dessa semana, em cerca de 7 dias de `documents` (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva de uma a cinco horas, com a memória e o disco de um dia por vez (projetado do que cada dia pede, abaixo).
 
 O que fica guardado, com o acervo completo:
 

@@ -11,7 +11,7 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 | `tables/DIA/UF.parquet` | o que o dia leu e mudou, e o valor anterior de cada mudança | fica |
 | `open/DIA/UF.parquet` | tudo das licitações que ainda recebem ou vão receber propostas, menos o histórico | só a edição mais nova |
 | `index/DIA/00` a `99.parquet` | onde está cada registro: estado, prazo, situação, exclusão e os dias em que mudou | uma edição por mês |
-| `catalog.json` | `build`, a construção do acervo; `first_day`, `last_day`, `days` e `index`; `gaps`, as listas sem resposta; `differences`, as listas incompletas de cada dia que teve `--report`, conservadas nos dias seguintes, ou nulo se nenhum relatório as nomeou | escrito por último |
+| `catalog.json` | `build`, a construção do acervo; `first_day`, `last_day`, `days` e `index`; `gaps`, as listas sem resposta; `differences`, as listas incompletas declaradas por `--report`: as de um dia ficam nos dias seguintes, e as comparações sem dia valem só até o próximo `--report`, ou nulo se não restar nenhuma | escrito por último |
 
 - Quem lê segue o `catalog.json`, nunca uma listagem da pasta. A parte do índice são os dois últimos dígitos do CNPJ no número de controle.
 - Dentro de uma construção, só o `catalog.json` é reescrito. Publicar é enviar os arquivos novos, depois o catálogo, e por fim apagar as pastas de `open/` e `index/` que ele deixou de citar. Um dia publicado não se corrige sozinho: refazer tudo cria outra construção, com outro `build`.
