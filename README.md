@@ -41,6 +41,10 @@ Em `lists` e `comparisons`, `traversed` diz se todas as páginas foram lidas e `
 
 `join-day` junta as respostas locais da data informada em `responses/AAAA/MM/DD.parquet`, sem mudar um arquivo já fechado. Junte o dia quando `ready_to_join` for verdadeiro: as listas dele estão lidas e as contratações abertas, em dia. A coleta posterior grava em uma data ainda não fechada. Os dois comandos não rodam ao mesmo tempo na mesma pasta. Guarde a saída da execução de `collect` em que `ready_to_join` ficou verdadeiro e passe-a em `--report` para que as listas incompletas declaradas entrem no `catalog.json` e apareçam nas respostas do MCP. `tables` publica o dia em `acervo/public`, e a coleta seguinte já o lê de lá.
 
+## Coleta agendada
+
+O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora e só começa quando o repositório tem a variável `HF_OWNER` e o segredo `HF_TOKEN`, de uma conta do Hugging Face. Sem a conta, o mesmo comando roda com uma pasta: `python -m edital_aberto.daily trabalho --store acervo`, depois de `python -m pip install '.[daily]'`. Ele faz chamadas reais ao PNCP. O que ele faz está em [coleta](specs/collection.md#execução-agendada).
+
 ## Contribuir
 
 Com o ambiente ativo, o comando `openssl` disponível e Node.js 22 ou posterior:

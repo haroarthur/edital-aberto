@@ -34,6 +34,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 | `search` | `pages` do dia, tabelas | trechos e índice |
 
 - As partes só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
+- `daily` é o que o agendamento roda ([coleta](collection.md#execução-agendada)): chama `collect`, `documents` e `tables` na ordem e leva os arquivos entre uma máquina e a seguinte. Só ele conhece onde são guardados.
 - O estado não repete o acervo: guarda só o que falta ler e o que as tabelas ainda não mostram. O seu tamanho segue o trabalho pendente, não os anos de acervo.
 - Uma parte nova lê o registro e acrescenta os próprios derivados. Não pede mudança às outras.
 - A pasta e a especificação de uma parte nascem no pull request que a constrói. Não existe pasta, tabela nem coluna reservada para depois.
@@ -52,7 +53,7 @@ Em 100 execuções ao longo de cinco dias simulados, com dados montados a partir
 | Como o arquivo foi lido | O original |
 | --- | --- |
 | Todas as páginas tinham texto | é apagado depois da leitura |
-| Alguma página foi lida de imagem, ou não pôde ser lida | vai para uma área privada de 100 GB, a que a conta gratuita oferece |
+| Alguma página foi lida de imagem, ou não pôde ser lida | vai para uma área privada de 90 GB, dos 100 GB que a conta gratuita oferece |
 
 - Com a área cheia, sai primeiro o mais antigo que o PNCP ainda serve. O que ele retirou e o que ninguém conseguiu ler saem por último.
 - De todo arquivo ficam o endereço, o resumo criptográfico, o tamanho, o leitor e o modo de leitura de cada página. Um leitor melhor relê essa lista, da área privada ou do PNCP, e acrescenta o texto novo sem apagar o antigo.

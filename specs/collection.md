@@ -37,6 +37,28 @@ O estado é um arquivo só: o que falta ler, o último dia fechado de cada lista
 
 Sem o estado, o registro diz quais dias estão fechados e quais partes um histórico cita sem que alguém as tenha lido, e o índice das tabelas diz o que está no acervo. Nada disso chama o PNCP. O registro e as tabelas têm de ter os mesmos dias; se falta um dia a qualquer dos dois, a coleta para e pede que seja completado, em vez de recomeçar o acervo. Uma resposta que a coleta tinha recusado, por malformada, não conta como lida: a parte volta à fila. Com 44 mil respostas por dia, leva 22 segundos e 3,5 GB de memória para um mês de registro, 4,5 minutos e 5,6 GB para um ano e 15 minutos e 6,7 GB para três (medido em dados sintéticos, fora do GitHub).
 
+## Execução agendada
+
+`.github/workflows/coleta.yml` começa de hora em hora, no minuto 17, uma execução por vez, e roda `python -m edital_aberto.daily PASTA --store hf:CONTA`. Sem `hf:`, `--store` é uma pasta, e tudo roda sem a conta.
+
+- A máquina começa vazia. A execução traz o estado gravado pela anterior, coleta por 45 minutos, lê documentos ao lado e grava o estado no fim. O resto dos 50 minutos é para publicar.
+- O PNCP tem manutenção das 4h às 5h de Brasília (resposta do ministério de 10 de dezembro de 2026, pedido de acesso à informação 18002.015781/2026-20). O tempo de coleta de uma execução acaba às 4h, e nessa hora nenhuma chamada é feita. Publicar um dia já juntado não chama o PNCP e não espera.
+- A primeira execução faz algumas chamadas de cada rota. Se o PNCP recusar alguma com 401, 403 ou 429, ela grava `refused.json` no estado e nenhuma execução chama o PNCP até alguém apagar o arquivo.
+- Quando o dia fechado está pronto, a execução o junta, grava o estado e só então publica, nesta ordem: o arquivo do registro, os arquivos das tabelas, o `catalog.json` e a remoção das pastas que ele deixou de citar. Um dia publicado nunca é reescrito. Cada passo pode ser repetido: a execução seguinte termina o que ficou pela metade.
+- No primeiro dia útil, a lista de atualização da modalidade 6 do dia fechado é lida uma segunda vez, da primeira página em diante, e o que só uma das leituras trouxe fica em `second_reading.json`, no estado.
+- `--rebuild` refaz as tabelas do registro inteiro e as publica.
+
+| Área | Com `hf:CONTA` | Guarda |
+| --- | --- | --- |
+| Registro | conjunto de dados público `CONTA/edital-aberto` | `responses` e `pages` |
+| Tabelas | bucket público `CONTA/edital-aberto-publico` | o que o programa MCP lê |
+| Estado | bucket privado `CONTA/edital-aberto-estado` | o que só a próxima execução pode ter |
+| Originais | bucket privado `CONTA/edital-aberto-originais` | os arquivos à espera de leitor melhor |
+
+O estado é gravado como um conjunto: cada arquivo leva o nome do seu conteúdo, e `manifest.json`, que os cita, vai por último. Uma gravação cortada deixa o conjunto anterior inteiro. Uma execução morta antes de gravar perde o que leu, e a seguinte pede de novo.
+
+O fluxo reativa a si mesmo pela API do GitHub a cada execução, para que o agendamento não pare depois de 60 dias sem atividade no repositório. Que isso reinicie a contagem não foi verificado, e nenhuma dessas áreas foi usada com uma conta real.
+
 ## O que uma lista prova
 
 Ler todas as páginas e ter todos os registros são duas coisas, e a coleta responde às duas em cada lista:
@@ -123,6 +145,7 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 | --- | --- |
 | Queda, 429 ou 5xx | tenta de novo com espera crescente; esgotadas as tentativas, registra a falha e segue. A parte volta a ser pedida 1, 4, 9 e 16 horas depois da primeira falha, e assim por diante. De uma contratação aberta, ela segura o dia até a quarta falha, nove horas depois da primeira. Assim uma queda curta não solta o dia com abertas por ler, e um endereço que não responde vira lacuna sem deixar as outras contratações fora das tabelas |
 | Execução morta antes de gravar o estado | as respostas ficam em um arquivo `.partial`, que não entra no registro. A seguinte devolve à fila o que ele mostra, relê o que faltou confirmar e só então o libera, do mais antigo para o mais novo; nada se perde, e nenhuma resposta entra no registro depois de uma mais nova |
+| Execução agendada morta | a seguinte parte do último estado gravado inteiro; um dia já juntado não é juntado de novo |
 | Duas execuções ao mesmo tempo | na mesma pasta, a segunda é recusada. Em máquinas diferentes, gastam chamadas repetidas, e uma resposta que entra no registro depois de uma mais nova faz as tabelas voltarem ao valor antigo. O projeto roda uma coleta por vez |
 | Dia que não cabe no tempo | abertas em dia; o resto espera e aparece como atraso |
 | Certificado inválido | para e avisa |

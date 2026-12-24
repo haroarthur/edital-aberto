@@ -4,7 +4,7 @@
 
 ```sh
 edital-aberto documents REGISTRO PRIVADO RESPOSTAS.parquet --offline-files COPIAS
-edital-aberto documents REGISTRO PRIVADO --reread --offline-files COPIAS
+edital-aberto documents REGISTRO PRIVADO --reread PAGINAS.parquet --offline-files COPIAS
 ```
 
 Instale `edital-aberto[documents]`, libarchive e Tesseract com português e OSD. Cada cópia de teste leva como nome o SHA-256 do endereço. `--pncp` substitui `--offline-files` quando o acesso está autorizado. `--seconds` limita o início de novas leituras sem interromper um arquivo em curso.
@@ -17,9 +17,9 @@ Instale `edital-aberto[documents]`, libarchive e Tesseract com português e OSD.
 
 ## Originais e recuperação
 
-O comando não baixa de novo o que já registrou. Descarta a cópia de trabalho após gravar a leitura. Se houver OCR ou lacuna, guarda o original em área privada, até 100 GB. Para abrir espaço, testa primeiro os mais antigos e só remove um quando o PNCP confirma que o serve. Sem espaço recuperável, declara que não reteve o novo original. A área privada não entra na publicação.
+O comando não baixa de novo o que já registrou: de cada arquivo lido, a área privada guarda 8 bytes do endereço, em um arquivo por mês, que não muda depois do mês. Descarta a cópia de trabalho após gravar a leitura. Se houver OCR ou lacuna, guarda o original em área privada, até 90 GB: a conta gratuita oferece 100 GB privados, e o estado da coleta também fica neles. Para abrir espaço, testa primeiro os mais antigos e só remove um quando o PNCP confirma que o serve. Sem espaço recuperável, declara que não reteve o novo original. A área privada não entra na publicação.
 
-`--reread` usa os originais fracos retidos ou baixa de novo. Se o SHA-256 não for o mesmo, não acrescenta páginas. Se bater, acrescenta a nova leitura, sem apagar a anterior. A execução seguinte reconcilia as leituras já gravadas com o estado; falhas transitórias deixam o arquivo pendente.
+`--reread` usa os originais fracos retidos ou baixa de novo os que as páginas do registro, passadas como argumento, marcam como fracos. Se o SHA-256 não for o mesmo, não acrescenta páginas. Se bater, acrescenta a nova leitura, sem apagar a anterior. A execução seguinte reconcilia as leituras já gravadas com o estado; falhas transitórias deixam o arquivo pendente.
 
 ## Aceite offline
 
