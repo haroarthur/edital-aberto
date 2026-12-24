@@ -11,7 +11,7 @@ from uuid import uuid4
 import duckdb
 
 from edital_aberto.pncp.identifiers import UFS
-from edital_aberto.tables.archive import CATALOG, CURRENT_ROWS, Archive, index_file, open_file, open_folder, read_files, table_file
+from edital_aberto.tables.archive import CATALOG, CURRENT_ROWS, PARTS, Archive, index_file, open_file, open_folder, read_files, table_file
 
 EMPTY = dict(build=None, first_day=None, last_day=None, days=[], index=[], gaps=[], differences=None)
 INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
@@ -20,7 +20,6 @@ INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, d
 ROWS = 'kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, data VARCHAR'
 # Within the free GitHub machine: 4 processors, 16 GB of memory, 14 GB of disk.
 LIMITS = dict(threads=4, memory_limit='4GB', max_temp_directory_size='8GB', preserve_insertion_order=False)
-PARTS = [f'{n:02}' for n in range(100)]
 
 
 def sql(name):
