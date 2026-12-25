@@ -10,8 +10,10 @@ BRASILIA = ZoneInfo('America/Sao_Paulo')
 # A change of this id is the only reason to rebuild days already indexed. The daily command refuses a mismatch.
 METHOD = 'window-1000-1'
 # A fixed cut of 1,000 characters split two amounts in the earlier measurement. The passage ends at the last
-# clause end inside the window, so a heading such as 'Art.' does not end it while a later clause still fits.
-CLAUSE = re.compile(r'(?<!\d)[.!?;](?!\d)(?:\s+|$)|\n\s*\n')
+# clause end inside the window. A period closes no clause after these abbreviations, the ones that precede a number
+# or a name in the public notices, or before a lower-case letter: 'nos termos do art. 75' is one clause.
+ABBREVIATIONS = ''.join(rf'(?<!\b(?i:{word}))' for word in ('art', 'arts', 'inc', 'av', 'dr', 'sr', 'n', 'n[º°]'))
+CLAUSE = re.compile(rf'(?<!\d)(?:[!?;]|{ABBREVIATIONS}\.(?!\s*[a-zß-öø-ÿ]))(?!\d)(?:\s+|$)|\n\s*\n')
 NUMBER = re.compile(r'R\$\s*\d{1,3}(?:\.\d{3})+(?:,\d+)?%?|R\$\s*\d+(?:,\d+)?%?|\d{1,3}(?:\.\d{3})+(?:,\d+)?%?|\d+(?:,\d+)?%?')
 TOKEN = re.compile(r'[a-z0-9]+')
 # Function words are not indexed: their lists are most of a day, and a content word carries the match.

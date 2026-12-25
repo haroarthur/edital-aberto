@@ -53,6 +53,16 @@ def test_the_rest_of_a_page_that_fits_stays_together_and_a_table_row_stays_whole
     assert len(pieces) > 1 and [line for piece in pieces for line in piece.split('\n')] == rows
 
 
+def test_a_period_after_an_abbreviation_does_not_end_a_passage():
+    """The search task: a search excerpt ends where the clause ends."""
+    first = 'O objeto é a compra de carne. '
+    for clause in ('A dispensa segue nos termos do art. 75 da Lei', 'O endereço é na Av. Brasil, sala do Dr. Silva, n. A',
+                   'As amostras vão em envelope fechado, conf. anexo'):
+        cited = clause + ' ' + 'que rege a contratação ' * 50
+        start, end = cut(first + cited)[0]
+        assert (first + cited)[start:end] == first.strip(), clause
+
+
 def test_a_page_holding_a_line_separator_is_indexed_and_opened(tmp_path):
     """A Word file may hold U+2028 or U+0085, and one such page must not stop the day."""
     text = 'Cláusula 1.\u2028O patinho\u0085custa R$ 10,00.'

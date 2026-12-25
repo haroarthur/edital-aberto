@@ -4,7 +4,7 @@
 
 ## Trechos
 
-Um trecho tem no máximo 1.000 caracteres e leva o resto da página quando ele cabe nessa janela. Se não cabe, termina no último fim de oração da janela; sem ele, na última quebra de linha e, sem ela, no último espaço. Um valor que seria cortado fica inteiro no trecho, ou no seguinte. Um corte fixo de 1.000 caracteres partia dois valores na medida anterior; isso não se repete. Página sem texto entra na cobertura como não lida e não gera trecho.
+Um trecho tem no máximo 1.000 caracteres e leva o resto da página quando ele cabe nessa janela. Se não cabe, termina no último fim de oração da janela, e um ponto depois de abreviação como `art.` ou `nº.`, ou antes de letra minúscula, não encerra oração; sem ele, na última quebra de linha e, sem ela, no último espaço. Um valor que seria cortado fica inteiro no trecho, ou no seguinte. Um corte fixo de 1.000 caracteres partia dois valores na medida anterior; isso não se repete. Página sem texto entra na cobertura como não lida e não gera trecho.
 
 O método gravado é `window-1000-1`. O comando do dia recusa um método diferente e recusa um arquivo de outro dia. Só `search DEST --rebuild REGISTRO` refaz cada dia, um por vez, numa pasta à parte: se parar no meio, o índice publicado continua o que era.
 
