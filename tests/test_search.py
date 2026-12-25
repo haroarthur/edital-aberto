@@ -1,6 +1,7 @@
 """Keyword passages, the document search and fetch, from the search task and specs/search.md."""
 import io
 import json
+import threading
 from pathlib import Path
 
 import duckdb
@@ -11,7 +12,7 @@ from edital_aberto.search.__main__ import main
 from edital_aberto.search.index import METHOD, index_day, read_catalog
 from edital_aberto.search.passages import LIMIT, cut
 from edital_aberto.search.query import quote_accepted
-from test_structured_mcp import FOOD, food, items, listed, publish, reader, site   # noqa: F401
+from test_structured_mcp import ADDRESS, FOOD, food, items, listed, publish, reader, site   # noqa: F401
 
 FIXTURES = Path(__file__).parent / 'fixtures/documents'
 OTHER = '11270608000152-1-000007/2026'
@@ -275,6 +276,63 @@ def test_many_titles_leave_room_for_passages_and_a_broken_index_keeps_the_titles
         stored.write_bytes(b'broken')
     broken = reader(published).ask('search', ask)
     assert broken['resultados'] and 'trechos' not in broken and 'documentos não puderam' in broken['avisos'][0]
+
+
+def test_a_page_name_from_the_index_cannot_leave_the_cache(food, site):
+    """specs/mcp.md: a name that came over the network never becomes a path outside the program's own folder."""
+    published = food / 'published'
+    index_day(published, '2026-12-01', [page_file(published / 'pages', FOOD, 'Cláusula 1. O patinho.')])
+    for stored in (published / 'search/2026-12-01/passages').glob('*.parquet'):
+        with duckdb.connect() as db:
+            db.execute(f"COPY (SELECT * REPLACE ('../../../escaped.jsonl' AS file) FROM read_parquet('{stored}')) "
+                       f"TO '{stored}.new' (FORMAT parquet)")
+        Path(f'{stored}.new').replace(stored)
+    answer = site.session().ask('search', dict(words='patinho', controles=[FOOD]))
+    assert 'nome de página inválido' in answer['avisos'][-1] and 'trechos' not in answer
+    assert not [asked for asked in site.asked if 'escaped' in asked]
+
+
+def test_pages_from_an_address_stay_in_the_cache_folder_not_in_the_data(food, site, monkeypatch):
+    """specs/mcp.md: downloads stay in the system's cache folder, also when only the pages are at an address."""
+    published = food / 'published'
+    index_day(published, '2026-12-01', [page_file(published / 'pages', FOOD, 'Cláusula 1. O patinho.')])
+    monkeypatch.setattr('edital_aberto.tables.archive.cache_folder', lambda: food / 'cache')
+    from edital_aberto.search.query import Index, excerpts, search_documents
+    index = Index(published, f'{ADDRESS}/pages')
+    [hit] = excerpts(index, search_documents(index, ['patinho'], [FOOD])['ordenados'])
+    assert hit['trecho'] == 'Cláusula 1. O patinho.' and site.asked == ['pages/edital.jsonl']
+    assert not (published / 'search-files').exists()
+    assert [path.name for path in (food / 'cache/search-files').rglob('*.jsonl')] == ['edital.jsonl']
+
+
+def test_a_passage_downloads_only_the_pointers_of_its_own_month(food, site):
+    """specs/mcp.md: a file is downloaded only when a question needs it."""
+    published = food / 'published'
+    other = FOOD.replace('000001/', '000002/')
+    index_day(published, '2026-11-30', [page_file(published / 'pages', other, 'Cláusula 1. O arroz.',
+                                                  name='arroz.jsonl', at='2026-11-30T12:00:00-03:00')])
+    index_day(published, '2026-12-01', [page_file(published / 'pages', FOOD, 'Cláusula 1. O patinho.')])
+    answer = site.session().ask('search', dict(words='patinho', controles=[FOOD, other]))
+    assert [hit['numeroControlePNCP'] for hit in answer['trechos']] == [FOOD]
+    assert [asked for asked in site.asked if '/passages/' in asked] == ['search/2026-12-01/passages/12.parquet']
+
+
+def test_the_pages_of_the_shown_passages_download_together(food, site, monkeypatch):
+    """specs/search.md: page files download in parallel."""
+    published = food / 'published'
+    controls = [FOOD, FOOD.replace('000001/', '000002/')]
+    index_day(published, '2026-12-01', [page_file(published / 'pages', control, 'Cláusula 1. O patinho.',
+                                                  name=f'{number}.jsonl') for number, control in enumerate(controls)])
+    together = threading.Barrier(2)
+
+    def both(address, timeout):
+        if '/pages/' in address:
+            together.wait(5)  # one download after another never gets two here
+        return site(address, timeout)
+
+    monkeypatch.setattr('edital_aberto.tables.archive.urlopen', both)
+    answer = site.session().ask('search', dict(words='patinho', controles=controls))
+    assert [hit['trecho'] for hit in answer['trechos']] == ['Cláusula 1. O patinho.'] * 2
 
 
 def test_the_need_score_counts_a_clear_match_in_the_first_cut():

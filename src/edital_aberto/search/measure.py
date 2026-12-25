@@ -163,7 +163,7 @@ def cited_bytes(index, item):
         path = index.pages.folder / name
         if path.is_file() and f'pages/{name}' not in index.opened:
             opened += path.stat().st_size
-            index.page_text(name, '2026-01-01T12:00:00-03:00', number, doc)
+            index.page_file(name, '2026-01-01T12:00:00-03:00')
     return opened
 
 

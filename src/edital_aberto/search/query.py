@@ -2,6 +2,7 @@
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import suppress
 from datetime import datetime
 from pathlib import Path
 
@@ -63,13 +64,16 @@ class Index:
             self.downloaded['search/catalog.json'] = self.size
         return self.kept
 
-    def files(self, kind, names, catalog):
-        """Daily files, or the month's joined file once that month has been joined. A missing part is skipped."""
+    def files(self, kind, names, catalog, days=None):
+        """Daily files, or the month's joined file once that month has been joined. A missing part is skipped.
+        `days` asks only for the files that hold those days."""
         joined = set(catalog.get('joined', []))
         stamps = catalog.get('stamps', {})
+        days = catalog['days'] if days is None else days
         wanted = [(f'search/{day}/{kind}/{name}', stamps.get(day)) for name in names
-                  for day in catalog['days'] if day[:7] not in joined]
-        wanted += [(f'search/{kind}/{month}/{name}', stamps.get(month)) for name in names for month in sorted(joined)]
+                  for day in days if day[:7] not in joined]
+        wanted += [(f'search/{kind}/{month}/{name}', stamps.get(month))
+                   for name in names for month in sorted(joined & {day[:7] for day in days})]
 
         def held(item):
             relative, stamp = item
@@ -84,7 +88,8 @@ class Index:
     def _held(self, folder, archive, path, label, stamp):
         """The file on this computer, downloaded first when this stamp of it is not here yet."""
         if archive and archive.remote:
-            local = self.folder / 'search-files' / stamp / label
+            # Under the cache of the archive the file comes from: a local data folder may be the published one.
+            local = archive.folder / 'search-files' / stamp / label
             fetched = not local.exists()
             archive.file(path, local)
         else:
@@ -100,22 +105,27 @@ class Index:
         listed = '[' + ', '.join("'" + path.replace("'", "''") + "'" for path in paths) + ']'
         return f'read_parquet({listed})'
 
-    def page_text(self, name, read_at, page, member=None, locator=None):
-        """The text of one page, from the JSONL the index points at. `read_at` places it in a day of the index."""
+    def page_file(self, name, read_at):
+        """The JSONL the index points at, held on this computer. `read_at` places it in a day of the index."""
+        # The name comes from the index, which may come from the network, and becomes a path and an address.
+        if not re.fullmatch(r'[A-Za-z0-9._-]+\.jsonl', name):
+            raise ValueError('o índice de busca traz um nome de página inválido')
         catalog = self.catalog()
         moment = datetime.fromisoformat(read_at)
         day = (moment.astimezone(BRASILIA) if moment.tzinfo else moment).date().isoformat()
         stamp = catalog.get('stamps', {}).get(day[:7] if day[:7] in catalog.get('joined', []) else day)
-        local = self._held(self.pages.folder, self.pages, name, f'pages/{name}', stamp)
-        for line in json_lines(Path(local).read_text(encoding='utf-8'))[1:]:
+        return self._held(self.pages.folder, self.pages, name, f'pages/{name}', stamp)
+
+    def page_text(self, name, read_at, page, member=None, locator=None):
+        for line in json_lines(Path(self.page_file(name, read_at)).read_text(encoding='utf-8'))[1:]:
             row = json.loads(line)
             if row.get('page') == page and row.get('member') == member and (locator is None or row.get('locator') == locator):
-                return row.get('text') or '', row.get('method')
-        return '', None
+                return row.get('text') or ''
+        return ''
 
 
 def search_documents(index, phrasings, controls):
-    """Best passage of each tender, ranked before any passage file is opened. Bytes are the files this call opened."""
+    """Best passage of each tender, ranked before any passage file is opened."""
     index.clear()
     catalog = index.catalog()
     asked, warnings = [], []
@@ -200,12 +210,14 @@ def excerpts(index, ranked):
     grouped = {}
     for hit in ranked:
         grouped.setdefault(suffix(hit['numeroControlePNCP']), []).append(hit)
+    # One call, so the coverage files of the shown tenders download together.
+    index.files('coverage', [f'{part}.parquet' for part in grouped], catalog)
+    with ThreadPoolExecutor(8) as pool:
+        pointers = pool.map(lambda item: index.files('passages', [f'{item[0]}.parquet'], catalog,
+                                                     sorted({hit['dia'] for hit in item[1]})), grouped.items())
     located = {}
-    for part, hits in grouped.items():
-        files = index.files('passages', [f'{part}.parquet'], catalog)
+    for hits, files in zip(grouped.values(), pointers):
         if not files:
-            for hit in hits:
-                hit['pagina_ausente'] = None
             continue
         wanted = [(hit['dia'], hit['trecho_id']) for hit in hits]
         with duckdb.connect() as db:
@@ -214,18 +226,25 @@ def excerpts(index, ranked):
                               [value for pair in wanted for value in pair]).fetchall()
         for row in rows:
             located[(row[1], row[0])] = row
+
+    def hold(page):
+        with suppress(FileNotFoundError):  # the hit says which page is missing when it reads it
+            index.page_file(*page)
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(hold, {(row[10], row[11]) for row in located.values()}))
     shown = []
     for hit in ranked:
         row = located.get((hit['dia'], hit['trecho_id']))
         if row is None:
-            hit['pagina_ausente'] = hit.get('pagina_ausente')
+            hit['pagina_ausente'] = None
             shown.append(hit)
             continue
         _, _, control, url, member, page, locator, start, end, method, file, read_at = row
         hit.update(numeroControlePNCP=control, documento=url, membro=member, pagina=page, localizador=locator,
                    inicio=start, fim=end, leitura=method, arquivo=file, lido_em=read_at)
         try:
-            text, _ = index.page_text(file, read_at, page, member, locator)
+            text = index.page_text(file, read_at, page, member, locator)
             hit['trecho'] = text[start:end]
         except FileNotFoundError:
             hit['pagina_ausente'] = file
@@ -260,7 +279,7 @@ def open_page(index, control, url, page, member=None, quote=None):
     if not found:
         raise ValueError('essa página não está no índice')
     file, member, locator, method, _, read_at = found
-    text, _ = index.page_text(file, read_at, page, member, locator)
+    text = index.page_text(file, read_at, page, member, locator)
     answer = dict(numeroControlePNCP=control, documento=url, membro=member, pagina=page, localizador=locator,
                   leitura=method, lido_em=read_at, texto=text, **_files(index, catalog, control))
     answer['baixado_bytes'] = sum(index.downloaded.values())

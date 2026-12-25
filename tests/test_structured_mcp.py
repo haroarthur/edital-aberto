@@ -17,6 +17,7 @@ from datetime import datetime
 from http.client import HTTPResponse
 from pathlib import Path
 from string import ascii_lowercase
+from types import SimpleNamespace
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 
@@ -129,14 +130,12 @@ class Site:
             raise HTTPError(address, 404, 'Not Found', {}, None)
         content = (self.folder / path).read_bytes()
         size = b'Content-Length: %d\r\n' % len(content) if self.sized else b''
-        self.stream = io.BytesIO(b'HTTP/1.1 200 OK\r\n' + size + b'\r\n' + content[:self.cut and len(content) // self.cut])
-        response = HTTPResponse(self)
+        stream = io.BytesIO(b'HTTP/1.1 200 OK\r\n' + size + b'\r\n' + content[:self.cut and len(content) // self.cut])
+        # Each answer has its own socket: files download several at once.
+        response = HTTPResponse(SimpleNamespace(makefile=lambda mode: stream))
         response.begin()
         response.url = address
         return response
-
-    def makefile(self, mode):
-        return self.stream
 
     def session(self, *when, **options):
         """A program that has just started, with what earlier ones kept in this computer."""
