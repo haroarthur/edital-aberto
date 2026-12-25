@@ -144,10 +144,14 @@ class Collector:
         the start of each pass, by the rows that were open then. A row that enters pushes another one onto a page already
         read, and a row that left hides it from the count, so an expected row is absent only after a second pass. The first
         such list has no archive to tell what it hid, so it always takes the second pass, and whole.
+
+        A row that could not be read counts as read, since another pass would not read it either. It is named in the
+        result, which is then not verified.
         """
         key = f"{route}:{json.dumps(filters, sort_keys=True, separators=(',', ':'))}"
         cursor = self.state["scans"].setdefault(key, dict(page=None, total=None, at=None, seen={}, before=None))
         seen, unvisited, moving = cursor["seen"], {}, route == "open_proposals"
+        unreadable = cursor.setdefault("unreadable", [])
 
         def read(page, *, probe=False):
             view = None
@@ -155,10 +159,11 @@ class Collector:
             def visit(status, body, when):
                 nonlocal view
                 view = list_page(route, status, body, page)
-                if view is None or not view.rows:
+                if view is None or not (view.rows or view.unreadable):
                     return True
                 if probe and view.pages > 1:
                     return False
+                unreadable.extend(number for number in view.unreadable if number not in unreadable)
                 seen.update((control, (row["opening"], row["deadline"])) for control, row in view.rows.items())
                 rows = self.sighted(route, view.rows, when, body)
                 if expected is None:
@@ -178,12 +183,12 @@ class Collector:
 
         def covered():
             rows = sum(opening <= cursor["at"] < deadline for opening, deadline in seen.values()) if moving else len(seen)
-            return rows - cursor["total"]
+            return rows + len(unreadable) - cursor["total"]
 
         def result(**extra):
             total = cursor["total"]
             return dict(total=total, distinct=len(seen), difference=None if total is None else covered(),
-                        traversed=False, verified=False, error=None) | extra
+                        traversed=False, verified=False, error=None) | ({"unreadable": unreadable} if unreadable else {}) | extra
 
         try:
             while True:
@@ -199,7 +204,7 @@ class Collector:
                 before, gap = cursor["before"], covered()
                 if gap >= 0 and (before is not None or not hidden()) or before is not None and gap <= before:
                     del self.state["scans"][key]
-                    return seen, result(traversed=True, verified=gap >= 0)
+                    return seen, result(traversed=True, verified=gap >= 0 and not unreadable)
                 cursor.update(page=None, before=gap)
         finally:
             # Which pages of an update list to keep does not depend on the archive, so one look at it serves all of them.

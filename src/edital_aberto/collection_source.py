@@ -25,6 +25,7 @@ class Page:
     pages: int
     total: int | None
     rows: dict
+    unreadable: tuple = ()  # the control number each row that could not be read gives itself
 
 
 def local(value):
@@ -47,8 +48,12 @@ def kind_of(control):
     return "contrato" if control[14:17] == "-2-" else "ata" if control.count("-") == 3 else "compra"
 
 
+def number_field(kind):
+    return "numeroControlePNCPAta" if kind == "ata" else "numeroControlePNCP"
+
+
 def summary(kind, row):
-    number = row.get("numeroControlePNCPAta" if kind == "ata" else "numeroControlePNCP")
+    number = row.get(number_field(kind))
     control_parts(kind, number)
     publication = local(row.get("dataPublicacaoPncp"))
     return number, {
@@ -61,7 +66,8 @@ def summary(kind, row):
 def list_page(route, status, body, page):
     """Read one page of a list, or None when it does not carry the rows its own header announces.
 
-    A page past the end of a list that shrank is empty and says nothing about the total.
+    A row that cannot be read is left out and named. Several rows of which none can be read are another format of the
+    list, not bad rows, so that page is None too. A page past the end of a list that shrank is empty and says nothing about the total.
     """
     if status == 204:
         return Page(0, 0 if page == 1 else None, {})
@@ -72,12 +78,19 @@ def list_page(route, status, body, page):
     size = e.REGISTRY[route].pagination.page_size
     if (type(pages) is not int or type(total) is not int or answer.get("numeroPagina") != page
             or not isinstance(received, list) or pages != -(-total // size)
-            or len(received) != max(0, min(size, total - size * (page - 1)))):
+            or len(received) != max(0, min(size, total - size * (page - 1)))
+            or not all(isinstance(row, dict) for row in received)):
         return None
-    try:
-        return Page(pages, total if pages or page == 1 else None, dict(summary(LIST_KINDS[route], row) for row in received))
-    except (ValueError, AttributeError):
+    kind, rows, unreadable = LIST_KINDS[route], {}, []
+    for row in received:
+        try:
+            number, facts = summary(kind, row)
+            rows[number] = facts
+        except ValueError:
+            unreadable.append(str(row.get(number_field(kind))))
+    if len(unreadable) > 1 and not rows:
         return None
+    return Page(pages, total if pages or page == 1 else None, rows, tuple(unreadable))
 
 
 def scope_of(route, filters):

@@ -16,7 +16,7 @@ from .readers import Tesseract, read
 # The free private allowance is 100 GB, and the collection's saved state lives there too.
 LIMIT = 90_000_000_000
 FILE_LISTS = {'procurement_documents', 'price_record_documents', 'contract_documents', 'amendment_documents'}
-SOURCE = re.compile(r'/(?:api/pncp|pncp-api)/v1/orgaos/(\d{14})/(compras|contratos)/(\d{4})/(\d+)'
+SOURCE = re.compile(r'/(?:api/pncp|pncp-api)/v1/orgaos/(\d{14})/(compras|contratos)/(\d+)/(\d+)'
                     r'(?:/(?:atas|termos)/\d+)?/arquivos(?:/\d+)?')
 
 
