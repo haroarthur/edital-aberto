@@ -34,7 +34,7 @@ WITH shaped AS (
     SELECT rowid AS answer, *, split_part(url, '?', 1) AS path,
            CASE WHEN json_valid(body) THEN CASE WHEN paged THEN json_type(body, '$.data[*]') WHEN scope = 'part' THEN json_type(body, '$[*]')
                                                 ELSE [json_type(body)] END END AS types,
-           regexp_extract(url, '/orgaos/([^/]+)/(compras|contratos/contratacao|contratos)/([0-9]{4})/([0-9]+)(?:/atas/([0-9]+))?',
+           regexp_extract(url, '/orgaos/([^/]+)/(compras|contratos/contratacao|contratos)/([0-9]+)/([0-9]+)(?:/atas/([0-9]+))?',
                           ['cnpj', 'area', 'year', 'sequence', 'record']) AS address
     FROM bodies
 )
@@ -65,7 +65,11 @@ WITH listed AS (
 SELECT * EXCLUDE (found), unnest(found) AS data, generate_subscripts(found, 1) AS position FROM listed;
 DROP TABLE bodies;
 
--- One row for each tender, contract or price record named today.
+-- The control number of a price record is its tender's followed by its own sequence.
+CREATE MACRO tender_of(control) AS regexp_extract(control, '^[^/]+/[0-9]+');
+
+-- One row for each tender, contract or price record named today. A list row without a readable control number names
+-- none: the collector declares it.
 CREATE TABLE records AS
 WITH named AS (
     SELECT *, coalesce(data->>'numeroControlePNCP', data->>'numeroControlePNCPAta',
@@ -73,20 +77,21 @@ WITH named AS (
     FROM objects WHERE scope <> 'part'
 )
 SELECT kind, scope, control, url, seen_at, data::VARCHAR AS data,
-       CASE WHEN kind <> 'purchase' THEN coalesce(data->>'numeroControlePNCPCompra', data->>'numeroControlePncpCompra', left(owner, 28)) END AS purchase,
+       CASE WHEN kind <> 'purchase' THEN coalesce(data->>'numeroControlePNCPCompra', data->>'numeroControlePncpCompra', tender_of(owner)) END AS purchase,
        data->>'$.unidadeOrgao.ufSigla' AS uf,
        arg_max(CASE WHEN scope = 'list' THEN md5_number_lower(data::VARCHAR) END, seen_at) OVER (PARTITION BY kind, control) AS digest,
        try_cast(data->>'dataPublicacaoPncp' AS TIMESTAMP) AS publication,
        try_cast(data->>'dataAberturaProposta' AS TIMESTAMP) AS opening,
        try_cast(data->>'dataEncerramentoProposta' AS TIMESTAMP) AS deadline,
        try_cast(data->>'modalidadeId' AS UTINYINT) AS mode, try_cast(data->>'situacaoCompraId' AS UTINYINT) AS status
-FROM named QUALIFY row_number() OVER (PARTITION BY kind, control ORDER BY seen_at DESC, scope) = 1;
+FROM named WHERE regexp_full_match(control, '[A-Z0-9]{12}[0-9]{2}-[12]-[0-9]{6}/[0-9]+(-[0-9]{6})?')
+QUALIFY row_number() OVER (PARTITION BY kind, control ORDER BY seen_at DESC, scope) = 1;
 
 -- What the archive already knew. The newest month wins; a contract also needs its tender's row.
 -- arg_max and not a row_number() window: in DuckDB 1.5.0 the window keeps open every index file it took a row from,
 -- and a national day takes rows from thousands, past the open-file limit of 1,024 that Linux starts a process with.
 CREATE TABLE known AS
-WITH wanted AS (SELECT control FROM records UNION SELECT purchase FROM records UNION SELECT owner FROM answers UNION SELECT left(owner, 28) FROM answers),
+WITH wanted AS (SELECT control FROM records UNION SELECT purchase FROM records UNION SELECT owner FROM answers UNION SELECT tender_of(owner) FROM answers),
 newest AS (SELECT unnest(arg_max(i, month)) FROM index_before i SEMI JOIN wanted USING (control) GROUP BY control)
 SELECT * EXCLUDE (month) FROM newest;
 INSERT INTO known SELECT * EXCLUDE (month) FROM (
@@ -112,13 +117,13 @@ CREATE TABLE deletions AS
 WITH own AS (
     SELECT owner, url, seen_at, {'at': data->>'logManutencaoDataInclusao', 'type': data->>'tipoLogManutencao'} AS event
     FROM objects SEMI JOIN histories USING (owner) WHERE kind = 'event'
-      AND (data->>'categoriaLogManutencao') = CASE WHEN length(owner) > 28 THEN '2' WHEN owner[16] = '2' THEN '3' ELSE '1' END
+      AND (data->>'categoriaLogManutencao') = CASE WHEN tender_of(owner) <> owner THEN '2' WHEN owner[16] = '2' THEN '3' ELSE '1' END
 )
 SELECT owner, max(event).at::TIMESTAMP AT TIME ZONE 'America/Sao_Paulo' AS at, max(seen_at) AS seen_at, arg_max(url, seen_at) AS url
 FROM own GROUP BY owner HAVING max(event).type = '2';
 
 CREATE TABLE owners AS
-SELECT DISTINCT owner, CASE WHEN owner[16] = '2' THEN coalesce(r.purchase, k.purchase) ELSE left(owner, 28) END AS purchase
+SELECT DISTINCT owner, CASE WHEN owner[16] = '2' THEN coalesce(r.purchase, k.purchase) ELSE tender_of(owner) END AS purchase
 FROM answers a LEFT JOIN records r ON r.control = owner LEFT JOIN known k ON k.control = owner WHERE owner IS NOT NULL;
 
 CREATE TABLE today AS
@@ -137,7 +142,7 @@ SELECT kind, scope, purchase, NULL, owner, url, seen_at, NULL FROM answers a JOI
 WHERE scope = 'part' AND outcome IN ('read', 'empty')
   AND (kind = 'event' OR NOT EXISTS (FROM objects o WHERE o.url = a.url AND o.seen_at = a.seen_at))
 UNION ALL  -- a record that left PNCP: its history ends in its deletion, or its address stopped answering after any list showed it
-SELECT CASE WHEN length(owner) > 28 THEN 'price_record' WHEN owner[16] = '2' THEN 'contract' ELSE 'purchase' END, 'own', o.purchase,
+SELECT CASE WHEN tender_of(owner) <> owner THEN 'price_record' WHEN owner[16] = '2' THEN 'contract' ELSE 'purchase' END, 'own', o.purchase,
        owner, owner, d.url, greatest(d.seen_at, r.seen_at), NULL
 FROM deletions d JOIN owners o USING (owner) LEFT JOIN records r ON r.control = owner
 UNION ALL

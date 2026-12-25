@@ -5,7 +5,7 @@ import re
 from decimal import Decimal
 
 UFS = frozenset("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split())
-CONTROL_PATTERN = r"([A-Z0-9]{12}[0-9]{2})-%d-([0-9]{6})/([0-9]{4})"
+CONTROL_PATTERN = r"([A-Z0-9]{12}[0-9]{2})-%d-([0-9]{6})/([0-9]+)"
 PROCUREMENT_CONTROL = re.compile(CONTROL_PATTERN % 1)
 CONTROL_PATTERNS = {
     "compra": PROCUREMENT_CONTROL,

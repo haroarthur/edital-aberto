@@ -15,6 +15,7 @@ import pytest
 from edital_aberto import cli
 from edital_aberto import collect as collection
 from edital_aberto import collection_record as record
+from edital_aberto.collection_source import list_page
 from edital_aberto.mcp.service import Reader
 from edital_aberto.pncp import client
 from edital_aberto.tables import __main__ as table_cli
@@ -98,7 +99,7 @@ def listed(rows, total, page, size):
 
 
 def address(control, tail=""):
-    cnpj, sequence, year, ata = re.fullmatch(r"(\d{14})-[12]-(\d{6})/(\d{4})(?:-(\d{6}))?", control).groups()
+    cnpj, sequence, year, ata = re.fullmatch(r"(\d{14})-[12]-(\d{6})/(\d+)(?:-(\d{6}))?", control).groups()
     path = f"/api/pncp/v1/orgaos/{cnpj}/{'contratos' if '-2-' in control else 'compras'}/{year}/{int(sequence)}"
     return "/".join(filter(None, [path, ata and f"atas/{int(ata)}", tail]))
 
@@ -114,7 +115,7 @@ def event(captures, control, category, action, when, numbers={}):
     prefix = "contrato" if contract else "compra"
     ata = {"ataSequencial": int(control[-6:])} if control.count("-") == 3 else {}
     return recorded | ata | {
-        f"{prefix}OrgaoCnpj": control[:14], f"{prefix}Sequencial": int(control[17:23]), f"{prefix}Ano": int(control[24:28]),
+        f"{prefix}OrgaoCnpj": control[:14], f"{prefix}Sequencial": int(control[17:23]), f"{prefix}Ano": int(control[24:].split("-")[0]),
         "categoriaLogManutencao": category, "tipoLogManutencao": action, "logManutencaoDataInclusao": when} | numbers
 
 
@@ -506,6 +507,67 @@ def test_an_answer_never_enters_a_later_day_than_a_newer_one(tmp_path, captures,
         deadline, = db.execute("SELECT deadline::DATE::VARCHAR FROM read_parquet(?) WHERE control = ?",
                                [str(tmp_path / "public" / edition / "*.parquet"), OPEN]).fetchone()
     assert deadline == "2027-12-27" and newest < oldest
+
+
+def odd_year(row):
+    """The row with the year PNCP holds for a tender of Natal: 20226."""
+    control = row["numeroControlePNCP"][:-4] + "20226"
+    return row | {"numeroControlePNCP": control, "anoCompra": 20226}
+
+
+def test_a_tender_whose_year_has_five_digits_is_kept_with_its_parts(tmp_path, captures):
+    """The recorded page 153 of the open list, which one such number used to reject whole."""
+    with gzip.open(SAMPLE.with_name("open-proposals-page-153.json.gz"), "rt", encoding="utf-8") as stream:
+        body = stream.read()
+    view = list_page("open_proposals", 200, body, 153)
+    natal = "08241747000496-1-000001/20226"
+    assert len(view.rows) == 50 and natal in view.rows and not view.unreadable
+    row = odd_year(open_rows(captures)[0])
+    control = row["numeroControlePNCP"]
+    pncp = Pncp(captures)
+    pncp.show(OPEN_LIST, [row])
+    pncp.history(control, (1, 0, "2026-12-20T10:00:00"))
+    result = run(tmp_path, pncp)
+    assert result["gaps"]["differences"] == [] and result["backlog"] == {}
+    assert {tuple(asked(control, part)) for part in ("historico", "itens")} <= set(pncp.details())
+    build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
+    with duckdb.connect() as db:
+        kept = db.execute("SELECT control FROM read_parquet(?)", [str(tmp_path / f"public/index/{DAY}/*.parquet")]).fetchall()
+    assert kept == [(control,)]
+
+
+def test_a_price_record_of_a_five_digit_year_stays_with_its_tender(tmp_path, captures):
+    row = odd_year(open_rows(captures)[0])
+    control = row["numeroControlePNCP"]
+    ata = dict(numeroControlePNCPAta=control + "-000001", numeroControlePNCPCompra=control)
+    tables(tmp_path, *told([row]), *told([ata], history_at=None),
+           ("price_record_history", ORIGIN + address(ata["numeroControlePNCPAta"], "historico?pagina=1"), READ, 204, b""))
+    with duckdb.connect() as db:
+        kept = db.execute("SELECT control, purchase FROM read_parquet(?) ORDER BY control",
+                          [str(tmp_path / f"public/index/{DAY}/*.parquet")]).fetchall()
+    assert kept == [(control, None), (control + "-000001", control)]
+
+
+@pytest.mark.parametrize("number", ["sem número", None])
+def test_one_unreadable_row_is_declared_and_does_not_stop_its_list(tmp_path, captures, number):
+    rows = open_rows(captures)[:59]
+    rows[3] = rows[3] | {"numeroControlePNCP": number}
+    pncp = Pncp(captures)
+    pncp.show(OPEN_LIST, rows)
+    result = run(tmp_path, pncp)
+    assert result["open"] == {"checked": "2026-12-23"} and CONTRACT_UPDATES in pncp.paths()
+    [difference] = result["gaps"]["differences"]
+    assert (difference["list"], difference["total"], difference["distinct"], difference["unreadable"]) == (
+        "open", 59, 58, [str(number)])
+    build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
+    with duckdb.connect() as db:
+        kept, = db.execute("SELECT count(*) FROM read_parquet(?)", [str(tmp_path / f"public/index/{DAY}/*.parquet")]).fetchone()
+    assert kept == 58
+
+
+def test_a_page_of_which_no_row_can_be_read_is_not_a_reading():
+    rows = [{"numeroControle": str(n)} for n in range(2)]
+    assert list_page("open_proposals", *listed(rows, 2, 1, 50), 1) is None
 
 
 def test_a_partial_answer_is_kept_as_evidence_and_the_list_resumes_at_its_page(tmp_path, captures):
