@@ -68,9 +68,10 @@ class Dataset:
 
     def download(self, pairs):
         for key, path in pairs:
-            found = self.api.hf_hub_download(self.name, key, repo_type="dataset")
-            Path(path).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(found, path)
+            # Every caller asks for the file at its own path under some folder. Downloading into that folder keeps one
+            # copy on disk, where the library's cache would keep a second.
+            folder = Path(path).parents[len(PurePosixPath(key).parts) - 1]
+            self.api.hf_hub_download(self.name, key, repo_type="dataset", local_dir=folder)
 
     def upload(self, pairs):
         from huggingface_hub import CommitOperationAdd

@@ -57,9 +57,13 @@ jobs:
       - name: Name what was downloaded
         id: kept
         if: always()
-        run: echo "key=acervo-$(cd ~/.cache 2>/dev/null && find edital-aberto -path '*/index/*' | LC_ALL=C sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ -d ~/.cache/edital-aberto ]; then
+            files=$(cd ~/.cache && find edital-aberto -path '*/index/*' -type f | LC_ALL=C sort)
+            if [ -n "$files" ]; then echo "key=acervo-$(echo "$files" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"; fi
+          fi
       - name: Keep the downloaded files for the next run
-        if: always() && steps.kept.outputs.key != steps.downloaded.outputs.cache-matched-key
+        if: always() && steps.kept.outputs.key != '' && steps.kept.outputs.key != steps.downloaded.outputs.cache-matched-key
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/edital-aberto

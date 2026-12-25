@@ -16,7 +16,7 @@ from urllib.request import urlopen
 
 CATALOG = 'catalog.json'
 KEPT_DAYS = 30
-# The index of each edition is split by the last two digits of the tender's sequence.
+# The index of each edition is split by the last two digits of the CNPJ, the 13th and 14th of a control number.
 PARTS = [f'{n:02}' for n in range(100)]
 
 # An answer is the whole of its address: the newest one replaces what the address brought before, and a page

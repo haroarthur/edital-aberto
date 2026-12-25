@@ -42,10 +42,10 @@ Sem o estado, o registro diz quais dias estão fechados e quais partes um histó
 `.github/workflows/coleta.yml` começa de hora em hora, no minuto 17, uma execução por vez, e roda `python -m edital_aberto.daily PASTA --store hf:CONTA`. Sem `hf:`, `--store` é uma pasta, e tudo roda sem a conta.
 
 - A máquina começa vazia. A execução traz o estado gravado pela anterior, coleta por 45 minutos, lê documentos ao lado e grava o estado no fim. O resto dos 50 minutos é para publicar.
-- O PNCP tem manutenção das 4h às 5h de Brasília (resposta do ministério de 10 de dezembro de 2026, pedido de acesso à informação 18002.015781/2026-20). O tempo de coleta de uma execução acaba às 4h, e nessa hora nenhuma chamada é feita. Publicar um dia já juntado não chama o PNCP e não espera.
+- O PNCP tem manutenção das 4h às 5h de Brasília (resposta do ministério de 10 de dezembro de 2026, pedido de acesso à informação 18002.015781/2026-20). O tempo de coleta de uma execução acaba às 4h, e nessa hora nenhuma chamada é feita. Uma execução que começa nos 5 minutos anteriores também não coleta. Publicar um dia já juntado não chama o PNCP e não espera.
 - A primeira execução faz algumas chamadas de cada rota. Se o PNCP recusar alguma com 401, 403 ou 429, ela grava `refused.json` no estado e nenhuma execução chama o PNCP até alguém apagar o arquivo.
 - Quando o dia fechado está pronto, a execução o junta, grava o estado e só então publica, nesta ordem: o arquivo do registro, os arquivos das tabelas, o `catalog.json` e a remoção das pastas que ele deixou de citar. Um dia publicado nunca é reescrito. Cada passo pode ser repetido: a execução seguinte termina o que ficou pela metade.
-- No primeiro dia útil, a lista de atualização da modalidade 6 do dia fechado é lida uma segunda vez, da primeira página em diante, e o que só uma das leituras trouxe fica em `second_reading.json`, no estado.
+- No primeiro dia útil, a lista de atualização da modalidade 6 do dia fechado é lida uma segunda vez, da primeira página em diante, e o que só uma das leituras trouxe fica em `second_reading.json`, no estado. Se essa leitura não couber antes da manutenção, o dia é juntado em uma execução posterior.
 - `--rebuild` refaz as tabelas do registro inteiro e as publica.
 
 | Área | Com `hf:CONTA` | Guarda |
@@ -55,7 +55,7 @@ Sem o estado, o registro diz quais dias estão fechados e quais partes um histó
 | Estado | bucket privado `CONTA/edital-aberto-estado` | o que só a próxima execução pode ter |
 | Originais | bucket privado `CONTA/edital-aberto-originais` | os arquivos à espera de leitor melhor |
 
-O estado é gravado como um conjunto: cada arquivo leva o nome do seu conteúdo, e `manifest.json`, que os cita, vai por último. Uma gravação cortada deixa o conjunto anterior inteiro. Uma execução morta antes de gravar perde o que leu, e a seguinte pede de novo.
+O estado é gravado como um conjunto: cada arquivo leva o nome do seu conteúdo, e `manifest.json`, que os cita, vai por último. Uma gravação cortada deixa o conjunto anterior inteiro. Uma execução morta antes de gravar perde o que leu, e a seguinte pede de novo. Os originais retidos saem da máquina antes do estado que conta com eles, e os que deram lugar a outros só são apagados depois dele. Um estado mais antigo que o último dia do registro é descartado como um estado perdido, para que respostas antigas não entrem depois de dias mais novos.
 
 O fluxo reativa a si mesmo pela API do GitHub a cada execução, para que o agendamento não pare depois de 60 dias sem atividade no repositório. Que isso reinicie a contagem não foi verificado, e nenhuma dessas áreas foi usada com uma conta real.
 

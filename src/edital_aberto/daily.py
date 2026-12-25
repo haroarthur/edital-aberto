@@ -27,10 +27,14 @@ from .tables.archive import CATALOG, open_folder
 
 # PNCP's maintenance starts at this hour of Brazil and lasts one hour (LAI request 18002.015781/2026-20).
 MAINTENANCE_HOUR = 4
+# Closer to it than this, a run has no time left for calls to PNCP.
+MARGIN = timedelta(minutes=5)
 MANIFEST, BLOBS, REFUSED = "manifest.json", "blobs/", "refused.json"
 # What the next run cannot get anywhere else.
-SAVED = ("state.json", "differences.json", "second_reading.json", "staged", "responses", "documents/pages",
-         "private/documents.json", "private/done")
+# The last day this collection joined. A state that names an earlier day than the record's last is older than the archive.
+JOINED = "joined"
+COLLECTION = ("state.json", "differences.json", "second_reading.json", "staged", "responses", JOINED)
+SAVED = (*COLLECTION, "documents/pages", "private/documents.json", "private/done")
 PAGE_COLUMNS = dict(url="VARCHAR", control="VARCHAR", title="VARCHAR", at="TIMESTAMPTZ", attempt="INTEGER",
                     sha256="VARCHAR", size="BIGINT", weak="BOOLEAN", retained="BOOLEAN", unread="INTEGER",
                     readers="STRUCT(reader VARCHAR, version VARCHAR)[]", member="VARCHAR", member_sha256="VARCHAR",
@@ -43,8 +47,6 @@ SECOND_LIST = 6
 def say(**facts):
     print(canonical_json(facts), flush=True)
 
-
-# The saved state
 
 def files_under(folder):
     return [folder] if folder.is_file() else sorted(path for path in folder.rglob("*") if path.is_file())
@@ -59,8 +61,19 @@ def restore(store, work):
     return True
 
 
-def save(store, work):
-    """The manifest goes last and names every file by its content, so a save cut halfway leaves the one before it."""
+def originals_kept(work):
+    path = work / "private/documents.json"
+    return {doc["file"] for doc in json.loads(path.read_bytes())["kept"].values()} if path.exists() else set()
+
+
+def save(store, originals, work, held):
+    """Every original on this machine leaves before the state that may count on it. Of those `held` when the run
+    started, the ones that made room are deleted only after that state stopped counting on them. The manifest goes
+    last and names every file by its content, so a save cut halfway leaves the one before it."""
+    # An original is named by the 64 digits of the SHA-256 of its address.
+    local = [path for path in (work / "private").glob("*") if path.is_file() and len(path.name) == 64]
+    there = originals.list()
+    originals.upload([(path, path.name) for path in local if path.name not in there])
     saved = {}
     for path in (path for name in SAVED for path in files_under(work / name)):
         with path.open("rb") as stream:
@@ -71,23 +84,10 @@ def save(store, work):
     manifest.write_text(json.dumps({path.relative_to(work).as_posix(): key.removeprefix(BLOBS) for path, key in saved.items()}))
     store.upload([(manifest, MANIFEST)])
     store.delete(before - set(saved.values()))
+    originals.delete((held - originals_kept(work)) & originals.list())
+    for path in local:
+        path.unlink()
 
-
-def keep_originals(store, work):
-    """Send the originals that wait for a better reader to their private area, and drop those that made room."""
-    private = work / "private"
-    if not (private / "documents.json").exists():
-        return
-    kept = {doc["file"] for doc in json.loads((private / "documents.json").read_bytes())["kept"].values()}
-    there = store.list()
-    new = [private / name for name in kept - there if (private / name).is_file()]
-    store.upload([(path, path.name) for path in new])
-    store.delete(there - kept)
-    for name in kept:
-        (private / name).unlink(missing_ok=True)
-
-
-# The published tables and the record
 
 def read_catalog(public, work):
     if CATALOG not in public.list(CATALOG):
@@ -112,9 +112,10 @@ def tables(*arguments):
 def join(work, day):
     """Turn what was read into the files of one day, with the lists that fell short since the last one."""
     join_day(work, day)
+    (work / JOINED).write_text(day.isoformat())
     folder, differences = work / "staged" / day.isoformat(), work / "differences.json"
     found = json.loads(differences.read_bytes()) if differences.exists() else None
-    (folder / "differences.json").write_text(json.dumps(dict(gaps=dict(differences=found))))
+    (folder / "differences.json").write_text(json.dumps(dict(gaps=dict(differences=found or []))))
     differences.unlink(missing_ok=True)
     if pages := sorted((work / "documents/pages").glob("*.jsonl")):
         with duckdb.connect(config={"threads": 2}) as db:
@@ -135,12 +136,14 @@ def finish_days(work, record, public, address):
         if not catalog or catalog["last_day"] < folder.name:
             if not joined.exists():
                 continue
-            if key in record.list(key):
-                # A published file is never rewritten: the one already there is the day.
+            files, pages = [(joined, key)], folder / "pages.parquet"
+            if pages.exists():
+                files.append((pages, "pages/" + key.removeprefix("responses/")))
+            there = {name for _, name in files if name in record.list(name)}
+            # A published file is never rewritten: the one already there is the day.
+            record.upload([(path, name) for path, name in files if name not in there])
+            if key in there:
                 record.download([(key, joined)])
-            else:
-                pages = folder / "pages.parquet"
-                record.upload([(joined, key)] + ([(pages, "pages/" + key.removeprefix("responses/"))] if pages.exists() else []))
             with TemporaryDirectory(dir=work, prefix=".publish-") as out:
                 tables(out, "--day", joined, "--report", folder / "differences.json",
                        *(("--published", address) if catalog else ()))
@@ -158,8 +161,6 @@ def rebuild(where, work):
         tables(out, "--rebuild", work / "rebuild/responses")
         publish(public, Path(out))
 
-
-# PNCP
 
 class Refused(Exception):
     pass
@@ -207,7 +208,7 @@ def probe(transport, day):
             raise Refused(f"o PNCP recusou um arquivo com {status}")
 
 
-def second_reading(work, day, transport):
+def second_reading(work, day, transport, now, closing):
     """Read one of the day's lists again, first page first, and say which records the first reading did not bring."""
     filters = dates(day, day) | {"codigoModalidadeContratacao": SECOND_LIST}
     wanted = f"dataInicial={filters['dataInicial']}&dataFinal={filters['dataFinal']}&codigoModalidadeContratacao={SECOND_LIST}&"
@@ -221,6 +222,8 @@ def second_reading(work, day, transport):
                         first.update(view.rows)
     second, page, pages = set(), 1, 1
     while page <= pages:
+        if now() >= closing:
+            return
         url, params = request("updates", None, page, filters)
         status, _, body = transport(url, params, max_retries=3, before_attempt=lambda: None, on_attempt=lambda *_: None,
                                     throttle=lambda: time.sleep(e.COLLECTION_INTERVALS["updates"]))
@@ -234,8 +237,6 @@ def second_reading(work, day, transport):
     (work / "second_reading.json").write_text(json.dumps(found))
     say(second_reading=found)
 
-
-# One run
 
 def read_documents(work, seconds, source):
     state = work / "private/documents.json"
@@ -252,6 +253,28 @@ def stop(reader):
     except subprocess.TimeoutExpired:
         reader.kill()
         return reader.wait()
+
+
+def open_work(record, state, work):
+    """Bring back the saved state. One older than the archive would join answers older than days already recorded, so
+    it is dropped as a lost one is: the collection starts again from the record, which it then has to download."""
+    restored = restore(state, work)
+    keys = sorted(record.list("responses/"))
+    if not keys:
+        return []
+    last = keys[-1].removeprefix("responses/").removesuffix(".parquet").replace("/", "-")
+    joined = work / JOINED
+    if restored and last > (joined.read_text() if joined.exists() else ""):
+        say(discarded="o estado gravado é mais antigo que o último dia do registro")
+        for name in COLLECTION:
+            shutil.rmtree(work / name, ignore_errors=True)
+            if (work / name).is_file():
+                (work / name).unlink()
+    if (work / "state.json").exists():
+        return []
+    record.download([(key, work / key) for key in keys])
+    joined.write_text(last)
+    return [work / key for key in keys]
 
 
 def find_documents(work):
@@ -278,12 +301,13 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
     if REFUSED in state.list(REFUSED):
         say(stopped=f"o PNCP recusou as primeiras chamadas; apague {REFUSED} do estado para tentar de novo")
         return 1
-    restore(state, work)
+    recovery = open_work(record, state, work)
+    held = originals_kept(work)
     local = now().astimezone(BRAZIL)
     day = local.date() - timedelta(days=1)
     closing = local.replace(hour=MAINTENANCE_HOUR, minute=0, second=0, microsecond=0)
     closing += timedelta(days=1) if local >= closing else timedelta()
-    maintenance = local.hour == MAINTENANCE_HOUR
+    maintenance = local.hour == MAINTENANCE_HOUR or closing - local < MARGIN
     catalog = read_catalog(public, work)
     if not (work / "state.json").exists() and not catalog and not maintenance:
         try:
@@ -296,15 +320,10 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
     failed = False
     try:
         finish_days(work, record, public, address)
-        seconds = int(min(seconds - (time.monotonic() - started), (closing - local).total_seconds()))
+        seconds = int(min(seconds - (time.monotonic() - started), (closing - now()).total_seconds()))
         if maintenance or seconds <= 0:
             say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
             return 0
-        recovery = []
-        if catalog and not (work / "state.json").exists():
-            keys = sorted(record.list("responses/"))
-            recovery = [work / key for key in keys]
-            record.download(list(zip(keys, recovery)))
         reader = read_documents(work, seconds, documents)
         try:
             report = collect(work, day, seconds, transport=transport, now=now, published=address)
@@ -321,16 +340,18 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
         differences.write_text(json.dumps(kept_differences(before, report["gaps"]["differences"], None)))
         catalog = read_catalog(public, work)
         if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
-            if day.weekday() < 5 and not (work / "second_reading.json").exists():
-                second_reading(work, day, transport)
-            join(work, day)
-            # The joined file is saved before anything outside can see it, so a day is never joined twice.
-            save(state, work)
-            finish_days(work, record, public, address)
+            due = day.weekday() < 5 and not (work / "second_reading.json").exists()
+            # A second reading that no longer fits before the maintenance takes the day with it to a later run.
+            if not (due and now() >= closing - MARGIN):
+                if due:
+                    second_reading(work, day, transport, now, closing)
+                join(work, day)
+                # The joined file is saved before anything outside can see it, so a day is never joined twice.
+                save(state, originals, work, held)
+                finish_days(work, record, public, address)
         failed = failed or bool(report["certificate"])
     finally:
-        keep_originals(originals, work)
-        save(state, work)
+        save(state, originals, work, held)
     return int(failed)
 
 

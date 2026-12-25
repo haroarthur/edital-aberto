@@ -1,6 +1,7 @@
 """The scheduled run of specs/collection.md, on answers recorded from PNCP, each run on a new machine."""
 import json
-from datetime import timedelta
+import shutil
+from datetime import date, timedelta
 from hashlib import sha256
 from itertools import count
 
@@ -11,7 +12,8 @@ from edital_aberto import daily, stores
 from edital_aberto.documents.run import run as documents
 from edital_aberto.pncp import endpoints
 
-from test_collect import NOW, OPEN, OPEN_LIST, UPDATES, Killed, Pncp, address, captures, open_rows, row_of  # noqa: F401
+from test_collect import (NOW, OPEN, OPEN_LIST, UPDATES, Killed, Pncp, address, captures, open_rows, row_of,  # noqa: F401
+                          rows_of)
 from test_documents import FIXTURES, capture
 
 
@@ -42,6 +44,10 @@ class Machines:
     def open_controls(self):
         files = [str(path) for path in (self.store / "public/open").rglob("*.parquet")]
         return duckdb.execute("SELECT DISTINCT purchase FROM read_parquet(?) ORDER BY 1", [files]).fetchall()
+
+    def state(self, name):
+        digest = json.loads((self.store / "state/manifest.json").read_bytes()).get(name)
+        return digest and json.loads((self.store / "state/blobs" / digest).read_bytes())
 
     def saved(self):
         return set(json.loads((self.store / "state/manifest.json").read_bytes()))
@@ -148,16 +154,154 @@ def test_a_refusal_of_the_first_calls_stops_the_collection(tmp_path, captures):
     assert pncp.calls == [] and not machines.files("record")
 
 
-def test_no_call_is_made_during_the_maintenance_hour(tmp_path, captures):
+@pytest.mark.parametrize("minutes", [57, 80])  # 03:57 and 04:20 in Brasília
+def test_no_call_is_made_during_the_maintenance_hour(tmp_path, captures, minutes):
     """Ministry's reply, LAI request 18002.015781/2026-20: PNCP has maintenance from 4 to 5 AM in Brasília."""
     pncp = source(captures)
     machines = Machines(tmp_path, pncp)
-    pncp.now = NOW + timedelta(minutes=80)  # 04:20 in Brasília
+    pncp.now = NOW + timedelta(minutes=minutes)
     assert machines.run() == 0
     assert pncp.calls == []
-    pncp.now += timedelta(hours=1)
+    pncp.now += timedelta(hours=2)
     assert machines.run() == 0
     assert pncp.calls and machines.catalog()["days"] == ["2026-12-22"]
+
+
+def test_a_run_that_reaches_the_maintenance_hour_before_collecting_makes_no_call(tmp_path, captures, monkeypatch):
+    """Goal: the daily work waits through the maintenance. The time before the first call counts, however long."""
+    pncp = source(captures)
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+    pncp.calls.clear()
+    pncp.now = NOW + timedelta(days=1, minutes=17)  # 03:17 in Brasília
+    download = stores.Folder.download
+
+    def slow(store, pairs):
+        # The published catalog arrives only after 04:00.
+        if any(key == "catalog.json" for key, _ in pairs):
+            pncp.now = NOW + timedelta(days=1, minutes=65)
+        download(store, pairs)
+
+    monkeypatch.setattr(stores.Folder, "download", slow)
+    assert machines.run() == 0
+    assert pncp.calls == []
+
+
+def short(rows):
+    """A list that reports one record more than it ever gives."""
+    return rows + rows[:1]
+
+
+def declared(machines):
+    return [(row["list"], row.get("day")) for row in machines.catalog()["differences"] or []]
+
+
+def overtaken(pncp):
+    """The maintenance hour arrives while the collection is reading: the second time the last list of the first calls is asked."""
+    asked = []
+
+    def stop(path):
+        asked.extend([path] * (path == "atas/atualizacao"))
+        if len(asked) == 2:
+            pncp.now = NOW + timedelta(minutes=65)
+
+    pncp.stop = stop
+
+
+def test_a_collection_that_ends_in_maintenance_reads_again_later_and_keeps_what_fell_short(tmp_path, captures):
+    """Goal: the second reading of the first working day waits through the maintenance, and every closed day that fell
+    short stays declared (specs/collection.md), though later runs read the same list again."""
+    pncp = source(captures)
+    pncp.show(UPDATES, short(rows_of(captures, 73)[:3]), mode=7)
+    machines = Machines(tmp_path, pncp)
+    pncp.now = NOW + timedelta(minutes=17)  # 03:17 in Brasília
+    overtaken(pncp)
+    assert machines.run() == 0
+    assert machines.files("record") == {} and machines.state("second_reading.json") is None
+
+    pncp.stop = lambda path: None
+    pncp.now = NOW + timedelta(days=1)
+    assert machines.run() == 0
+    assert machines.catalog()["days"] == ["2026-12-23"] and machines.state("second_reading.json")["day"] == "2026-12-23"
+    assert declared(machines) == [("updates:7", "2026-12-22"), ("updates:7", "2026-12-23")]
+
+
+def test_a_comparison_that_is_whole_again_is_no_longer_declared(tmp_path, captures):
+    """specs/mcp.md: a comparison without a day is declared only until the next report."""
+    pncp = source(captures)
+    pncp.show(OPEN_LIST, short(open_rows(captures)[:20]))
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+    undated = lambda: [name for name, day in declared(machines) if day is None]
+    assert undated() == ["open"]
+    pncp.show(OPEN_LIST, open_rows(captures)[:20])
+    pncp.now += timedelta(days=8)  # the open list is compared once a week
+    # Some tenders that fell due meanwhile answer nothing, and the day is ready once they are declared gaps.
+    for _ in range(12):
+        assert machines.run() == 0
+        pncp.now += timedelta(hours=2)
+    assert len(machines.catalog()["days"]) > 1 and undated() == []
+
+
+def test_the_first_working_day_reads_one_list_a_second_time(tmp_path, captures, monkeypatch):
+    """Goal: on the first live working day, compare one list read last page first with a second reading."""
+    pncp = source(captures)
+    first, second = rows_of(captures, 73)[:2]
+    pncp.show(UPDATES, [first], mode=6)
+    read_again = daily.second_reading
+
+    def a_record_later(*arguments):
+        pncp.show(UPDATES, [first, second], mode=6)
+        read_again(*arguments)
+
+    monkeypatch.setattr(daily, "second_reading", a_record_later)
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+    found = machines.state("second_reading.json")
+    assert (found["day"], found["list"], found["first"], found["second"]) == ("2026-12-22", "updates:6", 1, 2)
+    assert (found["only_first"], found["only_second"]) == ([], [second["numeroControlePNCP"]])
+    pncp.now += timedelta(days=1)
+    assert machines.run() == 0
+    assert machines.state("second_reading.json") == found
+
+
+def test_a_lost_state_is_recovered_from_the_record_and_the_tables(tmp_path, captures):
+    """specs/collection.md: without the state, the record says which days are closed; without one of the record and the
+    tables, the collection stops instead of starting the archive again."""
+    machines = Machines(tmp_path, source(captures))
+    assert machines.run() == 0
+    first = machines.files("record")
+    shutil.rmtree(machines.store / "state")
+    machines.pncp.now += timedelta(days=1)
+    assert machines.run() == 0
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"] and first.items() <= machines.files("record").items()
+
+    shutil.rmtree(machines.store / "state")
+    (machines.store / "public/catalog.json").unlink()
+    machines.pncp.now += timedelta(days=1)
+    with pytest.raises(ValueError, match="o estado se perdeu"):
+        machines.run()
+
+
+def test_a_state_older_than_the_record_never_returns_its_answers(tmp_path, captures):
+    """Goal: each day is added once. Answers older than a recorded day must not enter a later one."""
+    pncp = source(captures)
+    machines = Machines(tmp_path, pncp)
+    pncp.now = NOW + timedelta(minutes=17)  # 03:17 in Brasília: collected, and left for later by the maintenance
+    overtaken(pncp)
+    assert machines.run() == 0
+    shutil.copytree(machines.store / "state", tmp_path / "older")
+    pncp.stop = lambda path: None
+    pncp.now = NOW + timedelta(hours=2)
+    assert machines.run() == 0 and machines.catalog()["days"] == ["2026-12-22"]
+    shutil.rmtree(machines.store / "state")
+    shutil.copytree(tmp_path / "older", machines.store / "state")
+
+    pncp.now = NOW + timedelta(days=1)
+    assert machines.run() == 0
+    times = [duckdb.execute("SELECT min(epoch(seen_at)), max(epoch(seen_at)) FROM read_parquet(?)",
+                            [str(machines.store / f"record/responses/2026/12/{day}.parquet")]).fetchone() for day in (22, 23)]
+    assert times[0][1] < times[1][0]
 
 
 def test_pages_enter_the_record_and_originals_stay_private(tmp_path, captures):
@@ -182,7 +326,6 @@ def test_pages_enter_the_record_and_originals_stay_private(tmp_path, captures):
     assert scan not in [*machines.files("record").values(), *machines.files("public").values()]
     assert not [path for path in machines.saved() if path.startswith("documents/pages")]
 
-    # The tender changes and names the same file again.
     pncp.now = NOW + timedelta(days=2)
     pncp.history(OPEN, (6, 0, "2026-12-22T10:00:00"), (6, 0, "2026-12-24T23:00:00"))
     pncp.show(UPDATES, [row_of(captures, OPEN) | dict(dataAtualizacaoGlobal="2026-12-24T23:00:00")], mode=8)
@@ -191,6 +334,69 @@ def test_pages_enter_the_record_and_originals_stay_private(tmp_path, captures):
     assert machines.run() == 0
     assert [path for path, _ in pncp.calls].count("orgaos/77778819000109/compras/2026/43/arquivos") == 2
     assert not {"pages/2026/12/24.parquet", "pages/2026/12/25.parquet"} & set(machines.files("record"))
+
+
+def scanned(tmp_path, captures):
+    """An open tender naming one scanned file, whose original the reader retains."""
+    scan = next(FIXTURES.glob("*proposal-page-1.pdf")).read_bytes()
+    url = "https://pncp.gov.br/pncp-api/v1/orgaos/77778819000109/compras/2026/43/arquivos/1"
+    offline = tmp_path / "offline"
+    offline.mkdir()
+    (offline / sha256(url.encode()).hexdigest()).write_bytes(scan)
+    pncp = source(captures)
+    pncp.history(OPEN, (6, 0, "2026-12-22T10:00:00"))
+    listing = json.loads(capture(dict(url=url, titulo="proposta.pdf"), "procurement_documents")["body"])
+    pncp.answers[address(OPEN, "arquivos")] = 200, json.dumps(listing).encode()
+    return Machines(tmp_path, pncp, documents=("--offline-files", str(offline))), {sha256(url.encode()).hexdigest(): scan}
+
+
+@pytest.mark.parametrize("dies_at", ["pages/", "catalog.json"])
+def test_a_run_that_dies_while_publishing_loses_neither_an_original_nor_the_pages(tmp_path, captures, monkeypatch, dies_at):
+    """specs/documents.md: a weak file's original is retained; the record keeps its pages."""
+    machines, original = scanned(tmp_path, captures)
+    assert machines.run() == 0
+    upload, dead = stores.Folder.upload, []
+
+    def dying(store, pairs):
+        if dead or any(key.startswith(dies_at) for _, key in pairs):
+            upload(store, [] if dead else [(path, key) for path, key in pairs if not key.startswith(dies_at)])
+            dead.append(True)
+            raise Killed
+        upload(store, pairs)
+
+    # The run that reads the file also closes a day, and dies with that day half published.
+    machines.pncp.now = NOW + timedelta(days=1)
+    with monkeypatch.context() as patch:
+        patch.setattr(stores.Folder, "upload", dying)
+        with pytest.raises(Killed):
+            machines.run()
+    machines.pncp.now += timedelta(hours=2)
+    assert machines.run() == 0
+    assert machines.files("originals") == original
+    assert "pages/2026/12/23.parquet" in machines.files("record")
+
+
+def test_a_reader_killed_between_files_keeps_what_it_had_read(tmp_path):
+    """specs/documents.md: the next run reconciles the readings already written with the state."""
+    scan = next(FIXTURES.glob("*proposal-page-1.pdf")).read_bytes()
+    urls = [f"https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos/{n}" for n in (16, 17)]
+    listings = [capture(dict(url=url, titulo="proposta.pdf"), "procurement_documents") | dict(url=url.rsplit("/", 1)[0] + f"?{n}")
+                for n, url in enumerate(urls)]
+    folder, private = tmp_path / "record", tmp_path / "private"
+    read = []
+
+    def killed(url):
+        if read:
+            raise Killed
+        read.append(url)
+        return 200, {}, scan
+
+    with pytest.raises(Killed):
+        documents(listings, folder, private, transport=killed)
+    (folder / "pages/cut-0.tmp").write_bytes(b'{"url"')
+    documents([], folder, private, transport=lambda url: (200, {}, scan))
+    assert sorted(json.loads((private / "documents.json").read_bytes())["kept"]) == urls
+    assert not list((folder / "pages").glob("*.tmp"))
 
 
 def test_a_weak_reading_without_its_original_is_read_again_from_the_record(tmp_path):

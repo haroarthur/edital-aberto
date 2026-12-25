@@ -141,6 +141,9 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
     pending, kept = state['pending'], state['kept']
     done = private / 'done'
     done.mkdir(exist_ok=True)
+    # A killed run leaves the file it was writing.
+    for partial in pages.glob('*.tmp'):
+        partial.unlink()
     discover(responses, pending)
     for url in already_read(done, pending):
         del pending[url]
@@ -154,6 +157,7 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
 
     jobs = read_again(receipts) | kept if reread else pending
     report = dict(read=0, pending=0, gaps=0)
+    finished = []
     for url in sorted(jobs, key=priority):
         if time.monotonic() >= deadline:
             break
@@ -205,10 +209,12 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
             kept[url] = {**doc, **receipt, 'file': key}
         if url in pending:
             del pending[url]
-            with (done / f'{now:%Y-%m}.bin').open('ab') as file:
-                file.write(url_hash(url))
+            finished.append(url_hash(url))
         report['read'] += 1
         report['gaps'] += bool(receipt['unread'] or receipt['weak'] and not receipt['retained'])
     atomic(statefile, encode(state))
+    # Only after the state: a run killed before this finds the file still pending and takes its reading from the pages.
+    with (done / f'{now:%Y-%m}.bin').open('ab') as file:
+        file.write(b''.join(finished))
     report['pending'] = len(pending)
     return report
