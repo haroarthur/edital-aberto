@@ -26,9 +26,9 @@ from edital_aberto.tables.archive import (
 EMPTY = dict(build=None, first_day=None, last_day=None, days=[], gaps=[], differences=None)
 INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
     opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR,
-    history_at TIMESTAMPTZ, days DATE[], checked_at TIMESTAMPTZ, months VARCHAR[],
+    history_at TIMESTAMPTZ, days DATE[], checked_at TIMESTAMPTZ, months VARCHAR[], event_months VARCHAR[],
     has_item BOOLEAN, has_result BOOLEAN, has_gap BOOLEAN"""
-ROWS = 'kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, data VARCHAR'
+ROWS = 'kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, part_date DATE, data VARCHAR'
 # Within the free GitHub machine: 4 processors, 16 GB of memory, 14 GB of disk.
 LIMITS = dict(threads=4, memory_limit='4GB', max_temp_directory_size='8GB', preserve_insertion_order=False)
 
@@ -71,8 +71,12 @@ def init_lake(db):
     db.execute('ALTER TABLE lake.changes SET PARTITIONED BY (year(day), month(day))')
     db.execute(f'CREATE TEMP TABLE empty_rows ({ROWS})')
     for kind in DAY_KINDS:
-        db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, "empty_rows")}) LIMIT 0')
-        db.execute(f'ALTER TABLE lake.{kind} SET PARTITIONED BY (year(seen_at), month(seen_at))')
+        if kind in OPEN_KINDS:
+            db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, "empty_rows", extra=", part_date")}) LIMIT 0')
+            db.execute(f'ALTER TABLE lake.{kind} SET PARTITIONED BY (year(part_date), month(part_date))')
+        else:
+            db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, "empty_rows")}) LIMIT 0')
+            db.execute(f'ALTER TABLE lake.{kind} SET PARTITIONED BY (year(seen_at), month(seen_at))')
 
 
 def table_columns(db, table):
@@ -114,26 +118,47 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             db.execute(f'SET VARIABLE {name} = ?', [value])
         db.execute(sql('answers.sql'))
 
-        # Stage and bound one contiguous UTC month span [min_month, max_month] so DuckDB pushes the filter down to DuckLake.
-        touched_months = {day.strftime('%Y-%m'), (day + timedelta(days=1)).strftime('%Y-%m')}
+        # Stage and bound contiguous month spans independently for OPEN_KINDS (by deadline part_date), event (by seen_at), and changes (by day).
+        part_months = set()
         for (m,) in db.execute("""SELECT DISTINCT unnest(months) FROM known
                 WHERE purchase IS NULL AND months IS NOT NULL
                   AND control IN (SELECT purchase FROM today)""").fetchall():
             if m:
-                touched_months.add(m)
-        for (m,) in db.execute("SELECT DISTINCT strftime(timezone('UTC', seen_at), '%Y-%m') FROM today WHERE seen_at IS NOT NULL").fetchall():
+                part_months.add(m)
+        for (m,) in db.execute("""SELECT DISTINCT strftime(coalesce(r.deadline::DATE, k.deadline::DATE, timezone('UTC', t.seen_at)::DATE), '%Y-%m')
+                FROM (SELECT purchase, min(seen_at) AS seen_at FROM today GROUP BY purchase) t
+                LEFT JOIN known k ON k.control = t.purchase
+                LEFT JOIN records r ON r.control = t.purchase""").fetchall():
             if m:
-                touched_months.add(m)
-        staged_months = month_span(touched_months)
+                part_months.add(m)
+        if not part_months:
+            part_months.add(day.strftime('%Y-%m'))
+        staged_part_months = month_span(part_months)
+
+        event_months = {day.strftime('%Y-%m'), (day + timedelta(days=1)).strftime('%Y-%m')}
+        for (m,) in db.execute("""SELECT DISTINCT unnest(event_months) FROM known
+                WHERE purchase IS NULL AND event_months IS NOT NULL
+                  AND control IN (SELECT purchase FROM today WHERE kind = 'event')""").fetchall():
+            if m:
+                event_months.add(m)
+        for (m,) in db.execute("SELECT DISTINCT strftime(timezone('UTC', seen_at), '%Y-%m') FROM today WHERE kind = 'event' AND seen_at IS NOT NULL").fetchall():
+            if m:
+                event_months.add(m)
+        staged_event_months = month_span(event_months)
+        changes_months = [day.strftime('%Y-%m')]
+
         if published is not None:
-            stage_months_for_write(published, root, staged_months, allow_http=allow_http, db=db)
+            stage_months_for_write(published, root, staged_part_months, allow_http=allow_http, db=db, tables=set(OPEN_KINDS))
+            stage_months_for_write(published, root, staged_event_months, allow_http=allow_http, db=db, tables={'event'})
+            stage_months_for_write(published, root, changes_months, allow_http=allow_http, db=db, tables={'changes'})
 
-        month_bound = month_ranges_sql(staged_months, 'seen_at')
-        target_bound = month_ranges_sql(staged_months, 'target.seen_at')
+        part_bound = month_ranges_sql(staged_part_months, 'part_date', date_type=True)
+        target_bound = month_ranges_sql(staged_part_months, 'target.part_date', date_type=True)
+        event_bound = month_ranges_sql(staged_event_months, 'e.seen_at')
 
-        # Load the previous state of every tender touched today, bounded to the contiguous staged_months span (months outside it stay unloaded).
+        # Load the previous state of every tender touched today, bounded to the contiguous staged_part_months span (months outside it stay unloaded).
         unions = ' UNION ALL '.join(
-            f"SELECT '{kind}' AS kind, purchase, entity, url, seen_at, data FROM lake.{kind} WHERE ({month_bound}) AND purchase IN (SELECT purchase FROM today)"
+            f"SELECT '{kind}' AS kind, purchase, entity, url, seen_at, part_date, data FROM lake.{kind} WHERE ({part_bound}) AND purchase IN (SELECT purchase FROM today)"
             for kind in OPEN_KINDS)
         db.execute(f'CREATE TABLE before AS {unions}')
         db.execute(sql('day.sql'))
@@ -150,14 +175,14 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
                 delete_counts[kind] = db.execute(f'SELECT count(*) FROM del_{kind}').fetchone()[0]
             changed_rows = f"""(SELECT s.* FROM state s
                 LEFT JOIN before b ON b.kind = s.kind AND b.purchase = s.purchase AND b.entity = s.entity
-                WHERE s.kind = '{kind}' AND (b.purchase IS NULL OR b.data IS DISTINCT FROM s.data OR b.seen_at IS DISTINCT FROM s.seen_at OR b.url IS DISTINCT FROM s.url))"""
-            db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, changed_rows)}) ORDER BY purchase, entity")
+                WHERE s.kind = '{kind}' AND (b.purchase IS NULL OR b.data IS DISTINCT FROM s.data OR b.seen_at IS DISTINCT FROM s.seen_at OR b.url IS DISTINCT FROM s.url OR b.part_date IS DISTINCT FROM s.part_date))"""
+            db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, changed_rows, extra=', part_date')}) ORDER BY part_date, purchase, entity")
             staged_counts[kind] = db.execute(f'SELECT count(*) FROM staged_{kind}').fetchone()[0]
 
         new_events = f"""(SELECT t.kind, t.purchase, t.entity, t.url, t.seen_at, t.data
             FROM today t
             WHERE t.kind = 'event' AND t.data IS NOT NULL
-              AND NOT EXISTS (SELECT 1 FROM lake.event e WHERE ({month_ranges_sql(touched_months, 'e.seen_at')}) AND e.purchase = t.purchase AND e.data = t.data))"""
+              AND NOT EXISTS (SELECT 1 FROM lake.event e WHERE ({event_bound}) AND e.purchase = t.purchase AND e.data = t.data))"""
         db.execute(f"CREATE OR REPLACE TEMP TABLE staged_events AS SELECT * EXCLUDE (kind) FROM ({shaped('event', new_events)}) ORDER BY purchase, seen_at, entity")
         event_count = db.execute('SELECT count(*) FROM staged_events').fetchone()[0]
         index_count = db.execute('SELECT count(*) FROM index_rows').fetchone()[0]

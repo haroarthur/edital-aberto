@@ -559,15 +559,16 @@ def test_tables_published_over_http_stages_selectively_and_validates_files(food,
         attach_lake(db, food / 'published', alias='lake', read_only=False)
         db.execute("""INSERT INTO lake.purchase
             SELECT * REPLACE ('00918900000112-1-000077/2026' AS purchase, '00918900000112-1-000077/2026' AS entity,
-                              TIMESTAMPTZ '2026-10-15 12:00:00+00' AS seen_at)
+                              TIMESTAMPTZ '2026-10-15 12:00:00+00' AS seen_at, DATE '2026-10-15' AS part_date)
             FROM lake.purchase LIMIT 1""")
         db.execute("CALL ducklake_flush_inlined_data('lake')")
         db.execute('DETACH lake')
 
-    # Day 2 (2027-02-10) over HTTP --published touches FOOD (2026-12 and 2027-02, spanning untouched 2027-01, skipping 2026-10).
+    # Day 2 (2027-02-10) over HTTP --published moves FOOD's deadline to 2027-03 (spanning untouched 2027-02, skipping 2026-10).
     updated = [row | dict(valorTotal=row['valorTotal'] + 10) for row in many]
     extra_event = [alive_events[0] | dict(logManutencaoDataInclusao='2027-02-10T10:00:00', tipoLogManutencaoNome='Alteração')]
     day2 = write_day(tmp_path, '2027-02-10', [
+        listed(dataEncerramentoProposta='2027-03-15T08:30:00'),
         ('items', ITEMS_URL.format(1), 200, json.dumps(updated)),
         ('procurement_history', PURCHASE + '/historico', 200, json.dumps(alive_events + extra_event)),
     ])
@@ -1007,6 +1008,25 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
     assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'
 
 
+def test_deadline_change_moves_tender_and_its_parts_to_new_month_partition(food, site):
+    """When a tender's deadline moves to a later month, its purchase and previously read items move to the new partition and old months are skipped."""
+    folder = food / 'published'
+    # Initially FOOD has deadline 2027-01-21 (partition 2027-01). Move deadline to 2027-04-15 without resending items.
+    publish(food, '2026-12-24', listed(dataEncerramentoProposta='2027-04-15T08:30:00'))
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        [months] = db.execute('SELECT months FROM lake.records WHERE control = ?', [FOOD]).fetchone()
+        item_parts = db.execute('SELECT DISTINCT strftime(part_date, \'%Y-%m\') FROM lake.item WHERE purchase = ?', [FOOD]).fetchall()
+        db.execute('DETACH lake')
+    assert months == ['2027-04'], months
+    assert item_parts == [('2027-04',)], item_parts
+    site.asked.clear()
+    hits = reader(site.url, '2027-04-01T09:00', allow_http=True).ask('search', dict(words='patinho'))['resultados']
+    assert [h['numeroControlePNCP'] for h in hits] == [FOOD]
+    assert not any('year=2027/month=1' in p for p in site.asked), site.asked
+
+
 def test_a_day_reads_36_monthly_partitions_within_128_open_files(tmp_path):
     """specs/architecture.md: a normal day stays within a tight 128-file descriptor limit even across 36 monthly partitions."""
     pytest.importorskip('resource')
@@ -1026,7 +1046,8 @@ def test_a_day_reads_36_monthly_partitions_within_128_open_files(tmp_path):
             db.execute(f"""INSERT INTO lake.purchase
                 SELECT * REPLACE (printf('00918900000112-1-%06d/%04d', 100000 + {m}, {y}) AS purchase,
                                   printf('00918900000112-1-%06d/%04d', 100000 + {m}, {y}) AS entity,
-                                  TIMESTAMPTZ '{y:04d}-{mo:02d}-15 12:00:00+00' AS seen_at)
+                                  TIMESTAMPTZ '{y:04d}-{mo:02d}-15 12:00:00+00' AS seen_at,
+                                  DATE '{y:04d}-{mo:02d}-15' AS part_date)
                 FROM lake.purchase LIMIT 1""")
         db.execute("CALL ducklake_flush_inlined_data('lake')")
         db.execute('DETACH lake')

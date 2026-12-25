@@ -3,7 +3,18 @@
 
 CREATE VIEW both_days AS SELECT kind, purchase, entity, url, seen_at, data FROM before
 UNION ALL SELECT kind, purchase, entity, url, seen_at, data FROM today WHERE kind <> 'event' OR data IS NULL;
-CREATE TABLE state AS FROM current_rows('both_days');
+CREATE TABLE state AS
+WITH raw_state AS (FROM current_rows('both_days')),
+tender_part AS (
+    SELECT s.purchase,
+           coalesce(r.deadline::DATE, k.deadline::DATE, min(timezone('UTC', s.seen_at)::DATE)) AS part_date
+    FROM raw_state s
+    LEFT JOIN known k ON k.control = s.purchase
+    LEFT JOIN records r ON r.control = s.purchase
+    GROUP BY s.purchase, r.deadline, k.deadline
+)
+SELECT s.kind, s.purchase, s.entity, s.url, s.seen_at, tp.part_date, s.data
+FROM raw_state s JOIN tender_part tp USING (purchase);
 
 -- A key only the own address has is not a change: NULL <> value is NULL.
 CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR <> (new->field)::VARCHAR)) > 0;
@@ -43,7 +54,7 @@ WITH absences AS (SELECT owner, max(seen_at) AS at FROM answers WHERE outcome = 
 part_checks AS (SELECT purchase AS control, max(seen_at) AS at FROM today WHERE kind NOT IN ('gap', 'event') GROUP BY purchase),
 tender_facts AS (
     SELECT purchase AS control,
-           list_sort(list_distinct(list(strftime(timezone('UTC', seen_at), '%Y-%m')))) AS months,
+           list_sort(list_distinct(list(strftime(part_date, '%Y-%m')))) AS months,
            bool_or(kind = 'item') AS has_item,
            bool_or(kind = 'result') AS has_result,
            bool_or(kind = 'gap' AND data IS NOT NULL) AS has_gap
@@ -76,8 +87,9 @@ SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, abs
        CASE WHEN t.parent IS NULL THEN if(t.control IN (SELECT purchase FROM day_rows),
             list_append(coalesce(k.days, []), getvariable('day')), k.days) END AS days,
        greatest(k.checked_at, k.seen_at, r.seen_at, absent_at, p.at) AS checked_at,
+       CASE WHEN t.parent IS NULL THEN coalesce(tf.months, k.months) END AS months,
        CASE WHEN t.parent IS NULL THEN list_sort(list_distinct(list_concat(
-            coalesce(k.months, []::VARCHAR[]), coalesce(tf.months, []::VARCHAR[]), coalesce(em.months, []::VARCHAR[])))) END AS months,
+            coalesce(k.event_months, []::VARCHAR[]), coalesce(em.months, []::VARCHAR[])))) END AS event_months,
        CASE WHEN t.parent IS NULL THEN coalesce(tf.has_item, k.has_item, false) END AS has_item,
        CASE WHEN t.parent IS NULL THEN coalesce(tf.has_result, k.has_result, false) END AS has_result,
        CASE WHEN t.parent IS NULL THEN coalesce(tf.has_gap, k.has_gap, false) END AS has_gap

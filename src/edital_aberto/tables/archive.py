@@ -128,13 +128,15 @@ def month_span(months):
     return out
 
 
-def month_ranges_sql(months, column='seen_at'):
-    """Build one contiguous UTC TIMESTAMPTZ range predicate [min_month, max_month+1) so DuckDB pushes it down to DuckLake."""
+def month_ranges_sql(months, column='seen_at', *, date_type=False):
+    """Build one contiguous range predicate [min_month, max_month+1) so DuckDB pushes it down to DuckLake."""
     parsed = sorted({(int(m[:4]), int(m[5:7])) for m in months if m and len(m) >= 7})
     if not parsed:
         return 'false'
     (sy, sm), (ey, em) = parsed[0], parsed[-1]
     ny, nm = (ey + 1, 1) if em == 12 else (ey, em + 1)
+    if date_type:
+        return f"{column} >= DATE '{sy:04d}-{sm:02d}-01' AND {column} < DATE '{ny:04d}-{nm:02d}-01'"
     return (
         f"{column} >= TIMESTAMPTZ '{sy:04d}-{sm:02d}-01 00:00:00+00' "
         f"AND {column} < TIMESTAMPTZ '{ny:04d}-{nm:02d}-01 00:00:00+00'"
@@ -239,6 +241,13 @@ def referenced_files_with_sizes(catalog_path, *, active_only=False, tables=None,
         return f'{DATA_DIR}/{sp or ""}{tp or ""}{fp or ""}'
 
     deleted_ids = {df_id for df_id, *_ in del_rows}
+    part_counts = {}
+    for _, tname, sp, tp, fp, _ in data_rows:
+        if tables is not None and tname not in tables:
+            continue
+        fm = _file_month(checked_rel(sp, tp, fp))
+        if fm is not None:
+            part_counts[(tname, fm)] = part_counts.get((tname, fm), 0) + 1
     selected_ids = set()
     result = {}
     for df_id, tname, sp, tp, fp, sz in data_rows:
@@ -247,7 +256,7 @@ def referenced_files_with_sizes(catalog_path, *, active_only=False, tables=None,
         rel = checked_rel(sp, tp, fp)
         if months is not None:
             fm = _file_month(rel)
-            if fm is not None and fm not in months and df_id not in deleted_ids:
+            if fm is not None and fm not in months and df_id not in deleted_ids and part_counts.get((tname, fm), 0) < 2:
                 continue
         selected_ids.add(df_id)
         result[rel] = sz
@@ -334,10 +343,10 @@ def stage_catalog_and_records(published, destination, *, allow_http=False):
     _stage_files(published, dest, needed, allow_http=allow_http)
 
 
-def stage_months_for_write(published, destination, months, *, allow_http=False, db=None):
-    """Stage active data and delete files of all tables (entities, event, changes) for the given YYYY-MM months."""
+def stage_months_for_write(published, destination, months, *, allow_http=False, db=None, tables=None):
+    """Stage active data and delete files of the named tables (or all tables) for the given YYYY-MM months."""
     dest = Path(destination).resolve()
     if not parse_source(published, allow_http=allow_http)[0] and Path(published).resolve() == dest:
         return
-    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, months=set(months), db=db)
+    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, tables=tables, months=set(months), db=db)
     _stage_files(published, dest, needed, allow_http=allow_http)

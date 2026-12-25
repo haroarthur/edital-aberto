@@ -60,13 +60,13 @@ As extensões do DuckDB ficam guardadas em `~/Library/Caches/edital-aberto/exten
 Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se não for até hoje, alcançam toda contratação cujo fim das propostas está no período, aberta ou encerrada, para saber quem venceu, por quanto, em que item, órgão e lugar.
 
 - As linhas vêm das tabelas dos dias que mudaram cada contratação, não só dos dias do período: os itens foram lidos antes do prazo e os resultados saem depois. `dias_lidos` diz quais.
-- As visões por período e de abertas filtram pelo intervalo contínuo de partições mensais de `seen_at` que cobre `records.months`, pulando meses fora desse intervalo (meses intermediários entre o primeiro e o último entram na leitura). Contratações encerradas antes do primeiro dia do acervo não entram (e a resposta avisa em `fora`). As excluídas do PNCP não entram.
+- As visões por período e de abertas filtram pelo intervalo contínuo de partições mensais de `part_date` (mês do prazo de encerramento da licitação, ou `seen_at` quando sem prazo) que cobre `records.months`, pulando meses fora desse intervalo (meses intermediários entre o primeiro e o último entram na leitura). Como todas as tabelas atuais de uma licitação ficam na partição do mês do seu prazo, licitações abertas ou no período que foram vistas meses antes não abrem partições de meses já encerrados. Contratações encerradas antes do primeiro dia do acervo não entram (e a resposta avisa em `fora`). As excluídas do PNCP não entram.
 - A resposta diz ainda quantas contratações não têm resultado publicado, quantas não têm itens lidos e quantas têm lacuna.
 - As visões trazem as tabelas de estado atual (`purchase`, `item`, `result`, `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`), sem o histórico (`event`).
 - `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.
 - O programa não soma nem tira média de preços. A descrição de `query` manda o assistente agrupar por `tipo` e `unidadeMedida`; o SQL que ele escreve não é conferido.
 
-**Limite.** Uma pergunta por período lê até 120 dias. Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional abaixo (limite de 1 GB de memória do leitor e 0,1 s por pedido HTTP): em um acervo de um ano, 120 dias respondem em 9,05 s (`query`) e 12,16 s (`search`), enquanto 365 dias estouram 1 GB de memória.
+**Limite.** Uma pergunta por período lê até 120 dias. Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional abaixo (limite de 1 GB de memória do leitor e 0,1 s por pedido HTTP): em um acervo de um ano, 120 dias respondem em 8,20 s (`query`) e 11,74 s (`search`), enquanto 365 dias estouram 1 GB de memória.
 
 ## Instalação
 
@@ -78,16 +78,17 @@ O orçamento do acervo está em [arquitetura](architecture.md#orçamento); o cus
 
 | Pergunta | Acervo | Licitações | Baixa | Pedidos HTTP | Tempo (0,1 s/pedido) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `search` abertas nacional | 47 dias (85,6 MB) | 31.202 | 35,72 MB | 250 | 7,75 s |
-| `query` nacional, 30 dias | 47 dias (85,6 MB) | 93.516 | 18,46 MB | 147 | 5,11 s |
-| `search` nacional, 30 dias | 47 dias (85,6 MB) | 93.516 | 39,31 MB | 266 | 8,09 s |
-| `search` abertas nacional | 365 dias (635,7 MB) | 31.250 | 22,89 MB | 144 | 7,11 s |
-| `query` nacional, 30 dias | 365 dias (635,7 MB) | 94.076 | 33,24 MB | 174 | 5,93 s |
-| `search` nacional, 30 dias | 365 dias (635,7 MB) | 94.076 | 48,29 MB | 220 | 8,14 s |
-| `query` nacional, 90 dias | 365 dias (635,7 MB) | 281.933 | 46,77 MB | 314 | 7,49 s |
-| `query` nacional, 120 dias | 365 dias (635,7 MB) | 376.032 | 53,61 MB | 406 | 9,05 s |
-| `search` nacional, 120 dias | 365 dias (635,7 MB) | 376.032 | 82,32 MB | 408 | 12,16 s |
-| `query` nacional, 365 dias | 365 dias (635,7 MB) | 1.144.275 | 56,22 MB | 373 | estourou 1 GB de memória |
+| `search` abertas nacional | 47 dias (83,8 MB) | 31.202 | 15,28 MB | 91 | 6,84 s |
+| `query` nacional, 30 dias | 47 dias (83,8 MB) | 93.516 | 15,77 MB | 113 | 4,70 s |
+| `search` nacional, 30 dias | 47 dias (83,8 MB) | 93.516 | 22,85 MB | 124 | 7,71 s |
+| `search` abertas nacional | 365 dias (648,0 MB) | 31.250 | 16,11 MB | 107 | 6,94 s |
+| `query` nacional, 30 dias | 365 dias (648,0 MB) | 94.076 | 31,22 MB | 158 | 4,98 s |
+| `search` nacional, 30 dias | 365 dias (648,0 MB) | 94.076 | 40,87 MB | 172 | 7,77 s |
+| `search` nacional, 30 dias (com 10 licitações vistas 11 meses antes) | 365 dias (648,0 MB) | 94.076 | 40,39 MB | 162 | 8,18 s |
+| `query` nacional, 90 dias | 365 dias (648,0 MB) | 281.933 | 44,69 MB | 308 | 7,36 s |
+| `query` nacional, 120 dias | 365 dias (648,0 MB) | 376.032 | 51,56 MB | 382 | 8,20 s |
+| `search` nacional, 120 dias | 365 dias (648,0 MB) | 376.032 | 72,86 MB | 358 | 11,74 s |
+| `query` nacional, 365 dias | 365 dias (648,0 MB) | 1.144.275 | 57,30 MB | 409 | estourou 1 GB de memória |
 
 O pacote `.mcpb` único tem cerca de 35 KB. Cada frase a seguir é uma execução nas máquinas do GitHub, sem Python no caminho: no Mac Intel baixou 38,5 MB (21,5 MiB de Python e 15,2 MiB de DuckDB), gravou 109 MB de Python e ambiente em disco, mais 91 MB de cache, e usou 129 MB de memória ao responder, em 4,8 s; no Mac Apple silicon baixou 37,2 MB (21,9 MiB e 13,6 MiB), gravou 106 MB de Python e ambiente, mais 83 MB de cache, e usou 138 MB de memória, em 1,7 s; no Windows baixou 35,4 MB (21,4 MiB de Python e 12,4 MiB de DuckDB), gravou 103 MB de Python e ambiente, mais 78 MB de cache, e usou 125 MB de memória, em 6,0 s. Na primeira consulta, o DuckDB baixa ainda as extensões `ducklake` e `httpfs` para a pasta de cache local.
 

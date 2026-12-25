@@ -86,7 +86,7 @@ O que fica guardado, com o acervo completo:
 | Texto dos documentos | 80 a 88 MB | 29 a 32 GB | projetado |
 | Índice da busca | 47 a 52 MB | 17 a 19 GB | projetado |
 | Respostas do PNCP | 23 a 30 MB | 9 a 11 GB | 50.500 respostas, as 63.600 chamadas menos os 17.900 arquivos e mais 4.800 listas de arquivos, a 0,5 a 0,6 KB cada, medido em dias montados |
-| Tabelas DuckLake (`purchase`, `item`, `result` e `records`) | ~1,7 MB (parcial) | 636 MB (parcial) | medido em 365 dias nacionais carregados em bloco ([medidas MCP](mcp.md#medidas)); `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`, `event`, `changes` e 7 dias de versões retidas ainda não medidos |
+| Tabelas DuckLake (`purchase`, `item`, `result` e `records`) | ~1,8 MB (parcial) | 648 MB (parcial) | medido em 365 dias nacionais carregados em bloco ([medidas MCP](mcp.md#medidas)); `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`, `event`, `changes` e 7 dias de versões retidas ainda não medidos |
 | **Total (com tabelas parciais)** | **0,15 a 0,17 GB** | **56 a 63 GB** | no primeiro ano, cerca de dois terços: 37 a 42 GB; sobe com as tabelas e versões ainda não medidas |
 
 O que se baixa do PNCP não fica, fora os originais à espera. Não há cópia separada de licitações abertas: as consultas leem direto das tabelas atuais do banco DuckLake.
@@ -101,7 +101,7 @@ O que cada dia pede ao computador na coleta, com respostas gravadas do PNCP e ne
 | Memória, coletando e fechando | 0,2 e 1,4 GB | não medido | 0,6 e 1,4 GB |
 | Disco temporário | 1,9 GB | não medido | 1,5 GB |
 
-- O passo diário de `tables` lê `edital.ducklake` e `records`, descobre o intervalo contínuo de meses UTC (`records.months`) que guarda linhas das contratações tocadas no dia e baixa apenas os arquivos Parquet ativos desse intervalo (além de arquivos com exclusões pendentes para compactação). Em cada publicação, grava apenas os arquivos novos de `data/`, depois `edital.ducklake` por último, e só então apaga os arquivos que nenhuma versão retida (7 dias) cita mais.
+- O passo diário de `tables` particiona as tabelas atuais (`purchase`, `item`, `result`, `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`) por mês do prazo de encerramento (`part_date`, com fallback para `seen_at`), `event` por mês de `seen_at` e `changes` por mês de `day`. Ele lê `edital.ducklake` e `records`, descobre o intervalo contínuo de meses (`records.months` e `records.event_months`) das contratações tocadas no dia e baixa apenas os arquivos Parquet ativos desses intervalos (além de arquivos com exclusões pendentes para compactação). Em cada publicação, grava apenas os arquivos novos de `data/`, depois `edital.ducklake` por último, e só então apaga os arquivos que nenhuma versão retida (7 dias) cita mais.
 - `collect` lê `lake.records` diretamente do catálogo `edital.ducklake`.
 - O passo diário mescla cada dia por chave em uma única transação DuckLake e compacta arquivos com exclusões acumuladas (`ducklake_rewrite_data_files` com `delete_threshold => 0.0` seguido de `ducklake_merge_adjacent_files`).
 - Refazer tudo aplica o mesmo SQL a cada dia do registro em ordem. Uma execução do GitHub dura no máximo 6 horas, e o comando recomeça do zero se for interrompido (retomada incremental ainda não implementada).

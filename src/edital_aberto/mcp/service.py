@@ -166,18 +166,20 @@ class Reader:
                         dict(lista=one['list'], informados=one['total'], lidos=one['distinct']) for one in short[:3]]))
 
     def _create_scoped_views(self):
-        """Bind each entity view to scoped_keys and the contiguous UTC month span covering records.months."""
-        months = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(months) FROM scoped_keys WHERE months IS NOT NULL').fetchall()]
+        """Bind each entity view to scoped_keys and the exact deadline date span covering scoped_keys."""
+        bounds = self.db.execute(
+            "SELECT min(deadline::DATE)::VARCHAR, max(deadline::DATE)::VARCHAR FROM scoped_keys WHERE deadline IS NOT NULL"
+        ).fetchone()
         days = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(days)::VARCHAR FROM scoped_keys WHERE days IS NOT NULL ORDER BY 1').fetchall()]
-        if not months:
+        if not bounds or not bounds[0]:
             for kind in OPEN_KINDS:
-                self.db.execute(f'CREATE OR REPLACE TEMP VIEW {kind} AS SELECT * FROM lake.{kind} WHERE false')
+                self.db.execute(f'CREATE OR REPLACE TEMP VIEW {kind} AS SELECT * EXCLUDE (part_date) FROM lake.{kind} WHERE false')
             return days
-        month_filter = month_ranges_sql(months, 'seen_at')
+        part_filter = f"part_date >= DATE '{bounds[0]}' AND part_date <= DATE '{bounds[1]}'"
         for kind in OPEN_KINDS:
             self.db.execute(f"""CREATE OR REPLACE TEMP VIEW {kind} AS
-                SELECT * FROM lake.{kind}
-                WHERE ({month_filter}) AND purchase IN (SELECT purchase FROM scoped_keys)""")
+                SELECT * EXCLUDE (part_date) FROM lake.{kind}
+                WHERE ({part_filter}) AND purchase IN (SELECT purchase FROM scoped_keys)""")
         return days
 
     def show(self, states, since, until):
@@ -202,7 +204,7 @@ class Reader:
     def load_open(self, states):
         """The tenders open at this moment."""
         self.db.execute("""CREATE OR REPLACE TEMP TABLE scoped_keys AS
-            SELECT control AS purchase, days, months, seen_at, has_item, has_result, has_gap FROM lake.records
+            SELECT control AS purchase, days, months, deadline, seen_at, has_item, has_result, has_gap FROM lake.records
             WHERE purchase IS NULL AND uf IN (SELECT unnest($1))
               AND status = 1 AND deadline > getvariable('now')
               AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'""", [states])
@@ -219,7 +221,7 @@ class Reader:
             raise ValueError(f'o período pede {span} dias, e uma pergunta lê até {PERIOD_DAYS} dias: '
                              f'use since a partir de {earliest} ou divida o período')
         self.db.execute("""CREATE OR REPLACE TEMP TABLE scoped_keys AS
-            SELECT control AS purchase, days, months, seen_at, has_item, has_result, has_gap FROM lake.records
+            SELECT control AS purchase, days, months, deadline, seen_at, has_item, has_result, has_gap FROM lake.records
             WHERE purchase IS NULL AND uf IN (SELECT unnest($1))
               AND deadline::DATE BETWEEN $2 AND $3
               AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'""", [states, since, until])
@@ -281,13 +283,18 @@ class Reader:
         self.db.execute(f"""CREATE OR REPLACE TEMP TABLE page_keys AS
             SELECT purchase, deadline, secret, titled, items FROM found WHERE valued
             ORDER BY {order} LIMIT ? OFFSET ?""", [limit, offset])
-        # Narrow lake scans for the <= 20 shown tenders to only their own months (avoiding full-period rescans).
-        shown_months = [r[0] for r in self.db.execute(
-            'SELECT DISTINCT unnest(s.months) FROM page_keys p JOIN scoped_keys s USING (purchase) WHERE s.months IS NOT NULL').fetchall()]
-        shown_p = month_ranges_sql(shown_months, 'p.seen_at') if shown_months else 'true'
-        shown_i = month_ranges_sql(shown_months, 'i.seen_at') if shown_months else 'true'
-        shown_r = month_ranges_sql(shown_months, 'r.seen_at') if shown_months else 'true'
-        shown_g = month_ranges_sql(shown_months, 'g.seen_at') if shown_months else 'true'
+        # Narrow lake scans for the <= 20 shown tenders to only their exact deadline date span.
+        shown_bounds = self.db.execute(
+            "SELECT min(deadline::DATE)::VARCHAR, max(deadline::DATE)::VARCHAR FROM page_keys WHERE deadline IS NOT NULL"
+        ).fetchone()
+        if shown_bounds and shown_bounds[0]:
+            lo, hi = shown_bounds
+            shown_p = f"p.part_date >= DATE '{lo}' AND p.part_date <= DATE '{hi}'"
+            shown_i = f"i.part_date >= DATE '{lo}' AND i.part_date <= DATE '{hi}'"
+            shown_r = f"r.part_date >= DATE '{lo}' AND r.part_date <= DATE '{hi}'"
+            shown_g = f"g.part_date >= DATE '{lo}' AND g.part_date <= DATE '{hi}'"
+        else:
+            shown_p = shown_i = shown_r = shown_g = 'true'
         self.db.execute(f"""CREATE OR REPLACE TEMP TABLE shown AS
             SELECT p.purchase, p.seen_at, p.url, p.objetoCompra, p.orgaoEntidade_razaoSocial,
                    p.unidadeOrgao_municipioNome, p.unidadeOrgao_ufSigla, p.modalidadeNome, p.situacaoCompraNome,
@@ -351,32 +358,34 @@ class Reader:
 
     def get_tender(self, control, tabela=None, offset=0):
         control_parts('compra', control)
-        known = self.db.execute("""SELECT uf, list_transform(days, d -> d::VARCHAR), months,
+        known = self.db.execute("""SELECT uf, list_transform(days, d -> d::VARCHAR), months, event_months,
                 greatest(seen_at, history_at, checked_at)::VARCHAR, gone_by, gone::VARCHAR,
                 (gone IS NULL OR gone_by = 'list') AND status = 1 AND deadline > getvariable('now')
             FROM lake.records WHERE control = ?""", [control]).fetchone()
         if not known:
             return dict(**head(control, None), encontrada=False, dados=[], aviso='Não está no acervo, que guarda só licitações vistas '
                         'abertas desde o primeiro dia. Isso não prova que não exista no PNCP.', cobertura=self.coverage(UFS))
-        uf, days, months, seen_at, gone_by, gone, is_open = known
-        days, months = days or [], months or []
-        month_filter = month_ranges_sql(months, 'seen_at') if months else 'true'
+        uf, days, months, event_months, seen_at, gone_by, gone, is_open = known
+        days, months, event_months = days or [], months or [], event_months or []
+        part_filter = month_ranges_sql(months, 'part_date', date_type=True) if months else 'true'
+        event_filter = month_ranges_sql(event_months, 'seen_at') if event_months else 'false'
         rows = []
         for kind in KINDS:
+            bound = event_filter if kind == 'event' else part_filter
             for _, url, at, data in self.db.execute(f"""SELECT entity, url, seen_at::VARCHAR, data FROM lake.{kind}
-                    WHERE ({month_filter}) AND purchase = ? ORDER BY url, try_cast(entity AS INTEGER), entity""", [control]).fetchall():
+                    WHERE ({bound}) AND purchase = ? ORDER BY url, try_cast(entity AS INTEGER), entity""", [control]).fetchall():
                 entry = dict(tabela=kind, campo=named(kind, json.loads(data)), origem=url, visto_em=at)
                 if kind == 'contract' and entry['campo'].get('receita'):
                     entry['governo_recebe'] = True
                 rows.append(entry)
-        rows += self.derived(control, month_filter)
+        rows += self.derived(control, part_filter)
         if len(days) > 1:
             change_rows = self.db.execute("""SELECT kind, entity, url, seen_at::VARCHAR, data, previous FROM lake.changes
                 WHERE day IN (SELECT unnest(?::DATE[])) AND purchase = ?
                 ORDER BY day DESC, seen_at DESC, kind, entity""", [days[1:], control]).fetchall()
             rows += [dict(tabela='mudanca', campo=row) for row in (change(*r) for r in change_rows) if row.get('mudou') != {}]
         gaps = [dict(json.loads(data), origem=url, visto_em=at) for url, at, data in self.db.execute(
-            f"SELECT url, seen_at::VARCHAR, data FROM lake.gap WHERE ({month_filter}) AND purchase = ? AND data IS NOT NULL ORDER BY url",
+            f"SELECT url, seen_at::VARCHAR, data FROM lake.gap WHERE ({part_filter}) AND purchase = ? AND data IS NOT NULL ORDER BY url",
             [control]).fetchall()]
         totals = {}
         for row in rows:
@@ -398,7 +407,7 @@ class Reader:
         with self.db.cursor() as one:
             one.execute('SET VARIABLE tender_control = ?', [control])
             for kind in ('item', 'result', 'contract', 'amendment'):
-                one.execute(f"CREATE TEMP VIEW {kind} AS SELECT * FROM lake.{kind} WHERE ({month_filter}) AND purchase = getvariable('tender_control')")
+                one.execute(f"CREATE TEMP VIEW {kind} AS SELECT * EXCLUDE (part_date) FROM lake.{kind} WHERE ({month_filter}) AND purchase = getvariable('tender_control')")
             one.execute(views().replace('c.url, c.seen_at', 'c.url, c.seen_at::VARCHAR'))
             return [dict(tabela=name, campo=json.loads(text), origem=url, visto_em=at)
                     for name, order, source in (('price', 'tipo, numeroItem, registro', 'url, seen_at'),
