@@ -49,6 +49,11 @@ tender_facts AS (
            bool_or(kind = 'gap' AND data IS NOT NULL) AS has_gap
     FROM state GROUP BY purchase
 ),
+event_months AS (
+    SELECT purchase AS control,
+           list_distinct(list(strftime(timezone('UTC', seen_at), '%Y-%m'))) AS months
+    FROM today WHERE kind = 'event' GROUP BY purchase
+),
 touched AS (
     SELECT purchase AS control, NULL AS parent FROM today UNION SELECT owner, purchase FROM today WHERE owner <> purchase
     UNION SELECT control, purchase FROM records WHERE purchase IN (SELECT purchase FROM tenders)
@@ -71,11 +76,13 @@ SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, abs
        CASE WHEN t.parent IS NULL THEN if(t.control IN (SELECT purchase FROM day_rows),
             list_append(coalesce(k.days, []), getvariable('day')), k.days) END AS days,
        greatest(k.checked_at, k.seen_at, r.seen_at, absent_at, p.at) AS checked_at,
-       CASE WHEN t.parent IS NULL THEN coalesce(tf.months, k.months) END AS months,
+       CASE WHEN t.parent IS NULL THEN list_sort(list_distinct(list_concat(
+            coalesce(k.months, []::VARCHAR[]), coalesce(tf.months, []::VARCHAR[]), coalesce(em.months, []::VARCHAR[])))) END AS months,
        CASE WHEN t.parent IS NULL THEN coalesce(tf.has_item, k.has_item, false) END AS has_item,
        CASE WHEN t.parent IS NULL THEN coalesce(tf.has_result, k.has_result, false) END AS has_result,
        CASE WHEN t.parent IS NULL THEN coalesce(tf.has_gap, k.has_gap, false) END AS has_gap
 FROM settled t JOIN tenders n ON n.purchase = coalesce(t.parent, t.control)
 LEFT JOIN known k USING (control) LEFT JOIN records r USING (control) LEFT JOIN histories h ON h.owner = t.control
 LEFT JOIN part_checks p ON p.control = t.control AND t.parent IS NULL
-LEFT JOIN tender_facts tf ON tf.control = t.control AND t.parent IS NULL;
+LEFT JOIN tender_facts tf ON tf.control = t.control AND t.parent IS NULL
+LEFT JOIN event_months em ON em.control = t.control AND t.parent IS NULL;

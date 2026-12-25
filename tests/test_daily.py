@@ -96,7 +96,7 @@ def test_each_closed_day_enters_the_record_and_the_tables_once(tmp_path, capture
 
 
 def test_switch_from_old_format_rebuilds_from_record_and_removes_legacy_files(tmp_path, captures):
-    """PNR-129: if the hourly job published days in the old format before DuckLake lands, rebuild all record days and remove legacy files."""
+    """If the hourly job published days in the old format before DuckLake lands, rebuild all record days and remove legacy files."""
     machines = Machines(tmp_path, source(captures))
     assert machines.run() == 0
     # Simulate an existing old-format public store while record already holds 2026-12-22.

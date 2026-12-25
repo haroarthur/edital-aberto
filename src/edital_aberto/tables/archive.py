@@ -114,33 +114,42 @@ def sql_quote(text):
     return "'" + str(text).replace("'", "''") + "'"
 
 
+def month_span(months):
+    """Return every 'YYYY-MM' month from min(months) through max(months) inclusive."""
+    parsed = sorted({(int(m[:4]), int(m[5:7])) for m in months if m and len(m) >= 7})
+    if not parsed:
+        return []
+    (sy, sm), (ey, em) = parsed[0], parsed[-1]
+    out = []
+    y, m = sy, sm
+    while (y, m) <= (ey, em):
+        out.append(f'{y:04d}-{m:02d}')
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
 def month_ranges_sql(months, column='seen_at'):
-    """Build contiguous UTC TIMESTAMPTZ range predicates from 'YYYY-MM' month strings so DuckLake prunes partitions."""
+    """Build one contiguous UTC TIMESTAMPTZ range predicate [min_month, max_month+1) so DuckDB pushes it down to DuckLake."""
     parsed = sorted({(int(m[:4]), int(m[5:7])) for m in months if m and len(m) >= 7})
     if not parsed:
         return 'false'
-    spans = []
-    start_y, start_m = prev_y, prev_m = parsed[0]
-    for y, m in parsed[1:]:
-        next_y, next_m = (prev_y + 1, 1) if prev_m == 12 else (prev_y, prev_m + 1)
-        if (y, m) == (next_y, next_m):
-            prev_y, prev_m = y, m
-        else:
-            spans.append((start_y, start_m, next_y, next_m))
-            start_y, start_m = prev_y, prev_m = y, m
-    end_y, end_m = (prev_y + 1, 1) if prev_m == 12 else (prev_y, prev_m + 1)
-    spans.append((start_y, start_m, end_y, end_m))
-    return ' OR '.join(
-        f"({column} >= TIMESTAMPTZ '{sy:04d}-{sm:02d}-01 00:00:00+00' AND {column} < TIMESTAMPTZ '{ey:04d}-{em:02d}-01 00:00:00+00')"
-        for sy, sm, ey, em in spans
+    (sy, sm), (ey, em) = parsed[0], parsed[-1]
+    ny, nm = (ey + 1, 1) if em == 12 else (ey, em + 1)
+    return (
+        f"{column} >= TIMESTAMPTZ '{sy:04d}-{sm:02d}-01 00:00:00+00' "
+        f"AND {column} < TIMESTAMPTZ '{ny:04d}-{nm:02d}-01 00:00:00+00'"
     )
 
 
-def safe_relative_path(base, rel):
-    """Verify a catalog-supplied relative path stays strictly inside base (no traversal, backslashes or absolute paths)."""
-    posix = PurePosixPath(rel)
-    if not rel or posix.is_absolute() or '..' in posix.parts or rel.startswith('/') or '\\' in rel:
-        raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {rel}')
+def safe_relative_path(base, *parts):
+    """Verify catalog-supplied relative path parts stay strictly inside base (no traversal, backslashes or absolute paths)."""
+    for part in parts:
+        text = part or ''
+        if text.startswith('/') or '\\' in text or '..' in PurePosixPath(text).parts:
+            raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {text}')
+    rel = ''.join(p or '' for p in parts)
+    if not rel:
+        raise ValueError('o catálogo do acervo traz um nome de arquivo inválido: ')
     base_resolved = Path(base).resolve()
     target = (base_resolved / rel).resolve()
     if not target.is_relative_to(base_resolved) or target == base_resolved:
@@ -223,10 +232,10 @@ def referenced_files_with_sizes(catalog_path, *, active_only=False, tables=None,
         with duckdb.connect(str(catalog_path), read_only=True) as meta:
             data_rows, del_rows = query(meta)
 
-    def join_checked(sp, tp, fp):
-        for part in (sp or '', tp or '', fp or ''):
-            if part.startswith('/') or '\\' in part or '..' in PurePosixPath(part).parts:
-                raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {part}')
+    base_dir = Path(catalog_path).parent
+
+    def checked_rel(sp, tp, fp):
+        safe_relative_path(base_dir, f'{DATA_DIR}/', sp, tp, fp)
         return f'{DATA_DIR}/{sp or ""}{tp or ""}{fp or ""}'
 
     deleted_ids = {df_id for df_id, *_ in del_rows}
@@ -235,7 +244,7 @@ def referenced_files_with_sizes(catalog_path, *, active_only=False, tables=None,
     for df_id, tname, sp, tp, fp, sz in data_rows:
         if tables is not None and tname not in tables:
             continue
-        rel = join_checked(sp, tp, fp)
+        rel = checked_rel(sp, tp, fp)
         if months is not None:
             fm = _file_month(rel)
             if fm is not None and fm not in months and df_id not in deleted_ids:
@@ -246,7 +255,7 @@ def referenced_files_with_sizes(catalog_path, *, active_only=False, tables=None,
         if tables is not None and tname not in tables:
             continue
         if df_id in selected_ids or months is None:
-            rel = join_checked(sp, tp, fp)
+            rel = checked_rel(sp, tp, fp)
             result[rel] = sz
     return result
 
@@ -331,14 +340,4 @@ def stage_months_for_write(published, destination, months, *, allow_http=False, 
     if not parse_source(published, allow_http=allow_http)[0] and Path(published).resolve() == dest:
         return
     needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, months=set(months), db=db)
-    _stage_files(published, dest, needed, allow_http=allow_http)
-
-
-def copy_lake_for_write(published, destination, *, allow_http=False, months=None):
-    """Stage edital.ducklake and active files (all or for selected months) directly into destination."""
-    stage_catalog_and_records(published, destination, allow_http=allow_http)
-    dest = Path(destination).resolve()
-    if not parse_source(published, allow_http=allow_http)[0] and Path(published).resolve() == dest:
-        return
-    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, months=set(months) if months is not None else None)
     _stage_files(published, dest, needed, allow_http=allow_http)

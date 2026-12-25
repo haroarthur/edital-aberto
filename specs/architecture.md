@@ -86,12 +86,12 @@ O que fica guardado, com o acervo completo:
 | Texto dos documentos | 80 a 88 MB | 29 a 32 GB | projetado |
 | Índice da busca | 47 a 52 MB | 17 a 19 GB | projetado |
 | Respostas do PNCP | 23 a 30 MB | 9 a 11 GB | 50.500 respostas, as 63.600 chamadas menos os 17.900 arquivos e mais 4.800 listas de arquivos, a 0,5 a 0,6 KB cada, medido em dias montados |
-| Tabelas (banco DuckLake, incluindo `records`, `changes` e `event`) | 17 MB | 6 GB | medido em dias montados |
-| **Total** | **0,17 a 0,19 GB** | **61 a 68 GB** | no primeiro ano, cerca de dois terços: 41 a 46 GB |
+| Tabelas (banco DuckLake, incluindo `records`, `changes` e `event`) | ~1,7 MB (compactado) | 636 MB | medido em 365 dias nacionais montados ([medidas MCP](mcp.md#medidas)) |
+| **Total** | **0,15 a 0,17 GB** | **56 a 63 GB** | no primeiro ano, cerca de dois terços: 37 a 42 GB |
 
 O que se baixa do PNCP não fica, fora os originais à espera. Não há cópia separada de licitações abertas: as consultas leem direto das tabelas atuais do banco DuckLake.
 
-O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma chamada a ele. As contratações são inventadas, nos tamanhos medidos. `collect` seguiu as demoras gravadas do PNCP, com uma conexão e uma execução de 50 minutos por hora; as linhas dele contam até não restar nada a ler, e as horas são de relógio. `tables` rodou em um computador Apple com quatro linhas de execução e, no primeiro dia, com páginas cheias, de 500 itens.
+O que cada dia pede ao computador na coleta, com respostas gravadas do PNCP e nenhuma chamada a ele. As contratações são inventadas, nos tamanhos medidos. `collect` seguiu as demoras gravadas do PNCP, com uma conexão e uma execução de 50 minutos por hora; as linhas dele contam até não restar nada a ler, e as horas são de relógio.
 
 | | Primeiro dia nacional | Dia médio completo | Dia útil completo |
 | --- | ---: | ---: | ---: |
@@ -100,36 +100,12 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | Baixa do PNCP | 1,9 GB | não medido | 0,9 GB |
 | Memória, coletando e fechando | 0,2 e 1,4 GB | não medido | 0,6 e 1,4 GB |
 | Disco temporário | 1,9 GB | não medido | 1,5 GB |
-| **Montar as tabelas, `tables`** | | | |
-| Respostas | 81 a 84 mil, até 2,4 GB | 47 mil, 0,3 GB | 67 mil, 0,5 GB |
-| Tempo | 40 a 90 s | 10 a 50 s | 15 a 70 s |
-| Memória | até 8,5 GB | até 6,5 GB | até 6 GB |
-| Disco temporário | até 6,5 GB | até 4,5 GB | até 4,5 GB |
-| Baixa da edição publicada | nada | catálogo, `records` e meses tocados no dia | catálogo, `records` e meses tocados no dia |
-| Publica | 190 MB | 100 a 110 MB | 100 a 110 MB |
-| Fica nas tabelas | 107 MB | 17 MB | 25 MB |
 
-- O passo diário lê `edital.ducklake` e `records`, descobre os meses UTC (`records.months`) que guardam linhas das contratações tocadas no dia e baixa apenas os arquivos Parquet ativos desses meses (além de arquivos com exclusões pendentes para compactação). Em cada publicação, grava apenas os arquivos novos de `data/`, depois `edital.ducklake` por último, e só então apaga os arquivos que nenhuma versão retida (7 dias) cita mais.
+- O passo diário de `tables` lê `edital.ducklake` e `records`, descobre o intervalo contínuo de meses UTC (`records.months`) que guarda linhas das contratações tocadas no dia e baixa apenas os arquivos Parquet ativos desse intervalo (além de arquivos com exclusões pendentes para compactação). Em cada publicação, grava apenas os arquivos novos de `data/`, depois `edital.ducklake` por último, e só então apaga os arquivos que nenhuma versão retida (7 dias) cita mais.
 - `collect` lê `lake.records` diretamente do catálogo `edital.ducklake`.
-
-Medidas históricas do formato anterior (arquivos por dia e estado, antes da migração para DuckLake) nas máquinas do GitHub (`ubuntu-24.04`, 4 processadores, 16 GB; 25 de dezembro de 2026), com dias nacionais montados de respostas gravadas e sem chamar o PNCP. As novas medições com DuckLake estão em [consulta local por MCP](mcp.md#medidas).
-
-| Passo diário, por dias já no acervo | Traz | Calcula | Publica | Pico de memória |
-| --- | ---: | ---: | ---: | ---: |
-| 1 | 29 MB | 43 s | 37 MB | 4,8 GB |
-| 5 | 27 MB | 40 s | 33 MB | 5,0 GB |
-| 20 | 18 MB | 36 s | 24 MB | 5,0 GB |
-| 22, com mais três anos de índice já baixados | 18 MB | 35 s | 23 MB | 5,0 GB |
-| 21, com mais três anos de índice, em máquina sem eles | 338 MB, 3.727 arquivos | 41 s | 24 MB | 5,0 GB |
-
-| Refazer tudo | Traz do registro | Calcula | Publica |
-| --- | ---: | ---: | ---: |
-| 1 dia | 58 MB | 72 s | 59 MB |
-| 5 dias | 160 MB | 3,8 min | 85 MB |
-| 20 dias | 542 MB | 12 min | 172 MB |
-
-- O passo diário mescla cada dia por chave em uma única transação DuckLake e compacta arquivos com exclusões acumuladas (`ducklake_rewrite_data_files` seguido de `ducklake_merge_adjacent_files`).
-- Refazer tudo aplica o mesmo SQL a cada dia do registro em ordem. Uma execução do GitHub dura no máximo 6 horas, e o comando recomeça do zero se for interrompido (retomada incremental acompanhada em PNR-121).
+- O passo diário mescla cada dia por chave em uma única transação DuckLake e compacta arquivos com exclusões acumuladas (`ducklake_rewrite_data_files` com `delete_threshold => 0.0` seguido de `ducklake_merge_adjacent_files`).
+- Refazer tudo aplica o mesmo SQL a cada dia do registro em ordem. Uma execução do GitHub dura no máximo 6 horas, e o comando recomeça do zero se for interrompido (retomada incremental ainda não implementada).
+- As medições de consulta sobre o banco DuckLake em volume nacional estão em [consulta local por MCP](mcp.md#medidas).
 
 | Recurso gratuito | Oferece | O dia médio completo pede |
 | --- | --- | --- |

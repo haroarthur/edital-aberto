@@ -18,6 +18,7 @@ from edital_aberto.tables.archive import (
     catalog_info,
     load_extensions,
     month_ranges_sql,
+    month_span,
     stage_catalog_and_records,
     stage_months_for_write,
 )
@@ -113,7 +114,7 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             db.execute(f'SET VARIABLE {name} = ?', [value])
         db.execute(sql('answers.sql'))
 
-        # Determine the exact UTC months holding rows of tenders touched today, plus this day's own month(s).
+        # Stage and bound one contiguous UTC month span [min_month, max_month] so DuckDB pushes the filter down to DuckLake.
         touched_months = {day.strftime('%Y-%m'), (day + timedelta(days=1)).strftime('%Y-%m')}
         for (m,) in db.execute("""SELECT DISTINCT unnest(months) FROM known
                 WHERE purchase IS NULL AND months IS NOT NULL
@@ -123,11 +124,12 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
         for (m,) in db.execute("SELECT DISTINCT strftime(timezone('UTC', seen_at), '%Y-%m') FROM today WHERE seen_at IS NOT NULL").fetchall():
             if m:
                 touched_months.add(m)
+        staged_months = month_span(touched_months)
         if published is not None:
-            stage_months_for_write(published, root, touched_months, allow_http=allow_http, db=db)
+            stage_months_for_write(published, root, staged_months, allow_http=allow_http, db=db)
 
-        month_bound = month_ranges_sql(touched_months, 'seen_at')
-        target_bound = month_ranges_sql(touched_months, 'target.seen_at')
+        month_bound = month_ranges_sql(staged_months, 'seen_at')
+        target_bound = month_ranges_sql(staged_months, 'target.seen_at')
 
         # Load the previous state of every tender touched today, bounded to touched_months so untouched months stay unloaded.
         unions = ' UNION ALL '.join(

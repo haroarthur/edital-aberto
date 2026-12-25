@@ -35,7 +35,6 @@ from edital_aberto.tables.archive import (
     CURRENT_ROWS,
     attach_lake,
     catalog_info,
-    copy_lake_for_write,
     load_extensions,
     parse_source,
     referenced_files,
@@ -469,7 +468,7 @@ def test_a_rebuilt_archive_is_read_fresh(food, site):
 
 
 def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
-    """Goal item 4 + PNR-129: merge each day by key, keep snapshot versions, compact files even with < 10% deletes, and expire old snapshots."""
+    """Merge each day by key, keep snapshot versions, compact files even with < 10% deletes, and expire old snapshots."""
     folder = food / 'published'
     # Put 150 untouched items on FOOD plus 11 items on OTHER in the same month:
     # updating OTHER's 11 items (> inlining limit of 10) creates real Parquet + delete files with 11/161 (6.8% < 10%) delete share.
@@ -520,20 +519,25 @@ def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
 
 
 def test_relisted_unchanged_tender_in_later_month_stays_readable(food):
-    """PNR-129: an unchanged tender listed again two months later moves purchase.seen_at to the new month and stays readable."""
-    publish(food, '2027-02-22', listed())
+    """An unchanged tender relisted in a later month stays readable, and events from an earlier month with no other row stay visible."""
+    events = [e for e in json.loads(SAVED['deleted_history']['body']) if e['tipoLogManutencao'] != 2]
+    publish(food, '2027-02-15', ('procurement_history', PURCHASE + '/historico', 200, json.dumps(events)))
     folder = food / 'published'
-    tender = reader(folder, '2027-02-23T09:00').ask('get_tender', dict(control=FOOD))
+    before = reader(folder, '2027-02-16T09:00').ask('get_tender', dict(control=FOOD))
+    assert before['linhas_por_tabela']['event'] == len(events)
+    publish(food, '2027-03-15', listed(), ('procurement_history', PURCHASE + '/historico', 200, json.dumps(events)))
+    tender = reader(folder, '2027-03-16T09:00').ask('get_tender', dict(control=FOOD))
     assert tender['encontrada'] and tender['objetoCompra'] and tender['linhas_por_tabela']['purchase'] == 1
-    found_hits = reader(folder, '2027-02-23T09:00').ask('search', dict(words='patinho', since='2027-01-01', until='2027-01-31'))['resultados']
+    assert tender['linhas_por_tabela']['event'] == len(events)
+    found_hits = reader(folder, '2027-03-16T09:00').ask('search', dict(words='patinho', since='2027-01-01', until='2027-01-31'))['resultados']
     assert [h['numeroControlePNCP'] for h in found_hits] == [FOOD]
-    rows = reader(folder, '2027-02-23T09:00').ask('query', dict(sql='SELECT purchase FROM purchase', since='2027-01-01', until='2027-01-31'))['linhas']
+    rows = reader(folder, '2027-03-16T09:00').ask('query', dict(sql='SELECT purchase FROM purchase', since='2027-01-01', until='2027-01-31'))['linhas']
     assert rows == [dict(purchase=FOOD)]
 
 
 def test_tables_published_over_http_stages_selectively_and_validates_files(food, site, tmp_path):
-    """PNR-129: consecutive --published days over HTTP with events and > 15 changed rows succeed, and cut downloads are rejected."""
-    # Day 1 with events and 20 items (forces Parquet files in event, item, and changes).
+    """Consecutive --published days over HTTP with events, > 15 changed rows, and an untouched middle month succeed; cut downloads fail."""
+    # Day 1 (2026-12-23) with events and 20 items (forces Parquet files in event, item, and changes).
     many = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(20)]
     events = json.loads(SAVED['deleted_history']['body'])
     alive_events = [e for e in events if e['tipoLogManutencao'] != 2]
@@ -542,35 +546,49 @@ def test_tables_published_over_http_stages_selectively_and_validates_files(food,
         ('items', ITEMS_URL.format(2), 204, None),
         ('procurement_history', PURCHASE + '/historico', 200, json.dumps(alive_events)),
     ])
-    build(food / 'published', [day1])
+    # Add an untouched month before (2026-10) and an untouched middle month (2027-01) with real Parquet files.
+    other_mid = '00918900000112-1-000088/2027'
+    mid_items_url = ITEMS_URL.replace('/2027/1/', '/2027/88/')
+    day_mid = write_day(tmp_path, '2027-01-15', [
+        listed(numeroControlePNCP=other_mid, anoCompra=2027, sequencialCompra=88),
+        ('items', mid_items_url.format(1), 200, json.dumps(many)),
+    ])
+    build(food / 'published', [day1, day_mid])
     with duckdb.connect() as db:
         load_extensions(db)
         attach_lake(db, food / 'published', alias='lake', read_only=False)
+        db.execute("""INSERT INTO lake.purchase
+            SELECT * REPLACE ('00918900000112-1-000077/2026' AS purchase, '00918900000112-1-000077/2026' AS entity,
+                              TIMESTAMPTZ '2026-10-15 12:00:00+00' AS seen_at)
+            FROM lake.purchase LIMIT 1""")
         db.execute("CALL ducklake_flush_inlined_data('lake')")
         db.execute('DETACH lake')
 
-    # Cut download must fail and not leave partial files.
-    site.cut = 2
-    with pytest.raises(OSError, match='inteiro'):
-        copy_lake_for_write(site.url, tmp_path / 'cut_out', allow_http=True)
-    site.cut = None
-
-    # Day 2 over HTTP --published with another event and 20 updated items (> 10 changed rows -> Parquet in event and changes).
+    # Day 2 (2027-02-10) over HTTP --published touches FOOD (2026-12 and 2027-02, spanning untouched 2027-01, skipping 2026-10).
     updated = [row | dict(valorTotal=row['valorTotal'] + 10) for row in many]
-    extra_event = [alive_events[0] | dict(logManutencaoDataInclusao='2026-12-24T10:00:00', tipoLogManutencaoNome='Alteração')]
-    day2 = write_day(tmp_path, '2026-12-24', [
+    extra_event = [alive_events[0] | dict(logManutencaoDataInclusao='2027-02-10T10:00:00', tipoLogManutencaoNome='Alteração')]
+    day2 = write_day(tmp_path, '2027-02-10', [
         ('items', ITEMS_URL.format(1), 200, json.dumps(updated)),
         ('procurement_history', PURCHASE + '/historico', 200, json.dumps(alive_events + extra_event)),
     ])
+
+    # Cut download through build(..., published=...) must fail and not leave a partial archive.
+    site.cut = 2
+    with pytest.raises(OSError, match='inteiro'):
+        build(tmp_path / 'cut_out', [day2], published=site.url, allow_http=True)
+    site.cut = None
+
+    site.asked.clear()
     out = tmp_path / 'out'
     build(out, [day2], published=site.url, allow_http=True)
-    assert reader(out).ask('query', dict(sql='SELECT count(*) AS n FROM item'))['linhas'] == [dict(n=20)]
+    assert not any('year=2026/month=10' in p for p in site.asked), site.asked
+    assert reader(out).ask('query', dict(sql=f"SELECT count(*) AS n FROM item WHERE purchase = '{FOOD}'"))['linhas'] == [dict(n=20)]
     assert reader(out).ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['event'] >= len(alive_events)
 
 
 @pytest.mark.parametrize('bad_path', ['../../evil.parquet', '/etc/passwd', 'data/../../evil.parquet'])
 def test_names_in_the_catalog_stay_inside_the_folder(food, tmp_path, bad_path):
-    """PNR-129: catalog file paths must never escape the destination or cache directory."""
+    """Catalog file paths must never escape the destination directory."""
     src = tmp_path / 'bad_lake'
     shutil.copytree(food / 'published', src)
     with duckdb.connect() as db:
@@ -580,8 +598,9 @@ def test_names_in_the_catalog_stay_inside_the_folder(food, tmp_path, bad_path):
         db.execute('DETACH lake')
     with duckdb.connect(str(src / CATALOG)) as meta:
         meta.execute('UPDATE ducklake_data_file SET path = ?', [bad_path])
+    day = write_day(tmp_path, '2026-12-23', [listed()])
     with pytest.raises(ValueError, match='nome de arquivo inválido'):
-        copy_lake_for_write(src, tmp_path / 'staged')
+        build(tmp_path / 'staged', [day], published=src)
 
 
 def test_question_retries_when_edition_is_replaced_mid_read(food, monkeypatch):
