@@ -10,6 +10,7 @@ from contextlib import suppress
 from http.client import HTTPException
 from pathlib import Path, PureWindowsPath
 from tempfile import NamedTemporaryFile
+from threading import Lock
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
@@ -96,13 +97,18 @@ class Archive:
         self.source = str(source).rstrip('/') if self.remote else str(source)
         self.folder = Path((cache or cache_folder()) if self.remote else source).resolve()
         self.build, self.current = self.folder, None
+        self.lock = Lock()
+        self.downloaded = 0  # bytes brought over the network since this was last zeroed
 
     def fetch(self, path):
         try:
             with urlopen(f'{self.source}/{path}', timeout=30) as response:
                 if urlsplit(response.url).scheme != 'https':
                     raise ValueError('o acervo redirecionou para um endereço sem HTTPS')
-                return response.read()
+                content = response.read()
+                with self.lock:  # files are fetched by several threads
+                    self.downloaded += len(content)
+                return content
         except HTTPError as error:
             if error.code == 404:
                 raise FileNotFoundError(path) from error

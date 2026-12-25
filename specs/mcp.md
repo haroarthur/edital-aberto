@@ -43,19 +43,32 @@ O que baixou fica no computador para as próximas sessões: em `~/Library/Caches
 
 | Ferramenta | Lê |
 | --- | --- |
-| `search`: palavras e filtros de lugar, órgão, modalidade, prazo, valor e benefício | as abertas dos estados pedidos |
+| `search`: palavras e filtros de lugar, órgão, modalidade, prazo, valor e benefício, e quem venceu cada item encontrado | as abertas dos estados pedidos; com [período](#período), os dias das contratações dele |
 | `get_tender`: número de controle, de qualquer estado e época | a parte do índice e os dias em que a contratação mudou |
 | `list_changes`: desde uma data | os dias e estados pedidos, até 200 pares de dia e estado |
-| `query`: um `SELECT` sobre as abertas | as abertas dos estados escolhidos |
+| `query`: um `SELECT` sobre as abertas | as abertas dos estados pedidos; com [período](#período), os dias das contratações dele |
 | `fields`: os campos de uma entidade e o significado de cada um | nada: o dicionário vai no programa |
 
 `query` alcança as tabelas do [modelo](model.md), com as colunas tipadas, e as duas formas calculadas, `price` e `contract_item_deduced`. `get_tender` devolve as mesmas, cada linha com o nome da sua.
 
 - Aberta quer dizer divulgada e com prazo que não venceu na hora da pergunta, mesmo que as propostas ainda não tenham começado.
 - As palavras estão no objeto, ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item.
-- Toda resposta diz os estados, os dias, o atraso da edição, as listas sem resposta ou incompletas e as lacunas. Cada contratação traz número de controle, endereço no PNCP e última verificação. Um total de `query` não recebe endereço de contratação.
+- Toda resposta diz os estados, os dias, o atraso da edição, as listas sem resposta ou incompletas, as lacunas e quantos bytes baixou. Cada contratação traz número de controle, endereço no PNCP e última verificação. Um total de `query` não recebe endereço de contratação.
 - Uma resposta tem até 40.000 caracteres e diz de onde continuar.
 - O SQL alcança só os arquivos baixados. O DuckDB fecha outros arquivos, rede e extensões, e tranca a própria configuração antes da primeira pergunta. Limites: 1 GB de memória do DuckDB, nenhum arquivo temporário e 20 segundos.
+
+## Período
+
+Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se não for até hoje, alcançam toda contratação cujo fim das propostas está no período, aberta ou encerrada, para saber quem venceu, por quanto, em que item, órgão e lugar.
+
+- As linhas vêm das tabelas dos dias que mudaram cada contratação, não só dos dias do período: os itens foram lidos antes do prazo e os resultados saem depois. `dias_lidos` diz quais.
+- O índice é lido a partir do mês de `since`, ou do último mês publicado. Fica de fora a contratação em que nada mudou desde antes desse mês: o acervo não viu resultado dela. A resposta diz isso em `fora`, e também que encerradas antes do primeiro dia do acervo não entram. As excluídas do PNCP não entram.
+- A resposta diz ainda quantas contratações não têm resultado publicado, quantas não têm itens lidos e quantas têm lacuna.
+- As tabelas são as das abertas, sem o histórico.
+- `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.
+- O programa não soma nem tira média de preços. A descrição de `query` manda o assistente agrupar por `tipo` e `unidadeMedida`; o SQL que ele escreve não é conferido.
+
+**Limite.** Uma pergunta lê até 120 dias de um estado e 1.300 dias de estados no total (um estado em um dia), o que dá 48 dias do país inteiro. Contam os dias lidos, inclusive os anteriores a `since`. Um período que pede mais é recusado antes de baixar qualquer coisa, com o `since` mais antigo que cabe; se as contratações dele mudaram em dias demais antes de `since`, é recusado depois de baixar o índice. O limite vem das [medidas](#medidas-com-período).
 
 ## Instalação
 
