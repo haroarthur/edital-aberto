@@ -179,9 +179,9 @@ def attach_lake(db, source, *, alias='lake', read_only=True, allow_http=False):
         db.execute(f"ATTACH {sql_quote('ducklake:' + cat)} AS {alias} ({opts})")
     except duckdb.IOException as error:
         if remote and 'database does not exist' in str(error):
-            # DuckLake turns any remote HEAD failure (404, 5xx, TLS) into "database does not exist";
-            # probe once through DuckDB's own httpfs so the real HTTP status or certificate error surfaces.
-            db.execute(f'SELECT octet_length(content) FROM read_blob({sql_quote(cat)})').fetchall()
+            # DuckDB's httpfs returns no file on any read-only open error (404, 5xx, TLS), producing "database does not exist";
+            # probe size via read_blob so the real HTTP status or certificate error surfaces without downloading the catalog.
+            db.execute(f'SELECT size FROM read_blob({sql_quote(cat)})').fetchall()
         raise
     return remote, normalized
 

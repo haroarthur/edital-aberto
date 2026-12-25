@@ -60,7 +60,7 @@ As extensões do DuckDB ficam guardadas em `~/Library/Caches/edital-aberto/exten
 Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se não for até hoje, alcançam toda contratação cujo fim das propostas está no período, aberta ou encerrada, para saber quem venceu, por quanto, em que item, órgão e lugar.
 
 - As linhas vêm das tabelas dos dias que mudaram cada contratação, não só dos dias do período: os itens foram lidos antes do prazo e os resultados saem depois. `dias_lidos` diz quais.
-- As visões por período e de abertas filtram pelas partições mensais de `seen_at` correspondentes aos meses em `records.months`, evitando ler meses que a pergunta não toca. Contratações encerradas antes do primeiro dia do acervo não entram (e a resposta avisa em `fora`). As excluídas do PNCP não entram.
+- As visões por período e de abertas filtram pelo intervalo contínuo de partições mensais de `seen_at` que cobre `records.months`, pulando meses fora desse intervalo (meses intermediários entre o primeiro e o último entram na leitura). Contratações encerradas antes do primeiro dia do acervo não entram (e a resposta avisa em `fora`). As excluídas do PNCP não entram.
 - A resposta diz ainda quantas contratações não têm resultado publicado, quantas não têm itens lidos e quantas têm lacuna.
 - As visões trazem as tabelas de estado atual (`purchase`, `item`, `result`, `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`), sem o histórico (`event`).
 - `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.
@@ -74,7 +74,7 @@ O `.mcpb` usa o formato 0.4 com o runtime `uv`: um único arquivo serve para mac
 
 ## Medidas
 
-O que montar as tabelas pede, e quanto elas crescem, está no [orçamento](architecture.md#orçamento). Cada linha abaixo é uma pergunta de uma sessão nova do `Reader` (limite de 1 GB de memória, 8 linhas de execução, acesso externo fechado), por HTTP com 0,1 s de latência simulada por pedido, sobre um acervo DuckLake montado com linhas reais do PNCP (147 mil compras, 1,7 milhão de itens e 994 mil resultados em 47 dias; 1,14 milhão de compras, 13,4 milhões de itens e 7,72 milhões de resultados em 365 dias). O acervo real ainda não foi medido.
+O orçamento do acervo está em [arquitetura](architecture.md#orçamento); o custo de montar as tabelas DuckLake em volume nacional ainda será medido na prova nacional. Cada linha abaixo é uma pergunta de uma sessão nova do `Reader` (limite de 1 GB de memória, 8 linhas de execução, acesso externo fechado), por HTTP com 0,1 s de latência simulada por pedido, sobre um acervo DuckLake carregado em bloco com linhas reais do PNCP (147 mil compras, 1,7 milhão de itens e 994 mil resultados em 47 dias; 1,14 milhão de compras, 13,4 milhões de itens e 7,72 milhões de resultados em 365 dias). O acervo real ainda não foi medido.
 
 | Pergunta | Acervo | Licitações | Baixa | Pedidos HTTP | Tempo (0,1 s/pedido) |
 | --- | --- | ---: | ---: | ---: | ---: |

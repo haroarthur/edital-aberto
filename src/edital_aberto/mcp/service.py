@@ -166,7 +166,7 @@ class Reader:
                         dict(lista=one['list'], informados=one['total'], lidos=one['distinct']) for one in short[:3]]))
 
     def _create_scoped_views(self):
-        """Bind each entity view to scoped_keys and the exact UTC months recorded in records.months."""
+        """Bind each entity view to scoped_keys and the contiguous UTC month span covering records.months."""
         months = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(months) FROM scoped_keys WHERE months IS NOT NULL').fetchall()]
         days = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(days)::VARCHAR FROM scoped_keys WHERE days IS NOT NULL ORDER BY 1').fetchall()]
         if not months:

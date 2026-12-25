@@ -131,7 +131,7 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
         month_bound = month_ranges_sql(staged_months, 'seen_at')
         target_bound = month_ranges_sql(staged_months, 'target.seen_at')
 
-        # Load the previous state of every tender touched today, bounded to touched_months so untouched months stay unloaded.
+        # Load the previous state of every tender touched today, bounded to the contiguous staged_months span (months outside it stay unloaded).
         unions = ' UNION ALL '.join(
             f"SELECT '{kind}' AS kind, purchase, entity, url, seen_at, data FROM lake.{kind} WHERE ({month_bound}) AND purchase IN (SELECT purchase FROM today)"
             for kind in OPEN_KINDS)

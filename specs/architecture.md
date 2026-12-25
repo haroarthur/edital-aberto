@@ -77,7 +77,7 @@ O dia médio conta fins de semana e feriados: um ano são 365 deles. O dia útil
 
 - **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
 - **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s. Com uma só conexão, a coleta fecha o primeiro dia na segunda noite, depois de 26 execuções de hora em hora (medido em um dia simulado do começo ao fim). Os arquivos levam, a 0,97 MB por segundo, dois a três dias de `documents` (projetado).
-- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, um dia parado some da fila em cerca de dois dias, e uma semana, em cerca de 16, ou 10 com uma execução por hora o dia todo, com as abertas na frente; os arquivos dessa semana, em cerca de 7 dias de `documents` (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva cerca de 4 horas em uma máquina do GitHub, com a memória e o disco de um dia por vez (projetado da medida abaixo).
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, um dia parado some da fila em cerca de dois dias, e uma semana, em cerca de 16, ou 10 com uma execução por hora o dia todo, com as abertas na frente; os arquivos dessa semana, em cerca de 7 dias de `documents` (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB de respostas; o tempo e o consumo no banco DuckLake ainda não foram medidos em volume nacional.
 
 O que fica guardado, com o acervo completo:
 
@@ -86,8 +86,8 @@ O que fica guardado, com o acervo completo:
 | Texto dos documentos | 80 a 88 MB | 29 a 32 GB | projetado |
 | Índice da busca | 47 a 52 MB | 17 a 19 GB | projetado |
 | Respostas do PNCP | 23 a 30 MB | 9 a 11 GB | 50.500 respostas, as 63.600 chamadas menos os 17.900 arquivos e mais 4.800 listas de arquivos, a 0,5 a 0,6 KB cada, medido em dias montados |
-| Tabelas (banco DuckLake, incluindo `records`, `changes` e `event`) | ~1,7 MB (compactado) | 636 MB | medido em 365 dias nacionais montados ([medidas MCP](mcp.md#medidas)) |
-| **Total** | **0,15 a 0,17 GB** | **56 a 63 GB** | no primeiro ano, cerca de dois terços: 37 a 42 GB |
+| Tabelas DuckLake (`purchase`, `item`, `result` e `records`) | ~1,7 MB (parcial) | 636 MB (parcial) | medido em 365 dias nacionais carregados em bloco ([medidas MCP](mcp.md#medidas)); `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`, `event`, `changes` e 7 dias de versões retidas ainda não medidos |
+| **Total (com tabelas parciais)** | **0,15 a 0,17 GB** | **56 a 63 GB** | no primeiro ano, cerca de dois terços: 37 a 42 GB; sobe com as tabelas e versões ainda não medidas |
 
 O que se baixa do PNCP não fica, fora os originais à espera. Não há cópia separada de licitações abertas: as consultas leem direto das tabelas atuais do banco DuckLake.
 
@@ -110,9 +110,9 @@ O que cada dia pede ao computador na coleta, com respostas gravadas do PNCP e ne
 | Recurso gratuito | Oferece | O dia médio completo pede |
 | --- | --- | --- |
 | Processador do GitHub, 4 por máquina, 20 horas por dia | 80 horas | 5 a 11 |
-| Memória e disco da máquina | 16 e 14 GB | nas tabelas, até 8,5 GB de memória e 6,5 GB de disco, no primeiro dia nacional; nos documentos, um arquivo de cada vez |
+| Memória e disco da máquina | 16 e 14 GB | nas tabelas DuckLake, ainda não medido em volume nacional; nos documentos, um arquivo de cada vez |
 | Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
-| Espaço público do Hugging Face | nenhum número prometido | 0,17 a 0,19 GB |
+| Espaço público do Hugging Face | nenhum número prometido | 0,15 a 0,17 GB (com tabelas parciais) |
 
 **Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar do PNCP e ler documentos, o envio ao Hugging Face e quanto espaço público a conta gratuita aceita. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
 
