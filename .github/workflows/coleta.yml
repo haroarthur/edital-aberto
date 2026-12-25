@@ -1,0 +1,70 @@
+name: Coleta
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+# A run that starts while another still works waits for it.
+concurrency:
+  group: coleta
+
+permissions:
+  contents: read
+
+jobs:
+  # GitHub turns a schedule off after 60 days without activity in the repository; enabling it again is meant to restart
+  # that count, which has not been verified.
+  keep-enabled:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/coleta.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  collect:
+    # Nothing calls PNCP until this repository variable names the Hugging Face account that keeps the archive.
+    if: vars.HF_OWNER != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+      - name: Install the program and the document readers
+        run: |
+          sudo apt-get update && sudo apt-get install -y libarchive13t64 tesseract-ocr-por tesseract-ocr-osd
+          python -m pip install '.[daily]'
+      - name: Bring back the published files already downloaded
+        id: downloaded
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/edital-aberto
+          key: acervo
+          restore-keys: acervo-
+      - name: Collect, read and, once a day, publish
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_OWNER: ${{ vars.HF_OWNER }}
+        run: python -m edital_aberto.daily "$RUNNER_TEMP/work" --store "hf:$HF_OWNER"
+      # The index of closed months never changes; keeping it spares a download of the whole of it.
+      - name: Name what was downloaded
+        id: kept
+        if: always()
+        run: |
+          if [ -d ~/.cache/edital-aberto ]; then
+            files=$(cd ~/.cache && find edital-aberto -path '*/index/*' -type f | LC_ALL=C sort)
+            if [ -n "$files" ]; then echo "key=acervo-$(echo "$files" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"; fi
+          fi
+      - name: Keep the downloaded files for the next run
+        if: always() && steps.kept.outputs.key != '' && steps.kept.outputs.key != steps.downloaded.outputs.cache-matched-key
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/edital-aberto
+          key: ${{ steps.kept.outputs.key }}

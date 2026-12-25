@@ -52,8 +52,9 @@ def day_of(moment):
 
 
 class Collector:
-    def __init__(self, root, day, seconds, transport, now):
+    def __init__(self, root, day, seconds, transport, now, published):
         self.root, self.day, self.transport, self.now = root, day, transport, now
+        self.published = published
         self.started, self.cpu = time.monotonic(), time.process_time()
         self.limit = self.started + seconds
         self.calls, self.next_call = {}, {}
@@ -71,7 +72,7 @@ class Collector:
     @cached_property
     def index(self):
         """Opened only by a run that reads a list. What the tables already show then leaves the state."""
-        index = Index(self.root / "public", self.root / ".spill")
+        index = Index(self.published, self.root / ".spill")
         newest = index.newest()
         self.state["recent"] = {control: seen for control, seen in self.state["recent"].items() if seen > newest}
         return index
@@ -504,9 +505,9 @@ class Collector:
                        disk_bytes_free=shutil.disk_usage(self.root).free))
 
 
-def collect(root, day, seconds, *, transport=None, now=None):
+def collect(root, day, seconds, *, transport=None, now=None, published=None):
     now = now or (lambda: datetime.now(UTC))
     if day >= now().astimezone(BRAZIL).date() or seconds <= 0:
         raise ValueError("use um dia fechado e um tempo positivo")
     with record.staging(root) as staged:
-        return Collector(root, day, seconds, transport or client.fetch, now).run(staged)
+        return Collector(root, day, seconds, transport or client.fetch, now, published or root / "public").run(staged)

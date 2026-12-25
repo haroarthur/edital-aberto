@@ -13,7 +13,8 @@ from zoneinfo import ZoneInfo
 from .archives import hash_arquivo
 from .readers import Tesseract, read
 
-LIMIT = 100_000_000_000
+# The free private allowance is 100 GB, and the collection's saved state lives there too.
+LIMIT = 90_000_000_000
 FILE_LISTS = {'procurement_documents', 'price_record_documents', 'contract_documents', 'amendment_documents'}
 SOURCE = re.compile(r'/(?:api/pncp|pncp-api)/v1/orgaos/(\d{14})/(compras|contratos)/(\d{4})/(\d+)'
                     r'(?:/(?:atas|termos)/\d+)?/arquivos(?:/\d+)?')
@@ -85,26 +86,48 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False) + '\n').encode()
 
 
-def evict(private, completed, size, transport, limit):
-    retained = []
-    for url, doc in completed.items():
-        if name := doc.get('file'):
-            path = private / name
-            if path.is_file():
-                retained.append((doc['at'], url, path, path.stat().st_size))
-    used = sum(row[-1] for row in retained)
+def evict(private, kept, size, transport, limit):
+    """Make room by dropping the oldest originals that PNCP still serves. The sizes come from the state, because a
+    scheduled run does not bring the originals to its disk."""
+    used = sum(doc['size'] for doc in kept.values())
     if size > limit:
         return False
-    for _, url, path, length in sorted(retained):
+    for _, url in sorted((doc['at'], url) for url, doc in kept.items()):
         if used + size <= limit:
             break
         if transport(url, method='HEAD')[0] == 200:
-            path.unlink()
-            used -= length
+            (private / kept[url]['file']).unlink(missing_ok=True)
+            used -= kept.pop(url)['size']
     return used + size <= limit
 
 
-def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=LIMIT, seconds=None):
+def url_hash(url):
+    return sha256(url.encode()).digest()[:8]
+
+
+def already_read(folder, urls):
+    """Which of these files have a reading. Eight bytes each in a file for each month, so what a run transfers does
+    not grow with the text of the addresses, and past months never change."""
+    wanted = {url_hash(url): url for url in urls}
+    found = set()
+    for month in sorted(folder.glob('*.bin')):
+        data = month.read_bytes()
+        found.update(wanted[data[i:i + 8]] for i in range(0, len(data), 8) if data[i:i + 8] in wanted)
+    return found
+
+
+def read_again(receipts):
+    """The weak readings that rows of the record's pages name."""
+    jobs = {}
+    for row in receipts:
+        if row.get('weak') and row.get('sha256'):
+            jobs[row['url']] = dict(control=row['control'], title=row['title'], sha256=row['sha256'],
+                                    attempt=max(row['attempt'], jobs.get(row['url'], {}).get('attempt', 0)),
+                                    deferred='/atas/' in row['url'] or '/contratos/' in row['url'])
+    return jobs
+
+
+def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=LIMIT, seconds=None, receipts=()):
     deadline = time.monotonic() + seconds if seconds is not None else float('inf')
     now = datetime.now(timezone.utc)
     if private.resolve().is_relative_to(folder.resolve()) or folder.resolve().is_relative_to(private.resolve()):
@@ -113,10 +136,16 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
     pages.mkdir(parents=True, exist_ok=True)
     private.mkdir(mode=0o700, parents=True, exist_ok=True)
     statefile = private / 'documents.json'
-    state = json.loads(statefile.read_bytes()) if statefile.exists() else dict(pending={}, completed={})
-    pending, completed = state['pending'], state['completed']
+    state = json.loads(statefile.read_bytes()) if statefile.exists() else dict(pending={}, kept={})
+    # `kept` holds only the files whose original stays, so it is bounded by the private area.
+    pending, kept = state['pending'], state['kept']
+    done = private / 'done'
+    done.mkdir(exist_ok=True)
+    # A killed run leaves the file it was writing.
+    for partial in pages.glob('*.tmp'):
+        partial.unlink()
     discover(responses, pending)
-    for url in pending.keys() & completed.keys():
+    for url in already_read(done, pending):
         del pending[url]
     atomic(statefile, encode(state))
     ocr = ocr or Tesseract()
@@ -126,9 +155,9 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
         end = instant(doc['deadline']) if doc.get('deadline') else now
         return (2 if doc['deferred'] else 0 if end > now else 1, end, url)
 
-    jobs = (dict((url, doc) for url, doc in completed.items() if doc['weak'] and doc['sha256'])
-            if reread else pending)
+    jobs = read_again(receipts) | kept if reread else pending
     report = dict(read=0, pending=0, gaps=0)
+    finished = []
     for url in sorted(jobs, key=priority):
         if time.monotonic() >= deadline:
             break
@@ -162,8 +191,8 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
             with tempfile.TemporaryDirectory(dir=folder) as work:
                 rows = list(read(original, Path(work), ocr)) if checksum else [dict(method='unread', error=f'HTTP {status}')]
             weak = any(row['method'] != 'native' for row in rows)
-            retained = stored.is_file()
-            if weak and checksum and not retained and evict(private, completed, size, transport, limit):
+            retained = stored.is_file() or url in kept
+            if weak and checksum and not retained and evict(private, kept, size, transport, limit):
                 # Both areas may be on different filesystems.
                 with original.open('rb') as src, stored.with_suffix('.tmp').open('wb') as dst:
                     shutil.copyfileobj(src, dst)
@@ -176,10 +205,16 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                            readers=[dict(reader=name, version=version) for name, version in readers])
             atomic(output, encode(receipt) + b''.join(encode(dict(base, **row)) for row in rows))
         candidate.unlink(missing_ok=True)
-        completed[url] = {**doc, **receipt, 'file': key if stored.is_file() else None}
-        pending.pop(url, None)
+        if receipt['retained']:
+            kept[url] = {**doc, **receipt, 'file': key}
+        if url in pending:
+            del pending[url]
+            finished.append(url_hash(url))
         report['read'] += 1
         report['gaps'] += bool(receipt['unread'] or receipt['weak'] and not receipt['retained'])
     atomic(statefile, encode(state))
+    # Only after the state: a run killed before this finds the file still pending and takes its reading from the pages.
+    with (done / f'{now:%Y-%m}.bin').open('ab') as file:
+        file.write(b''.join(finished))
     report['pending'] = len(pending)
     return report

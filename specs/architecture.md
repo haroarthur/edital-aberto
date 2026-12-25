@@ -34,6 +34,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 | `search` | `pages` do dia, tabelas | trechos e índice |
 
 - As partes só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
+- `daily` é o que o agendamento roda ([coleta](collection.md#execução-agendada)): chama `collect`, `documents` e `tables` na ordem e leva os arquivos entre uma máquina e a seguinte. Só ele conhece onde são guardados.
 - O estado não repete o acervo: guarda só o que falta ler e o que as tabelas ainda não mostram. O seu tamanho segue o trabalho pendente, não os anos de acervo.
 - Uma parte nova lê o registro e acrescenta os próprios derivados. Não pede mudança às outras.
 - A pasta e a especificação de uma parte nascem no pull request que a constrói. Não existe pasta, tabela nem coluna reservada para depois.
@@ -52,7 +53,7 @@ Em 100 execuções ao longo de cinco dias simulados, com dados montados a partir
 | Como o arquivo foi lido | O original |
 | --- | --- |
 | Todas as páginas tinham texto | é apagado depois da leitura |
-| Alguma página foi lida de imagem, ou não pôde ser lida | vai para uma área privada de 100 GB, a que a conta gratuita oferece |
+| Alguma página foi lida de imagem, ou não pôde ser lida | vai para uma área privada de 90 GB, dos 100 GB que a conta gratuita oferece |
 
 - Com a área cheia, sai primeiro o mais antigo que o PNCP ainda serve. O que ele retirou e o que ninguém conseguiu ler saem por último.
 - De todo arquivo ficam o endereço, o resumo criptográfico, o tamanho, o leitor e o modo de leitura de cada página. Um leitor melhor relê essa lista, da área privada ou do PNCP, e acrescenta o texto novo sem apagar o antigo.
@@ -76,7 +77,7 @@ O dia médio conta fins de semana e feriados: um ano são 365 deles. O dia útil
 
 - **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
 - **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s. Com uma só conexão, a coleta fecha o primeiro dia na segunda noite, depois de 26 execuções de hora em hora (medido em um dia simulado do começo ao fim). Os arquivos levam, a 0,97 MB por segundo, dois a três dias de `documents` (projetado).
-- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, um dia parado some da fila em cerca de dois dias, e uma semana, em cerca de 16, ou 10 com uma execução por hora o dia todo, com as abertas na frente; os arquivos dessa semana, em cerca de 7 dias de `documents` (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva de uma a cinco horas, com a memória e o disco de um dia por vez (projetado do que cada dia pede, abaixo).
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, um dia parado some da fila em cerca de dois dias, e uma semana, em cerca de 16, ou 10 com uma execução por hora o dia todo, com as abertas na frente; os arquivos dessa semana, em cerca de 7 dias de `documents` (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva cerca de 4 horas em uma máquina do GitHub, com a memória e o disco de um dia por vez (projetado da medida abaixo).
 
 O que fica guardado, com o acervo completo:
 
@@ -112,6 +113,25 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 - O que se baixa da edição publicada são as abertas da véspera, o índice do mês, que chega a 11 MB em um acervo montado e a 19 MB em outro, e os dias de quem reabriu. `tables` lê também o índice dos meses anteriores, 0,1 a 0,2 GB por ano de acervo, em 1.200 arquivos. Eles não mudam: se a pasta do que foi baixado passa de uma execução à outra, só voltam a ser baixados uma vez por mês.
 - `collect` lê esse mesmo índice, também só no que mudou.
 
+O passo diário e o comando que refaz tudo, nas máquinas do GitHub (`ubuntu-24.04`, 4 processadores, 16 GB; 25 de dezembro de 2026), com dias nacionais montados de respostas gravadas e sem chamar o PNCP. O primeiro dia é um primeiro dia nacional e os outros são dias comuns. As tabelas publicadas foram servidas na própria máquina: o tempo de transferir pela internet e o de enviar ao Hugging Face não foram medidos.
+
+| Passo diário, por dias já no acervo | Traz | Calcula | Publica | Pico de memória |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 29 MB | 43 s | 37 MB | 4,8 GB |
+| 5 | 27 MB | 40 s | 33 MB | 5,0 GB |
+| 20 | 18 MB | 36 s | 24 MB | 5,0 GB |
+| 22, com mais três anos de índice já baixados | 18 MB | 35 s | 23 MB | 5,0 GB |
+| 21, com mais três anos de índice, em máquina sem eles | 338 MB, 3.727 arquivos | 41 s | 24 MB | 5,0 GB |
+
+| Refazer tudo | Traz do registro | Calcula | Publica |
+| --- | ---: | ---: | ---: |
+| 1 dia | 58 MB | 72 s | 59 MB |
+| 5 dias | 160 MB | 3,8 min | 85 MB |
+| 20 dias | 542 MB | 12 min | 172 MB |
+
+- O passo diário não lê dia anterior, fora o estado de quem reabriu. Três anos de índice não o atrasam, por isso os meses antigos do índice ficam como estão.
+- Refazer tudo cresce cerca de 35 s por dia de acervo. Uma execução do GitHub dura no máximo 6 horas, o que dá cerca de um ano e meio de acervo, e o comando recomeça do zero se for interrompido. Depois disso, ele roda em outra máquina ou precisa passar a continuar de onde parou.
+
 | Recurso gratuito | Oferece | O dia médio completo pede |
 | --- | --- | --- |
 | Processador do GitHub, 4 por máquina, 20 horas por dia | 80 horas | 5 a 11 |
@@ -119,7 +139,7 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
 | Espaço público do Hugging Face | nenhum número prometido | 0,17 a 0,19 GB |
 
-**Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar e ler, e quanto espaço público a conta gratuita aceita. Antes do início, o trabalho do dia e o comando que refaz tudo são cronometrados nas máquinas do GitHub: histórico transferido, cálculo e publicação. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
+**Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar do PNCP e ler documentos, o envio ao Hugging Face e quanto espaço público a conta gratuita aceita. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
 
 Se faltar recurso, esperam primeiro os arquivos de contratos e atas, 12 dos 28 GB; depois encolhe a área de originais. O registro nunca encolhe.
 

@@ -20,11 +20,15 @@ def documents(args):
     except ImportError as error:
         raise ValueError("instale o extra edital-aberto[documents] e a libarchive") from error
 
-    def responses():
+    def rows(columns):
         for path in args.responses:
             with parquet.ParquetFile(path) as source:
-                for batch in source.iter_batches(columns=["route", "url", "seen_at", "status", "body"]):
+                for batch in source.iter_batches(columns=columns):
                     yield from batch.to_pylist()
+
+    # A reread starts from the record's pages, which name each weak reading; the other runs from its answers.
+    responses = () if args.reread else rows(["route", "url", "seen_at", "status", "body"])
+    receipts = rows(["url", "control", "title", "sha256", "attempt", "weak"]) if args.reread else ()
 
     if args.offline_files:
         def transport(url, method="GET"):
@@ -34,8 +38,8 @@ def documents(args):
             return 200, {}, path.read_bytes() if method == "GET" else b""
     else:
         from .pncp.client import fetch as transport
-    return run(responses(), args.destination, args.private, transport=transport,
-               reread=args.reread, seconds=args.seconds)
+    return run(responses, args.destination, args.private, transport=transport,
+               reread=args.reread, seconds=args.seconds, receipts=receipts)
 
 
 def main(argv=None):
@@ -48,12 +52,13 @@ def main(argv=None):
     source = docs.add_mutually_exclusive_group(required=True)
     source.add_argument("--pncp", action="store_true", help="permitir chamadas ao PNCP")
     source.add_argument("--offline-files", type=Path, help="ler cópias locais, sem rede")
-    docs.add_argument("--reread", action="store_true", help="acrescentar uma leitura dos arquivos fracos")
+    docs.add_argument("--reread", action="store_true", help="acrescentar uma leitura dos arquivos fracos; os Parquet dados são então os de pages")
     docs.add_argument("--seconds", type=int, help="tempo para iniciar leituras, em segundos")
     collection = modes.add_parser("collect", help="coletar listas fechadas e alterações do PNCP")
     collection.add_argument("directory", type=Path, metavar="pasta")
     collection.add_argument("--day", type=date.fromisoformat, help="último dia fechado a coletar; na primeira execução, o início do acervo (padrão: ontem em Brasília)")
     collection.add_argument("--seconds", type=int, required=True, help="tempo disponível, em segundos")
+    collection.add_argument("--published", help="endereço ou pasta das tabelas publicadas (padrão: a pasta public dentro da pasta)")
     join = modes.add_parser("join-day", help="juntar as respostas de um dia fechado em Parquet")
     join.add_argument("directory", type=Path, metavar="pasta")
     join.add_argument("day", type=date.fromisoformat, metavar="dia")
@@ -61,7 +66,7 @@ def main(argv=None):
     try:
         if args.mode == "collect":
             day = args.day or datetime.now(BRAZIL).date() - timedelta(days=1)
-            output = collect(args.directory, day, args.seconds)
+            output = collect(args.directory, day, args.seconds, published=args.published)
         elif args.mode == "join-day":
             if args.day >= datetime.now(BRAZIL).date():
                 raise ValueError("só é possível juntar um dia fechado")

@@ -136,7 +136,7 @@ def test_retention_evicts_the_oldest_available_original(tmp_path):
     completed = {}
     for fixture, metadata, at in files:
         (tmp_path / fixture.name).write_bytes(fixture.read_bytes())
-        completed[metadata['url']] = dict(file=fixture.name, at=at)
+        completed[metadata['url']] = dict(file=fixture.name, at=at, size=fixture.stat().st_size)
     checks = []
 
     def transport(url, *, method):

@@ -83,13 +83,15 @@ SELECT kind, scope, control, url, seen_at, data::VARCHAR AS data,
 FROM named QUALIFY row_number() OVER (PARTITION BY kind, control ORDER BY seen_at DESC, scope) = 1;
 
 -- What the archive already knew. The newest month wins; a contract also needs its tender's row.
+-- arg_max and not a row_number() window: in DuckDB 1.5.0 the window keeps open every index file it took a row from,
+-- and a national day takes rows from thousands, past the open-file limit of 1,024 that Linux starts a process with.
 CREATE TABLE known AS
 WITH wanted AS (SELECT control FROM records UNION SELECT purchase FROM records UNION SELECT owner FROM answers UNION SELECT left(owner, 28) FROM answers),
-newest AS (SELECT i.* FROM index_before i SEMI JOIN wanted USING (control) QUALIFY row_number() OVER (PARTITION BY control ORDER BY month DESC) = 1)
+newest AS (SELECT unnest(arg_max(i, month)) FROM index_before i SEMI JOIN wanted USING (control) GROUP BY control)
 SELECT * EXCLUDE (month) FROM newest;
-INSERT INTO known SELECT * EXCLUDE (month) FROM index_before i
-WHERE control IN (SELECT purchase FROM known) AND control NOT IN (SELECT control FROM known)
-QUALIFY row_number() OVER (PARTITION BY control ORDER BY month DESC) = 1;
+INSERT INTO known SELECT * EXCLUDE (month) FROM (
+    SELECT unnest(arg_max(i, month)) FROM index_before i
+    WHERE control IN (SELECT purchase FROM known) AND control NOT IN (SELECT control FROM known) GROUP BY control);
 
 -- The collector reads a tender's own address only when the archive follows it.
 CREATE TABLE tenders AS
