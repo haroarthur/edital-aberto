@@ -16,14 +16,17 @@ from edital_aberto.tables.archive import (
     SNAPSHOT_RETENTION_DAYS,
     attach_lake,
     catalog_info,
-    copy_lake_for_write,
     load_extensions,
+    month_ranges_sql,
+    stage_catalog_and_records,
+    stage_months_for_write,
 )
 
 EMPTY = dict(build=None, first_day=None, last_day=None, days=[], gaps=[], differences=None)
 INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
     opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR,
-    history_at TIMESTAMPTZ, days DATE[], checked_at TIMESTAMPTZ"""
+    history_at TIMESTAMPTZ, days DATE[], checked_at TIMESTAMPTZ, months VARCHAR[],
+    has_item BOOLEAN, has_result BOOLEAN, has_gap BOOLEAN"""
 ROWS = 'kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, data VARCHAR'
 # Within the free GitHub machine: 4 processors, 16 GB of memory, 14 GB of disk.
 LIMITS = dict(threads=4, memory_limit='4GB', max_temp_directory_size='8GB', preserve_insertion_order=False)
@@ -75,11 +78,13 @@ def table_columns(db, table):
     return [row[0] for row in db.execute(f'DESCRIBE lake.{table}').fetchall()]
 
 
-def merge_table(db, table, source, keys):
-    """Merge changed/new rows from source into lake.<table> by keys."""
+def merge_table(db, table, source, keys, month_bound=None):
+    """Merge changed/new rows from source into lake.<table> by keys, bounded by month_bound when given."""
     cols = table_columns(db, table)
     quoted = [f'"{col}"' for col in cols]
     on = ' AND '.join(f'target."{k}" = source."{k}"' for k in keys)
+    if month_bound:
+        on = f'({month_bound}) AND {on}'
     updates = ', '.join(f'"{c}" = source."{c}"' for c in cols if c not in keys)
     insert_cols = ', '.join(quoted)
     insert_vals = ', '.join(f'source."{c}"' for c in cols)
@@ -88,26 +93,10 @@ def merge_table(db, table, source, keys):
         WHEN NOT MATCHED THEN INSERT ({insert_cols}) VALUES ({insert_vals})""")
 
 
-def _touched_purchases(paths):
-    """Extract control numbers referenced by one or more day response files to stage only overlapping data files."""
-    with duckdb.connect(config=dict(threads=2, memory_limit='1GB')) as db:
-        rows = db.execute(r"""
-            WITH raw AS (SELECT url, CASE WHEN encode(decode(body || ''::BLOB, 'replace')) = body THEN decode(body) END AS body
-                         FROM read_parquet(?)),
-            from_url AS (
-                SELECT regexp_extract(url, '/orgaos/([^/]+)/compras/([0-9]+)/([0-9]+)', ['cnpj', 'year', 'seq']) AS a
-                FROM raw WHERE url LIKE '%/compras/%'
-            )
-            SELECT DISTINCT a.cnpj || '-1-' || lpad(a.seq, 6, '0') || '/' || a.year AS p FROM from_url WHERE a.cnpj <> ''
-            UNION
-            SELECT DISTINCT regexp_extract(m, '[A-Z0-9]{12}[0-9]{2}-1-[0-9]{6}/[0-9]+') AS p
-            FROM raw, unnest(regexp_extract_all(coalesce(body, ''), '[A-Z0-9]{12}[0-9]{2}-1-[0-9]{6}/[0-9]+')) t(m)
-            WHERE p <> ''""", [[str(p) for p in paths]]).fetchall()
-    return {p for (p,) in rows if p}
-
-
-def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RETENTION_DAYS):
+def add_day(root, path, differences, *, published=None, compact=True, retention_days=SNAPSHOT_RETENTION_DAYS, allow_http=False):
     day = date(int(path.parent.parent.name), int(path.parent.name), int(path.stem))
+    if published is not None:
+        stage_catalog_and_records(published, root, allow_http=allow_http)
     root.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=root, prefix='.dia-') as scratch, duckdb.connect(f'{scratch}/day.duckdb', config=LIMITS) as db:
         db.execute("SET TimeZone = 'UTC'")
@@ -123,9 +112,26 @@ def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RE
         for name, value in dict(answers_file=str(path), first_day=first, day=day, next_day=day + timedelta(days=1)).items():
             db.execute(f'SET VARIABLE {name} = ?', [value])
         db.execute(sql('answers.sql'))
-        # Load the previous state of every tender touched today from the DuckLake entity tables.
+
+        # Determine the exact UTC months holding rows of tenders touched today, plus this day's own month(s).
+        touched_months = {day.strftime('%Y-%m'), (day + timedelta(days=1)).strftime('%Y-%m')}
+        for (m,) in db.execute("""SELECT DISTINCT unnest(months) FROM known
+                WHERE purchase IS NULL AND months IS NOT NULL
+                  AND control IN (SELECT purchase FROM today)""").fetchall():
+            if m:
+                touched_months.add(m)
+        for (m,) in db.execute("SELECT DISTINCT strftime(timezone('UTC', seen_at), '%Y-%m') FROM today WHERE seen_at IS NOT NULL").fetchall():
+            if m:
+                touched_months.add(m)
+        if published is not None:
+            stage_months_for_write(published, root, touched_months, allow_http=allow_http, db=db)
+
+        month_bound = month_ranges_sql(touched_months, 'seen_at')
+        target_bound = month_ranges_sql(touched_months, 'target.seen_at')
+
+        # Load the previous state of every tender touched today, bounded to touched_months so untouched months stay unloaded.
         unions = ' UNION ALL '.join(
-            f"SELECT '{kind}' AS kind, purchase, entity, url, seen_at, data FROM lake.{kind} WHERE purchase IN (SELECT purchase FROM today)"
+            f"SELECT '{kind}' AS kind, purchase, entity, url, seen_at, data FROM lake.{kind} WHERE ({month_bound}) AND purchase IN (SELECT purchase FROM today)"
             for kind in OPEN_KINDS)
         db.execute(f'CREATE TABLE before AS {unions}')
         db.execute(sql('day.sql'))
@@ -146,10 +152,10 @@ def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RE
             db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, changed_rows)}) ORDER BY purchase, entity")
             staged_counts[kind] = db.execute(f'SELECT count(*) FROM staged_{kind}').fetchone()[0]
 
-        new_events = """(SELECT t.kind, t.purchase, t.entity, t.url, t.seen_at, t.data
+        new_events = f"""(SELECT t.kind, t.purchase, t.entity, t.url, t.seen_at, t.data
             FROM today t
             WHERE t.kind = 'event' AND t.data IS NOT NULL
-              AND NOT EXISTS (SELECT 1 FROM lake.event e WHERE e.purchase = t.purchase AND e.data = t.data))"""
+              AND NOT EXISTS (SELECT 1 FROM lake.event e WHERE ({month_ranges_sql(touched_months, 'e.seen_at')}) AND e.purchase = t.purchase AND e.data = t.data))"""
         db.execute(f"CREATE OR REPLACE TEMP TABLE staged_events AS SELECT * EXCLUDE (kind) FROM ({shaped('event', new_events)}) ORDER BY purchase, seen_at, entity")
         event_count = db.execute('SELECT count(*) FROM staged_events').fetchone()[0]
         index_count = db.execute('SELECT count(*) FROM index_rows').fetchone()[0]
@@ -170,9 +176,9 @@ def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RE
                 if kind != 'purchase' and delete_counts.get(kind):
                     db.execute(f"""DELETE FROM lake.{kind} AS target
                         USING del_{kind} gone
-                        WHERE target.purchase = gone.purchase AND target.entity = gone.entity""")
+                        WHERE ({target_bound}) AND target.purchase = gone.purchase AND target.entity = gone.entity""")
                 if staged_counts[kind]:
-                    merge_table(db, kind, f'staged_{kind}', ('purchase', 'entity'))
+                    merge_table(db, kind, f'staged_{kind}', ('purchase', 'entity'), month_bound=target_bound)
             if event_count:
                 db.execute('INSERT INTO lake.event SELECT * FROM staged_events')
             db.execute("""INSERT INTO lake.changes
@@ -195,8 +201,8 @@ def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RE
             raise
 
         if compact:
-            # Rewrite data files that accumulated deletes from MERGE/DELETE so merge_adjacent_files can compact them.
-            db.execute("CALL ducklake_rewrite_data_files('lake', delete_threshold => 0.1)")
+            # Rewrite every file with deletes (threshold 0.0) so merge_adjacent_files can compact all small files.
+            db.execute("CALL ducklake_rewrite_data_files('lake', delete_threshold => 0.0)")
             db.execute("CALL ducklake_merge_adjacent_files('lake')")
             if retention_days is not None:
                 db.execute(f"CALL ducklake_expire_snapshots('lake', older_than => now() - INTERVAL '{int(retention_days)} days')")
@@ -207,14 +213,13 @@ def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RE
 
 def build(root, paths, published=None, differences=None, *, compact=True, retention_days=SNAPSHOT_RETENTION_DAYS, allow_http=False):
     root = Path(root)
-    if published is not None:
-        purchases = _touched_purchases(paths)
-        last_day = date(int(paths[-1].parent.parent.name), int(paths[-1].parent.name), int(paths[-1].stem))
-        copy_lake_for_write(published, root, allow_http=allow_http, purchases=purchases, current_month=last_day.strftime('%Y-%m'))
-    root.mkdir(parents=True, exist_ok=True)
     for i, path in enumerate(paths):
         is_last = i == len(paths) - 1
-        add_day(root, path, differences if is_last else None, compact=compact and is_last, retention_days=retention_days)
+        add_day(root, path, differences if is_last else None,
+                published=published if i == 0 else None,
+                compact=compact and is_last,
+                retention_days=retention_days,
+                allow_http=allow_http)
 
 
 def main():

@@ -8,47 +8,44 @@ import duckdb
 
 from edital_aberto.model import FIELDS, KINDS, OPEN_KINDS, named, views
 from edital_aberto.pncp.identifiers import CONTROL_PATTERNS, UFS, control_parts
-from edital_aberto.tables.archive import attach_lake, catalog_info, load_extensions, parse_source
+from edital_aberto.tables.archive import attach_lake, catalog_info, load_extensions, month_ranges_sql, parse_source
 
 BRASILIA = ZoneInfo('America/Sao_Paulo')
 DERIVED = ('price', 'contract_item_deduced')
 ENTITIES = (*KINDS, *DERIVED)
-SETTINGS = dict(TimeZone=BRASILIA.key, threads=4, memory_limit='1GB', temp_directory='', preserve_insertion_order=False,
+SETTINGS = dict(TimeZone=BRASILIA.key, threads=8, memory_limit='1GB', temp_directory='', preserve_insertion_order=False,
                 python_enable_replacements=False, autoload_known_extensions=False, autoinstall_known_extensions=False,
                 allow_community_extensions=False, enable_http_metadata_cache=True)
 ANSWER = 40_000  # characters, about 10,000 tokens: assistants cut or refuse longer tool answers
 CHANGES_STATE_DAYS = 200  # state-days per list_changes call: up to 200 days for one state, 7 days for the whole country
-PERIOD_DAYS = 120  # measured on 365-day national archive at 0.1 s/req and 1 GB limit: 120d ran in 15.38 s (51.16 MB); 180d took 25.14 s (> 20 s); 365d hit 1 GB OOM
+PERIOD_DAYS = 120  # measured on 365-day national archive at 0.1 s/req and 1 GB limit (specs/mcp.md)
 SECONDS = 20
 
 # The words must be in the title, or in one same item with the title completing them, and that item is the one
 # the benefit is asked of. A value up to 1 real is a placeholder, so it neither passes nor fails a value filter.
-# Uses typed columns so DuckDB skips the raw JSON `data` column over HTTP until the final page is fetched.
+# Filter columns are injected only when the caller passes that filter, so DuckDB skips unused Parquet columns over HTTP.
 SEARCH = r"""CREATE OR REPLACE TEMP TABLE found AS
 WITH tender AS (
     SELECT purchase, strip_accents(lower(objetoCompra)) AS text, <words in text> AS words,
-           valorTotalEstimado AS value, dataEncerramentoProposta AS deadline
+           <value_expr> AS value, dataEncerramentoProposta AS deadline
     FROM purchase
-    WHERE ($municipio IS NULL OR strip_accents(lower(unidadeOrgao_municipioNome)) = strip_accents(lower($municipio)))
-      AND ($cnpj IS NULL OR orgaoEntidade_cnpj = upper(regexp_replace($cnpj, '\W', '', 'g')))
-      AND ($modalidade IS NULL OR modalidadeId = $modalidade)
-      AND ($prazo_ate IS NULL OR dataEncerramentoProposta::DATE <= $prazo_ate::DATE)
+    WHERE <tender_where>
 ), judged AS (
-    SELECT purchase, entity::INTEGER AS number,
-           strip_accents(lower(descricao)) AS text, <words in text> AS words,
-           coalesce(orcamentoSigiloso, false) AS secret,
-           $beneficio IS NULL OR coalesce(tipoBeneficio = $beneficio, false) AS benefited
-    FROM item
+    SELECT i.purchase, i.entity::INTEGER AS number,
+           strip_accents(lower(i.descricao)) AS text, <words in text> AS words,
+           coalesce(i.orcamentoSigiloso, false) AS secret,
+           <benefit_expr> AS benefited
+    FROM item i SEMI JOIN tender t USING (purchase)
 ), matched AS (
-    SELECT purchase, bool_or(benefited) AS benefited, bool_or(secret) AS secret, list(number ORDER BY number) FILTER (benefited
+    SELECT i.purchase, bool_or(i.benefited) AS benefited, bool_or(i.secret) AS secret,
+           list(i.number ORDER BY i.number) FILTER (i.benefited
            AND list_bool_or(i.words) AND list_bool_and(list_transform(list_zip(i.words, t.words), lambda pair: pair[1] OR pair[2]))) AS items
-    FROM judged i JOIN tender t USING (purchase) GROUP BY purchase
+    FROM judged i JOIN tender t USING (purchase) GROUP BY i.purchase
 )
-SELECT purchase, deadline, secret, items, list_bool_and(words) AND ($beneficio IS NULL OR coalesce(benefited, false)) AS titled,
-       CASE WHEN $valor_minimo IS NULL AND $valor_maximo IS NULL THEN true
-            WHEN value > 1 THEN value >= coalesce($valor_minimo, 0) AND value <= coalesce($valor_maximo, 'infinity'::DOUBLE)
-            END AS valued
-FROM tender LEFT JOIN matched USING (purchase) WHERE titled OR items IS NOT NULL"""
+SELECT t.purchase, t.deadline, m.secret, m.items,
+       list_bool_and(t.words) AND <titled_benefit> AS titled,
+       <valued_expr> AS valued
+FROM tender t LEFT JOIN matched m USING (purchase) WHERE titled OR m.items IS NOT NULL"""
 
 GONE = dict(history='excluída do PNCP, segundo o histórico do próprio PNCP', address='o endereço no PNCP deixou de responder')
 INDEXED = {'dataEncerramentoProposta', 'situacaoCompraId'}
@@ -93,36 +90,8 @@ def change(kind, entity, url, seen_at, data, previous):
     return dict(tabela=kind, registro=entity, **said, origem=url, visto_em=seen_at)
 
 
-def _month_ranges_sql(days):
-    """Build contiguous UTC TIMESTAMPTZ month-range predicates so DuckLake prunes untouched monthly partitions."""
-    months = set()
-    for text in days:
-        d = date.fromisoformat(text)
-        # Brazil (UTC-3) collection dates can map to d or d+1 in UTC seen_at.
-        for shifted in (d - timedelta(days=1), d, d + timedelta(days=1)):
-            months.add((shifted.year, shifted.month))
-    if not months:
-        return 'false'
-    ordered = sorted(months)
-    spans = []
-    start_y, start_m = prev_y, prev_m = ordered[0]
-    for y, m in ordered[1:]:
-        next_y, next_m = (prev_y + 1, 1) if prev_m == 12 else (prev_y, prev_m + 1)
-        if (y, m) == (next_y, next_m):
-            prev_y, prev_m = y, m
-        else:
-            spans.append((start_y, start_m, next_y, next_m))
-            start_y, start_m = prev_y, prev_m = y, m
-    end_y, end_m = (prev_y + 1, 1) if prev_m == 12 else (prev_y, prev_m + 1)
-    spans.append((start_y, start_m, end_y, end_m))
-    return ' OR '.join(
-        f"(seen_at >= TIMESTAMPTZ '{sy:04d}-{sm:02d}-01 00:00:00+00' AND seen_at < TIMESTAMPTZ '{ey:04d}-{em:02d}-01 00:00:00+00')"
-        for sy, sm, ey, em in spans
-    )
-
-
 class Reader:
-    def __init__(self, source, states, now=lambda: datetime.now(BRASILIA), cache=None, *, allow_http=False):
+    def __init__(self, source, states, now=lambda: datetime.now(BRASILIA), *, allow_http=False):
         chosen = {state.strip().upper() for state in states.split(',')}
         self.states = sorted(UFS if chosen == {'BR'} else chosen)
         if not UFS.issuperset(self.states):
@@ -197,13 +166,14 @@ class Reader:
                         dict(lista=one['list'], informados=one['total'], lidos=one['distinct']) for one in short[:3]]))
 
     def _create_scoped_views(self):
-        """Bind each entity view to both scoped_keys and their active seen_at months so DuckLake skips untouched partitions."""
-        days = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(days)::VARCHAR FROM scoped_keys ORDER BY 1').fetchall()]
-        if not days:
+        """Bind each entity view to scoped_keys and the exact UTC months recorded in records.months."""
+        months = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(months) FROM scoped_keys WHERE months IS NOT NULL').fetchall()]
+        days = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(days)::VARCHAR FROM scoped_keys WHERE days IS NOT NULL ORDER BY 1').fetchall()]
+        if not months:
             for kind in OPEN_KINDS:
                 self.db.execute(f'CREATE OR REPLACE TEMP VIEW {kind} AS SELECT * FROM lake.{kind} WHERE false')
             return days
-        month_filter = _month_ranges_sql(days)
+        month_filter = month_ranges_sql(months, 'seen_at')
         for kind in OPEN_KINDS:
             self.db.execute(f"""CREATE OR REPLACE TEMP VIEW {kind} AS
                 SELECT * FROM lake.{kind}
@@ -211,7 +181,7 @@ class Reader:
         return days
 
     def show(self, states, since, until):
-        """Expose the scoped entity views for open tenders or a proposal-deadline period."""
+        """Expose the scoped entity views and compute coverage counts directly from lake.records without rescanning entity tables."""
         if since is None and until is None:
             facts = self.load_open(states)
         elif since is None:
@@ -221,9 +191,10 @@ class Reader:
                                      date.fromisoformat(until) if until else self.now().astimezone(BRASILIA).date())
         self.db.execute(views())
         total, oldest, unread, unawarded, failed = self.db.execute("""SELECT count(*), min(seen_at)::VARCHAR,
-            count(*) FILTER (purchase NOT IN (SELECT purchase FROM item)),
-            count(*) FILTER (purchase NOT IN (SELECT purchase FROM result)),
-            (SELECT count(DISTINCT purchase) FROM gap WHERE data IS NOT NULL) FROM purchase""").fetchone()
+            count(*) FILTER (NOT coalesce(has_item, false)),
+            count(*) FILTER (NOT coalesce(has_result, false)),
+            count(*) FILTER (coalesce(has_gap, false))
+            FROM scoped_keys""").fetchone()
         if since is not None:
             facts |= dict(sem_resultado_publicado=unawarded, com_lacunas=failed)
         return self.coverage(states, **facts, licitacoes=total, sem_itens_lidos=unread, verificacao_mais_antiga=oldest)
@@ -231,7 +202,7 @@ class Reader:
     def load_open(self, states):
         """The tenders open at this moment."""
         self.db.execute("""CREATE OR REPLACE TEMP TABLE scoped_keys AS
-            SELECT control AS purchase, days FROM lake.records
+            SELECT control AS purchase, days, months, seen_at, has_item, has_result, has_gap FROM lake.records
             WHERE purchase IS NULL AND uf IN (SELECT unnest($1))
               AND status = 1 AND deadline > getvariable('now')
               AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'""", [states])
@@ -248,7 +219,7 @@ class Reader:
             raise ValueError(f'o período pede {span} dias, e uma pergunta lê até {PERIOD_DAYS} dias: '
                              f'use since a partir de {earliest} ou divida o período')
         self.db.execute("""CREATE OR REPLACE TEMP TABLE scoped_keys AS
-            SELECT control AS purchase, days FROM lake.records
+            SELECT control AS purchase, days, months, seen_at, has_item, has_result, has_gap FROM lake.records
             WHERE purchase IS NULL AND uf IN (SELECT unnest($1))
               AND deadline::DATE BETWEEN $2 AND $3
               AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'""", [states, since, until])
@@ -268,46 +239,95 @@ class Reader:
             raise ValueError('informe ao menos uma palavra')
         coverage = self.show(self.chosen(uf), since, until)
         words_in_text = '[' + ', '.join(rf"coalesce(regexp_matches(text, '\b{word}\b'), false)" for word in needles) + ']'
-        self.db.execute(SEARCH.replace('<words in text>', words_in_text), dict(
-            municipio=municipio, cnpj=cnpj, modalidade=modalidade, prazo_ate=prazo_ate, beneficio=beneficio,
-            valor_minimo=valor_minimo, valor_maximo=valor_maximo))
+        clauses, params = ['true'], {}
+        if municipio is not None:
+            clauses.append('strip_accents(lower(unidadeOrgao_municipioNome)) = strip_accents(lower($municipio))')
+            params['municipio'] = municipio
+        if cnpj is not None:
+            clauses.append(r"orgaoEntidade_cnpj = upper(regexp_replace($cnpj, '\W', '', 'g'))")
+            params['cnpj'] = cnpj
+        if modalidade is not None:
+            clauses.append('modalidadeId = $modalidade')
+            params['modalidade'] = modalidade
+        if prazo_ate is not None:
+            clauses.append('dataEncerramentoProposta::DATE <= $prazo_ate::DATE')
+            params['prazo_ate'] = prazo_ate
+        if beneficio is not None:
+            benefit_expr = 'coalesce(i.tipoBeneficio = $beneficio, false)'
+            titled_benefit = 'coalesce(m.benefited, false)'
+            params['beneficio'] = beneficio
+        else:
+            benefit_expr, titled_benefit = 'true', 'true'
+        if valor_minimo is not None or valor_maximo is not None:
+            value_expr = 'valorTotalEstimado'
+            valued_expr = "CASE WHEN t.value > 1 THEN t.value >= coalesce($valor_minimo, 0) AND t.value <= coalesce($valor_maximo, 'infinity'::DOUBLE) END"
+            params |= dict(valor_minimo=valor_minimo, valor_maximo=valor_maximo)
+        else:
+            value_expr, valued_expr = 'NULL::DOUBLE', 'true'
+        query_sql = (SEARCH
+                     .replace('<words in text>', words_in_text)
+                     .replace('<tender_where>', ' AND '.join(clauses))
+                     .replace('<value_expr>', value_expr)
+                     .replace('<benefit_expr>', benefit_expr)
+                     .replace('<titled_benefit>', titled_benefit)
+                     .replace('<valued_expr>', valued_expr))
+        self.db.execute(query_sql, params)
         total, unpriced = self.db.execute('SELECT count(*) FILTER (valued), count(*) FILTER (valued IS NULL) FROM found').fetchone()
+        if total == 0:
+            return dict(resultados=[], total=0, proximo_offset=None, cobertura=coverage,
+                        **(dict(fora_por_nao_ter_valor=unpriced) if unpriced else {}))
         # Open tenders that close first come first; in a period, the most recent ones.
         order = f"deadline {'ASC' if since is None else 'DESC'}, purchase"
         self.db.execute(f"""CREATE OR REPLACE TEMP TABLE page_keys AS
             SELECT purchase, deadline, secret, titled, items FROM found WHERE valued
             ORDER BY {order} LIMIT ? OFFSET ?""", [limit, offset])
-        self.db.execute("""CREATE OR REPLACE TEMP TABLE shown AS
+        # Narrow lake scans for the <= 20 shown tenders to only their own months (avoiding full-period rescans).
+        shown_months = [r[0] for r in self.db.execute(
+            'SELECT DISTINCT unnest(s.months) FROM page_keys p JOIN scoped_keys s USING (purchase) WHERE s.months IS NOT NULL').fetchall()]
+        shown_p = month_ranges_sql(shown_months, 'p.seen_at') if shown_months else 'true'
+        shown_i = month_ranges_sql(shown_months, 'i.seen_at') if shown_months else 'true'
+        shown_r = month_ranges_sql(shown_months, 'r.seen_at') if shown_months else 'true'
+        shown_g = month_ranges_sql(shown_months, 'g.seen_at') if shown_months else 'true'
+        self.db.execute(f"""CREATE OR REPLACE TEMP TABLE shown AS
             SELECT p.purchase, p.seen_at, p.url, p.objetoCompra, p.orgaoEntidade_razaoSocial,
                    p.unidadeOrgao_municipioNome, p.unidadeOrgao_ufSigla, p.modalidadeNome, p.situacaoCompraNome,
                    p.dataAberturaProposta, p.dataEncerramentoProposta, p.valorTotalEstimado,
                    k.deadline, k.secret, k.titled, k.items
-            FROM page_keys k JOIN purchase p USING (purchase)""")
+            FROM page_keys k JOIN lake.purchase p USING (purchase)
+            WHERE ({shown_p})""")
+        self.db.execute(f"""CREATE OR REPLACE TEMP TABLE shown_items AS
+            SELECT i.purchase, i.numeroItem, i.descricao, i.quantidade, i.unidadeMedida,
+                   i.valorUnitarioEstimado, i.orcamentoSigiloso, i.tipoBeneficioNome, i.seen_at::VARCHAR AS seen_at
+            FROM lake.item i JOIN (SELECT purchase, unnest(items[:5]) AS number FROM shown WHERE items IS NOT NULL) s USING (purchase)
+            WHERE ({shown_i}) AND i.entity = s.number::VARCHAR""")
         winners = {}
-        for control, number, text in self.db.execute("""SELECT r.purchase, r.numeroItem, to_json(struct_pack(
-                    tipo := 'vencedor', niFornecedor := r.niFornecedor, nomeRazaoSocialFornecedor := r.nomeRazaoSocialFornecedor,
-                    valorUnitario := CASE WHEN r.valorUnitarioHomologado > 0 THEN r.valorUnitarioHomologado END,
-                    unidadeMedida := i.unidadeMedida, quantidade := r.quantidadeHomologada,
-                    dataPreco := r.dataResultado))::VARCHAR
-                FROM result r LEFT JOIN item i ON i.purchase = r.purchase AND i.numeroItem = r.numeroItem
-                WHERE r.situacaoCompraItemResultadoId IS DISTINCT FROM 2 AND r.purchase IN (SELECT purchase FROM shown)
-                ORDER BY r.purchase, r.numeroItem, r.entity""").fetchall():
-            winners.setdefault((control, number), []).append(json.loads(text))
+        has_shown_results = self.db.execute("""SELECT count(*) FROM shown s JOIN scoped_keys k USING (purchase)
+            WHERE coalesce(k.has_result, false)""").fetchone()[0]
+        if has_shown_results and self.db.execute('SELECT count(*) FROM shown_items').fetchone()[0]:
+            for control, number, text in self.db.execute(f"""SELECT r.purchase, r.numeroItem, to_json(struct_pack(
+                        tipo := 'vencedor', niFornecedor := r.niFornecedor, nomeRazaoSocialFornecedor := r.nomeRazaoSocialFornecedor,
+                        valorUnitario := CASE WHEN r.valorUnitarioHomologado > 0 THEN r.valorUnitarioHomologado END,
+                        unidadeMedida := i.unidadeMedida, quantidade := r.quantidadeHomologada,
+                        dataPreco := r.dataResultado))::VARCHAR
+                    FROM lake.result r JOIN shown_items i ON i.purchase = r.purchase AND i.numeroItem = r.numeroItem
+                    WHERE ({shown_r}) AND r.situacaoCompraItemResultadoId IS DISTINCT FROM 2
+                    ORDER BY r.purchase, r.numeroItem, r.entity""").fetchall():
+                winners.setdefault((control, number), []).append(json.loads(text))
         first_items = {}
-        for control, numero, desc, qtd, unit, val_est, sig, ben_nome, seen_at in self.db.execute("""SELECT
-                i.purchase, i.numeroItem, i.descricao, i.quantidade, i.unidadeMedida,
-                i.valorUnitarioEstimado, i.orcamentoSigiloso, i.tipoBeneficioNome, i.seen_at::VARCHAR
-                FROM item i JOIN (SELECT purchase, unnest(items[:5]) AS number FROM shown) s USING (purchase)
-                WHERE i.entity = s.number::VARCHAR ORDER BY s.number""").fetchall():
+        for control, numero, desc, qtd, unit, val_est, sig, ben_nome, seen_at in self.db.execute(
+                'SELECT purchase, numeroItem, descricao, quantidade, unidadeMedida, valorUnitarioEstimado, orcamentoSigiloso, tipoBeneficioNome, seen_at FROM shown_items ORDER BY numeroItem').fetchall():
             first_items.setdefault(control, []).append(dict(
                 numeroItem=numero, descricao=desc, quantidade=qtd, unidadeMedida=unit,
                 valorUnitarioEstimado=val_est, orcamentoSigiloso=sig, tipoBeneficioNome=ben_nome, visto_em=seen_at,
                 **({'vencedores': found[:5]} if (found := winners.get((control, numero))) else {})))
-        rows = self.db.execute("""SELECT purchase, seen_at::VARCHAR, url, objetoCompra, orgaoEntidade_razaoSocial,
+        has_shown_gaps = self.db.execute("""SELECT count(*) FROM shown s JOIN scoped_keys k USING (purchase)
+            WHERE coalesce(k.has_gap, false)""").fetchone()[0]
+        gaps_expr = (f"(SELECT list({{'data': g.data, 'url': g.url, 'seen_at': g.seen_at::VARCHAR}}) "
+                     f"FROM lake.gap g WHERE ({shown_g}) AND g.purchase = s.purchase)") if has_shown_gaps else 'NULL'
+        rows = self.db.execute(f"""SELECT purchase, seen_at::VARCHAR, url, objetoCompra, orgaoEntidade_razaoSocial,
                 unidadeOrgao_municipioNome, unidadeOrgao_ufSigla, modalidadeNome, situacaoCompraNome,
                 strftime(dataAberturaProposta, '%Y-%m-%dT%H:%M:%S'), strftime(dataEncerramentoProposta, '%Y-%m-%dT%H:%M:%S'),
-                valorTotalEstimado, deadline::VARCHAR, secret, titled, coalesce(len(items), 0),
-                (SELECT list({'data': g.data, 'url': g.url, 'seen_at': g.seen_at::VARCHAR}) FROM gap g WHERE g.purchase = s.purchase)
+                valorTotalEstimado, deadline::VARCHAR, secret, titled, coalesce(len(items), 0), {gaps_expr}
             FROM shown s ORDER BY """ + order).fetchall()
         now = self.now().astimezone(BRASILIA).replace(tzinfo=None)
         hits = [dict(
@@ -331,16 +351,16 @@ class Reader:
 
     def get_tender(self, control, tabela=None, offset=0):
         control_parts('compra', control)
-        known = self.db.execute("""SELECT uf, list_transform(days, d -> d::VARCHAR),
+        known = self.db.execute("""SELECT uf, list_transform(days, d -> d::VARCHAR), months,
                 greatest(seen_at, history_at, checked_at)::VARCHAR, gone_by, gone::VARCHAR,
                 (gone IS NULL OR gone_by = 'list') AND status = 1 AND deadline > getvariable('now')
             FROM lake.records WHERE control = ?""", [control]).fetchone()
         if not known:
             return dict(**head(control, None), encontrada=False, dados=[], aviso='Não está no acervo, que guarda só licitações vistas '
                         'abertas desde o primeiro dia. Isso não prova que não exista no PNCP.', cobertura=self.coverage(UFS))
-        uf, days, seen_at, gone_by, gone, is_open = known
-        days = days or []
-        month_filter = _month_ranges_sql(days) if days else 'true'
+        uf, days, months, seen_at, gone_by, gone, is_open = known
+        days, months = days or [], months or []
+        month_filter = month_ranges_sql(months, 'seen_at') if months else 'true'
         rows = []
         for kind in KINDS:
             for _, url, at, data in self.db.execute(f"""SELECT entity, url, seen_at::VARCHAR, data FROM lake.{kind}
@@ -352,7 +372,8 @@ class Reader:
         rows += self.derived(control, month_filter)
         if len(days) > 1:
             change_rows = self.db.execute("""SELECT kind, entity, url, seen_at::VARCHAR, data, previous FROM lake.changes
-                WHERE purchase = ? AND day > ?::DATE ORDER BY day DESC, seen_at DESC, kind, entity""", [control, days[0]]).fetchall()
+                WHERE day IN (SELECT unnest(?::DATE[])) AND purchase = ?
+                ORDER BY day DESC, seen_at DESC, kind, entity""", [days[1:], control]).fetchall()
             rows += [dict(tabela='mudanca', campo=row) for row in (change(*r) for r in change_rows) if row.get('mudou') != {}]
         gaps = [dict(json.loads(data), origem=url, visto_em=at) for url, at, data in self.db.execute(
             f"SELECT url, seen_at::VARCHAR, data FROM lake.gap WHERE ({month_filter}) AND purchase = ? AND data IS NOT NULL ORDER BY url",

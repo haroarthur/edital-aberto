@@ -86,11 +86,10 @@ O que fica guardado, com o acervo completo:
 | Texto dos documentos | 80 a 88 MB | 29 a 32 GB | projetado |
 | Índice da busca | 47 a 52 MB | 17 a 19 GB | projetado |
 | Respostas do PNCP | 23 a 30 MB | 9 a 11 GB | 50.500 respostas, as 63.600 chamadas menos os 17.900 arquivos e mais 4.800 listas de arquivos, a 0,5 a 0,6 KB cada, medido em dias montados |
-| Tabelas | 17 MB | 6 GB | medido em dias montados |
-| Índice das tabelas | 0,3 MB | 0,1 a 0,2 GB | medido em três anos montados |
+| Tabelas (banco DuckLake, incluindo `records`, `changes` e `event`) | 17 MB | 6 GB | medido em dias montados |
 | **Total** | **0,17 a 0,19 GB** | **61 a 68 GB** | no primeiro ano, cerca de dois terços: 41 a 46 GB |
 
-O que se baixa do PNCP não fica, fora os originais à espera. As licitações abertas, cerca de 80 MB, são regravadas todo dia e não acumulam.
+O que se baixa do PNCP não fica, fora os originais à espera. Não há cópia separada de licitações abertas: as consultas leem direto das tabelas atuais do banco DuckLake.
 
 O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma chamada a ele. As contratações são inventadas, nos tamanhos medidos. `collect` seguiu as demoras gravadas do PNCP, com uma conexão e uma execução de 50 minutos por hora; as linhas dele contam até não restar nada a ler, e as horas são de relógio. `tables` rodou em um computador Apple com quatro linhas de execução e, no primeiro dia, com páginas cheias, de 500 itens.
 
@@ -106,11 +105,11 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | Tempo | 40 a 90 s | 10 a 50 s | 15 a 70 s |
 | Memória | até 8,5 GB | até 6,5 GB | até 6 GB |
 | Disco temporário | até 6,5 GB | até 4,5 GB | até 4,5 GB |
-| Baixa da edição publicada | nada | catálogo e arquivos sobrepostos às chaves do dia | catálogo e arquivos sobrepostos às chaves do dia |
+| Baixa da edição publicada | nada | catálogo, `records` e meses tocados no dia | catálogo, `records` e meses tocados no dia |
 | Publica | 190 MB | 100 a 110 MB | 100 a 110 MB |
 | Fica nas tabelas | 107 MB | 17 MB | 25 MB |
 
-- O passo diário lê o catálogo `edital.ducklake` e baixa apenas os arquivos Parquet ativos de `data/` cujas estatísticas de `purchase` se sobrepõem às chaves tocadas no dia (além de `records`, arquivos com exclusões pendentes e o mês atual para compactação). Em cada publicação, grava apenas os arquivos novos de `data/`, depois `edital.ducklake` por último, e só então apaga os arquivos que nenhuma versão retida (7 dias) cita mais.
+- O passo diário lê `edital.ducklake` e `records`, descobre os meses UTC (`records.months`) que guardam linhas das contratações tocadas no dia e baixa apenas os arquivos Parquet ativos desses meses (além de arquivos com exclusões pendentes para compactação). Em cada publicação, grava apenas os arquivos novos de `data/`, depois `edital.ducklake` por último, e só então apaga os arquivos que nenhuma versão retida (7 dias) cita mais.
 - `collect` lê `lake.records` diretamente do catálogo `edital.ducklake`.
 
 Medidas históricas do formato anterior (arquivos por dia e estado, antes da migração para DuckLake) nas máquinas do GitHub (`ubuntu-24.04`, 4 processadores, 16 GB; 25 de dezembro de 2026), com dias nacionais montados de respostas gravadas e sem chamar o PNCP. As novas medições com DuckLake estão em [consulta local por MCP](mcp.md#medidas).

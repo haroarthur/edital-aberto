@@ -46,9 +46,8 @@ O assistente de quem lê faz o raciocínio. O Edital Aberto entrega a ele tudo d
 ## No computador de quem usa
 
 - Instala uma vez, sem conta nem chave: um arquivo que o assistente abre, ou um comando.
-- A primeira pergunta baixa só as licitações abertas dos estados escolhidos, de 1 a 20 MB cada, ou do país inteiro, cerca de 80 MB (projetado).
-- O que baixou fica guardado para as próximas perguntas. No primeiro uso de cada dia, renova só as licitações abertas. O histórico, os documentos e a busca são lidos por partes, na hora da pergunta.
-- Ninguém precisa baixar o acervo. Quem quiser trabalhar sem internet guarda um estado ou um período, e apaga quando quiser.
+- As perguntas leem direto do banco DuckLake publicado por HTTPS, baixando apenas as colunas e partições mensais necessárias via pedidos parciais (HTTP Range).
+- Ninguém precisa baixar o acervo inteiro. Quem quiser trabalhar sem internet copia o banco (`edital.ducklake` e `data/`) para uma pasta local e aponta `--data` para ela.
 
 ## Qualidades
 

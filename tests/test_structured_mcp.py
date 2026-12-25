@@ -469,29 +469,49 @@ def test_a_rebuilt_archive_is_read_fresh(food, site):
 
 
 def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
-    """Goal item 4: merge each day by key, keep snapshot versions, rewrite/compact delete files, and expire old snapshots."""
+    """Goal item 4 + PNR-129: merge each day by key, keep snapshot versions, compact files even with < 10% deletes, and expire old snapshots."""
     folder = food / 'published'
+    # Put 150 untouched items on FOOD plus 11 items on OTHER in the same month:
+    # updating OTHER's 11 items (> inlining limit of 10) creates real Parquet + delete files with 11/161 (6.8% < 10%) delete share.
+    other = '00918900000112-1-000099/2027'
+    other_items_url = ITEMS_URL.replace('/2027/1/', '/2027/99/')
+    many = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(150)]
+    other_items = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(11)]
+    day0 = write_day(food, '2026-12-23', [
+        listed(numeroControlePNCP=other, anoCompra=2027, sequencialCompra=99),
+        ('items', ITEMS_URL.format(1), 200, json.dumps(many)),
+        ('items', ITEMS_URL.format(2), 204, None),
+        ('items', other_items_url.format(1), 200, json.dumps(other_items)),
+    ])
+    build(folder, [day0])
     with duckdb.connect() as db:
         load_extensions(db)
-        attach_lake(db, folder, alias='lake', read_only=True)
+        attach_lake(db, folder, alias='lake', read_only=False)
+        db.execute("CALL ducklake_flush_inlined_data('lake')")
         v1 = db.execute('SELECT max(snapshot_id) FROM lake.snapshots()').fetchone()[0]
         before_count = db.execute('SELECT count(*) FROM lake.item').fetchone()[0]
-    for offset in range(1, 9):
-        day = f'2026-12-{22 + offset:02d}'
-        publish(food, day, items(1, 23, 51) if offset % 2 else items(1, 23, 51, 57))
+        db.execute('DETACH lake')
+    assert before_count == 161
+    for offset in range(1, 8):
+        day = f'2026-12-{23 + offset:02d}'
+        updated = [row | dict(valorTotal=offset + 1.0) for row in other_items]
+        publish(food, day, ('items', other_items_url.format(1), 200, json.dumps(updated)))
+        if offset == 1:
+            active_d1 = [f for f in referenced_files(folder / CATALOG, active_only=True) if '/item/' in f]
+            assert not [f for f in active_d1 if '-delete.parquet' in f], active_d1
     with duckdb.connect() as db:
         load_extensions(db)
         attach_lake(db, folder, alias='lake', read_only=True)
         snaps = db.execute('SELECT snapshot_id FROM lake.snapshots() ORDER BY 1').fetchall()
         assert len(snaps) >= 3 and snaps[0][0] <= v1
-        assert db.execute(f'SELECT count(*) FROM lake.item AT (VERSION => {v1})').fetchone()[0] == before_count
-        assert db.execute('SELECT count(*) FROM lake.item').fetchone()[0] == 3
+        assert db.execute(f'SELECT count(*) FROM lake.item AT (VERSION => {v1})').fetchone()[0] == 161
+        assert db.execute('SELECT count(*) FROM lake.item').fetchone()[0] == 161
         active_files = referenced_files(folder / CATALOG, active_only=True)
-        # Compaction (rewrite_data_files + merge_adjacent_files) bounds active data files despite 8 days of updates.
         item_files = [f for f in active_files if '/item/' in f]
         assert len(item_files) <= 2, item_files
+        assert not [f for f in item_files if '-delete.parquet' in f], item_files
     # Passing retention_days=0 expires older snapshots and removes unreferenced files.
-    publish(food, '2026-12-31', items(1, 23, 51), retention_days=0)
+    publish(food, '2026-12-31', ('items', other_items_url.format(1), 200, json.dumps([row | dict(valorTotal=99.0) for row in other_items])), retention_days=0)
     with duckdb.connect() as db:
         load_extensions(db)
         attach_lake(db, folder, alias='lake', read_only=True)
@@ -499,29 +519,53 @@ def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
         assert after_snaps[0][0] > v1
 
 
+def test_relisted_unchanged_tender_in_later_month_stays_readable(food):
+    """PNR-129: an unchanged tender listed again two months later moves purchase.seen_at to the new month and stays readable."""
+    publish(food, '2027-02-22', listed())
+    folder = food / 'published'
+    tender = reader(folder, '2027-02-23T09:00').ask('get_tender', dict(control=FOOD))
+    assert tender['encontrada'] and tender['objetoCompra'] and tender['linhas_por_tabela']['purchase'] == 1
+    found_hits = reader(folder, '2027-02-23T09:00').ask('search', dict(words='patinho', since='2027-01-01', until='2027-01-31'))['resultados']
+    assert [h['numeroControlePNCP'] for h in found_hits] == [FOOD]
+    rows = reader(folder, '2027-02-23T09:00').ask('query', dict(sql='SELECT purchase FROM purchase', since='2027-01-01', until='2027-01-31'))['linhas']
+    assert rows == [dict(purchase=FOOD)]
+
+
 def test_tables_published_over_http_stages_selectively_and_validates_files(food, site, tmp_path):
-    """PNR-129: tables --published works over HTTP, validates sizes/paths, and rejects cut or escaping files."""
-    # Force Parquet files to exist in data/ (not only inlined) so HTTP file download is exercised.
+    """PNR-129: consecutive --published days over HTTP with events and > 15 changed rows succeed, and cut downloads are rejected."""
+    # Day 1 with events and 20 items (forces Parquet files in event, item, and changes).
+    many = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(20)]
+    events = json.loads(SAVED['deleted_history']['body'])
+    alive_events = [e for e in events if e['tipoLogManutencao'] != 2]
+    day1 = write_day(tmp_path, '2026-12-23', [
+        ('items', ITEMS_URL.format(1), 200, json.dumps(many)),
+        ('items', ITEMS_URL.format(2), 204, None),
+        ('procurement_history', PURCHASE + '/historico', 200, json.dumps(alive_events)),
+    ])
+    build(food / 'published', [day1])
     with duckdb.connect() as db:
         load_extensions(db)
         attach_lake(db, food / 'published', alias='lake', read_only=False)
         db.execute("CALL ducklake_flush_inlined_data('lake')")
         db.execute('DETACH lake')
 
-    day2 = write_day(tmp_path, '2026-12-23', [items(1, 23, 51)])
-    # Cut download must fail and not keep partial file in cache.
+    # Cut download must fail and not leave partial files.
     site.cut = 2
-    cache_dir = tmp_path / 'cache'
     with pytest.raises(OSError, match='inteiro'):
-        copy_lake_for_write(site.url, tmp_path / 'cut_out', cache=cache_dir, allow_http=True)
-    assert not list(cache_dir.rglob('*.parquet'))
+        copy_lake_for_write(site.url, tmp_path / 'cut_out', allow_http=True)
     site.cut = None
 
-    # Normal HTTP --published build succeeds and sees day 2.
+    # Day 2 over HTTP --published with another event and 20 updated items (> 10 changed rows -> Parquet in event and changes).
+    updated = [row | dict(valorTotal=row['valorTotal'] + 10) for row in many]
+    extra_event = [alive_events[0] | dict(logManutencaoDataInclusao='2026-12-24T10:00:00', tipoLogManutencaoNome='Alteração')]
+    day2 = write_day(tmp_path, '2026-12-24', [
+        ('items', ITEMS_URL.format(1), 200, json.dumps(updated)),
+        ('procurement_history', PURCHASE + '/historico', 200, json.dumps(alive_events + extra_event)),
+    ])
     out = tmp_path / 'out'
     build(out, [day2], published=site.url, allow_http=True)
-    assert reader(out).ask('query', dict(sql='SELECT entity FROM item ORDER BY entity'))['linhas'] == [
-        dict(entity='23'), dict(entity='51')]
+    assert reader(out).ask('query', dict(sql='SELECT count(*) AS n FROM item'))['linhas'] == [dict(n=20)]
+    assert reader(out).ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['event'] >= len(alive_events)
 
 
 @pytest.mark.parametrize('bad_path', ['../../evil.parquet', '/etc/passwd', 'data/../../evil.parquet'])
@@ -944,8 +988,8 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
     assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'
 
 
-def test_a_day_reads_three_years_of_index_within_the_open_file_limit(tmp_path):
-    """specs/architecture.md: a normal day runs on the free machine within Linux's 1,024 open-file limit across 36 monthly partitions."""
+def test_a_day_reads_36_monthly_partitions_within_128_open_files(tmp_path):
+    """specs/architecture.md: a normal day stays within a tight 128-file descriptor limit even across 36 monthly partitions."""
     pytest.importorskip('resource')
     row, page = json.loads(ROW), json.loads(SAVED['updates']['body'])
 
@@ -955,7 +999,6 @@ def test_a_day_reads_three_years_of_index_within_the_open_file_limit(tmp_path):
                 for start in range(0, len(numbers), 500)]
 
     folder = publish(tmp_path, '2026-12-21', *pages(range(500)))
-    # Populate 36 monthly partitions in lake.purchase + lake.records to simulate three years of archive files.
     with duckdb.connect() as db:
         load_extensions(db)
         attach_lake(db, folder, alias='lake', read_only=False)
@@ -969,7 +1012,7 @@ def test_a_day_reads_three_years_of_index_within_the_open_file_limit(tmp_path):
         db.execute("CALL ducklake_flush_inlined_data('lake')")
         db.execute('DETACH lake')
     second = write_day(tmp_path, '2026-12-22', pages(range(500)))
-    limited = ('import resource; resource.setrlimit(resource.RLIMIT_NOFILE, (1024, 1024)); '
+    limited = ('import resource; resource.setrlimit(resource.RLIMIT_NOFILE, (128, 128)); '
                'from edital_aberto.tables.__main__ import main; main()')
     run = subprocess.run([sys.executable, '-c', limited, folder, '--day', second], capture_output=True, text=True)
     assert run.returncode == 0, run.stderr[-2000:]

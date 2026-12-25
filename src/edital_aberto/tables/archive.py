@@ -1,12 +1,12 @@
-"""The published DuckLake archive: layout, attachment, metadata inspection, selective staging and row reconciliation."""
+"""The published DuckLake archive: layout, attachment, metadata inspection, selective month staging and row reconciliation."""
 import json
 import os
+import re
 import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
 from pathlib import Path, PurePosixPath, PureWindowsPath
-from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -17,6 +17,7 @@ CATALOG = 'edital.ducklake'
 DATA_DIR = 'data'
 # Keep old snapshots long enough that open MCP sessions never lose files mid-session.
 SNAPSHOT_RETENTION_DAYS = 7
+PARTITION_MONTH_RE = re.compile(r'year=(\d{4})/month=(\d{1,2})/')
 
 # An answer is the whole of its address: the newest one replaces what the address brought before, and a page
 # that is not full also ends the pages after it. A record stands alone, whatever list brought it. A history only
@@ -113,8 +114,30 @@ def sql_quote(text):
     return "'" + str(text).replace("'", "''") + "'"
 
 
+def month_ranges_sql(months, column='seen_at'):
+    """Build contiguous UTC TIMESTAMPTZ range predicates from 'YYYY-MM' month strings so DuckLake prunes partitions."""
+    parsed = sorted({(int(m[:4]), int(m[5:7])) for m in months if m and len(m) >= 7})
+    if not parsed:
+        return 'false'
+    spans = []
+    start_y, start_m = prev_y, prev_m = parsed[0]
+    for y, m in parsed[1:]:
+        next_y, next_m = (prev_y + 1, 1) if prev_m == 12 else (prev_y, prev_m + 1)
+        if (y, m) == (next_y, next_m):
+            prev_y, prev_m = y, m
+        else:
+            spans.append((start_y, start_m, next_y, next_m))
+            start_y, start_m = prev_y, prev_m = y, m
+    end_y, end_m = (prev_y + 1, 1) if prev_m == 12 else (prev_y, prev_m + 1)
+    spans.append((start_y, start_m, end_y, end_m))
+    return ' OR '.join(
+        f"({column} >= TIMESTAMPTZ '{sy:04d}-{sm:02d}-01 00:00:00+00' AND {column} < TIMESTAMPTZ '{ey:04d}-{em:02d}-01 00:00:00+00')"
+        for sy, sm, ey, em in spans
+    )
+
+
 def safe_relative_path(base, rel):
-    """Verify a catalog-supplied relative path stays strictly inside base (no traversal or absolute paths)."""
+    """Verify a catalog-supplied relative path stays strictly inside base (no traversal, backslashes or absolute paths)."""
     posix = PurePosixPath(rel)
     if not rel or posix.is_absolute() or '..' in posix.parts or rel.startswith('/') or '\\' in rel:
         raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {rel}')
@@ -158,72 +181,67 @@ def catalog_info(db, alias='lake'):
                 gaps=json.loads(gaps) if gaps else [], differences=json.loads(differences) if differences else None)
 
 
-def _join_rel(schema_path, table_path, file_path):
-    for part in (schema_path or '', table_path or '', file_path or ''):
-        if part.startswith('/') or '..' in PurePosixPath(part).parts or '\\' in part:
-            raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {part}')
-    return f'{DATA_DIR}/{(schema_path or "")}{(table_path or "")}{(file_path or "")}'
+def _file_month(rel_path):
+    m = PARTITION_MONTH_RE.search(rel_path)
+    return f'{m[1]}-{int(m[2]):02d}' if m else None
 
 
-def referenced_files_with_sizes(catalog_path, *, active_only=False, purchases=None, current_month=None):
+def referenced_files_with_sizes(catalog_path, *, active_only=False, tables=None, months=None, db=None, catalog_alias='__ducklake_metadata_lake'):
     """Map relative paths under data/ to their expected file_size_bytes in a local DuckLake catalog.
 
-    When purchases is given, entity tables keep only active files whose purchase min/max overlaps purchases,
-    files that have active delete files, or files in current_month (for compaction).
+    If tables is given, keep only those table names. If months is given, keep files whose partition month is in
+    months, unpartitioned files, or files that have active delete files (for compaction).
     """
     where = 'WHERE f.end_snapshot IS NULL' if active_only else ''
-    with duckdb.connect(str(catalog_path), read_only=True) as meta:
-        data_rows = meta.execute(f"""
-            SELECT f.data_file_id, t.table_id, t.table_name, s.path, t.path, f.path, f.file_size_bytes
-            FROM ducklake_data_file f
-            JOIN ducklake_table t USING (table_id)
-            JOIN ducklake_schema s USING (schema_id) {where}""").fetchall()
-        del_rows = meta.execute(f"""
+    prefix = f'{catalog_alias}.' if db is not None else ''
+
+    def query(conn):
+        data_rows = conn.execute(f"""
             SELECT f.data_file_id, t.table_name, s.path, t.path, f.path, f.file_size_bytes
-            FROM ducklake_delete_file f
-            JOIN ducklake_table t USING (table_id)
-            JOIN ducklake_schema s USING (schema_id) {where}""").fetchall()
-        if purchases is None:
-            result = {_join_rel(sp, tp, fp): sz for _, _, _, sp, tp, fp, sz in data_rows}
-            result |= {_join_rel(sp, tp, fp): sz for _, _, sp, tp, fp, sz in del_rows}
-            return result
+            FROM {prefix}ducklake_data_file f
+            JOIN {prefix}ducklake_table t USING (table_id)
+            JOIN {prefix}ducklake_schema s USING (schema_id) {where}""").fetchall()
+        del_where = 'WHERE f.end_snapshot IS NULL AND df.end_snapshot IS NULL' if active_only else ''
+        del_rows = conn.execute(f"""
+            SELECT f.data_file_id, t.table_name, s.path, t.path, f.path, f.file_size_bytes
+            FROM {prefix}ducklake_delete_file f
+            JOIN {prefix}ducklake_data_file df ON df.data_file_id = f.data_file_id
+            JOIN {prefix}ducklake_table t ON t.table_id = f.table_id
+            JOIN {prefix}ducklake_schema s USING (schema_id) {del_where}""").fetchall()
+        return data_rows, del_rows
 
-        # Selective mode: always include records, archive, and files with active deletes.
-        deleted_ids = {df_id for df_id, *_ in del_rows}
-        stats = {}
-        for df_id, col_name, min_v, max_v in meta.execute("""
-                SELECT st.data_file_id, c.column_name, st.min_value, st.max_value
-                FROM ducklake_file_column_stats st
-                JOIN ducklake_column c ON c.table_id = st.table_id AND c.column_id = st.column_id
-                WHERE c.column_name IN ('purchase', 'seen_at')""").fetchall():
-            stats.setdefault(df_id, {})[col_name] = (min_v, max_v)
+    if db is not None:
+        data_rows, del_rows = query(db)
+    else:
+        with duckdb.connect(str(catalog_path), read_only=True) as meta:
+            data_rows, del_rows = query(meta)
 
-        always_tables = {'records', 'archive'}
-        sorted_p = sorted(purchases)
-        p_min, p_max = (sorted_p[0], sorted_p[-1]) if sorted_p else (None, None)
-        selected_ids = set()
-        result = {}
-        for df_id, _, tname, sp, tp, fp, sz in data_rows:
-            keep = tname in always_tables or df_id in deleted_ids
-            if not keep and tname not in ('changes', 'event'):
-                st = stats.get(df_id, {})
-                if 'purchase' in st and p_min is not None:
-                    fmin, fmax = st['purchase']
-                    if fmin is None or fmax is None or (fmin <= p_max and fmax >= p_min):
-                        keep = True
-                elif 'purchase' not in st:
-                    keep = True
-                if not keep and current_month and 'seen_at' in st:
-                    _, smax = st['seen_at']
-                    if smax and str(smax).startswith(current_month):
-                        keep = True
-            if keep:
-                selected_ids.add(df_id)
-                result[_join_rel(sp, tp, fp)] = sz
-        for df_id, tname, sp, tp, fp, sz in del_rows:
-            if df_id in selected_ids or tname in always_tables:
-                result[_join_rel(sp, tp, fp)] = sz
-        return result
+    def join_checked(sp, tp, fp):
+        for part in (sp or '', tp or '', fp or ''):
+            if part.startswith('/') or '\\' in part or '..' in PurePosixPath(part).parts:
+                raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {part}')
+        return f'{DATA_DIR}/{sp or ""}{tp or ""}{fp or ""}'
+
+    deleted_ids = {df_id for df_id, *_ in del_rows}
+    selected_ids = set()
+    result = {}
+    for df_id, tname, sp, tp, fp, sz in data_rows:
+        if tables is not None and tname not in tables:
+            continue
+        rel = join_checked(sp, tp, fp)
+        if months is not None:
+            fm = _file_month(rel)
+            if fm is not None and fm not in months and df_id not in deleted_ids:
+                continue
+        selected_ids.add(df_id)
+        result[rel] = sz
+    for df_id, tname, sp, tp, fp, sz in del_rows:
+        if tables is not None and tname not in tables:
+            continue
+        if df_id in selected_ids or months is None:
+            rel = join_checked(sp, tp, fp)
+            result[rel] = sz
+    return result
 
 
 def referenced_files(catalog_path, *, active_only=False):
@@ -247,20 +265,41 @@ def fetch_url(url, *, allow_http=False):
         raise OSError(f'a conexão com o acervo caiu ao baixar {url}; tente de novo') from error
 
 
-def _link_or_copy(src, dst):
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        os.link(src, dst)
-    except OSError:
-        shutil.copy2(src, dst)
+def _stage_files(published, destination, files_with_sizes, *, allow_http=False):
+    """Download or copy selected catalog files directly into destination, validating path, byte size and PAR1 magic."""
+    remote, normalized = parse_source(published, allow_http=allow_http)
+    dest = Path(destination).resolve()
+    if not files_with_sizes:
+        return
+    if not remote:
+        src = Path(normalized)
+        for rel in sorted(files_with_sizes):
+            src_file = safe_relative_path(src, rel)
+            dst_file = safe_relative_path(dest, rel)
+            if src_file.exists() and not dst_file.exists():
+                dst_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, dst_file)
+        return
+
+    def bring(item):
+        rel, expected_size = item
+        target = safe_relative_path(dest, rel)
+        if target.exists() and (not expected_size or target.stat().st_size == expected_size):
+            return
+        data = fetch_url(f'{normalized}/{rel}', allow_http=allow_http)
+        if expected_size and len(data) != expected_size:
+            raise OSError(f'o acervo não entregou {rel} inteiro ({len(data)} de {expected_size} bytes); tente de novo')
+        if rel.endswith('.parquet') and (len(data) < 8 or data[:4] != b'PAR1' or data[-4:] != b'PAR1'):
+            raise OSError(f'o acervo não entregou {rel} inteiro; tente de novo')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(bring, sorted(files_with_sizes.items())))
 
 
-def copy_lake_for_write(published, destination, *, cache=None, allow_http=False, purchases=None, current_month=None):
-    """Stage an existing published DuckLake into destination for an incremental write.
-
-    Validates every path and file size against the catalog, hardlinks from cache so only one copy sits on disk,
-    and prunes superseded files from the cache.
-    """
+def stage_catalog_and_records(published, destination, *, allow_http=False):
+    """Stage edital.ducklake and active files of records and archive into destination so answers.sql can find touched months."""
     remote, normalized = parse_source(published, allow_http=allow_http)
     dest = Path(destination).resolve()
     if not remote:
@@ -271,53 +310,28 @@ def copy_lake_for_write(published, destination, *, cache=None, allow_http=False,
             return
         dest.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src / CATALOG, dest / CATALOG)
-        needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, purchases=purchases, current_month=current_month)
-        for rel in sorted(needed):
-            src_file = safe_relative_path(src, rel)
-            dst_file = safe_relative_path(dest, rel)
-            if src_file.exists():
-                _link_or_copy(src_file, dst_file)
+    else:
+        raw = fetch_url(f'{normalized}/{CATALOG}', allow_http=allow_http)
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / CATALOG).write_bytes(raw)
+    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, tables={'records', 'archive'})
+    _stage_files(published, dest, needed, allow_http=allow_http)
+
+
+def stage_months_for_write(published, destination, months, *, allow_http=False, db=None):
+    """Stage active data and delete files of all tables (entities, event, changes) for the given YYYY-MM months."""
+    dest = Path(destination).resolve()
+    if not parse_source(published, allow_http=allow_http)[0] and Path(published).resolve() == dest:
         return
+    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, months=set(months), db=db)
+    _stage_files(published, dest, needed, allow_http=allow_http)
 
-    dest.mkdir(parents=True, exist_ok=True)
-    cat_bytes = fetch_url(f'{normalized}/{CATALOG}', allow_http=allow_http)
-    (dest / CATALOG).write_bytes(cat_bytes)
-    all_active = referenced_files_with_sizes(dest / CATALOG, active_only=True)
-    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, purchases=purchases, current_month=current_month)
-    cache_root = (Path(cache or cache_folder()) / 'writer-cache').resolve()
-    cache_root.mkdir(parents=True, exist_ok=True)
 
-    # Prune superseded files no longer referenced by active snapshots.
-    for existing in list(cache_root.rglob('*')):
-        if existing.is_file():
-            rel = existing.relative_to(cache_root).as_posix()
-            if rel not in all_active:
-                existing.unlink(missing_ok=True)
-
-    if not needed:
+def copy_lake_for_write(published, destination, *, allow_http=False, months=None):
+    """Stage edital.ducklake and active files (all or for selected months) directly into destination."""
+    stage_catalog_and_records(published, destination, allow_http=allow_http)
+    dest = Path(destination).resolve()
+    if not parse_source(published, allow_http=allow_http)[0] and Path(published).resolve() == dest:
         return
-
-    def bring(item):
-        rel, expected_size = item
-        cached = safe_relative_path(cache_root, rel)
-        target = safe_relative_path(dest, rel)
-        if not cached.exists() or (expected_size and cached.stat().st_size != expected_size):
-            data = fetch_url(f'{normalized}/{rel}', allow_http=allow_http)
-            if expected_size and len(data) != expected_size:
-                raise OSError(f'o acervo não entregou {rel} inteiro ({len(data)} de {expected_size} bytes); tente de novo')
-            if rel.endswith('.parquet') and (len(data) < 8 or data[:4] != b'PAR1' or data[-4:] != b'PAR1'):
-                raise OSError(f'o acervo não entregou {rel} inteiro; tente de novo')
-            cached.parent.mkdir(parents=True, exist_ok=True)
-            with NamedTemporaryFile(dir=cached.parent, suffix='.part', delete=False) as stream:
-                partial = Path(stream.name)
-                stream.write(data)
-                stream.flush()
-                os.fsync(stream.fileno())
-            try:
-                partial.replace(cached)
-            except FileExistsError:
-                partial.unlink(missing_ok=True)
-        _link_or_copy(cached, target)
-
-    with ThreadPoolExecutor(8) as pool:
-        list(pool.map(bring, sorted(needed.items())))
+    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, months=set(months) if months is not None else None)
+    _stage_files(published, dest, needed, allow_http=allow_http)

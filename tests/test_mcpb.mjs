@@ -154,7 +154,7 @@ try {
   // it is down; either status arrives only after the certificate was accepted, which is what this proves.
   report.publicHttps = await session('https://raw.githubusercontent.com/python/cpython/main', async (client) => {
     const { isError, content: [{ text }] } = await client.callTool({ name: 'search', arguments: { words: 'medicamentos' } });
-    assert(isError && /404|HTTP Error 5\d\d|status code 5\d\d/i.test(text), text);
+    assert(isError && /404|HTTP (?:Error )?5\d\d|status code 5\d\d/i.test(text), text);
     return { said: text };
   });
 
