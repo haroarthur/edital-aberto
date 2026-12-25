@@ -17,8 +17,8 @@ CLAUSE = re.compile(rf'(?<!\d)(?:[!?;]|{ABBREVIATIONS}\.(?!\s*[a-zß-öø-ÿ]))(
 NUMBER = re.compile(r'R\$\s*\d{1,3}(?:\.\d{3})+(?:,\d+)?%?|R\$\s*\d+(?:,\d+)?%?|\d{1,3}(?:\.\d{3})+(?:,\d+)?%?|\d+(?:,\d+)?%?')
 TOKEN = re.compile(r'[a-z0-9]+')
 # Function words are not indexed: their lists are most of a day, and a content word carries the match.
-# This list and the dropped plural "s" are the ones of the measure that chose this search. Without the plural rule
-# the share found in the first 20 results fell from 72% to 68%.
+# This list and the dropped plural "s" are the ones of the measure that chose this search: without the plural rule
+# it found about four points less of the needs in the first 20 results.
 STOP = frozenset('a o as os de da do das dos em no na nos nas um uma uns umas e ou que se por para com sem ao aos eu meu '
                  'minha me ele ela isso ser ter ja mais mas nao quando qual como so ate pela pelo'.split())
 
