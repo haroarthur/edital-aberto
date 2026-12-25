@@ -338,6 +338,11 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
             for path in recovery:
                 path.unlink(missing_ok=True)
         say(collected=report)
+        # GitHub shows these on the run's page. The run still saves and publishes what it has.
+        problems = ["o PNCP não respondeu nenhuma chamada"] if report["silent"] else []
+        problems += [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
+        for problem in problems:
+            print(f"::error::{problem}", flush=True)
         if documents is not None:
             find_documents(work)
         differences = work / "differences.json"
@@ -352,7 +357,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
                 # The joined file is saved before anything outside can see it, so a day is never joined twice.
                 save(state, originals, work, held)
                 finish_days(work, record, public, address)
-        failed = failed or bool(report["certificate"])
+        failed = failed or bool(report["certificate"] or problems)
     finally:
         save(state, originals, work, held)
     return int(failed)
