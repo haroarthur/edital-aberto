@@ -75,7 +75,7 @@ def load_extensions(db, *, remote=False):
             db.execute(f'INSTALL {name}')
             db.execute(f'LOAD {name}')
     if remote and (ca := os.environ.get('SSL_CERT_FILE')):
-        db.execute('SET ca_cert_file = ?', [ca])
+        db.execute('SET GLOBAL ca_cert_file = ?', [ca])
 
 
 def parse_source(source, *, allow_http=False):
@@ -166,7 +166,14 @@ def attach_lake(db, source, *, alias='lake', read_only=True, allow_http=False):
         cat = cat_path.as_posix()
         data = data_path.as_posix() + '/'
     opts = f"{'READ_ONLY, ' if read_only else ''}DATA_PATH {sql_quote(data)}, OVERRIDE_DATA_PATH true"
-    db.execute(f"ATTACH {sql_quote('ducklake:' + cat)} AS {alias} ({opts})")
+    try:
+        db.execute(f"ATTACH {sql_quote('ducklake:' + cat)} AS {alias} ({opts})")
+    except duckdb.IOException as error:
+        if remote and 'database does not exist' in str(error):
+            # DuckLake turns any remote HEAD failure (404, 5xx, TLS) into "database does not exist";
+            # probe once through DuckDB's own httpfs so the real HTTP status or certificate error surfaces.
+            db.execute(f'SELECT octet_length(content) FROM read_blob({sql_quote(cat)})').fetchall()
+        raise
     return remote, normalized
 
 

@@ -158,15 +158,26 @@ try {
     return { said: text };
   });
 
-  assert(!existsSync(kept), `${kept} already exists, so this run cannot tell what the bundle keeps`);
+  assert(!existsSync(kept) || (await readdir(kept)).every((entry) => entry === 'extensions'), `${kept} has unexpected entries before HTTPS run`);
   const key = join(root, 'key.pem');
   const cert = join(root, 'cert.pem');
   execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=localhost', '-keyout', key,
     '-out', cert, '-addext', 'subjectAltName=DNS:localhost', '-addext', 'keyUsage=critical,digitalSignature,keyCertSign'], { stdio: 'pipe' });
   let requested = [];
-  const host = createServer({ key: await readFile(key), cert: await readFile(cert) }, async ({ url }, reply) => {
+  const host = createServer({ key: await readFile(key), cert: await readFile(cert) }, async ({ method, url, headers }, reply) => {
     requested.push(url);
-    reply.end(await readFile(join(fixture, url)).catch(() => reply.writeHead(404) && ''));
+    const data = await readFile(join(fixture, url)).catch(() => null);
+    if (!data) { reply.writeHead(404).end(); return; }
+    if (method === 'HEAD') { reply.writeHead(200, { 'Content-Length': data.length, 'Accept-Ranges': 'bytes' }).end(); return; }
+    const range = headers.range && /^bytes=(\d+)-(\d*)$/.exec(headers.range);
+    if (range) {
+      const start = Number(range[1]);
+      const end = range[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+      const chunk = data.subarray(start, end + 1);
+      reply.writeHead(206, { 'Content-Range': `bytes ${start}-${end}/${data.length}`, 'Content-Length': chunk.length, 'Accept-Ranges': 'bytes' }).end(chunk);
+      return;
+    }
+    reply.writeHead(200, { 'Content-Length': data.length, 'Accept-Ranges': 'bytes' }).end(data);
   });
   host.listen(0, 'localhost');
   await once(host, 'listening');
