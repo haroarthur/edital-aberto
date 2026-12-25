@@ -208,7 +208,8 @@ def referenced_files_with_sizes(catalog_path, *, active_only=False, tables=None,
     """Map relative paths under data/ to their expected file_size_bytes in a local DuckLake catalog.
 
     If tables is given, keep only those table names. If months is given, keep files whose partition month is in
-    months, unpartitioned files, or files that have active delete files (for compaction).
+    months, unpartitioned files, files with active delete files, and any partition with two or more active files
+    (which ducklake_merge_adjacent_files opens during compaction).
     """
     where = 'WHERE f.end_snapshot IS NULL' if active_only else ''
     prefix = f'{catalog_alias}.' if db is not None else ''

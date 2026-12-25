@@ -9,7 +9,7 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 | Arquivo | Conteúdo | Vida |
 | --- | --- | --- |
 | `edital.ducklake` | catálogo SQL do DuckLake (transações, versões, metadados `archive`, `records`, `changes` e tabelas por entidade) | reescrito por último a cada dia |
-| `data/main/<entidade>/.../*.parquet` | arquivos Parquet particionados por ano e mês de `seen_at` (e `day` em `changes`), com as colunas tipadas de `model/fields.csv` | mesclados por chave, compactados e limpos após retenção de 7 dias |
+| `data/main/<entidade>/.../*.parquet` | arquivos Parquet particionados por ano e mês de `part_date` (prazo de encerramento nas nove tabelas de estado atual), de `seen_at` em `event` e de `day` em `changes`, com as colunas tipadas de `model/fields.csv` | mesclados por chave, ordenados por `(part_date, purchase, entity)`, compactados e limpos após retenção de 7 dias |
 | `fields.csv` | o [dicionário de campos](model.md#campos) | reescrito a cada dia |
 
 - Quem lê anexa `edital.ducklake` em modo somente leitura pelo endereço HTTPS (sem conta nem chave) ou pela pasta local, com `DATA_PATH` apontando para `data/` no mesmo endereço. Mover o acervo para outro host é copiar `edital.ducklake` e `data/` e trocar o endereço em `--data`.
@@ -60,7 +60,7 @@ As extensões do DuckDB ficam guardadas em `~/Library/Caches/edital-aberto/exten
 Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se não for até hoje, alcançam toda contratação cujo fim das propostas está no período, aberta ou encerrada, para saber quem venceu, por quanto, em que item, órgão e lugar.
 
 - As linhas vêm das tabelas dos dias que mudaram cada contratação, não só dos dias do período: os itens foram lidos antes do prazo e os resultados saem depois. `dias_lidos` diz quais.
-- As visões por período e de abertas filtram pelo intervalo contínuo de partições mensais de `part_date` (mês do prazo de encerramento da licitação, ou `seen_at` quando sem prazo) que cobre `records.months`, pulando meses fora desse intervalo (meses intermediários entre o primeiro e o último entram na leitura). Como todas as tabelas atuais de uma licitação ficam na partição do mês do seu prazo, licitações abertas ou no período que foram vistas meses antes não abrem partições de meses já encerrados. Contratações encerradas antes do primeiro dia do acervo não entram (e a resposta avisa em `fora`). As excluídas do PNCP não entram.
+- As visões por período e de abertas filtram `part_date` do primeiro ao último dia de encerramento (`deadline::DATE`) das licitações em escopo, pulando meses fora desse intervalo e grupos de linhas fora das datas nos meses de borda (apenas `get_tender` e o escritor diário usam `records.months`). Como todas as tabelas atuais de uma licitação ficam na partição do mês do seu prazo, licitações abertas ou no período que foram vistas meses antes não abrem partições de meses já encerrados. Contratações encerradas antes do primeiro dia do acervo não entram (e a resposta avisa em `fora`). As excluídas do PNCP não entram.
 - A resposta diz ainda quantas contratações não têm resultado publicado, quantas não têm itens lidos e quantas têm lacuna.
 - As visões trazem as tabelas de estado atual (`purchase`, `item`, `result`, `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`), sem o histórico (`event`).
 - `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.

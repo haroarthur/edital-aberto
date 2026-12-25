@@ -546,11 +546,11 @@ def test_tables_published_over_http_stages_selectively_and_validates_files(food,
         ('items', ITEMS_URL.format(2), 204, None),
         ('procurement_history', PURCHASE + '/historico', 200, json.dumps(alive_events)),
     ])
-    # Add an untouched month before (2026-10) and an untouched middle month (2027-01) with real Parquet files.
+    # Add an untouched month before (2026-10) and an untouched middle deadline month (2027-02) with real Parquet files.
     other_mid = '00918900000112-1-000088/2027'
     mid_items_url = ITEMS_URL.replace('/2027/1/', '/2027/88/')
     day_mid = write_day(tmp_path, '2027-01-15', [
-        listed(numeroControlePNCP=other_mid, anoCompra=2027, sequencialCompra=88),
+        listed(numeroControlePNCP=other_mid, anoCompra=2027, sequencialCompra=88, dataEncerramentoProposta='2027-02-15T08:30:00'),
         ('items', mid_items_url.format(1), 200, json.dumps(many)),
     ])
     build(food / 'published', [day1, day_mid])
@@ -582,6 +582,7 @@ def test_tables_published_over_http_stages_selectively_and_validates_files(food,
     site.asked.clear()
     out = tmp_path / 'out'
     build(out, [day2], published=site.url, allow_http=True)
+    assert any('year=2027/month=2' in p for p in site.asked), site.asked
     assert not any('year=2026/month=10' in p for p in site.asked), site.asked
     assert reader(out).ask('query', dict(sql=f"SELECT count(*) AS n FROM item WHERE purchase = '{FOOD}'"))['linhas'] == [dict(n=20)]
     assert reader(out).ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['event'] >= len(alive_events)
@@ -1011,7 +1012,18 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
 def test_deadline_change_moves_tender_and_its_parts_to_new_month_partition(food, site):
     """When a tender's deadline moves to a later month, its purchase and previously read items move to the new partition and old months are skipped."""
     folder = food / 'published'
-    # Initially FOOD has deadline 2027-01-21 (partition 2027-01). Move deadline to 2027-04-15 without resending items.
+    # Add two January tenders bracketing FOOD's control number with 15 items (> 10 inlining limit) so
+    # year=2027/month=1 has a Parquet file whose purchase min/max spans FOOD; only part_date can prune it.
+    jan_lo, jan_hi = '00000000000001-1-000001/2027', '99999999999999-1-000055/2027'
+    jan_lo_url = ITEMS_URL.replace('00918900000112', '00000000000001')
+    jan_hi_url = ITEMS_URL.replace('00918900000112', '99999999999999').replace('/2027/1/', '/2027/55/')
+    jan_items = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(15)]
+    publish(food, '2026-12-23',
+            listed(numeroControlePNCP=jan_lo, anoCompra=2027, sequencialCompra=1, dataEncerramentoProposta='2027-01-21T08:30:00'),
+            listed(numeroControlePNCP=jan_hi, anoCompra=2027, sequencialCompra=55, dataEncerramentoProposta='2027-01-21T08:30:00'),
+            ('items', jan_lo_url.format(1), 200, json.dumps(jan_items)),
+            ('items', jan_hi_url.format(1), 200, json.dumps(jan_items)))
+    # Move FOOD's deadline from 2027-01-21 to 2027-04-15 without resending FOOD's items.
     publish(food, '2026-12-24', listed(dataEncerramentoProposta='2027-04-15T08:30:00'))
     with duckdb.connect() as db:
         load_extensions(db)

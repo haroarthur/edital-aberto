@@ -204,7 +204,7 @@ class Reader:
     def load_open(self, states):
         """The tenders open at this moment."""
         self.db.execute("""CREATE OR REPLACE TEMP TABLE scoped_keys AS
-            SELECT control AS purchase, days, months, deadline, seen_at, has_item, has_result, has_gap FROM lake.records
+            SELECT control AS purchase, days, deadline, seen_at, has_item, has_result, has_gap FROM lake.records
             WHERE purchase IS NULL AND uf IN (SELECT unnest($1))
               AND status = 1 AND deadline > getvariable('now')
               AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'""", [states])
@@ -221,7 +221,7 @@ class Reader:
             raise ValueError(f'o período pede {span} dias, e uma pergunta lê até {PERIOD_DAYS} dias: '
                              f'use since a partir de {earliest} ou divida o período')
         self.db.execute("""CREATE OR REPLACE TEMP TABLE scoped_keys AS
-            SELECT control AS purchase, days, months, deadline, seen_at, has_item, has_result, has_gap FROM lake.records
+            SELECT control AS purchase, days, deadline, seen_at, has_item, has_result, has_gap FROM lake.records
             WHERE purchase IS NULL AND uf IN (SELECT unnest($1))
               AND deadline::DATE BETWEEN $2 AND $3
               AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'""", [states, since, until])

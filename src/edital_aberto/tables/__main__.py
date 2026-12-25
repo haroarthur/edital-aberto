@@ -74,6 +74,7 @@ def init_lake(db):
         if kind in OPEN_KINDS:
             db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, "empty_rows", extra=", part_date")}) LIMIT 0')
             db.execute(f'ALTER TABLE lake.{kind} SET PARTITIONED BY (year(part_date), month(part_date))')
+            db.execute(f'ALTER TABLE lake.{kind} SET SORTED BY (part_date, purchase, entity)')
         else:
             db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, "empty_rows")}) LIMIT 0')
             db.execute(f'ALTER TABLE lake.{kind} SET PARTITIONED BY (year(seen_at), month(seen_at))')
@@ -176,7 +177,7 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             changed_rows = f"""(SELECT s.* FROM state s
                 LEFT JOIN before b ON b.kind = s.kind AND b.purchase = s.purchase AND b.entity = s.entity
                 WHERE s.kind = '{kind}' AND (b.purchase IS NULL OR b.data IS DISTINCT FROM s.data OR b.seen_at IS DISTINCT FROM s.seen_at OR b.url IS DISTINCT FROM s.url OR b.part_date IS DISTINCT FROM s.part_date))"""
-            db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, changed_rows, extra=', part_date')}) ORDER BY part_date, purchase, entity")
+            db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, changed_rows, extra=', part_date')})")
             staged_counts[kind] = db.execute(f'SELECT count(*) FROM staged_{kind}').fetchone()[0]
 
         new_events = f"""(SELECT t.kind, t.purchase, t.entity, t.url, t.seen_at, t.data
