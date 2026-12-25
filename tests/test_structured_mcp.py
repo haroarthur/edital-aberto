@@ -249,6 +249,68 @@ def test_closed_tender_is_answered_from_its_index_part_and_days(sergipe, tmp_pat
     assert tender['encontrada'] and not tender['aberta'] and tender['linhas_por_tabela']['contract'] == 2
 
 
+def test_a_period_reaches_closed_tenders_and_says_who_won(sergipe):
+    """C4 of specs/product.md: who won, at what price and unit, by item, agency and place. The tender and its results
+    are recorded ones: its proposals ended on October 2."""
+    one = reader(sergipe[0] / 'published', states='SE,PE')
+    period = dict(since='2026-10-01', until='2026-10-02', uf='SE')
+    assert one.ask('search', dict(words='genéricos', uf='SE'))['resultados'] == []
+    answer = one.ask('search', dict(period, words='genéricos'))
+    [hit] = answer['resultados']
+    assert (hit['numeroControlePNCP'], hit['aberta']) == (BOQUIM, False)
+    [winner] = hit['primeiros_itens'][0]['vencedores']
+    assert (winner['nomeRazaoSocialFornecedor'], winner['valorUnitario'], winner['unidadeMedida'], winner['tipo']) == (
+        'FARMACIA DO SERTAO LTDA', 49.0, 'P%', 'vencedor')
+    covered = answer['cobertura']
+    assert (covered['estados'], covered['periodo_do_fim_das_propostas'], covered['dias_lidos']) == (
+        ['SE'], dict(de='2026-10-01', ate='2026-10-02'), dict(total=1, primeiro='2026-12-19', ultimo='2026-12-19'))
+    assert covered['fora'] and covered['sem_resultado_publicado'] == 0 and covered['baixado_bytes'] == 0
+    sql = """SELECT i.numeroItem, r.nomeRazaoSocialFornecedor AS vencedor FROM item i JOIN result r USING (purchase, numeroItem)
+        WHERE r.nomeRazaoSocialFornecedor LIKE '%CARVALHO%' ORDER BY 1"""
+    assert one.ask('query', dict(period, sql=sql))['linhas'] == [
+        dict(numeroItem=8026031, vencedor='FARMACIA CARVALHO LTDA'), dict(numeroItem=8026034, vencedor='FARMACIA CARVALHO LTDA')]
+    assert one.ask('query', dict(sql=sql))['linhas'] == []
+    assert one.ask('search', dict(period, words='genéricos', until='2026-10-01'))['resultados'] == []
+
+
+def test_a_period_too_long_is_refused_before_anything_is_downloaded(food, site, monkeypatch):
+    """The task: state the limits and refuse a period past them with a clear message."""
+    publish(food, '2026-12-23', items(1, 23, 51))
+    monkeypatch.setattr(service, 'DAYS', 1)
+    one = site.session('2027-02-01T09:00')
+    with pytest.raises(ValueError, match='since não pode ser anterior a 2026-12-23'):
+        one.ask('search', dict(words='patinho', since='2026-12-01'))
+    assert site.asked == ['catalog.json']
+    with pytest.raises(ValueError, match='até 2 de um só'):  # its items were read before since, on two days
+        one.ask('search', dict(words='patinho', since='2027-01-01'))
+    assert not [path for path in site.asked if path.startswith('tables/')]
+    with pytest.raises(ValueError, match='informe since'):
+        one.ask('search', dict(words='patinho', until='2027-01-31'))
+
+
+def test_a_period_says_how_much_it_downloaded(food, site):
+    """The task: each answer says how much it downloaded. An open tender of the period is in it too."""
+    question = dict(words='patinho', since='2027-01-01', until='2027-01-31')
+    for at, open_then in (('2026-12-23T09:00', True), ('2027-02-01T09:00', False)):
+        answer = site.session(at).ask('search', question)
+        assert [hit['aberta'] for hit in answer['resultados']] == [open_then]
+        assert answer['cobertura']['baixado_bytes'] == sum((site.folder / path).stat().st_size for path in site.asked)
+
+
+def test_a_period_leaves_out_what_pncp_deleted_and_keeps_no_gap_of_a_history_since_read(food):
+    """specs/mcp.md: only PNCP takes a tender out, and a failure is a gap only until the same address answers."""
+    events = SAVED['deleted_history']['body']
+    page = PURCHASE + '/historico'
+    publish(food, '2026-12-23', ('procurement_history', page, 503, None))
+    alive = json.dumps([event for event in json.loads(events) if event['tipoLogManutencao'] != 2])
+    folder = publish(food, '2026-12-24', ('procurement_history', page, 200, alive))
+    question = dict(sql='SELECT count(*) AS n FROM gap WHERE data IS NOT NULL', since='2027-01-01', until='2027-01-31')
+    answer = reader(folder, '2027-02-01T09:00').ask('query', question)
+    assert answer['linhas'] == [dict(n=0)] and answer['cobertura']['licitacoes'] == 1
+    publish(food, '2026-12-25', ('procurement_history', page, 200, events))
+    assert reader(folder, '2027-02-01T09:00').ask('query', question)['cobertura']['licitacoes'] == 0
+
+
 @pytest.mark.parametrize('control', ['00918900000112-1-000099/2027', '00918900000112-1-000001/2019', '00918900000112-1-000001/2029'])
 def test_number_not_in_the_archive_is_answered_without_claiming_it_does_not_exist(food, control):
     answer = reader(food / 'published').ask('get_tender', dict(control=control))
