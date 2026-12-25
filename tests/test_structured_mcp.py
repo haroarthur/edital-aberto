@@ -6,6 +6,7 @@ specs/architecture.md.
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -26,6 +27,7 @@ import pytest
 from edital_aberto.mcp import service
 from edital_aberto.mcp.__main__ import serve
 from edital_aberto.mcp.service import ANSWER, Reader
+from edital_aberto.model import DAY_KINDS, FIELDS, KINDS, OPEN_KINDS
 from edital_aberto.tables import __main__ as tables
 from edital_aberto.tables.__main__ import build
 from edital_aberto.tables.archive import CURRENT_ROWS, Archive
@@ -46,6 +48,8 @@ ITEMS_URL = PURCHASE + '/itens?pagina={}&tamanhoPagina=3'
 ADDRESS_OF_FOOD = PURCHASE.replace('/api/pncp/', '/api/consulta/')
 ROW = json.dumps(json.loads(SAVED['updates']['body'])['data'][0])
 ADDRESS = 'https://acervo.example/publico'
+# Which entity each route of PNCP brings, as the tables read it.
+ROUTES = dict(re.findall(r"\('(\w+)', '(\w+)', '(?:list|own|linked|part)'\)", tables.sql('answers.sql')))
 
 
 def write_day(root, day, answers):
@@ -180,14 +184,16 @@ def test_full_pages_do_not_multiply_the_answer(tmp_path, monkeypatch):
 def test_a_question_does_not_hold_every_item_in_memory(food, monkeypatch):
     """A question about the whole country fits in the memory of the program: neither a common word nor a small first
     state makes it hold the content of all the items."""
-    path = food / 'published/open/2026-12-22/TO.parquet'
+    purchases, items = (food / f'published/open/2026-12-22/{kind}/TO.parquet' for kind in ('purchase', 'item'))
     with duckdb.connect() as db:
-        db.execute(f"CREATE TABLE rows AS FROM '{path}'")
-        db.execute(f"""COPY (SELECT rows.* REPLACE (printf('00918900000112-1-%06d/2027', n) AS purchase)
-            FROM rows, range(1, 5001) r(n) WHERE kind = 'purchase'
-            UNION ALL SELECT kind, purchase, n::VARCHAR, url, seen_at, json_merge_patch(data, json_object('numeroItem', n))::VARCHAR
-            FROM (SELECT *, row_number() OVER () AS place FROM rows WHERE kind = 'item') JOIN range(1, 80001) r(n) ON n % 4 + 1 = place)
-            TO '{path}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20480)""")
+        for path in (purchases, items):
+            db.execute(f"CREATE TABLE {path.parent.name}_rows AS FROM read_parquet('{path}', hive_partitioning = false)")
+        db.execute(f"""COPY (SELECT purchase_rows.* REPLACE (printf('00918900000112-1-%06d/2027', n) AS purchase)
+            FROM purchase_rows, range(1, 5001) r(n)) TO '{purchases}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20480)""")
+        db.execute(f"""COPY (SELECT * EXCLUDE (place, n) REPLACE (n::VARCHAR AS entity, n AS "numeroItem",
+                json_merge_patch(data, json_object('numeroItem', n))::VARCHAR AS data)
+            FROM (SELECT *, row_number() OVER () AS place FROM item_rows) JOIN range(1, 80001) r(n) ON n % 4 + 1 = place)
+            TO '{items}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20480)""")
     monkeypatch.setattr(service, 'SETTINGS', service.SETTINGS | dict(memory_limit='200MB', threads=1))
     small = reader(food / 'published')
     [hit] = small.ask('search', dict(words='tipo'))['resultados']
@@ -201,7 +207,8 @@ def test_current_rows_count_each_record_once(sergipe):
     root, _ = sergipe
     with duckdb.connect() as db:
         db.execute(CURRENT_ROWS)
-        db.execute(f"CREATE TABLE day AS FROM read_parquet('{root}/published/tables/2026-12-19/*.parquet')")
+        db.execute(f"""CREATE TABLE day AS SELECT kind, purchase, entity, url, seen_at, data
+            FROM read_parquet('{root}/published/tables/2026-12-19/*/*.parquet', union_by_name = true)""")
         counts = dict(db.execute("SELECT kind, count(*) FROM current_rows('day') WHERE kind <> 'gap' GROUP BY kind").fetchall())
     assert counts == dict(purchase=5, item=9, result=8, document=107, event=158, contract=4, price_record=2, amendment=7)
 
@@ -219,7 +226,7 @@ def test_stdio_answers_carry_control_address_and_last_check(sergipe):
     serve(reader(root / 'published', states='PE, ce'), io.StringIO('\n'.join(map(json.dumps, messages))), output)
     answers = {answer['id']: answer['result'] for answer in map(json.loads, output.getvalue().splitlines())}
     assert answers['start']['protocolVersion'] == '2025-06-18'
-    assert [tool['name'] for tool in answers['tools']['tools']] == ['search', 'get_tender', 'list_changes', 'query']
+    assert [tool['name'] for tool in answers['tools']['tools']] == ['search', 'get_tender', 'list_changes', 'query', 'fields']
     search, tender, changes, query = (answers[n]['structuredContent'] for n in range(4))
     [hit] = search['resultados']
     assert (hit['numeroControlePNCP'], hit['enderecoPNCP']) == (IPOJUCA, 'https://pncp.gov.br/app/editais/11294386000108/2026/206')
@@ -234,7 +241,8 @@ def test_stdio_answers_carry_control_address_and_last_check(sergipe):
 def test_closed_tender_is_answered_from_its_index_part_and_days(sergipe, tmp_path):
     """An older tender needs its part of the index and its own days, whatever states were chosen."""
     root, _ = sergipe
-    for path in ('catalog.json', 'index/2026-12-22/00.parquet', 'index/2026-12-22/52.parquet', 'tables/2026-12-19/SE.parquet'):
+    of_the_state = [f'tables/2026-12-19/{kind}/SE.parquet' for kind in DAY_KINDS]
+    for path in ('catalog.json', 'index/2026-12-22/00.parquet', 'index/2026-12-22/52.parquet', *of_the_state):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(root / 'published' / path, tmp_path / path)
     tender = reader(tmp_path, states='SP').ask('get_tender', dict(control=BOQUIM))
@@ -316,22 +324,24 @@ def test_running_program_sees_a_new_edition(food):
 def test_a_new_session_downloads_only_what_changed(food, site):
     """Published files never change within a build, so what one session downloaded serves the next ones."""
     assert site.session().ask('search', dict(words='patinho'))['total'] == 1
-    assert site.asked == ['catalog.json', 'open/2026-12-22/TO.parquet']
+    assert site.asked == ['catalog.json', *(f'open/2026-12-22/{kind}/TO.parquet' for kind in OPEN_KINDS)]
     again = site.session()
     assert again.ask('search', dict(words='patinho'))['total'] == 1 and again.ask('get_tender', dict(control=FOOD))['encontrada']
-    assert site.asked == ['catalog.json', 'catalog.json', 'index/2026-12-22/12.parquet', 'tables/2026-12-22/TO.parquet']
+    first = [f'tables/2026-12-22/{kind}/TO.parquet' for kind in DAY_KINDS]
+    assert sorted(site.asked) == sorted(['catalog.json', 'catalog.json', 'index/2026-12-22/12.parquet', *first])
     publish(food, '2026-12-23', items(1, 23, 51))
     later = site.session()
     assert later.ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['mudanca'] == 2
-    assert site.asked == ['catalog.json', 'index/2026-12-23/12.parquet', 'tables/2026-12-23/TO.parquet']
+    second = [f'tables/2026-12-23/{kind}/TO.parquet' for kind in DAY_KINDS]
+    assert sorted(site.asked) == sorted(['catalog.json', 'index/2026-12-23/12.parquet', *second])
     kept = {path.relative_to(site.kept).as_posix().split('/', 1)[1] for path in site.kept.rglob('*.parquet')}
-    assert kept == {'index/2026-12-23/12.parquet', 'tables/2026-12-22/TO.parquet', 'tables/2026-12-23/TO.parquet'}
+    assert kept == {'index/2026-12-23/12.parquet', *first, *second}
 
 
 def test_what_was_kept_leaves_a_month_after_its_download(food, site):
     """A program that keeps files must not fill the computer of who uses it."""
     site.session().ask('get_tender', dict(control=FOOD))
-    [old] = site.kept.rglob('tables/2026-12-22/TO.parquet')
+    [old] = site.kept.rglob('tables/2026-12-22/item/TO.parquet')
     os.utime(old, (time.time() - 31 * 86400,) * 2)
     site.session().ask('search', dict(words='patinho'))
     assert not old.exists() and [*site.kept.rglob('index/2026-12-22/12.parquet')]
@@ -449,7 +459,7 @@ def test_answer_in_another_shape_is_a_gap_and_removes_nothing(food):
                      ('updates', page + '&estranha', 200, '{"data": null}'), ('updates', page + '&sem_corpo', 200, None))
     answer = reader(folder).ask('get_tender', dict(control=FOOD))
     assert [(gap['tabela'], gap['status']) for gap in answer['lacunas']] == [('item', 200)]
-    assert answer['linhas_por_tabela'] == dict(purchase=1, item=4)
+    assert answer['linhas_por_tabela'] == dict(purchase=1, item=4, price=4)
     assert [gap['url'] for gap in answer['cobertura']['listas_sem_resposta']['primeiras']] == [page + '&estranha']
 
 
@@ -735,7 +745,7 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
         input=calls, text=True, capture_output=True, cwd=tmp_path, env=env, check=True,
     )
     replies = [json.loads(line) for line in run.stdout.splitlines()]
-    assert [tool['name'] for tool in replies[1]['result']['tools']] == ['search', 'get_tender', 'list_changes', 'query']
+    assert [tool['name'] for tool in replies[1]['result']['tools']] == ['search', 'get_tender', 'list_changes', 'query', 'fields']
     tender = replies[2]['result']['structuredContent']
     assert tender['numeroControlePNCP'] == BOQUIM
     assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'
@@ -766,3 +776,107 @@ def test_a_day_reads_three_years_of_index_within_the_open_file_limit(tmp_path):
     run = subprocess.run([sys.executable, '-c', limited, folder, '--day', second], capture_output=True, text=True)
     assert run.returncode == 0, run.stderr[-2000:]
     assert json.loads((folder / 'catalog.json').read_bytes())['last_day'] == '2026-12-22'
+
+
+def test_both_forms_of_an_ata_fill_the_same_columns(sergipe, tmp_path):
+    """The task's acceptance: PNCP's list of atas and an ata's own address name the end date differently, and both reach one
+    column. The stored record keeps PNCP's names."""
+    saved = json.loads((LIVE / 'ata-list.json').read_bytes())
+    listed_tender = json.loads(saved['tender']['body'])['data'][0]['numeroControlePNCP']
+    shutil.copytree(sergipe[0] / 'published', tmp_path / 'published')
+    folder = publish(tmp_path, '2026-12-23', *((route, saved[part]['_url'], 200, saved[part]['body'])
+                     for route, part in (('updates', 'tender'), ('price_record_updates', 'atas'))))
+    with duckdb.connect() as db:
+        ends = db.execute(f"""SELECT DISTINCT purchase, "dataVigenciaFim"::VARCHAR, (data::JSON->>'vigenciaFim') IS NOT NULL
+            FROM read_parquet('{folder}/tables/*/price_record/*.parquet', union_by_name = true) ORDER BY ALL""").fetchall()
+    assert ends == [(BOQUIM, '2027-11-18', False), (listed_tender, '2027-06-22', True)]
+    [ata] = reader(folder).ask('get_tender', dict(control=listed_tender, tabela='price_record'))['dados']
+    assert ata['campo']['dataVigenciaFim'] == '2027-06-22' and 'vigenciaFim' not in ata['campo']
+
+
+def test_a_deduced_link_never_reads_as_stated(sergipe):
+    """The task's acceptance: PNCP names no item in a contract, so the item is only in a shape that says it is a deduction.
+    Contract 13 is R$ 37,10, the sum of the winning prices of its supplier's two items, and contract 14 is R$ 98,00."""
+    one = reader(sergipe[0] / 'published', '2026-12-01T09:00')
+
+    def rows(table):
+        return [row['campo'] for row in one.ask('get_tender', dict(control=BOQUIM, tabela=table))['dados']]
+
+    assert not [name for contract in rows('contract') for name in contract if 'numeroItem' in name]
+    deduced = rows('contract_item_deduced')
+    assert [(row['contrato'][-11:], row['numeroItemDeduzido']) for row in deduced] == [
+        ('000013/2026', 8026031), ('000013/2026', 8026034), ('000014/2026', 8026032), ('000014/2026', 8026033)]
+    assert all(row['regraDeducao'].startswith('dedução:') and 'numeroItem' not in row for row in deduced)
+
+
+def test_each_price_says_its_kind_unit_quantity_and_date(sergipe):
+    """The task's goal: estimated, winning and contracted prices are told apart, and never added together."""
+    rows = reader(sergipe[0] / 'published').ask('get_tender', dict(control=BOQUIM, tabela='price'))['dados']
+    prices = {(row['campo']['tipo'], row['campo']['registro'][-11:]): row['campo'] for row in rows}
+    assert sorted(kind for kind, _ in prices) == ['contratado'] * 2 + ['estimado'] * 4 + ['vencedor'] * 4
+    winning = prices['vencedor', '8026031/1']
+    assert [winning[name] for name in ('unidadeMedida', 'quantidade', 'valorUnitario', 'dataPreco')] == ['P%', 1, 12, '2026-11-18']
+    contracted = prices['contratado', '000013/2026']
+    assert (contracted['valorTotal'], contracted['governoRecebe'], contracted['dataPreco']) == (37.1, False, '2026-11-18')
+
+
+def test_an_amendment_stays_beside_the_contract_value_and_revenue_is_marked(sergipe, tmp_path):
+    """The task's goal: amendments are never added to the contract value, and contracts where the government receives
+    money are marked."""
+    captures = [json.loads(line).get('capture') or {} for line in SERGIPE.read_text().splitlines()]
+    [saved] = [capture for capture in captures if capture.get('url', '').endswith('/contratos/2025/72')]
+    contract = json.loads(b64decode(saved['body']))
+    shutil.copytree(sergipe[0] / 'published', tmp_path / 'published')
+    folder = publish(tmp_path, '2026-12-23', (saved['endpoint'], saved['url'], 200, json.dumps(contract | dict(receita=True))))
+    tender = reader(folder).ask('get_tender', dict(control='13098736000196-1-000136/2025', tabela='price'))
+    [price] = [row['campo'] for row in tender['dados'] if row['campo']['tipo'] == 'contratado']
+    assert (price['valorTotal'], price['governoRecebe']) == (2323648.64, True)
+    assert price['termos'] and all('valorAcrescido' in term for term in price['termos'])
+    marked = reader(folder).ask('get_tender', dict(control='13098736000196-1-000136/2025', tabela='contract'))['dados']
+    assert [row.get('governo_recebe') for row in marked] == [True]
+
+
+def test_every_field_pncp_sent_has_a_dictionary_row():
+    """The task's acceptance: no field seen in the recorded answers lacks a dictionary row."""
+    captures = [json.loads(line).get('capture') or {} for line in SERGIPE.read_text().splitlines()]
+    answers = [(capture['endpoint'], json.loads(b64decode(capture['body']))) for capture in captures
+               if capture.get('body') and capture.get('status') == 200 and capture.get('endpoint') in ROUTES]
+    ata = json.loads((LIVE / 'ata-list.json').read_bytes())
+    answers += [('price_record_updates', json.loads(ata['atas']['body'])), ('updates', json.loads(ata['tender']['body'])),
+                ('items', ITEMS), ('updates', json.loads(SAVED['updates']['body']))]
+    # A row of an object's own field stands for the object.
+    known = {(row['entity'], '.'.join(path.split('.')[:depth + 1]))
+             for row in FIELDS for path in row['field'].split(' | ') for depth in range(path.count('.') + 1)}
+    seen = set()
+    for route, body in answers:
+        for record in body.get('data', [body]) if isinstance(body, dict) else body:
+            seen |= {(ROUTES[route], path) for path in paths(record)}
+    assert len(seen) > 150 and not seen - known and all(row['meaning'] for row in FIELDS)
+
+
+def test_typed_columns_hold_every_value_pncp_sent(sergipe):
+    """The goal: the published columns answer for the fields. A value that does not fit its column would be silently empty."""
+    lost, checked = [], 0
+    with duckdb.connect() as db:
+        for kind in KINDS:
+            found = f"'{sergipe[0]}/published/tables/*/{kind}/*.parquet', union_by_name = true"
+            for row in FIELDS:
+                if row['entity'] == kind and row['column']:
+                    sent = ' OR '.join(f"(data::JSON->>'$.{name}') IS NOT NULL" for name in row['field'].split(' | '))
+                    empty, filled = db.execute(f'''SELECT count(*) FILTER ("{row['column']}" IS NULL AND ({sent})),
+                        count("{row['column']}") FROM read_parquet({found})''').fetchone()
+                    checked += filled
+                    if empty:
+                        lost.append((kind, row['column'], empty))
+    assert checked > 1000 and not lost
+
+
+def paths(record, above=''):
+    """Each field of a record by its path, with those of the objects and lists inside it."""
+    if isinstance(record, list):
+        for item in record:
+            yield from paths(item, above)
+    elif isinstance(record, dict):
+        for name, value in record.items():
+            yield above + name
+            yield from paths(value, f'{above}{name}.')

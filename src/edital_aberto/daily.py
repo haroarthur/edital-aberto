@@ -102,7 +102,8 @@ def publish(public, out):
     public.upload([(out / CATALOG, CATALOG)])
     catalog = json.loads((out / CATALOG).read_bytes())
     named = {open_folder(catalog["last_day"]), *catalog["index"]}
-    public.delete({key for key in public.list("open/") | public.list("index/") if key.rsplit("/", 1)[0] not in named})
+    public.delete({key for key in public.list("open/") | public.list("index/")
+                   if "/".join(key.split("/")[:2]) not in named})
 
 
 def tables(*arguments):

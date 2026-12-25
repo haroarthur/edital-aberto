@@ -56,5 +56,5 @@ node --test tests/test_mcpb.mjs
 ```
 
 - [Visão](VISION.md)
-- Especificações: [produto](specs/product.md), [arquitetura](specs/architecture.md), [coleta e registro](specs/collection.md), [documentos](specs/documents.md) e [consulta local por MCP](specs/mcp.md)
+- Especificações: [produto](specs/product.md), [arquitetura](specs/architecture.md), [coleta e registro](specs/collection.md), [documentos](specs/documents.md), [modelo](specs/model.md) e [consulta local por MCP](specs/mcp.md)
 - [Licença MIT do código](LICENSE), [dependências](DEPENDENCIES.md) e [termos e origem dos dados](DATA.md)

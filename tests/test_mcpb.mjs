@@ -132,7 +132,7 @@ try {
   report.coldFolder = await session(fixture, async (client, begin) => {
     const answered = await tender(client, begin);
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(({ name }) => name), ['search', 'get_tender', 'list_changes', 'query']);
+    assert.deepEqual(tools.map(({ name }) => name), ['search', 'get_tender', 'list_changes', 'query', 'fields']);
     const { first_day: since } = JSON.parse(await readFile(join(fixture, 'catalog.json'), 'utf8'));
     for (const [name, args] of [['search', { words: 'medicamentos' }], ['list_changes', { since }],
       ['query', { sql: 'SELECT count(*) AS n FROM purchase' }]]) {

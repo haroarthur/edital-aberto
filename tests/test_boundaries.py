@@ -11,7 +11,7 @@ import edital_aberto
 from edital_aberto import cli
 
 
-CORE_ORDER = ("pncp", "documents", "tables", "mcp")
+CORE_ORDER = ("pncp", "model", "documents", "tables", "mcp")
 
 
 def imported_modules(tree, package):
