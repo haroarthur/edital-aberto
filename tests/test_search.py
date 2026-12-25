@@ -36,10 +36,30 @@ def test_a_passage_keeps_an_amount_that_a_fixed_cut_would_split():
     slices = [text[start:end] for start, end in cut(text)]
     assert slices and all(len(piece) <= LIMIT for piece in slices)
     assert any(amount in piece for piece in slices)
-    clause = 'Art. 5 O objeto segue até o ponto. O valor é R$ 10,00.'
+    clause = 'Art. 5 O objeto segue até o ponto. ' + 'O prazo corre. ' * 80 + 'O valor é R$ 10,00.'
     opened = [clause[start:end] for start, end in cut(clause)]
-    assert opened[0].startswith('Art. 5') and opened[0].rstrip().endswith('ponto.')
+    assert opened[0].startswith('Art. 5') and opened[0].endswith('corre.')
     assert any('R$ 10,00' in piece for piece in opened)
+
+
+def test_the_rest_of_a_page_that_fits_stays_together_and_a_table_row_stays_whole():
+    """specs/search.md: a passage keeps the amount beside its words, and breaks a table at a line."""
+    sentence = 'Fornecimento de patinho bovino. O valor unitário é R$ 12,50.'
+    assert [sentence[start:end] for start, end in cut(sentence)] == [sentence]
+    rows = [f'item {number:03d} carne bovina patinho moido R$ {number},00' for number in range(60)]
+    table = '\n'.join(rows)
+    pieces = [table[start:end] for start, end in cut(table)]
+    assert len(pieces) > 1 and [line for piece in pieces for line in piece.split('\n')] == rows
+
+
+def test_a_page_holding_a_line_separator_is_indexed_and_opened(tmp_path):
+    """A Word file may hold U+2028 or U+0085, and one such page must not stop the day."""
+    text = 'Cláusula 1.\u2028O patinho\u0085custa R$ 10,00.'
+    index_day(tmp_path / 'derived', '2026-12-01', [page_file(tmp_path / 'pages', FOOD, text)])
+    from edital_aberto.search.query import Index, excerpts, search_documents
+    index = Index(tmp_path / 'derived', tmp_path / 'pages')
+    [hit] = excerpts(index, search_documents(index, ['patinho'], [FOOD])['ordenados'])
+    assert hit['trecho'] == text
 
 
 def test_index_points_at_a_real_page_and_does_not_copy_it(tmp_path):
@@ -175,6 +195,9 @@ def test_a_joined_month_returns_the_same_passage_as_the_days(tmp_path):
     index = Index(tmp_path / 'derived', tmp_path / 'pages')
     before = excerpts(index, search_documents(index, ['patinho'], [FOOD, OTHER])['ordenados'])
     assert main([str(tmp_path / 'derived'), '--join', '2026-12']) == 0
+    assert not list((tmp_path / 'derived/search').glob('2026-12-*'))
+    assert main([str(tmp_path / 'derived'), '--day', '2026-12-01', str(first)]) == 1
+    assert main([str(tmp_path / 'derived'), '--join', '2026-12']) == 1
     index = Index(tmp_path / 'derived', tmp_path / 'pages')  # one Index is one question; the join came between two
     after = excerpts(index, search_documents(index, ['patinho'], [FOOD, OTHER])['ordenados'])
     assert [hit['trecho'] for hit in before] == [hit['trecho'] for hit in after] == ['Cláusula 1. Aquisição de patinho para a merenda.']
@@ -222,7 +245,36 @@ def test_search_over_an_https_archive_sees_a_reindexed_day(food, site):
     index_day(published, '2026-12-01', [page])
     answer = site.session().ask('search', ask)
     assert [hit['trecho'] for hit in answer['trechos']] == ['Cláusula 1. Agora o patinho novo, com mais palavras.']
-    assert answer['baixado_bytes'] > (published / 'pages' / page.name).stat().st_size
+    size = (published / 'pages' / page.name).stat().st_size
+    assert answer['baixado_bytes'] > size
+    again = site.session().ask('search', ask)
+    assert [asked for asked in site.asked if asked.startswith(('search/', 'pages/'))] == ['search/catalog.json']
+    assert again['baixado_bytes'] == (published / 'search/catalog.json').stat().st_size
+    opened = site.session().ask('fetch', dict(control=FOOD, url=again['trechos'][0]['documento'], pagina=1))
+    assert opened['texto'].startswith('Cláusula 1. Agora')
+    assert [asked for asked in site.asked if asked.startswith(('search/', 'pages/'))] == ['search/catalog.json']
+
+
+def test_many_titles_leave_room_for_passages_and_a_broken_index_keeps_the_titles(tmp_path):
+    """specs/mcp.md: one answer of 40,000 characters says where to continue, and documents never drop the titles."""
+    kind, url, status, body = listed()
+    answer = json.loads(body)
+    answer['data'] = [answer['data'][0] | dict(numeroControlePNCP=f'00918900000112-1-{number:06d}/2027',
+                                               sequencialCompra=number) for number in range(1, 101)]
+    publish(tmp_path, '2026-12-22', (kind, url, status, json.dumps(answer)))
+    published = tmp_path / 'published'
+    controls = [f'00918900000112-1-{number:06d}/2027' for number in range(1, 101)]
+    files = [page_file(published / 'pages', control, 'Cláusula 1. Gêneros alimentícios custam R$ 10,00. ' * 20, name=f'{number}.jsonl')
+             for number, control in enumerate(controls)]
+    index_day(published, '2026-12-01', files)
+    ask = dict(words='alimentícios', limit=100)
+    answer = reader(published).ask('search', ask)
+    assert answer['total'] == 100 and len(json.dumps(answer['resultados'], ensure_ascii=False)) <= 20_000
+    assert len(answer['trechos']) > 5 and answer['trechos_proximo_offset'] == len(answer['trechos'])
+    for stored in (published / 'search/2026-12-01/postings').glob('*.parquet'):
+        stored.write_bytes(b'broken')
+    broken = reader(published).ask('search', ask)
+    assert broken['resultados'] and 'trechos' not in broken and 'documentos não puderam' in broken['avisos'][0]
 
 
 def test_the_need_score_counts_a_clear_match_in_the_first_cut():
@@ -245,8 +297,9 @@ def test_the_measure_says_how_much_of_a_tender_was_read_and_what_a_question_down
     text = 'Cláusula 1. O patinho custa R$ 10,00.'
     pages = sets / 'sergipe-questions/page-texts/S1'
     pages.mkdir(parents=True)
-    (pages / 'doc.txt').write_text(f'=== doc PAGE 1 ===\n{text}\n', encoding='utf-8')
-    benchmark = dict(tenders=dict(S1=dict(k=FOOD, docs=[dict(pages=2, chars=2 * len(text))])),
+    for name in ('doc', 'anexo'):
+        (pages / f'{name}.txt').write_text(f'=== {name} PAGE 1 ===\n{text}\n', encoding='utf-8')
+    benchmark = dict(tenders=dict(S1=dict(k=FOOD, docs=[dict(pages=4, chars=4 * len(text))])),
                      questions=[dict(id='S1-1', tender='S1', question='patinho', pages=[[['doc', 1]]])])
     (sets / 'sergipe-questions/benchmark-202-questions.json').write_text(json.dumps(benchmark), encoding='utf-8')
     (sets / 'search').mkdir()
@@ -273,4 +326,6 @@ def test_a_volume_sample_builds_many_files_and_answers(tmp_path):
     assert completed.returncode == 0, completed.stderr
     report = json.loads((tmp_path / 'out' / 'volume.json').read_text(encoding='utf-8'))
     assert report[0]['paginas'] == 4 and report[0]['arquivos'] == 4
-    assert report[-1]['dia'] == 'pergunta-estado' and report[-2]['dia'] == 'pergunta-nacional'
+    national, state = report[-2:]
+    assert (national['dia'], national['trechos'], national['com_texto']) == ('pergunta-nacional', 4, 4)
+    assert (state['dia'], state['trechos'], state['com_texto']) == ('pergunta-estado', 1, 1)

@@ -2,8 +2,11 @@
 import hashlib
 import re
 import unicodedata
+from zoneinfo import ZoneInfo
 
 LIMIT = 1000
+# The day of a reading is Brasília's day, for the index and for whoever reads it.
+BRASILIA = ZoneInfo('America/Sao_Paulo')
 # A change of this id is the only reason to rebuild days already indexed. The daily command refuses a mismatch.
 METHOD = 'window-1000-1'
 # A fixed cut of 1,000 characters split two amounts in the earlier measurement. The passage ends at the last
@@ -25,6 +28,11 @@ def fold(text):
 def words(text):
     return [word[:-1] if len(word) > 4 and word.endswith('s') else word
             for word in TOKEN.findall(fold(text)) if len(word) >= 2 and word not in STOP]
+
+
+def json_lines(text):
+    """One JSON value a line. splitlines() also breaks at U+2028 and U+0085, which a page's text may hold raw."""
+    return [line for line in text.split('\n') if line.strip()]
 
 
 def document(url):
@@ -50,15 +58,19 @@ def cut(text):
         if index >= length:
             break
         window_end = min(index + LIMIT, length)
-        ends = [match.end() for match in CLAUSE.finditer(text, index, window_end) if match.end() > index]
-        if ends:
-            end = ends[-1]
-        elif window_end < length:
-            end = max(text.rfind('\n', index + 1, window_end), text.rfind(' ', index + 1, window_end))
-            if end <= index:
-                end = window_end
-        else:
-            end = window_end
+        # The rest of a page that fits stays together: a clause rule would leave its last amount on its own.
+        end = window_end
+        if window_end < length:
+            ends = [match.end() for match in CLAUSE.finditer(text, index, window_end)]
+            if ends:
+                end = ends[-1]
+            else:
+                # A line break first: a table row keeps its item beside its price.
+                for separator in '\n ':
+                    found = text.rfind(separator, index + 1, window_end)
+                    if found > index:
+                        end = found
+                        break
         end = _keep_number_whole(text, index, end)
         while end > index and text[end - 1].isspace():
             end -= 1

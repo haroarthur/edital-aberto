@@ -168,14 +168,23 @@ class Reader:
                      itens_com_as_palavras=count, primeiros_itens=first_items.get(control, []),
                      lacunas=[dict(json.loads(g['data']), origem=g['url'], visto_em=g['seen_at']) for g in gaps or []])
                 for control, seen_at, data, url, secret, titled, count, gaps in rows]
-        hits, following = fit(hits, offset, total)
-        answer = dict(resultados=hits, total=total, proximo_offset=following, cobertura=coverage,
+        answer = dict(resultados=hits, total=total, proximo_offset=None, cobertura=coverage,
                       **(dict(fora_por_nao_ter_valor=unpriced) if unpriced else {}))
+        documents, notice = {}, None
         try:
-            return self._with_documents(answer, words, valor_minimo, valor_maximo, formulacoes, controles, limit,
-                                        offset_trechos)
-        except OSError as error:
-            return answer | dict(avisos=[f'os documentos não puderam ser lidos agora: {error}'])
+            documents = self._documents(words, valor_minimo, valor_maximo, formulacoes, controles, limit, offset_trechos)
+        except (OSError, ValueError, duckdb.Error) as error:
+            notice = f'os documentos não puderam ser lidos agora: {error}'
+        passages = documents.pop('trechos', [])
+        # Two lists share one answer: titles leave half of it to the passages when there are both.
+        answer['resultados'], answer['proximo_offset'] = fit(hits, offset, total, ANSWER // 2 if passages else ANSWER)
+        if documents:
+            used = len(json.dumps(answer, ensure_ascii=False))
+            documents['trechos'], documents['trechos_proximo_offset'] = fit(
+                passages, offset_trechos, documents['trechos_total'], ANSWER - used)
+        if notice:
+            documents.setdefault('avisos', []).append(notice)
+        return answer | documents
 
     def _open_filtered(self, municipio, cnpj, modalidade, prazo_ate, beneficio):
         """One filtered table. The title search and the document search both read it."""
@@ -189,13 +198,13 @@ class Reader:
                    WHERE (data->>'tipoBeneficio')::INTEGER = $beneficio))""",
                         dict(municipio=municipio, cnpj=cnpj, modalidade=modalidade, prazo_ate=prazo_ate, beneficio=beneficio))
 
-    def _with_documents(self, answer, words, valor_minimo, valor_maximo, formulacoes, controles, limit, offset):
-        """Document passages, when an index was published beside the tables. Absent index leaves the answer as it was."""
+    def _documents(self, words, valor_minimo, valor_maximo, formulacoes, controles, limit, offset):
+        """Document passages, when an index was published beside the tables. Absent index adds nothing."""
         index = self._index()
         if index is None:
             if formulacoes or controles:
-                raise ValueError('o índice de busca não está nesta pasta')
-            return answer
+                raise ValueError('nenhum índice de busca foi publicado')
+            return {}
         from edital_aberto.search.query import excerpts, file_share, search_documents
         if controles:
             chosen = controles
@@ -206,10 +215,7 @@ class Reader:
                    AND (data->>'valorTotalEstimado')::DOUBLE <= coalesce($valor_maximo, 'infinity'::DOUBLE))""",
                 dict(valor_minimo=valor_minimo, valor_maximo=valor_maximo)).fetchall()]
         found = search_documents(index, formulacoes if formulacoes is not None else [words], chosen)
-        window = found['ordenados'][offset:offset + limit]
-        remaining = ANSWER - len(json.dumps(answer, ensure_ascii=False))
-        shown = excerpts(index, window) if remaining > 0 else []
-        shown, following = fit(shown, offset, len(found['ordenados']), max(remaining, 0))
+        shown = excerpts(index, found['ordenados'][offset:offset + limit])
         listed = self._listed_files([hit['numeroControlePNCP'] for hit in shown])
         for hit in shown:
             address = head(hit['numeroControlePNCP'], hit.get('lido_em'))
@@ -219,25 +225,20 @@ class Reader:
             hit.pop('arquivos', None)
             hit.pop('trecho_id', None)
             hit.pop('pontos', None)
-        extra = dict(trechos=shown, trechos_total=len(found['ordenados']), trechos_proximo_offset=following,
-                     baixado_bytes=sum(index.read.values()), indice_ate=found['indice_ate'],
-                     licitacoes_sem_texto=found['licitacoes_sem_texto'])
+        extra = dict(trechos=shown, trechos_total=len(found['ordenados']), baixado_bytes=sum(index.downloaded.values()),
+                     indice_ate=found['indice_ate'], licitacoes_sem_texto=found['licitacoes_sem_texto'])
         if found['avisos']:
             extra['avisos'] = found['avisos']
         if found['lista_cortada']:
             extra['lista_cortada'] = True
         if formulacoes is None:
             extra['aviso_formulacoes'] = 'Uma formulação só. Várias formas de escrever acham mais.'
-        return answer | extra
+        return extra
 
     def _listed_files(self, controls):
         if not controls:
             return {}
-        try:
-            rows = self.db.execute('SELECT purchase, url FROM document WHERE purchase IN (SELECT unnest(?))', [controls]).fetchall()
-        except duckdb.CatalogException:
-            self.show_open(self.states)
-            rows = self.db.execute('SELECT purchase, url FROM document WHERE purchase IN (SELECT unnest(?))', [controls]).fetchall()
+        rows = self.db.execute('SELECT purchase, url FROM document WHERE purchase IN (SELECT unnest(?))', [controls]).fetchall()
         found = {}
         for control, url in rows:
             found.setdefault(control, []).append(url)
@@ -255,13 +256,12 @@ class Reader:
     def fetch(self, control, url, pagina, membro=None, citacao=None):
         index = self._index()
         if index is None:
-            raise ValueError('o índice de busca não está nesta pasta')
-        from edital_aberto.search.query import file_share, open_page
+            raise ValueError('nenhum índice de busca foi publicado')
+        from edital_aberto.search.query import open_page
         answer = open_page(index, control, url, pagina, membro, citacao)
         address = head(control, answer.get('lido_em'))
         answer['enderecoPNCP'] = address['enderecoPNCP']
         answer['ultima_verificacao'] = answer.get('lido_em')
-        answer['parcela_lida'] = file_share(answer.get('arquivos'), self._listed_files([control]).get(control, []))
         answer.pop('arquivos', None)
         return answer
 

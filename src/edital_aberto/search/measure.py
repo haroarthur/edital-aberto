@@ -1,5 +1,6 @@
 """Download the 52 needs and 236 questions from one commit and measure what a question reads."""
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -9,10 +10,14 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 from edital_aberto.search.index import index_day
+from edital_aberto.search.passages import json_lines
 from edital_aberto.search.query import Index, excerpts, quote_accepted, search_documents
 
 REVISION = '3a35b77c9f776b035da82b4bae82ce3a1db72109'
-CORPUS = ('test.jsonl', 'validation.jsonl', 'train.jsonl')
+# The three files of that revision and their SHA-256, so a cut download is never read as the set.
+CORPUS = {'test.jsonl': 'ddcfe7925348df1ce62ddaaa5bb6908eb559d837b08d1c6483760b861084f8cc',
+          'validation.jsonl': '6059da12f511ad2677bca8e4ccac9e10cb218709b5979af39244abe85e3aea98',
+          'train.jsonl': '1b1264a1b809acffab03e888ac411ab0b993df22e4c9dbdcdcf8c010ebc532e3'}
 NOTICE = 50_000
 
 COMMIT = 'dfb4fb8'
@@ -67,7 +72,7 @@ def measure(sets, dest, pages, out_corpus=None):
             continue
         found = search_documents(index, [item['question']], [item['control']])
         hits = excerpts(index, found['ordenados'][:1])
-        downloaded = sum(index.read.values())
+        downloaded = sum(index.opened.values())
         cited = cited_bytes(index, item)
         asked.append(dict(id=item['id'], contratacao=item['tender'], baixado_bytes=downloaded + cited,
                           busca_bytes=downloaded, pagina_citada_bytes=cited, trecho=bool(hits and hits[0].get('trecho'))))
@@ -94,8 +99,7 @@ def load_questions(sets):
             loaded.append(dict(id=question['id'], tender=tender, control=meta['k'], question=question['question'],
                                skipped=question.get('status') == 'not_run', texts=texts, pages=question.get('pages') or [],
                                quotes=[], declared_pages=declared_pages, declared_chars=declared_chars,
-                               pages_present=sum(len(pages) for pages in texts.values()), url=f'https://pncp.gov.br/app/editais/{meta["k"]}',
-                               files=texts))
+                               pages_present=sum(len(pages) for pages in texts.values()), url=f'https://pncp.gov.br/app/editais/{meta["k"]}'))
     sources = json.loads((sets / 'tests/acceptance/ten-state-questions/sources.json').read_text(encoding='utf-8'))
     root = sets / 'tests/acceptance/ten-state-questions'
     for path in sorted((root / 'questions-and-answers').glob('U*.json')):
@@ -108,7 +112,7 @@ def load_questions(sets):
                                question=question['question'], skipped=False, texts=texts, pages=[],
                                quotes=[(group['quote'], group['pages']) for group in question.get('groups', [])],
                                declared_pages=None, declared_chars=None,
-                               pages_present=present, url=sources[tender]['urls'][0], files=texts))
+                               pages_present=present, url=sources[tender]['urls'][0]))
     return loaded
 
 
@@ -140,9 +144,9 @@ def write_pages(pages, questions):
         if key in seen:
             continue
         seen.add(key)
-        for doc, body in item['files'].items():
+        for doc, body in item['texts'].items():
             path = pages / f'{safe(key)}-{doc}.jsonl'
-            receipt = dict(url=item['url'], control=key, title=doc, at='2026-01-01T12:00:00-03:00', attempt=1,
+            receipt = dict(url=f'{item["url"]}#{doc}', control=key, title=doc, at='2026-01-01T12:00:00-03:00', attempt=1,
                            sha256=None, size=None)
             lines = [json.dumps(receipt, ensure_ascii=False)]
             for number, text in body.items():
@@ -156,10 +160,10 @@ def cited_bytes(index, item):
     opened = 0
     for doc, number in citations(item):
         name = f'{safe(item["control"])}-{doc}.jsonl'
-        path = index.pages / name
-        if path.is_file() and f'pages/{name}' not in index.read:
+        path = index.pages.folder / name
+        if path.is_file() and f'pages/{name}' not in index.opened:
             opened += path.stat().st_size
-            index.page_text(name, number, doc)
+            index.page_text(name, '2026-01-01T12:00:00-03:00', number, doc)
     return opened
 
 
@@ -194,17 +198,26 @@ def download_corpus(folder):
     from urllib.request import urlopen
     folder.mkdir(parents=True, exist_ok=True)
     root = f'https://huggingface.co/datasets/Licitei/Brazilian-Public-Procurement-Notices/resolve/{REVISION}'
-    for name in CORPUS:
+    for name, digest in CORPUS.items():
         dest = folder / name
-        if dest.is_file() and dest.stat().st_size:
+        if dest.is_file() and _sha256(dest) == digest:
             continue
+        partial = dest.with_suffix('.part')
         with urlopen(f'{root}/{name}', timeout=120) as response:
             if urlsplit(response.url).scheme != 'https':
                 raise ValueError('o download não ficou em HTTPS')
-            with dest.open('wb') as handle:
+            with partial.open('wb') as handle:
                 while chunk := response.read(1 << 20):
                     handle.write(chunk)
+        if _sha256(partial) != digest:
+            raise ValueError(f'{name} não confere com a revisão pública; rode de novo')
+        partial.replace(dest)
     return folder
+
+
+def _sha256(path):
+    with path.open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
 def score_corpus(sets, corpus):
@@ -217,10 +230,9 @@ def score_corpus(sets, corpus):
     source_ids = json.loads((sets / 'tests/acceptance/search/source-ids.json').read_text(encoding='utf-8'))
     texts = {}
     for name in CORPUS:
-        for line in (corpus / name).read_text(encoding='utf-8').splitlines():
-            if line.strip():
-                row = json.loads(line)
-                texts.setdefault(row['source_id'], (row.get('document_text') or '')[:NOTICE])
+        for line in json_lines((corpus / name).read_text(encoding='utf-8')):
+            row = json.loads(line)
+            texts.setdefault(row['source_id'], (row.get('document_text') or '')[:NOTICE])
     return score_needs(needs, first, second, judged, source_ids, texts)
 
 

@@ -128,13 +128,25 @@ async function tender(client, begin) {
   return { firstAnswerMs: elapsed(begin) };
 }
 
+// No page folder is set, so the pages are the ones beside the index, for a folder and for an address.
+async function passage(client) {
+  // Named, because the captured tender no longer takes proposals.
+  const found = await client.callTool({ name: 'search', arguments: { words: 'medicamentos', controles: [control] } });
+  assert(!found.isError, found.content[0].text);
+  const [{ documento }] = found.structuredContent.trechos;
+  const page = await client.callTool({ name: 'fetch', arguments: { control, url: documento, pagina: 1 } });
+  assert(!page.isError, page.content[0].text);
+  assert.match(page.structuredContent.texto, /Fornecimento de medicamentos/);
+}
+
 try {
   report.coldFolder = await session(fixture, async (client, begin) => {
     const answered = await tender(client, begin);
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map(({ name }) => name), ['search', 'fetch', 'get_tender', 'list_changes', 'query']);
     const { first_day: since } = JSON.parse(await readFile(join(fixture, 'catalog.json'), 'utf8'));
-    for (const [name, args] of [['search', { words: 'medicamentos' }], ['list_changes', { since }],
+    await passage(client);
+    for (const [name, args] of [['list_changes', { since }],
       ['query', { sql: 'SELECT count(*) AS n FROM purchase' }]]) {
       const { isError, content } = await client.callTool({ name, arguments: args });
       assert(!isError, `${name}: ${content[0].text}`);
@@ -179,6 +191,10 @@ try {
     assert.deepEqual(report.nextSession.requested, ['/catalog.json']);
     report.keptFiles = (await filesIn(kept)).length;
     assert.equal(report.keptFiles, report.firstDownload.requested.length - 1);
+    requested = [];
+    await session(`https://localhost:${host.address().port}`, async (client) => ({ said: await passage(client) }),
+      { SSL_CERT_FILE: cert });
+    assert(requested.includes('/pages/edital.jsonl'), requested.join(' '));
   } finally {
     host.close();
   }

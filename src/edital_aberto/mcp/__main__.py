@@ -132,7 +132,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', required=True, help='endereço HTTPS ou pasta de derivados')
     parser.add_argument('--states', required=True, help='siglas separadas por vírgula, ou BR para o país inteiro')
-    parser.add_argument('--pages', help='pasta das páginas; o padrão é pages dentro de --data')
+    parser.add_argument('--pages', help='endereço HTTPS ou pasta das páginas; o padrão é pages dentro de --data')
     args = parser.parse_args()
     try:
         reader = Reader(args.data, args.states, pages=args.pages)

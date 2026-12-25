@@ -136,7 +136,8 @@ class Archive:
             if not self.remote:
                 raise FileNotFoundError(path)
             content = self.fetch(path)
-            if content[:4] != b'PAR1' or content[-4:] != b'PAR1':
+            whole = (content[:4] == content[-4:] == b'PAR1') if path.endswith('.parquet') else content.endswith(b'\n')
+            if not whole:
                 raise OSError(f'o acervo não entregou {path} inteiro; tente de novo')
             local.parent.mkdir(parents=True, exist_ok=True)
             with NamedTemporaryFile(dir=local.parent, suffix='.part', delete=False) as stream:

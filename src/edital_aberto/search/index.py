@@ -1,23 +1,19 @@
 """Build one day's keyword index from that day's page files, and nothing older."""
 import csv
 import json
-import os
 import shutil
 import uuid
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zoneinfo import ZoneInfo
 
 import duckdb
 
-from edital_aberto.search.passages import METHOD, cut, document, suffix, words
+from edital_aberto.search.passages import BRASILIA, METHOD, cut, document, json_lines, suffix, words
 
-BRASILIA = ZoneInfo('America/Sao_Paulo')
 # Same ceiling the tables use on the free machine: 4 processors, and spill before the 14 GB disk is full.
-LIMITS = dict(threads=4, memory_limit=os.environ.get('SEARCH_MEMORY_LIMIT', '4GB'),
-              max_temp_directory_size=os.environ.get('SEARCH_TEMP_LIMIT', '8GB'), preserve_insertion_order=False)
+LIMITS = dict(threads=4, memory_limit='4GB', max_temp_directory_size='8GB', preserve_insertion_order=False)
 COPY = 'FORMAT PARQUET, COMPRESSION ZSTD, COMPRESSION_LEVEL 9, ROW_GROUP_SIZE 20480'
 STAGE = '.search-stage'
 
@@ -55,7 +51,7 @@ def header_of(path):
 
 def pages_of(path):
     """The receipt and each page line of one documents JSONL file."""
-    lines = Path(path).read_text(encoding='utf-8').splitlines()
+    lines = json_lines(Path(path).read_text(encoding='utf-8'))
     if not lines:
         raise ValueError(f'{path} está vazio')
     return json.loads(lines[0]), [json.loads(line) for line in lines[1:]]
@@ -87,6 +83,8 @@ def index_day(dest, day, page_files, *, rebuild=False, work=None):
     catalog = read_catalog(dest)
     if catalog['days'] and catalog['method'] != METHOD and not rebuild:
         raise ValueError(f"o método gravado é {catalog['method']}, não {METHOD}; rode search --rebuild")
+    if day[:7] in catalog.get('joined', []) and not rebuild:
+        raise ValueError(f'{day[:7]} já está unido; refaça o índice com search --rebuild')
     chosen = newest(page_files)
     for path in chosen:
         found = day_of(header_of(path))
@@ -103,7 +101,6 @@ def index_day(dest, day, page_files, *, rebuild=False, work=None):
         shutil.move(built, final)
     catalog['method'] = METHOD
     catalog['days'] = sorted(set(catalog['days']) | {day})
-    catalog['joined'] = [month for month in catalog.get('joined', []) if not day.startswith(month)]
     catalog.setdefault('stats', {})[day] = stats
     stamp(catalog, day)
     write_catalog(dest, catalog)
@@ -114,8 +111,7 @@ def _write_day(built, day, page_files, work):
     work = Path(work)
     paths = [work / f'{name}.tsv' for name in ('postings', 'passages', 'coverage', 'replaced')]
     postings, passages, coverage, replaced = paths
-    identifier = passages_n = tokens_n = 0
-    seen = set()
+    identifier = tokens_n = 0
     with postings.open('w', encoding='utf-8', newline='') as words_file, \
             passages.open('w', encoding='utf-8', newline='') as passage_file, \
             coverage.open('w', encoding='utf-8', newline='') as coverage_file, \
@@ -130,8 +126,6 @@ def _write_day(built, day, page_files, work):
             identity = document(receipt['url'])
             if attempt:
                 replaced_out.writerow((identity, attempt))
-            if any(row.get('method') not in (None, 'unread') and row.get('text') for row in rows):
-                seen.add(receipt['control'])
             for row in rows:
                 page = row.get('page')
                 text = row.get('text') or ''
@@ -147,7 +141,6 @@ def _write_day(built, day, page_files, work):
                         words_out.writerow((word, day, identifier, count, receipt['control'], len(tokens), identity, attempt))
                     passage_out.writerow((identifier, day, receipt['control'], receipt['url'], row.get('member'), page,
                                           row.get('locator'), start, end, method, relative, read_at))
-                    passages_n += 1
                     tokens_n += len(tokens)
                     identifier += 1
     with duckdb.connect(str(work / 'day.duckdb')) as db:
@@ -169,7 +162,7 @@ def _write_day(built, day, page_files, work):
         _export(db, 'SELECT * FROM replaced', [], built / 'replaced' / 'all.parquet')
     for path in paths:
         path.unlink(missing_ok=True)
-    return dict(passages=passages_n, tokens=tokens_n, with_text=len(seen))
+    return dict(passages=identifier, tokens=tokens_n)
 
 
 def _writer(handle):
@@ -240,9 +233,6 @@ def rebuild(dest, record, *, work=None):
     stage = begin_rebuild(dest)
     for day in sorted(groups):
         index_day(stage, day, groups[day], rebuild=True, work=work)
-    catalog = read_catalog(stage)
-    catalog['stats'] = {day: catalog.get('stats', {}).get(day, {}) for day in catalog['days']}
-    write_catalog(stage, catalog)
     return finish_rebuild(dest, stage)
 
 
@@ -252,6 +242,8 @@ def join_month(dest, month, *, work=None):
         raise ValueError('informe o mês como AAAA-MM')
     dest = Path(dest)
     catalog = read_catalog(dest)
+    if month in catalog.get('joined', []):
+        raise ValueError(f'{month} já está unido')
     days = [day for day in catalog['days'] if day.startswith(month)]
     if not days:
         raise ValueError(f'nenhum dia de {month} no índice')
@@ -273,6 +265,9 @@ def join_month(dest, month, *, work=None):
     catalog['joined'] = sorted(set(catalog.get('joined', [])) | {month})
     stamp(catalog, month)
     write_catalog(dest, catalog)
+    # Only after the catalog points at the month: a reader in between still finds every file it names.
+    for day in days:
+        shutil.rmtree(root / day, ignore_errors=True)
     return catalog
 
 

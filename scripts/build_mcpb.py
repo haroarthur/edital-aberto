@@ -79,7 +79,7 @@ def build_bundle(output, root=None):
                 'args': [
                     'run', '--directory', '${__dirname}', '--python', '3.13', 'server.py',
                     '--data', '${user_config.acervo}', '--states', '${user_config.estados}',
-                    '--pages', '${user_config.paginas}',
+                    '--pages=${user_config.paginas}',
                 ],
             },
         },
@@ -100,7 +100,8 @@ def build_bundle(output, root=None):
                 'type': 'string',
                 'title': 'Páginas',
                 'required': False,
-                'description': 'Endereço HTTPS das páginas, se não estiverem dentro do acervo.',
+                'default': '',
+                'description': 'Endereço HTTPS ou pasta das páginas, se não estiverem na pasta pages do acervo.',
             },
         },
     }
