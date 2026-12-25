@@ -1,15 +1,15 @@
-"""The published DuckLake archive: layout, attachment, metadata inspection and row reconciliation."""
+"""The published DuckLake archive: layout, attachment, metadata inspection, selective staging and row reconciliation."""
 import json
 import os
 import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
-from pathlib import Path, PureWindowsPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import duckdb
 
@@ -65,7 +65,7 @@ def extension_folder():
 
 
 def load_extensions(db, *, remote=False):
-    """Load ducklake (and httpfs for remote URLs), installing once into the cache folder if absent."""
+    """Load ducklake (and httpfs for remote URLs), honoring SSL_CERT_FILE for custom CA bundles."""
     db.execute('SET extension_directory = ?', [extension_folder()])
     for name in (('ducklake', 'httpfs') if remote else ('ducklake',)):
         try:
@@ -73,6 +73,8 @@ def load_extensions(db, *, remote=False):
         except duckdb.IOException:
             db.execute(f'INSTALL {name}')
             db.execute(f'LOAD {name}')
+    if remote and (ca := os.environ.get('SSL_CERT_FILE')):
+        db.execute('SET ca_cert_file = ?', [ca])
 
 
 def parse_source(source, *, allow_http=False):
@@ -89,8 +91,38 @@ def parse_source(source, *, allow_http=False):
     return False, str(Path(text).resolve())
 
 
+def catalog_exists(source, *, allow_http=False):
+    """Return True if edital.ducklake exists, False only on missing file / HTTP 404; propagate any other error."""
+    remote, normalized = parse_source(source, allow_http=allow_http)
+    if not remote:
+        return (Path(normalized) / CATALOG).exists()
+    url = f'{normalized}/{CATALOG}'
+    try:
+        with urlopen(Request(url, method='HEAD'), timeout=30) as response:
+            scheme = urlsplit(response.url).scheme
+            if scheme != 'https' and not (allow_http and scheme == 'http'):
+                raise ValueError('o acervo redirecionou para um endereço sem HTTPS')
+            return True
+    except HTTPError as error:
+        if error.code == 404:
+            return False
+        raise
+
+
 def sql_quote(text):
     return "'" + str(text).replace("'", "''") + "'"
+
+
+def safe_relative_path(base, rel):
+    """Verify a catalog-supplied relative path stays strictly inside base (no traversal or absolute paths)."""
+    posix = PurePosixPath(rel)
+    if not rel or posix.is_absolute() or '..' in posix.parts or rel.startswith('/') or '\\' in rel:
+        raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {rel}')
+    base_resolved = Path(base).resolve()
+    target = (base_resolved / rel).resolve()
+    if not target.is_relative_to(base_resolved) or target == base_resolved:
+        raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {rel}')
+    return target
 
 
 def attach_lake(db, source, *, alias='lake', read_only=True, allow_http=False):
@@ -126,21 +158,77 @@ def catalog_info(db, alias='lake'):
                 gaps=json.loads(gaps) if gaps else [], differences=json.loads(differences) if differences else None)
 
 
-def referenced_files(catalog_path, *, active_only=False):
-    """Relative paths under data/ referenced by snapshots in a local DuckLake catalog file."""
+def _join_rel(schema_path, table_path, file_path):
+    for part in (schema_path or '', table_path or '', file_path or ''):
+        if part.startswith('/') or '..' in PurePosixPath(part).parts or '\\' in part:
+            raise ValueError(f'o catálogo do acervo traz um nome de arquivo inválido: {part}')
+    return f'{DATA_DIR}/{(schema_path or "")}{(table_path or "")}{(file_path or "")}'
+
+
+def referenced_files_with_sizes(catalog_path, *, active_only=False, purchases=None, current_month=None):
+    """Map relative paths under data/ to their expected file_size_bytes in a local DuckLake catalog.
+
+    When purchases is given, entity tables keep only active files whose purchase min/max overlaps purchases,
+    files that have active delete files, or files in current_month (for compaction).
+    """
     where = 'WHERE f.end_snapshot IS NULL' if active_only else ''
     with duckdb.connect(str(catalog_path), read_only=True) as meta:
-        rows = meta.execute(f"""
-            SELECT coalesce(s.path, '') || coalesce(t.path, '') || f.path
+        data_rows = meta.execute(f"""
+            SELECT f.data_file_id, t.table_id, t.table_name, s.path, t.path, f.path, f.file_size_bytes
             FROM ducklake_data_file f
             JOIN ducklake_table t USING (table_id)
-            JOIN ducklake_schema s USING (schema_id) {where}
-            UNION
-            SELECT coalesce(s.path, '') || coalesce(t.path, '') || f.path
+            JOIN ducklake_schema s USING (schema_id) {where}""").fetchall()
+        del_rows = meta.execute(f"""
+            SELECT f.data_file_id, t.table_name, s.path, t.path, f.path, f.file_size_bytes
             FROM ducklake_delete_file f
             JOIN ducklake_table t USING (table_id)
             JOIN ducklake_schema s USING (schema_id) {where}""").fetchall()
-    return {f'{DATA_DIR}/{rel.lstrip("/")}' for (rel,) in rows}
+        if purchases is None:
+            result = {_join_rel(sp, tp, fp): sz for _, _, _, sp, tp, fp, sz in data_rows}
+            result |= {_join_rel(sp, tp, fp): sz for _, _, sp, tp, fp, sz in del_rows}
+            return result
+
+        # Selective mode: always include records, archive, and files with active deletes.
+        deleted_ids = {df_id for df_id, *_ in del_rows}
+        stats = {}
+        for df_id, col_name, min_v, max_v in meta.execute("""
+                SELECT st.data_file_id, c.column_name, st.min_value, st.max_value
+                FROM ducklake_file_column_stats st
+                JOIN ducklake_column c ON c.table_id = st.table_id AND c.column_id = st.column_id
+                WHERE c.column_name IN ('purchase', 'seen_at')""").fetchall():
+            stats.setdefault(df_id, {})[col_name] = (min_v, max_v)
+
+        always_tables = {'records', 'archive'}
+        sorted_p = sorted(purchases)
+        p_min, p_max = (sorted_p[0], sorted_p[-1]) if sorted_p else (None, None)
+        selected_ids = set()
+        result = {}
+        for df_id, _, tname, sp, tp, fp, sz in data_rows:
+            keep = tname in always_tables or df_id in deleted_ids
+            if not keep and tname not in ('changes', 'event'):
+                st = stats.get(df_id, {})
+                if 'purchase' in st and p_min is not None:
+                    fmin, fmax = st['purchase']
+                    if fmin is None or fmax is None or (fmin <= p_max and fmax >= p_min):
+                        keep = True
+                elif 'purchase' not in st:
+                    keep = True
+                if not keep and current_month and 'seen_at' in st:
+                    _, smax = st['seen_at']
+                    if smax and str(smax).startswith(current_month):
+                        keep = True
+            if keep:
+                selected_ids.add(df_id)
+                result[_join_rel(sp, tp, fp)] = sz
+        for df_id, tname, sp, tp, fp, sz in del_rows:
+            if df_id in selected_ids or tname in always_tables:
+                result[_join_rel(sp, tp, fp)] = sz
+        return result
+
+
+def referenced_files(catalog_path, *, active_only=False):
+    """Relative paths under data/ referenced by snapshots in a local DuckLake catalog file."""
+    return set(referenced_files_with_sizes(catalog_path, active_only=active_only))
 
 
 def fetch_url(url, *, allow_http=False):
@@ -159,8 +247,20 @@ def fetch_url(url, *, allow_http=False):
         raise OSError(f'a conexão com o acervo caiu ao baixar {url}; tente de novo') from error
 
 
-def copy_lake_for_write(published, destination, *, cache=None, allow_http=False):
-    """Stage an existing published DuckLake (local folder or HTTPS URL) into destination for an incremental write."""
+def _link_or_copy(src, dst):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copy2(src, dst)
+
+
+def copy_lake_for_write(published, destination, *, cache=None, allow_http=False, purchases=None, current_month=None):
+    """Stage an existing published DuckLake into destination for an incremental write.
+
+    Validates every path and file size against the catalog, hardlinks from cache so only one copy sits on disk,
+    and prunes superseded files from the cache.
+    """
     remote, normalized = parse_source(published, allow_http=allow_http)
     dest = Path(destination).resolve()
     if not remote:
@@ -171,39 +271,53 @@ def copy_lake_for_write(published, destination, *, cache=None, allow_http=False)
             return
         dest.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src / CATALOG, dest / CATALOG)
-        src_data = src / DATA_DIR
-        if src_data.exists():
-            for path in src_data.rglob('*'):
-                if path.is_file():
-                    target = dest / path.relative_to(src)
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(path, target)
+        needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, purchases=purchases, current_month=current_month)
+        for rel in sorted(needed):
+            src_file = safe_relative_path(src, rel)
+            dst_file = safe_relative_path(dest, rel)
+            if src_file.exists():
+                _link_or_copy(src_file, dst_file)
         return
 
     dest.mkdir(parents=True, exist_ok=True)
     cat_bytes = fetch_url(f'{normalized}/{CATALOG}', allow_http=allow_http)
     (dest / CATALOG).write_bytes(cat_bytes)
-    files = sorted(referenced_files(dest / CATALOG, active_only=True))
-    if not files:
-        return
-    cache_root = Path(cache or cache_folder()) / 'writer-cache'
+    all_active = referenced_files_with_sizes(dest / CATALOG, active_only=True)
+    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, purchases=purchases, current_month=current_month)
+    cache_root = (Path(cache or cache_folder()) / 'writer-cache').resolve()
     cache_root.mkdir(parents=True, exist_ok=True)
 
-    def bring(rel):
-        cached = cache_root / rel
-        if not cached.exists():
+    # Prune superseded files no longer referenced by active snapshots.
+    for existing in list(cache_root.rglob('*')):
+        if existing.is_file():
+            rel = existing.relative_to(cache_root).as_posix()
+            if rel not in all_active:
+                existing.unlink(missing_ok=True)
+
+    if not needed:
+        return
+
+    def bring(item):
+        rel, expected_size = item
+        cached = safe_relative_path(cache_root, rel)
+        target = safe_relative_path(dest, rel)
+        if not cached.exists() or (expected_size and cached.stat().st_size != expected_size):
             data = fetch_url(f'{normalized}/{rel}', allow_http=allow_http)
+            if expected_size and len(data) != expected_size:
+                raise OSError(f'o acervo não entregou {rel} inteiro ({len(data)} de {expected_size} bytes); tente de novo')
+            if rel.endswith('.parquet') and (len(data) < 8 or data[:4] != b'PAR1' or data[-4:] != b'PAR1'):
+                raise OSError(f'o acervo não entregou {rel} inteiro; tente de novo')
             cached.parent.mkdir(parents=True, exist_ok=True)
             with NamedTemporaryFile(dir=cached.parent, suffix='.part', delete=False) as stream:
                 partial = Path(stream.name)
                 stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
             try:
                 partial.replace(cached)
             except FileExistsError:
                 partial.unlink(missing_ok=True)
-        target = dest / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(cached, target)
+        _link_or_copy(cached, target)
 
     with ThreadPoolExecutor(8) as pool:
-        list(pool.map(bring, files))
+        list(pool.map(bring, sorted(needed.items())))

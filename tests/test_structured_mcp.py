@@ -35,8 +35,10 @@ from edital_aberto.tables.archive import (
     CURRENT_ROWS,
     attach_lake,
     catalog_info,
+    copy_lake_for_write,
     load_extensions,
     parse_source,
+    referenced_files,
 )
 from scripts.build_mcpb import build_bundle
 from scripts.replay_tables import prepare
@@ -129,20 +131,65 @@ def food(tmp_path):
 
 
 class Site:
-    """A published DuckLake folder served over local HTTP, recording every request path."""
+    """A published DuckLake folder served over local HTTP with byte-range (206) support and byte accounting."""
 
     def __init__(self, folder):
         self.folder = Path(folder)
         self.asked = []
+        self.bytes_served = 0
+        self.ranges_served = 0
+        self.cut = None
         site = self
 
         class Handler(SimpleHTTPRequestHandler):
             def __init__(self, *args, **kwargs):
                 super().__init__(*args, directory=str(site.folder), **kwargs)
 
+            def do_HEAD(self):
+                p = Path(self.translate_path(self.path))
+                if not p.is_file():
+                    self.send_error(404)
+                    return
+                self.send_response(200)
+                self.send_header('Content-Length', str(p.stat().st_size))
+                self.send_header('Accept-Ranges', 'bytes')
+                self.end_headers()
+
             def do_GET(self):
-                site.asked.append(self.path.lstrip('/'))
-                super().do_GET()
+                rel = self.path.lstrip('/')
+                site.asked.append(rel)
+                p = Path(self.translate_path(self.path))
+                if not p.is_file():
+                    self.send_error(404)
+                    return
+                size = p.stat().st_size
+                rng = self.headers.get('Range')
+                if rng and rng.startswith('bytes='):
+                    a, b = rng[6:].split('-', 1)
+                    start = int(a) if a else 0
+                    end = min(int(b) if b else size - 1, size - 1)
+                    length = end - start + 1
+                    with p.open('rb') as f:
+                        f.seek(start)
+                        data = f.read(length)
+                    self.send_response(206)
+                    self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+                    self.send_header('Content-Length', str(len(data)))
+                    self.send_header('Accept-Ranges', 'bytes')
+                    self.end_headers()
+                    self.wfile.write(data)
+                    site.bytes_served += len(data)
+                    site.ranges_served += 1
+                else:
+                    data = p.read_bytes()
+                    if site.cut and rel.startswith('data/'):
+                        data = data[:len(data) // site.cut]
+                    self.send_response(200)
+                    self.send_header('Content-Length', str(len(data)))
+                    self.send_header('Accept-Ranges', 'bytes')
+                    self.end_headers()
+                    self.wfile.write(data)
+                    site.bytes_served += len(data)
 
             def log_message(self, *args):
                 pass
@@ -154,6 +201,8 @@ class Site:
 
     def session(self, *when, **options):
         self.asked.clear()
+        self.bytes_served = 0
+        self.ranges_served = 0
         return reader(self.url, *when, states='TO', allow_http=True, **options)
 
     def close(self):
@@ -283,8 +332,8 @@ def test_a_period_reaches_closed_tenders_and_says_who_won(sergipe):
     assert (winner['nomeRazaoSocialFornecedor'], winner['valorUnitario'], winner['unidadeMedida'], winner['tipo']) == (
         'FARMACIA DO SERTAO LTDA', 49.0, 'P%', 'vencedor')
     covered = answer['cobertura']
-    assert (covered['estados'], covered['periodo_do_fim_das_propostas']) == (
-        ['SE'], dict(de='2026-10-01', ate='2026-10-02'))
+    assert (covered['estados'], covered['periodo_do_fim_das_propostas'], covered['dias_lidos']) == (
+        ['SE'], dict(de='2026-10-01', ate='2026-10-02'), dict(total=1, primeiro='2026-12-19', ultimo='2026-12-19'))
     assert covered['fora'] and covered['sem_resultado_publicado'] == 0 and covered['baixado_bytes'] == 0
     sql = """SELECT i.numeroItem, r.nomeRazaoSocialFornecedor AS vencedor FROM item i JOIN result r USING (purchase, numeroItem)
         WHERE r.nomeRazaoSocialFornecedor LIKE '%CARVALHO%' ORDER BY 1"""
@@ -307,12 +356,13 @@ def test_a_period_too_long_is_refused_before_anything_is_downloaded(food, site, 
 
 
 def test_a_period_says_how_much_it_downloaded(food, site):
-    """The task: each answer says how much it downloaded over HTTP. An open tender of the period is in it too."""
+    """The task: each answer says how much it downloaded over HTTP via byte-range requests."""
     question = dict(words='patinho', since='2027-01-01', until='2027-01-31')
     for at, open_then in (('2026-12-23T09:00', True), ('2027-02-01T09:00', False)):
         answer = site.session(at).ask('search', question)
         assert [hit['aberta'] for hit in answer['resultados']] == [open_then]
-        assert answer['cobertura']['baixado_bytes'] > 0
+        assert answer['cobertura']['baixado_bytes'] == site.bytes_served > 0
+        assert site.ranges_served > 0
 
 
 def test_a_period_leaves_out_what_pncp_deleted_and_keeps_no_gap_of_a_history_since_read(food):
@@ -375,8 +425,8 @@ def test_changes_keep_the_limit_and_pages_cover_each_once(food):
 
 
 def test_days_without_a_collection_do_not_count_towards_the_limit(sergipe, monkeypatch):
-    """The limit is on collected days, and a day without a collection does not count."""
-    monkeypatch.setattr(service, 'CHANGES_DAYS', 2)
+    """The limit is on state-days of collected days, and a day without a collection does not count."""
+    monkeypatch.setattr(service, 'CHANGES_STATE_DAYS', 2 * 27)
     answer = reader(sergipe[0] / 'published').ask('list_changes', dict(since='2026-12-19'))
     assert {change['dia'] for change in answer['resultados']} == {'2026-12-19', '2026-12-22'}
 
@@ -419,15 +469,16 @@ def test_a_rebuilt_archive_is_read_fresh(food, site):
 
 
 def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
-    """Goal item 4: merge each day by key, keep snapshot versions, compact small files, and retain snapshots."""
+    """Goal item 4: merge each day by key, keep snapshot versions, rewrite/compact delete files, and expire old snapshots."""
     folder = food / 'published'
     with duckdb.connect() as db:
         load_extensions(db)
         attach_lake(db, folder, alias='lake', read_only=True)
         v1 = db.execute('SELECT max(snapshot_id) FROM lake.snapshots()').fetchone()[0]
         before_count = db.execute('SELECT count(*) FROM lake.item').fetchone()[0]
-    publish(food, '2026-12-23', items(1, 23, 51))
-    publish(food, '2026-12-24', items(1, 23, 51, 57))
+    for offset in range(1, 9):
+        day = f'2026-12-{22 + offset:02d}'
+        publish(food, day, items(1, 23, 51) if offset % 2 else items(1, 23, 51, 57))
     with duckdb.connect() as db:
         load_extensions(db)
         attach_lake(db, folder, alias='lake', read_only=True)
@@ -435,6 +486,75 @@ def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
         assert len(snaps) >= 3 and snaps[0][0] <= v1
         assert db.execute(f'SELECT count(*) FROM lake.item AT (VERSION => {v1})').fetchone()[0] == before_count
         assert db.execute('SELECT count(*) FROM lake.item').fetchone()[0] == 3
+        active_files = referenced_files(folder / CATALOG, active_only=True)
+        # Compaction (rewrite_data_files + merge_adjacent_files) bounds active data files despite 8 days of updates.
+        item_files = [f for f in active_files if '/item/' in f]
+        assert len(item_files) <= 2, item_files
+    # Passing retention_days=0 expires older snapshots and removes unreferenced files.
+    publish(food, '2026-12-31', items(1, 23, 51), retention_days=0)
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        after_snaps = db.execute('SELECT snapshot_id FROM lake.snapshots() ORDER BY 1').fetchall()
+        assert after_snaps[0][0] > v1
+
+
+def test_tables_published_over_http_stages_selectively_and_validates_files(food, site, tmp_path):
+    """PNR-129: tables --published works over HTTP, validates sizes/paths, and rejects cut or escaping files."""
+    # Force Parquet files to exist in data/ (not only inlined) so HTTP file download is exercised.
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, food / 'published', alias='lake', read_only=False)
+        db.execute("CALL ducklake_flush_inlined_data('lake')")
+        db.execute('DETACH lake')
+
+    day2 = write_day(tmp_path, '2026-12-23', [items(1, 23, 51)])
+    # Cut download must fail and not keep partial file in cache.
+    site.cut = 2
+    cache_dir = tmp_path / 'cache'
+    with pytest.raises(OSError, match='inteiro'):
+        copy_lake_for_write(site.url, tmp_path / 'cut_out', cache=cache_dir, allow_http=True)
+    assert not list(cache_dir.rglob('*.parquet'))
+    site.cut = None
+
+    # Normal HTTP --published build succeeds and sees day 2.
+    out = tmp_path / 'out'
+    build(out, [day2], published=site.url, allow_http=True)
+    assert reader(out).ask('query', dict(sql='SELECT entity FROM item ORDER BY entity'))['linhas'] == [
+        dict(entity='23'), dict(entity='51')]
+
+
+@pytest.mark.parametrize('bad_path', ['../../evil.parquet', '/etc/passwd', 'data/../../evil.parquet'])
+def test_names_in_the_catalog_stay_inside_the_folder(food, tmp_path, bad_path):
+    """PNR-129: catalog file paths must never escape the destination or cache directory."""
+    src = tmp_path / 'bad_lake'
+    shutil.copytree(food / 'published', src)
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, src, alias='lake', read_only=False)
+        db.execute("CALL ducklake_flush_inlined_data('lake')")
+        db.execute('DETACH lake')
+    with duckdb.connect(str(src / CATALOG)) as meta:
+        meta.execute('UPDATE ducklake_data_file SET path = ?', [bad_path])
+    with pytest.raises(ValueError, match='nome de arquivo inválido'):
+        copy_lake_for_write(src, tmp_path / 'staged')
+
+
+def test_question_retries_when_edition_is_replaced_mid_read(food, monkeypatch):
+    """Reader.ask() retries once on transient IOException (e.g. edition replaced mid-read)."""
+    one = reader(food / 'published')
+    orig_connect = one._connect
+    calls = []
+
+    def flaky_connect():
+        calls.append(1)
+        if len(calls) == 1:
+            raise duckdb.IOException('simulated replaced file')
+        return orig_connect()
+
+    monkeypatch.setattr(one, '_connect', flaky_connect)
+    assert one.ask('search', dict(words='patinho'))['total'] == 1
+    assert len(calls) == 2
 
 
 def test_portable_copy_at_another_address_answers_the_same_question(sergipe, tmp_path):
@@ -824,8 +944,8 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
     assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'
 
 
-def test_a_day_reads_index_within_the_open_file_limit(tmp_path):
-    """specs/architecture.md: a normal day runs on the free machine within Linux's 1,024 open-file limit."""
+def test_a_day_reads_three_years_of_index_within_the_open_file_limit(tmp_path):
+    """specs/architecture.md: a normal day runs on the free machine within Linux's 1,024 open-file limit across 36 monthly partitions."""
     pytest.importorskip('resource')
     row, page = json.loads(ROW), json.loads(SAVED['updates']['body'])
 
@@ -834,8 +954,21 @@ def test_a_day_reads_index_within_the_open_file_limit(tmp_path):
             row | dict(numeroControlePNCP=f'00918900000112-1-{number:06}/2027') for number in numbers[start:start + 500]])))
                 for start in range(0, len(numbers), 500)]
 
-    folder = publish(tmp_path, '2026-12-21', *pages(range(5000)))
-    second = write_day(tmp_path, '2026-12-22', pages(range(5000)))
+    folder = publish(tmp_path, '2026-12-21', *pages(range(500)))
+    # Populate 36 monthly partitions in lake.purchase + lake.records to simulate three years of archive files.
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=False)
+        for m in range(36):
+            y, mo = 2023 + m // 12, m % 12 + 1
+            db.execute(f"""INSERT INTO lake.purchase
+                SELECT * REPLACE (printf('00918900000112-1-%06d/%04d', 100000 + {m}, {y}) AS purchase,
+                                  printf('00918900000112-1-%06d/%04d', 100000 + {m}, {y}) AS entity,
+                                  TIMESTAMPTZ '{y:04d}-{mo:02d}-15 12:00:00+00' AS seen_at)
+                FROM lake.purchase LIMIT 1""")
+        db.execute("CALL ducklake_flush_inlined_data('lake')")
+        db.execute('DETACH lake')
+    second = write_day(tmp_path, '2026-12-22', pages(range(500)))
     limited = ('import resource; resource.setrlimit(resource.RLIMIT_NOFILE, (1024, 1024)); '
                'from edital_aberto.tables.__main__ import main; main()')
     run = subprocess.run([sys.executable, '-c', limited, folder, '--day', second], capture_output=True, text=True)

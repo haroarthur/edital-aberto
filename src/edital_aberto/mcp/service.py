@@ -17,8 +17,8 @@ SETTINGS = dict(TimeZone=BRASILIA.key, threads=4, memory_limit='1GB', temp_direc
                 python_enable_replacements=False, autoload_known_extensions=False, autoinstall_known_extensions=False,
                 allow_community_extensions=False, enable_http_metadata_cache=True)
 ANSWER = 40_000  # characters, about 10,000 tokens: assistants cut or refuse longer tool answers
-CHANGES_DAYS = 31  # days of changes returned in one list_changes call
-PERIOD_DAYS = 180  # maximum period length in days for search/query (calibrated by national benchmark)
+CHANGES_STATE_DAYS = 200  # state-days per list_changes call: up to 200 days for one state, 7 days for the whole country
+PERIOD_DAYS = 120  # measured on 365-day national archive at 0.1 s/req and 1 GB limit: 120d ran in 15.38 s (51.16 MB); 180d took 25.14 s (> 20 s); 365d hit 1 GB OOM
 SECONDS = 20
 
 # The words must be in the title, or in one same item with the title completing them, and that item is the one
@@ -93,6 +93,34 @@ def change(kind, entity, url, seen_at, data, previous):
     return dict(tabela=kind, registro=entity, **said, origem=url, visto_em=seen_at)
 
 
+def _month_ranges_sql(days):
+    """Build contiguous UTC TIMESTAMPTZ month-range predicates so DuckLake prunes untouched monthly partitions."""
+    months = set()
+    for text in days:
+        d = date.fromisoformat(text)
+        # Brazil (UTC-3) collection dates can map to d or d+1 in UTC seen_at.
+        for shifted in (d - timedelta(days=1), d, d + timedelta(days=1)):
+            months.add((shifted.year, shifted.month))
+    if not months:
+        return 'false'
+    ordered = sorted(months)
+    spans = []
+    start_y, start_m = prev_y, prev_m = ordered[0]
+    for y, m in ordered[1:]:
+        next_y, next_m = (prev_y + 1, 1) if prev_m == 12 else (prev_y, prev_m + 1)
+        if (y, m) == (next_y, next_m):
+            prev_y, prev_m = y, m
+        else:
+            spans.append((start_y, start_m, next_y, next_m))
+            start_y, start_m = prev_y, prev_m = y, m
+    end_y, end_m = (prev_y + 1, 1) if prev_m == 12 else (prev_y, prev_m + 1)
+    spans.append((start_y, start_m, end_y, end_m))
+    return ' OR '.join(
+        f"(seen_at >= TIMESTAMPTZ '{sy:04d}-{sm:02d}-01 00:00:00+00' AND seen_at < TIMESTAMPTZ '{ey:04d}-{em:02d}-01 00:00:00+00')"
+        for sy, sm, ey, em in spans
+    )
+
+
 class Reader:
     def __init__(self, source, states, now=lambda: datetime.now(BRASILIA), cache=None, *, allow_http=False):
         chosen = {state.strip().upper() for state in states.split(',')}
@@ -143,7 +171,7 @@ class Reader:
                 if 'cobertura' in answer:
                     answer['cobertura']['baixado_bytes'] = self._downloaded_bytes()
                 return answer
-            except (FileNotFoundError, duckdb.IOException) as error:
+            except (FileNotFoundError, duckdb.IOException, duckdb.HTTPException) as error:
                 if last_try:
                     raise ValueError(f'não foi possível ler do acervo: {error}') from error
             finally:
@@ -169,9 +197,18 @@ class Reader:
                         dict(lista=one['list'], informados=one['total'], lidos=one['distinct']) for one in short[:3]]))
 
     def _create_scoped_views(self):
+        """Bind each entity view to both scoped_keys and their active seen_at months so DuckLake skips untouched partitions."""
+        days = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(days)::VARCHAR FROM scoped_keys ORDER BY 1').fetchall()]
+        if not days:
+            for kind in OPEN_KINDS:
+                self.db.execute(f'CREATE OR REPLACE TEMP VIEW {kind} AS SELECT * FROM lake.{kind} WHERE false')
+            return days
+        month_filter = _month_ranges_sql(days)
         for kind in OPEN_KINDS:
             self.db.execute(f"""CREATE OR REPLACE TEMP VIEW {kind} AS
-                SELECT * FROM lake.{kind} WHERE purchase IN (SELECT purchase FROM scoped_keys)""")
+                SELECT * FROM lake.{kind}
+                WHERE ({month_filter}) AND purchase IN (SELECT purchase FROM scoped_keys)""")
+        return days
 
     def show(self, states, since, until):
         """Expose the scoped entity views for open tenders or a proposal-deadline period."""
@@ -194,7 +231,7 @@ class Reader:
     def load_open(self, states):
         """The tenders open at this moment."""
         self.db.execute("""CREATE OR REPLACE TEMP TABLE scoped_keys AS
-            SELECT control AS purchase FROM lake.records
+            SELECT control AS purchase, days FROM lake.records
             WHERE purchase IS NULL AND uf IN (SELECT unnest($1))
               AND status = 1 AND deadline > getvariable('now')
               AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'""", [states])
@@ -211,12 +248,11 @@ class Reader:
             raise ValueError(f'o período pede {span} dias, e uma pergunta lê até {PERIOD_DAYS} dias: '
                              f'use since a partir de {earliest} ou divida o período')
         self.db.execute("""CREATE OR REPLACE TEMP TABLE scoped_keys AS
-            SELECT control AS purchase FROM lake.records
+            SELECT control AS purchase, days FROM lake.records
             WHERE purchase IS NULL AND uf IN (SELECT unnest($1))
               AND deadline::DATE BETWEEN $2 AND $3
               AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'""", [states, since, until])
-        self._create_scoped_views()
-        days = [d for d in self.catalog['days'] if str(since) <= d <= str(until)]
+        days = self._create_scoped_views()
         fora = []
         if str(since) < self.catalog['first_day']:
             fora.append(f"contratações encerradas antes de {self.catalog['first_day']}, o primeiro dia do acervo")
@@ -295,7 +331,8 @@ class Reader:
 
     def get_tender(self, control, tabela=None, offset=0):
         control_parts('compra', control)
-        known = self.db.execute("""SELECT uf, list_transform(days, d -> d::VARCHAR), greatest(seen_at, history_at)::VARCHAR, gone_by, gone::VARCHAR,
+        known = self.db.execute("""SELECT uf, list_transform(days, d -> d::VARCHAR),
+                greatest(seen_at, history_at, checked_at)::VARCHAR, gone_by, gone::VARCHAR,
                 (gone IS NULL OR gone_by = 'list') AND status = 1 AND deadline > getvariable('now')
             FROM lake.records WHERE control = ?""", [control]).fetchone()
         if not known:
@@ -303,21 +340,23 @@ class Reader:
                         'abertas desde o primeiro dia. Isso não prova que não exista no PNCP.', cobertura=self.coverage(UFS))
         uf, days, seen_at, gone_by, gone, is_open = known
         days = days or []
+        month_filter = _month_ranges_sql(days) if days else 'true'
         rows = []
         for kind in KINDS:
             for _, url, at, data in self.db.execute(f"""SELECT entity, url, seen_at::VARCHAR, data FROM lake.{kind}
-                    WHERE purchase = ? ORDER BY url, try_cast(entity AS INTEGER), entity""", [control]).fetchall():
+                    WHERE ({month_filter}) AND purchase = ? ORDER BY url, try_cast(entity AS INTEGER), entity""", [control]).fetchall():
                 entry = dict(tabela=kind, campo=named(kind, json.loads(data)), origem=url, visto_em=at)
                 if kind == 'contract' and entry['campo'].get('receita'):
                     entry['governo_recebe'] = True
                 rows.append(entry)
-        rows += self.derived(control)
+        rows += self.derived(control, month_filter)
         if len(days) > 1:
             change_rows = self.db.execute("""SELECT kind, entity, url, seen_at::VARCHAR, data, previous FROM lake.changes
                 WHERE purchase = ? AND day > ?::DATE ORDER BY day DESC, seen_at DESC, kind, entity""", [control, days[0]]).fetchall()
             rows += [dict(tabela='mudanca', campo=row) for row in (change(*r) for r in change_rows) if row.get('mudou') != {}]
         gaps = [dict(json.loads(data), origem=url, visto_em=at) for url, at, data in self.db.execute(
-            "SELECT url, seen_at::VARCHAR, data FROM lake.gap WHERE purchase = ? AND data IS NOT NULL ORDER BY url", [control]).fetchall()]
+            f"SELECT url, seen_at::VARCHAR, data FROM lake.gap WHERE ({month_filter}) AND purchase = ? AND data IS NOT NULL ORDER BY url",
+            [control]).fetchall()]
         totals = {}
         for row in rows:
             totals[row['tabela']] = totals.get(row['tabela'], 0) + 1
@@ -333,12 +372,12 @@ class Reader:
                     lacunas=gaps, linhas_por_tabela=totals, dados=page, proximo_offset=following,
                     cobertura=self.coverage([uf], dias_lidos=days))
 
-    def derived(self, control):
+    def derived(self, control, month_filter='true'):
         """The prices and deduced links of one tender, under the same definitions as the open ones."""
         with self.db.cursor() as one:
             one.execute('SET VARIABLE tender_control = ?', [control])
             for kind in ('item', 'result', 'contract', 'amendment'):
-                one.execute(f"CREATE TEMP VIEW {kind} AS SELECT * FROM lake.{kind} WHERE purchase = getvariable('tender_control')")
+                one.execute(f"CREATE TEMP VIEW {kind} AS SELECT * FROM lake.{kind} WHERE ({month_filter}) AND purchase = getvariable('tender_control')")
             one.execute(views().replace('c.url, c.seen_at', 'c.url, c.seen_at::VARCHAR'))
             return [dict(tabela=name, campo=json.loads(text), origem=url, visto_em=at)
                     for name, order, source in (('price', 'tipo, numeroItem, registro', 'url, seen_at'),
@@ -352,34 +391,34 @@ class Reader:
         end = min(end, date.fromisoformat(days[-1]))
         asked = [str(start + timedelta(n)) for n in range((end - start).days + 1)]
         published = [day for day in asked if day in days]
-        if len(published) > CHANGES_DAYS:
-            raise ValueError(f'peça até {CHANGES_DAYS} dias por vez, com since e until')
+        if len(published) * len(states) > CHANGES_STATE_DAYS:
+            raise ValueError(f'peça até {max(1, CHANGES_STATE_DAYS // len(states))} dias por vez, com since e until, ou menos estados em uf')
         coverage = self.coverage(states, desde=str(start), ate=str(end), dias_sem_dados=[day for day in asked if day not in published])
         if not published:
             return dict(resultados=[], total=0, proximo_offset=None, cobertura=coverage)
-        self.db.execute("""CREATE OR REPLACE TEMP TABLE day_changes AS
-            SELECT day::VARCHAR AS day, purchase, kind, entity, url, seen_at, data, previous
-            FROM lake.changes
-            WHERE day BETWEEN $1 AND $2 AND uf IN (SELECT unnest($3))""", [start, end, states])
-        # A new deadline, a suspension, a revocation, an annulment or a deletion comes first; tenders never seen before, last.
+        # Rank from narrow columns without materializing full data/previous JSON; fetch JSON only for the shown page.
         self.db.execute("""CREATE OR REPLACE TEMP TABLE ranked AS
-            SELECT day, purchase, max(seen_at)::VARCHAR AS seen_at, histogram(kind) AS totals,
+            SELECT day::VARCHAR AS day, purchase, max(seen_at)::VARCHAR AS seen_at, histogram(kind) AS totals,
                    bool_or(kind = 'purchase' AND previous IS NULL AND data IS NOT NULL) AS new,
                    CASE WHEN bool_or(kind = 'event' AND (data->>'tipoLogManutencao') = '2' OR kind = 'purchase' AND previous IS NOT NULL
                             AND ((data->>'situacaoCompraId') IS DISTINCT FROM (previous->>'situacaoCompraId')
                               OR (data->>'dataEncerramentoProposta') IS DISTINCT FROM (previous->>'dataEncerramentoProposta'))) THEN 0
                         WHEN new THEN 2 ELSE 1 END AS rank
-            FROM day_changes GROUP BY day, purchase""")
+            FROM lake.changes
+            WHERE day >= $1 AND day <= $2 AND uf IN (SELECT unnest($3))
+            GROUP BY day, purchase""", [start, end, states])
         total = self.db.execute('SELECT count(*) FROM ranked').fetchone()[0]
         entries = {(day, control): dict(**head(control, seen_at), dia=day, mudancas_por_tabela=totals, primeiras_mudancas=[])
                    for day, control, seen_at, totals in self.db.execute("""SELECT day, purchase, seen_at, totals FROM ranked
                        ORDER BY rank, day DESC, purchase LIMIT ? OFFSET ?""", [limit, offset]).fetchall()}
         if entries:
-            for day, control, *row in self.db.execute("""SELECT r.day, r.purchase, r.kind, r.entity, r.url, r.seen_at::VARCHAR, r.data, r.previous
-                    FROM day_changes r JOIN ranked USING (day, purchase)
-                    WHERE r.purchase IN (SELECT unnest(?)) AND (r.kind = 'purchase' OR NOT new)
+            for day, control, *row in self.db.execute("""SELECT r.day::VARCHAR, r.purchase, r.kind, r.entity, r.url, r.seen_at::VARCHAR, r.data, r.previous
+                    FROM lake.changes r JOIN ranked k ON k.day = r.day::VARCHAR AND k.purchase = r.purchase
+                    WHERE r.day >= $1 AND r.day <= $2 AND r.uf IN (SELECT unnest($3))
+                      AND r.purchase IN (SELECT unnest($4)) AND (r.kind = 'purchase' OR NOT k.new)
                     QUALIFY row_number() OVER (PARTITION BY r.day, r.purchase ORDER BY r.kind <> 'purchase', r.kind <> 'event', r.kind, r.entity) <= 10
-                    ORDER BY r.kind <> 'purchase', r.kind <> 'event', r.kind, r.entity""", [[control for _, control in entries]]).fetchall():
+                    ORDER BY r.kind <> 'purchase', r.kind <> 'event', r.kind, r.entity""",
+                    [start, end, states, [control for _, control in entries]]).fetchall():
                 if (day, control) in entries:
                     entries[day, control]['primeiras_mudancas'].append(change(*row))
         page, following = fit([*entries.values()], offset, total)

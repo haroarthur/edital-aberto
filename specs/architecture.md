@@ -106,14 +106,14 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | Tempo | 40 a 90 s | 10 a 50 s | 15 a 70 s |
 | Memória | até 8,5 GB | até 6,5 GB | até 6 GB |
 | Disco temporário | até 6,5 GB | até 4,5 GB | até 4,5 GB |
-| Baixa da edição publicada | nada | 90 a 100 MB | 90 a 100 MB |
+| Baixa da edição publicada | nada | catálogo e arquivos sobrepostos às chaves do dia | catálogo e arquivos sobrepostos às chaves do dia |
 | Publica | 190 MB | 100 a 110 MB | 100 a 110 MB |
 | Fica nas tabelas | 107 MB | 17 MB | 25 MB |
 
-- O que se baixa da edição publicada são as abertas da véspera, o índice do mês, que chega a 11 MB em um acervo montado e a 19 MB em outro, e os dias de quem reabriu. `tables` lê também o índice dos meses anteriores, 0,1 a 0,2 GB por ano de acervo, em 1.200 arquivos. Eles não mudam: se a pasta do que foi baixado passa de uma execução à outra, só voltam a ser baixados uma vez por mês.
-- `collect` lê esse mesmo índice, também só no que mudou.
+- O passo diário lê o catálogo `edital.ducklake` e baixa apenas os arquivos Parquet ativos de `data/` cujas estatísticas de `purchase` se sobrepõem às chaves tocadas no dia (além de `records`, arquivos com exclusões pendentes e o mês atual para compactação). Em cada publicação, grava apenas os arquivos novos de `data/`, depois `edital.ducklake` por último, e só então apaga os arquivos que nenhuma versão retida (7 dias) cita mais.
+- `collect` lê `lake.records` diretamente do catálogo `edital.ducklake`.
 
-O passo diário e o comando que refaz tudo, nas máquinas do GitHub (`ubuntu-24.04`, 4 processadores, 16 GB; 25 de dezembro de 2026), com dias nacionais montados de respostas gravadas e sem chamar o PNCP. O primeiro dia é um primeiro dia nacional e os outros são dias comuns. As tabelas publicadas foram servidas na própria máquina: o tempo de transferir pela internet e o de enviar ao Hugging Face não foram medidos.
+Medidas históricas do formato anterior (arquivos por dia e estado, antes da migração para DuckLake) nas máquinas do GitHub (`ubuntu-24.04`, 4 processadores, 16 GB; 25 de dezembro de 2026), com dias nacionais montados de respostas gravadas e sem chamar o PNCP. As novas medições com DuckLake estão em [consulta local por MCP](mcp.md#medidas).
 
 | Passo diário, por dias já no acervo | Traz | Calcula | Publica | Pico de memória |
 | --- | ---: | ---: | ---: | ---: |
@@ -129,8 +129,8 @@ O passo diário e o comando que refaz tudo, nas máquinas do GitHub (`ubuntu-24.
 | 5 dias | 160 MB | 3,8 min | 85 MB |
 | 20 dias | 542 MB | 12 min | 172 MB |
 
-- O passo diário não lê dia anterior, fora o estado de quem reabriu. Três anos de índice não o atrasam, por isso os meses antigos do índice ficam como estão.
-- Refazer tudo cresce cerca de 35 s por dia de acervo. Uma execução do GitHub dura no máximo 6 horas, o que dá cerca de um ano e meio de acervo, e o comando recomeça do zero se for interrompido. Depois disso, ele roda em outra máquina ou precisa passar a continuar de onde parou.
+- O passo diário mescla cada dia por chave em uma única transação DuckLake e compacta arquivos com exclusões acumuladas (`ducklake_rewrite_data_files` seguido de `ducklake_merge_adjacent_files`).
+- Refazer tudo aplica o mesmo SQL a cada dia do registro em ordem. Uma execução do GitHub dura no máximo 6 horas, e o comando recomeça do zero se for interrompido (retomada incremental acompanhada em PNR-121).
 
 | Recurso gratuito | Oferece | O dia médio completo pede |
 | --- | --- | --- |

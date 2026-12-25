@@ -23,7 +23,7 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 - Só o PNCP tira um registro ou uma linha, e a tabela abaixo diz como. Qualquer outra resposta é falha: vira lacuna e não apaga nada, mesmo com código 200, se a forma não é a do endereço. Os empenhos vêm em páginas que dizem quantas faltam, e a lista só conta depois de lida a última.
 - Uma falha é lacuna só até o mesmo endereço responder, ainda que com nada.
 - Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior. Um evento do histórico é mudança uma vez, quando o histórico é lido até a última página.
-- O dia não relê os anteriores, e por isso não tem os valores antigos de uma licitação encerrada. Se a compra, um contrato ou uma ata mudou, a linha diz que mudou e só traz de antes o prazo e a situação da compra, que o índice guarda. O que mudou nos itens, arquivos, resultados, termos e empenhos está nos eventos do histórico. `get_tender` compara os dias da licitação e diz de quê para quê, e o que saiu.
+- Como o banco DuckLake guarda o estado atual de todas as contratações (abertas e encerradas), `list_changes` e `get_tender` trazem o valor anterior real de cada campo alterado em `changes`. O histórico completo de eventos fica em `event`, e versões anteriores das tabelas ficam acessíveis por snapshot durante a janela de retenção de 7 dias.
 - Entram as compras com prazo de proposta depois do primeiro dia do registro. O que já entrou continua.
 
 | O PNCP respondeu | O que sai |
@@ -43,7 +43,7 @@ As extensões do DuckDB ficam guardadas em `~/Library/Caches/edital-aberto/exten
 | --- | --- |
 | `search`: palavras e filtros de lugar, órgão, modalidade, prazo, valor e benefício, e quem venceu cada item encontrado | `records`, `purchase`, `item`, `result` e `gap` do banco DuckLake |
 | `get_tender`: número de controle, de qualquer estado e época | `records`, tabelas da contratação e `changes` |
-| `list_changes`: desde uma data | `changes` nos dias e estados pedidos, até 31 dias por vez |
+| `list_changes`: desde uma data | `changes` nos dias e estados pedidos, até 200 dias de estados por vez (200 dias de um estado ou 7 do país) |
 | `query`: um `SELECT` sobre as abertas ou um período | visões tipadas sobre o banco DuckLake |
 | `fields`: os campos de uma entidade e o significado de cada um | nada: o dicionário vai no programa |
 
@@ -53,20 +53,20 @@ As extensões do DuckDB ficam guardadas em `~/Library/Caches/edital-aberto/exten
 - As palavras estão no objeto, ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item.
 - Toda resposta diz os estados, os dias, o atraso da edição, as listas sem resposta ou incompletas, as lacunas e quantos bytes baixou. Cada contratação traz número de controle, endereço no PNCP e última verificação. Um total de `query` não recebe endereço de contratação.
 - Uma resposta tem até 40.000 caracteres e diz de onde continuar.
-- O SQL alcança só os arquivos baixados. O DuckDB fecha outros arquivos, rede e extensões, e tranca a própria configuração antes da primeira pergunta. Limites: 1 GB de memória do DuckDB, nenhum arquivo temporário e 20 segundos.
+- O SQL alcança apenas o banco DuckLake anexado em modo somente leitura. O DuckDB fecha outros arquivos, rede e extensões (`enable_external_access = false`) e tranca a própria configuração (`lock_configuration = true`) antes da primeira pergunta. Limites: 1 GB de memória do DuckDB, nenhum arquivo temporário e 20 segundos.
 
 ## Período
 
 Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se não for até hoje, alcançam toda contratação cujo fim das propostas está no período, aberta ou encerrada, para saber quem venceu, por quanto, em que item, órgão e lugar.
 
 - As linhas vêm das tabelas dos dias que mudaram cada contratação, não só dos dias do período: os itens foram lidos antes do prazo e os resultados saem depois. `dias_lidos` diz quais.
-- O índice é lido a partir do mês de `since`, ou do último mês publicado. Fica de fora a contratação em que nada mudou desde antes desse mês: o acervo não viu resultado dela. A resposta diz isso em `fora`, e também que encerradas antes do primeiro dia do acervo não entram. As excluídas do PNCP não entram.
+- As visões por período e de abertas filtram pelas partições mensais de `seen_at` correspondentes aos dias em `records.days`, evitando ler meses que a pergunta não toca. Contratações encerradas antes do primeiro dia do acervo não entram (e a resposta avisa em `fora`). As excluídas do PNCP não entram.
 - A resposta diz ainda quantas contratações não têm resultado publicado, quantas não têm itens lidos e quantas têm lacuna.
-- As tabelas são as das abertas, sem o histórico.
+- As visões trazem as tabelas de estado atual (`purchase`, `item`, `result`, `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`), sem o histórico (`event`).
 - `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.
 - O programa não soma nem tira média de preços. A descrição de `query` manda o assistente agrupar por `tipo` e `unidadeMedida`; o SQL que ele escreve não é conferido.
 
-**Limite.** Uma pergunta por período lê até 180 dias (elevado do limite anterior de 48 dias do país inteiro após a migração para DuckLake). Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional com limite de 1 GB de memória do leitor.
+**Limite.** Uma pergunta por período lê até 120 dias (elevado do limite anterior de 48 dias do país inteiro após a migração para DuckLake). Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional abaixo: em um acervo de um ano com limite de 1 GB e 0,1 s por pedido HTTP, 120 dias responderam em 15,38 s (51,16 MB), enquanto 180 dias passaram do limite de 20 s (25,14 s) e 365 dias estouraram 1 GB de memória.
 
 ## Instalação
 
@@ -87,9 +87,25 @@ O que montar as tabelas pede, e quanto elas crescem, está no [orçamento](archi
 | Pico de memória | 0,2 GB | 0,6 GB | 0,9 GB |
 | Fica no computador, com a busca, as mudanças e três contratações | 2 MB | 45 MB | 137 MB |
 
-### Medidas com período
+### Medidas com DuckLake em escala nacional
 
-Cada linha é uma pergunta de uma sessão nova, sem nada guardado, por HTTPS no mesmo computador (Apple com 18 linhas de execução e 64 GB). O acervo tem o primeiro dia nacional e 46 dias comuns, montados das respostas gravadas, sem chamar o PNCP. O tempo não inclui a rede: uma pergunta do país pede mais de 11 mil arquivos.
+Cada linha é uma pergunta de uma sessão nova do `Reader` (limite de 1 GB de memória, acesso externo fechado), por HTTP com 0,1 s de latência simulada por pedido, sobre um acervo DuckLake montado com linhas reais do PNCP (147 mil compras, 1,7 milhão de itens e 994 mil resultados em 47 dias; 1,14 milhão de compras, 13,4 milhões de itens e 7,72 milhões de resultados em 365 dias).
+
+| Pergunta | Acervo | Licitações | Baixa | Pedidos HTTP | Tempo (0,1 s/pedido) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `query` nacional, 30 dias | 47 dias (85,6 MB) | 93.516 | 20,12 MB | 165 | 7,05 s |
+| `search` nacional, 30 dias | 47 dias (85,6 MB) | 93.516 | 45,11 MB | 314 | 12,28 s |
+| `search` abertas nacional | 365 dias (635,8 MB) | 31.250 | 24,23 MB | 148 | 8,34 s |
+| `query` nacional, 30 dias | 365 dias (635,8 MB) | 94.076 | 22,32 MB | 193 | 8,35 s |
+| `search` nacional, 30 dias | 365 dias (635,8 MB) | 94.076 | 53,96 MB | 341 | 13,97 s |
+| `query` nacional, 90 dias | 365 dias (635,8 MB) | 281.933 | 41,36 MB | 350 | 12,45 s |
+| `query` nacional, 120 dias | 365 dias (635,8 MB) | 376.032 | 51,16 MB | 449 | 15,38 s |
+| `query` nacional, 180 dias | 365 dias (635,8 MB) | 564.264 | 83,31 MB | 795 | 25,14 s (> 20 s) |
+| `query` nacional, 365 dias | 365 dias (635,8 MB) | 1.144.275 | 56,22 MB | 373 | estourou 1 GB de memória |
+
+### Medidas históricas (formato anterior de arquivos por dia e estado)
+
+Cada linha abaixo é uma medição histórica do formato anterior (arquivos por dia e estado, antes do DuckLake):
 
 | Pergunta | Encerradas no período | Baixa | Tempo | Pico de memória |
 | --- | ---: | ---: | ---: | ---: |

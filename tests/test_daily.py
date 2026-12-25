@@ -95,6 +95,31 @@ def test_each_closed_day_enters_the_record_and_the_tables_once(tmp_path, capture
     assert machines.open_controls() == open_now
 
 
+def test_switch_from_old_format_rebuilds_from_record_and_removes_legacy_files(tmp_path, captures):
+    """PNR-129: if the hourly job published days in the old format before DuckLake lands, rebuild all record days and remove legacy files."""
+    machines = Machines(tmp_path, source(captures))
+    assert machines.run() == 0
+    # Simulate an existing old-format public store while record already holds 2026-12-22.
+    pub = machines.store / "public"
+    shutil.rmtree(pub)
+    for rel, body in (
+        ("catalog.json", b'{"build":"old","first_day":"2026-12-22","last_day":"2026-12-22","days":["2026-12-22"],"index":["index/2026-12-22"]}'),
+        ("tables/2026-12-22/purchase/SE.parquet", b"old"),
+        ("open/2026-12-22/purchase/SE.parquet", b"old"),
+        ("index/2026-12-22/00.parquet", b"old"),
+    ):
+        p = pub / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(body)
+
+    machines.pncp.now = NOW + timedelta(days=1)
+    assert machines.run() == 0
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+    remaining = machines.files("public")
+    assert "edital.ducklake" in remaining
+    assert not any(k == "catalog.json" or k.startswith(("tables/", "open/", "index/")) for k in remaining)
+
+
 @pytest.mark.parametrize("dies_at", ["responses/", "data/", "edital.ducklake"])
 def test_a_run_that_dies_while_publishing_is_finished_by_the_next(tmp_path, captures, monkeypatch, dies_at):
     """Goal: a killed run is continued by the next; a day whose catalog is missing is published again."""

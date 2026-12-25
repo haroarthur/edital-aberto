@@ -202,6 +202,10 @@ def test_an_hour_without_news_calls_nothing_and_does_not_open_the_archive(tmp_pa
     pncp.now += timedelta(hours=1)
     assert run(tmp_path, pncp)["usage"]["routes"] == {}
     assert pncp.calls == [] and (tmp_path / "state.json").read_bytes() == before
+    # Prove the corrupt catalog actually fails if Index tries to open it (never swallowed as empty).
+    from edital_aberto.collection_index import Index
+    with pytest.raises((duckdb.Error, ValueError, OSError)):
+        Index(tmp_path / "public", tmp_path / ".spill")
 
 
 def test_the_state_forgets_what_the_tables_show(tmp_path, captures):

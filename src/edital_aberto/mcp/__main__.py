@@ -5,7 +5,7 @@ import sys
 
 import duckdb
 
-from edital_aberto.mcp.service import CHANGES_DAYS, ENTITIES, PERIOD_DAYS, SECONDS, Reader
+from edital_aberto.mcp.service import CHANGES_STATE_DAYS, ENTITIES, PERIOD_DAYS, SECONDS, Reader
 from edital_aberto.model import KINDS
 
 VERSIONS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
@@ -46,8 +46,8 @@ TOOLS = {
     'list_changes': ('Lista o que mudou nas licitações, de quê para quê, por dia da coleta. Novo prazo, suspensão, revogação, anulação e '
                      'exclusão vêm primeiro; licitações novas no acervo, por último.', dict(
                          since=DAY | dict(description='Primeiro dia, AAAA-MM-DD.'),
-                         until=DAY | dict(description=f'Último dia; padrão: o mais recente. Até {CHANGES_DAYS} dias por vez. '
-                             'Repita o mesmo ao continuar.'),
+                         until=DAY | dict(description=f'Último dia; padrão: o mais recente. Até {CHANGES_STATE_DAYS} dias de estados por vez '
+                             '(até 200 dias de um estado ou uma semana do país inteiro). Repita o mesmo ao continuar.'),
                          uf=STATE, limit=LIMIT, offset=OFFSET), ['since']),
     'query': ('Executa um SELECT do DuckDB sobre licitações. Quem venceu, por quanto e por item estão em result e price. Tabelas: purchase, item, result, '
               'document, contract, price_record, amendment, commitment, gap, price e contract_item_deduced. Cada tabela do PNCP tem purchase (número de '

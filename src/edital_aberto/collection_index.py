@@ -4,7 +4,7 @@ from typing import NamedTuple
 
 import duckdb
 
-from .tables.archive import attach_lake, catalog_info, load_extensions, parse_source
+from .tables.archive import attach_lake, catalog_exists, catalog_info, load_extensions, parse_source
 
 
 class Entry(NamedTuple):
@@ -23,16 +23,18 @@ class Index:
         self.db = duckdb.connect(config={"threads": 2, "memory_limit": "4GB", "temp_directory": str(spill)})
         self.first_day, self.days = None, []
         remote, _ = parse_source(source)
-        load_extensions(self.db, remote=remote)
-        try:
-            attach_lake(self.db, source, alias="lake", read_only=True)
-            catalog = catalog_info(self.db, "lake")
-        except (FileNotFoundError, duckdb.IOException):
+        # Only a missing catalog (local absent or HTTP 404) means an empty archive; any read failure stops the run.
+        if not catalog_exists(source):
             self.db.execute("""CREATE TABLE sightings (control VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
                 opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR, history_at TIMESTAMPTZ)""")
-        else:
-            self.first_day, self.days = catalog["first_day"], catalog["days"]
-            self.db.execute("CREATE VIEW sightings AS SELECT * FROM lake.records")
+            return
+        load_extensions(self.db, remote=remote)
+        attach_lake(self.db, source, alias="lake", read_only=True)
+        catalog = catalog_info(self.db, "lake")
+        if catalog is None:
+            raise ValueError("o catálogo do acervo está vazio ou corrompido")
+        self.first_day, self.days = catalog["first_day"], catalog["days"]
+        self.db.execute("CREATE VIEW sightings AS SELECT * FROM lake.records")
 
     def newest(self):
         return self.db.execute("SELECT strftime(timezone('UTC', max(seen_at)), '%Y-%m-%dT%H:%M:%S.%f+00:00') FROM sightings").fetchone()[0] or ""

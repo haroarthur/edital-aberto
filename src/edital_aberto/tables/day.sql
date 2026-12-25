@@ -54,14 +54,15 @@ touched AS (
     FROM touched t LEFT JOIN known k USING (control) LEFT JOIN records r USING (control)
     LEFT JOIN deletions d ON d.owner = t.control LEFT JOIN absences a ON a.owner = t.control
 )
-SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, absent_at, p.at) AS seen_at,
+SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, absent_at) AS seen_at,
        coalesce(r.digest, k.digest) AS digest, coalesce(r.publication, k.publication) AS publication,
        coalesce(r.opening, k.opening) AS opening, coalesce(r.deadline, k.deadline) AS deadline,
        coalesce(r.mode, k.mode) AS mode, coalesce(r.status, k.status) AS status,
        if(reason = k.gone_by, k.gone, CASE reason WHEN 'history' THEN deleted_at WHEN 'address' THEN absent_at WHEN 'list' THEN r.seen_at END) AS gone,
        reason AS gone_by, greatest(k.history_at, h.history_at) AS history_at,
        CASE WHEN t.parent IS NULL THEN if(t.control IN (SELECT purchase FROM day_rows),
-            list_append(coalesce(k.days, []), getvariable('day')), k.days) END AS days
+            list_append(coalesce(k.days, []), getvariable('day')), k.days) END AS days,
+       greatest(k.checked_at, k.seen_at, r.seen_at, absent_at, p.at) AS checked_at
 FROM settled t JOIN tenders n ON n.purchase = coalesce(t.parent, t.control)
 LEFT JOIN known k USING (control) LEFT JOIN records r USING (control) LEFT JOIN histories h ON h.owner = t.control
 LEFT JOIN part_checks p ON p.control = t.control AND t.parent IS NULL;

@@ -23,7 +23,7 @@ from edital_aberto.tables.archive import (
 EMPTY = dict(build=None, first_day=None, last_day=None, days=[], gaps=[], differences=None)
 INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
     opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR,
-    history_at TIMESTAMPTZ, days DATE[]"""
+    history_at TIMESTAMPTZ, days DATE[], checked_at TIMESTAMPTZ"""
 ROWS = 'kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, data VARCHAR'
 # Within the free GitHub machine: 4 processors, 16 GB of memory, 14 GB of disk.
 LIMITS = dict(threads=4, memory_limit='4GB', max_temp_directory_size='8GB', preserve_insertion_order=False)
@@ -88,6 +88,24 @@ def merge_table(db, table, source, keys):
         WHEN NOT MATCHED THEN INSERT ({insert_cols}) VALUES ({insert_vals})""")
 
 
+def _touched_purchases(paths):
+    """Extract control numbers referenced by one or more day response files to stage only overlapping data files."""
+    with duckdb.connect(config=dict(threads=2, memory_limit='1GB')) as db:
+        rows = db.execute(r"""
+            WITH raw AS (SELECT url, CASE WHEN encode(decode(body || ''::BLOB, 'replace')) = body THEN decode(body) END AS body
+                         FROM read_parquet(?)),
+            from_url AS (
+                SELECT regexp_extract(url, '/orgaos/([^/]+)/compras/([0-9]+)/([0-9]+)', ['cnpj', 'year', 'seq']) AS a
+                FROM raw WHERE url LIKE '%/compras/%'
+            )
+            SELECT DISTINCT a.cnpj || '-1-' || lpad(a.seq, 6, '0') || '/' || a.year AS p FROM from_url WHERE a.cnpj <> ''
+            UNION
+            SELECT DISTINCT regexp_extract(m, '[A-Z0-9]{12}[0-9]{2}-1-[0-9]{6}/[0-9]+') AS p
+            FROM raw, unnest(regexp_extract_all(coalesce(body, ''), '[A-Z0-9]{12}[0-9]{2}-1-[0-9]{6}/[0-9]+')) t(m)
+            WHERE p <> ''""", [[str(p) for p in paths]]).fetchall()
+    return {p for (p,) in rows if p}
+
+
 def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RETENTION_DAYS):
     day = date(int(path.parent.parent.name), int(path.parent.name), int(path.stem))
     root.mkdir(parents=True, exist_ok=True)
@@ -112,42 +130,30 @@ def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RE
         db.execute(f'CREATE TABLE before AS {unions}')
         db.execute(sql('day.sql'))
 
-        # Merge current-state entity tables by (purchase, entity) and delete removed/resolved rows.
+        # Stage all entity deltas, events, changes, and metadata in temporary tables before opening the atomic write transaction.
+        staged_counts = {}
+        delete_counts = {}
         for kind in OPEN_KINDS:
             if kind != 'purchase':
-                db.execute(f"""DELETE FROM lake.{kind} AS target
-                    USING (SELECT b.purchase, b.entity FROM before b
-                           WHERE b.kind = '{kind}'
-                             AND NOT EXISTS (SELECT 1 FROM state s WHERE s.kind = '{kind}' AND s.purchase = b.purchase AND s.entity = b.entity)) gone
-                    WHERE target.purchase = gone.purchase AND target.entity = gone.entity""")
+                db.execute(f"""CREATE OR REPLACE TEMP TABLE del_{kind} AS
+                    SELECT b.purchase, b.entity FROM before b
+                    WHERE b.kind = '{kind}'
+                      AND NOT EXISTS (SELECT 1 FROM state s WHERE s.kind = '{kind}' AND s.purchase = b.purchase AND s.entity = b.entity)""")
+                delete_counts[kind] = db.execute(f'SELECT count(*) FROM del_{kind}').fetchone()[0]
             changed_rows = f"""(SELECT s.* FROM state s
                 LEFT JOIN before b ON b.kind = s.kind AND b.purchase = s.purchase AND b.entity = s.entity
                 WHERE s.kind = '{kind}' AND (b.purchase IS NULL OR b.data IS DISTINCT FROM s.data OR b.seen_at IS DISTINCT FROM s.seen_at OR b.url IS DISTINCT FROM s.url))"""
-            db.execute(f"CREATE OR REPLACE TEMP TABLE staged_entity AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, changed_rows)}) ORDER BY purchase, entity")
-            if db.execute('SELECT count(*) FROM staged_entity').fetchone()[0]:
-                merge_table(db, kind, 'staged_entity', ('purchase', 'entity'))
+            db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, changed_rows)}) ORDER BY purchase, entity")
+            staged_counts[kind] = db.execute(f'SELECT count(*) FROM staged_{kind}').fetchone()[0]
 
-        # Append new deduplicated events.
         new_events = """(SELECT t.kind, t.purchase, t.entity, t.url, t.seen_at, t.data
             FROM today t
             WHERE t.kind = 'event' AND t.data IS NOT NULL
               AND NOT EXISTS (SELECT 1 FROM lake.event e WHERE e.purchase = t.purchase AND e.data = t.data))"""
         db.execute(f"CREATE OR REPLACE TEMP TABLE staged_events AS SELECT * EXCLUDE (kind) FROM ({shaped('event', new_events)}) ORDER BY purchase, seen_at, entity")
-        if db.execute('SELECT count(*) FROM staged_events').fetchone()[0]:
-            db.execute('INSERT INTO lake.event SELECT * FROM staged_events')
+        event_count = db.execute('SELECT count(*) FROM staged_events').fetchone()[0]
+        index_count = db.execute('SELECT count(*) FROM index_rows').fetchone()[0]
 
-        # Append the day's changes for list_changes and get_tender.
-        db.execute("""INSERT INTO lake.changes
-            SELECT getvariable('day')::DATE AS day, n.uf, d.kind, d.purchase, d.entity, d.url, d.seen_at, d.data, d.previous
-            FROM day_rows d JOIN tenders n USING (purchase)
-            WHERE d.changed
-            ORDER BY n.uf, d.purchase, d.seen_at, d.kind, d.entity""")
-
-        # Merge index records by control number.
-        if db.execute('SELECT count(*) FROM index_rows').fetchone()[0]:
-            merge_table(db, 'records', 'index_rows', ('control',))
-
-        # Update archive metadata.
         catalog = dict(
             build=before['build'] or uuid4().hex,
             first_day=first,
@@ -156,15 +162,41 @@ def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RE
             gaps=list_gaps(db, before['gaps']),
             differences=kept_differences(before['differences'], differences, str(day)),
         )
-        db.execute('DELETE FROM lake.archive')
-        db.execute(
-            'INSERT INTO lake.archive VALUES (?, ?::DATE, ?::DATE, ?::DATE[], ?, ?)',
-            [catalog['build'], catalog['first_day'], catalog['last_day'], catalog['days'],
-             json.dumps(catalog['gaps'], ensure_ascii=False),
-             None if catalog['differences'] is None else json.dumps(catalog['differences'], ensure_ascii=False)],
-        )
+
+        # Apply the entire day atomically in one DuckLake transaction.
+        db.execute('BEGIN TRANSACTION')
+        try:
+            for kind in OPEN_KINDS:
+                if kind != 'purchase' and delete_counts.get(kind):
+                    db.execute(f"""DELETE FROM lake.{kind} AS target
+                        USING del_{kind} gone
+                        WHERE target.purchase = gone.purchase AND target.entity = gone.entity""")
+                if staged_counts[kind]:
+                    merge_table(db, kind, f'staged_{kind}', ('purchase', 'entity'))
+            if event_count:
+                db.execute('INSERT INTO lake.event SELECT * FROM staged_events')
+            db.execute("""INSERT INTO lake.changes
+                SELECT getvariable('day')::DATE AS day, n.uf, d.kind, d.purchase, d.entity, d.url, d.seen_at, d.data, d.previous
+                FROM day_rows d JOIN tenders n USING (purchase)
+                WHERE d.changed
+                ORDER BY n.uf, d.purchase, d.seen_at, d.kind, d.entity""")
+            if index_count:
+                merge_table(db, 'records', 'index_rows', ('control',))
+            db.execute('DELETE FROM lake.archive')
+            db.execute(
+                'INSERT INTO lake.archive VALUES (?, ?::DATE, ?::DATE, ?::DATE[], ?, ?)',
+                [catalog['build'], catalog['first_day'], catalog['last_day'], catalog['days'],
+                 json.dumps(catalog['gaps'], ensure_ascii=False),
+                 None if catalog['differences'] is None else json.dumps(catalog['differences'], ensure_ascii=False)],
+            )
+            db.execute('COMMIT')
+        except Exception:
+            db.execute('ROLLBACK')
+            raise
 
         if compact:
+            # Rewrite data files that accumulated deletes from MERGE/DELETE so merge_adjacent_files can compact them.
+            db.execute("CALL ducklake_rewrite_data_files('lake', delete_threshold => 0.1)")
             db.execute("CALL ducklake_merge_adjacent_files('lake')")
             if retention_days is not None:
                 db.execute(f"CALL ducklake_expire_snapshots('lake', older_than => now() - INTERVAL '{int(retention_days)} days')")
@@ -173,10 +205,12 @@ def add_day(root, path, differences, *, compact=True, retention_days=SNAPSHOT_RE
     (root / 'fields.csv').write_bytes(files('edital_aberto.model').joinpath('fields.csv').read_bytes())
 
 
-def build(root, paths, published=None, differences=None, *, compact=True, retention_days=SNAPSHOT_RETENTION_DAYS):
+def build(root, paths, published=None, differences=None, *, compact=True, retention_days=SNAPSHOT_RETENTION_DAYS, allow_http=False):
     root = Path(root)
     if published is not None:
-        copy_lake_for_write(published, root)
+        purchases = _touched_purchases(paths)
+        last_day = date(int(paths[-1].parent.parent.name), int(paths[-1].parent.name), int(paths[-1].stem))
+        copy_lake_for_write(published, root, allow_http=allow_http, purchases=purchases, current_month=last_day.strftime('%Y-%m'))
     root.mkdir(parents=True, exist_ok=True)
     for i, path in enumerate(paths):
         is_last = i == len(paths) - 1
@@ -192,8 +226,8 @@ def main():
     parser.add_argument('--published', help='endereço ou pasta do acervo até a véspera; sem isso, o próprio destino')
     parser.add_argument('--report', type=Path, help='resultado da coleta desse dia, em JSON')
     args = parser.parse_args()
-    if args.rebuild and (args.published or args.report or (args.destination / CATALOG).exists()):
-        parser.error('para refazer, use um destino novo e nenhuma tabela publicada nem resultado de coleta')
+    if args.rebuild and (args.published or (args.destination / CATALOG).exists()):
+        parser.error('para refazer, use um destino novo e nenhuma tabela publicada')
     paths = [args.day] if args.day else sorted(args.rebuild.glob('*/*/*.parquet'))
     if not paths:
         parser.error('nenhum dia no registro')
