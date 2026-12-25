@@ -150,10 +150,11 @@ try {
 
   report.warmFolder = await session(fixture, tender);
 
-  // Public HTTPS check: uses the system's own root certificates to confirm no catalog exists there.
+  // Public HTTPS check with the system's own root certificates. The host has no catalog, so it answers 404, or 5xx while
+  // it is down; either status arrives only after the certificate was accepted, which is what this proves.
   report.publicHttps = await session('https://raw.githubusercontent.com/python/cpython/main', async (client) => {
     const { isError, content: [{ text }] } = await client.callTool({ name: 'search', arguments: { words: 'medicamentos' } });
-    assert(isError && text === 'não foi possível ler do acervo: catalog.json', text);
+    assert(isError && (text === 'não foi possível ler do acervo: catalog.json' || /^HTTP Error 5\d\d: /.test(text)), text);
     return { said: text };
   });
 
