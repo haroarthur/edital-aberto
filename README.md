@@ -1,6 +1,6 @@
 # Edital Aberto
 
-Histórico verificável de contratações do Portal Nacional de Contratações Públicas (PNCP), estruturado em arquivos Parquet e consultado localmente por MCP.
+Histórico verificável de contratações do Portal Nacional de Contratações Públicas (PNCP), publicado em um banco DuckLake e consultado localmente por MCP.
 
 ## Uso local
 
@@ -17,7 +17,7 @@ Para extrair documentos, instale também os leitores com `python -m pip install 
 Os comandos principais do pacote são:
 
 - `edital-aberto collect` e `edital-aberto join-day`: coletam respostas do PNCP e fecham cada dia em Parquet.
-- `tables`: gera e atualiza as tabelas derivadas em Parquet a partir das respostas gravadas.
+- `tables`: gera e atualiza o banco DuckLake (`edital.ducklake` e `data/`) a partir das respostas gravadas.
 - `mcp`: inicia o servidor MCP local em stdio para consultar as tabelas publicadas.
 - `edital-aberto documents`: extrai o texto das páginas de documentos publicados.
 
@@ -39,7 +39,7 @@ tables acervo/public --day acervo/responses/AAAA/MM/DD.parquet --report relatori
 
 Em `lists` e `comparisons`, `traversed` diz se todas as páginas foram lidas e `verified`, se os registros cobrem o total do PNCP; o que faltou fica em `gaps`. `backlog` mostra o trabalho pendente e a idade dele em segundos, e `usage`, o que a execução gastou. `linked_lists_waiting_for` mostra as listas de contratações ainda incompletas; a coleta de contratos e atas só começa quando esse campo fica vazio. O coletor escreve as respostas novas em `staged` e o progresso privado em `state.json`, e lê de `public` o que o acervo já tem. Um original de documento não é baixado pelo coletor.
 
-`join-day` junta as respostas locais da data informada em `responses/AAAA/MM/DD.parquet`, sem mudar um arquivo já fechado. Junte o dia quando `ready_to_join` for verdadeiro: as listas dele estão lidas e as contratações abertas, em dia. A coleta posterior grava em uma data ainda não fechada. Os dois comandos não rodam ao mesmo tempo na mesma pasta. Guarde a saída da execução de `collect` em que `ready_to_join` ficou verdadeiro e passe-a em `--report` para que as listas incompletas declaradas entrem no `catalog.json` e apareçam nas respostas do MCP. `tables` publica o dia em `acervo/public`, e a coleta seguinte já o lê de lá.
+`join-day` junta as respostas locais da data informada em `responses/AAAA/MM/DD.parquet`, sem mudar um arquivo já fechado. Junte o dia quando `ready_to_join` for verdadeiro: as listas dele estão lidas e as contratações abertas, em dia. A coleta posterior grava em uma data ainda não fechada. Os dois comandos não rodam ao mesmo tempo na mesma pasta. Guarde a saída da execução de `collect` em que `ready_to_join` ficou verdadeiro e passe-a em `--report` para que as listas incompletas declaradas entrem no banco (`edital.ducklake`) e apareçam nas respostas do MCP. `tables` publica o dia em `acervo/public`, e a coleta seguinte já o lê de lá.
 
 ## Coleta agendada
 

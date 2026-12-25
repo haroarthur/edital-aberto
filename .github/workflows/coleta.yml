@@ -53,13 +53,13 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_OWNER: ${{ vars.HF_OWNER }}
         run: python -m edital_aberto.daily "$RUNNER_TEMP/work" --store "hf:$HF_OWNER"
-      # The index of closed months never changes; keeping it spares a download of the whole of it.
+      # Keeping DuckDB extensions and cached DuckLake data files spares repeated downloads across runs.
       - name: Name what was downloaded
         id: kept
         if: always()
         run: |
           if [ -d ~/.cache/edital-aberto ]; then
-            files=$(cd ~/.cache && find edital-aberto -path '*/index/*' -type f | LC_ALL=C sort)
+            files=$(cd ~/.cache && find edital-aberto -type f | LC_ALL=C sort)
             if [ -n "$files" ]; then echo "key=acervo-$(echo "$files" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"; fi
           fi
       - name: Keep the downloaded files for the next run

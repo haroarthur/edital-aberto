@@ -1,10 +1,10 @@
-"""What the collector needs to know about the archive, read from the index of the published tables."""
+"""What the collector needs to know about the archive, read from the DuckLake records table."""
 from functools import cached_property
 from typing import NamedTuple
 
 import duckdb
 
-from .tables.archive import PARTS, Archive, index_file
+from .tables.archive import attach_lake, catalog_info, load_extensions, parse_source
 
 
 class Entry(NamedTuple):
@@ -22,17 +22,17 @@ class Index:
     def __init__(self, source, spill):
         self.db = duckdb.connect(config={"threads": 2, "memory_limit": "4GB", "temp_directory": str(spill)})
         self.first_day, self.days = None, []
-        archive = Archive(source)
+        remote, _ = parse_source(source)
+        load_extensions(self.db, remote=remote)
         try:
-            catalog = archive.catalog()
-        except FileNotFoundError:
+            attach_lake(self.db, source, alias="lake", read_only=True)
+            catalog = catalog_info(self.db, "lake")
+        except (FileNotFoundError, duckdb.IOException):
             self.db.execute("""CREATE TABLE sightings (control VARCHAR, seen_at TIMESTAMPTZ, digest UBIGINT, publication TIMESTAMP,
-                opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR, history_at TIMESTAMPTZ, filename VARCHAR)""")
+                opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR, history_at TIMESTAMPTZ)""")
         else:
             self.first_day, self.days = catalog["first_day"], catalog["days"]
-            # A record has one whole row in the edition of each month that touched it, so the last file name has the newest.
-            paths = archive.files(index_file(folder, part) for folder in catalog["index"] for part in PARTS)
-            self.db.read_parquet(paths, filename=True).create_view("sightings")
+            self.db.execute("CREATE VIEW sightings AS SELECT * FROM lake.records")
 
     def newest(self):
         return self.db.execute("SELECT strftime(timezone('UTC', max(seen_at)), '%Y-%m-%dT%H:%M:%S.%f+00:00') FROM sightings").fetchone()[0] or ""
@@ -41,12 +41,9 @@ class Index:
         return self.db.execute(f"SELECT min(publication)::DATE::VARCHAR FROM sightings WHERE control LIKE '{CONTROLS['compra']}'").fetchone()[0]
 
     def current(self, among, *args, still="true"):
-        """The newest row of each record that has any row in a condition, when that row also meets it."""
+        """The rows meeting the filter and still-active condition from the merged lake.records table."""
         return {control: Entry(*entry) for control, *entry in self.db.execute(f"""
-            SELECT {ENTRY} FROM (
-                SELECT control, unnest(arg_max(struct_pack(history_at, deadline, digest, publication, opening, mode, status, gone, gone_by), filename))
-                FROM sightings WHERE control IN (SELECT control FROM sightings WHERE {among}) GROUP BY control)
-            WHERE {among} AND {still}""", args * 2).fetchall()}
+            SELECT {ENTRY} FROM sightings WHERE ({among}) AND ({still})""", list(args)).fetchall()}
 
     def known(self, controls):
         return self.current("control IN (SELECT unnest(?))", list(controls)) if controls else {}

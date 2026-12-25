@@ -4,24 +4,22 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 
 ## Tabelas
 
-`tables destino --day responses/AAAA/MM/DD.parquet` lê as respostas de um dia, o índice e as licitações abertas da véspera. Se uma licitação reabre, lê também as tabelas dela. Nunca lê respostas de dias anteriores. `--published` diz onde estão as tabelas da véspera, quando não estão no destino, e recusa um lugar sem catálogo; `--report` traz o resultado da coleta do dia. `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem, e dá os mesmos arquivos.
+`tables destino --day responses/AAAA/MM/DD.parquet` lê as respostas de um dia e mescla por chave no banco DuckLake (`edital.ducklake` + arquivos Parquet em `data/`). Nunca lê respostas de dias anteriores. `--published` diz onde está o banco publicado até a véspera, quando não está no destino, e recusa um lugar sem `edital.ducklake`; `--report` traz o resultado da coleta do dia. `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem, e gera um banco com as mesmas tabelas.
 
 | Arquivo | Conteúdo | Vida |
 | --- | --- | --- |
-| `tables/DIA/ENTIDADE/UF.parquet` | o que o dia leu e mudou, e o valor anterior de cada mudança | fica |
-| `open/DIA/ENTIDADE/UF.parquet` | tudo das licitações que ainda recebem ou vão receber propostas, menos o histórico | só a edição mais nova |
+| `edital.ducklake` | catálogo SQL do DuckLake (transações, versões, metadados `archive`, `records`, `changes` e tabelas por entidade) | reescrito por último a cada dia |
+| `data/main/<entidade>/.../*.parquet` | arquivos Parquet particionados por ano e mês de `seen_at` (e `day` em `changes`), com as colunas tipadas de `model/fields.csv` | mesclados por chave, compactados e limpos após retenção de 7 dias |
 | `fields.csv` | o [dicionário de campos](model.md#campos) | reescrito a cada dia |
-| `index/DIA/00` a `99.parquet` | onde está cada registro: estado, prazo, situação, exclusão e os dias em que mudou | uma edição por mês |
-| `catalog.json` | `build`, a construção do acervo; `first_day`, `last_day`, `days` e `index`; `gaps`, as listas sem resposta; `differences`, as listas incompletas declaradas por `--report`: as de um dia ficam nos dias seguintes, e as comparações sem dia valem só até o próximo `--report`, ou nulo se não restar nenhuma | escrito por último |
 
-- Quem lê segue o `catalog.json`, nunca uma listagem da pasta. A parte do índice são os dois últimos dígitos do CNPJ no número de controle.
-- Dentro de uma construção, só o `catalog.json` é reescrito. Publicar é enviar os arquivos novos, depois o catálogo, e por fim apagar as pastas de `open/` e `index/` que ele deixou de citar. Um dia publicado não se corrige sozinho: refazer tudo cria outra construção, com outro `build`.
-- `days` e a pasta `responses` têm os mesmos dias. Um dia do calendário sem arquivo não é erro: as respostas dele estão no arquivo seguinte.
-- Em `index`, a linha do mês mais novo vale, qualquer que seja o `seen_at`. `seen_at` é a última resposta guardada em que uma lista ou o endereço do registro o mostrou, ou em que o endereço disse que ele não existe. `digest` resume a linha da última lista que o mostrou. `history_at` é a última vez que o histórico foi lido até a última página, com a hora da primeira. O histórico não move `seen_at`.
+- Quem lê anexa `edital.ducklake` em modo somente leitura pelo endereço HTTPS (sem conta nem chave) ou pela pasta local, com `DATA_PATH` apontando para `data/` no mesmo endereço. Mover o acervo para outro host é copiar `edital.ducklake` e `data/` e trocar o endereço em `--data`.
+- Publicar é enviar os arquivos novos em `data/`, depois `fields.csv` e `edital.ducklake` por último, e só então apagar de `data/` os arquivos que nenhuma versão retida cita mais. As versões anteriores ficam retidas por 7 dias para não interromper sessões abertas. Refazer tudo cria outra construção, com outro `build`.
+- `days` (em `archive`) e a pasta `responses` têm os mesmos dias. Um dia do calendário sem arquivo não é erro: as respostas dele estão no arquivo seguinte.
+- Em `records`, há uma linha mesclada por número de controle (`control`). `seen_at` é a última resposta guardada em que uma lista, o endereço do registro ou uma parte dele respondeu, ou em que o endereço disse que ele não existe. `digest` resume a linha da última lista que o mostrou. `history_at` é a última vez que o histórico foi lido até a última página, com a hora da primeira.
 - Um registro fora do PNCP volta quando uma lista o mostra, mesmo com a linha de antes. Se o histórico lido nesse dia ou depois ainda termina em exclusão, ele continua excluído.
-- Um dia só entra depois do último publicado, com todas as respostas do arquivo, qualquer que seja a data delas. Nenhuma pode ser mais velha que as dos dias já publicados, porque o índice fica com a do último arquivo.
-- Há um arquivo por entidade do [modelo](model.md#entidades) e um de `gap`, as lacunas, com uma coluna tipada para cada campo do dicionário. As abertas não têm `event`.
-- Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai das abertas e fica no dia como retirado.
+- Um dia só entra depois do último publicado, com todas as respostas do arquivo, qualquer que seja a data delas. Nenhuma pode ser mais velha que as dos dias já publicados.
+- Há uma tabela por entidade do [modelo](model.md#entidades) e uma de `gap` (lacunas), além de `records`, `changes` e `archive`, com uma coluna tipada para cada campo do dicionário.
+- Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai da tabela atual e fica em `changes` como retirado.
 - Só o PNCP tira um registro ou uma linha, e a tabela abaixo diz como. Qualquer outra resposta é falha: vira lacuna e não apaga nada, mesmo com código 200, se a forma não é a do endereço. Os empenhos vêm em páginas que dizem quantas faltam, e a lista só conta depois de lida a última.
 - Uma falha é lacuna só até o mesmo endereço responder, ainda que com nada.
 - Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior. Um evento do histórico é mudança uma vez, quando o histórico é lido até a última página.
@@ -37,16 +35,16 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 
 ## Consulta
 
-O programa MCP responde por stdio, com DuckDB, direto dos arquivos publicados. Relê o `catalog.json` a cada pergunta e baixa cada outro arquivo inteiro, uma vez, só quando uma pergunta precisa dele.
+O programa MCP responde por stdio, com DuckDB (extensões `ducklake` e `httpfs`), anexando `edital.ducklake` em modo somente leitura direto pelo endereço HTTPS (sem conta nem chave) ou por pasta local. Em seguida fecha o acesso externo (`enable_external_access = false`) e tranca a configuração (`lock_configuration = true`) antes de qualquer consulta.
 
-O que baixou fica no computador para as próximas sessões: em `~/Library/Caches/edital-aberto` no macOS, `%LOCALAPPDATA%\edital-aberto` no Windows e `~/.cache/edital-aberto` no Linux. Quando o catálogo muda, saem as edições de `open/` e `index/` que ele deixou de citar e tudo o que foi baixado há mais de 30 dias. Esse prazo é uma escolha: limita o espaço sem guardar o uso de cada arquivo. A pasta pode ser apagada a qualquer momento. Sem rede, o programa não responde: não há como dizer que a edição guardada ainda é a atual.
+As extensões do DuckDB ficam guardadas em `~/Library/Caches/edital-aberto/extensions` no macOS, `%LOCALAPPDATA%\edital-aberto\extensions` no Windows e `~/.cache/edital-aberto/extensions` no Linux. A pasta pode ser apagada a qualquer momento. Sem rede, o programa não responde a um acervo remoto.
 
 | Ferramenta | Lê |
 | --- | --- |
-| `search`: palavras e filtros de lugar, órgão, modalidade, prazo, valor e benefício, e quem venceu cada item encontrado | as abertas dos estados pedidos; com [período](#período), os dias das contratações dele |
-| `get_tender`: número de controle, de qualquer estado e época | a parte do índice e os dias em que a contratação mudou |
-| `list_changes`: desde uma data | os dias e estados pedidos, até 200 pares de dia e estado |
-| `query`: um `SELECT` sobre as abertas | as abertas dos estados pedidos; com [período](#período), os dias das contratações dele |
+| `search`: palavras e filtros de lugar, órgão, modalidade, prazo, valor e benefício, e quem venceu cada item encontrado | `records`, `purchase`, `item`, `result` e `gap` do banco DuckLake |
+| `get_tender`: número de controle, de qualquer estado e época | `records`, tabelas da contratação e `changes` |
+| `list_changes`: desde uma data | `changes` nos dias e estados pedidos, até 31 dias por vez |
+| `query`: um `SELECT` sobre as abertas ou um período | visões tipadas sobre o banco DuckLake |
 | `fields`: os campos de uma entidade e o significado de cada um | nada: o dicionário vai no programa |
 
 `query` alcança as tabelas do [modelo](model.md), com as colunas tipadas, e as duas formas calculadas, `price` e `contract_item_deduced`. `get_tender` devolve as mesmas, cada linha com o nome da sua.
@@ -68,7 +66,7 @@ Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se 
 - `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.
 - O programa não soma nem tira média de preços. A descrição de `query` manda o assistente agrupar por `tipo` e `unidadeMedida`; o SQL que ele escreve não é conferido.
 
-**Limite.** Uma pergunta lê até 120 dias de um estado e 1.300 dias de estados no total (um estado em um dia), o que dá 48 dias do país inteiro. Contam os dias lidos, inclusive os anteriores a `since`. Um período que pede mais é recusado antes de baixar qualquer coisa, com o `since` mais antigo que cabe; se as contratações dele mudaram em dias demais antes de `since`, é recusado depois de baixar o índice. O limite vem das [medidas](#medidas-com-período).
+**Limite.** Uma pergunta por período lê até 180 dias (elevado do limite anterior de 48 dias do país inteiro após a migração para DuckLake). Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional com limite de 1 GB de memória do leitor.
 
 ## Instalação
 

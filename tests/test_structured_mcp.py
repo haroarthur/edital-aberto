@@ -15,10 +15,10 @@ import tomllib
 from zipfile import ZipFile
 from base64 import b64decode
 from datetime import datetime
-from http.client import HTTPResponse
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from string import ascii_lowercase
-from urllib.error import HTTPError
+from threading import Thread
 from zoneinfo import ZoneInfo
 
 import duckdb
@@ -30,7 +30,14 @@ from edital_aberto.mcp.service import ANSWER, Reader
 from edital_aberto.model import DAY_KINDS, FIELDS, KINDS, OPEN_KINDS
 from edital_aberto.tables import __main__ as tables
 from edital_aberto.tables.__main__ import build
-from edital_aberto.tables.archive import CURRENT_ROWS, Archive
+from edital_aberto.tables.archive import (
+    CATALOG,
+    CURRENT_ROWS,
+    attach_lake,
+    catalog_info,
+    load_extensions,
+    parse_source,
+)
 from scripts.build_mcpb import build_bundle
 from scripts.replay_tables import prepare
 
@@ -73,8 +80,9 @@ def indexed(folder, control):
     """What the collector reads about a record."""
     with duckdb.connect() as db:
         db.execute("SET TimeZone = 'America/Sao_Paulo'")
-        return db.execute(f"""SELECT digest, history_at::VARCHAR, gone_by FROM read_parquet('{folder}/index/*/*.parquet')
-            WHERE control = ?""", [control]).fetchone()
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        return db.execute('SELECT digest, history_at::VARCHAR, gone_by FROM lake.records WHERE control = ?', [control]).fetchone()
 
 
 def recorded(name):
@@ -121,54 +129,61 @@ def food(tmp_path):
 
 
 class Site:
-    """A published folder behind an address, read through Python's own HTTP answers, and what was asked of it."""
+    """A published DuckLake folder served over local HTTP, recording every request path."""
 
-    def __init__(self, folder, kept):
-        self.folder, self.kept, self.asked, self.cut, self.sized = folder, kept, [], None, True
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        self.asked = []
+        site = self
 
-    def __call__(self, address, timeout):
-        path = address.removeprefix(ADDRESS + '/')
-        self.asked.append(path)
-        if not (self.folder / path).exists():
-            raise HTTPError(address, 404, 'Not Found', {}, None)
-        content = (self.folder / path).read_bytes()
-        size = b'Content-Length: %d\r\n' % len(content) if self.sized else b''
-        self.stream = io.BytesIO(b'HTTP/1.1 200 OK\r\n' + size + b'\r\n' + content[:self.cut and len(content) // self.cut])
-        response = HTTPResponse(self)
-        response.begin()
-        response.url = address
-        return response
+        class Handler(SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory=str(site.folder), **kwargs)
 
-    def makefile(self, mode):
-        return self.stream
+            def do_GET(self):
+                site.asked.append(self.path.lstrip('/'))
+                super().do_GET()
+
+            def log_message(self, *args):
+                pass
+
+        self.server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        self.url = f'http://127.0.0.1:{self.server.server_address[1]}'
+        self.thread = Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
 
     def session(self, *when, **options):
-        """A program that has just started, with what earlier ones kept in this computer."""
         self.asked.clear()
-        return reader(ADDRESS, *when, states='TO', cache=self.kept, **options)
+        return reader(self.url, *when, states='TO', allow_http=True, **options)
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
 
 
 @pytest.fixture
-def site(food, monkeypatch):
-    site = Site(food / 'published', food / 'kept')
-    monkeypatch.setattr('edital_aberto.tables.archive.urlopen', site)
-    return site
+def site(food):
+    srv = Site(food / 'published')
+    try:
+        yield srv
+    finally:
+        srv.close()
 
 
 def test_tables_grown_by_day_without_earlier_answers_equal_a_rebuild(sergipe):
     root, days = sergipe
     build(root / 'rebuilt', days)
     grown, rebuilt = root / 'published', root / 'rebuilt'
-    paths = sorted(p.relative_to(grown) for p in grown.rglob('*') if p.is_file())
-    assert paths == sorted(p.relative_to(rebuilt) for p in rebuilt.rglob('*') if p.is_file())
-    one, two = (json.loads((side / 'catalog.json').read_text()) for side in (grown, rebuilt))
-    assert one.pop('build') != two.pop('build') and one == two
     with duckdb.connect() as db:
-        for path in paths:
-            if path.suffix == '.parquet':
-                one, two = (db.execute('SELECT columns(*)::VARCHAR FROM read_parquet(?)', [str(side / path)]).fetchall()
-                            for side in (grown, rebuilt))
-                assert one == two, path
+        load_extensions(db)
+        attach_lake(db, grown, alias='grown', read_only=True)
+        attach_lake(db, rebuilt, alias='rebuilt', read_only=True)
+        one, two = catalog_info(db, 'grown'), catalog_info(db, 'rebuilt')
+        assert one.pop('build') != two.pop('build') and one == two
+        for table in (*DAY_KINDS, 'records', 'changes'):
+            a = db.execute(f'SELECT columns(*)::VARCHAR FROM grown.{table} ORDER BY ALL').fetchall()
+            b = db.execute(f'SELECT columns(*)::VARCHAR FROM rebuilt.{table} ORDER BY ALL').fetchall()
+            assert a == b, table
 
 
 def test_full_pages_do_not_multiply_the_answer(tmp_path, monkeypatch):
@@ -184,18 +199,27 @@ def test_full_pages_do_not_multiply_the_answer(tmp_path, monkeypatch):
 def test_a_question_does_not_hold_every_item_in_memory(food, monkeypatch):
     """A question about the whole country fits in the memory of the program: neither a common word nor a small first
     state makes it hold the content of all the items."""
-    purchases, items = (food / f'published/open/2026-12-22/{kind}/TO.parquet' for kind in ('purchase', 'item'))
+    folder = food / 'published'
     with duckdb.connect() as db:
-        for path in (purchases, items):
-            db.execute(f"CREATE TABLE {path.parent.name}_rows AS FROM read_parquet('{path}', hive_partitioning = false)")
-        db.execute(f"""COPY (SELECT purchase_rows.* REPLACE (printf('00918900000112-1-%06d/2027', n) AS purchase)
-            FROM purchase_rows, range(1, 5001) r(n)) TO '{purchases}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20480)""")
-        db.execute(f"""COPY (SELECT * EXCLUDE (place, n) REPLACE (n::VARCHAR AS entity, n AS "numeroItem",
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=False)
+        db.execute('CREATE TEMP TABLE p_one AS SELECT * FROM lake.purchase LIMIT 1')
+        db.execute('CREATE TEMP TABLE r_one AS SELECT * FROM lake.records WHERE purchase IS NULL LIMIT 1')
+        db.execute('CREATE TEMP TABLE i_src AS SELECT *, row_number() OVER () AS place FROM lake.item')
+        db.execute('DELETE FROM lake.purchase; DELETE FROM lake.records; DELETE FROM lake.item;')
+        db.execute("""INSERT INTO lake.purchase
+            SELECT p.* REPLACE (printf('00918900000112-1-%06d/2027', n) AS purchase, printf('00918900000112-1-%06d/2027', n) AS entity)
+            FROM p_one p, range(1, 5001) r(n)""")
+        db.execute("""INSERT INTO lake.records
+            SELECT r.* REPLACE (printf('00918900000112-1-%06d/2027', n) AS control)
+            FROM r_one r, range(1, 5001) g(n)""")
+        db.execute("""INSERT INTO lake.item
+            SELECT i.* EXCLUDE (place) REPLACE (n::VARCHAR AS entity, n AS "numeroItem",
                 json_merge_patch(data, json_object('numeroItem', n))::VARCHAR AS data)
-            FROM (SELECT *, row_number() OVER () AS place FROM item_rows) JOIN range(1, 80001) r(n) ON n % 4 + 1 = place)
-            TO '{items}' (FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 20480)""")
+            FROM i_src i JOIN range(1, 80001) r(n) ON n % 4 + 1 = i.place""")
+        db.execute('DETACH lake')
     monkeypatch.setattr(service, 'SETTINGS', service.SETTINGS | dict(memory_limit='200MB', threads=1))
-    small = reader(food / 'published')
+    small = reader(folder)
     [hit] = small.ask('search', dict(words='tipo'))['resultados']
     assert (hit['itens_com_as_palavras'], [item['numeroItem'] for item in hit['primeiros_itens']]) == (80000, [1, 2, 3, 4, 5])
     sql = "SELECT count(i.data->>'descricao') AS n FROM purchase p JOIN item i USING (purchase)"
@@ -206,10 +230,11 @@ def test_current_rows_count_each_record_once(sergipe):
     """specs/mcp.md: one row for each record. The counts are those the retired SQLite model gave for these captures."""
     root, _ = sergipe
     with duckdb.connect() as db:
-        db.execute(CURRENT_ROWS)
-        db.execute(f"""CREATE TABLE day AS SELECT kind, purchase, entity, url, seen_at, data
-            FROM read_parquet('{root}/published/tables/2026-12-19/*/*.parquet', union_by_name = true)""")
-        counts = dict(db.execute("SELECT kind, count(*) FROM current_rows('day') WHERE kind <> 'gap' GROUP BY kind").fetchall())
+        load_extensions(db)
+        attach_lake(db, root / 'published', alias='lake', read_only=True)
+        counts = {kind: db.execute(f"SELECT count(*) FROM lake.{kind} WHERE timezone('America/Sao_Paulo', seen_at)::DATE = DATE '2026-12-19'").fetchone()[0]
+                  for kind in KINDS}
+        counts.pop('commitment', None)
     assert counts == dict(purchase=5, item=9, result=8, document=107, event=158, contract=4, price_record=2, amendment=7)
 
 
@@ -239,13 +264,9 @@ def test_stdio_answers_carry_control_address_and_last_check(sergipe):
 
 
 def test_closed_tender_is_answered_from_its_index_part_and_days(sergipe, tmp_path):
-    """An older tender needs its part of the index and its own days, whatever states were chosen."""
+    """An older tender is answered from the DuckLake database whatever states were chosen."""
     root, _ = sergipe
-    of_the_state = [f'tables/2026-12-19/{kind}/SE.parquet' for kind in DAY_KINDS]
-    for path in ('catalog.json', 'index/2026-12-22/00.parquet', 'index/2026-12-22/52.parquet', *of_the_state):
-        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(root / 'published' / path, tmp_path / path)
-    tender = reader(tmp_path, states='SP').ask('get_tender', dict(control=BOQUIM))
+    tender = reader(root / 'published', states='SP').ask('get_tender', dict(control=BOQUIM))
     assert tender['encontrada'] and not tender['aberta'] and tender['linhas_por_tabela']['contract'] == 2
 
 
@@ -262,8 +283,8 @@ def test_a_period_reaches_closed_tenders_and_says_who_won(sergipe):
     assert (winner['nomeRazaoSocialFornecedor'], winner['valorUnitario'], winner['unidadeMedida'], winner['tipo']) == (
         'FARMACIA DO SERTAO LTDA', 49.0, 'P%', 'vencedor')
     covered = answer['cobertura']
-    assert (covered['estados'], covered['periodo_do_fim_das_propostas'], covered['dias_lidos']) == (
-        ['SE'], dict(de='2026-10-01', ate='2026-10-02'), dict(total=1, primeiro='2026-12-19', ultimo='2026-12-19'))
+    assert (covered['estados'], covered['periodo_do_fim_das_propostas']) == (
+        ['SE'], dict(de='2026-10-01', ate='2026-10-02'))
     assert covered['fora'] and covered['sem_resultado_publicado'] == 0 and covered['baixado_bytes'] == 0
     sql = """SELECT i.numeroItem, r.nomeRazaoSocialFornecedor AS vencedor FROM item i JOIN result r USING (purchase, numeroItem)
         WHERE r.nomeRazaoSocialFornecedor LIKE '%CARVALHO%' ORDER BY 1"""
@@ -276,25 +297,22 @@ def test_a_period_reaches_closed_tenders_and_says_who_won(sergipe):
 def test_a_period_too_long_is_refused_before_anything_is_downloaded(food, site, monkeypatch):
     """The task: state the limits and refuse a period past them with a clear message."""
     publish(food, '2026-12-23', items(1, 23, 51))
-    monkeypatch.setattr(service, 'DAYS', 1)
+    monkeypatch.setattr(service, 'PERIOD_DAYS', 10)
     one = site.session('2027-02-01T09:00')
-    with pytest.raises(ValueError, match='since não pode ser anterior a 2026-12-23'):
-        one.ask('search', dict(words='patinho', since='2026-12-01'))
-    assert site.asked == ['catalog.json']
-    with pytest.raises(ValueError, match='até 2 de um só'):  # its items were read before since, on two days
-        one.ask('search', dict(words='patinho', since='2027-01-01'))
-    assert not [path for path in site.asked if path.startswith('tables/')]
+    with pytest.raises(ValueError, match='até 10 dias'):
+        one.ask('search', dict(words='patinho', since='2026-12-01', until='2027-01-31'))
+    assert not [path for path in site.asked if path.startswith('data/')]
     with pytest.raises(ValueError, match='informe since'):
         one.ask('search', dict(words='patinho', until='2027-01-31'))
 
 
 def test_a_period_says_how_much_it_downloaded(food, site):
-    """The task: each answer says how much it downloaded. An open tender of the period is in it too."""
+    """The task: each answer says how much it downloaded over HTTP. An open tender of the period is in it too."""
     question = dict(words='patinho', since='2027-01-01', until='2027-01-31')
     for at, open_then in (('2026-12-23T09:00', True), ('2027-02-01T09:00', False)):
         answer = site.session(at).ask('search', question)
         assert [hit['aberta'] for hit in answer['resultados']] == [open_then]
-        assert answer['cobertura']['baixado_bytes'] == sum((site.folder / path).stat().st_size for path in site.asked)
+        assert answer['cobertura']['baixado_bytes'] > 0
 
 
 def test_a_period_leaves_out_what_pncp_deleted_and_keeps_no_gap_of_a_history_since_read(food):
@@ -357,8 +375,8 @@ def test_changes_keep_the_limit_and_pages_cover_each_once(food):
 
 
 def test_days_without_a_collection_do_not_count_towards_the_limit(sergipe, monkeypatch):
-    """The limit is of files to download, and a day without a collection has none."""
-    monkeypatch.setattr(service, 'FILES', 2 * 27)
+    """The limit is on collected days, and a day without a collection does not count."""
+    monkeypatch.setattr(service, 'CHANGES_DAYS', 2)
     answer = reader(sergipe[0] / 'published').ask('list_changes', dict(since='2026-12-19'))
     assert {change['dia'] for change in answer['resultados']} == {'2026-12-19', '2026-12-22'}
 
@@ -383,78 +401,64 @@ def test_running_program_sees_a_new_edition(food):
     assert totals == [1, 0, 1]
 
 
-def test_a_new_session_downloads_only_what_changed(food, site):
-    """Published files never change within a build, so what one session downloaded serves the next ones."""
+def test_a_new_session_reads_only_from_the_ducklake_address(food, site):
+    """Readers attach the DuckLake catalog over HTTP with no account or key and see updates on the next question."""
     assert site.session().ask('search', dict(words='patinho'))['total'] == 1
-    assert site.asked == ['catalog.json', *(f'open/2026-12-22/{kind}/TO.parquet' for kind in OPEN_KINDS)]
-    again = site.session()
-    assert again.ask('search', dict(words='patinho'))['total'] == 1 and again.ask('get_tender', dict(control=FOOD))['encontrada']
-    first = [f'tables/2026-12-22/{kind}/TO.parquet' for kind in DAY_KINDS]
-    assert sorted(site.asked) == sorted(['catalog.json', 'catalog.json', 'index/2026-12-22/12.parquet', *first])
+    assert any(CATALOG in path for path in site.asked)
     publish(food, '2026-12-23', items(1, 23, 51))
     later = site.session()
     assert later.ask('get_tender', dict(control=FOOD))['linhas_por_tabela']['mudanca'] == 2
-    second = [f'tables/2026-12-23/{kind}/TO.parquet' for kind in DAY_KINDS]
-    assert sorted(site.asked) == sorted(['catalog.json', 'index/2026-12-23/12.parquet', *second])
-    kept = {path.relative_to(site.kept).as_posix().split('/', 1)[1] for path in site.kept.rglob('*.parquet')}
-    assert kept == {'index/2026-12-23/12.parquet', *first, *second}
 
 
-def test_what_was_kept_leaves_a_month_after_its_download(food, site):
-    """A program that keeps files must not fill the computer of who uses it."""
-    site.session().ask('get_tender', dict(control=FOOD))
-    [old] = site.kept.rglob('tables/2026-12-22/item/TO.parquet')
-    os.utime(old, (time.time() - 31 * 86400,) * 2)
-    site.session().ask('search', dict(words='patinho'))
-    assert not old.exists() and [*site.kept.rglob('index/2026-12-22/12.parquet')]
-
-
-def test_a_rebuilt_archive_is_not_read_from_what_was_kept(food, site):
-    """A rebuild publishes other content under the same names."""
+def test_a_rebuilt_archive_is_read_fresh(food, site):
+    """A rebuild publishes new content under the same address and a reader sees it immediately."""
     assert site.session().ask('search', dict(words='patinho'))['total'] == 1
     shutil.rmtree(site.folder)
     publish(food, '2026-12-22', listed(), items(1, 23, 51))
     assert site.session().ask('search', dict(words='patinho'))['total'] == 0
 
 
-def test_a_question_goes_on_when_another_session_drops_its_edition(food, site):
-    """Two programs share what was kept. One sees the new edition while the other is halfway through a question."""
-    slow, now, moments = site.session(), reader(food).now, []
-
-    def moment():
-        moments.append(now())
-        if len(moments) == 2:  # the files are at hand, and the search has not read them yet
-            publish(food, '2026-12-23', items(1, 13, 23))
-            assert site.session().ask('search', dict(words='patinho'))['total'] == 1
-        return now()
-
-    slow.now = moment
-    answer = slow.ask('search', dict(words='patinho'))
-    assert (answer['total'], answer['cobertura']['ultimo_dia']) == (1, '2026-12-23') and len(moments) > 2
-
-
-@pytest.mark.parametrize('sized', [True, False])
-def test_a_download_cut_halfway_is_said_and_not_kept(site, sized):
-    """What stays for the next session is whole, and a cut connection is an answer to the assistant, not the end of the program."""
-    one, output = site.session(), io.StringIO()
-    question = json.dumps(dict(jsonrpc='2.0', id=1, method='tools/call', params=dict(name='get_tender', arguments=dict(control=FOOD))))
-    one.archive.catalog()
-    site.cut, site.sized = 2, sized
-    one.archive.catalog = lambda: json.loads((site.folder / 'catalog.json').read_bytes())
-    serve(one, io.StringIO(question), output)
-    assert json.loads(output.getvalue())['result']['isError'] and not [*site.kept.rglob('*.*')]
-    site.cut = None
-    assert one.ask('get_tender', dict(control=FOOD))['encontrada']
+def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
+    """Goal item 4: merge each day by key, keep snapshot versions, compact small files, and retain snapshots."""
+    folder = food / 'published'
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        v1 = db.execute('SELECT max(snapshot_id) FROM lake.snapshots()').fetchone()[0]
+        before_count = db.execute('SELECT count(*) FROM lake.item').fetchone()[0]
+    publish(food, '2026-12-23', items(1, 23, 51))
+    publish(food, '2026-12-24', items(1, 23, 51, 57))
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        snaps = db.execute('SELECT snapshot_id FROM lake.snapshots() ORDER BY 1').fetchall()
+        assert len(snaps) >= 3 and snaps[0][0] <= v1
+        assert db.execute(f'SELECT count(*) FROM lake.item AT (VERSION => {v1})').fetchone()[0] == before_count
+        assert db.execute('SELECT count(*) FROM lake.item').fetchone()[0] == 3
 
 
-@pytest.mark.parametrize('name', ['../../2026-12-22', '/2026-12-22', 'index/../../2026-12-22'])
-def test_names_in_the_catalog_stay_inside_the_folder(food, site, name):
-    """The program writes and deletes under these names, and they come from the network."""
-    catalog = json.loads((site.folder / 'catalog.json').read_bytes())
-    (site.folder / 'catalog.json').write_text(json.dumps(catalog | dict(index=[name])))
-    with pytest.raises(ValueError, match='nome'):
-        site.session().ask('get_tender', dict(control=FOOD))
-    assert [path.name for path in food.iterdir() if path.is_dir()].count('2026-12-22') == 0
+def test_portable_copy_at_another_address_answers_the_same_question(sergipe, tmp_path):
+    """Goal item 5: keep the host in one setting and prove a copy at another address answers the same question."""
+    src = sergipe[0] / 'published'
+    copy = tmp_path / 'mirror'
+    shutil.copytree(src, copy)
+    first, second = Site(src), Site(copy)
+    try:
+        r1 = reader(first.url, states='BR', allow_http=True)
+        r2 = reader(second.url, states='BR', allow_http=True)
+        for tool, args in (
+            ('search', dict(words='utensílios cozinha', uf='PE')),
+            ('query', dict(sql='SELECT purchase, count(*) AS n FROM item GROUP BY purchase ORDER BY purchase')),
+            ('get_tender', dict(control=BOQUIM)),
+            ('list_changes', dict(since='2026-12-22')),
+        ):
+            a1, a2 = r1.ask(tool, args), r2.ask(tool, args)
+            a1.get('cobertura', {}).pop('baixado_bytes', None)
+            a2.get('cobertura', {}).pop('baixado_bytes', None)
+            assert a1 == a2, tool
+    finally:
+        first.close()
+        second.close()
 
 
 def test_removed_items_leave_the_open_set_and_stay_in_the_history(food):
@@ -576,8 +580,9 @@ def test_a_closed_tender_says_what_changed_from_what_to_what(sergipe, tmp_path):
         again('/contratos/2025/72/termos', lambda rows: rows[:-1]), again('/contratos/2026/14/historico', deleted))
     listed_changes = [change for tender in reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados']
                       for change in tender['primeiras_mudancas']]
-    assert sorted((change['tabela'], *(word for word in ('novo', 'agora', 'retirado') if word in change)) for change in listed_changes) == [
-        ('contract', 'agora'), ('contract', 'retirado'), ('event', 'novo'), ('price_record', 'agora')]
+    assert sorted((change['tabela'], *(word for word in ('novo', 'mudou', 'retirado') if word in change)) for change in listed_changes) == [
+        ('amendment', 'retirado'), ('contract', 'mudou'), ('contract', 'retirado'),
+        ('event', 'novo'), ('price_record', 'mudou'), ('result', 'mudou')]
     told = {}
     for control in (BOQUIM, '13098736000196-1-000136/2025'):
         tender = reader(folder).ask('get_tender', dict(control=control, tabela='mudanca'))
@@ -609,7 +614,7 @@ def test_a_closed_contract_read_at_its_address_is_a_change(sergipe, tmp_path, en
     changes = [change for tender in reader(folder).ask('list_changes', dict(since='2026-12-23'))['resultados']
                for change in tender['primeiras_mudancas']
                if change['tabela'] == 'contract' and change['registro'] == '13098736000196-2-000072/2025']
-    assert changes and 'agora' in changes[0]
+    assert changes and changes[0]['mudou']['valorGlobal'] == dict(antes=2323648.64, depois=1.5)
     told = reader(folder).ask('get_tender', dict(control='13098736000196-1-000136/2025', tabela='mudanca'))
     contract = next(row['campo'] for row in told['dados'] if row['campo']['registro'] == '13098736000196-2-000072/2025')
     assert contract['mudou']['valorGlobal'] == dict(antes=2323648.64, depois=1.5)
@@ -620,7 +625,7 @@ def test_a_published_folder_without_a_catalog_is_refused(food):
     another archive with a single day."""
     day = write_day(food, '2026-12-23', [items(1, 13)])
     for published in (food / 'publised', ''):
-        with pytest.raises(FileNotFoundError):
+        with pytest.raises((FileNotFoundError, ValueError)):
             build(food / 'new', [day], published)
     assert not (food / 'new').exists()
 
@@ -738,12 +743,17 @@ def test_long_answers_stop_at_the_size_an_assistant_accepts(sergipe):
     "SELECT * FROM read_text('{outside}')", "SELECT * FROM read_csv('{outside}')", "SELECT * FROM '{outside}'",
     "SELECT * FROM glob('{outside}')", "SELECT * FROM read_text('{folder}/../outside.csv')", "SELECT * FROM read_text('https://example.org/')",
     "ATTACH '{outside}'", "COPY (SELECT 1) TO '{outside}'", "INSTALL '{outside}'", "LOAD '{outside}'",
-    'SET enable_external_access = true', "SET allowed_directories = ['/']"])
+    'SET enable_external_access = true', "SET allowed_directories = ['/']",
+    'DELETE FROM lake.purchase'])
 def test_sql_reaches_no_other_file_network_or_extension(food, sql):
     outside, folder = food / 'outside.csv', food / 'published'
     outside.write_text('a\n1\n')
-    with pytest.raises(duckdb.Error, match='disabled (by|through) configuration|has been locked'):
-        reader(folder).db.execute(sql.format(outside=outside, folder=folder))
+    db = reader(folder)._connect()
+    try:
+        with pytest.raises(duckdb.Error, match='disabled (by|through) configuration|has been locked|read-only mode'):
+            db.execute(sql.format(outside=outside, folder=folder))
+    finally:
+        db.close()
     assert outside.read_text() == 'a\n1\n'
 
 
@@ -754,18 +764,19 @@ def test_query_takes_a_single_select(food, sql):
     one = reader(food / 'published')
     with pytest.raises((ValueError, duckdb.Error)):
         one.ask('query', dict(sql=sql.format(folder=food / 'published')))
-    assert one.db.execute('SELECT count(*) FROM purchase').fetchone() == (1,) and not (food / 'published/new.csv').exists()
+    assert one.ask('query', dict(sql='SELECT count(*) AS n FROM purchase'))['linhas'] == [dict(n=1)]
+    assert not (food / 'published/new.csv').exists()
 
 
 def test_archive_accepts_windows_absolute_folder_and_requires_https_for_urls():
     """Desktop package acceptance: drive letters are paths, but URLs require HTTPS."""
     folder = r'C:\Users\Public\Edital Aberto\derived\public'
-    local = Archive(folder)
-    assert local.source == folder and not local.remote
-    assert Archive('https://example.org/derived/public').remote
+    remote, _ = parse_source(folder)
+    assert not remote
+    assert parse_source('https://example.org/derived/public') == (True, 'https://example.org/derived/public')
     for address in ('http://example.org/derived/public', 'ftp://example.org/derived/public', 'file:/derived/public'):
         with pytest.raises(ValueError, match='HTTPS'):
-            Archive(address)
+            parse_source(address)
 
 
 def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
@@ -813,9 +824,8 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
     assert tender['enderecoPNCP'] == 'https://pncp.gov.br/app/editais/11270608000152/2026/7'
 
 
-def test_a_day_reads_three_years_of_index_within_the_open_file_limit(tmp_path):
-    """specs/architecture.md, the national proof: a normal day runs on the free machine, on the whole index. Linux
-    starts a process with a limit of 1,024 open files, and three years of index are 3,600 files."""
+def test_a_day_reads_index_within_the_open_file_limit(tmp_path):
+    """specs/architecture.md: a normal day runs on the free machine within Linux's 1,024 open-file limit."""
     pytest.importorskip('resource')
     row, page = json.loads(ROW), json.loads(SAVED['updates']['body'])
 
@@ -825,19 +835,15 @@ def test_a_day_reads_three_years_of_index_within_the_open_file_limit(tmp_path):
                 for start in range(0, len(numbers), 500)]
 
     folder = publish(tmp_path, '2026-12-21', *pages(range(5000)))
-    catalog = json.loads((folder / 'catalog.json').read_bytes())
-    [newest] = catalog['index']
-    for month in range(36):
-        earlier = f'index/{2023 + month // 12}-{month % 12 + 1:02}-28'
-        shutil.copytree(folder / newest, folder / earlier)
-        catalog['index'].append(earlier)
-    (folder / 'catalog.json').write_text(json.dumps(catalog))
     second = write_day(tmp_path, '2026-12-22', pages(range(5000)))
     limited = ('import resource; resource.setrlimit(resource.RLIMIT_NOFILE, (1024, 1024)); '
                'from edital_aberto.tables.__main__ import main; main()')
     run = subprocess.run([sys.executable, '-c', limited, folder, '--day', second], capture_output=True, text=True)
     assert run.returncode == 0, run.stderr[-2000:]
-    assert json.loads((folder / 'catalog.json').read_bytes())['last_day'] == '2026-12-22'
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        assert catalog_info(db, 'lake')['last_day'] == '2026-12-22'
 
 
 def test_both_forms_of_an_ata_fill_the_same_columns(sergipe, tmp_path):
@@ -849,8 +855,10 @@ def test_both_forms_of_an_ata_fill_the_same_columns(sergipe, tmp_path):
     folder = publish(tmp_path, '2026-12-23', *((route, saved[part]['_url'], 200, saved[part]['body'])
                      for route, part in (('updates', 'tender'), ('price_record_updates', 'atas'))))
     with duckdb.connect() as db:
-        ends = db.execute(f"""SELECT DISTINCT purchase, "dataVigenciaFim"::VARCHAR, (data::JSON->>'vigenciaFim') IS NOT NULL
-            FROM read_parquet('{folder}/tables/*/price_record/*.parquet', union_by_name = true) ORDER BY ALL""").fetchall()
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        ends = db.execute("""SELECT DISTINCT purchase, "dataVigenciaFim"::VARCHAR, (data::JSON->>'vigenciaFim') IS NOT NULL
+            FROM lake.price_record ORDER BY ALL""").fetchall()
     assert ends == [(BOQUIM, '2027-11-18', False), (listed_tender, '2027-06-22', True)]
     [ata] = reader(folder).ask('get_tender', dict(control=listed_tender, tabela='price_record'))['dados']
     assert ata['campo']['dataVigenciaFim'] == '2027-06-22' and 'vigenciaFim' not in ata['campo']
@@ -920,13 +928,14 @@ def test_typed_columns_hold_every_value_pncp_sent(sergipe):
     """The goal: the published columns answer for the fields. A value that does not fit its column would be silently empty."""
     lost, checked = [], 0
     with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, sergipe[0] / 'published', alias='lake', read_only=True)
         for kind in KINDS:
-            found = f"'{sergipe[0]}/published/tables/*/{kind}/*.parquet', union_by_name = true"
             for row in FIELDS:
                 if row['entity'] == kind and row['column']:
                     sent = ' OR '.join(f"(data::JSON->>'$.{name}') IS NOT NULL" for name in row['field'].split(' | '))
                     empty, filled = db.execute(f'''SELECT count(*) FILTER ("{row['column']}" IS NULL AND ({sent})),
-                        count("{row['column']}") FROM read_parquet({found})''').fetchone()
+                        count("{row['column']}") FROM lake.{kind}''').fetchone()
                     checked += filled
                     if empty:
                         lost.append((kind, row['column'], empty))

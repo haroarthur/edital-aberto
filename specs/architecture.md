@@ -42,9 +42,9 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 ## O trabalho segue o que mudou
 
 - **A cada hora**, a execução só coleta e lê documentos. Deixa as respostas e as páginas ao lado do estado.
-- **Uma vez por dia**, quando as abertas do dia fechado estão em dia, as respostas viram um arquivo do registro e alimentam as tabelas. As páginas do dia entram no registro e alimentam o índice. O conjunto de abertas, um arquivo por entidade e estado, é regravado.
-- **Uma vez por mês**, os arquivos diários do índice da busca são unidos em um só, ordenado. Os do registro e os das tabelas ficam como estão: unir as tabelas faria cada pergunta sobre uma contratação antiga baixar o mês inteiro do estado dela.
-- **Refazer tudo** é o mesmo SQL aplicado ao registro inteiro, um dia de cada vez. Serve para recuperar, corrigir ou acrescentar uma coluna, nunca para o trabalho diário. As tabelas refeitas têm de ser iguais às do dia a dia.
+- **Uma vez por dia**, quando as abertas do dia fechado estão em dia, as respostas viram um arquivo do registro e são mescladas por chave no banco DuckLake (`edital.ducklake` + arquivos Parquet em `data/`). Os arquivos pequenos são compactados, as versões anteriores ficam retidas por sete dias para sessões abertas, e os arquivos antigos só saem depois que o catálogo novo é enviado. As páginas do dia entram no registro e alimentam o índice.
+- **Uma vez por mês**, os arquivos diários do índice da busca são unidos em um só, ordenado. O registro fica como está.
+- **Refazer tudo** é o mesmo SQL aplicado ao registro inteiro, um dia de cada vez, gerando um novo banco DuckLake. Serve para recuperar, corrigir ou acrescentar uma coluna, nunca para o trabalho diário. As tabelas refeitas têm de ser iguais às do dia a dia.
 
 Em 100 execuções ao longo de cinco dias simulados, com dados montados a partir de respostas reais, a transformação levou em média 0,099 s por execução no primeiro dia e 0,083 s no quinto. Refazer tudo de hora em hora baixaria o registro inteiro 24 vezes por dia: 180 GB por dia depois do primeiro ano (projetado).
 
@@ -159,8 +159,8 @@ Uma amostra menor serve para falhar antes, não para aprovar.
 | Decisão | Por quê | O que a faria mudar |
 | --- | --- | --- |
 | Guardar a resposta como veio, sem tabela por entidade no registro | As tabelas refazem-se das respostas; um campo ou uma rota nova não muda o formato | - |
-| Parquet lido com DuckDB, sem servidor | Formato aberto; a consulta roda em quem lê e não custa ao projeto | Consultas lentas demais, medidas em escala nacional |
-| Registro em conjunto de dados do Hugging Face, um arquivo por dia; derivados e estado em um bucket | Gratuito para dados públicos; poucas versões por ano; o bucket sobrescreve sem acumular versões | Um limite de espaço. O registro então vai para os Releases do GitHub, sem limite total publicado |
+| Banco DuckLake (catálogo `edital.ducklake` + Parquet em `data/`) lido com DuckDB, sem servidor | Substitui os arquivos por dia e por estado, `index/`, `open/` e `catalog.json`. Formato aberto com transações, histórico de versões e leitura por endereço HTTPS sem conta nem chave; reduz em mais de 20 vezes o volume baixado em perguntas nacionais por período | Consultas lentas demais em escala nacional, ou necessidade de múltiplos escritores simultâneos |
+| Registro em conjunto de dados do Hugging Face, um arquivo por dia; banco DuckLake e estado em buckets | Gratuito para dados públicos; o endereço do host fica em uma única configuração e mover o banco é copiar `edital.ducklake` e `data/` para outro endereço | Um limite de espaço no Hugging Face. O host de reserva escolhido é o Cloudflare R2 (cerca de US$ 1/mês após um ano, exige domínio próprio; nada é contratado sem nova aprovação) |
 | Coleta como um comando comum, iniciado de hora em hora pelo GitHub Actions | Gratuito para repositório público, com cada execução à vista nele; o mesmo comando roda em qualquer Linux | Uma restrição do GitHub, ou uma máquina gratuita melhor |
 | MCP local, só leitura, sem modelo de IA do projeto | Custo não cresce com leitores; o assistente de quem lê já raciocina | Pedido real de acesso pelo celular |
 | Busca por palavras em trechos curtos, com formulações escritas pelo assistente | Em 1.336 editais, achou 86% das correspondências conhecidas com 5 formulações e 92% com 13; a frase do usuário achou 45%. Nenhuma pessoa conferiu o gabarito | Ganho de vetores provado em dados nacionais |

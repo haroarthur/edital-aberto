@@ -1,16 +1,15 @@
--- What the day changed: its rows, the new index rows and the new open tenders.
--- Given: the tables of answers.sql, with before complete, and the variables day and next_day.
+-- What the day changed: its reconciled state, its diff rows and its updated index rows.
+-- Given: the tables of answers.sql, with `before` loaded from lake entity tables, and the variables day and next_day.
 
 CREATE VIEW both_days AS SELECT kind, purchase, entity, url, seen_at, data FROM before
 UNION ALL SELECT kind, purchase, entity, url, seen_at, data FROM today WHERE kind <> 'event' OR data IS NULL;
 CREATE TABLE state AS FROM current_rows('both_days');
 
--- A key only the own address has is not a change: NULL <> value is NULL. A closed record with no earlier row is.
+-- A key only the own address has is not a change: NULL <> value is NULL.
 CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR <> (new->field)::VARCHAR)) > 0;
 
 -- A row changed when its content is not what the archive had. Two list rows are compared by digest. An event is news
--- once, when its history is read whole. Of a closed tender the archive has no more at hand than the index says: a
--- record's previous value holds only those fields, and its history says which parts changed.
+-- once, when its history is read whole.
 CREATE TABLE day_rows AS
 WITH followed AS (SELECT DISTINCT purchase FROM before),
 compared AS (
@@ -41,6 +40,7 @@ WHERE b.kind NOT IN ('purchase', 'contract', 'price_record', 'gap')
 -- The newest facts of each record the day touched; what the day did not say is carried forward.
 CREATE TABLE index_rows AS
 WITH absences AS (SELECT owner, max(seen_at) AS at FROM answers WHERE outcome = 'absent' GROUP BY owner),
+part_checks AS (SELECT purchase AS control, max(seen_at) AS at FROM today WHERE kind NOT IN ('gap', 'event') GROUP BY purchase),
 touched AS (
     SELECT purchase AS control, NULL AS parent FROM today UNION SELECT owner, purchase FROM today WHERE owner <> purchase
     UNION SELECT control, purchase FROM records WHERE purchase IN (SELECT purchase FROM tenders)
@@ -54,7 +54,7 @@ touched AS (
     FROM touched t LEFT JOIN known k USING (control) LEFT JOIN records r USING (control)
     LEFT JOIN deletions d ON d.owner = t.control LEFT JOIN absences a ON a.owner = t.control
 )
-SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, absent_at) AS seen_at,
+SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, absent_at, p.at) AS seen_at,
        coalesce(r.digest, k.digest) AS digest, coalesce(r.publication, k.publication) AS publication,
        coalesce(r.opening, k.opening) AS opening, coalesce(r.deadline, k.deadline) AS deadline,
        coalesce(r.mode, k.mode) AS mode, coalesce(r.status, k.status) AS status,
@@ -63,15 +63,5 @@ SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, abs
        CASE WHEN t.parent IS NULL THEN if(t.control IN (SELECT purchase FROM day_rows),
             list_append(coalesce(k.days, []), getvariable('day')), k.days) END AS days
 FROM settled t JOIN tenders n ON n.purchase = coalesce(t.parent, t.control)
-LEFT JOIN known k USING (control) LEFT JOIN records r USING (control) LEFT JOIN histories h ON h.owner = t.control;
-
--- Histories stay in the daily rows: no question about open tenders reads them, and they would weigh on each download.
-CREATE TABLE open_rows AS
-WITH rows AS (
-    SELECT * FROM open_before ANTI JOIN today USING (purchase)
-    UNION ALL SELECT s.*, uf FROM state s JOIN tenders USING (purchase)
-    ANTI JOIN (FROM index_rows WHERE gone_by IN ('history', 'address')) g ON g.control = s.purchase
-)
-SELECT r.* FROM rows r SEMI JOIN (
-    SELECT purchase FROM rows WHERE kind = 'purchase' AND (data->>'situacaoCompraId') = '1'
-      AND try_cast(data->>'dataEncerramentoProposta' AS TIMESTAMP) > getvariable('next_day')) USING (purchase);
+LEFT JOIN known k USING (control) LEFT JOIN records r USING (control) LEFT JOIN histories h ON h.owner = t.control
+LEFT JOIN part_checks p ON p.control = t.control AND t.parent IS NULL;

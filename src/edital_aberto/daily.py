@@ -23,7 +23,7 @@ from .pncp import client, endpoints as e
 from .pncp.identifiers import canonical_json
 from .stores import open_stores
 from .tables.__main__ import kept_differences
-from .tables.archive import CATALOG, open_folder
+from .tables.archive import CATALOG, DATA_DIR, attach_lake, catalog_info, load_extensions, parse_source, referenced_files
 
 # PNCP's maintenance starts at this hour of Brazil and lasts one hour (LAI request 18002.015781/2026-20).
 MAINTENANCE_HOUR = 4
@@ -89,21 +89,28 @@ def save(store, originals, work, held):
         path.unlink()
 
 
-def read_catalog(public, work):
+def read_catalog(public, address):
     if CATALOG not in public.list(CATALOG):
         return None
-    public.download([(CATALOG, work / "catalog.json")])
-    return json.loads((work / "catalog.json").read_bytes())
+    remote, _ = parse_source(address)
+    with duckdb.connect() as db:
+        load_extensions(db, remote=remote)
+        attach_lake(db, address, alias="lake", read_only=True)
+        return catalog_info(db, "lake")
 
 
 def publish(public, out):
-    """The catalog goes after every file it names, and only then do the folders it dropped leave."""
-    public.upload([(path, path.relative_to(out).as_posix()) for path in files_under(out) if path.name != CATALOG])
+    """New data files go first, then the DuckLake catalog last, and only then do unreferenced files leave."""
+    existing = public.list(f"{DATA_DIR}/")
+    data_files = [(path, path.relative_to(out).as_posix()) for path in files_under(out)
+                  if path.relative_to(out).as_posix().startswith(f"{DATA_DIR}/")]
+    public.upload([(path, key) for path, key in data_files if key not in existing])
+    extras = [(out / name, name) for name in ("fields.csv",) if (out / name).exists()]
+    if extras:
+        public.upload(extras)
     public.upload([(out / CATALOG, CATALOG)])
-    catalog = json.loads((out / CATALOG).read_bytes())
-    named = {open_folder(catalog["last_day"]), *catalog["index"]}
-    public.delete({key for key in public.list("open/") | public.list("index/")
-                   if "/".join(key.split("/")[:2]) not in named})
+    kept = referenced_files(out / CATALOG)
+    public.delete({key for key in public.list(f"{DATA_DIR}/") if key not in kept})
 
 
 def tables(*arguments):
@@ -133,7 +140,7 @@ def finish_days(work, record, public, address):
         day = date.fromisoformat(folder.name)
         joined = record_path(work, day)
         key = joined.relative_to(work).as_posix()
-        catalog = read_catalog(public, work)
+        catalog = read_catalog(public, address)
         if not catalog or catalog["last_day"] < folder.name:
             if not joined.exists():
                 continue
@@ -307,7 +314,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
     closing = local.replace(hour=MAINTENANCE_HOUR, minute=0, second=0, microsecond=0)
     closing += timedelta(days=1) if local >= closing else timedelta()
     maintenance = local.hour == MAINTENANCE_HOUR or closing - local < MARGIN
-    catalog = read_catalog(public, work)
+    catalog = read_catalog(public, address)
     if not (work / "state.json").exists() and not catalog and not keys and not maintenance:
         try:
             probe(transport, day)
@@ -348,7 +355,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
         differences = work / "differences.json"
         before = json.loads(differences.read_bytes()) if differences.exists() else None
         differences.write_text(json.dumps(kept_differences(before, report["gaps"]["differences"], None)))
-        catalog = read_catalog(public, work)
+        catalog = read_catalog(public, address)
         if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
             due = day.weekday() < 5 and not (work / "second_reading.json").exists()
             # A second reading that no longer fits before the maintenance takes the day with it to a later run.

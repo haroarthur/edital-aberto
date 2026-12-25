@@ -39,11 +39,20 @@ class Machines:
                 for path in sorted((self.store / name).rglob("*")) if path.is_file()}
 
     def catalog(self):
-        return json.loads((self.store / "public/catalog.json").read_bytes())
+        from edital_aberto.tables.archive import attach_lake, catalog_info, load_extensions
+        with duckdb.connect() as db:
+            load_extensions(db)
+            attach_lake(db, self.store / "public", alias="lake", read_only=True)
+            return catalog_info(db, "lake")
 
     def open_controls(self):
-        files = [str(path) for path in (self.store / "public/open").rglob("*.parquet")]
-        return duckdb.execute("SELECT DISTINCT purchase FROM read_parquet(?) ORDER BY 1", [files]).fetchall()
+        from edital_aberto.tables.archive import attach_lake, load_extensions
+        with duckdb.connect() as db:
+            load_extensions(db)
+            attach_lake(db, self.store / "public", alias="lake", read_only=True)
+            return db.execute("""SELECT control FROM lake.records
+                WHERE purchase IS NULL AND status = 1 AND gone_by IS DISTINCT FROM 'history' AND gone_by IS DISTINCT FROM 'address'
+                ORDER BY 1""").fetchall()
 
     def state(self, name):
         digest = json.loads((self.store / "state/manifest.json").read_bytes()).get(name)
@@ -79,14 +88,14 @@ def test_each_closed_day_enters_the_record_and_the_tables_once(tmp_path, capture
     assert machines.files("record")["responses/2026/12/22.parquet"] == first["responses/2026/12/22.parquet"]
     catalog, open_now = machines.catalog(), machines.open_controls()
     assert catalog["days"] == ["2026-12-22", "2026-12-23"]
-    assert {path.split("/")[1] for path in machines.files("public") if path.startswith(("open/", "index/"))} == {"2026-12-23"}
+    assert "edital.ducklake" in machines.files("public")
 
     daily.rebuild(str(machines.store), tmp_path / "rebuild")
     assert machines.catalog()["build"] != catalog["build"] and machines.catalog()["days"] == catalog["days"]
     assert machines.open_controls() == open_now
 
 
-@pytest.mark.parametrize("dies_at", ["responses/", "open/", "catalog.json"])
+@pytest.mark.parametrize("dies_at", ["responses/", "data/", "edital.ducklake"])
 def test_a_run_that_dies_while_publishing_is_finished_by_the_next(tmp_path, captures, monkeypatch, dies_at):
     """Goal: a killed run is continued by the next; a day whose catalog is missing is published again."""
     machines = Machines(tmp_path, source(captures))
@@ -103,7 +112,7 @@ def test_a_run_that_dies_while_publishing_is_finished_by_the_next(tmp_path, capt
         patch.setattr(stores.Folder, "upload", dying)
         with pytest.raises(Killed):
             machines.run()
-    assert not (machines.store / "public/catalog.json").exists()
+    assert not (machines.store / "public/edital.ducklake").exists()
     recorded = machines.files("record")
 
     machines.pncp.now += timedelta(hours=1)
@@ -174,15 +183,14 @@ def test_a_run_that_reaches_the_maintenance_hour_before_collecting_makes_no_call
     assert machines.run() == 0
     pncp.calls.clear()
     pncp.now = NOW + timedelta(days=1, minutes=17)  # 03:17 in Brasília
-    download = stores.Folder.download
+    read_cat = daily.read_catalog
 
-    def slow(store, pairs):
+    def slow(public, address):
         # The published catalog arrives only after 04:00.
-        if any(key == "catalog.json" for key, _ in pairs):
-            pncp.now = NOW + timedelta(days=1, minutes=65)
-        download(store, pairs)
+        pncp.now = NOW + timedelta(days=1, minutes=65)
+        return read_cat(public, address)
 
-    monkeypatch.setattr(stores.Folder, "download", slow)
+    monkeypatch.setattr(daily, "read_catalog", slow)
     assert machines.run() == 0
     assert pncp.calls == []
 
@@ -298,7 +306,7 @@ def test_a_lost_state_is_recovered_from_the_record_and_the_tables(tmp_path, capt
     assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"] and first.items() <= machines.files("record").items()
 
     shutil.rmtree(machines.store / "state")
-    (machines.store / "public/catalog.json").unlink()
+    (machines.store / "public/edital.ducklake").unlink()
     machines.pncp.calls.clear()
     machines.pncp.now = NOW + timedelta(days=2, minutes=65)  # 04:05 in Brasília
     assert machines.run() == 0
@@ -376,7 +384,7 @@ def scanned(tmp_path, captures):
     return Machines(tmp_path, pncp, documents=("--offline-files", str(offline))), {sha256(url.encode()).hexdigest(): scan}
 
 
-@pytest.mark.parametrize("dies_at", ["pages/", "catalog.json"])
+@pytest.mark.parametrize("dies_at", ["pages/", "edital.ducklake"])
 def test_a_run_that_dies_while_publishing_loses_neither_an_original_nor_the_pages(tmp_path, captures, monkeypatch, dies_at):
     """specs/documents.md: a weak file's original is retained; the record keeps its pages."""
     machines, original = scanned(tmp_path, captures)

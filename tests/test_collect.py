@@ -158,10 +158,13 @@ def tables(folder, *answers, day=DAY):
 
 def removal(folder, day, control):
     """How the tables tell that a record left, once this day of the record is in them."""
+    from edital_aberto.tables.archive import attach_lake, load_extensions
     build(folder / "public", [record.join_day(folder, day)])
     with duckdb.connect() as db:
-        return db.execute("SELECT gone_by, strftime(gone AT TIME ZONE 'America/Sao_Paulo', '%Y-%m-%dT%H:%M:%S') FROM read_parquet(?) WHERE control = ?",
-                          [str(folder / f"public/index/{day}/*.parquet"), control]).fetchone()
+        load_extensions(db)
+        attach_lake(db, folder / "public", alias="lake", read_only=True)
+        return db.execute("SELECT gone_by, strftime(gone AT TIME ZONE 'America/Sao_Paulo', '%Y-%m-%dT%H:%M:%S') FROM lake.records WHERE control = ?",
+                          [control]).fetchone()
 
 
 def at_rest(folder, pncp, **changes):
@@ -195,7 +198,7 @@ def test_an_hour_without_news_calls_nothing_and_does_not_open_the_archive(tmp_pa
     before = (tmp_path / "state.json").read_bytes()
     pncp.calls.clear()
     (tmp_path / "public").mkdir()
-    (tmp_path / "public/catalog.json").write_text("an index that cannot be opened")
+    (tmp_path / "public/edital.ducklake").write_text("an index that cannot be opened")
     pncp.now += timedelta(hours=1)
     assert run(tmp_path, pncp)["usage"]["routes"] == {}
     assert pncp.calls == [] and (tmp_path / "state.json").read_bytes() == before
@@ -368,8 +371,12 @@ def test_undated_differences_from_collect_report_do_not_pile_up_and_clear_when_w
             argv += ["--report", str(path)]
         monkeypatch.setattr("sys.argv", argv)
         table_cli.main()
-        catalog = json.loads((public / "catalog.json").read_text(encoding="utf-8"))
         answer = Reader(str(public), "BR", lambda: pncp.now).ask("list_changes", dict(since=DAY.isoformat()))
+        from edital_aberto.tables.archive import attach_lake, catalog_info, load_extensions
+        with duckdb.connect() as db:
+            load_extensions(db)
+            attach_lake(db, public, alias="lake", read_only=True)
+            catalog = catalog_info(db, "lake")
         return catalog["differences"], answer["cobertura"]["listas_incompletas"]
 
     pncp.show(OPEN_LIST, open_list + open_list[:1])
@@ -500,12 +507,13 @@ def test_an_answer_never_enters_a_later_day_than_a_newer_one(tmp_path, captures,
     run(tmp_path, pncp, day=after)
     second = record.join_day(tmp_path, after)
     build(tmp_path / "public", [second])
-    edition = json.loads((tmp_path / "public/catalog.json").read_bytes())["index"][0]
+    from edital_aberto.tables.archive import attach_lake, load_extensions
     with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, tmp_path / "public", alias="lake", read_only=True)
         newest, oldest = (db.execute(f"SELECT epoch_us({which}(seen_at)) FROM read_parquet(?)", [str(file)]).fetchone()[0]
                           for which, file in (("max", first), ("min", second)))
-        deadline, = db.execute("SELECT deadline::DATE::VARCHAR FROM read_parquet(?) WHERE control = ?",
-                               [str(tmp_path / "public" / edition / "*.parquet"), OPEN]).fetchone()
+        deadline, = db.execute("SELECT deadline::DATE::VARCHAR FROM lake.records WHERE control = ?", [OPEN]).fetchone()
     assert deadline == "2027-12-27" and newest < oldest
 
 
@@ -530,26 +538,32 @@ def test_a_tender_whose_year_has_five_digits_is_kept_with_its_parts(tmp_path, ca
     result = run(tmp_path, pncp)
     assert result["gaps"]["differences"] == [] and result["backlog"] == {}
     assert {tuple(asked(control, part)) for part in ("historico", "itens")} <= set(pncp.details())
+    from edital_aberto.tables.archive import attach_lake, load_extensions
     build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
     with duckdb.connect() as db:
-        kept = db.execute("SELECT control FROM read_parquet(?)", [str(tmp_path / f"public/index/{DAY}/*.parquet")]).fetchall()
+        load_extensions(db)
+        attach_lake(db, tmp_path / "public", alias="lake", read_only=True)
+        kept = db.execute("SELECT control FROM lake.records").fetchall()
     assert kept == [(control,)]
 
 
 def test_a_price_record_of_a_five_digit_year_stays_with_its_tender(tmp_path, captures):
+    from edital_aberto.tables.archive import attach_lake, load_extensions
     row = odd_year(open_rows(captures)[0])
     control = row["numeroControlePNCP"]
     ata = dict(numeroControlePNCPAta=control + "-000001", numeroControlePNCPCompra=control)
     tables(tmp_path, *told([row]), *told([ata], history_at=None),
            ("price_record_history", ORIGIN + address(ata["numeroControlePNCPAta"], "historico?pagina=1"), READ, 204, b""))
     with duckdb.connect() as db:
-        kept = db.execute("SELECT control, purchase FROM read_parquet(?) ORDER BY control",
-                          [str(tmp_path / f"public/index/{DAY}/*.parquet")]).fetchall()
+        load_extensions(db)
+        attach_lake(db, tmp_path / "public", alias="lake", read_only=True)
+        kept = db.execute("SELECT control, purchase FROM lake.records ORDER BY control").fetchall()
     assert kept == [(control, None), (control + "-000001", control)]
 
 
 @pytest.mark.parametrize("number", ["sem número", None])
 def test_one_unreadable_row_is_declared_and_does_not_stop_its_list(tmp_path, captures, number):
+    from edital_aberto.tables.archive import attach_lake, load_extensions
     rows = open_rows(captures)[:59]
     rows[3] = rows[3] | {"numeroControlePNCP": number}
     pncp = Pncp(captures)
@@ -561,7 +575,9 @@ def test_one_unreadable_row_is_declared_and_does_not_stop_its_list(tmp_path, cap
         "open", 59, 58, [str(number)])
     build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
     with duckdb.connect() as db:
-        kept, = db.execute("SELECT count(*) FROM read_parquet(?)", [str(tmp_path / f"public/index/{DAY}/*.parquet")]).fetchone()
+        load_extensions(db)
+        attach_lake(db, tmp_path / "public", alias="lake", read_only=True)
+        kept, = db.execute("SELECT count(*) FROM lake.records").fetchone()
     assert kept == 58
 
 
