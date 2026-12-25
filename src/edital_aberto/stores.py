@@ -1,6 +1,7 @@
 """Where the scheduled run keeps files between machines: a folder of this computer, a Hugging Face bucket or dataset."""
 import shutil
 from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
 
 
 class Folder:
@@ -68,10 +69,10 @@ class Dataset:
 
     def download(self, pairs):
         for key, path in pairs:
-            # Every caller asks for the file at its own path under some folder. Downloading into that folder keeps one
-            # copy on disk, where the library's cache would keep a second.
-            folder = Path(path).parents[len(PurePosixPath(key).parts) - 1]
-            self.api.hf_hub_download(self.name, key, repo_type="dataset", local_dir=folder)
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            # A local folder keeps one copy on disk, where the library's cache would keep a second.
+            with TemporaryDirectory(dir=Path(path).parent) as folder:
+                Path(self.api.hf_hub_download(self.name, key, repo_type="dataset", local_dir=folder)).replace(path)
 
     def upload(self, pairs):
         from huggingface_hub import CommitOperationAdd

@@ -30,10 +30,10 @@ MAINTENANCE_HOUR = 4
 # Closer to it than this, a run has no time left for calls to PNCP.
 MARGIN = timedelta(minutes=5)
 MANIFEST, BLOBS, REFUSED = "manifest.json", "blobs/", "refused.json"
-# What the next run cannot get anywhere else.
 # The last day this collection joined. A state that names an earlier day than the record's last is older than the archive.
 JOINED = "joined"
 COLLECTION = ("state.json", "differences.json", "second_reading.json", "staged", "responses", JOINED)
+# What the next run cannot get anywhere else.
 SAVED = (*COLLECTION, "documents/pages", "private/documents.json", "private/done")
 PAGE_COLUMNS = dict(url="VARCHAR", control="VARCHAR", title="VARCHAR", at="TIMESTAMPTZ", attempt="INTEGER",
                     sha256="VARCHAR", size="BIGINT", weak="BOOLEAN", retained="BOOLEAN", unread="INTEGER",
@@ -209,7 +209,8 @@ def probe(transport, day):
 
 
 def second_reading(work, day, transport, now, closing):
-    """Read one of the day's lists again, first page first, and say which records the first reading did not bring."""
+    """Read one of the day's lists again, first page first, and say which records the first reading did not bring.
+    True when the maintenance arrives before the last page."""
     filters = dates(day, day) | {"codigoModalidadeContratacao": SECOND_LIST}
     wanted = f"dataInicial={filters['dataInicial']}&dataFinal={filters['dataFinal']}&codigoModalidadeContratacao={SECOND_LIST}&"
     first = set()
@@ -223,7 +224,7 @@ def second_reading(work, day, transport, now, closing):
     second, page, pages = set(), 1, 1
     while page <= pages:
         if now() >= closing:
-            return
+            return True
         url, params = request("updates", None, page, filters)
         status, _, body = transport(url, params, max_retries=3, before_attempt=lambda: None, on_attempt=lambda *_: None,
                                     throttle=lambda: time.sleep(e.COLLECTION_INTERVALS["updates"]))
@@ -256,25 +257,22 @@ def stop(reader):
 
 
 def open_work(record, state, work):
-    """Bring back the saved state. One older than the archive would join answers older than days already recorded, so
-    it is dropped as a lost one is: the collection starts again from the record, which it then has to download."""
+    """Bring back the saved state and name the record's files. A state older than the archive would join answers older
+    than days already recorded, so it is dropped as a lost one is."""
     restored = restore(state, work)
     keys = sorted(record.list("responses/"))
-    if not keys:
-        return []
-    last = keys[-1].removeprefix("responses/").removesuffix(".parquet").replace("/", "-")
     joined = work / JOINED
-    if restored and last > (joined.read_text() if joined.exists() else ""):
+    if restored and keys and day_of(keys[-1]) > (joined.read_text() if joined.exists() else ""):
         say(discarded="o estado gravado é mais antigo que o último dia do registro")
         for name in COLLECTION:
             shutil.rmtree(work / name, ignore_errors=True)
             if (work / name).is_file():
                 (work / name).unlink()
-    if (work / "state.json").exists():
-        return []
-    record.download([(key, work / key) for key in keys])
-    joined.write_text(last)
-    return [work / key for key in keys]
+    return keys
+
+
+def day_of(key):
+    return key.removeprefix("responses/").removesuffix(".parquet").replace("/", "-")
 
 
 def find_documents(work):
@@ -301,7 +299,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
     if REFUSED in state.list(REFUSED):
         say(stopped=f"o PNCP recusou as primeiras chamadas; apague {REFUSED} do estado para tentar de novo")
         return 1
-    recovery = open_work(record, state, work)
+    keys = open_work(record, state, work)
     held = originals_kept(work)
     local = now().astimezone(BRAZIL)
     day = local.date() - timedelta(days=1)
@@ -309,7 +307,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
     closing += timedelta(days=1) if local >= closing else timedelta()
     maintenance = local.hour == MAINTENANCE_HOUR or closing - local < MARGIN
     catalog = read_catalog(public, work)
-    if not (work / "state.json").exists() and not catalog and not maintenance:
+    if not (work / "state.json").exists() and not catalog and not keys and not maintenance:
         try:
             probe(transport, day)
         except Refused as error:
@@ -324,8 +322,14 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
         if maintenance or seconds <= 0:
             say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
             return 0
-        reader = read_documents(work, seconds, documents)
+        # Without a state, the collection starts again from the record. The download is only for this run, never saved.
+        recovery = [] if (work / "state.json").exists() else [work / key for key in keys]
+        reader = None
         try:
+            if recovery:
+                record.download(list(zip(keys, recovery)))
+                (work / JOINED).write_text(day_of(keys[-1]))
+            reader = read_documents(work, seconds, documents)
             report = collect(work, day, seconds, transport=transport, now=now, published=address)
         finally:
             if reader:
@@ -342,9 +346,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
         if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
             due = day.weekday() < 5 and not (work / "second_reading.json").exists()
             # A second reading that no longer fits before the maintenance takes the day with it to a later run.
-            if not (due and now() >= closing - MARGIN):
-                if due:
-                    second_reading(work, day, transport, now, closing)
+            if not (due and (now() >= closing - MARGIN or second_reading(work, day, transport, now, closing))):
                 join(work, day)
                 # The joined file is saved before anything outside can see it, so a day is never joined twice.
                 save(state, originals, work, held)

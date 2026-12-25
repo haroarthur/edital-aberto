@@ -252,7 +252,7 @@ def test_the_first_working_day_reads_one_list_a_second_time(tmp_path, captures, 
 
     def a_record_later(*arguments):
         pncp.show(UPDATES, [first, second], mode=6)
-        read_again(*arguments)
+        return read_again(*arguments)
 
     monkeypatch.setattr(daily, "second_reading", a_record_later)
     machines = Machines(tmp_path, pncp)
@@ -263,6 +263,27 @@ def test_the_first_working_day_reads_one_list_a_second_time(tmp_path, captures, 
     pncp.now += timedelta(days=1)
     assert machines.run() == 0
     assert machines.state("second_reading.json") == found
+
+
+def test_a_second_reading_that_reaches_the_maintenance_hour_takes_the_day_to_a_later_run(tmp_path, captures, monkeypatch):
+    """specs/collection.md: a second reading that does not fit before the maintenance postpones the day's join."""
+    pncp = source(captures)
+    machines = Machines(tmp_path, pncp)
+    read_again = daily.second_reading
+
+    def late(*arguments):
+        pncp.now = NOW + timedelta(minutes=60)  # 04:00 in Brasília
+        return read_again(*arguments)
+
+    monkeypatch.setattr(daily, "second_reading", late)
+    pncp.now = NOW + timedelta(minutes=17)  # 03:17 in Brasília
+    assert machines.run() == 0
+    assert machines.files("record") == {} and any(name.startswith("staged/") for name in machines.saved())
+
+    monkeypatch.setattr(daily, "second_reading", read_again)
+    pncp.now = NOW + timedelta(hours=2)
+    assert machines.run() == 0
+    assert machines.catalog()["days"] == ["2026-12-22"] and machines.state("second_reading.json")["day"] == "2026-12-22"
 
 
 def test_a_lost_state_is_recovered_from_the_record_and_the_tables(tmp_path, captures):
@@ -278,9 +299,14 @@ def test_a_lost_state_is_recovered_from_the_record_and_the_tables(tmp_path, capt
 
     shutil.rmtree(machines.store / "state")
     (machines.store / "public/catalog.json").unlink()
-    machines.pncp.now += timedelta(days=1)
+    machines.pncp.calls.clear()
+    machines.pncp.now = NOW + timedelta(days=2, minutes=65)  # 04:05 in Brasília
+    assert machines.run() == 0
+    assert machines.pncp.calls == [] and not any(name.startswith("responses/") for name in machines.saved())
+    machines.pncp.now += timedelta(hours=2)
     with pytest.raises(ValueError, match="o estado se perdeu"):
         machines.run()
+    assert machines.pncp.calls == [] and not any(name.startswith("responses/") for name in machines.saved())
 
 
 def test_a_state_older_than_the_record_never_returns_its_answers(tmp_path, captures):
