@@ -29,6 +29,7 @@ INEXIGIBILIDADE = 9
 MODALITIES = tuple(mode for mode in range(1, 21) if mode != INEXIGIBILIDADE)
 PRICE_GAP = "O PNCP não oferece lista de atas por publicação. A lista por vigência não foi validada para detectar ausências."
 NOT_SERVED = {404, 410, 422}
+ANSWERED = {200, 204} | NOT_SERVED
 LINKED_SCOPES = "contract_updates:", "price_record_updates:"
 OPEN, CLOSED, LINKED = range(3)
 # The fourth failure comes nine hours after the first, which tells a part that does not answer from a short outage. A day
@@ -59,6 +60,7 @@ class Collector:
         self.limit = self.started + seconds
         self.calls, self.next_call = {}, {}
         self.failed, self.unread, self.closing = set(), set(), {}
+        self.answered, self.unanswered, self.stuck = False, False, {}
         self.state_file = root / "state.json"
         self.lost = not self.state_file.exists()
         self.state = new_state(day) if self.lost else json.loads(self.state_file.read_bytes())
@@ -68,6 +70,7 @@ class Collector:
         if self.refusal_until <= time.monotonic():
             self.state["intervals"] = {}
         self.intervals = self.state.setdefault("intervals", {})
+        self.stopped_before = {key: scan.get("stopped") for key, scan in self.state["scans"].items()}
 
     @cached_property
     def index(self):
@@ -91,7 +94,7 @@ class Collector:
             raise TimeBudget
         time.sleep(seconds)
 
-    def read(self, route, control, page, argument, *, retries=3, keep=lambda status, body, seen: True):
+    def read(self, route, control, page, argument, *, retries=3, gap=False, keep=lambda status, body, seen: True):
         url, params = request(route, control, page, argument)
         # Routes measured at one pace share it. It is not an allowance per route.
         interval = e.COLLECTION_INTERVALS.get(route, e.DETAIL_INTERVAL)
@@ -107,6 +110,10 @@ class Collector:
         def observed(address, status, headers, body, error):
             stats["calls"] += 1
             stats["bytes"] += len(body)
+            if status in ANSWERED:
+                self.answered = True
+            elif not gap:
+                self.unanswered = True
             if status == 429:
                 stats["refusals"] += 1
                 self.intervals[band] = min(60, self.intervals.get(band, interval) * 2)
@@ -185,6 +192,17 @@ class Collector:
             rows = sum(opening <= cursor["at"] < deadline for opening, deadline in seen.values()) if moving else len(seen)
             return rows + len(unreadable) - cursor["total"]
 
+        def stop(page):
+            """One page that no run gets past is told apart from one that failed once."""
+            cursor["stopped"] = page
+            if self.stopped_before.get(key) == page:
+                self.stuck[key] = page
+            return None, result(error=f"página {page} incompleta")
+
+        def passed():
+            cursor.pop("stopped", None)
+            self.stuck.pop(key, None)
+
         def result(**extra):
             total = cursor["total"]
             return dict(total=total, distinct=len(seen), difference=None if total is None else covered(),
@@ -195,11 +213,13 @@ class Collector:
                 if cursor["page"] is None:
                     view = read(1, probe=True)
                     if view is None:
-                        return None, result(error="página 1 incompleta")
+                        return stop(1)
+                    passed()
                     cursor["page"] = view.pages if view.pages > 1 else 0
                 while page := cursor["page"]:
                     if read(page) is None:
-                        return None, result(error=f"página {page} incompleta")
+                        return stop(page)
+                    passed()
                     cursor["page"] = 0 if cursor["before"] is not None and covered() >= 0 and not hidden() else page - 1
                 before, gap = cursor["before"], covered()
                 if gap >= 0 and (before is not None or not hidden()) or before is not None and gap <= before:
@@ -351,7 +371,8 @@ class Collector:
         route, _, argument = part.partition(":")
         rows, previous = [], None
         for page in count(1):
-            status, body = self.read(route, control, page, argument, retries=1 if failures else 3)
+            status, body = self.read(route, control, page, argument, retries=1 if failures else 3,
+                                     gap=failures >= GAP_FAILURES)
             disposition, received, more = e.payload_rows(e.REGISTRY[route], status, payload(body))
             if disposition not in {"ok", "empty"}:
                 return [] if status in NOT_SERVED else None
@@ -497,6 +518,7 @@ class Collector:
                  and all(state["closed"].get(scope, "") >= day for scope in LINKED_SCOPES))
         return dict(
             day=day, ready_to_join=ready, stop=stopped, certificate=certificate, lists=state["lists"],
+            silent=self.unanswered and not self.answered, stuck=self.stuck,
             linked_lists_waiting_for=waiting, comparisons=state["comparisons"], open=state["open"], month=state["month"],
             scans={key: dict(next_page=scan["page"], distinct=len(scan["seen"]), total=scan["total"])
                    for key, scan in state["scans"].items()},

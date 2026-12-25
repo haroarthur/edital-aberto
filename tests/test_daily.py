@@ -437,3 +437,42 @@ def test_a_weak_reading_without_its_original_is_read_again_from_the_record(tmp_p
     assert receipt["retained"] is False and not (private / sha256(url.encode()).hexdigest()).exists()
     report = documents([], folder, private, transport=lambda url: (200, {}, scan), reread=True, receipts=[receipt])
     assert report["read"] == 1 and len(list((folder / "pages").glob("*.jsonl"))) == 2
+
+
+def test_a_run_that_pncp_never_answers_fails(tmp_path, captures, capsys):
+    """Goal: a run in which PNCP answers nothing does not show as passed."""
+    pncp = source(captures)
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    def silent(url, params, **hooks):
+        hooks["on_attempt"](url, -1, {}, b"", None)
+        return -1, {}, b""
+
+    silent.now = NOW + timedelta(days=1)
+    machines.pncp = silent
+    assert machines.run() == 1
+    assert "::error::o PNCP não respondeu nenhuma chamada" in capsys.readouterr().out
+
+
+def test_a_list_that_stays_on_a_page_fails_from_the_second_run(tmp_path, captures, capsys):
+    """Goal: a list stuck on a page does not show as passed; one page that fails once does."""
+    pncp = source(captures)
+    machines = Machines(tmp_path, pncp)
+    answer = pncp.__call__
+
+    def broken(url, params, **hooks):
+        if not url.endswith("/proposta"):
+            return answer(url, params, **hooks)
+        hooks["on_attempt"](url, 200, {}, b"{", None)
+        return 200, {}, b"{"
+
+    broken.now = pncp.now
+    machines.pncp = broken
+    assert machines.run() == 0
+    broken.now += timedelta(hours=2)
+    assert machines.run() == 1
+    assert "parada na página 1" in capsys.readouterr().out
+    pncp.now = broken.now + timedelta(hours=1)
+    machines.pncp = pncp
+    assert machines.run() == 0
