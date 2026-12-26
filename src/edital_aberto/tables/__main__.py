@@ -229,9 +229,11 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             raise
 
         if compact:
-            # Rewrite every file with deletes (threshold 0.0) so merge_adjacent_files can compact all small files.
-            db.execute("CALL ducklake_rewrite_data_files('lake', delete_threshold => 0.0)")
-            db.execute("CALL ducklake_merge_adjacent_files('lake')")
+            # Compact one table at a time with a 10% delete threshold so daily updates on a grown
+            # archive do not rewrite and re-sort every touched monthly file on every run.
+            for table in (*DAY_KINDS, 'records', 'changes'):
+                db.execute(f"CALL ducklake_rewrite_data_files('lake', '{table}', delete_threshold => 0.1)")
+                db.execute(f"CALL ducklake_merge_adjacent_files('lake', '{table}')")
             if retention_days is not None:
                 db.execute(f"CALL ducklake_expire_snapshots('lake', older_than => now() - INTERVAL '{int(retention_days)} days')")
                 db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")

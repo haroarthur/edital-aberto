@@ -468,19 +468,25 @@ def test_a_rebuilt_archive_is_read_fresh(food, site):
 
 
 def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
-    """Merge each day by key, keep snapshot versions, compact files even with < 10% deletes, and expire old snapshots."""
+    """Merge each day by key, keep snapshot versions, rewrite files at >= 10% deletes (skipping < 10%), and expire old snapshots."""
     folder = food / 'published'
-    # Put 150 untouched items on FOOD plus 11 items on OTHER in the same month:
-    # updating OTHER's 11 items (> inlining limit of 10) creates real Parquet + delete files with 11/161 (6.8% < 10%) delete share.
+    # Put 140 untouched items on FOOD, 11 on OTHER, and 11 on THIRD in the same month (162 total):
+    # updating OTHER alone (11/162 = 6.8% < 10%) leaves a small delete file instead of rewriting the base file;
+    # updating THIRD on the next day brings deletes on the base file to 22/162 (13.6% >= 10%), triggering rewrite and merge.
     other = '00918900000112-1-000099/2027'
+    third = '00918900000112-1-000098/2027'
     other_items_url = ITEMS_URL.replace('/2027/1/', '/2027/99/')
-    many = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(150)]
+    third_items_url = ITEMS_URL.replace('/2027/1/', '/2027/98/')
+    many = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(140)]
     other_items = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(11)]
+    third_items = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(11)]
     day0 = write_day(food, '2026-12-23', [
         listed(numeroControlePNCP=other, anoCompra=2027, sequencialCompra=99),
+        listed(numeroControlePNCP=third, anoCompra=2027, sequencialCompra=98),
         ('items', ITEMS_URL.format(1), 200, json.dumps(many)),
         ('items', ITEMS_URL.format(2), 204, None),
         ('items', other_items_url.format(1), 200, json.dumps(other_items)),
+        ('items', third_items_url.format(1), 200, json.dumps(third_items)),
     ])
     build(folder, [day0])
     with duckdb.connect() as db:
@@ -490,21 +496,30 @@ def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
         v1 = db.execute('SELECT max(snapshot_id) FROM lake.snapshots()').fetchone()[0]
         before_count = db.execute('SELECT count(*) FROM lake.item').fetchone()[0]
         db.execute('DETACH lake')
-    assert before_count == 161
-    for offset in range(1, 8):
+    assert before_count == 162
+    # Day 1: update only OTHER (11/162 = 6.8% < 10%) -> small delete file stays, avoiding full-file rewrite.
+    publish(food, '2026-12-24', ('items', other_items_url.format(1), 200, json.dumps([row | dict(valorTotal=2.0) for row in other_items])))
+    active_d1 = [f for f in referenced_files(folder / CATALOG, active_only=True) if '/item/' in f]
+    assert [f for f in active_d1 if '-delete.parquet' in f], active_d1
+    # Day 2: update THIRD (cumulative 22/162 = 13.6% >= 10% on base file) -> per-table rewrite clears delete files and merges adjacent files.
+    publish(food, '2026-12-25', ('items', third_items_url.format(1), 200, json.dumps([row | dict(valorTotal=3.0) for row in third_items])))
+    active_d2 = [f for f in referenced_files(folder / CATALOG, active_only=True) if '/item/' in f]
+    assert not [f for f in active_d2 if '-delete.parquet' in f], active_d2
+    for offset in range(3, 8):
         day = f'2026-12-{23 + offset:02d}'
-        updated = [row | dict(valorTotal=offset + 1.0) for row in other_items]
-        publish(food, day, ('items', other_items_url.format(1), 200, json.dumps(updated)))
-        if offset == 1:
-            active_d1 = [f for f in referenced_files(folder / CATALOG, active_only=True) if '/item/' in f]
-            assert not [f for f in active_d1 if '-delete.parquet' in f], active_d1
+        publish(
+            food,
+            day,
+            ('items', other_items_url.format(1), 200, json.dumps([row | dict(valorTotal=offset + 1.0) for row in other_items])),
+            ('items', third_items_url.format(1), 200, json.dumps([row | dict(valorTotal=offset + 1.0) for row in third_items])),
+        )
     with duckdb.connect() as db:
         load_extensions(db)
         attach_lake(db, folder, alias='lake', read_only=True)
         snaps = db.execute('SELECT snapshot_id FROM lake.snapshots() ORDER BY 1').fetchall()
         assert len(snaps) >= 3 and snaps[0][0] <= v1
-        assert db.execute(f'SELECT count(*) FROM lake.item AT (VERSION => {v1})').fetchone()[0] == 161
-        assert db.execute('SELECT count(*) FROM lake.item').fetchone()[0] == 161
+        assert db.execute(f'SELECT count(*) FROM lake.item AT (VERSION => {v1})').fetchone()[0] == 162
+        assert db.execute('SELECT count(*) FROM lake.item').fetchone()[0] == 162
         active_files = referenced_files(folder / CATALOG, active_only=True)
         item_files = [f for f in active_files if '/item/' in f]
         assert len(item_files) <= 2, item_files
