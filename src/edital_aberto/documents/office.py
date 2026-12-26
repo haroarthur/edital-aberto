@@ -8,6 +8,7 @@ import xlrd
 from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
 
+
 class PasswordProtectedOfficeMember(Exception):
     pass
 
