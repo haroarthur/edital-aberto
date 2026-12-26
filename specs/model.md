@@ -69,7 +69,7 @@ A dedução está só em `contract_item_deduced`, uma forma que o programa calcu
 
 ## O que não é coletado
 
-Planos, intenções, órgãos da ata e notas fiscais têm decisão de entrar na coleta, na ordem de [decidido, ainda não pronto](product.md#decidido-ainda-não-pronto). O quadro diz por que cada dado ainda está fora.
+Planos e intenções de registro de preço têm decisão de entrar na coleta, na ordem de [decidido, ainda não pronto](product.md#decidido-ainda-não-pronto). O quadro diz por que cada dado ainda está fora.
 
 | Dado | Por que não |
 | --- | --- |

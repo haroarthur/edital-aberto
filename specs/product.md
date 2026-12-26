@@ -75,7 +75,6 @@ Situação em 26 de dezembro de 2026. A coleta nacional roda desde o dia 25, e o
 | --- | --- |
 | Conectar colando um endereço MCP, sem senha e em hospedagem gratuita. O programa local continua | em construção; só responde com o acervo público |
 | Catorze dos 18 campos que hoje ficam vazios em atas, contratos e contratações, e os cadastros de órgãos, unidades e listas de códigos. Os outros quatro ficam de fora: pediriam uma chamada por contrato e vieram vazios em todos os que foram lidos | em construção; entra depois de medida a primeira semana nacional |
-| Notas fiscais dos contratos, com o preço cobrado por produto, e os órgãos que participam de cada ata | em construção; entra depois de medida a primeira semana nacional |
 | Planos de contratações e intenções de registro de preço, sempre separados das licitações abertas | depois dos cadastros |
 | Normalizar campos, a começar pelos três ainda em JSON | depois que todos os dados acima estiverem guardados |
 | Busca dentro dos documentos, com página e trecho | primeiro se comparam as formas de levar os PDFs a tabelas SQL, com o acervo público; depois se constrói a escolhida |
