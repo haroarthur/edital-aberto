@@ -11,6 +11,7 @@ on:
       - 'src/edital_aberto/tables/archive.py'
       - 'src/edital_aberto/pncp/identifiers.py'
       - 'pyproject.toml'
+      - 'package.json'
       - 'tests/test_mcpb.mjs'
   workflow_dispatch:
 
@@ -43,7 +44,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install MCPB test libraries
-        run: npm install --no-save --no-package-lock --ignore-scripts @anthropic-ai/mcpb@2.1.2 @modelcontextprotocol/sdk@1.32.3
+        run: npm install --no-package-lock --ignore-scripts
       - name: Build bundle and test fixture
         shell: bash
         run: |
