@@ -6,12 +6,12 @@ from zoneinfo import ZoneInfo
 
 import duckdb
 
-from edital_aberto.model import FIELDS, KINDS, OPEN_KINDS, named, views
+from edital_aberto.model import ADDED_KINDS, FIELDS, KINDS, OPEN_KINDS, empty_entity, named, views
 from edital_aberto.pncp.identifiers import CONTROL_PATTERNS, UFS, control_parts
 from edital_aberto.tables.archive import attach_lake, catalog_info, load_extensions, month_ranges_sql, parse_source
 
 BRASILIA = ZoneInfo('America/Sao_Paulo')
-DERIVED = ('price', 'contract_item_deduced')
+DERIVED = ('invoice_item', 'price', 'contract_item_deduced')
 ENTITIES = (*KINDS, *DERIVED)
 SETTINGS = dict(TimeZone=BRASILIA.key, threads=8, memory_limit='1GB', temp_directory='', preserve_insertion_order=False,
                 python_enable_replacements=False, autoload_known_extensions=False, autoinstall_known_extensions=False,
@@ -135,6 +135,9 @@ class Reader:
                 self.catalog = catalog_info(db, 'lake')
                 if not self.catalog:
                     raise FileNotFoundError('edital.ducklake sem metadados')
+                self.missing_tables = set(ADDED_KINDS) - {name for name, in db.execute("""
+                    SELECT table_name FROM information_schema.tables WHERE table_catalog = 'lake' AND table_name IN (?, ?)
+                """, ADDED_KINDS).fetchall()}
                 db.execute('SET VARIABLE now = ?', [self.now().astimezone(BRASILIA).replace(tzinfo=None)])
                 answer = getattr(self, tool)(**arguments)
                 if 'cobertura' in answer:
@@ -171,16 +174,16 @@ class Reader:
             "SELECT min(deadline::DATE)::VARCHAR, max(deadline::DATE)::VARCHAR FROM scoped_keys WHERE deadline IS NOT NULL"
         ).fetchone()
         days = [r[0] for r in self.db.execute('SELECT DISTINCT unnest(days)::VARCHAR FROM scoped_keys WHERE days IS NOT NULL ORDER BY 1').fetchall()]
-        if not bounds or not bounds[0]:
-            for kind in OPEN_KINDS:
-                self.db.execute(f'CREATE OR REPLACE TEMP VIEW {kind} AS SELECT * EXCLUDE (part_date) FROM lake.{kind} WHERE false')
-            return days
-        part_filter = f"part_date >= DATE '{bounds[0]}' AND part_date <= DATE '{bounds[1]}'"
+        where = (f"part_date BETWEEN DATE '{bounds[0]}' AND DATE '{bounds[1]}' AND purchase IN (SELECT purchase FROM scoped_keys)"
+                 if bounds and bounds[0] else 'false')
         for kind in OPEN_KINDS:
-            self.db.execute(f"""CREATE OR REPLACE TEMP VIEW {kind} AS
-                SELECT * EXCLUDE (part_date) FROM lake.{kind}
-                WHERE ({part_filter}) AND purchase IN (SELECT purchase FROM scoped_keys)""")
+            self.scoped_entity(self.db, kind, where)
         return days
+
+    def scoped_entity(self, db, kind, where):
+        select = (empty_entity(kind) if kind in self.missing_tables
+                  else f'SELECT * EXCLUDE (part_date) FROM lake.{kind} WHERE {where}')
+        db.execute(f'CREATE OR REPLACE TEMP VIEW {kind} AS {select}')
 
     def show(self, states, since, until):
         """Expose the scoped entity views and compute coverage counts directly from lake.records without rescanning entity tables."""
@@ -371,12 +374,17 @@ class Reader:
         event_filter = month_ranges_sql(event_months, 'seen_at') if event_months else 'false'
         rows = []
         for kind in KINDS:
+            if kind in self.missing_tables:
+                continue
             bound = event_filter if kind == 'event' else part_filter
-            for _, url, at, data in self.db.execute(f"""SELECT entity, url, seen_at::VARCHAR, data FROM lake.{kind}
+            status = 'situacaoItensNotaFiscal' if kind == 'invoice' else 'NULL'
+            for url, at, data, item_status in self.db.execute(f"""SELECT url, seen_at::VARCHAR, data, {status} FROM lake.{kind}
                     WHERE ({bound}) AND purchase = ? ORDER BY url, try_cast(entity AS INTEGER), entity""", [control]).fetchall():
                 entry = dict(tabela=kind, campo=named(kind, json.loads(data)), origem=url, visto_em=at)
                 if kind == 'contract' and entry['campo'].get('receita'):
                     entry['governo_recebe'] = True
+                if item_status is not None:
+                    entry['campo']['situacaoItensNotaFiscal'] = item_status
                 rows.append(entry)
         rows += self.derived(control, part_filter)
         if len(days) > 1:
@@ -406,14 +414,16 @@ class Reader:
         """The prices and deduced links of one tender, under the same definitions as the open ones."""
         with self.db.cursor() as one:
             one.execute('SET VARIABLE tender_control = ?', [control])
-            for kind in ('item', 'result', 'contract', 'amendment'):
-                one.execute(f"CREATE TEMP VIEW {kind} AS SELECT * EXCLUDE (part_date) FROM lake.{kind} WHERE ({month_filter}) AND purchase = getvariable('tender_control')")
+            for kind in ('item', 'result', 'contract', 'amendment', 'invoice'):
+                self.scoped_entity(one, kind, f"({month_filter}) AND purchase = getvariable('tender_control')")
             one.execute(views().replace('c.url, c.seen_at', 'c.url, c.seen_at::VARCHAR'))
             return [dict(tabela=name, campo=json.loads(text), origem=url, visto_em=at)
-                    for name, order, source in (('price', 'tipo, numeroItem, registro', 'url, seen_at'),
-                                                ('contract_item_deduced', 'contrato, numeroItemDeduzido', 'NULL, NULL'))
+                    for name, columns, order, source in (
+                        ('invoice_item', 'COLUMNS(* EXCLUDE (data, invoice_entity))', 'entity', 'url, seen_at::VARCHAR'),
+                        ('price', 'COLUMNS(*)', 'tipo, numeroItem, registro', 'url, seen_at'),
+                        ('contract_item_deduced', 'COLUMNS(*)', 'contrato, numeroItemDeduzido', 'NULL, NULL'))
                     for text, url, at in one.execute(
-                        f'SELECT to_json(struct_pack(*COLUMNS(*)))::VARCHAR, {source} FROM {name} ORDER BY {order}').fetchall()]
+                        f'SELECT to_json(struct_pack(*{columns}))::VARCHAR, {source} FROM {name} ORDER BY {order}').fetchall()]
 
     def list_changes(self, since, until=None, uf=None, limit=20, offset=0):
         states, days = self.chosen(uf), self.catalog['days']

@@ -33,8 +33,10 @@ O assistente de quem lê faz o raciocínio. O Edital Aberto entrega a ele tudo d
 - Um documento retirado conserva o texto já lido, marcado como retirado.
 - Uma mudança anterior à primeira leitura aparece como "mudou", sem valor antigo.
 
-**C4. Aprender com o passado.** Segue cada contratação pelos resultados, atas, contratos e termos.
-- Todo preço traz unidade, quantidade, data e tipo: estimado, vencedor ou contratado.
+**C4. Aprender com o passado.** Segue cada contratação pelos resultados, atas, contratos, termos e notas fiscais.
+- Todo preço traz tipo e data, além de unidade e quantidade quando a fonte informa: estimado, vencedor, contratado ou cobrado. Os tipos não se somam.
+- O preço cobrado vem do produto na nota. Não prova pagamento nem identifica um item da contratação. Uma nota sem produtos diz `não informados`, nunca zero.
+- A ata mostra quais órgãos e unidades participam, em quais municípios e em qual papel.
 - Item fracassado ou deserto é um resultado. Falta de resultado quer dizer "ainda não publicado".
 
 **C5. Conferir.** Toda resposta traz o número de controle, o campo ou a página, as palavras exatas, o endereço no PNCP e a data da última verificação.
@@ -73,9 +75,8 @@ Situação em 26 de dezembro de 2026. A coleta nacional roda desde o dia 25, e o
 | --- | --- |
 | Conectar colando um endereço MCP, sem senha e em hospedagem gratuita. O programa local continua | em construção; só responde com o acervo público |
 | Catorze dos 18 campos que hoje ficam vazios em atas, contratos e contratações, e os cadastros de órgãos, unidades e listas de códigos. Os outros quatro ficam de fora: pediriam uma chamada por contrato e vieram vazios em todos os que foram lidos | em construção; entra depois de medida a primeira semana nacional |
-| Notas fiscais dos contratos, com o preço cobrado por produto, e os órgãos que participam de cada ata | em construção; entra depois de medida a primeira semana nacional |
 | Planos de contratações e intenções de registro de preço, sempre separados das licitações abertas | depois dos cadastros |
-| Normalizar campos, a começar pelos três ainda em JSON | depois que todos os dados acima estiverem guardados |
+| Normalizar campos, a começar por `fontesOrcamentarias`, `categoriaItemCatalogo` e `tipoMargemPreferencia`, ainda em JSON | depois que todos os dados acima estiverem guardados |
 | Busca dentro dos documentos, com página e trecho | primeiro se comparam as formas de levar os PDFs a tabelas SQL, com o acervo público; depois se constrói a escolhida |
 | Prova das cinco perguntas do [aceite](#aceite) e listas do país por uma condição do edital | depois da busca nos documentos |
 | Cópia mensal do registro em outro provedor | depois da primeira semana nacional, se houver um gratuito |
