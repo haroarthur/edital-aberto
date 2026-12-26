@@ -25,6 +25,8 @@ def read(path, format):
     if format == 'docx':
         with zipfile.ZipFile(path) as package:
             body = xml(package, 'word/document.xml').find(_WORD + 'body')
+            if body is None:
+                raise ValueError('documento Word sem corpo')
             for i, paragraph in enumerate(body.iter(_WORD + 'p'), 1):
                 text = ''.join(node.text or '' for node in paragraph.iter(_WORD + 't'))
                 if text.strip():
