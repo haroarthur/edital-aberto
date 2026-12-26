@@ -26,8 +26,10 @@ PARTITION_MONTH_RE = re.compile(r'year=(\d{4})/month=(\d{1,2})/')
 CURRENT_ROWS = r"""CREATE MACRO current_rows(source) AS TABLE
 WITH pages AS (
     SELECT *, split_part(url, '?', 1) AS path,
-           coalesce(try_cast(regexp_extract(url, '[?&]pagina=([0-9]+)', 1) AS INTEGER), 1) AS page,
-           coalesce(try_cast(regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER), 2147483647) AS size
+           CASE WHEN NOT ends_with(path, '/partesenvolvidas') THEN
+               coalesce(try_cast(regexp_extract(url, '[?&]pagina=([0-9]+)', 1) AS INTEGER), 1) ELSE 1 END AS page,
+           CASE WHEN NOT ends_with(path, '/partesenvolvidas') THEN
+               coalesce(try_cast(regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER), 2147483647) ELSE 2147483647 END AS size
     FROM query_table(source) WHERE kind NOT IN ('purchase', 'contract', 'price_record')
 ), readings AS (
     SELECT path, page, max(seen_at) AS seen_at, arg_max(amount < size, seen_at) AS ends

@@ -120,8 +120,11 @@ def request(route, control, page, argument):
     identifiers = dict(cnpj=cnpj, sequence=int(sequence), year=int(year), item=argument, amendment=argument)
     if record:
         identifiers["record"] = int(record[0])
-    return endpoint.url(**identifiers), ({"pagina": page, "tamanhoPagina": e.COLLECTION_PAGE_SIZE} if route in PAGED
-                                          else {"pagina": page} if page > 1 else {})
+    if route in PAGED:
+        return endpoint.url(**identifiers), {"pagina": page, "tamanhoPagina": e.COLLECTION_PAGE_SIZE}
+    if endpoint == e.PRICE_RECORD_PARTIES:
+        return endpoint.url(**identifiers), endpoint.parameters(page)
+    return endpoint.url(**identifiers), {"pagina": page} if page > 1 else {}
 
 
 # What an event of each category changes: the history it belongs to, the route that brings the part and the item or
@@ -132,7 +135,7 @@ EVENTS = {
     6: ("compra", "procurement_documents", None), 7: ("ata", "price_record_documents", None),
     8: ("contrato", "contract_documents", None), 9: ("contrato", "contract_amendments", None),
     10: ("contrato", "amendment_documents", "sequencialTermoContrato"),
-    17: ("contrato", "contract_commitments", None),
+    15: ("contrato", "contract_invoices", None), 17: ("contrato", "contract_commitments", None),
 }
 DELETION = 2
 

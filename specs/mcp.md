@@ -6,6 +6,8 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 
 `tables destino --day responses/AAAA/MM/DD.parquet` lê as respostas de um dia e mescla por chave no banco DuckLake (`edital.ducklake` + arquivos Parquet em `data/`). Nunca lê respostas de dias anteriores. `--published` diz onde está o banco publicado até a véspera, quando não está no destino, e recusa um lugar sem `edital.ducklake`; `--report` traz o resultado da coleta do dia. `tables destino-novo --rebuild responses` aplica o mesmo SQL a cada dia, em ordem, e gera um banco com as mesmas tabelas.
 
+A primeira publicação diária com as tabelas de notas e partes da ata cria ambas no catálogo anterior. A consulta continua funcionando antes disso, sem essas linhas. Se uma atualização também exigir refazer colunas dos dias antigos, quem opera a publicação do acervo roda uma só reconstrução a partir de `responses`, com todas as mudanças já no mesmo código, antes de trocar o catálogo publicado. Uma reconstrução não lê o PNCP e não cria dados de rotas nunca consultadas.
+
 | Arquivo | Conteúdo | Vida |
 | --- | --- | --- |
 | `edital.ducklake` | catálogo SQL do DuckLake (transações, versões, metadados `archive`, `records`, `changes` e tabelas por entidade) | reescrito por último a cada dia |
@@ -20,7 +22,7 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 - Um dia só entra depois do último publicado, com todas as respostas do arquivo, qualquer que seja a data delas. Nenhuma pode ser mais velha que as dos dias já publicados.
 - Há uma tabela por entidade do [modelo](model.md#entidades) e uma de `gap` (lacunas), além de `records`, `changes` e `archive`, com uma coluna tipada para cada campo do dicionário.
 - Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai da tabela atual e fica em `changes` como retirado.
-- Só o PNCP tira um registro ou uma linha, e a tabela abaixo diz como. Qualquer outra resposta é falha: vira lacuna e não apaga nada, mesmo com código 200, se a forma não é a do endereço. Os empenhos vêm em páginas que dizem quantas faltam, e a lista só conta depois de lida a última.
+- Só o PNCP tira um registro ou uma linha, e a tabela abaixo diz como. Qualquer outra resposta é falha: vira lacuna e não apaga nada, mesmo com código 200, se a forma não é a do endereço. Os empenhos e as partes envolvidas de uma ata vêm em páginas. Uma lista incompleta não substitui o que já está publicado.
 - Uma falha é lacuna só até o mesmo endereço responder, ainda que com nada.
 - Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior. Um evento do histórico é mudança uma vez, quando o histórico é lido até a última página.
 - Como o banco DuckLake guarda o estado atual de todas as contratações (abertas e encerradas), `list_changes` e `get_tender` trazem o valor anterior real de cada campo alterado em `changes`. O histórico completo de eventos fica em `event`, e versões anteriores das tabelas ficam acessíveis por snapshot durante a janela de retenção de 7 dias.
@@ -31,7 +33,7 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 | Histórico lido inteiro, com a exclusão do próprio registro no fim | o registro, na data do evento (`gone_by` = `history`) |
 | 404, 410 ou 422 no endereço do registro | o registro, na hora da resposta (`address`) |
 | O endereço do registro responde, e nenhuma lista o mostrou nesse dia | nada: a licitação continua aberta. O índice anota que saiu das listas (`list`), e `get_tender` diz isso em `fora_das_listas` |
-| Lista de itens, arquivos, resultados, termos ou empenhos sem uma linha que tinha, ou 204, 404, 410 ou 422 nesse endereço | a linha, como retirada |
+| Lista de itens, arquivos, resultados, termos, empenhos, notas ou partes da ata sem uma linha que tinha, ou 204, 404, 410 ou 422 no início da leitura | a linha, como retirada |
 
 ## Consulta
 
@@ -47,7 +49,7 @@ As extensões do DuckDB ficam guardadas em `~/Library/Caches/edital-aberto/exten
 | `query`: um `SELECT` sobre as abertas ou um período | visões tipadas sobre o banco DuckLake |
 | `fields`: os campos de uma entidade e o significado de cada um | nada: o dicionário vai no programa |
 
-`query` alcança as tabelas do [modelo](model.md), com as colunas tipadas, e as duas formas calculadas, `price` e `contract_item_deduced`. `get_tender` devolve as mesmas, cada linha com o nome da sua.
+`query` alcança as tabelas do [modelo](model.md), com as colunas tipadas, e as visões `invoice_item`, `price` e `contract_item_deduced`. `get_tender` devolve as mesmas, cada linha com o nome da sua.
 
 - Aberta quer dizer divulgada e com prazo que não venceu na hora da pergunta, mesmo que as propostas ainda não tenham começado.
 - As palavras estão no objeto, ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item.
@@ -62,7 +64,7 @@ Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se 
 - As linhas vêm das tabelas dos dias que mudaram cada contratação, não só dos dias do período: os itens foram lidos antes do prazo e os resultados saem depois. `dias_lidos` diz quais.
 - As visões por período e de abertas filtram `part_date` do primeiro ao último dia de encerramento (`deadline::DATE`) das licitações em escopo, pulando meses fora desse intervalo e grupos de linhas fora das datas nos meses de borda (apenas `get_tender` e o escritor diário usam `records.months`). Como todas as tabelas atuais de uma licitação ficam na partição do mês do seu prazo, licitações abertas ou no período que foram vistas meses antes não abrem partições de meses já encerrados. Contratações encerradas antes do primeiro dia do acervo não entram (e a resposta avisa em `fora`). As excluídas do PNCP não entram.
 - A resposta diz ainda quantas contratações não têm resultado publicado, quantas não têm itens lidos e quantas têm lacuna.
-- As visões trazem as tabelas de estado atual (`purchase`, `item`, `result`, `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`), sem o histórico (`event`).
+- As visões trazem as tabelas de estado atual (`purchase`, `item`, `result`, `document`, `contract`, `price_record`, `amendment`, `commitment`, `invoice`, `price_record_party`, `gap`), sem o histórico (`event`).
 - `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.
 - O programa não soma nem tira média de preços. A descrição de `query` manda o assistente agrupar por `tipo` e `unidadeMedida`; o SQL que ele escreve não é conferido.
 

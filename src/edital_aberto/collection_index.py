@@ -36,6 +36,13 @@ class Index:
         self.first_day, self.days = catalog["first_day"], catalog["days"]
         self.db.execute("CREATE VIEW sightings AS SELECT * FROM lake.records")
 
+    def invoice_contracts(self):
+        if not self.days:
+            return []
+        return self.db.execute("""SELECT DISTINCT control FROM lake.event e JOIN sightings s
+            ON s.control = e.contratoOrgaoCnpj || '-2-' || lpad(e.contratoSequencial::VARCHAR, 6, '0') || '/' || e.contratoAno
+            WHERE e.categoriaLogManutencao = 15 AND (s.gone IS NULL OR s.gone_by = 'list')""").fetchall()
+
     def newest(self):
         return self.db.execute("SELECT strftime(timezone('UTC', max(seen_at)), '%Y-%m-%dT%H:%M:%S.%f+00:00') FROM sightings").fetchone()[0] or ""
 

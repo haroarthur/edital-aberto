@@ -5,14 +5,15 @@
 -- tender, and a 'part' address belongs whole to the record named in it. The contracts of one price record are
 -- left out: that list repeats 14 of the 44 fields, and the full contract already names its price record.
 -- A 'paged' answer brings its records in data; any other part is a plain list.
-CREATE TABLE routes AS SELECT *, scope IN ('list', 'linked') OR kind = 'commitment' AS paged FROM (VALUES
+CREATE TABLE routes AS SELECT *, scope IN ('list', 'linked') OR kind IN ('commitment', 'price_record_party') AS paged FROM (VALUES
     ('updates', 'purchase', 'list'), ('publications', 'purchase', 'list'), ('open_proposals', 'purchase', 'list'),
     ('contract_updates', 'contract', 'list'), ('contract_publications', 'contract', 'list'),
     ('price_record_updates', 'price_record', 'list'),
     ('procurement', 'purchase', 'own'), ('contract', 'contract', 'own'), ('price_record', 'price_record', 'own'),
     ('procurement_contracts', 'contract', 'linked'), ('price_records', 'price_record', 'linked'),
     ('items', 'item', 'part'), ('item_results', 'result', 'part'), ('contract_amendments', 'amendment', 'part'),
-    ('contract_commitments', 'commitment', 'part'),
+    ('contract_commitments', 'commitment', 'part'), ('contract_invoices', 'invoice', 'part'),
+    ('price_record_parties', 'price_record_party', 'part'),
     ('procurement_documents', 'document', 'part'), ('price_record_documents', 'document', 'part'),
     ('contract_documents', 'document', 'part'), ('amendment_documents', 'document', 'part'),
     ('procurement_history', 'event', 'part'), ('price_record_history', 'event', 'part'),
@@ -53,6 +54,37 @@ FROM shaped;
 -- The commitments of a contract count once their last page is read: until then, the earlier ones stay.
 UPDATE answers SET outcome = 'failed' WHERE kind = 'commitment' AND outcome = 'read' AND seen_at > coalesce(
     (SELECT max(l.seen_at) FROM answers l WHERE l.path = answers.path AND l.outcome = 'read' AND l.remaining = 0), '-infinity');
+
+-- Publish the parties as one snapshot only when all their pages agree on a complete reading.
+UPDATE answers a SET outcome = CASE WHEN p.finished IS NULL THEN 'failed' ELSE a.outcome END,
+                     seen_at = coalesce(p.finished, a.seen_at)
+FROM (
+    WITH pages AS (
+        SELECT a.answer, a.path, a.seen_at, a.outcome, a.found, a.status,
+               try_cast(regexp_extract(a.url, '[?&]pagina=([0-9]+)', 1) AS INTEGER) AS page,
+               try_cast(regexp_extract(a.url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER) AS size,
+               CASE WHEN a.outcome = 'read' THEN try_cast(b.body->>'numeroPagina' AS INTEGER) END AS reported,
+               CASE WHEN a.outcome = 'read' THEN try_cast(b.body->>'totalRegistros' AS INTEGER) END AS total,
+               CASE WHEN a.outcome = 'read' THEN try_cast(b.body->>'totalPaginas' AS INTEGER) END AS pages,
+               CASE WHEN a.outcome = 'read' THEN try_cast(b.body->>'paginasRestantes' AS INTEGER) END AS remaining
+        FROM answers a JOIN bodies b ON b.rowid = a.answer WHERE a.kind = 'price_record_party'
+    ), batches AS (
+        SELECT *, count(*) FILTER (page = 1) OVER (PARTITION BY path ORDER BY seen_at, answer) AS batch
+        FROM pages
+    ), complete AS (
+        SELECT path, batch, max(seen_at) AS finished
+        FROM batches WHERE outcome <> 'failed' GROUP BY path, batch
+        HAVING batch > 0 AND (
+            count(*) = 1 AND min(page) = 1 AND bool_and(outcome = 'empty')
+            OR count(*) = count(total) AND min(total) = max(total) AND count(*) = greatest(1, max(pages))
+               AND min(page) = 1 AND count(DISTINCT page) = count(*)
+               AND count(*) FILTER (WHERE size > 0 AND total >= 0 AND reported = page
+                   AND pages = ceil(total / size) AND remaining = greatest(0, pages - page)
+                   AND found = greatest(0, least(size, total - (page - 1) * size))) = count(*)
+        )
+    )
+    SELECT b.answer, c.finished FROM batches b LEFT JOIN complete c USING (path, batch) WHERE b.outcome <> 'failed'
+) p WHERE a.answer = p.answer;
 
 CREATE TABLE objects AS
 WITH listed AS (
@@ -130,6 +162,9 @@ SELECT kind, scope, purchase, CASE kind
            WHEN 'document' THEN regexp_extract(path, '/(orgaos/.*)$', 1) || '/' || (data->>'sequencialDocumento')
            WHEN 'amendment' THEN owner || '/' || (data->>'sequencialTermoContrato')
            WHEN 'commitment' THEN owner || '/' || (data->>'sequencialEmpenho')
+           WHEN 'invoice' THEN owner || '/' || (data->>'sequencialInstrumentoCobranca')
+           WHEN 'price_record_party' THEN owner || '/' || ((regexp_extract(url, '[?&]pagina=([0-9]+)', 1)::INTEGER - 1)
+                                             * regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1)::INTEGER + position)
            ELSE position::VARCHAR END, owner, url, seen_at, data::VARCHAR
 FROM objects JOIN owners USING (owner) WHERE scope = 'part'
 UNION ALL  -- an address that answered with nothing still replaces what it brought before; a history always leaves this row

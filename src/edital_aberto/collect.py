@@ -265,6 +265,8 @@ class Collector:
             # The tables may show a record whose history nobody has read, so having seen it is not enough.
             after = recent.get(control) or (known[control].history_at if control in known else "")
             self.queue(control, HISTORIES[kind], row["seen"], row["deadline"], day_of(after))
+            if kind == "ata":
+                self.queue(control, "price_record_parties", row["seen"], row["deadline"], day_of(after))
             recent[control] = row["seen"]
             news = True
         return news
@@ -274,6 +276,11 @@ class Collector:
         group = self.state["pending"].setdefault(control, dict(since=seen, after=after, parts={}))
         group.update(deadline=deadline, after=min(after, group["after"]) if group["after"] is not None else after)
         group["parts"].setdefault(part, NEVER_FAILED)
+
+    def queue_invoices(self, control, seen):
+        """Ask for invoices that a stored history cites. No history is asked for, so `after` stays as it is."""
+        group = self.state["pending"].setdefault(control, dict(since=seen, after=None, deadline="", parts={}))
+        group["parts"].setdefault("contract_invoices", NEVER_FAILED)
 
     def update_lists(self, *, tenders):
         state = self.state
@@ -369,11 +376,20 @@ class Collector:
     def read_part(self, control, part, failures):
         """Every row of a part, none when PNCP no longer serves it, or None when it could not be read whole."""
         route, _, argument = part.partition(":")
-        rows, previous = [], None
+        rows, previous, last = [], None, None
         for page in count(1):
             status, body = self.read(route, control, page, argument, retries=1 if failures else 3,
                                      gap=failures >= GAP_FAILURES)
-            disposition, received, more = e.payload_rows(e.REGISTRY[route], status, payload(body))
+            answer = payload(body)
+            if route == "price_record_parties":
+                if status in (NOT_SERVED | {204}) and page != 1:
+                    return None
+                if status == 200:
+                    totals = e.party_page_totals(answer, page)
+                    if totals is None or last is not None and totals != last:
+                        return None
+                    last = totals
+            disposition, received, more = e.payload_rows(e.REGISTRY[route], status, answer)
             if disposition not in {"ok", "empty"}:
                 return [] if status in NOT_SERVED else None
             received = [row for _, row in received]
@@ -450,8 +466,15 @@ class Collector:
 
     def recover(self):
         seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
-        recover(self.root, self.index, self.state, {f"updates:{mode}" for mode in MODALITIES} | set(LINKED_SCOPES),
-                lambda control, after, deadline: self.queue(control, HISTORIES[kind_of(control)], seen, deadline, after))
+        def queue(control, part, after, deadline):
+            if part:
+                return self.queue_invoices(control, seen)
+            self.queue(control, HISTORIES[kind_of(control)], seen, deadline, after)
+            if kind_of(control) == "ata":
+                self.queue(control, "price_record_parties", seen, deadline, after)
+
+        recover(self.root, self.index, self.state, {f"updates:{mode}" for mode in MODALITIES} | set(LINKED_SCOPES), queue)
+        self.state["invoice_backfill"] = True
 
     def adopt(self, log):
         """Queue what a log saw when its run ended before the state was saved: the tables will show those rows as seen."""
@@ -476,6 +499,12 @@ class Collector:
         name = self.now().astimezone(UTC).strftime("%Y%m%dT%H%M%S.%f-")
         with NamedTemporaryFile(dir=staged, prefix=name, suffix=".partial", buffering=0, delete=False) as self.log:
             try:
+                if not self.state.get("invoice_backfill"):
+                    if not self.lost:
+                        seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
+                        for (control,) in self.index.invoice_contracts():
+                            self.queue_invoices(control, seen)
+                    self.state["invoice_backfill"] = True
                 self.update_lists(tenders=True)
                 if "checked" not in self.state["open"]:
                     self.weekly()

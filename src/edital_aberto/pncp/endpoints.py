@@ -96,6 +96,8 @@ PRICE_RECORDS = endpoint("price_records", _PROCUREMENT + "/atas", "envelope", "p
 PRICE_RECORD = endpoint("price_record", _PRICE_RECORD, "object", "price_record")
 PRICE_RECORD_HISTORY = endpoint("price_record_history", _PRICE_RECORD + "/historico", "array", "event", empty=(204,))
 PRICE_RECORD_DOCUMENTS = endpoint("price_record_documents", _PRICE_RECORD + "/arquivos", "array", "document", empty=(204,))
+PRICE_RECORD_PARTIES = endpoint("price_record_parties", _PRICE_RECORD + "/partesenvolvidas", "envelope", "price_record_party",
+                                paging=_ENVELOPE, empty=(204,))
 PRICE_RECORD_CONTRACTS = endpoint("price_record_contracts", _PRICE_RECORD + "/contratos", "envelope", "contract",
                                   paging=_ENVELOPE, empty=(204,))
 PROCUREMENT_CONTRACTS = endpoint("procurement_contracts", _CONTRACTS + "/contratacao/{year}/{sequence}", "envelope",
@@ -106,6 +108,7 @@ CONTRACT_DOCUMENTS = endpoint("contract_documents", _CONTRACT + "/arquivos", "ar
 CONTRACT_AMENDMENTS = endpoint("contract_amendments", _AMENDMENT.rsplit("/", 1)[0], "array", "contract_amendment", empty=(204,))
 CONTRACT_COMMITMENTS = endpoint("contract_commitments", _CONTRACT + "/empenhos", "envelope", paging=_ENVELOPE,
                                empty=(204,), not_found_message="nenhum empenho do contrato encontrado")
+CONTRACT_INVOICES = endpoint("contract_invoices", _CONTRACT + "/instrumentocobranca", "array", "invoice", empty=(204,))
 AMENDMENT_DOCUMENTS = endpoint("amendment_documents", _AMENDMENT + "/arquivos", "array", "document", empty=(204,))
 
 DOMAINS = tuple(endpoint(name, "/" + path, "array", "domain_code", empty=(204,)) for name, path in (
@@ -116,6 +119,19 @@ DOMAINS = tuple(endpoint(name, "/" + path, "array", "domain_code", empty=(204,))
     ("party_types", "tipos-parte-envolvida"), ("result_statuses", "situacoes-compra-item-resultado"),
     ("plan_item_categories", "categoriaItemPcas"),
 ))
+
+
+def party_page_totals(answer, page):
+    """The page and row totals a whole page reports, or None. Every page of one reading must report the same two."""
+    if not isinstance(answer, dict) or answer.get("numeroPagina") != page:
+        return None
+    pages, remaining, total = (answer.get(key) for key in ("totalPaginas", "paginasRestantes", "totalRegistros"))
+    size = PRICE_RECORD_PARTIES.pagination.page_size
+    if (any(type(value) is not int or value < 0 for value in (pages, remaining, total))
+            or pages != -(-total // size) or remaining != max(0, pages - page) or page > max(1, pages)
+            or not isinstance(rows := answer.get("data"), list) or len(rows) != max(0, min(size, total - (page - 1) * size))):
+        return None
+    return pages, total
 
 
 def payload_rows(endpoint, status, payload):
