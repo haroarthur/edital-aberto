@@ -170,7 +170,7 @@ def test_broken_xls_is_marked_unread(tmp_path):
     header = (
         b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1'
         + b'\x00' * 16
-        + struct.pack('<HHHHH6sIIIIIIIIII', 0x003E, 0x0003, 0xFFFE, 9, 6, b'\x00' * 6, 0, 1, 1, 0, 4096, 0xFFFFFFFE, 0, 0xFFFFFFFE, 0)
+        + struct.pack('<HHHHH6sIIIIIIIII', 0x003E, 0x0003, 0xFFFE, 9, 6, b'\x00' * 6, 0, 1, 1, 0, 4096, 0xFFFFFFFE, 0, 0xFFFFFFFE, 0)
         + struct.pack('<109I', *difat)
     )
     # Sector 0: FAT (sector 0 = FATSECT 0xFFFFFFFD, sector 1 = ENDOFCHAIN 0xFFFFFFFE, sector 2 = ENDOFCHAIN 0xFFFFFFFE)
