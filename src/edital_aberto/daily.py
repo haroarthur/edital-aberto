@@ -297,7 +297,7 @@ def read_documents(work, seconds, source):
 
 
 def stop(reader):
-    """A file already being read may end after the budget, but not hold the machine."""
+    """The reader stops itself at its budget. One that does not must not hold the machine."""
     try:
         return reader.wait(timeout=600)
     except subprocess.TimeoutExpired:
