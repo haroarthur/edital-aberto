@@ -11,7 +11,7 @@ A primeira publicação diária com as tabelas de notas e partes da ata cria amb
 | Arquivo | Conteúdo | Vida |
 | --- | --- | --- |
 | `edital.ducklake` | catálogo SQL do DuckLake (transações, versões, metadados `archive`, `records`, `changes` e tabelas por entidade) | reescrito por último a cada dia |
-| `data/main/<entidade>/.../*.parquet` | arquivos Parquet particionados por ano e mês de `part_date` (prazo de encerramento nas nove tabelas de estado atual), de `seen_at` em `event` e de `day` em `changes`, com as colunas tipadas de `model/fields.csv` | mesclados por chave; as nove tabelas de estado atual são ordenadas por `(part_date, purchase, entity)` na compactação; arquivos antigos limpos após retenção de 7 dias |
+| `data/main/<entidade>/.../*.parquet` | arquivos Parquet particionados por ano e mês de `part_date` (prazo de encerramento nas onze tabelas de estado atual), de `seen_at` em `event` e de `day` em `changes`, com as colunas tipadas de `model/fields.csv` | mesclados por chave; as onze tabelas de estado atual são ordenadas por `(part_date, purchase, entity)` na compactação; arquivos antigos limpos após retenção de 7 dias |
 | `fields.csv` | o [dicionário de campos](model.md#campos) | reescrito a cada dia |
 
 - Quem lê anexa `edital.ducklake` em modo somente leitura pelo endereço HTTPS (sem conta nem chave) ou pela pasta local, com `DATA_PATH` apontando para `data/` no mesmo endereço. Mover o acervo para outro host é copiar `edital.ducklake` e `data/` e trocar o endereço em `--data`.
