@@ -1,5 +1,6 @@
 -- What one day of answers says, and what the archive already knew about the tenders it names.
--- Given: the variables answers_file, first_day and file_address; the attached DuckLake database `lake` (with `lake.records` and entity tables).
+-- Given: the variables answers_file and first_day; the macro names_a_file; the attached DuckLake database `lake` (with
+-- `lake.records` and entity tables).
 
 -- 'list' brings records of many tenders, 'own' is one record's address, 'linked' lists the records of one
 -- tender, and a 'part' address belongs whole to the record named in it. The contracts of one price record are
@@ -24,11 +25,6 @@ CREATE TABLE bodies AS
 SELECT kind, scope, paged, url, seen_at::TIMESTAMPTZ AS seen_at, status, body IS NULL AS bare,
        CASE WHEN encode(decode(body || ''::BLOB, 'replace')) = body THEN decode(body) END AS body
 FROM read_parquet(getvariable('answers_file')) JOIN routes USING (route);
-
--- The collector's check of a listed file (names_a_file in pncp/endpoints.py).
-CREATE MACRO names_a_file(file) AS
-    coalesce(regexp_matches(coalesce(nullif(file->>'url', ''), file->>'uri'), getvariable('file_address')), false)
-    AND coalesce(json_type(file, '$.titulo'), 'NULL') IN ('VARCHAR', 'NULL');
 
 -- An answer in another shape than its address gives is a failure, never proof that the rows are gone. A list page
 -- without a body only had no news. PNCP's 404, 410 and 422 are final: the collector does not ask again.

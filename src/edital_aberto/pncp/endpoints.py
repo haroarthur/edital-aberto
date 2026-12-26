@@ -128,8 +128,12 @@ def decode_payload(body):
         return None
 
 
-# The address a listed file must give, which the tables check too. No host it admits can make urlsplit raise.
+# The address a listed file must give. No host it admits can make urlsplit raise.
 FILE_ADDRESS = r"^https://[A-Za-z0-9.-]+([/?#]|$)"
+# names_a_file again, for the queries that read recorded answers: the tables and the recovery of a lost state.
+NAMES_A_FILE_SQL = f"""CREATE TEMP MACRO names_a_file(file) AS
+    coalesce(regexp_matches(coalesce(nullif(file->>'url', ''), file->>'uri'), '{FILE_ADDRESS}'), false)
+    AND coalesce(json_type(file, '$.titulo'), 'NULL') IN ('VARCHAR', 'NULL')"""
 
 
 def names_a_file(row):
