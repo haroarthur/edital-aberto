@@ -6,6 +6,7 @@ that dies leaves the last saved state whole, so the next one goes on from there.
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -100,12 +101,18 @@ def read_catalog(public, address):
 
 
 def publish(public, out):
-    """New data files go first, then the DuckLake catalog last, and only then do unreferenced or legacy files leave."""
+    """New data files go first, then the DuckLake catalog last, and only then do unreferenced or legacy files leave.
+
+    Says how much history the tables brought to this machine, how much left it and how long that took."""
+    started = time.monotonic()
     existing = public.list(f"{DATA_DIR}/")
     data_files = [(path, path.relative_to(out).as_posix()) for path in files_under(out)
                   if path.relative_to(out).as_posix().startswith(f"{DATA_DIR}/")]
-    public.upload([(path, key) for path, key in data_files if key not in existing])
+    new = [(path, key) for path, key in data_files if key not in existing]
     extras = [(out / name, name) for name in ("fields.csv",) if (out / name).exists()]
+    moved = dict(downloaded_bytes=sum(path.stat().st_size for path, key in data_files if key in existing),
+                 uploaded_bytes=sum(path.stat().st_size for path, _ in new + extras) + (out / CATALOG).stat().st_size)
+    public.upload(new)
     if extras:
         public.upload(extras)
     public.upload([(out / CATALOG, CATALOG)])
@@ -115,10 +122,19 @@ def publish(public, out):
     for prefix in ("tables/", "open/", "index/", "catalog.json"):
         stale |= public.list(prefix)
     public.delete(stale)
+    return moved | dict(publish_seconds=time.monotonic() - started)
 
 
 def tables(*arguments):
-    subprocess.run([sys.executable, "-m", "edital_aberto.tables", *map(str, arguments)], check=True)
+    """Run the tables in their own process and say what it took."""
+    started = time.monotonic()
+    process = subprocess.Popen([sys.executable, "-m", "edital_aberto.tables", *map(str, arguments)])
+    _, status, used = os.wait4(process.pid, 0)
+    process.returncode = os.waitstatus_to_exitcode(status)
+    if process.returncode:
+        raise subprocess.CalledProcessError(process.returncode, process.args)
+    return dict(seconds=time.monotonic() - started, cpu_seconds=used.ru_utime + used.ru_stime,
+                peak_memory_bytes=used.ru_maxrss * (1 if sys.platform == "darwin" else 1024))
 
 
 def join(work, day):
@@ -146,9 +162,9 @@ def finish_days(work, record, public, address):
             with TemporaryDirectory(dir=work, prefix=".switch-") as rev, TemporaryDirectory(dir=work, prefix=".publish-") as out:
                 rev_path = Path(rev)
                 record.download([(k, rev_path / k) for k in all_keys])
-                tables(out, "--rebuild", rev_path / "responses")
-                publish(public, Path(out))
-            say(migrated_days=len(all_keys))
+                usage = tables(out, "--rebuild", rev_path / "responses")
+                usage |= publish(public, Path(out))
+            say(migrated_days=len(all_keys), usage=usage)
     for folder in sorted((work / "staged").glob("????-??-??")):
         day = date.fromisoformat(folder.name)
         joined = record_path(work, day)
@@ -173,13 +189,13 @@ def finish_days(work, record, public, address):
                         with TemporaryDirectory(dir=work, prefix=".switch-") as rev:
                             rev_path = Path(rev)
                             record.download([(k, rev_path / k) for k in all_keys])
-                            tables(out, "--rebuild", rev_path / "responses", "--report", folder / "differences.json")
+                            usage = tables(out, "--rebuild", rev_path / "responses", "--report", folder / "differences.json")
                     else:
-                        tables(out, "--day", joined, "--report", folder / "differences.json")
+                        usage = tables(out, "--day", joined, "--report", folder / "differences.json")
                 else:
-                    tables(out, "--day", joined, "--report", folder / "differences.json", "--published", address)
-                publish(public, Path(out))
-            say(published=folder.name)
+                    usage = tables(out, "--day", joined, "--report", folder / "differences.json", "--published", address)
+                usage |= publish(public, Path(out))
+            say(published=folder.name, usage=usage)
         shutil.rmtree(folder)
         joined.unlink(missing_ok=True)
 
@@ -189,8 +205,9 @@ def rebuild(where, work):
     keys = sorted(record.list("responses/"))
     record.download([(key, work / "rebuild" / key) for key in keys])
     with TemporaryDirectory(dir=work, prefix=".publish-") as out:
-        tables(out, "--rebuild", work / "rebuild/responses")
-        publish(public, Path(out))
+        usage = tables(out, "--rebuild", work / "rebuild/responses")
+        usage |= publish(public, Path(out))
+    say(rebuilt_days=len(keys), usage=usage)
 
 
 class Refused(Exception):

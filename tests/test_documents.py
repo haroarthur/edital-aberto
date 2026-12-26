@@ -3,6 +3,7 @@ import io
 import json
 import re
 import subprocess
+import time
 import zipfile
 from hashlib import sha256
 from pathlib import Path
@@ -126,6 +127,25 @@ def test_scan_retains_both_readings_and_rejects_a_changed_original(tmp_path):
     assert after[0]['sha256'] == before[0]['sha256']
     assert after[1]['method'] == 'image' and after[1]['reader'] == 'tesseract-sparse'
     assert 'PROPOSTA' in after[1]['text'].upper()
+
+
+def test_a_reading_says_what_it_took(tmp_path):
+    """specs/collection.md: each reading notes its download, pages, processor, memory and disk, for the budget."""
+    path = next(FIXTURES.glob('*proposal-page-1.pdf'))
+    doc = dict(url='https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos/16',
+               titulo='proposta.pdf')
+
+    def transport(url):
+        time.sleep(.05)
+        return 200, {}, path.read_bytes()
+
+    usage = run([capture(doc, 'procurement_documents')], tmp_path / 'record', tmp_path / 'private',
+                transport=transport)['usage']
+    assert usage['downloaded_bytes'] == usage['peak_temporary_bytes'] == path.stat().st_size
+    assert usage['download_seconds'] >= .05
+    assert usage['pages'] == dict(native=0, image=1, unread=0)
+    for took in ('seconds', 'read_seconds', 'cpu_seconds', 'peak_memory_bytes'):
+        assert usage[took] > 0, took
 
 
 def test_retention_evicts_the_oldest_available_original(tmp_path):
