@@ -14,7 +14,7 @@ from edital_aberto.tables.__main__ import build
 from edital_aberto.tables.archive import attach_lake, load_extensions
 
 from test_collect import (ATA_UPDATES, DAY, EVE, ORIGIN, READ, Pncp, address, at_rest, captures,  # noqa: F401
-                          run, tables, told)
+                          listed, run, tables, told)
 from test_structured_mcp import LIVE, reader
 
 FIXTURES = Path(__file__).parent / 'fixtures' / 'pncp'
@@ -115,6 +115,16 @@ def test_an_ata_whose_page_pncp_no_longer_serves_stays(tmp_path, captures):
     publish_day(tmp_path, NEXT)
     assert query(tmp_path, f"SELECT gone_by FROM lake.records WHERE control = '{control}'") == [(None,)]
     assert query(tmp_path, f"SELECT has_gap FROM lake.records WHERE control = '{ata['numeroControlePNCPCompra']}'") == [(False,)]
+
+
+def test_an_item_that_says_it_has_a_picture_keeps_the_address_of_its_image_list(tmp_path):
+    """Task goal, item 5: the address kept is the one PNCP answered with the pictures of a real item that says it has one."""
+    real = saved(LIVE / 'item-image.json')
+    _, page = listed([real['row']], 1, 1, 50)
+    tables(tmp_path, ('open_proposals', f'{ORIGIN}/api/consulta/v1/contratacoes/proposta', READ, 200, page),
+           ('items', real['items']['_url'], READ + timedelta(minutes=1), 200, real['items']['body'].encode()), day=DAY)
+    [(address_kept,)] = query(tmp_path, 'SELECT urlImagem FROM lake.item WHERE numeroItem = 1')
+    assert address_kept == real['images']['_url']
 
 
 def test_a_purchase_marks_what_its_items_tell_only_after_the_whole_item_list(tmp_path):
