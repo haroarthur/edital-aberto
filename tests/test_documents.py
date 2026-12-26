@@ -1,6 +1,7 @@
 """Vision and approved document acceptance: cite original pages and preserve rereads."""
 import io
 import json
+import os
 import re
 import subprocess
 import time
@@ -101,7 +102,9 @@ class ScanRereader:
         return Tesseract().version + '-psm12'
 
     def __call__(self, image):
-        return subprocess.check_output(['tesseract', str(image), 'stdout', '-l', 'por', '--psm', '12'], encoding='utf-8', errors='replace', timeout=60)
+        # On a busy machine, Tesseract's own threads wait for each other past the timeout.
+        return subprocess.check_output(['tesseract', str(image), 'stdout', '-l', 'por', '--psm', '12'], encoding='utf-8',
+                                       errors='replace', timeout=60, env={**os.environ, 'OMP_THREAD_LIMIT': '1'})
 
 
 def test_scan_retains_both_readings_and_rejects_a_changed_original(tmp_path):

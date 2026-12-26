@@ -122,11 +122,17 @@ def sergipe(tmp_path_factory):
     return root, [first, second]
 
 
+@pytest.fixture(scope='module')
+def food_day(tmp_path_factory):
+    root = tmp_path_factory.mktemp('food')
+    publish(root, '2026-12-22', listed(), items(1, 13, 23, 51), items(2, 57))
+    return root
+
+
 @pytest.fixture
-def food(tmp_path):
-    """The school food tender, its four items in two pages, on the day before proposals open."""
-    publish(tmp_path, '2026-12-22', listed(), items(1, 13, 23, 51), items(2, 57))
-    return tmp_path
+def food(food_day, tmp_path):
+    """The school food tender, its four items in two pages, on the day before proposals open. Each test changes its own copy."""
+    return shutil.copytree(food_day, tmp_path, dirs_exist_ok=True)
 
 
 class Site:
