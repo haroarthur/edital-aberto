@@ -8,7 +8,11 @@ import xlrd
 from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
 
-READ_ERRORS = (AssertionError, ValueError, KeyError, TypeError, ParseError, DefusedXmlException, zipfile.BadZipFile,
+class PasswordProtectedOfficeMember(Exception):
+    pass
+
+
+READ_ERRORS = (PasswordProtectedOfficeMember, AssertionError, ValueError, KeyError, TypeError, ParseError, DefusedXmlException, zipfile.BadZipFile,
                xlrd.XLRDError, xlrd.compdoc.CompDocError, openpyxl.utils.exceptions.InvalidFileException)
 _WORD = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 _DRAWING = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
@@ -22,37 +26,37 @@ def xml(package, name):
 
 
 def read(path, format):
-    if format == 'docx':
-        with zipfile.ZipFile(path) as package:
-            body = xml(package, 'word/document.xml').find(_WORD + 'body')
-            if body is None:
-                raise ValueError('documento Word sem corpo')
-            for i, paragraph in enumerate(body.iter(_WORD + 'p'), 1):
-                text = ''.join(node.text or '' for node in paragraph.iter(_WORD + 't'))
-                if text.strip():
-                    yield 'defusedxml', version('defusedxml'), f'§ {i}', text
-    elif format in ('pptx', 'odf'):
-        with zipfile.ZipFile(path) as package:
-            if format == 'odf':
+    if format in ('docx', 'pptx', 'odf', 'xlsx'):
+        with path.open('rb') as file, zipfile.ZipFile(file) as package:
+            if any(member.flag_bits & 1 for member in package.infolist()):
+                raise PasswordProtectedOfficeMember
+            if format == 'docx':
+                body = xml(package, 'word/document.xml').find(_WORD + 'body')
+                if body is None:
+                    raise ValueError('documento Word sem corpo')
+                for i, paragraph in enumerate(body.iter(_WORD + 'p'), 1):
+                    text = ''.join(node.text or '' for node in paragraph.iter(_WORD + 't'))
+                    if text.strip():
+                        yield 'defusedxml', version('defusedxml'), f'§ {i}', text
+            elif format == 'odf':
                 for i, paragraph in enumerate(xml(package, 'content.xml').iter(_ODF_TEXT + 'p'), 1):
                     text = ''.join(paragraph.itertext())
                     if text.strip():
                         yield 'defusedxml', version('defusedxml'), f'§ {i}', text
-            else:
+            elif format == 'pptx':
                 slides = (name for name in package.namelist()
                           if name.startswith('ppt/slides/slide') and name[16:-4].isdigit() and name.endswith('.xml'))
                 for name in sorted(slides, key=lambda name: int(name[16:-4])):
                     text = '\n'.join(node.text or '' for node in xml(package, name).iter(_DRAWING + 't'))
                     if text.strip():
                         yield 'defusedxml', version('defusedxml'), name, text
-    elif format == 'xlsx':
-        with path.open('rb') as file:
-            workbook = openpyxl.load_workbook(file, read_only=True, data_only=True, keep_links=False)
-            try:
-                for sheet in workbook.worksheets:
-                    yield from sheet_pages(sheet.title, sheet.values, 'openpyxl')
-            finally:
-                workbook.close()
+            else:
+                workbook = openpyxl.load_workbook(file, read_only=True, data_only=True, keep_links=False)
+                try:
+                    for sheet in workbook.worksheets:
+                        yield from sheet_pages(sheet.title, sheet.values, 'openpyxl')
+                finally:
+                    workbook.close()
     elif format == 'ole':
         workbook = xlrd.open_workbook(str(path), on_demand=True)
         try:
