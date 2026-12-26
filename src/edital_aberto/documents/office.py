@@ -20,43 +20,56 @@ _ODF_TEXT = '{urn:oasis:names:tc:opendocument:xmlns:text:1.0}'
 
 
 def xml(package, name):
-    if package.getinfo(name).file_size > 256 * 1024 * 1024:
+    member = package.getinfo(name)
+    if member.flag_bits & 1:
+        raise PasswordProtectedOfficeMember
+    if member.file_size > 256 * 1024 * 1024:
         raise ValueError('XML acima do teto')
-    return ElementTree.fromstring(package.read(name))
+    return ElementTree.fromstring(package.read(member))
 
 
 def read(path, format):
-    if format in ('docx', 'pptx', 'odf', 'xlsx'):
-        with path.open('rb') as file, zipfile.ZipFile(file) as package:
-            if any(member.flag_bits & 1 for member in package.infolist()):
-                raise PasswordProtectedOfficeMember
-            if format == 'docx':
-                body = xml(package, 'word/document.xml').find(_WORD + 'body')
-                if body is None:
-                    raise ValueError('documento Word sem corpo')
-                for i, paragraph in enumerate(body.iter(_WORD + 'p'), 1):
-                    text = ''.join(node.text or '' for node in paragraph.iter(_WORD + 't'))
-                    if text.strip():
-                        yield 'defusedxml', version('defusedxml'), f'§ {i}', text
-            elif format == 'odf':
+    if format == 'docx':
+        with zipfile.ZipFile(path) as package:
+            body = xml(package, 'word/document.xml').find(_WORD + 'body')
+            if body is None:
+                raise ValueError('documento Word sem corpo')
+            for i, paragraph in enumerate(body.iter(_WORD + 'p'), 1):
+                text = ''.join(node.text or '' for node in paragraph.iter(_WORD + 't'))
+                if text.strip():
+                    yield 'defusedxml', version('defusedxml'), f'§ {i}', text
+    elif format in ('pptx', 'odf'):
+        with zipfile.ZipFile(path) as package:
+            if format == 'odf':
                 for i, paragraph in enumerate(xml(package, 'content.xml').iter(_ODF_TEXT + 'p'), 1):
                     text = ''.join(paragraph.itertext())
                     if text.strip():
                         yield 'defusedxml', version('defusedxml'), f'§ {i}', text
-            elif format == 'pptx':
+            else:
                 slides = (name for name in package.namelist()
                           if name.startswith('ppt/slides/slide') and name[16:-4].isdigit() and name.endswith('.xml'))
                 for name in sorted(slides, key=lambda name: int(name[16:-4])):
                     text = '\n'.join(node.text or '' for node in xml(package, name).iter(_DRAWING + 't'))
                     if text.strip():
                         yield 'defusedxml', version('defusedxml'), name, text
-            else:
+    elif format == 'xlsx':
+        try:
+            with path.open('rb') as file:
                 workbook = openpyxl.load_workbook(file, read_only=True, data_only=True, keep_links=False)
                 try:
                     for sheet in workbook.worksheets:
                         yield from sheet_pages(sheet.title, sheet.values, 'openpyxl')
                 finally:
                     workbook.close()
+        except RuntimeError as error:
+            # openpyxl abre os membros internamente, inclusive durante a leitura das linhas.
+            frame = error.__traceback__
+            while frame.tb_next is not None:
+                frame = frame.tb_next
+            if (frame.tb_frame.f_code is zipfile.ZipFile.open.__code__
+                    and str(error).endswith(' is encrypted, password required for extraction')):
+                raise PasswordProtectedOfficeMember from error
+            raise
     elif format == 'ole':
         workbook = xlrd.open_workbook(str(path), on_demand=True)
         try:
