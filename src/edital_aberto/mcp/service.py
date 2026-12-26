@@ -14,7 +14,7 @@ BRASILIA = ZoneInfo('America/Sao_Paulo')
 DERIVED = ('price', 'contract_item_deduced')
 ENTITIES = (*KINDS, *DERIVED)
 DETAIL_COLUMNS = {
-    'purchase': ('deducoes',), 'item': ('urlImagem',),
+    'purchase': ('deducoes',), 'item': ('urlImagem',), 'price_record': ('detalhe',),
     'contract': ('tipoContrato_descricao', 'tipoContrato_statusAtivo'),
 }
 SETTINGS = dict(TimeZone=BRASILIA.key, threads=8, memory_limit='1GB', temp_directory='', preserve_insertion_order=False,
@@ -92,6 +92,17 @@ def change(kind, entity, url, seen_at, data, previous):
         said |= dict(agora=shown, aviso='O acervo já tinha este registro, de uma contratação encerrada, e o dia não guarda o valor '
                                         'anterior dos outros campos: get_tender compara os dias.')
     return dict(tabela=kind, registro=entity, **said, origem=url, visto_em=seen_at)
+
+
+def completed(record, detail):
+    """The record with what only its own address said filling what the list left blank."""
+    merged = dict(record)
+    for name, value in detail.items():
+        if isinstance(value, dict) and isinstance(merged.get(name), dict):
+            merged[name] = completed(merged[name], value)
+        elif merged.get(name) is None:
+            merged[name] = value
+    return merged
 
 
 class Reader:
@@ -389,6 +400,8 @@ class Reader:
                     fields.update(deductions, deducoes=deductions)
                 elif kind == 'item' and added[0] is not None:
                     fields['urlImagem'] = added[0]
+                elif kind == 'price_record' and added[0] is not None:
+                    fields = completed(fields, json.loads(added[0]))
                 elif kind == 'contract' and any(value is not None for value in added):
                     fields['tipoContrato'] = (fields.get('tipoContrato') or {}) | {
                         name: value for name, value in zip(('descricao', 'statusAtivo'), added) if value is not None}

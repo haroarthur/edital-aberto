@@ -1,143 +1,213 @@
-"""Approved payload work: materialize real PNCP fields without changing the raw record."""
+"""The fields the daily lists leave empty, and the registries, from real PNCP answers to the built archive (task goal)."""
 import json
-from datetime import UTC, date, datetime, timedelta
-from io import BytesIO
+from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 import duckdb
 
 from edital_aberto import collection_record as record
-from edital_aberto.collect import Collector
-from edital_aberto.mcp.service import Reader
 from edital_aberto.pncp import endpoints as e
-from edital_aberto.tables import registries
-from edital_aberto.tables.__main__ import build, projected
+from edital_aberto.tables.__main__ import build
 from edital_aberto.tables.archive import attach_lake, load_extensions
+
+from test_collect import (ATA_UPDATES, DAY, EVE, ORIGIN, READ, Pncp, address, at_rest, captures,  # noqa: F401
+                          run, tables, told)
+from test_structured_mcp import LIVE, reader
 
 FIXTURES = Path(__file__).parent / 'fixtures' / 'pncp'
 BOQUIM = Path(__file__).parents[1] / 'examples' / 'sergipe' / 'captures' / 'boquim'
-EXAMPLES = FIXTURES / 'entities' / '11270608000152-2026-7'
-CONTROL = '11270608000152-1-000007/2026'
-FOOD = '00918900000112-1-000001/2027'
-START = date(2026, 12, 22)
-READ = datetime(2026, 12, 23, 3, tzinfo=UTC)
+# What the code at 96f8aa5 published, without these columns, from the captured ata, purchase and contract.
+PUBLISHED = Path(__file__).parent / 'fixtures' / 'published' / '96f8aa5.zip'
+NEXT = DAY + timedelta(days=1)
 
 
-def read(path):
-    return json.loads(path.read_bytes())
+def saved(path, part=None):
+    value = json.loads(path.read_bytes())
+    return value[part] if part else value
 
 
-def observation(route, capture, at=READ):
-    body = capture['body'].encode() if 'body' in capture else json.dumps(capture['data']).encode()
-    return route, capture['_url'], at, capture['_status'], body
+def listed_rows(part):
+    return json.loads(saved(LIVE / 'ata-list.json', part)['body'])['data']
 
 
-def close_day(root, day, answers):
-    with record.staging(root) as staged:
-        (staged / 'capture.jsonl').write_bytes(b''.join(map(record.encode, answers)))
-    return record.join_day(root, day)
-
-
-def query(root, statement):
+def query(folder, statement):
     with duckdb.connect() as db:
         load_extensions(db)
-        attach_lake(db, root, read_only=True)
+        attach_lake(db, folder / 'public', alias='lake', read_only=True)
         return db.execute(statement).fetchall()
 
 
-def test_ata_detail_materializes_the_nine_fields_in_a_published_tender(tmp_path):
-    public = tmp_path / 'public'
-    first = close_day(tmp_path, START, [observation('procurement', read(BOQUIM / 'procurement.json'))])
-    build(public, [first], compact=False)
-    detail = observation('price_record', read(BOQUIM / 'price_record_1.json'), READ + timedelta(days=1))
-    second = close_day(tmp_path, START + timedelta(days=1), [detail])
-    build(public, [second], compact=False)
-    assert query(public, '''SELECT purchase, unidadeOrgao_codigoIbge, unidadeOrgao_municipioNome, unidadeOrgao_ufSigla,
+def publish_day(folder, day):
+    build(folder / 'public', [record.join_day(folder, day)])
+
+
+def ata_world(tmp_path, captures, page_status=200):
+    """A tender of the archive, and the ata PNCP's list of the day shows for it, with its own page and history."""
+    [tender], [ata] = listed_rows('tender'), listed_rows('atas')
+    control = ata['numeroControlePNCPAta']
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    tables(tmp_path, *told([tender]), day=EVE)
+    pncp.show(ATA_UPDATES, [ata])
+    for part, key in (('', 'page'), ('historico?pagina=1&tamanhoPagina=500', 'history')):
+        capture = saved(LIVE / 'ata-page.json', key)
+        pncp.answers[address(control, part)] = capture['_status'], capture['body'].encode()
+    pncp.answers[address(control)] = page_status, pncp.answers[address(control)][1]
+    return pncp, control, ata
+
+
+def pages_asked(pncp, control):
+    page = address(control).removeprefix('/api/pncp/v1/')
+    return [path for path in pncp.paths(details=True) if path == page]
+
+
+def test_an_ata_page_read_later_fills_the_nine_fields_and_keeps_the_list_record(tmp_path, captures):
+    """Task goal, item 1: the daily list leaves these nine fields empty; the ata's own page fills them when it changes."""
+    pncp, control, ata = ata_world(tmp_path, captures, page_status=500)
+    run(tmp_path, pncp)
+    publish_day(tmp_path, DAY)
+    assert query(tmp_path, 'SELECT modalidadeNome, sequencialAta FROM lake.price_record') == [(None, None)]
+
+    pncp.show(ATA_UPDATES, [])
+    pncp.answers[address(control)] = 200, saved(LIVE / 'ata-page.json', 'page')['body'].encode()
+    pncp.now += timedelta(days=1)
+    run(tmp_path, pncp, day=NEXT)
+    publish_day(tmp_path, NEXT)
+
+    assert query(tmp_path, '''SELECT unidadeOrgao_codigoIbge, unidadeOrgao_municipioNome, unidadeOrgao_ufSigla,
         unidadeOrgao_ufNome, orgaoEntidade_esferaId, orgaoEntidade_poderId, modalidadeNome,
-        informacaoComplementarCompra, sequencialAta, url FROM lake.price_record''') == [
-        (CONTROL, '2800670', 'Boquim', 'SE', 'Sergipe', 'M', 'E', 'Pregão - Eletrônico', '', 1,
-         'https://pncp.gov.br/api/pncp/v1/orgaos/11270608000152/compras/2026/7/atas/1')]
+        informacaoComplementarCompra, sequencialAta FROM lake.price_record''') == [
+        ('4101705', 'Araruna', 'PR', 'Paraná', 'M', 'N', 'Pregão - Eletrônico', None, 1)]
+    # What only the list said stays, and the stored record is still the list's row.
+    [(stored, url)] = query(tmp_path, 'SELECT data::VARCHAR, url FROM lake.price_record')
+    assert json.loads(stored) == ata and '/atas/atualizacao' in url
+    assert query(tmp_path, f"SELECT count(*) FROM lake.changes WHERE kind = 'price_record' AND day = DATE '{NEXT}'") == [(0,)]
+    [row] = reader(tmp_path / 'public').ask('get_tender', dict(control=ata['numeroControlePNCPCompra'],
+                                                               tabela='price_record'))['dados']
+    assert (row['campo']['unidadeOrgao']['municipioNome'], row['campo']['modalidadeNome'], row['campo']['dataVigenciaFim']) == (
+        'Araruna', 'Pregão - Eletrônico', '2027-06-22')
 
 
-def test_purchase_marks_deductions_only_after_a_whole_item_list(tmp_path):
-    public = tmp_path / 'public'
-    saved = read(FIXTURES / 'live' / 'school-food.json')
-    page = observation('items', saved['items'], READ + timedelta(minutes=1))
-    partial = (page[0], page[1].replace('tamanhoPagina=500', 'tamanhoPagina=4'), *page[2:])
-    first = close_day(tmp_path, START, [observation('updates', saved['updates']), partial])
-    build(public, [first], compact=False)
-    assert query(public, 'SELECT existeResultado, orcamentoSigilosoCodigo, deducoes FROM lake.purchase') == [(None, None, None)]
+def test_an_unchanged_ata_is_not_read_again(tmp_path, captures):
+    """Task goal, item 1: read the ata's own page when the ata changes."""
+    pncp, control, _ = ata_world(tmp_path, captures)
+    run(tmp_path, pncp)
+    assert pages_asked(pncp, control) == ['orgaos/75359760000199/compras/2026/142/atas/1']
+    publish_day(tmp_path, DAY)
+    pncp.calls.clear()
+    pncp.now += timedelta(days=1)
+    run(tmp_path, pncp, day=NEXT)
+    assert pages_asked(pncp, control) == []
 
-    second = close_day(tmp_path, START + timedelta(days=1), [(*page[:2], page[2] + timedelta(days=1), *page[3:])])
-    build(public, [second], compact=False)
-    rows = query(public, '''SELECT existeResultado, orcamentoSigilosoCodigo, orcamentoSigilosoDescricao,
-        deducoes, data->>'existeResultado', data->>'orcamentoSigilosoCodigo' FROM lake.purchase''')
-    assert len(rows) == 1
-    result, budget, label, source, raw_result, raw_budget = rows[0]
-    deductions = dict(existeResultado=False, orcamentoSigilosoCodigo=1, orcamentoSigilosoDescricao='Compra sem sigilo')
-    assert (result, budget, label, json.loads(source), raw_result, raw_budget) == (False, 1, 'Compra sem sigilo', deductions, None, None)
-    answer = Reader(str(public), 'BR', lambda: READ + timedelta(days=1)).ask('get_tender', dict(control=FOOD))
+
+def test_an_ata_whose_page_pncp_no_longer_serves_stays(tmp_path, captures):
+    """Task goal, item 1: the page only completes what the list said, so its 404 neither removes the ata nor leaves a gap."""
+    pncp, control, ata = ata_world(tmp_path, captures, page_status=500)
+    run(tmp_path, pncp)
+    publish_day(tmp_path, DAY)
+    pncp.show(ATA_UPDATES, [])
+    pncp.answers[address(control)] = 404, pncp.answers[address(control)][1]
+    pncp.now += timedelta(days=1)
+    run(tmp_path, pncp, day=NEXT)
+    publish_day(tmp_path, NEXT)
+    assert query(tmp_path, f"SELECT gone_by FROM lake.records WHERE control = '{control}'") == [(None,)]
+    assert query(tmp_path, f"SELECT has_gap FROM lake.records WHERE control = '{ata['numeroControlePNCPCompra']}'") == [(False,)]
+
+
+def test_a_purchase_marks_what_its_items_tell_only_after_the_whole_item_list(tmp_path):
+    """Task goal, item 3: existeResultado and the budget secrecy are deduced from stored items and marked as deduced."""
+    saved_day = saved(LIVE / 'school-food.json')
+    tender = json.loads(saved_day['updates']['body'])['data'][0]
+    items = saved_day['items']
+    partial = items['_url'].replace('tamanhoPagina=500', 'tamanhoPagina=4')
+    tables(tmp_path, ('updates', saved_day['updates']['_url'], READ, 200, saved_day['updates']['body'].encode()),
+           ('items', partial, READ + timedelta(minutes=1), 200, items['body'].encode()), day=DAY)
+    assert query(tmp_path, 'SELECT existeResultado, orcamentoSigilosoCodigo, deducoes FROM lake.purchase') == [(None, None, None)]
+
+    tables(tmp_path, ('items', items['_url'], READ + timedelta(days=1), 200, items['body'].encode()), day=NEXT)
+    deduced = dict(existeResultado=False, orcamentoSigilosoCodigo=1, orcamentoSigilosoDescricao='Compra sem sigilo')
+    [(result, budget, label, marked, raw_result, raw_budget)] = query(tmp_path, '''SELECT existeResultado,
+        orcamentoSigilosoCodigo, orcamentoSigilosoDescricao, deducoes::VARCHAR, data->>'existeResultado',
+        data->>'orcamentoSigilosoCodigo' FROM lake.purchase''')
+    assert (result, budget, label, json.loads(marked), raw_result, raw_budget) == (False, 1, 'Compra sem sigilo', deduced, None, None)
+    answer = reader(tmp_path / 'public', '2026-12-24T09:00').ask('get_tender', dict(control=tender['numeroControlePNCP']))
     purchase = next(row['campo'] for row in answer['dados'] if row['tabela'] == 'purchase')
-    assert purchase['deducoes'] == deductions and purchase['existeResultado'] is False
-    assert query(public, 'SELECT DISTINCT urlImagem FROM lake.item') == [(None,)]
+    assert purchase['deducoes'] == deduced and purchase['existeResultado'] is False
+    assert query(tmp_path, 'SELECT DISTINCT urlImagem FROM lake.item') == [(None,)]
 
 
-def test_catalogue_only_reads_referenced_profiles_and_publishes_all_lists(tmp_path):
-    public = tmp_path / 'public'
-    first = close_day(tmp_path, START, [observation('procurement', read(BOQUIM / 'procurement.json'))])
-    build(public, [first], compact=False)
-    domains = dict(zip((route.name for route in e.DOMAIN_LISTS), (
+def test_a_contract_takes_its_type_text_from_the_type_list_whenever_that_is_read(tmp_path, captures):
+    """Task goal, item 2: tipoContrato.descricao and statusAtivo come from the list of contract types, with no
+    request to the contract's own address."""
+    contract = saved(FIXTURES / 'collection' / 'enrichment-contract.json')
+    tender = saved(BOQUIM / 'procurement.json')
+    control = tender['data']['numeroControlePNCP']
+    listed = contract | dict(numeroControlePncpCompra=control)
+    tables(tmp_path, ('procurement', tender['_url'], READ, 200, json.dumps(tender['data']).encode()),
+           ('contract_updates', f'{ORIGIN}/api/consulta/v1/contratos/atualizacao?pagina=1', READ, 200,
+            json.dumps(dict(data=[listed])).encode()), day=DAY)
+    assert query(tmp_path, 'SELECT tipoContrato_descricao, tipoContrato_statusAtivo FROM lake.contract') == [(None, None)]
+
+    types = (FIXTURES / 'domains' / 'contract-types.json').read_bytes()
+    tables(tmp_path, ('contract_types', e.REGISTRY['contract_types'].url(), READ + timedelta(days=1), 200, types), day=NEXT)
+    [(description, active, raw)] = query(tmp_path, '''SELECT tipoContrato_descricao, tipoContrato_statusAtivo,
+        data->>'$.tipoContrato.descricao' FROM lake.contract''')
+    assert description.startswith('Instrumento formal que estabelece o vínculo jurídico inicial') and active is True and raw is None
+    [row] = reader(tmp_path / 'public', '2026-12-24T09:00').ask('get_tender', dict(control=control, tabela='contract'))['dados']
+    assert row['campo']['tipoContrato']['descricao'] == description
+
+
+def test_registries_are_read_once_for_the_bodies_of_the_archive_and_every_list_is_kept(tmp_path, captures):
+    """Task goal, item 4: the 14 domain lists, the countries, and the agencies and units the archive names, in their own
+    tables."""
+    tender = saved(BOQUIM / 'procurement.json')
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    tables(tmp_path, ('procurement', tender['_url'], READ, 200, json.dumps(tender['data']).encode()), day=EVE)
+    names = dict(zip((route.name for route in e.DOMAIN_LISTS), (
         'procurement-methods', 'bidding-modes', 'budget-sources', 'award-criteria', 'catalogs', 'company-sizes',
         'contract-types', 'document-types', 'legal-bases', 'legal-forms', 'notice-types', 'party-types',
         'procurement-item-result-statuses', 'procurement-plan-item-categories', 'countries'), strict=True))
-    answers = {route.path: (200, (FIXTURES / 'domains' / f'{domains[route.name]}.json').read_bytes())
-               for route in e.DOMAIN_LISTS}
+    registry = {urlsplit(route.url()).path: (FIXTURES / 'domains' / f'{names[route.name]}.json').read_bytes()
+                for route in e.DOMAIN_LISTS}
     for filename in ('organization', 'unit'):
-        capture = read(EXAMPLES / f'{filename}.json')
-        answers[urlsplit(capture['_url']).path.split('/v1')[1]] = (200, json.dumps(capture['data']).encode())
-    calls = []
+        capture = saved(FIXTURES / 'entities' / '11270608000152-2026-7' / f'{filename}.json')
+        registry[urlsplit(capture['_url']).path] = json.dumps(capture['data']).encode()
+    pncp.answers.update({path: (200, body) for path, body in registry.items()})
+    run(tmp_path, pncp)
+    publish_day(tmp_path, DAY)
 
-    def transport(url, params, *, on_attempt, **_):
-        path = urlsplit(url).path.split('/v1')[1]
-        calls.append(path)
-        status, body = answers[path]
-        on_attempt(url, status, {}, body, None)
-        return status, {}, body
+    def looked_up():
+        return [path for path, _ in pncp.calls if f'/api/pncp/v1/{path}' in registry]
 
-    day = START + timedelta(days=1)
-    collector = Collector(tmp_path, day, 60, transport, lambda: READ + timedelta(days=1), public)
-    with BytesIO() as tape:
-        collector.log = tape
-        collector.work_registries()
-        collector.work_registries()
-        captured = list(map(record.decode, tape.getvalue().splitlines()))
-    assert len(calls) == 17 and set(calls) == set(answers)
-    second = close_day(tmp_path, day, captured)
-    build(public, [second], compact=False)
-    assert query(public, 'SELECT cnpj, codigoNaturezaJuridica FROM lake.organization') == [('11270608000152', '1333')]
-    assert query(public, 'SELECT orgao_cnpj, codigoUnidade, municipio_nome, municipio_uf_siglaUF FROM lake.unit') == [
+    assert len(looked_up()) == len(registry) == 17
+    assert query(tmp_path, 'SELECT cnpj, codigoNaturezaJuridica FROM lake.organization') == [('11270608000152', '1333')]
+    assert query(tmp_path, 'SELECT orgao_cnpj, codigoUnidade, municipio_nome, municipio_uf_siglaUF FROM lake.unit') == [
         ('11270608000152', '616', 'Boquim', 'SE')]
-    assert query(public, 'SELECT orgaoEntidade_cnpj, unidadeOrgao_municipioNome FROM lake.purchase') == [('11270608000152', 'Boquim')]
-    assert query(public, 'SELECT count(DISTINCT route) FROM lake.domain_code') == [(15,)]
-    assert query(public, "SELECT nome, codigoPaisBcb FROM lake.domain_code WHERE route = 'countries' AND id = 'ABW'") == [('Aruba', 655)]
+    assert query(tmp_path, 'SELECT orgaoEntidade_cnpj, unidadeOrgao_municipioNome FROM lake.purchase') == [
+        ('11270608000152', 'Boquim')]
+    assert query(tmp_path, 'SELECT count(DISTINCT route) FROM lake.domain_code') == [(15,)]
+    assert query(tmp_path, "SELECT nome, codigoPaisBcb FROM lake.domain_code WHERE route = 'countries' AND id = 'ABW'") == [
+        ('Aruba', 655)]
+
+    pncp.calls.clear()
+    pncp.now += timedelta(days=1)
+    run(tmp_path, pncp, day=NEXT)
+    assert looked_up() == []
 
 
-def test_contract_projection_joins_the_type_list_without_altering_the_daily_payload(tmp_path):
-    route = e.REGISTRY['contract_types']
-    type_list = ('contract_types', route.url(), READ, 200, (FIXTURES / 'domains' / 'contract-types.json').read_bytes())
-    path = close_day(tmp_path, START, [type_list])
-    contract = (FIXTURES / 'collection' / 'enrichment-contract.json').read_text()
-    with duckdb.connect() as db:
-        db.execute('CREATE TABLE domain_code (route VARCHAR, entity VARCHAR, data VARCHAR, descricao VARCHAR, statusAtivo BOOLEAN)')
-        db.execute("ATTACH ':memory:' AS lake")
-        db.execute('CREATE TABLE lake.domain_code AS FROM domain_code')
-        registries.prepare(db, path)
-        db.execute('''CREATE TABLE real_contract AS SELECT 'contract' AS kind,
-            data->>'numeroControlePncpCompra' AS purchase, data->>'numeroControlePNCP' AS entity, ? AS url,
-            ?::TIMESTAMPTZ AS seen_at, DATE '2026-05-04' AS part_date, data FROM (SELECT ? AS data)''',
-            ['https://pncp.gov.br/api/consulta/v1/contratos/atualizacao', READ, contract])
-        assert db.execute(f'''SELECT tipoContrato_descricao, tipoContrato_statusAtivo, data->>'$.tipoContrato.descricao',
-            codigoPaisFornecedorSubContratado FROM ({projected(db, 'contract', 'real_contract')})''').fetchall() == [
-            ('Instrumento formal que estabelece o vínculo jurídico inicial entre a Administração Pública e o contratado, '
-             'definindo direitos, obrigações, prazos e condições de execução.', True, None, None)]
+def test_a_day_added_to_an_archive_published_before_these_columns_keeps_it_and_compacts(tmp_path):
+    """The captain's clarification: the new columns and tables reach an archive that is already published."""
+    with ZipFile(PUBLISHED) as archive:
+        archive.extractall(tmp_path / 'public')
+    page = saved(LIVE / 'ata-page.json', 'page')
+    types = (FIXTURES / 'domains' / 'contract-types.json').read_bytes()
+    tables(tmp_path, ('price_record', page['_url'], READ + timedelta(days=1), page['_status'], page['body'].encode()),
+           ('contract_types', e.REGISTRY['contract_types'].url(), READ + timedelta(days=1), 200, types), day=NEXT)
+    assert query(tmp_path, 'SELECT days::VARCHAR FROM lake.archive') == [('[2026-12-22, 2026-12-23]',)]
+    assert query(tmp_path, 'SELECT modalidadeNome, sequencialAta, dataVigenciaFim::VARCHAR FROM lake.price_record') == [
+        ('Pregão - Eletrônico', 1, '2027-06-22')]
+    assert query(tmp_path, 'SELECT tipoContrato_statusAtivo FROM lake.contract') == [(True,)]
+    assert query(tmp_path, 'SELECT count(*) FROM lake.purchase') == [(2,)]

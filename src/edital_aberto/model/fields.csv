@@ -243,6 +243,7 @@ price_record,dataInclusao,dataInclusao,TIMESTAMP,Data da inclusão do registro d
 price_record,dataPublicacaoPncp,dataPublicacaoPncp,TIMESTAMP,Data da publicação da Ata no PNCP,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
 price_record,dataVigenciaFim | vigenciaFim,dataVigenciaFim,DATE,Data de fim de vigência da Ata,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
 price_record,dataVigenciaInicio | vigenciaInicio,dataVigenciaInicio,DATE,Data de início de vigência da Ata,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
+price_record,detalhe,detalhe,JSON,"Registro do endereço próprio da ata. Preenche as colunas que a lista deixa vazias.",Projeto: endereço da ata
 price_record,esferaIdSucedido,esferaIdSucedido,VARCHAR,Sem definição oficial no manual 2.6.,
 price_record,informacaoComplementarCompra,informacaoComplementarCompra,VARCHAR,Informação complementar do objeto referente à contratação,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
 price_record,modalidadeNome,modalidadeNome,VARCHAR,Modalidade referente à contratação,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html

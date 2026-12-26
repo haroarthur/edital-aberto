@@ -25,11 +25,12 @@ A coleta traz o que o PNCP publicou ou mudou e declara o que não conseguiu traz
 ## O que a coleta faz
 
 1. Depois da meia-noite, lê as três listas de atualização do dia que fechou: contratações, contratos e atas. Lê da última página para a primeira. Não lê a lista de inexigibilidades, que não abrem para propostas.
-2. Lê o histórico de cada contratação do acervo que mudou e busca só as partes que ele cita.
+2. Lê o histórico de cada contratação do acervo que mudou e busca só as partes que ele cita. De uma ata nova ou mudada, lê também o endereço dela, que traz o que a [lista não traz](model.md#o-que-vem-de-outro-lugar).
 3. Trabalha em ordem: contratações abertas, pelo prazo mais próximo; depois as encerradas; por último, resultados de item, contratos e atas. Só as listas e as abertas têm hora: cerca de 13.200 chamadas em um dia útil, em qualquer idade do acervo.
 4. Compara as listas com o acervo: as contratações abertas toda semana; as contratações e os contratos do último ano todo mês, um pedaço por dia, do mais novo para o mais antigo. Quem falta ou tem outra linha volta à lista do que ler. De quem sumiu, lê o histórico e, se ele não explicar a falta, o endereço do próprio registro. A volta mensal só começa depois da primeira lista de abertas inteira. A dos contratos recua então até a publicação da contratação mais antiga que entrou, porque uma contratação já aberta pode ter contratos anteriores à primeira carga.
-5. Grava as respostas, depois o estado, e sai quando acaba o tempo que recebeu. A execução seguinte continua. Uma vez por dia, as respostas do dia entram no registro como um arquivo.
-6. Anota o que gastou: chamadas e ritmo por rota, recusas, GB, segundos, processador, memória e disco.
+5. Com o tempo que sobrar, lê os [cadastros](model.md#cadastros): as listas de códigos e a de países, de novo a cada semana, e, uma vez, o órgão e a unidade que o acervo cita e ainda não guarda. O que falha volta a ser pedido com a espera de uma parte.
+6. Grava as respostas, depois o estado, e sai quando acaba o tempo que recebeu. A execução seguinte continua. Uma vez por dia, as respostas do dia entram no registro como um arquivo.
+7. Anota o que gastou: chamadas e ritmo por rota, recusas, GB, segundos, processador, memória e disco.
 
 Entra a contratação cujo prazo de proposta termina depois da publicação e depois do início do acervo, mesmo que já tenha encerrado quando a lista é lida. Ela é seguida depois de encerrar. A primeira carga é a mesma coleta com o registro vazio, a partir da lista de abertas.
 
@@ -81,7 +82,10 @@ Ler todas as páginas e ter todos os registros são duas coisas, e a coleta resp
 
 | Chamada | Quando | Por que não dá para poupar |
 | --- | --- | --- |
-| O registro em si | só de quem sumiu de uma lista sem que o histórico explique | a lista traz o registro inteiro, e o sigilo do orçamento vem nos itens. Mas só o endereço do registro diz se ele ainda existe e data a falta |
+| O registro em si, de contratação e de contrato | só de quem sumiu de uma lista sem que o histórico explique | a lista traz o registro inteiro, e o sigilo do orçamento vem nos itens. Mas só o endereço do registro diz se ele ainda existe e data a falta |
+| Endereço da ata | uma por ata nova ou mudada | a lista não traz o município, a modalidade nem o número sequencial. Se o PNCP não a servir ali, nada muda: a lista acabou de mostrá-la |
+| Listas de códigos e de países | 15 por semana | nenhuma outra resposta traz as descrições |
+| Órgão e unidade | uma vez cada, quando o acervo os cita | o registro traz o nome, não o cadastro |
 | Histórico | uma por contratação que mudou | só ele diz quais partes mudaram. Pulá-lo quando a data da própria contratação é a mais recente perderia mudanças em 12 de 32 casos |
 | Itens | contratação nova, ou histórico que cita um item | uma chamada traz até 500 |
 | Resultado | uma por item com resultado novo ou corrigido | não se conhece rota que traga todos. Esperar sete dias para juntar correções pouparia no máximo 7% |
@@ -111,6 +115,8 @@ Um evento de exclusão também manda ler a parte: só a resposta nova do mesmo e
 Medido: em 22 de dezembro de 2026 mudaram 11.448 contratações, 11.008 contratos e 3.011 atas. No último ano o PNCP publicou 2.079.565 contratos, 5.697 por dia, e cerca de 1.445.000 contratações.
 
 Projetado para o acervo completo, em chamadas no dia médio: resultados de item, 22.400; arquivos, 17.900; contratos e atas, 13.400; históricos, 5.100; itens, 3.100; listas e comparações, 1.700. Total: 63.600, com base em 200 contratações, 20 contratos e 10 atas. Essa conta não tem as listas de arquivos das contratações e das atas, cerca de 4.800 por dia (projetado de 231 históricos de contratação e 10 de ata). A incerteza é grande: 22 de dezembro pediria 78.000, entre 60.000 e 101.000.
+
+O endereço das atas acrescenta até uma chamada por ata mudada, 3.011 no dia medido (projetado), no fim da fila, junto das outras partes de contratos e atas. Os cadastros usam o tempo que sobra: 15 chamadas por semana e uma por órgão e por unidade novos, um total que ainda não foi medido.
 
 O orçamento por idade do acervo e tipo de dia, da chamada à recuperação, está em [architecture.md](architecture.md#orçamento).
 

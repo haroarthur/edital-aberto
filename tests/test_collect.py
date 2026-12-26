@@ -83,11 +83,16 @@ class Pncp:
             [event(self.captures, control, *one) for one in events]).encode()
 
     def paths(self, *, details=False):
-        return [path for path, _ in self.calls if path.startswith("orgaos/") == details]
+        return [path for path, _ in self.calls if (of_record(path) if details else not path.startswith("orgaos/"))]
 
     def details(self):
         """The parts asked for, by the record's address."""
         return [tuple(path.removeprefix("orgaos/").rsplit("/", 1)) for path in self.paths(details=True)]
+
+
+def of_record(path):
+    """Whether an address is of a tender, a contract or an ata, and not of a registry."""
+    return bool(re.search("^orgaos/[^/]+/(compras|contratos)/", path))
 
 
 def listed(rows, total, page, size):
@@ -792,7 +797,7 @@ def test_a_deleted_tender_is_told_by_its_history_and_read_no_further(tmp_path, c
     result = run(tmp_path, pncp)
     assert result["comparisons"]["open"]["missing"] == 1 and result["backlog"] == {}
     assert pncp.details() == [tuple(asked(DELETED, "historico"))]
-    [history] = [body for path, _, body in recorded(tmp_path) if path.startswith("orgaos/")]
+    [history] = [body for path, _, body in recorded(tmp_path) if of_record(path)]
     assert history == captures[774]["body"].encode()
     assert removal(tmp_path, DAY, DELETED) == ("history", "2026-09-29T11:38:02")
 
@@ -867,7 +872,8 @@ def test_contracts_and_atas_enter_only_with_their_tender(tmp_path, captures):
     pncp.show(CONTRACT_UPDATES, [linked[0], *rows_of(captures, 144)[1:]])
     pncp.show(ATA_UPDATES, [ata, *rows_of(captures, 152)[1:]])
     run(tmp_path, pncp)
-    assert pncp.details() == [tuple(asked(control, "historico")) for control in (linked[0]["numeroControlePNCP"], f"{OPEN}-000001")]
+    assert pncp.details() == [*(tuple(asked(control, "historico")) for control in (linked[0]["numeroControlePNCP"], f"{OPEN}-000001")),
+                              ("77778819000109/compras/2026/43/atas", "1")]
 
 
 # The queue

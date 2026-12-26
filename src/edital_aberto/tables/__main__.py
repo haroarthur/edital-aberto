@@ -76,11 +76,13 @@ def init_lake(db):
             db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind, purchase) FROM ({shaped(kind, "empty_rows")}) LIMIT 0')
     for kind in DAY_KINDS:
         if kind in existing:
-            if kind in ('purchase', 'contract', 'item'):
-                columns = set(table_columns(db, kind))
-                for f in FIELDS:
-                    if f['entity'] == kind and f['column'] and f['column'] not in columns:
-                        db.execute(f'''ALTER TABLE lake.{kind} ADD COLUMN "{f['column']}" {f['type']}''')
+            columns = set(table_columns(db, kind))
+            added = [f for f in FIELDS if f['entity'] == kind and f['column'] and f['column'] not in columns]
+            if added:
+                # DuckLake cannot compact a table that gains a column while it holds rows of it in the catalog.
+                db.execute(f"CALL lake.set_option('data_inlining_row_limit', 0, table_name => '{kind}')")
+            for f in added:
+                db.execute(f'''ALTER TABLE lake.{kind} ADD COLUMN "{f['column']}" {f['type']}''')
             continue
         if kind in OPEN_KINDS:
             db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, "empty_rows", extra=", part_date")}) LIMIT 0')
@@ -171,8 +173,13 @@ CONTRACT_TYPE = {
 
 
 def projected(kind, rows):
+    if kind == 'price_record':
+        rows = f"""(SELECT s.*, coalesce(d.detail, b.detalhe::VARCHAR) AS detail FROM {rows} s
+            LEFT JOIN details d USING (entity)
+            LEFT JOIN (FROM before WHERE kind = 'price_record') b USING (purchase, entity))"""
+        return shaped(kind, rows, extra=', part_date', derived={'detalhe': 'detail::JSON'}, completion='detail')
     if kind == 'purchase':
-        fields = {name: f"coalesce(try_cast(data->>'{name}' AS {type_}), (deductions->'{name}')::{type_})"
+        fields = {name: f"coalesce(try_cast(data->>'{name}' AS {type_}), try_cast(deductions->>'{name}' AS {type_}))"
                   for name, (type_, _) in PURCHASE_DEDUCTIONS.items()}
         entries = ', '.join(f"'{name}', CASE WHEN s.data->>'{name}' IS NULL THEN "
                             f"CASE WHEN runs.owner IS NULL THEN b.deducoes->'{name}' ELSE to_json(f.{fact}) END END"
@@ -272,7 +279,8 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
         # Load the previous state of every tender touched today, bounded to the contiguous staged_part_months span (months outside it stay unloaded).
         unions = ' UNION ALL '.join(
             f"SELECT '{kind}' AS kind, purchase, entity, url, seen_at, part_date, data, "
-            f"{'deducoes' if kind == 'purchase' else 'NULL::JSON'} AS deducoes FROM lake.{kind} "
+            f"{'deducoes' if kind == 'purchase' else 'NULL::JSON'} AS deducoes, "
+            f"{'detalhe' if kind == 'price_record' else 'NULL::JSON'} AS detalhe FROM lake.{kind} "
             f"WHERE ({part_bound}) AND purchase IN (SELECT purchase FROM today)" for kind in OPEN_KINDS)
         db.execute(f'CREATE TABLE before AS {unions}')
         db.execute(sql('day.sql'))
@@ -287,11 +295,13 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
                     WHERE b.kind = '{kind}'
                       AND NOT EXISTS (SELECT 1 FROM state s WHERE s.kind = '{kind}' AND s.purchase = b.purchase AND s.entity = b.entity)""")
                 delete_counts[kind] = db.execute(f'SELECT count(*) FROM del_{kind}').fetchone()[0]
-            item_update = "OR s.purchase IN (SELECT owner FROM answers WHERE kind = 'item')" if kind == 'purchase' else ''
+            # A read that only completes a record changes no data, so it is staged for itself.
+            completed = {'purchase': "OR s.purchase IN (SELECT owner FROM answers WHERE kind = 'item')",
+                         'price_record': 'OR s.entity IN (SELECT entity FROM details)'}.get(kind, '')
             changed_rows = f"""(SELECT s.* FROM state s
                 LEFT JOIN before b ON b.kind = s.kind AND b.purchase = s.purchase AND b.entity = s.entity
                 WHERE s.kind = '{kind}' AND (b.purchase IS NULL OR b.data IS DISTINCT FROM s.data OR b.seen_at IS DISTINCT FROM s.seen_at
-                    OR b.url IS DISTINCT FROM s.url OR b.part_date IS DISTINCT FROM s.part_date {item_update}))"""
+                    OR b.url IS DISTINCT FROM s.url OR b.part_date IS DISTINCT FROM s.part_date {completed}))"""
             db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({projected(kind, changed_rows)})")
             staged_counts[kind] = db.execute(f'SELECT count(*) FROM staged_{kind}').fetchone()[0]
 

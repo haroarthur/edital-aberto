@@ -6,8 +6,7 @@ import sys
 import duckdb
 
 from edital_aberto.mcp.service import CHANGES_STATE_DAYS, ENTITIES, PERIOD_DAYS, SECONDS, Reader
-from edital_aberto.model import REGISTRY_KINDS
-from edital_aberto.model import KINDS
+from edital_aberto.model import KINDS, REGISTRY_KINDS
 
 VERSIONS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
 INSTRUCTIONS = ('Licitações do PNCP, lidas de um acervo local e público. Cite numeroControlePNCP, enderecoPNCP e ultima_verificacao. '
@@ -53,7 +52,8 @@ TOOLS = {
     'query': ('Executa um SELECT do DuckDB sobre licitações. Quem venceu, por quanto e por item estão em result e price. Tabelas: purchase, item, result, '
               'document, contract, price_record, amendment, commitment, gap, price e contract_item_deduced. Cada tabela do PNCP tem purchase (número de '
               'controle), entity, url, seen_at, uma coluna por campo, com o nome do PNCP e _ no lugar do ponto (unidadeOrgao_ufSigla), e data, o JSON '
-              'como o PNCP o deu. price traz cada preço com tipo, unidade, quantidade e data: não some nem compare tipos diferentes, e termos ficam ao '
+              'como o PNCP o deu. Os cadastros ficam em organization, unit e domain_code (listas de códigos e países, a lista em '
+              'route). price traz cada preço com tipo, unidade, quantidade e data: não some nem compare tipos diferentes, e termos ficam ao '
               'lado do valor contratado. contract_item_deduced é dedução do projeto, nunca informação do PNCP. Veja o sentido das colunas com fields. '
               'Exemplo: SELECT modalidadeNome, count(*) AS n FROM purchase GROUP BY ALL ORDER BY n DESC. '
               f'Devolve até 100 linhas, em até {SECONDS} segundos. Agrupe preços sempre por tipo e unidadeMedida e nunca some nem tire média '

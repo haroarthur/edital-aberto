@@ -105,7 +105,7 @@ touched AS (
            CASE WHEN d.owner IS NOT NULL THEN 'history'
                 WHEN a.at > coalesce(r.seen_at, '-infinity') THEN if(k.gone_by = 'history', 'history', 'address')
                 WHEN r.digest IS NOT NULL THEN NULL
-                WHEN r.scope = 'own' AND r.kind <> 'price_record' AND k.digest IS NOT NULL THEN 'list'
+                WHEN r.scope = 'own' AND k.digest IS NOT NULL THEN 'list'
                 WHEN r.control IS NULL THEN k.gone_by END AS reason
     FROM touched t LEFT JOIN known k USING (control) LEFT JOIN records r USING (control)
     LEFT JOIN deletions d ON d.owner = t.control LEFT JOIN absences a ON a.owner = t.control

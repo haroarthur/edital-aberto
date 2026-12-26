@@ -1,7 +1,6 @@
 """Materialize public registries separately from tender history."""
-from edital_aberto.collection_source import payload
 from edital_aberto.model import REGISTRY_KINDS, shaped
-from edital_aberto.pncp.endpoints import REGISTRIES
+from edital_aberto.pncp.endpoints import REGISTRIES, decode_payload
 from edital_aberto.pncp.identifiers import canonical_json
 from edital_aberto.pncp.registries import registry_rows
 
@@ -11,7 +10,7 @@ def prepare(db, path):
         WHERE route IN (SELECT unnest(?)) AND status = 200 ORDER BY r.seen_at''', [str(path), list(REGISTRIES)]).fetchall()
     latest = {}
     for route, url, at, body in responses:
-        if (rows := registry_rows(route, url, 200, payload(body))) is not None:
+        if (rows := registry_rows(route, url, 200, decode_payload(body))) is not None:
             latest[route, url if REGISTRIES[route] != 'domain_code' else None] = (url, at, rows)
     domains = [route for route, key in latest if key is None]
     db.execute('''CREATE TEMP TABLE registry_rows (kind VARCHAR, purchase VARCHAR, entity VARCHAR,

@@ -137,6 +137,7 @@ class Collector:
 
     def sighted(self, route, rows, seen, body):
         """The rows of a page, each with when it was read and, in a list that is only compared, what tells it from the archive's."""
+        # The ata's update list is compared too: an ata's own page is read only when its row changed.
         digests = {} if route in UPDATE_LISTS and route != 'price_record_updates' else self.index.digests(body)
         return {control: row | {"seen": seen, "digest": digests.get(control)} for control, row in rows.items()}
 
@@ -257,7 +258,7 @@ class Collector:
         news = False
         for control, row in rows.items():
             if control in known:
-                if (compared or kind == 'ata') and settled(known[control], row):
+                if compared and settled(known[control], row):
                     continue
             elif control not in recent and kind == "compra":
                 if not admitted(row):
@@ -266,7 +267,7 @@ class Collector:
             # The tables may show a record whose history nobody has read, so having seen it is not enough.
             after = recent.get(control) or (known[control].history_at if control in known else "")
             self.queue(control, HISTORIES[kind], row["seen"], row["deadline"], day_of(after))
-            if kind == 'ata':
+            if kind == 'ata' and not (control in known and settled(known[control], row)):
                 self.queue(control, 'price_record', row['seen'], row['deadline'], day_of(after))
             recent[control] = row["seen"]
             news = True
@@ -508,7 +509,7 @@ class Collector:
     def read_registry(self, route, cnpj, unit, failures):
         status, body = self.read(route, cnpj, 1, unit, retries=1 if failures else 3, gap=True)
         address, _ = request(route, cnpj, 1, unit)
-        return registry_rows(route, address, status, payload(body)) is not None
+        return registry_rows(route, address, status, e.decode_payload(body)) is not None
 
     def run(self, staged):
         stopped, certificate = None, None
