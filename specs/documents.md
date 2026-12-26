@@ -12,6 +12,7 @@ Instale `edital-aberto[documents]`, libarchive e Tesseract com português e OSD.
 ## Leitura e registro
 
 - Reconhece o conteúdo, não a extensão. Abre ZIP, RAR e 7z aninhados, com limites de expansão. Os nomes dos membros nunca viram caminhos no disco.
+- Um arquivo do Office malformado, sem corpo ou com partes protegidas por senha entra como `unread`, com o motivo, e a leitura segue para o próximo.
 - O PDFium agrupa o texto pelas posições da página. Quando a página não tem texto, o Tesseract lê sua imagem. Para citar planilhas e documentos de escritório, usa aba e linha, slide ou parágrafo, sem inventar a paginação impressa.
 - Em `pages`, cada JSONL de leitura contém uma primeira linha com endereço, contratação, título, data, tentativa, SHA-256, tamanho e leitores com versão. As linhas seguintes repetem essa origem e trazem caminho e SHA-256 do membro, página ou posição, texto, leitor, versão e método (`native`, `image` ou `unread`). Uma lacuna traz o motivo. Nenhuma leitura reescreve outra.
 

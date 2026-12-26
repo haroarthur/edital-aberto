@@ -57,6 +57,8 @@ A dedução está só em `contract_item_deduced`, uma forma que o programa calcu
 
 ## O que não é coletado
 
+Planos, intenções, órgãos da ata e notas fiscais têm decisão de entrar na coleta, na ordem de [decidido, ainda não pronto](product.md#decidido-ainda-não-pronto). O quadro diz por que cada dado ainda está fora.
+
 | Dado | Por que não |
 | --- | --- |
 | Planos de contratações (PCA) | são planejamento, sem proposta a receber, e o PNCP não os liga à contratação de forma utilizável |
@@ -64,4 +66,4 @@ A dedução está só em `contract_item_deduced`, uma forma que o programa calcu
 | Partes envolvidas em uma ata | dizem quais órgãos participam, não o que se compra nem por quanto; pedem uma chamada por ata |
 | Instrumentos de cobrança (notas fiscais) | registram a execução depois do contrato; pedem chamadas por contrato, e o acervo ainda não acompanha a execução |
 
-São escolhas do projeto, não limites do formato: cada um entraria como uma rota nova na [coleta](collection.md).
+Um dado novo entra como uma rota nova na [coleta](collection.md), sem mudar o formato do registro.

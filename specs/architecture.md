@@ -36,6 +36,7 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 - As partes só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
 - `daily` é o que o agendamento roda ([coleta](collection.md#execução-agendada)): chama `collect`, `documents` e `tables` na ordem e leva os arquivos entre uma máquina e a seguinte. Só ele conhece onde são guardados.
 - O estado não repete o acervo: guarda só o que falta ler e o que as tabelas ainda não mostram. O seu tamanho segue o trabalho pendente, não os anos de acervo.
+- `search` ainda não existe, nem a leitura de páginas pelo `mcp`: a forma da busca nos documentos [está por escolher](product.md#decidido-ainda-não-pronto).
 - Uma parte nova lê o registro e acrescenta os próprios derivados. Não pede mudança às outras.
 - A pasta e a especificação de uma parte nascem no pull request que a constrói. Não existe pasta, tabela nem coluna reservada para depois.
 
@@ -114,7 +115,7 @@ O que cada dia pede ao computador na coleta, com respostas gravadas do PNCP e ne
 | Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
 | Espaço público do Hugging Face | nenhum número prometido | 0,15 a 0,18 GB (com tabelas parciais) |
 
-**Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar do PNCP e ler documentos, o envio ao Hugging Face, quanto espaço público a conta gratuita aceita e o custo de reconstrução e escrita diária em um acervo real de vários anos com 9 a 11 GB/ano de respostas reais. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
+**Não verificado:** o ritmo do PNCP por horas, a velocidade dos computadores do GitHub para baixar do PNCP e ler documentos, a publicação do registro e das tabelas no Hugging Face, quanto espaço público a conta gratuita aceita e o custo de reconstrução e escrita diária em um acervo real de vários anos com 9 a 11 GB/ano de respostas reais. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
 
 Se faltar recurso, esperam primeiro os arquivos de contratos e atas, 12 dos 28 GB; depois encolhe a área de originais. O registro nunca encolhe.
 
@@ -137,8 +138,8 @@ Uma amostra menor serve para falhar antes, não para aprovar.
 | Banco DuckLake (catálogo `edital.ducklake` + Parquet em `data/`) lido com DuckDB, sem servidor | Substitui os arquivos por dia e por estado, `index/`, `open/` e `catalog.json`. Formato aberto com transações, histórico de versões e leitura por endereço HTTPS sem conta nem chave; reduz em mais de 20 vezes o volume baixado em perguntas nacionais por período | Consultas lentas demais em escala nacional, ou necessidade de múltiplos escritores simultâneos |
 | Registro em conjunto de dados do Hugging Face, um arquivo por dia; banco DuckLake e estado em buckets | Gratuito para dados públicos; o endereço do host fica em uma única configuração e mover o banco é copiar `edital.ducklake` e `data/` para outro endereço | Um limite de espaço no Hugging Face. O host de reserva escolhido é o Cloudflare R2 (cerca de US$ 1/mês após um ano, exige domínio próprio; nada é contratado sem nova aprovação) |
 | Coleta como um comando comum, iniciado de hora em hora pelo GitHub Actions | Gratuito para repositório público, com cada execução à vista nele; o mesmo comando roda em qualquer Linux | Uma restrição do GitHub, ou uma máquina gratuita melhor |
-| MCP local, só leitura, sem modelo de IA do projeto | Custo não cresce com leitores; o assistente de quem lê já raciocina | Pedido real de acesso pelo celular |
-| Busca por palavras em trechos curtos, com formulações escritas pelo assistente | Em 1.336 editais, achou 86% das correspondências conhecidas com 5 formulações e 92% com 13; a frase do usuário achou 45%. Nenhuma pessoa conferiu o gabarito | Ganho de vetores provado em dados nacionais |
+| MCP local, só leitura, sem modelo de IA do projeto | Custo não cresce com leitores; o assistente de quem lê já raciocina | O pedido veio: um endereço na internet com o mesmo programa, em hospedagem gratuita, está [em construção](product.md#decidido-ainda-não-pronto) |
+| Busca por palavras em trechos curtos, com formulações escritas pelo assistente | Em 1.336 editais, achou 86% das correspondências conhecidas com 5 formulações e 92% com 13; a frase do usuário achou 45%. Nenhuma pessoa conferiu o gabarito | A comparação, ainda por fazer, das formas de levar os PDFs a tabelas SQL; ou ganho de vetores provado em dados nacionais |
 | Nenhum serviço que possa cobrar | Custo zero é obrigatório | - |
 
 ## Risco em aberto

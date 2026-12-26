@@ -16,7 +16,7 @@ Casos reais de Sergipe. Em cada um, procurar a palavra exata ou ler uma única p
 
 ## Capacidades
 
-O assistente de quem lê faz o raciocínio. O Edital Aberto entrega a ele tudo de que a resposta depende.
+O assistente de quem lê faz o raciocínio. O Edital Aberto entrega a ele tudo de que a resposta depende. Estas capacidades são o destino; o que ainda falta delas está em [decidido, ainda não pronto](#decidido-ainda-não-pronto).
 
 **C1. Encontrar.** Busca pelo que se compra, com filtros de lugar, órgão, modalidade, prazo, valor e benefício para pequena empresa, em títulos, itens e documentos.
 - Mostra só licitações abertas, a menos que se peça o contrário.
@@ -65,7 +65,29 @@ O assistente de quem lê faz o raciocínio. O Edital Aberto entrega a ele tudo d
 3. Quem nunca usou o projeto abre o arquivo citado e encontra as palavras na página citada.
 4. Quem tem só a cópia do acervo chega aos mesmos fatos.
 
+## Decidido, ainda não pronto
+
+Situação em 26 de dezembro de 2026. A coleta nacional roda desde o dia 25, e o programa MCP local busca em títulos e itens. Nenhum dia do acervo está público ainda. O que está abaixo foi decidido e só vale como pronto quando sair desta tabela, no pull request que o entrega.
+
+| O que entra | Quando |
+| --- | --- |
+| Conectar colando um endereço MCP, sem senha e em hospedagem gratuita. O programa local continua | em construção; só responde com o acervo público |
+| Catorze dos 18 campos que hoje ficam vazios em atas, contratos e contratações, e os cadastros de órgãos, unidades e listas de códigos. Os outros quatro ficam de fora: pediriam uma chamada por contrato e vieram vazios em todos os que foram lidos | em construção; entra depois de medida a primeira semana nacional |
+| Notas fiscais dos contratos, com o preço cobrado por produto, e os órgãos que participam de cada ata | em construção; entra depois de medida a primeira semana nacional |
+| Planos de contratações e intenções de registro de preço, sempre separados das licitações abertas | depois dos cadastros |
+| Normalizar campos, a começar pelos três ainda em JSON | depois que todos os dados acima estiverem guardados |
+| Busca dentro dos documentos, com página e trecho | primeiro se comparam as formas de levar os PDFs a tabelas SQL, com o acervo público; depois se constrói a escolhida |
+| Prova das cinco perguntas do [aceite](#aceite) e listas do país por uma condição do edital | depois da busca nos documentos |
+| Cópia mensal do registro em outro provedor | depois da primeira semana nacional, se houver um gratuito |
+
+A primeira semana nacional vai de 26 de dezembro de 2026 a 1º de janeiro de 2027. Os dados novos esperam por ela porque mudariam a carga que ela mede.
+
 ## Fora por enquanto
 
-Alertas, interface web, endereço MCP na internet, indicação por perfil de empresa, contratações que nunca abrem para propostas e contratações já encerradas quando a coleta começou.
+Registrado, sem construção marcada:
+
+- **Depois que as cinco perguntas passarem:** alertas, interface web, indicação por perfil de empresa, análise de concorrentes e apoio no preparo da proposta.
+- **Depois de medida a primeira semana nacional:** contratações que nunca abrem para propostas, contratações já encerradas quando a coleta começou, atas excluídas do PNCP, recuperação rápida de uma parada e releitura das digitalizações com um leitor melhor.
+- **Quando o acervo pedir:** perguntas de mais de 120 dias, valor final do contrato depois dos termos e unidades de medida padronizadas.
+
 O Edital Aberto não envia propostas, não tem valor oficial, não acusa ninguém e não oferece cópia dos arquivos: cada citação leva ao original no PNCP.
