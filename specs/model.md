@@ -1,69 +1,47 @@
 # Modelo
 
-O que cada entidade do PNCP é no acervo, como se ligam e o que um preço quer dizer. Serve às [tabelas e à consulta](mcp.md). A linha guarda sempre o registro do PNCP inteiro, em `data`; o modelo só dá nome a partes dele.
+O modelo diz o que cada dado do PNCP é no acervo, como os dados se ligam e o que um preço quer dizer.
 
 ## Entidades
 
-| Entidade | O que é | Pertence a |
+| Tabela | O que é uma linha | Pertence a |
 | --- | --- | --- |
-| `purchase` | a contratação (o edital) | |
-| `item` | um item dela, com o valor estimado | contratação |
+| `purchase` | uma contratação (o edital) | |
+| `item` | um item, com o valor estimado | contratação |
 | `result` | quem venceu um item, e por quanto | item |
 | `price_record` | uma ata de registro de preço | contratação |
-| `contract` | um contrato ou empenho publicado como contrato | contratação |
-| `amendment` | um termo de um contrato | contrato |
-| `commitment` | um empenho ligado a um contrato | contrato |
+| `contract` | um contrato, ou um empenho publicado como contrato | contratação |
+| `amendment` | um termo de contrato | contrato |
+| `commitment` | um empenho | contrato |
 | `document` | um arquivo publicado, sem o texto | contratação, ata, contrato ou termo |
 | `event` | uma linha do histórico do PNCP | contratação, ata ou contrato |
 
-## Campos
+## Regras
 
-`src/edital_aberto/model/fields.csv` é o dicionário e a única definição das colunas. Cada linha diz a entidade, o nome do campo no PNCP, a coluna, o tipo, o significado e a página do manual de integração 2.6 de onde ele veio. Onde o manual não define, a linha diz `Sem definição oficial no manual 2.6.`; uma "Leitura do projeto" depois disso é interpretação nossa. O arquivo vai no programa, que o mostra pela ferramenta `fields`, e na raiz do acervo publicado.
+### Campos
 
-- A coluna leva o nome do PNCP, com `_` no lugar do ponto: `orgaoEntidade.cnpj` é `orgaoEntidade_cnpj`. `url` já é o endereço da resposta, por isso o campo `url` de um arquivo é `url_documento`.
-- Uma lista dentro do registro fica em uma coluna `JSON`. Os campos de dentro dela têm linha no dicionário e não têm coluna.
-- Um campo novo do PNCP já está em `data`. Ganha nome com uma linha no dicionário: as abertas o recebem no dia seguinte, e os dias antigos, quando as tabelas são refeitas.
+- Cada linha guarda em `data` o registro do PNCP inteiro. As colunas só dão nome e tipo a partes dele.
+- `src/edital_aberto/model/fields.csv` é a única definição das colunas: nome no PNCP, tipo, significado e página do manual de integração 2.6.
+- Onde o manual não define um campo, o dicionário diz isso e marca o significado como leitura do projeto.
+- A coluna leva o nome do PNCP, com `_` no lugar do ponto. Quando a lista de atas e o endereço da ata dão nomes diferentes ao mesmo dado, vale o do endereço.
+- Um campo novo é uma linha no dicionário. A coluna aparece quando as tabelas são refeitas; até lá, o valor já está em `data`.
 
-## A ata tem um nome só
+### Ligações
 
-A lista diária de atas e o endereço de uma ata chamam os mesmos dados por nomes diferentes (`vigenciaFim` e `dataVigenciaFim`, `objetoContratacao` e `objetoCompra`). As colunas e as respostas do programa usam os do endereço da ata. `data` guarda os nomes que o PNCP mandou.
+- O PNCP declara a contratação de cada contrato e ata e, quando há, a ata de um contrato.
+- O PNCP não diz a que item um contrato se refere, e a tabela `contract` não finge que diz.
+- `contract_item_deduced` deduz essa ligação: une o contrato aos itens que o mesmo fornecedor venceu na contratação. Se o fornecedor tem mais de um contrato ali, cada um fica ligado a todos esses itens. Cada linha traz a regra em `regraDeducao`.
 
-## Ligações
+### Preços
 
-| Ligação | Origem |
-| --- | --- |
-| contrato → contratação | declarada pelo PNCP, em `numeroControlePncpCompra` |
-| ata → contratação | declarada pelo PNCP: na lista de atas, em `numeroControlePNCPCompra` (coluna `numeroControlePncpCompra`); no endereço da ata, no próprio caminho |
-| contrato → ata | declarada pelo PNCP, em `numeroControlePncpAta`, quando há |
-| contrato → item | **dedução do projeto**: o PNCP não diz |
+`price` junta três tipos de preço. Ela nunca soma nem compara um tipo com outro.
 
-Toda linha traz em `purchase` a contratação a que pertence.
-
-A dedução está só em `contract_item_deduced`, uma forma que o programa calcula: liga o contrato aos itens que o fornecedor dele venceu na contratação que o contrato informa. Cada linha traz `numeroItemDeduzido` e `regraDeducao`. A tabela `contract` não tem coluna de item. Um fornecedor com mais de um contrato na mesma contratação liga cada um deles a todos os itens que venceu.
-
-## Preços
-
-`price`, também calculada pelo programa, junta os três preços sem somar nem comparar um com o outro.
-
-| `tipo` | De onde | Unidade e quantidade | `dataPreco` |
+| `tipo` | De onde vem | Unidade e quantidade | Data |
 | --- | --- | --- | --- |
-| `estimado` | item | do item | `dataAtualizacao` do item |
-| `vencedor` | resultado não cancelado | unidade do item, quantidade homologada | `dataResultado` |
-| `contratado` | contrato, `valorGlobal` | o PNCP não informa | `dataAssinatura` |
+| `estimado` | item | as do item | última atualização do item |
+| `vencedor` | resultado não cancelado | unidade do item e quantidade homologada | data do resultado |
+| `contratado` | valor global do contrato | o PNCP não informa | assinatura |
 
-- `situacaoValor` diz por que falta um número: `sigiloso`, `não informado` ou `simbólico` (contrato de até R$ 1).
-- Termos e apostilamentos ficam em `termos`, ao lado do valor do contrato. Nunca são somados a ele: o campo não diz se o valor global já os inclui.
-- `governoRecebe` marca o contrato de receita, em que o governo recebe o dinheiro. `get_tender` o marca também no contrato, em `governo_recebe`.
-
-## O que não é coletado
-
-Planos, intenções, órgãos da ata e notas fiscais têm decisão de entrar na coleta, na ordem de [decidido, ainda não pronto](product.md#decidido-ainda-não-pronto). O quadro diz por que cada dado ainda está fora.
-
-| Dado | Por que não |
-| --- | --- |
-| Planos de contratações (PCA) | são planejamento, sem proposta a receber, e o PNCP não os liga à contratação de forma utilizável |
-| Intenções de registro de preço | acontecem entre órgãos, antes da contratação; o manual 2.6 não traz consulta delas entre as páginas usadas aqui |
-| Partes envolvidas em uma ata | dizem quais órgãos participam, não o que se compra nem por quanto; pedem uma chamada por ata |
-| Instrumentos de cobrança (notas fiscais) | registram a execução depois do contrato; pedem chamadas por contrato, e o acervo ainda não acompanha a execução |
-
-Um dado novo entra como uma rota nova na [coleta](collection.md), sem mudar o formato do registro.
+- Quando falta o número, `situacaoValor` diz por quê: `sigiloso`, `não informado` ou `simbólico` (contrato de até R$ 1).
+- Os termos aparecem ao lado do contrato e nunca são somados a ele, porque o PNCP não diz se o valor global já os inclui.
+- `governoRecebe` marca o contrato em que o governo recebe o dinheiro.
