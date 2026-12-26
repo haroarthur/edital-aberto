@@ -145,6 +145,12 @@ def test_a_purchase_marks_what_its_items_tell_only_after_the_whole_item_list(tmp
             orcamentoSigilosoDescricao, deducoes::VARCHAR FROM lake.purchase''')
         assert (result, budget, label, json.loads(marked)) == (False, 1, 'Compra sem sigilo', deduced)
 
+    # specs/mcp.md: a whole list without the rows it had withdraws them, and nothing is left to deduce from.
+    tables(tmp_path, ('items', items['_url'], READ + timedelta(days=4), 204, b''), day=DAY + timedelta(days=4))
+    assert query(tmp_path, 'SELECT count(*) FROM lake.item') == [(0,)]
+    assert query(tmp_path, '''SELECT existeResultado, orcamentoSigilosoCodigo, orcamentoSigilosoDescricao, deducoes
+        FROM lake.purchase''') == [(None, None, None, None)]
+
 
 def test_a_contract_takes_its_type_text_from_the_type_list_whenever_that_is_read(tmp_path, captures):
     """Task goal, item 2: tipoContrato.descricao and statusAtivo come from the list of contract types, with no

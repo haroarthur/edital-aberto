@@ -32,14 +32,15 @@ WITH reads AS (
         AND bool_and(r.outcome IN ('read', 'empty')) AND count_if(coalesce(r.found, 0) < r.size) = 1
         AND max(r.page) FILTER (coalesce(r.found, 0) < r.size) = max(r.page)
 ), flags AS (
-    SELECT s.purchase, coalesce(count(s.entity) = any_value(c.items) AND count(DISTINCT s.entity) = count(s.entity), false) AS all_items,
+    -- A list read whole keeps its row even with no items: only a purchase without one keeps what was deduced before.
+    SELECT c.purchase, coalesce(count(s.entity) = any_value(c.items) AND count(DISTINCT s.entity) = count(s.entity), false) AS all_items,
            bool_or(CASE WHEN json_type(s.data, '$.temResultado') = 'BOOLEAN' THEN (s.data->'temResultado')::BOOLEAN END) AS result,
            count_if(json_type(s.data, '$.temResultado') = 'BOOLEAN') AS known_results,
            bool_or(CASE WHEN json_type(s.data, '$.orcamentoSigiloso') = 'BOOLEAN' THEN (s.data->'orcamentoSigiloso')::BOOLEAN END) AS secret,
            bool_and(CASE WHEN json_type(s.data, '$.orcamentoSigiloso') = 'BOOLEAN' THEN (s.data->'orcamentoSigiloso')::BOOLEAN END) AS all_secret,
            count_if(json_type(s.data, '$.orcamentoSigiloso') = 'BOOLEAN') AS known_budgets,
            count(*) AS n
-    FROM state s JOIN complete c USING (purchase) WHERE s.kind = 'item' GROUP BY s.purchase
+    FROM complete c LEFT JOIN state s ON s.purchase = c.purchase AND s.kind = 'item' GROUP BY c.purchase
 ), facts AS (
     SELECT purchase, if(all_items AND known_results = n, result, NULL) AS result,
            CASE WHEN all_items AND known_budgets = n THEN CASE WHEN NOT secret THEN 1 WHEN all_secret THEN 3 ELSE 2 END END AS budget
