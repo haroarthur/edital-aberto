@@ -18,8 +18,8 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 - Em `records`, há uma linha mesclada por número de controle (`control`). `seen_at` é a última resposta guardada em que uma lista, o endereço do registro ou uma parte dele respondeu, ou em que o endereço disse que ele não existe. `digest` resume a linha da última lista que o mostrou. `history_at` é a última vez que o histórico foi lido até a última página, com a hora da primeira.
 - Um registro fora do PNCP volta quando uma lista o mostra, mesmo com a linha de antes. Se o histórico lido nesse dia ou depois ainda termina em exclusão, ele continua excluído.
 - Um dia só entra depois do último publicado, com todas as respostas do arquivo, qualquer que seja a data delas. Nenhuma pode ser mais velha que as dos dias já publicados.
-- Há uma tabela por entidade do [modelo](model.md#entidades) e uma de `gap` (lacunas), além de `records`, `changes` e `archive`, com uma coluna tipada para cada campo do dicionário.
-- Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai da tabela atual e fica em `changes` como retirado.
+- Há uma tabela por entidade do [modelo](model.md#entidades), três de [cadastros](model.md#cadastros) e uma de `gap` (lacunas), além de `records`, `changes` e `archive`, com uma coluna tipada para cada campo do dicionário.
+- Cada linha guarda o registro do PNCP inteiro, o endereço e a hora da resposta. A resposta mais nova de um endereço substitui a anterior: o que saiu dela sai da tabela atual e fica em `changes` como retirado. Nos cadastros, a resposta nova substitui a guardada, e nada entra em `changes`.
 - Só o PNCP tira um registro ou uma linha, e a tabela abaixo diz como. Qualquer outra resposta é falha: vira lacuna e não apaga nada, mesmo com código 200, se a forma não é a do endereço. Os empenhos vêm em páginas que dizem quantas faltam, e a lista só conta depois de lida a última.
 - Uma falha é lacuna só até o mesmo endereço responder, ainda que com nada.
 - Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior. Um evento do histórico é mudança uma vez, quando o histórico é lido até a última página.
@@ -29,7 +29,7 @@ Atende à busca e à consulta estruturada de [produto](product.md#capacidades). 
 | O PNCP respondeu | O que sai |
 | --- | --- |
 | Histórico lido inteiro, com a exclusão do próprio registro no fim | o registro, na data do evento (`gone_by` = `history`) |
-| 404, 410 ou 422 no endereço do registro | o registro, na hora da resposta (`address`) |
+| 404, 410 ou 422 no endereço de uma contratação ou de um contrato | o registro, na hora da resposta (`address`). O endereço de uma ata só completa o que a lista traz |
 | O endereço do registro responde, e nenhuma lista o mostrou nesse dia | nada: a licitação continua aberta. O índice anota que saiu das listas (`list`), e `get_tender` diz isso em `fora_das_listas` |
 | Lista de itens, arquivos, resultados, termos ou empenhos sem uma linha que tinha, ou 204, 404, 410 ou 422 nesse endereço | a linha, como retirada |
 
@@ -47,7 +47,7 @@ As extensões do DuckDB ficam guardadas em `~/Library/Caches/edital-aberto/exten
 | `query`: um `SELECT` sobre as abertas ou um período | visões tipadas sobre o banco DuckLake |
 | `fields`: os campos de uma entidade e o significado de cada um | nada: o dicionário vai no programa |
 
-`query` alcança as tabelas do [modelo](model.md), com as colunas tipadas, e as duas formas calculadas, `price` e `contract_item_deduced`. `get_tender` devolve as mesmas, cada linha com o nome da sua.
+`query` alcança as tabelas do [modelo](model.md), com as colunas tipadas, os [cadastros](model.md#cadastros) e as duas formas calculadas, `price` e `contract_item_deduced`. `get_tender` devolve as mesmas, cada linha com o nome da sua.
 
 - Aberta quer dizer divulgada e com prazo que não venceu na hora da pergunta, mesmo que as propostas ainda não tenham começado.
 - As palavras estão no objeto, ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item.

@@ -25,15 +25,16 @@ A coleta traz o que o PNCP publicou ou mudou e declara o que não conseguiu traz
 ## O que a coleta faz
 
 1. Depois da meia-noite, lê as três listas de atualização do dia que fechou: contratações, contratos e atas. Lê da última página para a primeira. Não lê a lista de inexigibilidades, que não abrem para propostas.
-2. Lê o histórico de cada contratação do acervo que mudou e busca só as partes que ele cita.
+2. Lê o histórico de cada contratação do acervo que mudou e busca só as partes que ele cita. De uma ata nova ou mudada, lê também o endereço dela, que traz o que a [lista não traz](model.md#o-que-vem-de-outro-lugar).
 3. Trabalha em ordem: contratações abertas, pelo prazo mais próximo; depois as encerradas; por último, resultados de item, contratos e atas. Só as listas e as abertas têm hora: cerca de 13.200 chamadas em um dia útil, em qualquer idade do acervo.
 4. Compara as listas com o acervo: as contratações abertas toda semana; as contratações e os contratos do último ano todo mês, um pedaço por dia, do mais novo para o mais antigo. Quem falta ou tem outra linha volta à lista do que ler. De quem sumiu, lê o histórico e, se ele não explicar a falta, o endereço do próprio registro. A volta mensal só começa depois da primeira lista de abertas inteira. A dos contratos recua então até a publicação da contratação mais antiga que entrou, porque uma contratação já aberta pode ter contratos anteriores à primeira carga.
-5. Grava as respostas, depois o estado, e sai quando acaba o tempo que recebeu. A execução seguinte continua. Uma vez por dia, as respostas do dia entram no registro como um arquivo.
-6. Anota o que gastou: chamadas e ritmo por rota, recusas, GB, segundos, processador, memória e disco.
+5. Dos [cadastros](model.md#cadastros), as listas de códigos e a de países são lidas depois das abertas e das comparações e antes do resto da fila, de novo a cada semana; o órgão e a unidade que o acervo cita e ainda não guarda, uma vez, com o tempo que sobrar. O que falha volta a ser pedido com a espera de uma parte, e uma lista que vem vazia conta como falha.
+6. Grava as respostas, depois o estado, e sai quando acaba o tempo que recebeu. A execução seguinte continua. Uma vez por dia, as respostas do dia entram no registro como um arquivo.
+7. Anota o que gastou: chamadas e ritmo por rota, recusas, GB, segundos, processador, memória e disco.
 
 Entra a contratação cujo prazo de proposta termina depois da publicação e depois do início do acervo, mesmo que já tenha encerrado quando a lista é lida. Ela é seguida depois de encerrar. A primeira carga é a mesma coleta com o registro vazio, a partir da lista de abertas.
 
-O estado é um arquivo só: o que falta ler, o último dia fechado de cada lista, onde parou a comparação e o que foi visto depois do último dia das tabelas. O que o acervo já tem não se repete nele: a coleta consulta a tabela `records` do banco DuckLake ([tabelas](mcp.md#tabelas)), e só quando lê uma lista. Uma execução sem nada a fazer não chama o PNCP, não abre o banco e grava 1 KB.
+O estado é um arquivo só: o que falta ler, o último dia fechado de cada lista, onde parou a comparação e o que foi visto depois do último dia das tabelas. O que o acervo já tem não se repete nele: a coleta consulta a tabela `records` do banco DuckLake ([tabelas](mcp.md#tabelas)) quando lê uma lista, e o banco uma vez por dia para procurar órgãos e unidades novos. Uma execução sem nada a fazer não chama o PNCP, não abre o banco e grava 1 KB.
 
 Sem o estado, o registro diz quais dias estão fechados e quais partes um histórico cita sem que alguém as tenha lido, e `records` no banco DuckLake diz o que está no acervo. Nada disso chama o PNCP. O registro e as tabelas têm de ter os mesmos dias; se falta um dia a qualquer dos dois, a coleta para e pede que seja completado, em vez de recomeçar o acervo. Uma resposta que a coleta tinha recusado, por malformada, não conta como lida: a parte volta à fila. Com 44 mil respostas por dia, leva 22 segundos e 3,5 GB de memória para um mês de registro, 4,5 minutos e 5,6 GB para um ano e 15 minutos e 6,7 GB para três (medido em dados sintéticos, fora do GitHub).
 
@@ -47,7 +48,7 @@ Sem o estado, o registro diz quais dias estão fechados e quais partes um histó
 - A primeira execução faz algumas chamadas de cada rota. Se o PNCP recusar alguma com 401, 403 ou 429, ela grava `refused.json` no estado e nenhuma execução chama o PNCP até alguém apagar o arquivo.
 - Quando o dia fechado está pronto, a execução o junta, grava o estado e só então publica, nesta ordem: o arquivo do registro, os arquivos Parquet novos em `data/`, o catálogo `edital.ducklake` (e `fields.csv`) por último, e a remoção dos arquivos em `data/` que nenhuma versão retida cita mais. Um dia publicado nunca é reescrito no registro. Cada passo pode ser repetido: a execução seguinte termina o que ficou pela metade.
 - No primeiro dia útil, a lista de atualização da modalidade 6 do dia fechado é lida uma segunda vez, da primeira página em diante, e o que só uma das leituras trouxe fica em `second_reading.json`, no estado. Se essa leitura não couber antes da manutenção, o dia é juntado em uma execução posterior.
-- `--rebuild` refaz as tabelas do registro inteiro e as publica.
+- `--rebuild` refaz as tabelas do registro inteiro e as publica. No GitHub, é a opção `rebuild` ao iniciar o `coleta.yml` à mão, com até 6 horas. Se outra execução agendada entrar na fila enquanto essa espera, o GitHub cancela a que espera, e ela é pedida de novo.
 
 | Área | Com `hf:CONTA` | Guarda |
 | --- | --- | --- |
@@ -81,7 +82,10 @@ Ler todas as páginas e ter todos os registros são duas coisas, e a coleta resp
 
 | Chamada | Quando | Por que não dá para poupar |
 | --- | --- | --- |
-| O registro em si | só de quem sumiu de uma lista sem que o histórico explique | a lista traz o registro inteiro, e o sigilo do orçamento vem nos itens. Mas só o endereço do registro diz se ele ainda existe e data a falta |
+| O registro em si, de contratação e de contrato | só de quem sumiu de uma lista sem que o histórico explique | a lista traz o registro inteiro, e o sigilo do orçamento vem nos itens. Mas só o endereço do registro diz se ele ainda existe e data a falta |
+| Endereço da ata | uma por ata nova ou mudada | a lista não traz o município, a modalidade nem o número sequencial. Se o PNCP não a servir ali, nada muda: a lista acabou de mostrá-la |
+| Listas de códigos e de países | 15 por semana | nenhuma outra resposta traz as descrições |
+| Órgão e unidade | uma vez cada, quando o acervo os cita | o registro traz o nome, não o cadastro |
 | Histórico | uma por contratação que mudou | só ele diz quais partes mudaram. Pulá-lo quando a data da própria contratação é a mais recente perderia mudanças em 12 de 32 casos |
 | Itens | contratação nova, ou histórico que cita um item | uma chamada traz até 500 |
 | Resultado | uma por item com resultado novo ou corrigido | não se conhece rota que traga todos. Esperar sete dias para juntar correções pouparia no máximo 7% |
@@ -111,6 +115,8 @@ Um evento de exclusão também manda ler a parte: só a resposta nova do mesmo e
 Medido: em 22 de dezembro de 2026 mudaram 11.448 contratações, 11.008 contratos e 3.011 atas. No último ano o PNCP publicou 2.079.565 contratos, 5.697 por dia, e cerca de 1.445.000 contratações.
 
 Projetado para o acervo completo, em chamadas no dia médio: resultados de item, 22.400; arquivos, 17.900; contratos e atas, 13.400; históricos, 5.100; itens, 3.100; listas e comparações, 1.700. Total: 63.600, com base em 200 contratações, 20 contratos e 10 atas. Essa conta não tem as listas de arquivos das contratações e das atas, cerca de 4.800 por dia (projetado de 231 históricos de contratação e 10 de ata). A incerteza é grande: 22 de dezembro pediria 78.000, entre 60.000 e 101.000.
+
+O endereço das atas acrescenta até uma chamada por ata mudada, 3.011 no dia medido (projetado), no fim da fila, junto das outras partes de contratos e atas. As listas de códigos são 15 chamadas por semana, antes do resto da fila. O órgão e a unidade usam o tempo que sobra, uma chamada para cada um que é novo, um total que ainda não foi medido.
 
 O orçamento por idade do acervo e tipo de dia, da chamada à recuperação, está em [architecture.md](architecture.md#orçamento).
 

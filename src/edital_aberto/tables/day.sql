@@ -16,6 +16,39 @@ tender_part AS (
 SELECT s.kind, s.purchase, s.entity, s.url, s.seen_at, tp.part_date, s.data
 FROM raw_state s JOIN tender_part tp USING (purchase);
 
+-- A short final page (also an empty page after an exact multiple) proves which items were read together.
+CREATE TEMP TABLE purchase_item_facts AS
+WITH reads AS (
+    SELECT owner, found, seen_at, outcome,
+           coalesce(try_cast(regexp_extract(url, '[?&]pagina=([0-9]+)', 1) AS INTEGER), 1) AS page,
+           coalesce(try_cast(regexp_extract(url, '[?&]tamanhoPagina=([0-9]+)', 1) AS INTEGER), 2147483647) AS size
+    FROM answers WHERE kind = 'item'
+    QUALIFY row_number() OVER (PARTITION BY owner, page ORDER BY seen_at DESC, answer DESC) = 1
+), complete AS (
+    SELECT r.owner AS purchase, sum(coalesce(r.found, 0)) AS items
+    FROM reads r JOIN (FROM reads WHERE page = 1) start USING (owner)
+    WHERE r.seen_at >= start.seen_at GROUP BY r.owner
+    HAVING min(r.page) = 1 AND count(*) = max(r.page)
+        AND bool_and(r.outcome IN ('read', 'empty')) AND count_if(coalesce(r.found, 0) < r.size) = 1
+        AND max(r.page) FILTER (coalesce(r.found, 0) < r.size) = max(r.page)
+), flags AS (
+    -- A list read whole keeps its row even with no items: only a purchase without one keeps what was deduced before.
+    SELECT c.purchase, coalesce(count(s.entity) = any_value(c.items) AND count(DISTINCT s.entity) = count(s.entity), false) AS all_items,
+           bool_or(CASE WHEN json_type(s.data, '$.temResultado') = 'BOOLEAN' THEN (s.data->'temResultado')::BOOLEAN END) AS result,
+           count_if(json_type(s.data, '$.temResultado') = 'BOOLEAN') AS known_results,
+           bool_or(CASE WHEN json_type(s.data, '$.orcamentoSigiloso') = 'BOOLEAN' THEN (s.data->'orcamentoSigiloso')::BOOLEAN END) AS secret,
+           bool_and(CASE WHEN json_type(s.data, '$.orcamentoSigiloso') = 'BOOLEAN' THEN (s.data->'orcamentoSigiloso')::BOOLEAN END) AS all_secret,
+           count_if(json_type(s.data, '$.orcamentoSigiloso') = 'BOOLEAN') AS known_budgets,
+           count(*) AS n
+    FROM complete c LEFT JOIN state s ON s.purchase = c.purchase AND s.kind = 'item' GROUP BY c.purchase
+), facts AS (
+    SELECT purchase, if(all_items AND known_results = n, result, NULL) AS result,
+           CASE WHEN all_items AND known_budgets = n THEN CASE WHEN NOT secret THEN 1 WHEN all_secret THEN 3 ELSE 2 END END AS budget
+    FROM flags
+)
+SELECT purchase, result, budget, CASE budget WHEN 1 THEN 'Compra sem sigilo' WHEN 2 THEN 'Compra parcialmente sigilosa'
+       WHEN 3 THEN 'Compra totalmente sigilosa' END AS budget_description FROM facts;
+
 -- A key only the own address has is not a change: NULL <> value is NULL.
 CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR <> (new->field)::VARCHAR)) > 0;
 

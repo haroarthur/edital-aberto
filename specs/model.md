@@ -16,9 +16,19 @@ O que cada entidade do PNCP é no acervo, como se ligam e o que um preço quer d
 | `document` | um arquivo publicado, sem o texto | contratação, ata, contrato ou termo |
 | `event` | uma linha do histórico do PNCP | contratação, ata ou contrato |
 
+## Cadastros
+
+| Tabela | O que guarda | Quem entra |
+| --- | --- | --- |
+| `organization` | o órgão, como está no cadastro do PNCP | só os que o acervo cita |
+| `unit` | a unidade de um órgão, com o município | só as que o acervo cita |
+| `domain_code` | as 14 listas de códigos do PNCP e a de países, cada linha com a lista em `route` e o código em `entity` | todas |
+
+Os nomes de órgão e de cidade continuam na contratação: a consulta não depende do cadastro.
+
 ## Campos
 
-`src/edital_aberto/model/fields.csv` é o dicionário e a única definição das colunas. Cada linha diz a entidade, o nome do campo no PNCP, a coluna, o tipo, o significado e a página do manual de integração 2.6 de onde ele veio. Onde o manual não define, a linha diz `Sem definição oficial no manual 2.6.`; uma "Leitura do projeto" depois disso é interpretação nossa. O arquivo vai no programa, que o mostra pela ferramenta `fields`, e na raiz do acervo publicado.
+`src/edital_aberto/model/fields.csv` é o dicionário e a única definição das colunas. Cada linha diz a entidade, o nome do campo no PNCP, a coluna, o tipo, o significado e a página do manual de integração 2.6 de onde ele veio. Onde o manual não define, a linha diz `Sem definição oficial no manual 2.6.`; uma "Leitura do projeto" depois disso é interpretação nossa. As listas de domínio citam a seção 5 do manual 2.5, porque as páginas 2.6 delas não puderam ser lidas. O arquivo vai no programa, que o mostra pela ferramenta `fields`, e na raiz do acervo publicado.
 
 - A coluna leva o nome do PNCP, com `_` no lugar do ponto: `orgaoEntidade.cnpj` é `orgaoEntidade_cnpj`. `url` já é o endereço da resposta, por isso o campo `url` de um arquivo é `url_documento`.
 - Uma lista dentro do registro fica em uma coluna `JSON`. Os campos de dentro dela têm linha no dicionário e não têm coluna.
@@ -27,6 +37,17 @@ O que cada entidade do PNCP é no acervo, como se ligam e o que um preço quer d
 ## A ata tem um nome só
 
 A lista diária de atas e o endereço de uma ata chamam os mesmos dados por nomes diferentes (`vigenciaFim` e `dataVigenciaFim`, `objetoContratacao` e `objetoCompra`). As colunas e as respostas do programa usam os do endereço da ata. `data` guarda os nomes que o PNCP mandou.
+
+## O que vem de outro lugar
+
+A lista diária não traz tudo o que a página do PNCP mostra. `data` guarda sempre o que a lista mandou, e o que falta entra assim:
+
+| Campo | De onde vem |
+| --- | --- |
+| ata: município, UF, código IBGE, esfera, poder, modalidade, informação complementar e número sequencial | o endereço da ata, lido quando ela é nova ou muda. Fica em `detalhe` e só preenche o que a lista deixa vazio. A ata que não muda desde antes disso segue sem eles |
+| contrato: descrição do tipo e se o tipo está ativo | a lista de tipos de contrato |
+| contratação: se há resultado e o sigilo do orçamento | **dedução do projeto** pelos itens, só quando a lista de itens foi lida inteira. O que a dedução preencheu está em `deducoes`; o que o PNCP publica vale mais |
+| item: endereço das fotos | montado quando `imagem` é maior que zero; o arquivo não é baixado |
 
 ## Ligações
 
@@ -63,6 +84,7 @@ Planos, intenções, órgãos da ata e notas fiscais têm decisão de entrar na 
 | --- | --- |
 | Planos de contratações (PCA) | são planejamento, sem proposta a receber, e o PNCP não os liga à contratação de forma utilizável |
 | Intenções de registro de preço | acontecem entre órgãos, antes da contratação; o manual 2.6 não traz consulta delas entre as páginas usadas aqui |
+| Partes envolvidas em um contrato, o órgão e a unidade delas e o país do fornecedor subcontratado | só o endereço do contrato os traz, e pediria uma chamada por contrato novo ou mudado. As colunas ficam vazias |
 | Partes envolvidas em uma ata | dizem quais órgãos participam, não o que se compra nem por quanto; pedem uma chamada por ata |
 | Instrumentos de cobrança (notas fiscais) | registram a execução depois do contrato; pedem chamadas por contrato, e o acervo ainda não acompanha a execução |
 

@@ -109,6 +109,8 @@ def request(route, control, page, argument):
     endpoint = e.REGISTRY[route]
     if route in LIST_KINDS:
         return endpoint.url(), endpoint.parameters(page, **argument)
+    if route in e.REGISTRIES:
+        return endpoint.url(cnpj=control, unit=argument), {}
     cnpj, sequence, year, *record = control_parts(kind_of(control), control)
     identifiers = dict(cnpj=cnpj, sequence=int(sequence), year=int(year), item=argument, amendment=argument)
     if record:
@@ -120,7 +122,7 @@ def request(route, control, page, argument):
 # What an event of each category changes: the history it belongs to, the route that brings the part and the item or
 # amendment whose address is read. Without a route, the event is about the record itself.
 EVENTS = {
-    1: ("compra", None, None), 2: ("ata", None, None), 3: ("contrato", None, None),
+    1: ("compra", None, None), 2: ("ata", "price_record", None), 3: ("contrato", None, None),
     4: ("compra", "items", None), 5: ("compra", "item_results", "itemNumero"),
     6: ("compra", "procurement_documents", None), 7: ("ata", "price_record_documents", None),
     8: ("contrato", "contract_documents", None), 9: ("contrato", "contract_amendments", None),
@@ -151,10 +153,11 @@ def changes(control, events, after):
         owner, route, field = EVENTS.get(category, (None, None, None))
         if owner != kind:
             unread.add(category)
-        elif route is None:
-            own = max(own, (when, action))
-        elif when >= after:
-            if field and type(event.get(field)) is not int:
-                return None
-            parts.add(f"{route}:{event[field]}" if field else route)
+        else:
+            if category in (1, 2, 3):
+                own = max(own, (when, action))
+            if route and when >= after:
+                if field and type(event.get(field)) is not int:
+                    return None
+                parts.add(f"{route}:{event[field]}" if field else route)
     return parts, own, unread

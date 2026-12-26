@@ -10,7 +10,8 @@ purchase,dataEncerramentoProposta,dataEncerramentoProposta,TIMESTAMP,Data de enc
 purchase,dataInclusao,dataInclusao,TIMESTAMP,Data da inclusão do registro da Contratação no PNCP,manual 2.6: contratacao/consultar_uma_contratacao.html
 purchase,dataPublicacaoPncp,dataPublicacaoPncp,TIMESTAMP,Data da publicação da Contratação no PNCP,manual 2.6: contratacao/consultar_uma_contratacao.html
 purchase,emendaParlamentar,emendaParlamentar,BOOLEAN,Marcador de existência de emenda parlamentar na contratação (False – Não / True – Sim ),manual 2.6: contratacao/consultar_uma_contratacao.html
-purchase,existeResultado,existeResultado,BOOLEAN,Sem definição oficial no manual 2.6. Leitura do projeto: Indicação do PNCP de que a compra tem resultado.,
+purchase,deducoes,deducoes,JSON,Campos preenchidos por dedução dos itens guardados e seus valores.,projeto
+purchase,existeResultado,existeResultado,BOOLEAN,Sem definição oficial no manual 2.6. Leitura do projeto: Indicação do PNCP de que a compra tem resultado. Se ausente pode vir dos itens com a marca em deducoes.,
 purchase,fontesOrcamentarias,fontesOrcamentarias,JSON,Lista de fontes orçamentárias da contratação,manual 2.6: contratacao/consultar_uma_contratacao.html
 purchase,fontesOrcamentarias.codigo,,BIGINT,Código da fonte orçamentária,manual 2.6: contratacao/consultar_uma_contratacao.html
 purchase,fontesOrcamentarias.dataInclusao,,TIMESTAMP,Data/hora da inclusão da fonte orçamentária na contratação,manual 2.6: contratacao/consultar_uma_contratacao.html
@@ -77,7 +78,7 @@ item,dataAtualizacao,dataAtualizacao,TIMESTAMP,Data da última atualização do 
 item,dataInclusao,dataInclusao,TIMESTAMP,Data de inclusão do registro do item no PNCP,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,descricao,descricao,VARCHAR,Descrição para o produto ou serviço;,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,exigenciaConteudoNacional,exigenciaConteudoNacional,BOOLEAN,Indicador de Exigência de Conteúdo Nacional (False/Não; True/Sim),manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
-item,imagem,imagem,BIGINT,Sem definição oficial no manual 2.6.,
+item,imagem,imagem,BIGINT,Sem definição oficial no manual 2.6. Leitura do projeto: Indicador numérico de imagens do item informado pelo PNCP.,
 item,incentivoProdutivoBasico,incentivoProdutivoBasico,BOOLEAN,Incentivo fiscal PPB (Processo Produtivo Básico); true - Possui o incentivo; false - Não possui o incentivo;,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,informacaoComplementar,informacaoComplementar,VARCHAR,Descrição complementar para o produto ou serviço,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,itemCategoriaId,itemCategoriaId,BIGINT,Código da categoria do item,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
@@ -99,6 +100,7 @@ item,tipoBeneficio,tipoBeneficio,BIGINT,Sem definição oficial no manual 2.6. L
 item,tipoBeneficioNome,tipoBeneficioNome,VARCHAR,Nome do tipo de benefício,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,tipoMargemPreferencia,tipoMargemPreferencia,VARCHAR,Dados referente ao Tipo de Margem de Preferência,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,unidadeMedida,unidadeMedida,VARCHAR,Unidade de medida,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
+item,urlImagem,urlImagem,VARCHAR,"Endereço público da lista de imagens do item, montado quando imagem indica que há fotos.",projeto
 item,valorTotal,valorTotal,DOUBLE,Valor total. Precisão de até 4 dígitos decimais; Ex: 100.0001; Obs: Retornará valor zero (0) se atributo orcamentoSigiloso for true e o item não possuir resultado.,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,valorUnitarioEstimado,valorUnitarioEstimado,DOUBLE,Valor unitário estimado/avaliado. Precisão de até 4 dígitos decimais; Ex: 100.0001; Obs: Retornará valor zero (0) se atributo orcamentoSigiloso for true e o item não possuir resultado.,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 result,amparoLegalCriterioDesempate,amparoLegalCriterioDesempate,VARCHAR,Dados da fundamentação legal da aplicação de critério de desempate conforme o Art. 60.,manual 2.6: contratacao/consultar_um_resultado_especifico_de_item_de_uma_contratacao.html
@@ -158,6 +160,7 @@ document,url,url_documento,VARCHAR,URL para download do arquivo,manual 2.6: cont
 contract,anoContrato,anoContrato,BIGINT,Ano do contrato ou empenho,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,categoriaProcesso.id,categoriaProcesso_id,BIGINT,Código da tabela de domínio Categoria,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,categoriaProcesso.nome,categoriaProcesso_nome,VARCHAR,Nome da categoria do processo,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
+contract,codigoPaisFornecedorSubContratado,codigoPaisFornecedorSubContratado,VARCHAR,Sem definição oficial no manual 2.6. Leitura do projeto: Código do país do subcontratado. Mantido no esquema sem consulta adicional.,
 contract,codigoPaisFornecedor,codigoPaisFornecedor,VARCHAR,Sem definição oficial no manual 2.6.,
 contract,dataAssinatura,dataAssinatura,DATE,Data de assinatura,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,dataAtualizacao,dataAtualizacao,TIMESTAMP,Última atualização,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
@@ -195,10 +198,10 @@ contract,processo,processo,VARCHAR,Número do processo,manual 2.6: contrato_empe
 contract,receita,receita,BOOLEAN,Receita ou despesa: True - Receita; False - Despesa,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,sequencialContrato,sequencialContrato,BIGINT,Número sequencial do contrato ou empenho (gerado pelo PNCP),manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,temRemanejamento,temRemanejamento,BOOLEAN,"O remanejamento de quantidade em atas de registro de preços (SRP) é a transferência de saldos de itens entre órgãos participantes ou para não participantes (caronas), permitindo otimizar a compra. Deve ser autorizado pelo órgão gerenciador, respeitando limites legais e a anuência do fornecedor para garantir o equilíbrio econômico-financeiro. Indicador de Remanejamento (False-Não / True-Sim)",manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
-contract,tipoContrato.descricao,tipoContrato_descricao,VARCHAR,Sem definição oficial no manual 2.6.,
+contract,tipoContrato.descricao,tipoContrato_descricao,VARCHAR,"Sem definição oficial no manual 2.6. Leitura do projeto: Descrição do tipo de contrato, lida da lista tipos-contratos do PNCP.",
 contract,tipoContrato.id,tipoContrato_id,BIGINT,Código da tabela de domínio Tipo de contrato,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,tipoContrato.nome,tipoContrato_nome,VARCHAR,Nome do tipo de contrato,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
-contract,tipoContrato.statusAtivo,tipoContrato_statusAtivo,BOOLEAN,Sem definição oficial no manual 2.6. Leitura do projeto: Indica se o registro está ativo de acordo com a fonte.,
+contract,tipoContrato.statusAtivo,tipoContrato_statusAtivo,BOOLEAN,"Sem definição oficial no manual 2.6. Leitura do projeto: Indica se o tipo de contrato está ativo, lido da lista tipos-contratos do PNCP.",
 contract,tipoParteEnvolvida.id,tipoParteEnvolvida_id,BIGINT,Sem definição oficial no manual 2.6.,
 contract,tipoParteEnvolvida.nome,tipoParteEnvolvida_nome,VARCHAR,Sem definição oficial no manual 2.6.,
 contract,tipoPessoa,tipoPessoa,VARCHAR,PJ - Pessoa jurídica; PF - Pessoa física; PE - Pessoa estrangeira,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
@@ -240,6 +243,7 @@ price_record,dataInclusao,dataInclusao,TIMESTAMP,Data da inclusão do registro d
 price_record,dataPublicacaoPncp,dataPublicacaoPncp,TIMESTAMP,Data da publicação da Ata no PNCP,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
 price_record,dataVigenciaFim | vigenciaFim,dataVigenciaFim,DATE,Data de fim de vigência da Ata,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
 price_record,dataVigenciaInicio | vigenciaInicio,dataVigenciaInicio,DATE,Data de início de vigência da Ata,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
+price_record,detalhe,detalhe,JSON,Registro do endereço próprio da ata. Preenche as colunas que a lista deixa vazias.,projeto
 price_record,esferaIdSucedido,esferaIdSucedido,VARCHAR,Sem definição oficial no manual 2.6.,
 price_record,informacaoComplementarCompra,informacaoComplementarCompra,VARCHAR,Informação complementar do objeto referente à contratação,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
 price_record,modalidadeNome,modalidadeNome,VARCHAR,Modalidade referente à contratação,manual 2.6: ata_de_registro_de_preco/consultar_ata_de_registro_de_preco.html
@@ -400,3 +404,48 @@ contract_item_deduced,,numeroItemDeduzido,BIGINT,"DEDUÇÃO do projeto, não inf
 contract_item_deduced,,sequencialResultado,BIGINT,Resultado em que a dedução se apoia.,projeto
 contract_item_deduced,,niFornecedor,VARCHAR,Fornecedor comum ao contrato e ao resultado.,projeto
 contract_item_deduced,,regraDeducao,VARCHAR,A regra da dedução.,projeto
+organization,cnpj,cnpj,VARCHAR,CNPJ do Órgão,manual 2.6: orgao_entidade/consultar_unidade.html
+organization,codigoNaturezaJuridica,codigoNaturezaJuridica,VARCHAR,Sem definição oficial no manual 2.6. Leitura do projeto: Código da natureza jurídica.,
+organization,descricaoNaturezaJuridica,descricaoNaturezaJuridica,VARCHAR,Sem definição oficial no manual 2.6. Leitura do projeto: Descrição da natureza jurídica.,
+organization,esferaId,esferaId,VARCHAR,Código da esfera a que pertence o Órgão. F - Federal; E - Estadual; M - Municipal; D - Distrital,manual 2.6: orgao_entidade/consultar_unidade.html
+organization,poderId,poderId,VARCHAR,Código do poder a que pertence o Órgão. L - Legislativo; E - Executivo; J - Judiciário,manual 2.6: orgao_entidade/consultar_unidade.html
+organization,razaoSocial,razaoSocial,VARCHAR,Razão Social,manual 2.6: orgao_entidade/consultar_unidade.html
+organization,nomeFantasia,nomeFantasia,VARCHAR,Sem definição oficial no manual 2.6. Leitura do projeto: Nome fantasia.,
+organization,statusAtivo,statusAtivo,BOOLEAN,Sem definição oficial no manual 2.6. Leitura do projeto: Indica se o cadastro está ativo.,
+organization,validado,validado,BOOLEAN,Indicador de validação,manual 2.6: orgao_entidade/consultar_unidade.html
+organization,situacaoCadastral,situacaoCadastral,VARCHAR,Sem definição oficial no manual 2.6. Leitura do projeto: Situação cadastral.,
+organization,motivoSituacaoCadastral,motivoSituacaoCadastral,VARCHAR,Sem definição oficial no manual 2.6. Leitura do projeto: Motivo da situação cadastral.,
+organization,justificativaAtualizacao,justificativaAtualizacao,VARCHAR,Sem definição oficial no manual 2.6. Leitura do projeto: Justificativa da atualização.,
+organization,dataSituacaoCadastral,dataSituacaoCadastral,TIMESTAMP,Sem definição oficial no manual 2.6. Leitura do projeto: Data da situação cadastral.,
+organization,dataValidacao,dataValidacao,TIMESTAMP,Data de validação,manual 2.6: orgao_entidade/consultar_unidade.html
+organization,dataInclusao,dataInclusao,TIMESTAMP,Data de inclusão,manual 2.6: orgao_entidade/consultar_unidade.html
+organization,dataAtualizacao,dataAtualizacao,TIMESTAMP,Data de atualização,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,id,id,BIGINT,Identificador da Unidade Administrativa,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,codigoUnidade,codigoUnidade,VARCHAR,Código da unidade administrativa do órgão/entidade,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,nomeUnidade,nomeUnidade,VARCHAR,Nome da unidade administrativa do órgão/entidade,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,orgao.cnpj,orgao_cnpj,VARCHAR,CNPJ do Órgão,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,orgao,orgao,JSON,Dados do Órgão ao qual a unidade está vinculada,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,municipio,municipio,JSON,Dados do Município,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,municipio.nome,municipio_nome,VARCHAR,Nome do Município,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,municipio.codigoIbge,municipio_codigoIbge,VARCHAR,Código IBGE do Município,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,municipio.uf.siglaUF,municipio_uf_siglaUF,VARCHAR,Sigla da Unidade Federativa,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,municipio.uf.nomeUF,municipio_uf_nomeUF,VARCHAR,Nome da Unidade Federativa,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,statusAtivo,statusAtivo,BOOLEAN,Sem definição oficial no manual 2.6. Leitura do projeto: Indica se o cadastro está ativo.,
+unit,justificativaAtualizacao,justificativaAtualizacao,VARCHAR,Sem definição oficial no manual 2.6. Leitura do projeto: Justificativa da atualização.,
+unit,dataInclusao,dataInclusao,TIMESTAMP,Data de inclusão do registro,manual 2.6: orgao_entidade/consultar_unidade.html
+unit,dataAtualizacao,dataAtualizacao,TIMESTAMP,Data de atualização do registro,manual 2.6: orgao_entidade/consultar_unidade.html
+domain_code,route,route,VARCHAR,Rota do PNCP que publicou o código.,projeto
+domain_code,id,id,VARCHAR,Código de identificação na lista.,manual 2.5: seção 5
+domain_code,nome,nome,VARCHAR,Nome do código na lista.,manual 2.5: seção 5
+domain_code,descricao,descricao,VARCHAR,Descrição do código na lista.,manual 2.5: seção 5
+domain_code,statusAtivo,statusAtivo,BOOLEAN,Indicador de status do código. Verdadeiro - ativo; falso - inativo.,manual 2.5: seção 5
+domain_code,dataInclusao,dataInclusao,TIMESTAMP,Data e hora da inclusão do registro,manual 2.5: seção 5
+domain_code,dataAtualizacao,dataAtualizacao,TIMESTAMP,Data e hora da última atualização do registro,manual 2.5: seção 5
+domain_code,url,url_catalogo,VARCHAR,URL para o catálogo,manual 2.5: seção 5
+domain_code,codigoPaisBcb,codigoPaisBcb,BIGINT,Sem definição oficial no manual 2.6. Leitura do projeto: Código do país no Banco Central.,
+domain_code,irp,irp,BOOLEAN,Sem definição oficial no manual 2.6. Leitura do projeto: Indica se a modalidade admite intenção de registro de preços.,
+domain_code,normativoBase,normativoBase,JSON,Sem definição oficial no manual 2.6. Leitura do projeto: Normativo base do amparo legal.,
+domain_code,tipoAmparoLegal,tipoAmparoLegal,JSON,Tipo do Amparo Legal,manual 2.5: seção 5
+domain_code,tipoInformacao,tipoInformacao,JSON,Informação a qual o tipo de documento/arquivo está relacionado.,manual 2.5: seção 5
+domain_code,obrigatoriedadeDataAberturaPropostaNome,obrigatoriedadeDataAberturaPropostaNome,VARCHAR,Indica se é obrigatório ou não o envio da data de início do recebimento de proposta/lances para o instrumento convocatório,manual 2.5: seção 5
+domain_code,obrigatoriedadeDataEncerramentoPropostaNome,obrigatoriedadeDataEncerramentoPropostaNome,VARCHAR,Indica se é obrigatório ou não o envio da data de encerramento do recebimento de proposta/lances para o instrumento convocatório,manual 2.5: seção 5

@@ -26,12 +26,17 @@ PARTS = f"""
         FROM addressed JOIN archived USING (key)
         WHERE route IN (SELECT unnest($histories)) AND status = 200 AND read_at > archived.history_at - INTERVAL 1 DAY)
     SELECT key, part, NULL, max(read_at) FROM addressed
-    -- A full page always has another after it, so only a shorter one ends the reading of a part. Commitments say what is left.
-    -- An answer with a row the collector refuses was not read.
-    WHERE status <> 200 OR (json_type(body) = 'ARRAY' AND (route NOT IN (SELECT unnest($paged)) OR json_array_length(body) < {COLLECTION_PAGE_SIZE})
-           OR (body->>'paginasRestantes') = '0' AND json_type(body, '$.data') = 'ARRAY')
-       AND len(list_filter(CASE WHEN json_type(body) = 'ARRAY' THEN json_extract(body, '$[*]') ELSE json_extract(body, '$.data[*]') END,
-                           lambda row: json_type(row) <> 'OBJECT' OR list_contains($files, route) AND NOT names_a_file(row))) = 0
+    -- An answer the collector refuses was not read: an ata's page has to name that ata, and a 204 is refused there. A full
+    -- page of a list always has another after it, so only a shorter one ends a part's reading. Commitments say what is left.
+    WHERE CASE
+        WHEN status <> 200 THEN status <> 204 OR route <> 'price_record'
+        WHEN route = 'price_record' THEN hash(body->>'numeroControlePNCP') = key
+        ELSE if(list_contains($envelopes, route),
+                (body->>'paginasRestantes') = '0' AND json_type(body, '$.data') = 'ARRAY',
+                json_type(body) = 'ARRAY' AND (route NOT IN (SELECT unnest($paged)) OR json_array_length(body) < {COLLECTION_PAGE_SIZE}))
+             AND len(list_filter(CASE WHEN json_type(body) = 'ARRAY' THEN json_extract(body, '$[*]') ELSE json_extract(body, '$.data[*]') END,
+                                 lambda row: json_type(row) <> 'OBJECT' OR list_contains($files, route) AND NOT names_a_file(row))) = 0
+    END
     GROUP BY ALL
     UNION ALL
     SELECT key, hash(c.route || CASE WHEN c.field IS NULL THEN '' ELSE ':' || json_extract_string(event, '$.' || c.field) END),
@@ -80,6 +85,7 @@ def recover(root, index, state, scopes, queue):
             break
     routes = {route for _, route, _ in EVENTS.values() if route} | HISTORY_KIND.keys()
     named = dict(routes=sorted(routes), paged=sorted(PAGED), histories=sorted(HISTORIES.values()),
+                 envelopes=[route for route in routes if REGISTRY[route].shape == "envelope"],
                  files=[route for route, endpoint in REGISTRY.items() if endpoint.table == "document"],
                  categories=[dict(category=n, route=route, field=field) for n, (_, route, field) in EVENTS.items() if route])
     db.execute("""CREATE TEMP TABLE archived AS

@@ -1,0 +1,61 @@
+{
+  "sequencialContrato": 57,
+  "orgaoEntidade": {
+    "cnpj": "87613642000144",
+    "esferaId": "M",
+    "poderId": "N",
+    "razaoSocial": "MUNICIPIO DE SAO PAULO DAS MISSOES"
+  },
+  "unidadeOrgao": {
+    "codigoIbge": "4319307",
+    "codigoUnidade": "1",
+    "municipioNome": "São Paulo das Missões",
+    "nomeUnidade": "MUNICIPIO DE SAO PAULO DAS MISSOES/RS",
+    "ufNome": "Rio Grande do Sul",
+    "ufSigla": "RS"
+  },
+  "orgaoSubRogado": null,
+  "unidadeSubRogada": null,
+  "tipoContrato": {
+    "id": 1,
+    "nome": "Contrato (termo inicial)"
+  },
+  "numeroContratoEmpenho": "61",
+  "anoContrato": 2026,
+  "processo": "45",
+  "categoriaProcesso": {
+    "id": 8,
+    "nome": "Serviços"
+  },
+  "receita": false,
+  "tipoPessoa": "PJ",
+  "niFornecedor": "16480270000187",
+  "nomeRazaoSocialFornecedor": "CECILIA TRANSPORTES LTDA. ME",
+  "codigoPaisFornecedor": "BRA",
+  "tipoPessoaSubContratada": null,
+  "niFornecedorSubContratado": null,
+  "nomeFornecedorSubContratado": null,
+  "objetoContrato": "CONTRATAÇÃO DE EMPRESAS PARA PRESTAÇÃO DE SERVIÇOS DE TRANSPORTE ESCOLAR.",
+  "informacaoComplementar": "",
+  "frutoAdesao": null,
+  "temRemanejamento": null,
+  "valorInicial": 205380.0,
+  "numeroParcelas": 1,
+  "valorParcela": 205380.0,
+  "valorGlobal": 205380.0,
+  "valorAcumulado": 0.0,
+  "dataAssinatura": "2026-05-05",
+  "dataVigenciaInicio": "2026-05-05",
+  "dataVigenciaFim": "2026-12-31",
+  "dataPublicacaoPncp": "2026-05-06T14:09:37",
+  "dataAtualizacao": "2026-12-22T04:00:01",
+  "dataAtualizacaoGlobal": "2026-12-22T04:00:01",
+  "usuarioNome": "Abase Sistemas",
+  "identificadorCipi": null,
+  "urlCipi": null,
+  "emendaParlamentar": false,
+  "numeroControlePNCP": "87613642000144-2-000057/2026",
+  "numeroControlePncpCompra": "87613642000144-1-000042/2026",
+  "numeroControlePncpAta": null,
+  "numeroRetificacao": 0
+}

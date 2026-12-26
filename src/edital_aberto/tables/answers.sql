@@ -3,14 +3,15 @@
 -- `lake.records` and entity tables).
 
 -- 'list' brings records of many tenders, 'own' is one record's address, 'linked' lists the records of one
--- tender, and a 'part' address belongs whole to the record named in it. The contracts of one price record are
--- left out: that list repeats 14 of the 44 fields, and the full contract already names its price record.
+-- tender, a 'detail' address only completes what a list said of its record, and a 'part' address belongs whole to the
+-- record named in it. The contracts of one price record are left out: that list repeats 14 of the 44 fields, and the
+-- full contract already names its price record.
 -- A 'paged' answer brings its records in data; any other part is a plain list.
 CREATE TABLE routes AS SELECT *, scope IN ('list', 'linked') OR kind = 'commitment' AS paged FROM (VALUES
     ('updates', 'purchase', 'list'), ('publications', 'purchase', 'list'), ('open_proposals', 'purchase', 'list'),
     ('contract_updates', 'contract', 'list'), ('contract_publications', 'contract', 'list'),
     ('price_record_updates', 'price_record', 'list'),
-    ('procurement', 'purchase', 'own'), ('contract', 'contract', 'own'), ('price_record', 'price_record', 'own'),
+    ('procurement', 'purchase', 'own'), ('contract', 'contract', 'own'), ('price_record', 'price_record', 'detail'),
     ('procurement_contracts', 'contract', 'linked'), ('price_records', 'price_record', 'linked'),
     ('items', 'item', 'part'), ('item_results', 'result', 'part'), ('contract_amendments', 'amendment', 'part'),
     ('contract_commitments', 'commitment', 'part'),
@@ -42,12 +43,15 @@ SELECT answer, kind, scope, url, path, seen_at, status, len(types) AS found,
        CASE WHEN address.cnpj <> '' THEN
            address.cnpj || if(address.area = 'contratos', '-2-', '-1-') || lpad(address.sequence, 6, '0') || '/' || address.year
            || if(address.record <> '', '-' || lpad(address.record, 6, '0'), '') END AS owner,
-       CASE WHEN status = 200 AND CASE WHEN types IS NULL THEN bare AND scope = 'list'
+       CASE WHEN status = 200 AND scope = 'detail' AND
+                    CASE WHEN types = ['OBJECT'] THEN (body->>'numeroControlePNCP') IS DISTINCT FROM owner ELSE true END THEN 'failed'
+            WHEN status = 200 AND CASE WHEN types IS NULL THEN bare AND scope = 'list'
                                        WHEN types = [] THEN coalesce(json_type(body, if(paged, '$.data', '$')) = 'ARRAY', false)
                                        WHEN kind = 'document' THEN len(list_filter(json_extract(body, '$[*]'),
                                                                                    lambda file: NOT names_a_file(file))) = 0
                                        ELSE len(list_filter(types, lambda type: type <> 'OBJECT')) = 0 END THEN 'read'
             WHEN status = 204 AND scope <> 'own' OR status IN (404, 410, 422) AND scope = 'part' AND kind <> 'event'
+                OR status IN (404, 410, 422) AND scope = 'detail'
                 OR scope = 'linked' AND starts_with(lower(
                     CASE WHEN status = 404 AND types IS NOT NULL THEN body->>'$.message' END), 'não há contrato') THEN 'empty'
             WHEN status IN (404, 410, 422) AND scope = 'own' THEN 'absent'
@@ -86,7 +90,10 @@ SELECT kind, scope, control, url, seen_at, data::VARCHAR AS data,
        try_cast(data->>'dataEncerramentoProposta' AS TIMESTAMP) AS deadline,
        try_cast(data->>'modalidadeId' AS UTINYINT) AS mode, try_cast(data->>'situacaoCompraId' AS UTINYINT) AS status
 FROM named WHERE regexp_full_match(control, '[A-Z0-9]{12}[0-9]{2}-[12]-[0-9]{6}/[0-9]+(-[0-9]{6})?')
-QUALIFY row_number() OVER (PARTITION BY kind, control ORDER BY seen_at DESC, scope) = 1;
+QUALIFY row_number() OVER (PARTITION BY kind, control ORDER BY scope = 'detail', seen_at DESC, scope) = 1;
+
+CREATE TABLE details AS SELECT owner AS entity, arg_max(data::VARCHAR, seen_at) AS detail
+FROM objects WHERE scope = 'detail' GROUP BY owner;
 
 -- What the archive already knew from lake.records; a contract also needs its tender's row.
 CREATE TABLE known AS
@@ -95,6 +102,8 @@ SELECT i.* FROM lake.records i SEMI JOIN wanted USING (control);
 INSERT INTO known
 SELECT i.* FROM lake.records i
 WHERE i.control IN (SELECT purchase FROM known) AND i.control NOT IN (SELECT control FROM known);
+-- A detail names its record only when no list ever did, and only a list leaves a digest.
+DELETE FROM records WHERE scope = 'detail' AND control IN (SELECT control FROM known WHERE digest IS NOT NULL);
 
 -- The collector reads a tender's own address only when the archive follows it.
 CREATE TABLE tenders AS
@@ -150,7 +159,7 @@ WHERE outcome = 'absent' AND a.seen_at > coalesce(r.seen_at, '-infinity')
 UNION ALL  -- a failed address is a gap until it answers. The rows above say when a part did, and a row without data says it of the others.
 SELECT 'gap', scope, purchase, url, owner, url, seen_at,
        CASE WHEN outcome = 'failed' THEN json_object('status', status, 'tabela', kind)::VARCHAR END
-FROM answers JOIN owners USING (owner) WHERE outcome = 'failed' OR scope IN ('own', 'linked');
+FROM answers JOIN owners USING (owner) WHERE outcome = 'failed' OR scope IN ('own', 'linked', 'detail');
 DELETE FROM today WHERE purchase NOT IN (SELECT purchase FROM tenders);
 -- Every reading of a history repeats its old events, so an event stays once, and only until the archive has counted it.
 DELETE FROM today WHERE rowid IN (
