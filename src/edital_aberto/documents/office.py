@@ -8,7 +8,7 @@ import xlrd
 from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
 
-READ_ERRORS = (ValueError, KeyError, TypeError, ParseError, DefusedXmlException, zipfile.BadZipFile,
+READ_ERRORS = (AssertionError, ValueError, KeyError, TypeError, ParseError, DefusedXmlException, zipfile.BadZipFile,
                xlrd.XLRDError, xlrd.compdoc.CompDocError, openpyxl.utils.exceptions.InvalidFileException)
 _WORD = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 _DRAWING = '{http://schemas.openxmlformats.org/drawingml/2006/main}'

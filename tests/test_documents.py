@@ -147,3 +147,64 @@ def test_retention_evicts_the_oldest_available_original(tmp_path):
     assert evict(tmp_path, completed, second.stat().st_size, transport, limit)
     assert checks == [(removed['url'], 'HEAD'), (available['url'], 'HEAD')]
     assert sorted(x.name for x in tmp_path.iterdir()) == sorted((first.name, third.name))
+
+
+def test_broken_xls_is_marked_unread(tmp_path):
+    import struct
+    from edital_aberto.documents.readers import read
+
+    # Minimal BIFF8 Workbook stream: BOF (0x0809), SST (0x00FC) claiming 2 unique strings
+    # but containing only 1, and EOF (0x000A).
+    bof = struct.pack('<2H8H', 0x0809, 16, 0x0600, 0x0005, 0, 0, 0, 0, 0, 0)
+    sst_payload = struct.pack('<2I', 2, 2) + b'\x01\x00\x00a'
+    sst = struct.pack('<2H', 0x00FC, len(sst_payload)) + sst_payload
+    eof = struct.pack('<2H', 0x000A, 0)
+    stream = bof + sst + eof
+
+    # Wrap in a minimal 512-byte-sector OLE2 container.
+    sector = 512
+    # Header (512 bytes): magic, clsid(16), minor/major(2,2), byte_order(2), sector_shift(2),
+    # mini_sector_shift(2), reserved(6), total_dir(4), total_fat(4), first_dir(4), tx(4),
+    # mini_cutoff(4), first_minifat(4), total_minifat(4), first_difat(4), total_difat(4), difat[109]
+    difat = [0] + [0xFFFFFFFF] * 108
+    header = (
+        b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1'
+        + b'\x00' * 16
+        + struct.pack('<HHHHH6sIIIIIIIII', 0x003E, 0x0003, 0xFFFE, 9, 6, b'\x00' * 6, 0, 1, 1, 0, 4096, 0xFFFFFFFE, 0, 0xFFFFFFFE, 0)
+        + struct.pack('<109I', *difat)
+    )
+    # Sector 0: FAT (sector 0 = FATSECT 0xFFFFFFFD, sector 1 = ENDOFCHAIN 0xFFFFFFFE, sector 2 = ENDOFCHAIN 0xFFFFFFFE)
+    fat_entries = [0xFFFFFFFD, 0xFFFFFFFE, 0xFFFFFFFE] + [0xFFFFFFFF] * 125
+    fat = struct.pack('<128I', *fat_entries)
+
+    # Sector 1: Directory (Root Entry + Workbook)
+    def dir_entry(name, obj_type, start_sector, size, child=0xFFFFFFFF):
+        encoded = name.encode('utf-16-le') + b'\x00\x00'
+        return struct.pack(
+            '<64sHBBIII16sIQQI',
+            encoded.ljust(64, b'\x00'), len(encoded), obj_type, 1,
+            0xFFFFFFFF, 0xFFFFFFFF, child, b'\x00' * 16, 0, 0, 0, start_sector,
+        ) + struct.pack('<QI', size, 0)[:8]
+
+    # Use simpler 128-byte directory entry packing
+    def make_dir(name, obj_type, start_sector, size, child=0xFFFFFFFF):
+        encoded = name.encode('utf-16-le') + b'\x00\x00'
+        return (
+            encoded.ljust(64, b'\x00')
+            + struct.pack('<HBBIII', len(encoded), obj_type, 1, 0xFFFFFFFF, 0xFFFFFFFF, child)
+            + b'\x00' * 16
+            + struct.pack('<IQQIIQ', 0, 0, 0, start_sector, size, 0)[:28]
+        )
+
+    root_dir = make_dir('Root Entry', 5, 0xFFFFFFFE, 0, child=1)
+    wb_dir = make_dir('Workbook', 2, 2, len(stream))
+    directory = (root_dir + wb_dir).ljust(sector, b'\x00')
+    wb_sector = stream.ljust(sector, b'\x00')
+
+    broken = tmp_path / 'broken.xls'
+    broken.write_bytes(header + fat + directory + wb_sector)
+
+    rows = list(read(broken, tmp_path / 'work', ocr=False))
+    assert len(rows) == 1
+    assert rows[0]['method'] == 'unread'
+    assert rows[0]['error'] in ('AssertionError', 'XLRDError')
