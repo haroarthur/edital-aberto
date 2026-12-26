@@ -66,7 +66,7 @@ Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se 
 - `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.
 - O programa não soma nem tira média de preços. A descrição de `query` manda o assistente agrupar por `tipo` e `unidadeMedida`; o SQL que ele escreve não é conferido.
 
-**Limite.** Uma pergunta por período lê até 120 dias. Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional abaixo (limite de 1 GB de memória do leitor e 0,1 s por pedido HTTP): em um acervo de um ano com textos recombinados de alta entropia, 120 dias respondem em 8,56 s (`query`) e 14,07 s (`search`), enquanto 365 dias estouram 1 GB de memória.
+**Limite.** Uma pergunta por período lê até 120 dias. Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional abaixo (limite de 1 GB de memória do leitor e 0,1 s por pedido HTTP): em um acervo de um ano com descrições e objetos recombinados, 120 dias respondem em 8,56 s (`query`) e 14,07 s (`search`), enquanto 365 dias estouram 1 GB de memória.
 
 ## Instalação
 
@@ -74,7 +74,7 @@ O `.mcpb` usa o formato 0.4 com o runtime `uv`: um único arquivo serve para mac
 
 ## Medidas
 
-O orçamento do acervo está em [arquitetura](architecture.md#orçamento). Cada linha abaixo é uma pergunta de uma sessão nova do `Reader` (limite de 1 GB de memória, 8 linhas de execução, acesso externo fechado), por HTTP com 0,1 s de latência simulada por pedido, sobre um acervo DuckLake carregado em bloco com descrições e objetos recombinados a partir de textos reais do PNCP (`item.descricao` a ~40,9 bytes comprimidos/linha; 147 mil compras, 1,7 milhão de itens e 994 mil resultados em 47 dias; 1,14 milhão de compras, 13,4 milhões de itens e 7,72 milhões de resultados em 365 dias). A linha de prazos reais usa os dois dias nacionais gravados (27,5 mil abertas em 41 meses futuros até 2099, com descrições repetidas). O acervo em produção ainda não foi medido.
+O orçamento do acervo está em [arquitetura](architecture.md#orçamento). Cada linha abaixo é uma pergunta de uma sessão nova do `Reader` (limite de 1 GB de memória, 8 linhas de execução, acesso externo fechado), por HTTP com 0,1 s de latência simulada por pedido, sobre um acervo DuckLake carregado em bloco com descrições e objetos recombinados a partir de textos reais do PNCP (`item.descricao` a 40,9 bytes comprimidos/linha e `purchase.objetoCompra` a 17,1 bytes/linha aqui, contra 50 a 58 bytes e 73 a 86 bytes nas amostras reais; 147 mil compras, 1,7 milhão de itens e 994 mil resultados em 47 dias; 1,14 milhão de compras, 13,4 milhões de itens e 7,72 milhões de resultados em 365 dias). A linha de prazos reais usa os dois dias nacionais gravados (27,5 mil abertas em 41 meses futuros até 2099, com descrições repetidas). O acervo em produção ainda não foi medido.
 
 | Pergunta | Acervo | Licitações | Baixa | Pedidos HTTP | Tempo (0,1 s/pedido) |
 | --- | --- | ---: | ---: | ---: | ---: |

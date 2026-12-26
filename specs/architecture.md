@@ -86,8 +86,8 @@ O que fica guardado, com o acervo completo:
 | Texto dos documentos | 80 a 88 MB | 29 a 32 GB | projetado |
 | Índice da busca | 47 a 52 MB | 17 a 19 GB | projetado |
 | Respostas do PNCP | 23 a 30 MB | 9 a 11 GB | 50.500 respostas, as 63.600 chamadas menos os 17.900 arquivos e mais 4.800 listas de arquivos, a 0,5 a 0,6 KB cada, medido em dias montados |
-| Tabelas DuckLake (`purchase`, `item`, `result` e `records`) | ~2,7 MB (parcial) | 991 MB (parcial) | medido em 365 dias nacionais com textos recombinados ([medidas MCP](mcp.md#medidas)); `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`, `event`, `changes` e 7 dias de versões retidas ainda não medidos |
-| **Total (com tabelas parciais)** | **0,15 a 0,17 GB** | **56 a 63 GB** | no primeiro ano, cerca de dois terços: 37 a 42 GB; sobe com as tabelas e versões ainda não medidas |
+| Tabelas DuckLake (`purchase`, `item`, `result` e `records`) | mínimo ~2,7 MB (estimado 5,5 a 9,3 MB) | mínimo 991 MB (estimado 2,0 a 3,4 GB) | mínimo medido em 365 dias nacionais com `descricao` e `objetoCompra` recombinados mas coluna `data` repetida ([medidas MCP](mcp.md#medidas)); estimativa a partir do dia nacional gravado (156 B/item) e da amostra de Sergipe; demais tabelas (`document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`, `event`, `changes`) e 7 dias de versões retidas ainda não medidos |
+| **Total (com tabelas parciais)** | **0,15 a 0,18 GB** | **57 a 66 GB** | no primeiro ano, cerca de dois terços: 38 a 44 GB; sobe com as tabelas e versões ainda não medidas |
 
 O que se baixa do PNCP não fica, fora os originais à espera. Não há cópia separada de licitações abertas: as consultas leem direto das tabelas atuais do banco DuckLake.
 
@@ -112,7 +112,7 @@ O que cada dia pede ao computador na coleta, com respostas gravadas do PNCP e ne
 | Processador do GitHub, 4 por máquina, 20 horas por dia | 80 horas | 5 a 11 |
 | Memória e disco da máquina | 16 e 14 GB | nas tabelas DuckLake, 5,9 GB de memória e 5,35 GB de disco temporário medidos em dois dias nacionais gravados (84 mil e 71 mil respostas); nos documentos, um arquivo de cada vez |
 | Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
-| Espaço público do Hugging Face | nenhum número prometido | 0,15 a 0,17 GB (com tabelas parciais) |
+| Espaço público do Hugging Face | nenhum número prometido | 0,15 a 0,18 GB (com tabelas parciais) |
 
 **Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar do PNCP e ler documentos, o envio ao Hugging Face e quanto espaço público a conta gratuita aceita. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
 
