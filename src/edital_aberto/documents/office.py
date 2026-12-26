@@ -8,7 +8,12 @@ import xlrd
 from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
 
-READ_ERRORS = (AssertionError, ValueError, KeyError, TypeError, ParseError, DefusedXmlException, zipfile.BadZipFile,
+
+class PasswordProtectedOfficeMember(Exception):
+    pass
+
+
+READ_ERRORS = (PasswordProtectedOfficeMember, AssertionError, ValueError, KeyError, TypeError, ParseError, DefusedXmlException, zipfile.BadZipFile,
                xlrd.XLRDError, xlrd.compdoc.CompDocError, openpyxl.utils.exceptions.InvalidFileException)
 _WORD = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 _DRAWING = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
@@ -16,9 +21,12 @@ _ODF_TEXT = '{urn:oasis:names:tc:opendocument:xmlns:text:1.0}'
 
 
 def xml(package, name):
-    if package.getinfo(name).file_size > 256 * 1024 * 1024:
+    member = package.getinfo(name)
+    if member.flag_bits & 0x41:  # Criptografia ZIP tradicional ou forte.
+        raise PasswordProtectedOfficeMember
+    if member.file_size > 256 * 1024 * 1024:
         raise ValueError('XML acima do teto')
-    return ElementTree.fromstring(package.read(name))
+    return ElementTree.fromstring(package.read(member))
 
 
 def read(path, format):
@@ -46,13 +54,26 @@ def read(path, format):
                     if text.strip():
                         yield 'defusedxml', version('defusedxml'), name, text
     elif format == 'xlsx':
-        with path.open('rb') as file:
-            workbook = openpyxl.load_workbook(file, read_only=True, data_only=True, keep_links=False)
-            try:
-                for sheet in workbook.worksheets:
-                    yield from sheet_pages(sheet.title, sheet.values, 'openpyxl')
-            finally:
-                workbook.close()
+        try:
+            with path.open('rb') as file:
+                workbook = openpyxl.load_workbook(file, read_only=True, data_only=True, keep_links=False)
+                try:
+                    for sheet in workbook.worksheets:
+                        yield from sheet_pages(sheet.title, sheet.values, 'openpyxl')
+                finally:
+                    workbook.close()
+        except RuntimeError as error:
+            # openpyxl abre os membros internamente, inclusive durante a leitura das linhas.
+            frame = error.__traceback__
+            while frame.tb_next is not None:
+                frame = frame.tb_next
+            message = str(error)
+            if frame.tb_frame.f_code is zipfile.ZipFile.open.__code__ and (
+                message.endswith(' is encrypted, password required for extraction')
+                or message == 'strong encryption (flag bit 6)'
+            ):
+                raise PasswordProtectedOfficeMember from error
+            raise
     elif format == 'ole':
         workbook = xlrd.open_workbook(str(path), on_demand=True)
         try:

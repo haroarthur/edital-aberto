@@ -208,3 +208,76 @@ def test_broken_xls_is_marked_unread(tmp_path):
     assert len(rows) == 1
     assert rows[0]['method'] == 'unread'
     assert rows[0]['error'] in ('AssertionError', 'XLRDError')
+
+
+def readable_word():
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, 'w') as package:
+        package.writestr('[Content_Types].xml', '<Types/>')
+        package.writestr('word/document.xml',
+                         '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                         '<w:body><w:p><w:r><w:t>Texto legível</w:t></w:r></w:p></w:body></w:document>')
+    return data.getvalue()
+
+
+@pytest.mark.parametrize('fixture', ['protected-member.docx', 'protected-member.xlsx',
+                                     'strong-zip-protected-member.xlsx'])
+@pytest.mark.parametrize('space_available', [True, False])
+def test_protected_office_member_does_not_stop_the_reader(tmp_path, fixture, space_available):
+    protected = (FIXTURES / fixture).read_bytes()
+    listing = 'https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos'
+    locked_url, readable_url = f'{listing}/1', f'{listing}/2'
+    files = {locked_url: protected, readable_url: readable_word()}
+    response = capture(dict(url=locked_url, titulo='Protegido'), 'procurement_documents')
+    response['body'] = json.dumps([{'url': url} for url in files])
+    downloads = []
+
+    def transport(url):
+        downloads.append(url)
+        return 200, {}, files[url]
+
+    dest, private = tmp_path / 'record', tmp_path / 'private'
+    result = run([response], dest, private, transport=transport,
+                 limit=len(protected) if space_available else len(protected) - 1)
+    assert downloads == [locked_url, readable_url]
+    assert result == dict(read=2, pending=0, gaps=1)
+    records = {receipt['url']: (receipt, page) for receipt, page in published(dest)}
+    receipt, page = records[locked_url]
+    assert receipt['unread'] == 1 and receipt['retained'] is space_available
+    assert page['method'] == 'unread' and page['error'] == 'PasswordProtectedOfficeMember'
+    original = private / sha256(locked_url.encode()).hexdigest()
+    if space_available:
+        assert original.read_bytes() == protected
+    else:
+        assert not original.exists()
+    _, page = records[readable_url]
+    assert page['method'] == 'native' and page['text'] == 'Texto legível'
+
+
+def test_unused_protected_entry_does_not_hide_readable_text(tmp_path):
+    from edital_aberto.documents.readers import read
+
+    rows = list(read(FIXTURES / 'unused-encrypted-member.docx', tmp_path, ocr=False))
+    assert [(row['method'], row['text']) for row in rows] == [('native', 'Texto legível')]
+
+
+@pytest.mark.parametrize('extension', ['docx', 'xlsx'])
+def test_unrelated_office_runtime_error_propagates(tmp_path, monkeypatch, extension):
+    from edital_aberto.documents import office
+    from edital_aberto.documents.readers import read
+
+    message = "File 'word/document.xml' is encrypted, password required for extraction"
+
+    def fail(*args, **kwargs):
+        raise RuntimeError(message)
+
+    path = tmp_path / f'readable.{extension}'
+    if extension == 'docx':
+        path.write_bytes(readable_word())
+        monkeypatch.setattr(office.ElementTree, 'fromstring', fail)
+    else:
+        openpyxl.Workbook().save(path)
+        monkeypatch.setattr(office.openpyxl, 'load_workbook', fail)
+    with pytest.raises(RuntimeError) as raised:
+        list(read(path, tmp_path / 'work', ocr=False))
+    assert str(raised.value) == message
