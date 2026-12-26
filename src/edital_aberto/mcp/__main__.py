@@ -6,6 +6,7 @@ import sys
 import duckdb
 
 from edital_aberto.mcp.service import CHANGES_STATE_DAYS, ENTITIES, PERIOD_DAYS, SECONDS, Reader
+from edital_aberto.model import REGISTRY_KINDS
 from edital_aberto.model import KINDS
 
 VERSIONS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
@@ -59,7 +60,7 @@ TOOLS = {
               'entre unidades diferentes.' + PERIOD_RULE, dict(sql=TEXT, uf=STATE, **PERIOD_ARGUMENTS), ['sql']),
     'fields': ('Dicionário de campos: cada coluna de uma tabela, o campo do PNCP de onde vem, o tipo, o sentido e a página do manual 2.6 que o '
                'define. Um campo sem definição oficial diz isso.', dict(
-                   entity=TEXT | dict(enum=list(ENTITIES)), limit=LIMIT, offset=OFFSET), ['entity']),
+                   entity=TEXT | dict(enum=[*ENTITIES, *REGISTRY_KINDS]), limit=LIMIT, offset=OFFSET), ['entity']),
 }
 PYTHON = dict(string=str, integer=int, number=(int, float))
 

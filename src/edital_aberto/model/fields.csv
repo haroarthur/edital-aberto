@@ -10,7 +10,8 @@ purchase,dataEncerramentoProposta,dataEncerramentoProposta,TIMESTAMP,Data de enc
 purchase,dataInclusao,dataInclusao,TIMESTAMP,Data da inclusão do registro da Contratação no PNCP,manual 2.6: contratacao/consultar_uma_contratacao.html
 purchase,dataPublicacaoPncp,dataPublicacaoPncp,TIMESTAMP,Data da publicação da Contratação no PNCP,manual 2.6: contratacao/consultar_uma_contratacao.html
 purchase,emendaParlamentar,emendaParlamentar,BOOLEAN,Marcador de existência de emenda parlamentar na contratação (False – Não / True – Sim ),manual 2.6: contratacao/consultar_uma_contratacao.html
-purchase,existeResultado,existeResultado,BOOLEAN,Sem definição oficial no manual 2.6. Leitura do projeto: Indicação do PNCP de que a compra tem resultado.,
+purchase,deducoes,deducoes,JSON,Campos preenchidos por dedução dos itens guardados e seus valores.,Projeto: dedução de itens
+purchase,existeResultado,existeResultado,BOOLEAN,Indicação do PNCP de que a compra tem resultado. Se ausente pode vir dos itens com a marca em deducoes.,
 purchase,fontesOrcamentarias,fontesOrcamentarias,JSON,Lista de fontes orçamentárias da contratação,manual 2.6: contratacao/consultar_uma_contratacao.html
 purchase,fontesOrcamentarias.codigo,,BIGINT,Código da fonte orçamentária,manual 2.6: contratacao/consultar_uma_contratacao.html
 purchase,fontesOrcamentarias.dataInclusao,,TIMESTAMP,Data/hora da inclusão da fonte orçamentária na contratação,manual 2.6: contratacao/consultar_uma_contratacao.html
@@ -77,7 +78,7 @@ item,dataAtualizacao,dataAtualizacao,TIMESTAMP,Data da última atualização do 
 item,dataInclusao,dataInclusao,TIMESTAMP,Data de inclusão do registro do item no PNCP,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,descricao,descricao,VARCHAR,Descrição para o produto ou serviço;,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,exigenciaConteudoNacional,exigenciaConteudoNacional,BOOLEAN,Indicador de Exigência de Conteúdo Nacional (False/Não; True/Sim),manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
-item,imagem,imagem,BIGINT,Sem definição oficial no manual 2.6.,
+item,imagem,imagem,BIGINT,Indicador numérico de imagens do item informado pelo PNCP.,
 item,incentivoProdutivoBasico,incentivoProdutivoBasico,BOOLEAN,Incentivo fiscal PPB (Processo Produtivo Básico); true - Possui o incentivo; false - Não possui o incentivo;,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,informacaoComplementar,informacaoComplementar,VARCHAR,Descrição complementar para o produto ou serviço,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,itemCategoriaId,itemCategoriaId,BIGINT,Código da categoria do item,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
@@ -99,6 +100,7 @@ item,tipoBeneficio,tipoBeneficio,BIGINT,Sem definição oficial no manual 2.6. L
 item,tipoBeneficioNome,tipoBeneficioNome,VARCHAR,Nome do tipo de benefício,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,tipoMargemPreferencia,tipoMargemPreferencia,VARCHAR,Dados referente ao Tipo de Margem de Preferência,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,unidadeMedida,unidadeMedida,VARCHAR,Unidade de medida,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
+item,urlImagem,urlImagem,VARCHAR,Endereço público da lista de imagens se o PNCP indicar que há fotos.,manual 2.6: contratacao/consultar_imagens_de_um_item_de_contratacao.html
 item,valorTotal,valorTotal,DOUBLE,Valor total. Precisão de até 4 dígitos decimais; Ex: 100.0001; Obs: Retornará valor zero (0) se atributo orcamentoSigiloso for true e o item não possuir resultado.,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 item,valorUnitarioEstimado,valorUnitarioEstimado,DOUBLE,Valor unitário estimado/avaliado. Precisão de até 4 dígitos decimais; Ex: 100.0001; Obs: Retornará valor zero (0) se atributo orcamentoSigiloso for true e o item não possuir resultado.,manual 2.6: contratacao/consultar_item_de_uma_contratacao.html
 result,amparoLegalCriterioDesempate,amparoLegalCriterioDesempate,VARCHAR,Dados da fundamentação legal da aplicação de critério de desempate conforme o Art. 60.,manual 2.6: contratacao/consultar_um_resultado_especifico_de_item_de_uma_contratacao.html
@@ -158,6 +160,7 @@ document,url,url_documento,VARCHAR,URL para download do arquivo,manual 2.6: cont
 contract,anoContrato,anoContrato,BIGINT,Ano do contrato ou empenho,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,categoriaProcesso.id,categoriaProcesso_id,BIGINT,Código da tabela de domínio Categoria,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,categoriaProcesso.nome,categoriaProcesso_nome,VARCHAR,Nome da categoria do processo,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
+contract,codigoPaisFornecedorSubContratado,codigoPaisFornecedorSubContratado,VARCHAR,Código do país do subcontratado. Mantido no esquema sem consulta adicional.,
 contract,codigoPaisFornecedor,codigoPaisFornecedor,VARCHAR,Sem definição oficial no manual 2.6.,
 contract,dataAssinatura,dataAssinatura,DATE,Data de assinatura,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,dataAtualizacao,dataAtualizacao,TIMESTAMP,Última atualização,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
@@ -195,10 +198,10 @@ contract,processo,processo,VARCHAR,Número do processo,manual 2.6: contrato_empe
 contract,receita,receita,BOOLEAN,Receita ou despesa: True - Receita; False - Despesa,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,sequencialContrato,sequencialContrato,BIGINT,Número sequencial do contrato ou empenho (gerado pelo PNCP),manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,temRemanejamento,temRemanejamento,BOOLEAN,"O remanejamento de quantidade em atas de registro de preços (SRP) é a transferência de saldos de itens entre órgãos participantes ou para não participantes (caronas), permitindo otimizar a compra. Deve ser autorizado pelo órgão gerenciador, respeitando limites legais e a anuência do fornecedor para garantir o equilíbrio econômico-financeiro. Indicador de Remanejamento (False-Não / True-Sim)",manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
-contract,tipoContrato.descricao,tipoContrato_descricao,VARCHAR,Sem definição oficial no manual 2.6.,
+contract,tipoContrato.descricao,tipoContrato_descricao,VARCHAR,Descrição do tipo de contrato no cadastro do PNCP.,PNCP: tipos-contratos
 contract,tipoContrato.id,tipoContrato_id,BIGINT,Código da tabela de domínio Tipo de contrato,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
 contract,tipoContrato.nome,tipoContrato_nome,VARCHAR,Nome do tipo de contrato,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
-contract,tipoContrato.statusAtivo,tipoContrato_statusAtivo,BOOLEAN,Sem definição oficial no manual 2.6. Leitura do projeto: Indica se o registro está ativo de acordo com a fonte.,
+contract,tipoContrato.statusAtivo,tipoContrato_statusAtivo,BOOLEAN,Indica se o tipo de contrato está ativo no cadastro do PNCP.,PNCP: tipos-contratos
 contract,tipoParteEnvolvida.id,tipoParteEnvolvida_id,BIGINT,Sem definição oficial no manual 2.6.,
 contract,tipoParteEnvolvida.nome,tipoParteEnvolvida_nome,VARCHAR,Sem definição oficial no manual 2.6.,
 contract,tipoPessoa,tipoPessoa,VARCHAR,PJ - Pessoa jurídica; PF - Pessoa física; PE - Pessoa estrangeira,manual 2.6: contrato_empenho/consultar_contrato_ou_empenho.html
@@ -400,3 +403,48 @@ contract_item_deduced,,numeroItemDeduzido,BIGINT,"DEDUÇÃO do projeto, não inf
 contract_item_deduced,,sequencialResultado,BIGINT,Resultado em que a dedução se apoia.,projeto
 contract_item_deduced,,niFornecedor,VARCHAR,Fornecedor comum ao contrato e ao resultado.,projeto
 contract_item_deduced,,regraDeducao,VARCHAR,A regra da dedução.,projeto
+organization,cnpj,cnpj,VARCHAR,CNPJ cadastrado.,PNCP: orgaos/{cnpj}
+organization,codigoNaturezaJuridica,codigoNaturezaJuridica,VARCHAR,Código da natureza jurídica.,PNCP: orgaos/{cnpj}
+organization,descricaoNaturezaJuridica,descricaoNaturezaJuridica,VARCHAR,Descrição da natureza jurídica.,PNCP: orgaos/{cnpj}
+organization,esferaId,esferaId,VARCHAR,Código da esfera.,PNCP: orgaos/{cnpj}
+organization,poderId,poderId,VARCHAR,Código do poder.,PNCP: orgaos/{cnpj}
+organization,razaoSocial,razaoSocial,VARCHAR,Razão social.,PNCP: orgaos/{cnpj}
+organization,nomeFantasia,nomeFantasia,VARCHAR,Nome fantasia.,PNCP: orgaos/{cnpj}
+organization,statusAtivo,statusAtivo,BOOLEAN,Indica se o cadastro está ativo.,PNCP: orgaos/{cnpj}
+organization,validado,validado,BOOLEAN,Indica se o cadastro foi validado.,PNCP: orgaos/{cnpj}
+organization,situacaoCadastral,situacaoCadastral,VARCHAR,Situação cadastral.,PNCP: orgaos/{cnpj}
+organization,motivoSituacaoCadastral,motivoSituacaoCadastral,VARCHAR,Motivo da situação cadastral.,PNCP: orgaos/{cnpj}
+organization,justificativaAtualizacao,justificativaAtualizacao,VARCHAR,Justificativa da atualização.,PNCP: orgaos/{cnpj}
+organization,dataSituacaoCadastral,dataSituacaoCadastral,TIMESTAMP,Data da situação cadastral.,PNCP: orgaos/{cnpj}
+organization,dataValidacao,dataValidacao,TIMESTAMP,Data da validação.,PNCP: orgaos/{cnpj}
+organization,dataInclusao,dataInclusao,TIMESTAMP,Data da inclusão.,PNCP: orgaos/{cnpj}
+organization,dataAtualizacao,dataAtualizacao,TIMESTAMP,Data da atualização.,PNCP: orgaos/{cnpj}
+unit,id,id,BIGINT,Identificador do registro da unidade.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,codigoUnidade,codigoUnidade,VARCHAR,Código da unidade no órgão.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,nomeUnidade,nomeUnidade,VARCHAR,Nome da unidade.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,orgao.cnpj,orgao_cnpj,VARCHAR,CNPJ do órgão da unidade.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,orgao,orgao,JSON,Órgão informado no cadastro da unidade.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,municipio,municipio,JSON,Município e UF informados no cadastro da unidade.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,municipio.nome,municipio_nome,VARCHAR,Nome do município.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,municipio.codigoIbge,municipio_codigoIbge,VARCHAR,Código IBGE do município.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,municipio.uf.siglaUF,municipio_uf_siglaUF,VARCHAR,Sigla da UF.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,municipio.uf.nomeUF,municipio_uf_nomeUF,VARCHAR,Nome da UF.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,statusAtivo,statusAtivo,BOOLEAN,Indica se o cadastro está ativo.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,justificativaAtualizacao,justificativaAtualizacao,VARCHAR,Justificativa da atualização.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,dataInclusao,dataInclusao,TIMESTAMP,Data da inclusão.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+unit,dataAtualizacao,dataAtualizacao,TIMESTAMP,Data da atualização.,PNCP: orgaos/{cnpj}/unidades/{unidade}
+domain_code,route,route,VARCHAR,Rota do PNCP que publicou o código.,PNCP: listas de domínio e paises
+domain_code,id,id,VARCHAR,Identificador dentro da rota.,PNCP: listas de domínio e paises
+domain_code,nome,nome,VARCHAR,Nome atribuído pelo PNCP.,PNCP: listas de domínio e paises
+domain_code,descricao,descricao,VARCHAR,Descrição atribuída pelo PNCP.,PNCP: listas de domínio e paises
+domain_code,statusAtivo,statusAtivo,BOOLEAN,Indica se o código está ativo.,PNCP: listas de domínio e paises
+domain_code,dataInclusao,dataInclusao,TIMESTAMP,Data da inclusão.,PNCP: listas de domínio e paises
+domain_code,dataAtualizacao,dataAtualizacao,TIMESTAMP,Data da atualização.,PNCP: listas de domínio e paises
+domain_code,url,url_catalogo,VARCHAR,Endereço do catálogo informado pelo PNCP.,PNCP: listas de domínio e paises
+domain_code,codigoPaisBcb,codigoPaisBcb,BIGINT,Código do país no Banco Central.,PNCP: listas de domínio e paises
+domain_code,irp,irp,BOOLEAN,Indica se a modalidade admite intenção de registro de preços.,PNCP: listas de domínio e paises
+domain_code,normativoBase,normativoBase,JSON,Normativo base do amparo legal.,PNCP: listas de domínio e paises
+domain_code,tipoAmparoLegal,tipoAmparoLegal,JSON,Tipo do amparo legal.,PNCP: listas de domínio e paises
+domain_code,tipoInformacao,tipoInformacao,JSON,Tipo de informação do documento.,PNCP: listas de domínio e paises
+domain_code,obrigatoriedadeDataAberturaPropostaNome,obrigatoriedadeDataAberturaPropostaNome,VARCHAR,Obrigatoriedade de informar abertura de propostas.,PNCP: listas de domínio e paises
+domain_code,obrigatoriedadeDataEncerramentoPropostaNome,obrigatoriedadeDataEncerramentoPropostaNome,VARCHAR,Obrigatoriedade de informar encerramento de propostas.,PNCP: listas de domínio e paises

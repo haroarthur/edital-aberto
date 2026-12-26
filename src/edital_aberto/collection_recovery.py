@@ -32,6 +32,7 @@ PARTS = f"""
            OR (body->>'paginasRestantes') = '0' AND json_type(body, '$.data') = 'ARRAY')
        AND len(list_filter(CASE WHEN json_type(body) = 'ARRAY' THEN json_extract(body, '$[*]') ELSE json_extract(body, '$.data[*]') END,
                            lambda row: json_type(row) <> 'OBJECT' OR list_contains($files, route) AND NOT names_a_file(row))) = 0
+       OR route = 'price_record' AND json_type(body) = 'OBJECT'
     GROUP BY ALL
     UNION ALL
     SELECT key, hash(c.route || CASE WHEN c.field IS NULL THEN '' ELSE ':' || json_extract_string(event, '$.' || c.field) END),

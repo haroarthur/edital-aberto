@@ -71,6 +71,31 @@ class Index:
         return self.current(f"control LIKE '{CONTROLS[kind]}' AND publication >= ? AND publication < ? AND (?::INT IS NULL OR mode = ?)",
                             start, stop, mode, mode, still="(gone IS NULL OR gone_by = 'list')")
 
+    def registry_references(self, after):
+        """Look for disclosed public organizations, not CNPJs that identify suppliers."""
+        if not self.days or self.days[-1] == after:
+            return after, set(), set()
+        refs = self.db.execute("""
+            WITH refs AS (
+                SELECT unnest([
+                    struct_pack(cnpj := coalesce(data->>'$.orgaoEntidade.cnpj', data->>'cnpjOrgao'),
+                        code := coalesce(data->>'$.unidadeOrgao.codigoUnidade', data->>'codigoUnidadeOrgao')),
+                    struct_pack(cnpj := coalesce(data->>'$.orgaoSubRogado.cnpj', data->>'cnpjOrgaoSubrogado'),
+                        code := coalesce(data->>'$.unidadeSubRogada.codigoUnidade', data->>'codigoUnidadeOrgaoSubrogado')),
+                    struct_pack(cnpj := coalesce(data->>'$.orgaoSucedido.cnpj', data->>'cnpjOrgaoCompraSucedido'),
+                        code := coalesce(data->>'$.unidadeOrgaoSucedido.codigoUnidade', data->>'codigoUnidadeSucedida')),
+                    struct_pack(cnpj := data->>'$.orgaoParteEnvolvida.cnpj', code := data->>'$.unidadeOrgaoParteEnvolvida.codigoUnidade')
+                ]) AS ref FROM lake.changes
+                WHERE day > coalesce(?::DATE, '-infinity') AND kind IN ('purchase', 'price_record', 'contract') AND data IS NOT NULL
+            )
+            SELECT DISTINCT ref.cnpj, nullif(ref.code, '') FROM refs WHERE regexp_full_match(ref.cnpj, '[A-Z0-9]{12}[0-9]{2}')
+            """, [after]).fetchall()
+        existing = {name for name, in self.db.execute("SELECT table_name FROM information_schema.tables WHERE table_catalog = 'lake'").fetchall()}
+        published = {key for table in ('organization', 'unit') if table in existing
+                     for key, in self.db.execute(f'SELECT entity FROM lake.{table}').fetchall()}
+        keys = {cnpj for cnpj, _ in refs} | {f'{cnpj}/{unit}' for cnpj, unit in refs if unit}
+        return self.days[-1], keys, published
+
     def digests(self, body):
         return dict(self.db.execute("""
             SELECT coalesce(row->>'numeroControlePNCPAta', row->>'numeroControlePNCP'), md5_number_lower(json(row)::VARCHAR)

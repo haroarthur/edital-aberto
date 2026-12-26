@@ -42,7 +42,9 @@ SELECT answer, kind, scope, url, path, seen_at, status, len(types) AS found,
        CASE WHEN address.cnpj <> '' THEN
            address.cnpj || if(address.area = 'contratos', '-2-', '-1-') || lpad(address.sequence, 6, '0') || '/' || address.year
            || if(address.record <> '', '-' || lpad(address.record, 6, '0'), '') END AS owner,
-       CASE WHEN status = 200 AND CASE WHEN types IS NULL THEN bare AND scope = 'list'
+       CASE WHEN status = 200 AND kind = 'price_record' AND scope = 'own' AND
+                    CASE WHEN types = ['OBJECT'] THEN (body->>'numeroControlePNCP') IS DISTINCT FROM owner ELSE true END THEN 'failed'
+            WHEN status = 200 AND CASE WHEN types IS NULL THEN bare AND scope = 'list'
                                        WHEN types = [] THEN coalesce(json_type(body, if(paged, '$.data', '$')) = 'ARRAY', false)
                                        WHEN kind = 'document' THEN len(list_filter(json_extract(body, '$[*]'),
                                                                                    lambda file: NOT names_a_file(file))) = 0
@@ -86,7 +88,7 @@ SELECT kind, scope, control, url, seen_at, data::VARCHAR AS data,
        try_cast(data->>'dataEncerramentoProposta' AS TIMESTAMP) AS deadline,
        try_cast(data->>'modalidadeId' AS UTINYINT) AS mode, try_cast(data->>'situacaoCompraId' AS UTINYINT) AS status
 FROM named WHERE regexp_full_match(control, '[A-Z0-9]{12}[0-9]{2}-[12]-[0-9]{6}/[0-9]+(-[0-9]{6})?')
-QUALIFY row_number() OVER (PARTITION BY kind, control ORDER BY seen_at DESC, scope) = 1;
+QUALIFY row_number() OVER (PARTITION BY kind, control ORDER BY seen_at DESC, scope = 'own' DESC, scope) = 1;
 
 -- What the archive already knew from lake.records; a contract also needs its tender's row.
 CREATE TABLE known AS

@@ -4,6 +4,7 @@ from importlib.resources import files
 
 FIELDS = list(csv.DictReader(files(__package__).joinpath('fields.csv').read_text(encoding='utf-8').splitlines()))
 KINDS = ('purchase', 'item', 'result', 'document', 'contract', 'price_record', 'amendment', 'commitment', 'event')
+REGISTRY_KINDS = ('organization', 'unit', 'domain_code')
 # Current-state entity tables merged by key (events are append-only in their own table).
 DAY_KINDS = (*KINDS, 'gap')
 OPEN_KINDS = (*KINDS[:-1], 'gap')
@@ -27,11 +28,15 @@ def named(kind, record):
     return record
 
 
-def shaped(kind, source, extra=''):
+def shaped(kind, source, extra='', derived=None):
     """SQL for the rows of one kind with the typed columns of its entity beside the whole record."""
     fields = [row for row in FIELDS if row['entity'] == kind and row['column']]
     paths, columns = [], []
     for row in fields:
+        column = row['column']
+        if derived and column in derived:
+            columns.append(f'{derived[column]} AS "{column}"')
+            continue
         found = []
         for name in row['field'].split(' | '):
             if row['type'] == 'JSON':

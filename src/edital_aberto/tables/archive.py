@@ -13,6 +13,8 @@ from urllib.request import Request, urlopen
 
 import duckdb
 
+from edital_aberto.model import REGISTRY_KINDS
+
 CATALOG = 'edital.ducklake'
 DATA_DIR = 'data'
 # Keep old snapshots long enough that open MCP sessions never lose files mid-session.
@@ -340,7 +342,7 @@ def stage_catalog_and_records(published, destination, *, allow_http=False):
         raw = fetch_url(f'{normalized}/{CATALOG}', allow_http=allow_http)
         dest.mkdir(parents=True, exist_ok=True)
         (dest / CATALOG).write_bytes(raw)
-    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, tables={'records', 'archive'})
+    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, tables={'records', 'archive', *REGISTRY_KINDS})
     _stage_files(published, dest, needed, allow_http=allow_http)
 
 
@@ -349,5 +351,6 @@ def stage_months_for_write(published, destination, months, *, allow_http=False, 
     dest = Path(destination).resolve()
     if not parse_source(published, allow_http=allow_http)[0] and Path(published).resolve() == dest:
         return
-    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, tables=tables, months=set(months), db=db)
+    needed = referenced_files_with_sizes(dest / CATALOG, active_only=True, tables=tables,
+                                         months=None if months is None else set(months), db=db)
     _stage_files(published, dest, needed, allow_http=allow_http)

@@ -9,8 +9,9 @@ from uuid import uuid4
 
 import duckdb
 
-from edital_aberto.model import DAY_KINDS, OPEN_KINDS, shaped
-from edital_aberto.pncp.endpoints import NAMES_A_FILE_SQL
+from edital_aberto.model import DAY_KINDS, FIELDS, OPEN_KINDS, REGISTRY_KINDS, shaped
+from edital_aberto.pncp.endpoints import ITEM_IMAGES, NAMES_A_FILE_SQL
+from edital_aberto.tables import registries
 from edital_aberto.tables.archive import (
     CATALOG,
     CURRENT_ROWS,
@@ -61,17 +62,26 @@ def list_gaps(db, before):
 def init_lake(db):
     """Create the DuckLake schema on the first day: typed entity tables, records, changes and archive metadata."""
     existing = {name for (name,) in db.execute("SELECT table_name FROM information_schema.tables WHERE table_catalog = 'lake' AND table_schema = 'main'").fetchall()}
-    if 'archive' in existing:
-        return
-    db.execute("CALL lake.set_option('parquet_compression', 'zstd')")
-    db.execute('CREATE TABLE lake.archive (build VARCHAR, first_day DATE, last_day DATE, days DATE[], gaps VARCHAR, differences VARCHAR)')
-    db.execute(f'CREATE TABLE lake.records ({INDEX})')
-    db.execute("""CREATE TABLE lake.changes (
-        day DATE, uf VARCHAR, kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR,
-        seen_at TIMESTAMPTZ, data VARCHAR, previous VARCHAR)""")
-    db.execute('ALTER TABLE lake.changes SET PARTITIONED BY (year(day), month(day))')
+    if 'archive' not in existing:
+        db.execute("CALL lake.set_option('parquet_compression', 'zstd')")
+        db.execute('CREATE TABLE lake.archive (build VARCHAR, first_day DATE, last_day DATE, days DATE[], gaps VARCHAR, differences VARCHAR)')
+        db.execute(f'CREATE TABLE lake.records ({INDEX})')
+        db.execute("""CREATE TABLE lake.changes (
+            day DATE, uf VARCHAR, kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR,
+            seen_at TIMESTAMPTZ, data VARCHAR, previous VARCHAR)""")
+        db.execute('ALTER TABLE lake.changes SET PARTITIONED BY (year(day), month(day))')
     db.execute(f'CREATE TEMP TABLE empty_rows ({ROWS})')
+    for kind in REGISTRY_KINDS:
+        if kind not in existing:
+            db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind, purchase) FROM ({shaped(kind, "empty_rows")}) LIMIT 0')
     for kind in DAY_KINDS:
+        if kind in existing:
+            if kind in ('purchase', 'contract', 'item'):
+                columns = set(table_columns(db, kind))
+                for f in FIELDS:
+                    if f['entity'] == kind and f['column'] and f['column'] not in columns:
+                        db.execute(f'''ALTER TABLE lake.{kind} ADD COLUMN "{f['column']}" {f['type']}''')
+            continue
         if kind in OPEN_KINDS:
             db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, "empty_rows", extra=", part_date")}) LIMIT 0')
             db.execute(f'ALTER TABLE lake.{kind} SET PARTITIONED BY (year(part_date), month(part_date))')
@@ -117,9 +127,9 @@ def _pending_delete_ratios(db, table, delete_threshold):
     return [r[0] for r in rows]
 
 
-def compact_lake(db, *, delete_threshold=0.1, retention_days=SNAPSHOT_RETENTION_DAYS, max_compacted_files=4):
+def compact_lake(db, *, delete_threshold=0.1, retention_days=SNAPSHOT_RETENTION_DAYS, max_compacted_files=4, registry_kinds=()):
     """Compact one table at a time in bounded steps so neither rewrites nor merges process all months at once."""
-    for table in (*DAY_KINDS, 'records', 'changes'):
+    for table in (*DAY_KINDS, *registry_kinds, 'records', 'changes'):
         # Step down from the highest active delete ratio to delete_threshold so each call rewrites
         # only the top file(s) instead of rewriting every month of the table at once.
         while True:
@@ -149,6 +159,54 @@ def compact_lake(db, *, delete_threshold=0.1, retention_days=SNAPSHOT_RETENTION_
         db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")
 
 
+PURCHASE_DEDUCTIONS = {
+    'existeResultado': ('BOOLEAN', 'result'),
+    'orcamentoSigilosoCodigo': ('BIGINT', 'budget'),
+    'orcamentoSigilosoDescricao': ('VARCHAR', 'budget_description'),
+}
+CONTRACT_TYPE = {
+    'tipoContrato_descricao': ('descricao', 'description', 'VARCHAR'),
+    'tipoContrato_statusAtivo': ('statusAtivo', 'active', 'BOOLEAN'),
+}
+
+
+def projected(kind, rows):
+    if kind == 'purchase':
+        fields = {name: f"coalesce(try_cast(data->>'{name}' AS {type_}), (deductions->'{name}')::{type_})"
+                  for name, (type_, _) in PURCHASE_DEDUCTIONS.items()}
+        entries = ', '.join(f"'{name}', CASE WHEN s.data->>'{name}' IS NULL THEN "
+                            f"CASE WHEN runs.owner IS NULL THEN b.deducoes->'{name}' ELSE to_json(f.{fact}) END END"
+                            for name, (_, fact) in PURCHASE_DEDUCTIONS.items())
+        rows = f"""(SELECT s.*, nullif(json_merge_patch('{{}}', json_object({entries})), '{{}}'::JSON) AS deductions
+            FROM {rows} s LEFT JOIN purchase_item_facts f USING (purchase)
+            LEFT JOIN (SELECT DISTINCT owner FROM answers WHERE kind = 'item') runs ON runs.owner = s.purchase
+            LEFT JOIN (FROM before WHERE kind = 'purchase') b ON b.purchase = s.purchase)"""
+        return shaped(kind, rows, extra=', part_date', derived=fields | {'deducoes': 'deductions'})
+    if kind == 'contract':
+        fields = {column: f"coalesce(t.{list_field}, try_cast(s.data->>'$.tipoContrato.{raw}' AS {type_}))"
+                  for column, (raw, list_field, type_) in CONTRACT_TYPE.items()}
+        source = f"(SELECT s.*, {', '.join(f'{expr} AS {column}' for column, expr in fields.items())} FROM {rows} s " \
+                 "LEFT JOIN contract_types t ON t.id = try_cast(s.data->>'$.tipoContrato.id' AS BIGINT))"
+        return shaped(kind, source, extra=', part_date', derived={col: col for col in fields})
+    if kind == 'item':
+        template = f"{ITEM_IMAGES.api}/v1" + ITEM_IMAGES.path.format(cnpj='{}', year='{}', sequence='{}', item='{}')
+        address = f"""CASE WHEN json_type(data, '$.imagem') IN ('UBIGINT', 'BIGINT') AND try_cast(data->>'imagem' AS BIGINT) > 0
+            THEN format('{template}', left(purchase, 14), split_part(purchase, '/', 2),
+                try_cast(substr(purchase, 18, 6) AS BIGINT), try_cast(entity AS BIGINT)) END"""
+        return shaped(kind, rows, extra=', part_date', derived={'urlImagem': address})
+    return shaped(kind, rows, extra=', part_date')
+
+
+def refresh_contract_types(db):
+    db.execute('''CREATE TEMP TABLE refreshed_types AS SELECT c.purchase, c.entity,
+        coalesce(t.description, c.data->>'$.tipoContrato.descricao') AS description,
+        coalesce(t.active, try_cast(c.data->>'$.tipoContrato.statusAtivo' AS BOOLEAN)) AS active
+        FROM lake.contract c LEFT JOIN contract_types t ON t.id = c.tipoContrato_id
+        WHERE c.tipoContrato_descricao IS DISTINCT FROM description OR c.tipoContrato_statusAtivo IS DISTINCT FROM active''')
+    db.execute('''UPDATE lake.contract AS c SET tipoContrato_descricao = r.description, tipoContrato_statusAtivo = r.active
+        FROM refreshed_types r WHERE (c.purchase, c.entity) = (r.purchase, r.entity)''')
+
+
 def add_day(root, path, differences, *, published=None, compact=True, retention_days=SNAPSHOT_RETENTION_DAYS, allow_http=False):
     day = date(int(path.parent.parent.name), int(path.parent.name), int(path.stem))
     if published is not None:
@@ -169,6 +227,7 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             db.execute(f'SET VARIABLE {name} = ?', [value])
         db.execute(NAMES_A_FILE_SQL)
         db.execute(sql('answers.sql'))
+        domains, changed_types, registry_kinds = registries.prepare(db, path)
 
         # Stage and bound contiguous month spans independently for OPEN_KINDS (by deadline part_date), event (by seen_at), and changes (by day).
         part_months = set()
@@ -203,6 +262,8 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             stage_months_for_write(published, root, staged_part_months, allow_http=allow_http, db=db, tables=set(OPEN_KINDS))
             stage_months_for_write(published, root, staged_event_months, allow_http=allow_http, db=db, tables={'event'})
             stage_months_for_write(published, root, changes_months, allow_http=allow_http, db=db, tables={'changes'})
+            if changed_types:
+                stage_months_for_write(published, root, None, allow_http=allow_http, db=db, tables={'contract'})
 
         part_bound = month_ranges_sql(staged_part_months, 'part_date', date_type=True)
         target_bound = month_ranges_sql(staged_part_months, 'target.part_date', date_type=True)
@@ -210,8 +271,9 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
 
         # Load the previous state of every tender touched today, bounded to the contiguous staged_part_months span (months outside it stay unloaded).
         unions = ' UNION ALL '.join(
-            f"SELECT '{kind}' AS kind, purchase, entity, url, seen_at, part_date, data FROM lake.{kind} WHERE ({part_bound}) AND purchase IN (SELECT purchase FROM today)"
-            for kind in OPEN_KINDS)
+            f"SELECT '{kind}' AS kind, purchase, entity, url, seen_at, part_date, data, "
+            f"{'deducoes' if kind == 'purchase' else 'NULL::JSON'} AS deducoes FROM lake.{kind} "
+            f"WHERE ({part_bound}) AND purchase IN (SELECT purchase FROM today)" for kind in OPEN_KINDS)
         db.execute(f'CREATE TABLE before AS {unions}')
         db.execute(sql('day.sql'))
 
@@ -225,10 +287,12 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
                     WHERE b.kind = '{kind}'
                       AND NOT EXISTS (SELECT 1 FROM state s WHERE s.kind = '{kind}' AND s.purchase = b.purchase AND s.entity = b.entity)""")
                 delete_counts[kind] = db.execute(f'SELECT count(*) FROM del_{kind}').fetchone()[0]
+            item_update = "OR s.purchase IN (SELECT owner FROM answers WHERE kind = 'item')" if kind == 'purchase' else ''
             changed_rows = f"""(SELECT s.* FROM state s
                 LEFT JOIN before b ON b.kind = s.kind AND b.purchase = s.purchase AND b.entity = s.entity
-                WHERE s.kind = '{kind}' AND (b.purchase IS NULL OR b.data IS DISTINCT FROM s.data OR b.seen_at IS DISTINCT FROM s.seen_at OR b.url IS DISTINCT FROM s.url OR b.part_date IS DISTINCT FROM s.part_date))"""
-            db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, changed_rows, extra=', part_date')})")
+                WHERE s.kind = '{kind}' AND (b.purchase IS NULL OR b.data IS DISTINCT FROM s.data OR b.seen_at IS DISTINCT FROM s.seen_at
+                    OR b.url IS DISTINCT FROM s.url OR b.part_date IS DISTINCT FROM s.part_date {item_update}))"""
+            db.execute(f"CREATE OR REPLACE TEMP TABLE staged_{kind} AS SELECT * EXCLUDE (kind) FROM ({projected(kind, changed_rows)})")
             staged_counts[kind] = db.execute(f'SELECT count(*) FROM staged_{kind}').fetchone()[0]
 
         new_events = f"""(SELECT t.kind, t.purchase, t.entity, t.url, t.seen_at, t.data
@@ -258,6 +322,9 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
                         WHERE ({target_bound}) AND target.purchase = gone.purchase AND target.entity = gone.entity""")
                 if staged_counts[kind]:
                     merge_table(db, kind, f'staged_{kind}', ('purchase', 'entity'), month_bound=target_bound)
+            registries.apply(db, domains, registry_kinds)
+            if changed_types:
+                refresh_contract_types(db)
             if event_count:
                 db.execute('INSERT INTO lake.event SELECT * FROM staged_events')
             db.execute("""INSERT INTO lake.changes
@@ -280,7 +347,7 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             raise
 
         if compact:
-            compact_lake(db, delete_threshold=0.1, retention_days=retention_days)
+            compact_lake(db, delete_threshold=0.1, retention_days=retention_days, registry_kinds=sorted(registry_kinds))
         db.execute('DETACH lake')
     (root / 'fields.csv').write_bytes(files('edital_aberto.model').joinpath('fields.csv').read_bytes())
 

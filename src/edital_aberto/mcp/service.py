@@ -6,13 +6,17 @@ from zoneinfo import ZoneInfo
 
 import duckdb
 
-from edital_aberto.model import FIELDS, KINDS, OPEN_KINDS, named, views
+from edital_aberto.model import FIELDS, KINDS, OPEN_KINDS, REGISTRY_KINDS, named, views
 from edital_aberto.pncp.identifiers import CONTROL_PATTERNS, UFS, control_parts
 from edital_aberto.tables.archive import attach_lake, catalog_info, load_extensions, month_ranges_sql, parse_source
 
 BRASILIA = ZoneInfo('America/Sao_Paulo')
 DERIVED = ('price', 'contract_item_deduced')
 ENTITIES = (*KINDS, *DERIVED)
+DETAIL_COLUMNS = {
+    'purchase': ('deducoes',), 'item': ('urlImagem',),
+    'contract': ('tipoContrato_descricao', 'tipoContrato_statusAtivo'),
+}
 SETTINGS = dict(TimeZone=BRASILIA.key, threads=8, memory_limit='1GB', temp_directory='', preserve_insertion_order=False,
                 python_enable_replacements=False, autoload_known_extensions=False, autoinstall_known_extensions=False,
                 allow_community_extensions=False, enable_http_metadata_cache=True)
@@ -370,12 +374,26 @@ class Reader:
         part_filter = month_ranges_sql(months, 'part_date', date_type=True) if months else 'true'
         event_filter = month_ranges_sql(event_months, 'seen_at') if event_months else 'false'
         rows = []
+        extra_columns = {(kind, col) for kind, col in self.db.execute('''SELECT table_name, column_name
+            FROM information_schema.columns WHERE table_catalog = 'lake' AND column_name IN (SELECT unnest(?))''',
+            [[col for cols in DETAIL_COLUMNS.values() for col in cols]]).fetchall()}
         for kind in KINDS:
             bound = event_filter if kind == 'event' else part_filter
-            for _, url, at, data in self.db.execute(f"""SELECT entity, url, seen_at::VARCHAR, data FROM lake.{kind}
-                    WHERE ({bound}) AND purchase = ? ORDER BY url, try_cast(entity AS INTEGER), entity""", [control]).fetchall():
-                entry = dict(tabela=kind, campo=named(kind, json.loads(data)), origem=url, visto_em=at)
-                if kind == 'contract' and entry['campo'].get('receita'):
+            extra = ', '.join(f'"{col}"' if (kind, col) in extra_columns else 'NULL' for col in DETAIL_COLUMNS.get(kind, ()))
+            for url, at, data, *added in self.db.execute(f"""SELECT url, seen_at::VARCHAR, data {', ' + extra if extra else ''}
+                    FROM lake.{kind} WHERE ({bound}) AND purchase = ? ORDER BY url, try_cast(entity AS INTEGER), entity""",
+                    [control]).fetchall():
+                fields = named(kind, json.loads(data))
+                if kind == 'purchase' and added[0] is not None:
+                    deductions = json.loads(added[0])
+                    fields.update(deductions, deducoes=deductions)
+                elif kind == 'item' and added[0] is not None:
+                    fields['urlImagem'] = added[0]
+                elif kind == 'contract' and any(value is not None for value in added):
+                    fields['tipoContrato'] = (fields.get('tipoContrato') or {}) | {
+                        name: value for name, value in zip(('descricao', 'statusAtivo'), added) if value is not None}
+                entry = dict(tabela=kind, campo=fields, origem=url, visto_em=at)
+                if kind == 'contract' and fields.get('receita'):
                     entry['governo_recebe'] = True
                 rows.append(entry)
         rows += self.derived(control, part_filter)
@@ -461,6 +479,10 @@ class Reader:
 
     def query(self, sql, uf=None, since=None, until=None):
         coverage = self.show(self.chosen(uf), since, until)
+        available = {name for name, in self.db.execute("SELECT table_name FROM information_schema.tables WHERE table_catalog = 'lake'").fetchall()}
+        for kind in REGISTRY_KINDS:
+            if kind in available:
+                self.db.execute(f'CREATE TEMP VIEW {kind} AS SELECT * FROM lake.{kind}')
         [*statements] = self.db.extract_statements(
             f'SELECT to_json(struct_pack(*COLUMNS(*)))::VARCHAR FROM (\n{sql.strip().rstrip(";")}\n) LIMIT 101')
         if [s.type for s in statements] != [duckdb.StatementType.SELECT]:

@@ -22,6 +22,7 @@ from .collection_source import (ADDRESSES, BRAZIL, DELETION, HISTORIES, HISTORY_
                                 anniversary, changes, dates, kind_of, list_page, open_filters, request,
                                 scope_of)
 from .pncp import client, endpoints as e
+from .pncp.registries import registry_rows
 
 
 DAY = timedelta(days=1)
@@ -136,7 +137,7 @@ class Collector:
 
     def sighted(self, route, rows, seen, body):
         """The rows of a page, each with when it was read and, in a list that is only compared, what tells it from the archive's."""
-        digests = {} if route in UPDATE_LISTS else self.index.digests(body)
+        digests = {} if route in UPDATE_LISTS and route != 'price_record_updates' else self.index.digests(body)
         return {control: row | {"seen": seen, "digest": digests.get(control)} for control, row in rows.items()}
 
     def scan(self, route, filters, expected=None):
@@ -256,7 +257,7 @@ class Collector:
         news = False
         for control, row in rows.items():
             if control in known:
-                if compared and settled(known[control], row):
+                if (compared or kind == 'ata') and settled(known[control], row):
                     continue
             elif control not in recent and kind == "compra":
                 if not admitted(row):
@@ -265,6 +266,8 @@ class Collector:
             # The tables may show a record whose history nobody has read, so having seen it is not enough.
             after = recent.get(control) or (known[control].history_at if control in known else "")
             self.queue(control, HISTORIES[kind], row["seen"], row["deadline"], day_of(after))
+            if kind == 'ata':
+                self.queue(control, 'price_record', row['seen'], row['deadline'], day_of(after))
             recent[control] = row["seen"]
             news = True
         return news
@@ -361,9 +364,8 @@ class Collector:
                  else OPEN if group["deadline"] > self.clock() else CLOSED)
         return level, group["parts"][part][0], group["deadline"] if level == OPEN else group["since"], part not in HISTORY_KIND
 
-    def due(self, group, part):
+    def due(self, failures, first):
         """What keeps failing is asked for again 1, 4, 9, 16 hours after the first failure, and so on, ever less often."""
-        failures, first = group["parts"][part]
         return not failures or self.now() - datetime.fromisoformat(first) >= timedelta(hours=failures ** 2)
 
     def read_part(self, control, part, failures):
@@ -377,6 +379,8 @@ class Collector:
             if disposition not in {"ok", "empty"}:
                 return [] if status in NOT_SERVED else None
             received = [row for _, row in received]
+            if route == 'price_record' and received and received[0].get('numeroControlePNCP') != control:
+                return None
             if received and received == previous:
                 return None
             rows += received
@@ -419,7 +423,7 @@ class Collector:
     def work(self, *, open_only=False):
         pending = self.state["pending"]
         heap = [(self.rank(control, part), control, part) for control, group in pending.items() for part in group["parts"]
-                if (control, part) not in self.failed and self.due(group, part)]
+                if (control, part) not in self.failed and self.due(*group['parts'][part])]
         heapify(heap)
         while heap:
             (level, *_), control, part = heappop(heap)
@@ -467,6 +471,45 @@ class Collector:
                 if body and (view := list_page(route, status, body, int(query["pagina"][0]))):
                     self.visit(route, self.sighted(route, view.rows, seen, body), {})
 
+    def work_registries(self):
+        raw = self.state.setdefault('registries', {})
+        day = self.day.isoformat()
+        profiles = raw.setdefault('profiles', {})
+        if raw.get('scanned_day') != day:
+            through, keys, published = self.index.registry_references(raw.get('through'))
+            for key in published:
+                profiles.pop(key, None)
+            for key in keys - published:
+                profiles.setdefault(key, NEVER_FAILED)
+            raw.update(scanned_day=day, through=through)
+        if raw.get('through') is None:
+            return
+        domains = raw.setdefault('domains', {})
+        for endpoint in e.DOMAIN_LISTS:
+            attempt, last, good = domains.get(endpoint.name, (0, None, None))
+            if good and self.day < date.fromisoformat(good) + 7 * DAY:
+                continue
+            if self.due(attempt, last):
+                ok = self.read_registry(endpoint.name, None, None, attempt)
+                domains[endpoint.name] = (0, None, day) if ok else (attempt + 1, last or self.clock_utc(), good)
+        for key, (attempt, first) in list(profiles.items()):
+            if attempt is None or not self.due(attempt, first):
+                continue
+            cnpj, _, unit = key.partition('/')
+            route = 'unit' if unit else 'organization'
+            if self.read_registry(route, cnpj, unit, attempt):
+                profiles[key] = None, None
+            else:
+                profiles[key] = attempt + 1, first or self.clock_utc()
+
+    def clock_utc(self):
+        return self.now().astimezone(UTC).isoformat(timespec='seconds')
+
+    def read_registry(self, route, cnpj, unit, failures):
+        status, body = self.read(route, cnpj, 1, unit, retries=1 if failures else 3, gap=True)
+        address, _ = request(route, cnpj, 1, unit)
+        return registry_rows(route, address, status, payload(body)) is not None
+
     def run(self, staged):
         stopped, certificate = None, None
         if self.lost and (self.index.days or record.record_files(self.root)):
@@ -486,6 +529,7 @@ class Collector:
                 self.work(open_only=True)
                 self.monthly()
                 self.work()
+                self.work_registries()
             except TimeBudget:
                 stopped = "time_budget"
             except KeyboardInterrupt:
@@ -505,6 +549,7 @@ class Collector:
 
     def report(self, stopped, certificate, written):
         state, backlog = self.state, self.backlog()
+        registries = state.get('registries', {})
         for stats in self.calls.values():
             stats["calls_per_second"] = stats["calls"] / stats["seconds"] if stats["seconds"] else 0
         waiting, urgent = self.linked_lists_waiting_for(), backlog.get(str(OPEN), dict(count=0, gaps=0))
@@ -523,6 +568,7 @@ class Collector:
             scans={key: dict(next_page=scan["page"], distinct=len(scan["seen"]), total=scan["total"])
                    for key, scan in state["scans"].items()},
             backlog=backlog, awaiting_tables=len(state["recent"]),
+            registry_backlog=sum(attempt is not None for attempt, _ in registries.get('profiles', {}).values()),
             gaps=dict(price_record_publications=PRICE_GAP, differences=short, unread_events=sorted(map(list, self.unread), key=str)),
             usage=dict(routes=self.calls, refusals=sum(stats["refusals"] for stats in self.calls.values()),
                        downloaded_gb=sum(stats["bytes"] for stats in self.calls.values()) / 1e9,

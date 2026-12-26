@@ -94,6 +94,7 @@ PROCUREMENT_DOCUMENTS = endpoint("procurement_documents", _PROCUREMENT + "/arqui
 ITEMS = endpoint("items", _PROCUREMENT + "/itens", "array", "item", paging=Pagination("array", 10), empty=(204,))
 # /resultados ignores page parameters and would return the same rows on every page.
 ITEM_RESULTS = endpoint("item_results", _PROCUREMENT + "/itens/{item}/resultados", "array", "item_result", empty=(204,))
+ITEM_IMAGES = endpoint("item_images", _PROCUREMENT + "/itens/{item}/imagem", "array", empty=(204,))
 BUDGET_SOURCES = endpoint("budget_sources", _PROCUREMENT + "/fonte-orcamentaria", "array", empty=(204,))
 PRICE_RECORDS = endpoint("price_records", _PROCUREMENT + "/atas", "envelope", "price_record", paging=_ENVELOPE, empty=(204,))
 PRICE_RECORD = endpoint("price_record", _PRICE_RECORD, "object", "price_record")
@@ -119,6 +120,9 @@ DOMAINS = tuple(endpoint(name, "/" + path, "array", "domain_code", empty=(204,))
     ("party_types", "tipos-parte-envolvida"), ("result_statuses", "situacoes-compra-item-resultado"),
     ("plan_item_categories", "categoriaItemPcas"),
 ))
+COUNTRIES = endpoint("countries", "/paises", "array", "domain_code", empty=(204,))
+DOMAIN_LISTS = (*DOMAINS, COUNTRIES)
+REGISTRIES = {route.name: route.table for route in (ORGANIZATION, UNIT, *DOMAIN_LISTS)}
 
 
 def decode_payload(body):
