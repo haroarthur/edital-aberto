@@ -41,7 +41,7 @@ class Index:
             return []
         return self.db.execute("""SELECT DISTINCT control FROM lake.event e JOIN sightings s
             ON s.control = e.contratoOrgaoCnpj || '-2-' || lpad(e.contratoSequencial::VARCHAR, 6, '0') || '/' || e.contratoAno
-            WHERE e.categoriaLogManutencao = 15""").fetchall()
+            WHERE e.categoriaLogManutencao = 15 AND (s.gone IS NULL OR s.gone_by = 'list')""").fetchall()
 
     def newest(self):
         return self.db.execute("SELECT strftime(timezone('UTC', max(seen_at)), '%Y-%m-%dT%H:%M:%S.%f+00:00') FROM sightings").fetchone()[0] or ""

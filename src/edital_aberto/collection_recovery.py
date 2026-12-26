@@ -51,7 +51,8 @@ UNREAD = """
     FROM unread JOIN archived USING (key) GROUP BY control
     UNION ALL
     SELECT control, '', '', 'contract_invoices'
-    FROM parts JOIN archived USING (key) WHERE part = hash('contract_invoices') GROUP BY control
+    FROM parts JOIN archived USING (key) WHERE part = hash('contract_invoices') AND (gone IS NULL OR gone_by = 'list')
+    GROUP BY control
     HAVING max(happened) IS NOT NULL AND (max(read_at) IS NULL OR max(happened) > max(read_at))"""
 
 
@@ -87,7 +88,7 @@ def recover(root, index, state, scopes, queue):
                  categories=[dict(category=n, route=route, field=field) for n, (_, route, field) in EVENTS.items() if route])
     db.execute("""CREATE TEMP TABLE archived AS
         SELECT control, hash(control) AS key, timezone('America/Sao_Paulo', seen_at) AS seen_at,
-               timezone('America/Sao_Paulo', history_at) AS history_at, deadline, gone
+               timezone('America/Sao_Paulo', history_at) AS history_at, deadline, gone, gone_by
         FROM sightings""")
     db.execute("CREATE TEMP TABLE parts (key UBIGINT, part UBIGINT, happened TIMESTAMP, read_at TIMESTAMP)")
     for file in files:

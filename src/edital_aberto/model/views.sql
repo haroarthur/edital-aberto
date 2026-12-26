@@ -27,8 +27,9 @@ FROM contract c LEFT JOIN (
            ORDER BY sequencialTermoContrato)) AS termos
     FROM amendment GROUP BY ALL) a ON a.purchase = c.purchase AND a.contrato = c.entity
 UNION ALL
-SELECT i.purchase, 'cobrado', i.entity, NULL, i.unidade, i.quantidade, i.valorUnitario, i.valor, NULL,
-       CASE WHEN i.valorUnitario IS NOT NULL THEN 'informado' ELSE 'não informado' END,
+SELECT i.purchase, 'cobrado', i.entity, NULL, i.unidade, i.quantidade,
+       CASE WHEN i.valorUnitario > 0 THEN i.valorUnitario END, CASE WHEN i.valorUnitario > 0 THEN i.valor END, NULL,
+       CASE WHEN i.valorUnitario > 0 THEN 'informado' ELSE 'não informado' END,
        coalesce(n.dataEmissaoDocumento, try_strptime(n.notaFiscalDTO->>'dataEmissao', '%d/%m/%Y')::DATE),
        NULL, NULL, n.notaFiscalDTO->>'cnpjFornecedor', i.url, i.seen_at, i.numeroProduto, i.descricaoProdutoServico
 FROM invoice_item i JOIN invoice n ON n.purchase = i.purchase AND n.entity = i.invoice_entity;

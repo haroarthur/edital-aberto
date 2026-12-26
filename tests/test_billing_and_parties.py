@@ -24,6 +24,7 @@ BILLED = '00396895000125-1-000210/2026'
 HISTORICAL = '33781055000135-1-000907/2026'
 UFMS = '15461510000133-1-000181/2024'
 EMPTY_ATA = '08309239000150-1-000079/2024'
+HISTORICAL_CONTRACT = '33781055000135-2-006899/2026'
 
 
 @pytest.fixture(scope='module')
@@ -67,18 +68,29 @@ def get(folder, control, table):
     return Reader(folder / 'public', 'BR', now=lambda: NOW).ask('get_tender', dict(control=control, tabela=table))
 
 
-def test_category_15_reads_new_and_already_archived_contracts_once(tmp_path, captures):
-    """PNR-133: one call for an invoice notice; saved histories also trigger it without a new list entry."""
-    previous = DAY - timedelta(days=1)
+def saved_notice(folder, captures):
+    """An archive from before invoices were collected, with a contract history that already cites category 15."""
     historic_read = datetime(2026, 12, 25, 15, tzinfo=UTC)
-    publish(tmp_path, previous, observation(captures, 'k_f10', 'contract', historic_read))
-    with archive(tmp_path, read_only=False) as db:
+    publish(folder, DAY - timedelta(days=1), observation(captures, 'k_f10', 'contract', historic_read))
+    with archive(folder, read_only=False) as db:
         admit(db, (BILLED, HISTORICAL))
-    # Replay the archive as it was before invoices were supported, but category 15 was already saved as history.
-    publish(tmp_path, DAY, observation(captures, 'k_f10', 'contract', historic_read),
+    publish(folder, DAY, observation(captures, 'k_f10', 'contract', historic_read),
             observation(captures, 'h_f10', 'contract_history', historic_read + timedelta(seconds=1)))
-    next_day = DAY + timedelta(days=1)
-    urls = {urlsplit(captures[name][0]).path: captures[name][1:] for name in ('h_k1', 'nf_F_03', 'nf_F_10')}
+
+
+def quiet_state(folder, pending):
+    """Every list is closed and compared, so a run reads only what is pending."""
+    state = collection.new_state(DAY)
+    state.update(closed=dict.fromkeys([f'updates:{m}' for m in collection.MODALITIES] + list(collection.LINKED_SCOPES),
+                                      str(DAY + timedelta(days=1))),
+                 month={'month': '2026-12-01', 'done': True}, open={'checked': (NOW + timedelta(days=1)).date().isoformat()},
+                 pending=pending)
+    record.save_state(folder / 'state.json', state)
+
+
+def run(folder, captures, *names):
+    """One collection over the captured answers, an empty answer for every other address. Returns the paths asked for."""
+    urls = {urlsplit(captures[name][0]).path: captures[name][1:] for name in names}
     calls = []
     current_time = NOW + timedelta(days=1)
 
@@ -91,14 +103,17 @@ def test_category_15_reads_new_and_already_archived_contracts_once(tmp_path, cap
         on_attempt(request_url(url, params), status, {}, body, None)
         return status, {}, body
 
-    state = collection.new_state(DAY)
-    state.update(closed=dict.fromkeys([f'updates:{m}' for m in collection.MODALITIES] + list(collection.LINKED_SCOPES), str(next_day)),
-                 month={'month': '2026-12-01', 'done': True}, open={'checked': current_time.date().isoformat()})
+    result = collection.collect(folder, DAY + timedelta(days=1), 20, transport=transport, now=lambda: current_time)
+    return calls, result
+
+
+def test_category_15_reads_new_and_already_archived_contracts_once(tmp_path, captures):
+    """PNR-133: one call for an invoice notice; saved histories also trigger it without a new list entry."""
+    saved_notice(tmp_path, captures)
     current = json.loads(captures['k4_contrato'][2])['numeroControlePNCP']
-    state['pending'][current] = dict(since=current_time.isoformat(), after='', deadline='', parts={'contract_history': [0, None]})
-    record.save_state(tmp_path / 'state.json', state)
-    result = collection.collect(tmp_path, next_day, 20, transport=transport, now=lambda: current_time)
-    collection.collect(tmp_path, next_day, 20, transport=transport, now=lambda: current_time)
+    quiet_state(tmp_path, {current: dict(since=NOW.isoformat(), after='', deadline='', parts={'contract_history': [0, None]})})
+    calls, result = run(tmp_path, captures, 'h_k1', 'nf_F_03', 'nf_F_10')
+    calls += run(tmp_path, captures, 'h_k1', 'nf_F_03', 'nf_F_10')[0]
 
     invoice_reads = sorted(path for path in calls if path.endswith('/instrumentocobranca'))
     assert invoice_reads == [
@@ -108,6 +123,34 @@ def test_category_15_reads_new_and_already_archived_contracts_once(tmp_path, cap
     assert result['gaps']['unread_events'] == []
     assert not any('33781055000135' in path and path.endswith('/historico') for path in calls)
     print('Category 15, one current and one historical contract:', invoice_reads)
+
+
+@pytest.mark.parametrize('state_lost', [False, True])
+@pytest.mark.parametrize('deleted', [False, True])
+def test_a_saved_notice_asks_for_invoices_unless_the_contract_was_deleted(tmp_path, captures, deleted, state_lost):
+    """PNR-133 and specs/collection.md: a saved history asks for the invoices, even after the state is lost, but nothing
+    more is read of a deleted contract."""
+    saved_notice(tmp_path, captures)
+    if deleted:
+        # PNCP answers 404 at the address of a contract it removed.
+        url = captures['k_f10'][0]
+        publish(tmp_path, DAY + timedelta(days=1), ('contract', url, NOW, 404, b''))
+    if not state_lost:
+        quiet_state(tmp_path, {})
+    calls, _ = run(tmp_path, captures, 'nf_F_10')
+    invoices = urlsplit(captures['nf_F_10'][0]).path
+    assert [path for path in calls if path.endswith('/instrumentocobranca')] == ([] if deleted else [invoices])
+
+
+def test_a_saved_notice_leaves_a_pending_history_at_the_day_it_was_read(tmp_path, captures):
+    """PNR-133: the invoices of a saved history cost one call; they do not make a history already pending ask for
+    documents and commitments it brought before."""
+    saved_notice(tmp_path, captures)
+    # Every event of the captured history is older than this day, so reading it again asks for no part.
+    quiet_state(tmp_path, {HISTORICAL_CONTRACT: dict(since=NOW.isoformat(), after='2026-12-25', deadline='',
+                                                     parts={'contract_history': [0, None]})})
+    calls, _ = run(tmp_path, captures, 'h_f10', 'nf_F_10')
+    assert sorted(calls) == [urlsplit(captures[name][0]).path for name in ('h_f10', 'nf_F_10')]
 
 
 def test_published_archive_gains_tables_and_billed_price(tmp_path, captures):

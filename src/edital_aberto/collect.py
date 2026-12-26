@@ -277,6 +277,11 @@ class Collector:
         group.update(deadline=deadline, after=min(after, group["after"]) if group["after"] is not None else after)
         group["parts"].setdefault(part, NEVER_FAILED)
 
+    def queue_invoices(self, control, seen):
+        """Ask for invoices that a stored history cites. No history is asked for, so `after` stays as it is."""
+        group = self.state["pending"].setdefault(control, dict(since=seen, after=None, deadline="", parts={}))
+        group["parts"].setdefault("contract_invoices", NEVER_FAILED)
+
     def update_lists(self, *, tenders):
         state = self.state
         specs = ([("updates", {"codigoModalidadeContratacao": mode}) for mode in MODALITIES] if tenders
@@ -462,8 +467,10 @@ class Collector:
     def recover(self):
         seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
         def queue(control, part, after, deadline):
-            self.queue(control, part or HISTORIES[kind_of(control)], seen, deadline, after)
-            if not part and kind_of(control) == "ata":
+            if part:
+                return self.queue_invoices(control, seen)
+            self.queue(control, HISTORIES[kind_of(control)], seen, deadline, after)
+            if kind_of(control) == "ata":
                 self.queue(control, "price_record_parties", seen, deadline, after)
 
         recover(self.root, self.index, self.state, {f"updates:{mode}" for mode in MODALITIES} | set(LINKED_SCOPES), queue)
@@ -496,7 +503,7 @@ class Collector:
                     if not self.lost:
                         seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
                         for (control,) in self.index.invoice_contracts():
-                            self.queue(control, "contract_invoices", seen, "", "")
+                            self.queue_invoices(control, seen)
                     self.state["invoice_backfill"] = True
                 self.update_lists(tenders=True)
                 if "checked" not in self.state["open"]:
