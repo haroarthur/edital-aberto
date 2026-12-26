@@ -533,6 +533,37 @@ def test_ducklake_keeps_versions_compacts_files_and_retains_snapshots(food):
         assert after_snaps[0][0] > v1
 
 
+def test_compaction_rewrites_inlined_deletions_above_threshold(food):
+    """Repeated updates of <= 10 rows create catalog-inlined deletions that must still trigger rewrite and merge at >= 10%."""
+    folder = food / 'published'
+    # 30 items total in one month (20 untouched on FOOD, 5 on SMALL_A, 5 on SMALL_B):
+    # each update touches 5 rows (<= 10, so DuckLake stores deletions inlined in the catalog with no delete file),
+    # yet 5/30 = 16.7% >= 10%, so compaction must rewrite and merge down to 1 active item Parquet file.
+    small_a = '00918900000112-1-000097/2027'
+    small_b = '00918900000112-1-000096/2027'
+    url_a = ITEMS_URL.replace('/2027/1/', '/2027/97/')
+    url_b = ITEMS_URL.replace('/2027/1/', '/2027/96/')
+    base = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(20)]
+    items_a = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(5)]
+    items_b = [ITEMS[n % len(ITEMS)] | dict(numeroItem=n + 1) for n in range(5)]
+    day0 = write_day(food, '2026-12-23', [
+        listed(numeroControlePNCP=small_a, anoCompra=2027, sequencialCompra=97),
+        listed(numeroControlePNCP=small_b, anoCompra=2027, sequencialCompra=96),
+        ('items', ITEMS_URL.format(1), 200, json.dumps(base)),
+        ('items', ITEMS_URL.format(2), 204, None),
+        ('items', url_a.format(1), 200, json.dumps(items_a)),
+        ('items', url_b.format(1), 200, json.dumps(items_b)),
+    ])
+    build(folder, [day0])
+    # Update 5 rows on each of 4 consecutive days (each <= 10 -> inlined deletions, 16.7% >= 10%).
+    for offset in range(1, 5):
+        day = f'2026-12-{23 + offset:02d}'
+        target_url, target_items = (url_a, items_a) if offset % 2 else (url_b, items_b)
+        publish(food, day, ('items', target_url.format(1), 200, json.dumps([r | dict(valorTotal=offset + 10.0) for r in target_items])))
+    item_files = [f for f in referenced_files(folder / CATALOG, active_only=True) if '/item/' in f]
+    assert len(item_files) == 1, item_files
+
+
 def test_relisted_unchanged_tender_in_later_month_stays_readable(food):
     """An unchanged tender relisted in a later month stays readable, and events from an earlier month with no other row stay visible."""
     events = [e for e in json.loads(SAVED['deleted_history']['body']) if e['tipoLogManutencao'] != 2]

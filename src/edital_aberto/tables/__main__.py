@@ -116,7 +116,7 @@ def _pending_delete_ratios(db, table, delete_threshold):
     return [r[0] for r in rows]
 
 
-def compact_lake(db, *, delete_threshold=0.1, retention_days=SNAPSHOT_RETENTION_DAYS, max_merge_files=4):
+def compact_lake(db, *, delete_threshold=0.1, retention_days=SNAPSHOT_RETENTION_DAYS, max_compacted_files=4):
     """Compact one table at a time in bounded steps so neither rewrites nor merges process all months at once."""
     for table in (*DAY_KINDS, 'records', 'changes'):
         # Step down from the highest active delete ratio to delete_threshold so each call rewrites
@@ -131,8 +131,12 @@ def compact_lake(db, *, delete_threshold=0.1, retention_days=SNAPSHOT_RETENTION_
             if retention_days == 0:
                 db.execute("CALL ducklake_expire_snapshots('lake', older_than => now())")
                 db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")
-        # Merge at most max_merge_files adjacent files per call so no single call sorts all months together.
-        while db.execute(f"CALL ducklake_merge_adjacent_files('lake', '{table}', max_compacted_files => {int(max_merge_files)})").fetchall():
+        # Let DuckLake also rewrite any file whose catalog-inlined deletions (<= 10 rows/statement) cross delete_threshold.
+        if db.execute(f"CALL ducklake_rewrite_data_files('lake', '{table}', delete_threshold => {delete_threshold})").fetchall() and retention_days == 0:
+            db.execute("CALL ducklake_expire_snapshots('lake', older_than => now())")
+            db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")
+        # Produce at most max_compacted_files merged files per call (each joining any number of files of one month).
+        while db.execute(f"CALL ducklake_merge_adjacent_files('lake', '{table}', max_compacted_files => {int(max_compacted_files)})").fetchall():
             if retention_days == 0:
                 db.execute("CALL ducklake_expire_snapshots('lake', older_than => now())")
                 db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")
