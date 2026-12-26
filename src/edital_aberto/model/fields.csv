@@ -378,22 +378,86 @@ event,tipoLogManutencaoNome,tipoLogManutencaoNome,VARCHAR,Nome da operação efe
 event,tituloDocumentoContrato,tituloDocumentoContrato,VARCHAR,Título referente ao arquivo/documento do contrato. Retornado caso categoriaLogManutencao = 8,manual 2.6: contrato_empenho/consultar_historico_do_contrato_ou_empenho.html
 event,tituloDocumentoTermoContrato,tituloDocumentoTermoContrato,VARCHAR,Título referente ao arquivo/documento do termo do contrato. Retornado caso categoriaLogManutencao = 10,manual 2.6: contrato_empenho/consultar_historico_do_contrato_ou_empenho.html
 event,usuarioNome,usuarioNome,VARCHAR,Nome do usuário ou sistema que efetuou a operação.,manual 2.6: contratacao/consultar_historico_da_contratacao.html
+invoice,ano,ano,BIGINT,Ano do contrato.,PNCP: instrumentocobranca
+invoice,chaveNFe,chaveNFe,VARCHAR,Chave da nota eletrônica.,PNCP: instrumentocobranca
+invoice,cnpj,cnpj,VARCHAR,CNPJ do órgão do contrato.,PNCP: instrumentocobranca
+invoice,dataAtualizacao,dataAtualizacao,TIMESTAMP,Atualização do instrumento.,PNCP: instrumentocobranca
+invoice,dataConsultaNFe,dataConsultaNFe,TIMESTAMP,Consulta à fonte da nota.,PNCP: instrumentocobranca
+invoice,dataEmissaoDocumento,dataEmissaoDocumento,DATE,Emissão do instrumento.,PNCP: instrumentocobranca
+invoice,dataInclusao,dataInclusao,TIMESTAMP,Inclusão no PNCP.,PNCP: instrumentocobranca
+invoice,fonteNFe,fonteNFe,BIGINT,Código da fonte consultada.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe,jsonResponseNFe,VARCHAR,"Resposta original da fonte em texto, mesmo se nula ou HTML.",PNCP: instrumentocobranca
+invoice,numeroInstrumentoCobranca,numeroInstrumentoCobranca,VARCHAR,Número do instrumento informado pelo órgão.,PNCP: instrumentocobranca
+invoice,observacao,observacao,VARCHAR,Observação do órgão.,PNCP: instrumentocobranca
+invoice,sequencialContrato,sequencialContrato,BIGINT,Sequencial do contrato no PNCP.,PNCP: instrumentocobranca
+invoice,sequencialInstrumentoCobranca,sequencialInstrumentoCobranca,BIGINT,Sequencial do instrumento no contrato.,PNCP: instrumentocobranca
+invoice,statusResponseNFe,statusResponseNFe,VARCHAR,"Código de resposta da fonte, como o PNCP o enviou.",PNCP: instrumentocobranca
+invoice,tipoInstrumentoCobranca.id,tipoInstrumentoCobranca_id,BIGINT,Código do tipo de instrumento.,PNCP: instrumentocobranca
+invoice,tipoInstrumentoCobranca.nome,tipoInstrumentoCobranca_nome,VARCHAR,Nome do tipo de instrumento.,PNCP: instrumentocobranca
+invoice,tipoInstrumentoCobranca.descricao,tipoInstrumentoCobranca_descricao,VARCHAR,Descrição do tipo de instrumento.,PNCP: instrumentocobranca
+invoice,tipoInstrumentoCobranca.statusAtivo,tipoInstrumentoCobranca_statusAtivo,BOOLEAN,Se o tipo de instrumento está ativo.,PNCP: instrumentocobranca
+invoice,tipoInstrumentoCobranca.dataInclusao,tipoInstrumentoCobranca_dataInclusao,TIMESTAMP,Inclusão do tipo.,PNCP: instrumentocobranca
+invoice,tipoInstrumentoCobranca.dataAtualizacao,tipoInstrumentoCobranca_dataAtualizacao,TIMESTAMP,Atualização do tipo.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO,notaFiscalDTO,JSON,"Cabeçalho da nota, quando recebido.",PNCP: instrumentocobranca
+invoice,jsonResponseNFe.itensNotaFiscal,itensNotaFiscal,JSON,"Produtos e serviços recebidos da fonte, com números no formato original.",PNCP: instrumentocobranca
+invoice,jsonResponseNFe.eventosNotaFiscal,eventosNotaFiscal,JSON,Eventos fiscais recebidos da fonte.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.id,,JSON,Identificador da nota na fonte.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.codigoOrgaoSuperiorDestinatario,,JSON,Código do órgão superior destinatário.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.orgaoSuperiorDestinatario,,JSON,Órgão superior destinatário.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.codigoOrgaoDestinatario,,JSON,Código do órgão destinatário.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.orgaoDestinatario,,JSON,Órgão destinatário.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.nomeFornecedor,,JSON,Nome do fornecedor.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.cnpjFornecedor,,JSON,CNPJ do fornecedor.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.municipioFornecedor,,JSON,Município do fornecedor.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.chaveNotaFiscal,,JSON,Chave da nota na fonte.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.valorNotaFiscal,,JSON,Valor da nota em texto no formato da fonte.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.tipoEventoMaisRecente,,JSON,Tipo do evento fiscal mais recente.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.dataTipoEventoMaisRecente,,JSON,Data e hora do evento fiscal mais recente.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.dataEmissao,,JSON,Data de emissão no formato da fonte.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.numero,,JSON,Número da nota.,PNCP: instrumentocobranca
+invoice,jsonResponseNFe.notaFiscalDTO.serie,,JSON,Série da nota.,PNCP: instrumentocobranca
+invoice,situacaoItensNotaFiscal,situacaoItensNotaFiscal,VARCHAR,Informados quando a fonte traz uma lista válida com produtos; não informados nos demais casos.,projeto
+invoice_item,numeroProduto,numeroProduto,VARCHAR,"Número do produto na nota, não um item da contratação.","PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+invoice_item,descricaoProdutoServico,descricaoProdutoServico,VARCHAR,Descrição do produto ou serviço na nota.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+invoice_item,codigoNcmSh,codigoNcmSh,VARCHAR,Código fiscal NCM/SH.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+invoice_item,ncmSh,ncmSh,VARCHAR,Descrição do código NCM/SH.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+invoice_item,cfop,cfop,VARCHAR,Código fiscal da operação.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+invoice_item,quantidade,quantidade,"DECIMAL(24,8)",Quantidade cobrada.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+invoice_item,unidade,unidade,VARCHAR,Unidade usada na nota.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+invoice_item,valorUnitario,valorUnitario,"DECIMAL(24,8)",Preço unitário cobrado em reais.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+invoice_item,valor,valor,"DECIMAL(24,8)","Valor da linha em reais, como a fonte o informou.","PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
+price_record_party,dataAtualizacao,dataAtualizacao,TIMESTAMP,Atualização da parte na ata.,PNCP: partesenvolvidas
+price_record_party,dataInclusao,dataInclusao,TIMESTAMP,Inclusão da parte na ata.,PNCP: partesenvolvidas
+price_record_party,orgao.cnpj,orgao_cnpj,VARCHAR,CNPJ do órgão envolvido.,PNCP: partesenvolvidas
+price_record_party,orgao.nome,orgao_nome,VARCHAR,Nome do órgão envolvido.,PNCP: partesenvolvidas
+price_record_party,orgaoSucessor,orgaoSucessor,JSON,"Órgão sucessor, quando informado.",PNCP: partesenvolvidas
+price_record_party,unidade.codigo,unidade_codigo,VARCHAR,Código da unidade envolvida.,PNCP: partesenvolvidas
+price_record_party,unidade.nomeUnidade,unidade_nomeUnidade,VARCHAR,Nome da unidade envolvida.,PNCP: partesenvolvidas
+price_record_party,unidade.localidade.uf,unidade_localidade_uf,VARCHAR,UF da unidade envolvida.,PNCP: partesenvolvidas
+price_record_party,unidade.localidade.codigoIbgeMunicipio,unidade_localidade_codigoIbgeMunicipio,VARCHAR,Código IBGE do município da unidade.,PNCP: partesenvolvidas
+price_record_party,unidade.localidade.nomeMunicipio,unidade_localidade_nomeMunicipio,VARCHAR,Município da unidade envolvida.,PNCP: partesenvolvidas
+price_record_party,unidadeSucessora,unidadeSucessora,JSON,"Unidade sucessora, quando informada.",PNCP: partesenvolvidas
+price_record_party,tipoParteEnvolvida.id,tipoParteEnvolvida_id,BIGINT,Código do papel na ata.,PNCP: partesenvolvidas
+price_record_party,tipoParteEnvolvida.nome,tipoParteEnvolvida_nome,VARCHAR,Papel da parte na ata.,PNCP: partesenvolvidas
+price_record_party,tipoParteEnvolvida.descricao,tipoParteEnvolvida_descricao,VARCHAR,Descrição do papel.,PNCP: partesenvolvidas
 price,,purchase,VARCHAR,Número de controle PNCP da contratação.,projeto
-price,,tipo,VARCHAR,"estimado (item), vencedor (resultado não cancelado) ou contratado (contrato). Nunca compare nem some tipos diferentes.",projeto
-price,,registro,VARCHAR,"Entidade de onde o preço saiu: número do item, item/sequencial do resultado ou controle do contrato.",projeto
-price,,numeroItem,BIGINT,Item do preço estimado ou vencedor. Nulo no contratado: o PNCP não liga contrato a item.,projeto
+price,,tipo,VARCHAR,"estimado (item), vencedor (resultado não cancelado), contratado (contrato) ou cobrado (nota). Nunca compare nem some tipos diferentes.",projeto
+price,,registro,VARCHAR,"Entidade de onde o preço saiu: número do item, item/sequencial do resultado, controle do contrato ou linha da nota.",projeto
+price,,numeroItem,BIGINT,Item do preço estimado ou vencedor. Nulo no contratado e no cobrado: o PNCP não os liga a um item.,projeto
 price,,unidadeMedida,VARCHAR,"Unidade do item, como o órgão a escreveu. Nula no contratado: o contrato não a informa.",projeto
-price,,quantidade,DOUBLE,Quantidade estimada do item ou homologada no resultado. Nula no contratado.,projeto
+price,,quantidade,DOUBLE,Quantidade estimada, homologada ou cobrada, conforme o tipo. Nula no contratado.,projeto
 price,,valorUnitario,DOUBLE,Valor unitário em reais. Nulo no contratado.,projeto
 price,,valorTotal,DOUBLE,"Valor total em reais; no contratado, o valorGlobal como o PNCP o informa, sem somar termos.",projeto
 price,,valorInicial,DOUBLE,Valor inicial do contrato. Só no contratado.,projeto
 price,,situacaoValor,VARCHAR,"informado, sigiloso, simbólico (contrato de até 1 real) ou não informado. Fora de informado, os valores são nulos.",projeto
-price,,dataPreco,DATE,"Última atualização do item, data do resultado ou assinatura do contrato.",projeto
+price,,dataPreco,DATE,"Última atualização do item, data do resultado, assinatura do contrato ou emissão da nota.",projeto
 price,,governoRecebe,BOOLEAN,"Só no contratado: verdadeiro quando o contrato é de receita, em que o governo recebe em vez de pagar.",projeto
 price,,termos,JSON,"Termos aditivos e apostilamentos do contrato contratado, ao lado do valor e nunca somados a ele.",projeto
-price,,niFornecedor,VARCHAR,Fornecedor do resultado ou do contrato.,projeto
+price,,niFornecedor,VARCHAR,Fornecedor do resultado, contrato ou nota.,projeto
 price,,url,VARCHAR,Endereço do PNCP de onde o registro foi lido.,projeto
 price,,seen_at,TIMESTAMPTZ,Quando o registro foi lido.,projeto
+price,,numeroProduto,VARCHAR,Número do produto na nota. Só no cobrado.,projeto
+price,,descricaoProdutoServico,VARCHAR,Descrição do produto ou serviço na nota. Só no cobrado.,projeto
 contract_item_deduced,,purchase,VARCHAR,Número de controle PNCP da contratação que o contrato informa.,projeto
 contract_item_deduced,,contrato,VARCHAR,Número de controle PNCP do contrato.,projeto
 contract_item_deduced,,numeroItemDeduzido,BIGINT,"DEDUÇÃO do projeto, não informada pelo PNCP: item que o contrato pode cobrir.",projeto

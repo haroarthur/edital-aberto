@@ -33,8 +33,10 @@ O assistente de quem lê faz o raciocínio. O Edital Aberto entrega a ele tudo d
 - Um documento retirado conserva o texto já lido, marcado como retirado.
 - Uma mudança anterior à primeira leitura aparece como "mudou", sem valor antigo.
 
-**C4. Aprender com o passado.** Segue cada contratação pelos resultados, atas, contratos e termos.
-- Todo preço traz unidade, quantidade, data e tipo: estimado, vencedor ou contratado.
+**C4. Aprender com o passado.** Segue cada contratação pelos resultados, atas, contratos, termos e notas fiscais.
+- Todo preço traz tipo e data, além de unidade e quantidade quando a fonte informa: estimado, vencedor, contratado ou cobrado. Os tipos não se somam.
+- O preço cobrado vem do produto na nota. Não prova pagamento nem identifica um item da contratação. Uma nota sem produtos diz `não informados`, nunca zero.
+- A ata mostra quais órgãos e unidades participam, em quais municípios e em qual papel.
 - Item fracassado ou deserto é um resultado. Falta de resultado quer dizer "ainda não publicado".
 
 **C5. Conferir.** Toda resposta traz o número de controle, o campo ou a página, as palavras exatas, o endereço no PNCP e a data da última verificação.
