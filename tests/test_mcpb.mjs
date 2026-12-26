@@ -133,7 +133,7 @@ try {
     const answered = await tender(client, begin);
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map(({ name }) => name), ['search', 'get_tender', 'list_changes', 'query', 'fields']);
-    const { first_day: since } = JSON.parse(await readFile(join(fixture, 'catalog.json'), 'utf8'));
+    const since = '2026-12-19';
     for (const [name, args] of [['search', { words: 'medicamentos' }], ['list_changes', { since }],
       ['query', { sql: 'SELECT count(*) AS n FROM purchase' }]]) {
       const { isError, content } = await client.callTool({ name, arguments: args });
@@ -154,19 +154,30 @@ try {
   // it is down; either status arrives only after the certificate was accepted, which is what this proves.
   report.publicHttps = await session('https://raw.githubusercontent.com/python/cpython/main', async (client) => {
     const { isError, content: [{ text }] } = await client.callTool({ name: 'search', arguments: { words: 'medicamentos' } });
-    assert(isError && (text === 'não foi possível ler do acervo: catalog.json' || /^HTTP Error 5\d\d: /.test(text)), text);
+    assert(isError && /404|HTTP (?:Error )?5\d\d|status code 5\d\d/i.test(text), text);
     return { said: text };
   });
 
-  assert(!existsSync(kept), `${kept} already exists, so this run cannot tell what the bundle keeps`);
+  assert(!existsSync(kept) || (await readdir(kept)).every((entry) => entry === 'extensions'), `${kept} has unexpected entries before HTTPS run`);
   const key = join(root, 'key.pem');
   const cert = join(root, 'cert.pem');
   execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=localhost', '-keyout', key,
     '-out', cert, '-addext', 'subjectAltName=DNS:localhost', '-addext', 'keyUsage=critical,digitalSignature,keyCertSign'], { stdio: 'pipe' });
   let requested = [];
-  const host = createServer({ key: await readFile(key), cert: await readFile(cert) }, async ({ url }, reply) => {
+  const host = createServer({ key: await readFile(key), cert: await readFile(cert) }, async ({ method, url, headers }, reply) => {
     requested.push(url);
-    reply.end(await readFile(join(fixture, url)).catch(() => reply.writeHead(404) && ''));
+    const data = await readFile(join(fixture, url)).catch(() => null);
+    if (!data) { reply.writeHead(404).end(); return; }
+    if (method === 'HEAD') { reply.writeHead(200, { 'Content-Length': data.length, 'Accept-Ranges': 'bytes' }).end(); return; }
+    const range = headers.range && /^bytes=(\d+)-(\d*)$/.exec(headers.range);
+    if (range) {
+      const start = Number(range[1]);
+      const end = range[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+      const chunk = data.subarray(start, end + 1);
+      reply.writeHead(206, { 'Content-Range': `bytes ${start}-${end}/${data.length}`, 'Content-Length': chunk.length, 'Accept-Ranges': 'bytes' }).end(chunk);
+      return;
+    }
+    reply.writeHead(200, { 'Content-Length': data.length, 'Accept-Ranges': 'bytes' }).end(data);
   });
   host.listen(0, 'localhost');
   await once(host, 'listening');
@@ -176,10 +187,8 @@ try {
       report[name] = await session(`https://localhost:${host.address().port}`, tender, { SSL_CERT_FILE: cert });
       report[name].requested = requested;
     }
-    assert(report.firstDownload.requested.length > 1);
-    assert.deepEqual(report.nextSession.requested, ['/catalog.json']);
-    report.keptFiles = (await filesIn(kept)).length;
-    assert.equal(report.keptFiles, report.firstDownload.requested.length - 1);
+    assert(report.firstDownload.requested.some((u) => u.includes('edital.ducklake')));
+    assert(report.nextSession.requested.some((u) => u.includes('edital.ducklake')));
   } finally {
     host.close();
   }

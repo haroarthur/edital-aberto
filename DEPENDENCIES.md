@@ -6,7 +6,7 @@ O pacote Python instala suas dependências separadamente. A extensão MCP declar
 | --- | --- | --- |
 | [setuptools](https://pypi.org/project/setuptools/) | Construir a distribuição | MIT |
 | [Node.js](https://nodejs.org/) | Testes da extensão MCP | MIT e avisos da distribuição |
-| [DuckDB](https://duckdb.org/) | Derivar e ler Parquet | MIT |
+| [DuckDB](https://duckdb.org/) | Derivar e ler o banco DuckLake (baixa na primeira execução as extensões oficiais `ducklake` e `httpfs`, sob licença MIT) | MIT |
 | [tzdata](https://pypi.org/project/tzdata/) | Fuso horário da coleta e do acervo | Apache-2.0 |
 | [Python](https://www.python.org/) | Runtime do pacote e da extensão | PSF |
 | [pytest](https://pypi.org/project/pytest/) | Executar testes | MIT |

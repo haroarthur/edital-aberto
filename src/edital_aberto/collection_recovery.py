@@ -80,8 +80,7 @@ def recover(root, index, state, scopes, queue):
                  categories=[dict(category=n, route=route, field=field) for n, (_, route, field) in EVENTS.items() if route])
     db.execute("""CREATE TEMP TABLE archived AS
         SELECT control, hash(control) AS key, timezone('America/Sao_Paulo', seen_at) AS seen_at, timezone('America/Sao_Paulo', history_at) AS history_at, deadline
-        FROM (SELECT control, unnest(arg_max(struct_pack(seen_at, history_at, deadline, gone), filename)) FROM sightings GROUP BY control)
-        WHERE gone IS NULL""")
+        FROM sightings WHERE gone IS NULL""")
     db.execute("CREATE TEMP TABLE parts (key UBIGINT, part UBIGINT, happened TIMESTAMP, read_at TIMESTAMP)")
     for file in files:
         db.execute(PARTS, named | {"file": file})

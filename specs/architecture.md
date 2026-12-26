@@ -42,9 +42,9 @@ Para saber se um dado novo pertence ao registro, basta uma pergunta: **se for ap
 ## O trabalho segue o que mudou
 
 - **A cada hora**, a execução só coleta e lê documentos. Deixa as respostas e as páginas ao lado do estado.
-- **Uma vez por dia**, quando as abertas do dia fechado estão em dia, as respostas viram um arquivo do registro e alimentam as tabelas. As páginas do dia entram no registro e alimentam o índice. O conjunto de abertas, um arquivo por entidade e estado, é regravado.
-- **Uma vez por mês**, os arquivos diários do índice da busca são unidos em um só, ordenado. Os do registro e os das tabelas ficam como estão: unir as tabelas faria cada pergunta sobre uma contratação antiga baixar o mês inteiro do estado dela.
-- **Refazer tudo** é o mesmo SQL aplicado ao registro inteiro, um dia de cada vez. Serve para recuperar, corrigir ou acrescentar uma coluna, nunca para o trabalho diário. As tabelas refeitas têm de ser iguais às do dia a dia.
+- **Uma vez por dia**, quando as abertas do dia fechado estão em dia, as respostas viram um arquivo do registro e são mescladas por chave no banco DuckLake (`edital.ducklake` + arquivos Parquet em `data/`). Os arquivos pequenos são compactados, as versões anteriores ficam retidas por sete dias para sessões abertas, e os arquivos antigos só saem depois que o catálogo novo é enviado. As páginas do dia entram no registro e alimentam o índice.
+- **Uma vez por mês**, os arquivos diários do índice da busca são unidos em um só, ordenado. O registro fica como está.
+- **Refazer tudo** é o mesmo SQL aplicado ao registro inteiro, um dia de cada vez, gerando um novo banco DuckLake. Serve para recuperar, corrigir ou acrescentar uma coluna, nunca para o trabalho diário. As tabelas refeitas têm de ser iguais às do dia a dia.
 
 Em 100 execuções ao longo de cinco dias simulados, com dados montados a partir de respostas reais, a transformação levou em média 0,099 s por execução no primeiro dia e 0,083 s no quinto. Refazer tudo de hora em hora baixaria o registro inteiro 24 vezes por dia: 180 GB por dia depois do primeiro ano (projetado).
 
@@ -77,7 +77,7 @@ O dia médio conta fins de semana e feriados: um ano são 365 deles. O dia útil
 
 - **Só uma parte tem hora:** as listas e as licitações abertas, 9.600 chamadas no dia médio e 13.200 no dia útil, em qualquer idade do acervo. São 4 horas a uma chamada por 1,1 s. O resto espera na fila, com o atraso à vista.
 - **Primeira carga:** 26.765 licitações abertas (medido) pedem cerca de 148.000 chamadas e 94.500 arquivos, 118 a 163 GB: 15 horas a 2,8 por segundo, 46 a uma por 1,1 s. Com uma só conexão, a coleta fecha o primeiro dia na segunda noite, depois de 26 execuções de hora em hora (medido em um dia simulado do começo ao fim). Os arquivos levam, a 0,97 MB por segundo, dois a três dias de `documents` (projetado).
-- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, um dia parado some da fila em cerca de dois dias, e uma semana, em cerca de 16, ou 10 com uma execução por hora o dia todo, com as abertas na frente; os arquivos dessa semana, em cerca de 7 dias de `documents` (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB e leva cerca de 4 horas em uma máquina do GitHub, com a memória e o disco de um dia por vez (projetado da medida abaixo).
+- **Recuperação:** com o acervo completo, um dia parado pede 6 horas de chamadas e uma semana, cerca de três dias, a 2,8 por segundo. Uma só conexão, a que foi medida, faz cerca de uma por segundo: com ela, um dia parado some da fila em cerca de dois dias, e uma semana, em cerca de 16, ou 10 com uma execução por hora o dia todo, com as abertas na frente; os arquivos dessa semana, em cerca de 7 dias de `documents` (projetado). Refazer as tabelas de um ano lê de 9 a 11 GB de respostas; em uma simulação de 365 dias nacionais com texto sintético compacto (1,14 milhão de compras, 4,58 milhões de itens e 5,72 milhões de mudanças, 635 MB de respostas), a reconstrução levou 4,4 minutos, 5,22 GB de memória e 0,23 GB de disco com compactação a cada virada de mês; a reconstrução sobre 9 a 11 GB de respostas reais ainda não foi medida.
 
 O que fica guardado, com o acervo completo:
 
@@ -86,13 +86,12 @@ O que fica guardado, com o acervo completo:
 | Texto dos documentos | 80 a 88 MB | 29 a 32 GB | projetado |
 | Índice da busca | 47 a 52 MB | 17 a 19 GB | projetado |
 | Respostas do PNCP | 23 a 30 MB | 9 a 11 GB | 50.500 respostas, as 63.600 chamadas menos os 17.900 arquivos e mais 4.800 listas de arquivos, a 0,5 a 0,6 KB cada, medido em dias montados |
-| Tabelas | 17 MB | 6 GB | medido em dias montados |
-| Índice das tabelas | 0,3 MB | 0,1 a 0,2 GB | medido em três anos montados |
-| **Total** | **0,17 a 0,19 GB** | **61 a 68 GB** | no primeiro ano, cerca de dois terços: 41 a 46 GB |
+| Tabelas DuckLake (`purchase`, `item`, `result` e `records`) | mínimo ~2,7 MB (estimado 5,5 a 9,3 MB) | mínimo 983 MB (estimado 2,0 a 3,4 GB) | mínimo medido em 365 dias nacionais com `descricao` e `objetoCompra` recombinados mas coluna `data` repetida ([medidas MCP](mcp.md#medidas)); estimativa a partir do dia nacional gravado (156 B/item) e da amostra de Sergipe; demais tabelas (`document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`, `event`, `changes`) e 7 dias de versões retidas ainda não medidos |
+| **Total (com tabelas parciais)** | **0,15 a 0,18 GB** | **57 a 66 GB** | no primeiro ano, cerca de dois terços: 38 a 44 GB; sobe com as tabelas e versões ainda não medidas |
 
-O que se baixa do PNCP não fica, fora os originais à espera. As licitações abertas, cerca de 80 MB, são regravadas todo dia e não acumulam.
+O que se baixa do PNCP não fica, fora os originais à espera. Não há cópia separada de licitações abertas: as consultas leem direto das tabelas atuais do banco DuckLake.
 
-O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma chamada a ele. As contratações são inventadas, nos tamanhos medidos. `collect` seguiu as demoras gravadas do PNCP, com uma conexão e uma execução de 50 minutos por hora; as linhas dele contam até não restar nada a ler, e as horas são de relógio. `tables` rodou em um computador Apple com quatro linhas de execução e, no primeiro dia, com páginas cheias, de 500 itens.
+O que cada dia pede ao computador na coleta, com respostas gravadas do PNCP e nenhuma chamada a ele. As contratações são inventadas, nos tamanhos medidos. `collect` seguiu as demoras gravadas do PNCP, com uma conexão e uma execução de 50 minutos por hora; as linhas dele contam até não restar nada a ler, e as horas são de relógio.
 
 | | Primeiro dia nacional | Dia médio completo | Dia útil completo |
 | --- | ---: | ---: | ---: |
@@ -101,45 +100,21 @@ O que cada dia pede ao computador, com respostas gravadas do PNCP e nenhuma cham
 | Baixa do PNCP | 1,9 GB | não medido | 0,9 GB |
 | Memória, coletando e fechando | 0,2 e 1,4 GB | não medido | 0,6 e 1,4 GB |
 | Disco temporário | 1,9 GB | não medido | 1,5 GB |
-| **Montar as tabelas, `tables`** | | | |
-| Respostas | 81 a 84 mil, até 2,4 GB | 47 mil, 0,3 GB | 67 mil, 0,5 GB |
-| Tempo | 40 a 90 s | 10 a 50 s | 15 a 70 s |
-| Memória | até 8,5 GB | até 6,5 GB | até 6 GB |
-| Disco temporário | até 6,5 GB | até 4,5 GB | até 4,5 GB |
-| Baixa da edição publicada | nada | 90 a 100 MB | 90 a 100 MB |
-| Publica | 190 MB | 100 a 110 MB | 100 a 110 MB |
-| Fica nas tabelas | 107 MB | 17 MB | 25 MB |
 
-- O que se baixa da edição publicada são as abertas da véspera, o índice do mês, que chega a 11 MB em um acervo montado e a 19 MB em outro, e os dias de quem reabriu. `tables` lê também o índice dos meses anteriores, 0,1 a 0,2 GB por ano de acervo, em 1.200 arquivos. Eles não mudam: se a pasta do que foi baixado passa de uma execução à outra, só voltam a ser baixados uma vez por mês.
-- `collect` lê esse mesmo índice, também só no que mudou.
-
-O passo diário e o comando que refaz tudo, nas máquinas do GitHub (`ubuntu-24.04`, 4 processadores, 16 GB; 25 de dezembro de 2026), com dias nacionais montados de respostas gravadas e sem chamar o PNCP. O primeiro dia é um primeiro dia nacional e os outros são dias comuns. As tabelas publicadas foram servidas na própria máquina: o tempo de transferir pela internet e o de enviar ao Hugging Face não foram medidos.
-
-| Passo diário, por dias já no acervo | Traz | Calcula | Publica | Pico de memória |
-| --- | ---: | ---: | ---: | ---: |
-| 1 | 29 MB | 43 s | 37 MB | 4,8 GB |
-| 5 | 27 MB | 40 s | 33 MB | 5,0 GB |
-| 20 | 18 MB | 36 s | 24 MB | 5,0 GB |
-| 22, com mais três anos de índice já baixados | 18 MB | 35 s | 23 MB | 5,0 GB |
-| 21, com mais três anos de índice, em máquina sem eles | 338 MB, 3.727 arquivos | 41 s | 24 MB | 5,0 GB |
-
-| Refazer tudo | Traz do registro | Calcula | Publica |
-| --- | ---: | ---: | ---: |
-| 1 dia | 58 MB | 72 s | 59 MB |
-| 5 dias | 160 MB | 3,8 min | 85 MB |
-| 20 dias | 542 MB | 12 min | 172 MB |
-
-- O passo diário não lê dia anterior, fora o estado de quem reabriu. Três anos de índice não o atrasam, por isso os meses antigos do índice ficam como estão.
-- Refazer tudo cresce cerca de 35 s por dia de acervo. Uma execução do GitHub dura no máximo 6 horas, o que dá cerca de um ano e meio de acervo, e o comando recomeça do zero se for interrompido. Depois disso, ele roda em outra máquina ou precisa passar a continuar de onde parou.
+- O passo diário de `tables` particiona as tabelas atuais (`purchase`, `item`, `result`, `document`, `contract`, `price_record`, `amendment`, `commitment`, `gap`) por mês do prazo de encerramento (`part_date`, com fallback para `seen_at`), ordenadas por `(part_date, purchase, entity)` na compactação, `event` por mês de `seen_at` e `changes` por mês de `day`. Ele lê `edital.ducklake` e `records`, descobre o intervalo contínuo de meses (`records.months` e `records.event_months`) das contratações tocadas no dia e baixa os arquivos Parquet ativos desses intervalos (além de arquivos com exclusões pendentes e de qualquer partição com dois ou mais arquivos ativos, para compactação). Como um dia nacional comum toca contratações com prazos espalhados por anos (76 meses de março de 2022 a janeiro de 2100 no dia comum gravado), esse intervalo contínuo cobre quase todo o banco, então o passo diário lê quase o acervo inteiro e seu volume baixado cresce com a idade do banco. Em cada publicação, grava apenas os arquivos novos de `data/`, depois `edital.ducklake` por último, e só então apaga os arquivos que nenhuma versão retida (7 dias) cita mais.
+- `collect` lê `lake.records` diretamente do catálogo `edital.ducklake`.
+- O passo diário mescla cada dia por chave em uma única transação DuckLake e compacta uma tabela por vez em passos limitados: `ducklake_rewrite_data_files` desce da maior fração ativa de exclusões até `delete_threshold => 0.1` (reescrevendo poucos arquivos por chamada, mais uma passada final em `0.1` para exclusões mantidas no catálogo), seguido de `ducklake_merge_adjacent_files` com `max_compacted_files => 4` em laço (produzindo no máximo quatro arquivos mesclados por chamada, sem ordenar todos os meses de uma vez). Como o DuckLake não mescla arquivos que ainda têm arquivo de exclusão, arquivos diários que recebem exclusões abaixo de 10% permanecem separados (e aumentam o número de pedidos HTTP nas buscas) até atingirem o limite de 10% e serem reescritos; isso evita reescrever todo o banco a cada dia (sem esse limite, um dia comum em um banco de um ano atingiu 34,05 GB de disco temporário).
+- Refazer tudo aplica o mesmo SQL a cada dia do registro em ordem, compactando a cada virada de mês com expiração imediata dos snapshots intermediários (pois um banco novo ainda não tem leitores) para evitar acúmulo de arquivos antigos em disco. Uma execução do GitHub dura no máximo 6 horas, e o comando recomeça do zero se for interrompido (retomada incremental ainda não implementada).
+- As medições de consulta sobre o banco DuckLake em volume nacional estão em [consulta local por MCP](mcp.md#medidas).
 
 | Recurso gratuito | Oferece | O dia médio completo pede |
 | --- | --- | --- |
 | Processador do GitHub, 4 por máquina, 20 horas por dia | 80 horas | 5 a 11 |
-| Memória e disco da máquina | 16 e 14 GB | nas tabelas, até 8,5 GB de memória e 6,5 GB de disco, no primeiro dia nacional; nos documentos, um arquivo de cada vez |
+| Memória e disco da máquina | 16 e 14 GB | nas tabelas DuckLake, 6,26 GB de memória e 5,61 GB de disco temporário medidos em um banco de um dia (dois dias nacionais gravados, 84 mil e 71 mil respostas); em um banco simulado de um ano com peso cheio (2,74 GB, 155,8 B/item) e 12 dias comuns consecutivos tocando 10.132 contratações (itens de 4.134 com 12 itens cada, `item_results` de 2.318) em todos os 14 meses, o passo diário leu quase todo o banco (2,74 a 2,86 GB baixados), publicou 15,6 a 135,1 MB novos em 8,1 a 9,8 s e usou 4,43 a 4,96 GB de memória e 3,47 a 3,65 GB de disco temporário; no dia em que um mês inteiro de `item` (~160 MB) cruzou 10% de exclusões, levou 12,75 s, 6,67 GB de memória, 5,39 GB de disco e publicou 258,2 MB; quando todos os 14 meses de `item` cruzaram 10% juntos e os 14 meses de `result` foram mesclados na mesma execução, a compactação limitada levou 33,15 s, 7,10 GB de memória e 6,16 GB de pico de disco; nos documentos, um arquivo de cada vez |
 | Ritmo do PNCP | nada publicado para detalhes | 0,9 chamada por segundo na média |
-| Espaço público do Hugging Face | nenhum número prometido | 0,17 a 0,19 GB |
+| Espaço público do Hugging Face | nenhum número prometido | 0,15 a 0,18 GB (com tabelas parciais) |
 
-**Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar do PNCP e ler documentos, o envio ao Hugging Face e quanto espaço público a conta gratuita aceita. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
+**Não verificado:** o ritmo do PNCP por horas, qualquer chamada feita dos computadores do GitHub, a velocidade deles para baixar do PNCP e ler documentos, o envio ao Hugging Face, quanto espaço público a conta gratuita aceita e o custo de reconstrução e escrita diária em um acervo real de vários anos com 9 a 11 GB/ano de respostas reais. A primeira semana nacional valida a operação, e os números dela substituem estes. Ela não mostra a carga completa: resultados, contratos e atas chegam com os meses. As mesmas contagens com um, três e seis meses validam o crescimento.
 
 Se faltar recurso, esperam primeiro os arquivos de contratos e atas, 12 dos 28 GB; depois encolhe a área de originais. O registro nunca encolhe.
 
@@ -159,8 +134,8 @@ Uma amostra menor serve para falhar antes, não para aprovar.
 | Decisão | Por quê | O que a faria mudar |
 | --- | --- | --- |
 | Guardar a resposta como veio, sem tabela por entidade no registro | As tabelas refazem-se das respostas; um campo ou uma rota nova não muda o formato | - |
-| Parquet lido com DuckDB, sem servidor | Formato aberto; a consulta roda em quem lê e não custa ao projeto | Consultas lentas demais, medidas em escala nacional |
-| Registro em conjunto de dados do Hugging Face, um arquivo por dia; derivados e estado em um bucket | Gratuito para dados públicos; poucas versões por ano; o bucket sobrescreve sem acumular versões | Um limite de espaço. O registro então vai para os Releases do GitHub, sem limite total publicado |
+| Banco DuckLake (catálogo `edital.ducklake` + Parquet em `data/`) lido com DuckDB, sem servidor | Substitui os arquivos por dia e por estado, `index/`, `open/` e `catalog.json`. Formato aberto com transações, histórico de versões e leitura por endereço HTTPS sem conta nem chave; reduz em mais de 20 vezes o volume baixado em perguntas nacionais por período | Consultas lentas demais em escala nacional, ou necessidade de múltiplos escritores simultâneos |
+| Registro em conjunto de dados do Hugging Face, um arquivo por dia; banco DuckLake e estado em buckets | Gratuito para dados públicos; o endereço do host fica em uma única configuração e mover o banco é copiar `edital.ducklake` e `data/` para outro endereço | Um limite de espaço no Hugging Face. O host de reserva escolhido é o Cloudflare R2 (cerca de US$ 1/mês após um ano, exige domínio próprio; nada é contratado sem nova aprovação) |
 | Coleta como um comando comum, iniciado de hora em hora pelo GitHub Actions | Gratuito para repositório público, com cada execução à vista nele; o mesmo comando roda em qualquer Linux | Uma restrição do GitHub, ou uma máquina gratuita melhor |
 | MCP local, só leitura, sem modelo de IA do projeto | Custo não cresce com leitores; o assistente de quem lê já raciocina | Pedido real de acesso pelo celular |
 | Busca por palavras em trechos curtos, com formulações escritas pelo assistente | Em 1.336 editais, achou 86% das correspondências conhecidas com 5 formulações e 92% com 13; a frase do usuário achou 45%. Nenhuma pessoa conferiu o gabarito | Ganho de vetores provado em dados nacionais |

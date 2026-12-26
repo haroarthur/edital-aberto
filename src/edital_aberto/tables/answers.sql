@@ -1,5 +1,5 @@
 -- What one day of answers says, and what the archive already knew about the tenders it names.
--- Given: the variables answers_file and first_day; the tables index_before and open_before.
+-- Given: the variables answers_file and first_day; the attached DuckLake database `lake` (with `lake.records` and entity tables).
 
 -- 'list' brings records of many tenders, 'own' is one record's address, 'linked' lists the records of one
 -- tender, and a 'part' address belongs whole to the record named in it. The contracts of one price record are
@@ -22,8 +22,6 @@ CREATE TABLE routes AS SELECT *, scope IN ('list', 'linked') OR kind = 'commitme
 -- both reads a body and lists its records holds several copies of thousands of them in memory at once.
 CREATE TABLE bodies AS
 SELECT kind, scope, paged, url, seen_at::TIMESTAMPTZ AS seen_at, status, body IS NULL AS bare,
-       -- In DuckDB 1.5.0, try(decode()) under a filter may give another row's text, and a decode() that replaces
-       -- bytes changes its argument, so it receives a copy.
        CASE WHEN encode(decode(body || ''::BLOB, 'replace')) = body THEN decode(body) END AS body
 FROM read_parquet(getvariable('answers_file')) JOIN routes USING (route);
 
@@ -87,16 +85,13 @@ SELECT kind, scope, control, url, seen_at, data::VARCHAR AS data,
 FROM named WHERE regexp_full_match(control, '[A-Z0-9]{12}[0-9]{2}-[12]-[0-9]{6}/[0-9]+(-[0-9]{6})?')
 QUALIFY row_number() OVER (PARTITION BY kind, control ORDER BY seen_at DESC, scope) = 1;
 
--- What the archive already knew. The newest month wins; a contract also needs its tender's row.
--- arg_max and not a row_number() window: in DuckDB 1.5.0 the window keeps open every index file it took a row from,
--- and a national day takes rows from thousands, past the open-file limit of 1,024 that Linux starts a process with.
+-- What the archive already knew from lake.records; a contract also needs its tender's row.
 CREATE TABLE known AS
-WITH wanted AS (SELECT control FROM records UNION SELECT purchase FROM records UNION SELECT owner FROM answers UNION SELECT tender_of(owner) FROM answers),
-newest AS (SELECT unnest(arg_max(i, month)) FROM index_before i SEMI JOIN wanted USING (control) GROUP BY control)
-SELECT * EXCLUDE (month) FROM newest;
-INSERT INTO known SELECT * EXCLUDE (month) FROM (
-    SELECT unnest(arg_max(i, month)) FROM index_before i
-    WHERE control IN (SELECT purchase FROM known) AND control NOT IN (SELECT control FROM known) GROUP BY control);
+WITH wanted AS (SELECT control FROM records UNION SELECT purchase FROM records UNION SELECT owner FROM answers UNION SELECT tender_of(owner) FROM answers)
+SELECT i.* FROM lake.records i SEMI JOIN wanted USING (control);
+INSERT INTO known
+SELECT i.* FROM lake.records i
+WHERE i.control IN (SELECT purchase FROM known) AND i.control NOT IN (SELECT control FROM known);
 
 -- The collector reads a tender's own address only when the archive follows it.
 CREATE TABLE tenders AS
@@ -159,6 +154,3 @@ DELETE FROM today WHERE rowid IN (
     SELECT t.rowid FROM today t LEFT JOIN known k ON k.control = t.owner WHERE t.kind = 'event' AND t.data IS NOT NULL
     QUALIFY row_number() OVER (PARTITION BY t.owner, t.data ORDER BY t.seen_at, t.entity) > 1
          OR try_cast(t.data->>'logManutencaoDataInclusao' AS TIMESTAMP) <= k.history_at AT TIME ZONE 'America/Sao_Paulo');
-
--- The rows of those tenders that were open yesterday. A tender that opens again brings its rows from older days.
-CREATE TABLE before AS SELECT * EXCLUDE (uf) FROM open_before SEMI JOIN today USING (purchase);

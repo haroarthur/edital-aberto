@@ -4,7 +4,7 @@ from importlib.resources import files
 
 FIELDS = list(csv.DictReader(files(__package__).joinpath('fields.csv').read_text(encoding='utf-8').splitlines()))
 KINDS = ('purchase', 'item', 'result', 'document', 'contract', 'price_record', 'amendment', 'commitment', 'event')
-# A day's files and the open ones. A gap is an address that failed, and histories are not repeated in the open ones.
+# Current-state entity tables merged by key (events are append-only in their own table).
 DAY_KINDS = (*KINDS, 'gap')
 OPEN_KINDS = (*KINDS[:-1], 'gap')
 # PNCP's daily list of atas names some fields differently from an ata's own address.

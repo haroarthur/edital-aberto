@@ -1,16 +1,26 @@
--- What the day changed: its rows, the new index rows and the new open tenders.
--- Given: the tables of answers.sql, with before complete, and the variables day and next_day.
+-- What the day changed: its reconciled state, its diff rows and its updated index rows.
+-- Given: the tables of answers.sql, with `before` loaded from lake entity tables, and the variables day and next_day.
 
 CREATE VIEW both_days AS SELECT kind, purchase, entity, url, seen_at, data FROM before
 UNION ALL SELECT kind, purchase, entity, url, seen_at, data FROM today WHERE kind <> 'event' OR data IS NULL;
-CREATE TABLE state AS FROM current_rows('both_days');
+CREATE TABLE state AS
+WITH raw_state AS (FROM current_rows('both_days')),
+tender_part AS (
+    SELECT s.purchase,
+           coalesce(r.deadline::DATE, k.deadline::DATE, min(timezone('UTC', s.seen_at)::DATE)) AS part_date
+    FROM raw_state s
+    LEFT JOIN known k ON k.control = s.purchase
+    LEFT JOIN records r ON r.control = s.purchase
+    GROUP BY s.purchase, r.deadline, k.deadline
+)
+SELECT s.kind, s.purchase, s.entity, s.url, s.seen_at, tp.part_date, s.data
+FROM raw_state s JOIN tender_part tp USING (purchase);
 
--- A key only the own address has is not a change: NULL <> value is NULL. A closed record with no earlier row is.
+-- A key only the own address has is not a change: NULL <> value is NULL.
 CREATE MACRO differ(old, new) AS len(list_filter(json_keys(new), lambda field: (old->field)::VARCHAR <> (new->field)::VARCHAR)) > 0;
 
 -- A row changed when its content is not what the archive had. Two list rows are compared by digest. An event is news
--- once, when its history is read whole. Of a closed tender the archive has no more at hand than the index says: a
--- record's previous value holds only those fields, and its history says which parts changed.
+-- once, when its history is read whole.
 CREATE TABLE day_rows AS
 WITH followed AS (SELECT DISTINCT purchase FROM before),
 compared AS (
@@ -41,6 +51,20 @@ WHERE b.kind NOT IN ('purchase', 'contract', 'price_record', 'gap')
 -- The newest facts of each record the day touched; what the day did not say is carried forward.
 CREATE TABLE index_rows AS
 WITH absences AS (SELECT owner, max(seen_at) AS at FROM answers WHERE outcome = 'absent' GROUP BY owner),
+part_checks AS (SELECT purchase AS control, max(seen_at) AS at FROM today WHERE kind NOT IN ('gap', 'event') GROUP BY purchase),
+tender_facts AS (
+    SELECT purchase AS control,
+           list_sort(list_distinct(list(strftime(part_date, '%Y-%m')))) AS months,
+           bool_or(kind = 'item') AS has_item,
+           bool_or(kind = 'result') AS has_result,
+           bool_or(kind = 'gap' AND data IS NOT NULL) AS has_gap
+    FROM state GROUP BY purchase
+),
+event_months AS (
+    SELECT purchase AS control,
+           list_distinct(list(strftime(timezone('UTC', seen_at), '%Y-%m'))) AS months
+    FROM today WHERE kind = 'event' GROUP BY purchase
+),
 touched AS (
     SELECT purchase AS control, NULL AS parent FROM today UNION SELECT owner, purchase FROM today WHERE owner <> purchase
     UNION SELECT control, purchase FROM records WHERE purchase IN (SELECT purchase FROM tenders)
@@ -61,17 +85,16 @@ SELECT t.control, t.parent AS purchase, n.uf, greatest(k.seen_at, r.seen_at, abs
        if(reason = k.gone_by, k.gone, CASE reason WHEN 'history' THEN deleted_at WHEN 'address' THEN absent_at WHEN 'list' THEN r.seen_at END) AS gone,
        reason AS gone_by, greatest(k.history_at, h.history_at) AS history_at,
        CASE WHEN t.parent IS NULL THEN if(t.control IN (SELECT purchase FROM day_rows),
-            list_append(coalesce(k.days, []), getvariable('day')), k.days) END AS days
+            list_append(coalesce(k.days, []), getvariable('day')), k.days) END AS days,
+       greatest(k.checked_at, k.seen_at, r.seen_at, absent_at, p.at) AS checked_at,
+       CASE WHEN t.parent IS NULL THEN coalesce(tf.months, k.months) END AS months,
+       CASE WHEN t.parent IS NULL THEN list_sort(list_distinct(list_concat(
+            coalesce(k.event_months, []::VARCHAR[]), coalesce(em.months, []::VARCHAR[])))) END AS event_months,
+       CASE WHEN t.parent IS NULL THEN coalesce(tf.has_item, k.has_item, false) END AS has_item,
+       CASE WHEN t.parent IS NULL THEN coalesce(tf.has_result, k.has_result, false) END AS has_result,
+       CASE WHEN t.parent IS NULL THEN coalesce(tf.has_gap, k.has_gap, false) END AS has_gap
 FROM settled t JOIN tenders n ON n.purchase = coalesce(t.parent, t.control)
-LEFT JOIN known k USING (control) LEFT JOIN records r USING (control) LEFT JOIN histories h ON h.owner = t.control;
-
--- Histories stay in the daily rows: no question about open tenders reads them, and they would weigh on each download.
-CREATE TABLE open_rows AS
-WITH rows AS (
-    SELECT * FROM open_before ANTI JOIN today USING (purchase)
-    UNION ALL SELECT s.*, uf FROM state s JOIN tenders USING (purchase)
-    ANTI JOIN (FROM index_rows WHERE gone_by IN ('history', 'address')) g ON g.control = s.purchase
-)
-SELECT r.* FROM rows r SEMI JOIN (
-    SELECT purchase FROM rows WHERE kind = 'purchase' AND (data->>'situacaoCompraId') = '1'
-      AND try_cast(data->>'dataEncerramentoProposta' AS TIMESTAMP) > getvariable('next_day')) USING (purchase);
+LEFT JOIN known k USING (control) LEFT JOIN records r USING (control) LEFT JOIN histories h ON h.owner = t.control
+LEFT JOIN part_checks p ON p.control = t.control AND t.parent IS NULL
+LEFT JOIN tender_facts tf ON tf.control = t.control AND t.parent IS NULL
+LEFT JOIN event_months em ON em.control = t.control AND t.parent IS NULL;

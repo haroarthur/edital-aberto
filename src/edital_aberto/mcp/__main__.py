@@ -5,7 +5,7 @@ import sys
 
 import duckdb
 
-from edital_aberto.mcp.service import DAYS, ENTITIES, FILES, PERIOD, SECONDS, Reader
+from edital_aberto.mcp.service import CHANGES_STATE_DAYS, ENTITIES, PERIOD_DAYS, SECONDS, Reader
 from edital_aberto.model import KINDS
 
 VERSIONS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
@@ -22,8 +22,8 @@ PERIOD_ARGUMENTS = dict(
     since=DAY | dict(description='Com ele, a pergunta alcança também as encerradas: primeiro dia do fim das propostas, AAAA-MM-DD.'),
     until=DAY | dict(description='Último dia do fim das propostas, AAAA-MM-DD; padrão: hoje. Só com since.'))
 PERIOD_RULE = (f' Sem since, só as que ainda recebem ou vão receber propostas. Com since, todas cujo fim das propostas está no período, '
-               f'abertas ou encerradas, com resultados e contratos; uma pergunta lê até {DAYS} dias de cada estado e {PERIOD} no total '
-               '(dias de coleta vezes estados), e um período maior é recusado.')
+               f'abertas ou encerradas, com resultados e contratos; uma pergunta lê até {PERIOD_DAYS} dias por vez, '
+               'e um período maior é recusado.')
 TOOLS = {
     'search': ('Busca licitações e mostra quem venceu cada item encontrado, quando publicado. As palavras precisam estar todas no objeto, ou em um '
                'mesmo item junto com o objeto. Compara palavras inteiras, sem acento: tente também o plural e sinônimos.' + PERIOD_RULE, dict(
@@ -46,8 +46,8 @@ TOOLS = {
     'list_changes': ('Lista o que mudou nas licitações, de quê para quê, por dia da coleta. Novo prazo, suspensão, revogação, anulação e '
                      'exclusão vêm primeiro; licitações novas no acervo, por último.', dict(
                          since=DAY | dict(description='Primeiro dia, AAAA-MM-DD.'),
-                         until=DAY | dict(description=f'Último dia; padrão: o mais recente. Até {FILES} arquivos por vez, um por dia '
-                             'e estado: uma semana do país inteiro. Repita o mesmo ao continuar.'),
+                         until=DAY | dict(description=f'Último dia; padrão: o mais recente. Até {CHANGES_STATE_DAYS} dias de estados por vez '
+                             '(até 200 dias de um estado ou uma semana do país inteiro). Repita o mesmo ao continuar.'),
                          uf=STATE, limit=LIMIT, offset=OFFSET), ['since']),
     'query': ('Executa um SELECT do DuckDB sobre licitações. Quem venceu, por quanto e por item estão em result e price. Tabelas: purchase, item, result, '
               'document, contract, price_record, amendment, commitment, gap, price e contract_item_deduced. Cada tabela do PNCP tem purchase (número de '
