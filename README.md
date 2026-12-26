@@ -47,12 +47,20 @@ O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora e só come�
 
 ## Contribuir
 
-Com o ambiente ativo, o comando `openssl` disponível e Node.js 22 ou posterior:
+Com o ambiente ativo, o comando `openssl`, a libarchive e o Tesseract com português e OSD disponíveis (no macOS, `brew install tesseract tesseract-lang`; no Ubuntu, os pacotes `libarchive13t64`, `tesseract-ocr-por` e `tesseract-ocr-osd`):
 
 ```sh
 python -m pip install -e '.[test]'
 python -m pytest -n auto
-node --test tests/test_mcpb.mjs
+```
+
+Para verificar também o pacote MCPB, a extensão do Claude Desktop, instale [Node.js](https://nodejs.org/) 22 ou posterior e [uv](https://docs.astral.sh/uv/). A verificação monta o pacote e um acervo de exemplo em `build/`, e usa a internet:
+
+```sh
+npm install --no-package-lock --ignore-scripts
+python scripts/build_mcpb.py build/edital-aberto.mcpb
+python scripts/replay_tables.py build/fixture
+node tests/test_mcpb.mjs build/edital-aberto.mcpb build/fixture/derived/public
 ```
 
 - [Visão](VISION.md)

@@ -3,6 +3,7 @@ dados/
 __pycache__/
 .pytest_cache/
 .venv/
+node_modules/
 build/
 dist/
 *.egg-info/
