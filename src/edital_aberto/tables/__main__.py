@@ -99,6 +99,51 @@ def merge_table(db, table, source, keys, month_bound=None):
         WHEN NOT MATCHED THEN INSERT ({insert_cols}) VALUES ({insert_vals})""")
 
 
+def _pending_delete_ratios(db, table, delete_threshold):
+    """Return distinct active delete ratios >= delete_threshold for `table`, highest first."""
+    rows = db.execute("""
+        SELECT DISTINCT (sum(dl.delete_count)::DOUBLE / df.record_count) AS ratio
+        FROM __ducklake_metadata_lake.ducklake_data_file df
+        JOIN __ducklake_metadata_lake.ducklake_table t ON t.table_id = df.table_id
+        JOIN __ducklake_metadata_lake.ducklake_delete_file dl
+          ON dl.data_file_id = df.data_file_id AND dl.end_snapshot IS NULL
+        WHERE df.end_snapshot IS NULL AND t.end_snapshot IS NULL
+          AND t.table_name = ? AND df.record_count > 0
+        GROUP BY df.data_file_id, df.record_count
+        HAVING (sum(dl.delete_count)::DOUBLE / df.record_count) >= ?
+        ORDER BY ratio DESC
+    """, [table, delete_threshold]).fetchall()
+    return [r[0] for r in rows]
+
+
+def compact_lake(db, *, delete_threshold=0.1, retention_days=SNAPSHOT_RETENTION_DAYS, max_merge_files=4):
+    """Compact one table at a time in bounded steps so neither rewrites nor merges process all months at once."""
+    for table in (*DAY_KINDS, 'records', 'changes'):
+        # Step down from the highest active delete ratio to delete_threshold so each call rewrites
+        # only the top file(s) instead of rewriting every month of the table at once.
+        while True:
+            ratios = _pending_delete_ratios(db, table, delete_threshold)
+            if not ratios:
+                break
+            step = max(delete_threshold, ratios[0] - 1e-6)
+            if not db.execute(f"CALL ducklake_rewrite_data_files('lake', '{table}', delete_threshold => {step})").fetchall():
+                break
+            if retention_days == 0:
+                db.execute("CALL ducklake_expire_snapshots('lake', older_than => now())")
+                db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")
+        # Merge at most max_merge_files adjacent files per call so no single call sorts all months together.
+        while db.execute(f"CALL ducklake_merge_adjacent_files('lake', '{table}', max_compacted_files => {int(max_merge_files)})").fetchall():
+            if retention_days == 0:
+                db.execute("CALL ducklake_expire_snapshots('lake', older_than => now())")
+                db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")
+    if retention_days is not None:
+        if retention_days == 0:
+            db.execute("CALL ducklake_expire_snapshots('lake', older_than => now())")
+        else:
+            db.execute(f"CALL ducklake_expire_snapshots('lake', older_than => now() - INTERVAL '{int(retention_days)} days')")
+        db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")
+
+
 def add_day(root, path, differences, *, published=None, compact=True, retention_days=SNAPSHOT_RETENTION_DAYS, allow_http=False):
     day = date(int(path.parent.parent.name), int(path.parent.name), int(path.stem))
     if published is not None:
@@ -229,14 +274,7 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             raise
 
         if compact:
-            # Compact one table at a time with a 10% delete threshold so daily updates on a grown
-            # archive do not rewrite and re-sort every touched monthly file on every run.
-            for table in (*DAY_KINDS, 'records', 'changes'):
-                db.execute(f"CALL ducklake_rewrite_data_files('lake', '{table}', delete_threshold => 0.1)")
-                db.execute(f"CALL ducklake_merge_adjacent_files('lake', '{table}')")
-            if retention_days is not None:
-                db.execute(f"CALL ducklake_expire_snapshots('lake', older_than => now() - INTERVAL '{int(retention_days)} days')")
-                db.execute("CALL ducklake_cleanup_old_files('lake', cleanup_all => true)")
+            compact_lake(db, delete_threshold=0.1, retention_days=retention_days)
         db.execute('DETACH lake')
     (root / 'fields.csv').write_bytes(files('edital_aberto.model').joinpath('fields.csv').read_bytes())
 
@@ -245,10 +283,15 @@ def build(root, paths, published=None, differences=None, *, compact=True, retent
     root = Path(root)
     for i, path in enumerate(paths):
         is_last = i == len(paths) - 1
+        # During a multi-day rebuild into a new database (no readers yet), compact at each month turn
+        # and expire intermediate snapshots immediately so replaced files do not pile up on disk.
+        month_turn = (not is_last) and published is None and path.parent != paths[i + 1].parent
+        should_compact = compact and (is_last or month_turn)
+        step_retention = 0 if (month_turn and not is_last) else retention_days
         add_day(root, path, differences if is_last else None,
                 published=published if i == 0 else None,
-                compact=compact and is_last,
-                retention_days=retention_days,
+                compact=should_compact,
+                retention_days=step_retention,
                 allow_http=allow_http)
 
 
