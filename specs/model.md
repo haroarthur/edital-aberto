@@ -28,7 +28,7 @@ Os nomes de órgão e de cidade continuam na contratação: a consulta não depe
 
 ## Campos
 
-`src/edital_aberto/model/fields.csv` é o dicionário e a única definição das colunas. Cada linha diz a entidade, o nome do campo no PNCP, a coluna, o tipo, o significado e a página do manual de integração 2.6 de onde ele veio. Onde o manual não define, a linha diz `Sem definição oficial no manual 2.6.`; uma "Leitura do projeto" depois disso é interpretação nossa. O arquivo vai no programa, que o mostra pela ferramenta `fields`, e na raiz do acervo publicado.
+`src/edital_aberto/model/fields.csv` é o dicionário e a única definição das colunas. Cada linha diz a entidade, o nome do campo no PNCP, a coluna, o tipo, o significado e a página do manual de integração 2.6 de onde ele veio. Onde o manual não define, a linha diz `Sem definição oficial no manual 2.6.`; uma "Leitura do projeto" depois disso é interpretação nossa. As listas de domínio citam a seção 5 do manual 2.5, porque as páginas 2.6 delas não puderam ser lidas. O arquivo vai no programa, que o mostra pela ferramenta `fields`, e na raiz do acervo publicado.
 
 - A coluna leva o nome do PNCP, com `_` no lugar do ponto: `orgaoEntidade.cnpj` é `orgaoEntidade_cnpj`. `url` já é o endereço da resposta, por isso o campo `url` de um arquivo é `url_documento`.
 - Uma lista dentro do registro fica em uma coluna `JSON`. Os campos de dentro dela têm linha no dicionário e não têm coluna.

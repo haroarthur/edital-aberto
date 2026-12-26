@@ -7,6 +7,7 @@ from zipfile import ZipFile
 
 import duckdb
 
+from edital_aberto import collect as collection
 from edital_aberto import collection_record as record
 from edital_aberto.pncp import endpoints as e
 from edital_aberto.tables.__main__ import build
@@ -137,6 +138,13 @@ def test_a_purchase_marks_what_its_items_tell_only_after_the_whole_item_list(tmp
     assert purchase['deducoes'] == deduced and purchase['existeResultado'] is False
     assert query(tmp_path, 'SELECT DISTINCT urlImagem FROM lake.item') == [(None,)]
 
+    # specs/collection.md: a failed or half read changes nothing already kept.
+    for later, url, status, body in ((2, items['_url'], 500, b''), (3, partial, 200, items['body'].encode())):
+        tables(tmp_path, ('items', url, READ + timedelta(days=later), status, body), day=DAY + timedelta(days=later))
+        [(result, budget, label, marked)] = query(tmp_path, '''SELECT existeResultado, orcamentoSigilosoCodigo,
+            orcamentoSigilosoDescricao, deducoes::VARCHAR FROM lake.purchase''')
+        assert (result, budget, label, json.loads(marked)) == (False, 1, 'Compra sem sigilo', deduced)
+
 
 def test_a_contract_takes_its_type_text_from_the_type_list_whenever_that_is_read(tmp_path, captures):
     """Task goal, item 2: tipoContrato.descricao and statusAtivo come from the list of contract types, with no
@@ -157,6 +165,30 @@ def test_a_contract_takes_its_type_text_from_the_type_list_whenever_that_is_read
     assert description.startswith('Instrumento formal que estabelece o vínculo jurídico inicial') and active is True and raw is None
     [row] = reader(tmp_path / 'public', '2026-12-24T09:00').ask('get_tender', dict(control=control, tabela='contract'))['dados']
     assert row['campo']['tipoContrato']['descricao'] == description
+
+    # pncp/registries.py: an unreadable list must not replace the stored one, and no PNCP list is empty.
+    tables(tmp_path, ('contract_types', e.REGISTRY['contract_types'].url(), READ + timedelta(days=2), 200, b'[]'),
+           day=DAY + timedelta(days=2))
+    assert query(tmp_path, 'SELECT tipoContrato_descricao, tipoContrato_statusAtivo FROM lake.contract') == [(description, True)]
+    assert query(tmp_path, "SELECT count(*) FROM lake.domain_code WHERE route = 'contract_types'") == [(len(json.loads(types)),)]
+
+
+def test_a_long_queue_does_not_keep_the_code_lists_waiting(tmp_path, captures):
+    """Task goal, items 2 and 4: a queue that outlasts the run does not leave the code lists unread, and a list that
+    comes empty is asked for again."""
+    pncp, _, _ = ata_world(tmp_path, captures)
+    pncp.answers[urlsplit(e.REGISTRY['contract_types'].url()).path] = 200, b'[]'
+
+    def out_of_time(path):
+        if '/atas/' in path:
+            raise collection.TimeBudget
+
+    pncp.stop = out_of_time
+    for _ in range(2):
+        pncp.calls.clear()
+        assert run(tmp_path, pncp)['stop'] == 'time_budget'
+        assert 'tipos-contratos' in pncp.paths()
+        pncp.now += timedelta(hours=1)
 
 
 def test_registries_are_read_once_for_the_bodies_of_the_archive_and_every_list_is_kept(tmp_path, captures):

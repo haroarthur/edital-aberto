@@ -6,14 +6,15 @@ from . import endpoints as e
 
 def registry_rows(route, url, status, body):
     disposition, rows, _ = e.payload_rows(e.REGISTRY[route], status, body)
-    if disposition not in ('ok', 'empty'):
+    # No PNCP list is ever empty, so an empty answer is as unreadable as a malformed one.
+    if disposition != 'ok':
         return None
     if route == 'organization':
         cnpj = urlsplit(url).path.rsplit('/', 1)[-1]
-        return {cnpj: rows[0][1]} if rows and rows[0][1].get('cnpj') == cnpj else None
+        return {cnpj: rows[0][1]} if rows[0][1].get('cnpj') == cnpj else None
     if route == 'unit':
         cnpj, _, unit = map(unquote, urlsplit(url).path.rsplit('/', 3)[-3:])
-        data = rows[0][1] if rows else {}
+        data = rows[0][1]
         org = data.get('orgao')
         return {f'{cnpj}/{unit}': data} if isinstance(org, dict) and org.get('cnpj') == cnpj and data.get('codigoUnidade') == unit else None
     found = {}

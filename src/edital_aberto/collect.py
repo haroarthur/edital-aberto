@@ -75,7 +75,9 @@ class Collector:
 
     @cached_property
     def index(self):
-        """Opened only by a run that reads a list. What the tables already show then leaves the state."""
+        """Opened by a run that reads a list, recovers a lost state or makes the day's search for new agencies and units.
+
+        What the tables already show then leaves the state."""
         index = Index(self.published, self.root / ".spill")
         newest = index.newest()
         self.state["recent"] = {control: seen for control, seen in self.state["recent"].items() if seen > newest}
@@ -472,7 +474,8 @@ class Collector:
                 if body and (view := list_page(route, status, body, int(query["pagina"][0]))):
                     self.visit(route, self.sighted(route, view.rows, seen, body), {})
 
-    def work_registries(self):
+    def work_domain_lists(self):
+        """Also looks for new agencies and units, once a day: both wait for the archive to have a day."""
         raw = self.state.setdefault('registries', {})
         day = self.day.isoformat()
         profiles = raw.setdefault('profiles', {})
@@ -493,6 +496,9 @@ class Collector:
             if self.due(attempt, last):
                 ok = self.read_registry(endpoint.name, None, None, attempt)
                 domains[endpoint.name] = (0, None, day) if ok else (attempt + 1, last or self.clock_utc(), good)
+
+    def work_profiles(self):
+        profiles = self.state['registries']['profiles']
         for key, (attempt, first) in list(profiles.items()):
             if attempt is None or not self.due(attempt, first):
                 continue
@@ -529,8 +535,10 @@ class Collector:
                 self.weekly()
                 self.work(open_only=True)
                 self.monthly()
+                # The lists are few and every contract's type text needs them: a long queue does not keep them waiting.
+                self.work_domain_lists()
                 self.work()
-                self.work_registries()
+                self.work_profiles()
             except TimeBudget:
                 stopped = "time_budget"
             except KeyboardInterrupt:

@@ -5,6 +5,10 @@ Fonte: Portal Nacional de Contratações Públicas (PNCP), APIs de consulta e do
 | Amostra | Origem |
 | --- | --- |
 | `tests/fixtures/pncp/domains/procurement-methods.json` | [Domínio de modalidades do PNCP](https://pncp.gov.br/api/pncp/v1/modalidades); referência da exploração. |
+| `tests/fixtures/pncp/domains/countries.json` | [Lista de países do PNCP](https://pncp.gov.br/api/pncp/v1/paises), capturada em 26 de dezembro de 2026. |
+| `tests/fixtures/pncp/collection/enrichment-contract.json` | Linha do contrato 87613642000144-2-000057/2026 na lista de atualizações de contratos de 22 de dezembro de 2026, capturada em 26 de dezembro. |
+| `tests/fixtures/pncp/live/ata-page.json` | [Ata 1 da contratação 75359760000199-1-000142/2026](https://pncp.gov.br/api/pncp/v1/orgaos/75359760000199/compras/2026/142/atas/1) e o histórico dela, capturados em 26 de dezembro de 2026. |
+| `tests/fixtures/published/96f8aa5.zip` | Tabelas publicadas pelo programa do commit 96f8aa5, sem os campos acrescentados depois, a partir da ata e da compra 75359760000199-1-000142/2026 nas listas de 22 de dezembro e de uma compra e um contrato de Boquim. |
 | `examples/sergipe/captures/boquim/` e `tests/fixtures/pncp/entities/11270608000152-2026-7/` | [Contratação 11270608000152-1-000007/2026, Boquim (SE)](https://pncp.gov.br/app/editais/11270608000152/2026/7). Cada captura indica seu endpoint em `_url`. Os JSONs de arquivos contêm referências e metadados, não os anexos. |
 | `examples/sergipe/captures/contract_with_amendments.json` | [Contrato 13098736000196-2-000072/2025](https://pncp.gov.br/api/pncp/v1/orgaos/13098736000196/contratos/2025/72) e seus termos. |
 | `examples/sergipe/captures/detail_sample.json` e `tests/fixtures/pncp/scopes/se-engineering/` | Cinco compras em Sergipe na listagem por publicação, seus históricos e referências de arquivos, além da descrição dos campos. |

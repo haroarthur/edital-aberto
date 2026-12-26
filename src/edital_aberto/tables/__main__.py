@@ -182,11 +182,10 @@ def projected(kind, rows):
         fields = {name: f"coalesce(try_cast(data->>'{name}' AS {type_}), try_cast(deductions->>'{name}' AS {type_}))"
                   for name, (type_, _) in PURCHASE_DEDUCTIONS.items()}
         entries = ', '.join(f"'{name}', CASE WHEN s.data->>'{name}' IS NULL THEN "
-                            f"CASE WHEN runs.owner IS NULL THEN b.deducoes->'{name}' ELSE to_json(f.{fact}) END END"
+                            f"CASE WHEN f.purchase IS NULL THEN b.deducoes->'{name}' ELSE to_json(f.{fact}) END END"
                             for name, (_, fact) in PURCHASE_DEDUCTIONS.items())
         rows = f"""(SELECT s.*, nullif(json_merge_patch('{{}}', json_object({entries})), '{{}}'::JSON) AS deductions
             FROM {rows} s LEFT JOIN purchase_item_facts f USING (purchase)
-            LEFT JOIN (SELECT DISTINCT owner FROM answers WHERE kind = 'item') runs ON runs.owner = s.purchase
             LEFT JOIN (FROM before WHERE kind = 'purchase') b ON b.purchase = s.purchase)"""
         return shaped(kind, rows, extra=', part_date', derived=fields | {'deducoes': 'deductions'})
     if kind == 'contract':

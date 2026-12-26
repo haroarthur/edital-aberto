@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Refaz as tabelas do registro inteiro e as publica, em vez de coletar
+        type: boolean
+        default: false
 
 # A run that starts while another still works waits for it.
 concurrency:
@@ -29,7 +34,8 @@ jobs:
     # Nothing calls PNCP until this repository variable names the Hugging Face account that keeps the archive.
     if: vars.HF_OWNER != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    # A rebuild reads the whole record and starts over when stopped, so it gets all the time GitHub gives a job.
+    timeout-minutes: ${{ inputs.rebuild && 360 || 90 }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -48,11 +54,11 @@ jobs:
           path: ~/.cache/edital-aberto/extensions
           key: acervo-ext
           restore-keys: acervo-ext-
-      - name: Collect, read and, once a day, publish
+      - name: Collect, read and, once a day, publish, or rebuild
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_OWNER: ${{ vars.HF_OWNER }}
-        run: python -m edital_aberto.daily "$RUNNER_TEMP/work" --store "hf:$HF_OWNER"
+        run: python -m edital_aberto.daily "$RUNNER_TEMP/work" --store "hf:$HF_OWNER" ${{ inputs.rebuild && '--rebuild' || '' }}
       # Keeping DuckDB extensions spares repeated downloads across hourly runs without growing with archive size.
       - name: Name what was downloaded
         id: kept
