@@ -25,7 +25,7 @@ A coleta traz o que o PNCP publicou ou mudou e declara o que não conseguiu traz
 ## O que a coleta faz
 
 1. Depois da meia-noite, lê as três listas de atualização do dia que fechou: contratações, contratos e atas. Lê da última página para a primeira. Não lê a lista de inexigibilidades, que não abrem para propostas.
-2. Lê o histórico de cada contratação do acervo que mudou e busca só as partes que ele cita.
+2. Lê o histórico de cada registro do acervo que mudou e busca as partes que ele cita. Da ata, lê também as partes envolvidas, pois o histórico não anuncia todas as mudanças delas.
 3. Trabalha em ordem: contratações abertas, pelo prazo mais próximo; depois as encerradas; por último, resultados de item, contratos e atas. Só as listas e as abertas têm hora: cerca de 13.200 chamadas em um dia útil, em qualquer idade do acervo.
 4. Compara as listas com o acervo: as contratações abertas toda semana; as contratações e os contratos do último ano todo mês, um pedaço por dia, do mais novo para o mais antigo. Quem falta ou tem outra linha volta à lista do que ler. De quem sumiu, lê o histórico e, se ele não explicar a falta, o endereço do próprio registro. A volta mensal só começa depois da primeira lista de abertas inteira. A dos contratos recua então até a publicação da contratação mais antiga que entrou, porque uma contratação já aberta pode ter contratos anteriores à primeira carga.
 5. Grava as respostas, depois o estado, e sai quando acaba o tempo que recebeu. A execução seguinte continua. Uma vez por dia, as respostas do dia entram no registro como um arquivo.
@@ -33,7 +33,7 @@ A coleta traz o que o PNCP publicou ou mudou e declara o que não conseguiu traz
 
 Entra a contratação cujo prazo de proposta termina depois da publicação e depois do início do acervo, mesmo que já tenha encerrado quando a lista é lida. Ela é seguida depois de encerrar. A primeira carga é a mesma coleta com o registro vazio, a partir da lista de abertas.
 
-O estado é um arquivo só: o que falta ler, o último dia fechado de cada lista, onde parou a comparação e o que foi visto depois do último dia das tabelas. O que o acervo já tem não se repete nele: a coleta consulta a tabela `records` do banco DuckLake ([tabelas](mcp.md#tabelas)), e só quando lê uma lista. Uma execução sem nada a fazer não chama o PNCP, não abre o banco e grava 1 KB.
+O estado é um arquivo só: o que falta ler, o último dia fechado de cada lista, onde parou a comparação e o que foi visto depois do último dia das tabelas. O que o acervo já tem não se repete nele: a coleta consulta `records` ([tabelas](mcp.md#tabelas)) quando lê uma lista. Ao passar a coletar notas, consulta também o histórico já guardado, uma vez, e põe na fila os contratos com evento de categoria 15. A fila persiste entre execuções. Uma execução sem nada a fazer não chama o PNCP, não abre o banco e grava 1 KB.
 
 Sem o estado, o registro diz quais dias estão fechados e quais partes um histórico cita sem que alguém as tenha lido, e `records` no banco DuckLake diz o que está no acervo. Nada disso chama o PNCP. O registro e as tabelas têm de ter os mesmos dias; se falta um dia a qualquer dos dois, a coleta para e pede que seja completado, em vez de recomeçar o acervo. Uma resposta que a coleta tinha recusado, por malformada, não conta como lida: a parte volta à fila. Com 44 mil respostas por dia, leva 22 segundos e 3,5 GB de memória para um mês de registro, 4,5 minutos e 5,6 GB para um ano e 15 minutos e 6,7 GB para três (medido em dados sintéticos, fora do GitHub).
 
@@ -87,6 +87,8 @@ Ler todas as páginas e ter todos os registros são duas coisas, e a coleta resp
 | Arquivo | uma por documento novo | em 200 históricos, documentos foram incluídos e excluídos, nunca alterados: nenhum é baixado duas vezes |
 | Lista de arquivos da contratação ou da ata | quando o histórico cita um arquivo | `documents` e as tabelas partem dela, que traz o endereço, o tipo e a situação de cada um |
 | Contrato e ata | um histórico por registro que mudou, só de contratação do acervo; do contrato, também os arquivos ou os termos quando mudam | o histórico cita o que mudou, mas só a lista de arquivos do contrato diz o tipo de cada um |
+| Instrumentos de cobrança | uma chamada por contrato quando seu histórico traz evento de categoria 15, mesmo que haja vários eventos | `/instrumentocobranca` traz todas as notas do contrato de uma vez |
+| Partes envolvidas em uma ata | quando muda a ata de uma contratação do acervo | `/partesenvolvidas` é paginada; uma primeira página com 204 confirma a lista vazia. Uma leitura incompleta não substitui a anterior |
 
 Um evento de exclusão também manda ler a parte: só a resposta nova do mesmo endereço mostra que a linha saiu. De uma contratação, de um contrato ou de uma ata excluídos, nada mais se lê.
 
@@ -138,7 +140,7 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 | Contrato ou ata que mudou | a data da contratação não muda; por isso são três listas |
 | Órgão novo em uma ata | a data da ata muda, mas o histórico não diz por quê |
 | Histórico longo | páginas de 500 eventos; a coleta lê todas |
-| Empenhos de um contrato | páginas que dizem quantas faltam; as outras partes de um registro vêm em listas simples |
+| Empenhos e partes envolvidas em uma ata | páginas que dizem quantas faltam; o histórico e os itens acabam quando uma página vem curta |
 | Pedido "só se mudou" | não existe: o conteúdo volta inteiro |
 
 ## Falhas

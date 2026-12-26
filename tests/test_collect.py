@@ -851,7 +851,7 @@ def test_what_changed_today_is_left_to_the_list_of_its_own_day(tmp_path, capture
 
 
 def test_contracts_and_atas_enter_only_with_their_tender(tmp_path, captures):
-    """specs/collection.md: a contract or an ata is read only for a tender of the archive."""
+    """specs/collection.md and PNR-133: histories and ata parties are read only for a tender of the archive."""
     tender = row_of(captures, OPEN)
     linked = [row | {"numeroControlePNCPCompra": OPEN, "numeroControlePncpCompra": OPEN} for row in (rows_of(captures, 144)[0], rows_of(captures, 152)[0])]
     ata = linked[1] | {"numeroControlePNCPAta": f"{OPEN}-000001"}
@@ -862,7 +862,9 @@ def test_contracts_and_atas_enter_only_with_their_tender(tmp_path, captures):
     pncp.show(CONTRACT_UPDATES, [linked[0], *rows_of(captures, 144)[1:]])
     pncp.show(ATA_UPDATES, [ata, *rows_of(captures, 152)[1:]])
     run(tmp_path, pncp)
-    assert pncp.details() == [tuple(asked(control, "historico")) for control in (linked[0]["numeroControlePNCP"], f"{OPEN}-000001")]
+    assert pncp.details() == [tuple(asked(linked[0]["numeroControlePNCP"], "historico")),
+                              tuple(asked(f"{OPEN}-000001", "historico")),
+                              tuple(asked(f"{OPEN}-000001", "partesenvolvidas"))]
 
 
 # The queue

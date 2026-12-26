@@ -275,7 +275,7 @@ def test_a_question_does_not_hold_every_item_in_memory(food, monkeypatch):
 
 
 def test_current_rows_count_each_record_once(sergipe):
-    """specs/mcp.md: one row for each record. The counts are those the retired SQLite model gave for these captures."""
+    """specs/mcp.md: one row for each captured record; PNR-133 adds no invoices or parties to these older captures."""
     root, _ = sergipe
     with duckdb.connect() as db:
         load_extensions(db)
@@ -283,7 +283,8 @@ def test_current_rows_count_each_record_once(sergipe):
         counts = {kind: db.execute(f"SELECT count(*) FROM lake.{kind} WHERE timezone('America/Sao_Paulo', seen_at)::DATE = DATE '2026-12-19'").fetchone()[0]
                   for kind in KINDS}
         counts.pop('commitment', None)
-    assert counts == dict(purchase=5, item=9, result=8, document=107, event=158, contract=4, price_record=2, amendment=7)
+    assert counts == dict(purchase=5, item=9, result=8, document=107, event=158, contract=4, price_record=2, amendment=7,
+                          invoice=0, price_record_party=0)
 
 
 def test_stdio_answers_carry_control_address_and_last_check(sergipe):

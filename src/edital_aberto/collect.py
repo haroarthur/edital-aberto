@@ -265,6 +265,8 @@ class Collector:
             # The tables may show a record whose history nobody has read, so having seen it is not enough.
             after = recent.get(control) or (known[control].history_at if control in known else "")
             self.queue(control, HISTORIES[kind], row["seen"], row["deadline"], day_of(after))
+            if kind == "ata":
+                self.queue(control, "price_record_parties", row["seen"], row["deadline"], day_of(after))
             recent[control] = row["seen"]
             news = True
         return news
@@ -369,11 +371,20 @@ class Collector:
     def read_part(self, control, part, failures):
         """Every row of a part, none when PNCP no longer serves it, or None when it could not be read whole."""
         route, _, argument = part.partition(":")
-        rows, previous = [], None
+        rows, previous, last = [], None, None
         for page in count(1):
             status, body = self.read(route, control, page, argument, retries=1 if failures else 3,
                                      gap=failures >= GAP_FAILURES)
-            disposition, received, more = e.payload_rows(e.REGISTRY[route], status, payload(body))
+            answer = payload(body)
+            if route == "price_record_parties":
+                if status in (NOT_SERVED | {204}) and page != 1:
+                    return None
+                if status == 200:
+                    end = e.party_page_end(answer, page)
+                    if end is None or last is not None and end != last:
+                        return None
+                    last = end
+            disposition, received, more = e.payload_rows(e.REGISTRY[route], status, answer)
             if disposition not in {"ok", "empty"}:
                 return [] if status in NOT_SERVED else None
             received = [row for _, row in received]
@@ -450,8 +461,13 @@ class Collector:
 
     def recover(self):
         seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
-        recover(self.root, self.index, self.state, {f"updates:{mode}" for mode in MODALITIES} | set(LINKED_SCOPES),
-                lambda control, after, deadline: self.queue(control, HISTORIES[kind_of(control)], seen, deadline, after))
+        def queue(control, part, after, deadline):
+            self.queue(control, part or HISTORIES[kind_of(control)], seen, deadline, after)
+            if not part and kind_of(control) == "ata":
+                self.queue(control, "price_record_parties", seen, deadline, after)
+
+        recover(self.root, self.index, self.state, {f"updates:{mode}" for mode in MODALITIES} | set(LINKED_SCOPES), queue)
+        self.state["invoice_backfill"] = True
 
     def adopt(self, log):
         """Queue what a log saw when its run ended before the state was saved: the tables will show those rows as seen."""
@@ -476,6 +492,12 @@ class Collector:
         name = self.now().astimezone(UTC).strftime("%Y%m%dT%H%M%S.%f-")
         with NamedTemporaryFile(dir=staged, prefix=name, suffix=".partial", buffering=0, delete=False) as self.log:
             try:
+                if not self.state.get("invoice_backfill"):
+                    if not self.lost:
+                        seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
+                        for (control,) in self.index.invoice_contracts():
+                            self.queue(control, "contract_invoices", seen, "", "")
+                    self.state["invoice_backfill"] = True
                 self.update_lists(tenders=True)
                 if "checked" not in self.state["open"]:
                     self.weekly()

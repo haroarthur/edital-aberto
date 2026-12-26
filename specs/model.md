@@ -13,6 +13,9 @@ O que cada entidade do PNCP é no acervo, como se ligam e o que um preço quer d
 | `contract` | um contrato ou empenho publicado como contrato | contratação |
 | `amendment` | um termo de um contrato | contrato |
 | `commitment` | um empenho ligado a um contrato | contrato |
+| `invoice` | um instrumento de cobrança, com a resposta fiscal que o PNCP guardou | contrato |
+| `invoice_item` | um produto ou serviço informado na nota | nota fiscal |
+| `price_record_party` | um órgão e sua unidade, com município e papel na ata | ata |
 | `document` | um arquivo publicado, sem o texto | contratação, ata, contrato ou termo |
 | `event` | uma linha do histórico do PNCP | contratação, ata ou contrato |
 
@@ -22,7 +25,7 @@ O que cada entidade do PNCP é no acervo, como se ligam e o que um preço quer d
 
 - A coluna leva o nome do PNCP, com `_` no lugar do ponto: `orgaoEntidade.cnpj` é `orgaoEntidade_cnpj`. `url` já é o endereço da resposta, por isso o campo `url` de um arquivo é `url_documento`.
 - Uma lista dentro do registro fica em uma coluna `JSON`. Os campos de dentro dela têm linha no dicionário e não têm coluna.
-- Um campo novo do PNCP já está em `data`. Ganha nome com uma linha no dicionário: as abertas o recebem no dia seguinte, e os dias antigos, quando as tabelas são refeitas.
+- Um campo novo do PNCP já está em `data`. O dicionário dá nome e tipo. Para abrir em colunas o conteúdo de dias já publicados, refazem-se as tabelas a partir do registro de respostas.
 
 ## A ata tem um nome só
 
@@ -36,6 +39,8 @@ A lista diária de atas e o endereço de uma ata chamam os mesmos dados por nome
 | ata → contratação | declarada pelo PNCP: na lista de atas, em `numeroControlePNCPCompra` (coluna `numeroControlePncpCompra`); no endereço da ata, no próprio caminho |
 | contrato → ata | declarada pelo PNCP, em `numeroControlePncpAta`, quando há |
 | contrato → item | **dedução do projeto**: o PNCP não diz |
+| nota fiscal → contrato; parte envolvida → ata | declaradas pelo PNCP, no endereço da resposta |
+| produto da nota → item da contratação | não há ligação: `numeroProduto` pertence só à nota |
 
 Toda linha traz em `purchase` a contratação a que pertence.
 
@@ -43,17 +48,24 @@ A dedução está só em `contract_item_deduced`, uma forma que o programa calcu
 
 ## Preços
 
-`price`, também calculada pelo programa, junta os três preços sem somar nem comparar um com o outro.
+`price`, também calculada pelo programa, reúne quatro tipos de preço sem somar nem comparar um com o outro.
 
 | `tipo` | De onde | Unidade e quantidade | `dataPreco` |
 | --- | --- | --- | --- |
 | `estimado` | item | do item | `dataAtualizacao` do item |
 | `vencedor` | resultado não cancelado | unidade do item, quantidade homologada | `dataResultado` |
 | `contratado` | contrato, `valorGlobal` | o PNCP não informa | `dataAssinatura` |
+| `cobrado` | produto ou serviço na nota, `valorUnitario` e `valor` | `unidade` e `quantidade` da nota | `dataEmissaoDocumento` ou `notaFiscalDTO.dataEmissao` |
 
 - `situacaoValor` diz por que falta um número: `sigiloso`, `não informado` ou `simbólico` (contrato de até R$ 1).
 - Termos e apostilamentos ficam em `termos`, ao lado do valor do contrato. Nunca são somados a ele: o campo não diz se o valor global já os inclui.
 - `governoRecebe` marca o contrato de receita, em que o governo recebe o dinheiro. `get_tender` o marca também no contrato, em `governo_recebe`.
+
+## Notas fiscais e órgãos das atas
+
+`invoice.jsonResponseNFe` preserva o texto original, inclusive nulo e HTML de erro. Quando o texto é JSON, `notaFiscalDTO`, `itensNotaFiscal` e `eventosNotaFiscal` ficam disponíveis separadamente. Sem uma lista válida com produtos, `situacaoItensNotaFiscal` diz `não informados`. Isso não cria um preço de R$ 0. A visão `invoice_item` lê, por exemplo, `9.333,00` como 9.333 reais, não como 9,333 reais. Cobrança não prova pagamento.
+
+`price_record_party` guarda o órgão, a unidade, o lugar e o papel de cada linha. A ata vem do endereço da resposta; a posição na lista identifica a linha porque o PNCP não dá um identificador próprio à parte.
 
 ## O que não é coletado
 
@@ -61,7 +73,5 @@ A dedução está só em `contract_item_deduced`, uma forma que o programa calcu
 | --- | --- |
 | Planos de contratações (PCA) | são planejamento, sem proposta a receber, e o PNCP não os liga à contratação de forma utilizável |
 | Intenções de registro de preço | acontecem entre órgãos, antes da contratação; o manual 2.6 não traz consulta delas entre as páginas usadas aqui |
-| Partes envolvidas em uma ata | dizem quais órgãos participam, não o que se compra nem por quanto; pedem uma chamada por ata |
-| Instrumentos de cobrança (notas fiscais) | registram a execução depois do contrato; pedem chamadas por contrato, e o acervo ainda não acompanha a execução |
 
 São escolhas do projeto, não limites do formato: cada um entraria como uma rota nova na [coleta](collection.md).

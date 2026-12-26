@@ -9,7 +9,7 @@ from uuid import uuid4
 
 import duckdb
 
-from edital_aberto.model import DAY_KINDS, OPEN_KINDS, shaped
+from edital_aberto.model import DAY_KINDS, OPEN_KINDS, ROW_TYPES, shaped
 from edital_aberto.tables.archive import (
     CATALOG,
     CURRENT_ROWS,
@@ -28,7 +28,6 @@ INDEX = """control VARCHAR, purchase VARCHAR, uf VARCHAR, seen_at TIMESTAMPTZ, d
     opening TIMESTAMP, deadline TIMESTAMP, mode UTINYINT, status UTINYINT, gone TIMESTAMPTZ, gone_by VARCHAR,
     history_at TIMESTAMPTZ, days DATE[], checked_at TIMESTAMPTZ, months VARCHAR[], event_months VARCHAR[],
     has_item BOOLEAN, has_result BOOLEAN, has_gap BOOLEAN"""
-ROWS = 'kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR, seen_at TIMESTAMPTZ, part_date DATE, data VARCHAR'
 # Within the free GitHub machine: 4 processors, 16 GB of memory, 14 GB of disk.
 LIMITS = dict(threads=4, memory_limit='4GB', max_temp_directory_size='8GB', preserve_insertion_order=False)
 
@@ -58,19 +57,18 @@ def list_gaps(db, before):
 
 
 def init_lake(db):
-    """Create the DuckLake schema on the first day: typed entity tables, records, changes and archive metadata."""
+    """Add new tables without rebuilding a previously published catalog."""
     existing = {name for (name,) in db.execute("SELECT table_name FROM information_schema.tables WHERE table_catalog = 'lake' AND table_schema = 'main'").fetchall()}
-    if 'archive' in existing:
-        return
-    db.execute("CALL lake.set_option('parquet_compression', 'zstd')")
-    db.execute('CREATE TABLE lake.archive (build VARCHAR, first_day DATE, last_day DATE, days DATE[], gaps VARCHAR, differences VARCHAR)')
-    db.execute(f'CREATE TABLE lake.records ({INDEX})')
-    db.execute("""CREATE TABLE lake.changes (
-        day DATE, uf VARCHAR, kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR,
-        seen_at TIMESTAMPTZ, data VARCHAR, previous VARCHAR)""")
-    db.execute('ALTER TABLE lake.changes SET PARTITIONED BY (year(day), month(day))')
-    db.execute(f'CREATE TEMP TABLE empty_rows ({ROWS})')
-    for kind in DAY_KINDS:
+    if 'archive' not in existing:
+        db.execute("CALL lake.set_option('parquet_compression', 'zstd')")
+        db.execute('CREATE TABLE lake.archive (build VARCHAR, first_day DATE, last_day DATE, days DATE[], gaps VARCHAR, differences VARCHAR)')
+        db.execute(f'CREATE TABLE lake.records ({INDEX})')
+        db.execute("""CREATE TABLE lake.changes (
+            day DATE, uf VARCHAR, kind VARCHAR, purchase VARCHAR, entity VARCHAR, url VARCHAR,
+            seen_at TIMESTAMPTZ, data VARCHAR, previous VARCHAR)""")
+        db.execute('ALTER TABLE lake.changes SET PARTITIONED BY (year(day), month(day))')
+    db.execute(f'CREATE TEMP TABLE empty_rows ({ROW_TYPES})')
+    for kind in (kind for kind in DAY_KINDS if kind not in existing):
         if kind in OPEN_KINDS:
             db.execute(f'CREATE TABLE lake.{kind} AS SELECT * EXCLUDE (kind) FROM ({shaped(kind, "empty_rows", extra=", part_date")}) LIMIT 0')
             db.execute(f'ALTER TABLE lake.{kind} SET PARTITIONED BY (year(part_date), month(part_date))')

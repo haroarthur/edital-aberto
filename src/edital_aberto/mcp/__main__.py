@@ -50,10 +50,12 @@ TOOLS = {
                              '(até 200 dias de um estado ou uma semana do país inteiro). Repita o mesmo ao continuar.'),
                          uf=STATE, limit=LIMIT, offset=OFFSET), ['since']),
     'query': ('Executa um SELECT do DuckDB sobre licitações. Quem venceu, por quanto e por item estão em result e price. Tabelas: purchase, item, result, '
-              'document, contract, price_record, amendment, commitment, gap, price e contract_item_deduced. Cada tabela do PNCP tem purchase (número de '
+              'document, contract, price_record, amendment, commitment, invoice, invoice_item, price_record_party, gap, price e contract_item_deduced. '
+              'Cada tabela do PNCP tem purchase (número de '
               'controle), entity, url, seen_at, uma coluna por campo, com o nome do PNCP e _ no lugar do ponto (unidadeOrgao_ufSigla), e data, o JSON '
               'como o PNCP o deu. price traz cada preço com tipo, unidade, quantidade e data: não some nem compare tipos diferentes, e termos ficam ao '
-              'lado do valor contratado. contract_item_deduced é dedução do projeto, nunca informação do PNCP. Veja o sentido das colunas com fields. '
+              'lado do valor contratado. Cobrado vem do produto na nota, não prova pagamento e não aponta para o item da contratação. '
+              'contract_item_deduced é dedução do projeto, nunca informação do PNCP. Veja o sentido das colunas com fields. '
               'Exemplo: SELECT modalidadeNome, count(*) AS n FROM purchase GROUP BY ALL ORDER BY n DESC. '
               f'Devolve até 100 linhas, em até {SECONDS} segundos. Agrupe preços sempre por tipo e unidadeMedida e nunca some nem tire média '
               'entre unidades diferentes.' + PERIOD_RULE, dict(sql=TEXT, uf=STATE, **PERIOD_ARGUMENTS), ['sql']),
