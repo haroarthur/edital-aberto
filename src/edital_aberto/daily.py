@@ -19,7 +19,7 @@ import duckdb
 
 from .collect import collect
 from .collection_record import decode, join_day, record_files, record_path, repair_tail, unjoined
-from .collection_source import BRAZIL, dates, list_page, open_filters, payload, request
+from .collection_source import BRAZIL, dates, list_page, open_filters, request
 from .pncp import client, endpoints as e
 from .pncp.identifiers import canonical_json
 from .stores import open_stores
@@ -224,7 +224,7 @@ def ask(transport, route, control=None, page=1, argument=None):
         raise Refused(f"o PNCP recusou {route} com {status}")
     if status not in {200, 204, 404, 410, 422}:
         raise OSError(f"o PNCP não respondeu {route} ({status})")
-    return payload(body) if status == 200 else None
+    return status, body
 
 
 def probe(transport, day):
@@ -235,21 +235,22 @@ def probe(transport, day):
         ("publications", closed | {"codigoModalidadeContratacao": SECOND_LIST}), ("contract_updates", closed),
         ("contract_publications", closed), ("price_record_updates", closed))}
 
-    def first(route, field="numeroControlePNCP"):
-        rows = (answers[route] or {}).get("data")
-        return rows[0].get(field) if rows else None
+    def first(route):
+        view = list_page(route, *answers[route], 1)
+        return next(iter(view.rows), None) if view else None
 
     files = None
     if tender := first("open_proposals"):
         for route, argument in (("procurement", None), ("procurement_history", None), ("items", None), ("item_results", 1)):
             ask(transport, route, tender, argument=argument)
-        files = ask(transport, "procurement_documents", tender)
+        status, body = ask(transport, "procurement_documents", tender)
+        files = e.payload_rows(e.REGISTRY["procurement_documents"], status, e.decode_payload(body))[1]
     if contract := first("contract_updates"):
         ask(transport, "contract_history", contract)
         ask(transport, "contract_documents", contract)
-    if ata := first("price_record_updates", "numeroControlePNCPAta"):
+    if ata := first("price_record_updates"):
         ask(transport, "price_record_history", ata)
-    if files and (url := files[0].get("url")):
+    if files and (url := files[0][1].get("url")):
         status = transport(url, method="HEAD", max_retries=2, before_attempt=lambda: None, on_attempt=lambda *_: None)[0]
         say(route="arquivo", status=status)
         if status in {401, 403, 429}:
@@ -335,7 +336,9 @@ def find_documents(work):
                 for route, url, seen_at, status, body in map(decode, lines):
                     yield dict(route=route, url=url, seen_at=seen_at, status=status, body=body)
 
-    documents(answers(), work / "documents", work / "private", transport=None, seconds=0)
+    report = documents(answers(), work / "documents", work / "private", transport=None, seconds=0)
+    if "invalid_responses" in report:
+        say(document_discovery=report)
 
 
 def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",)):

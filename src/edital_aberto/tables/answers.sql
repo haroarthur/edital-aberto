@@ -1,5 +1,6 @@
 -- What one day of answers says, and what the archive already knew about the tenders it names.
--- Given: the variables answers_file and first_day; the attached DuckLake database `lake` (with `lake.records` and entity tables).
+-- Given: the variables answers_file and first_day; the macro names_a_file; the attached DuckLake database `lake` (with
+-- `lake.records` and entity tables).
 
 -- 'list' brings records of many tenders, 'own' is one record's address, 'linked' lists the records of one
 -- tender, and a 'part' address belongs whole to the record named in it. The contracts of one price record are
@@ -43,6 +44,8 @@ SELECT answer, kind, scope, url, path, seen_at, status, len(types) AS found,
            || if(address.record <> '', '-' || lpad(address.record, 6, '0'), '') END AS owner,
        CASE WHEN status = 200 AND CASE WHEN types IS NULL THEN bare AND scope = 'list'
                                        WHEN types = [] THEN coalesce(json_type(body, if(paged, '$.data', '$')) = 'ARRAY', false)
+                                       WHEN kind = 'document' THEN len(list_filter(json_extract(body, '$[*]'),
+                                                                                   lambda file: NOT names_a_file(file))) = 0
                                        ELSE len(list_filter(types, lambda type: type <> 'OBJECT')) = 0 END THEN 'read'
             WHEN status = 204 AND scope <> 'own' OR status IN (404, 410, 422) AND scope = 'part' AND kind <> 'event'
                 OR scope = 'linked' AND starts_with(lower(

@@ -6,18 +6,22 @@ import shutil
 import sys
 import tempfile
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from ..pncp.endpoints import REGISTRY, decode_payload, payload_rows
 from .archives import hash_arquivo
 from .readers import Tesseract, read
 
 # The free private allowance is 100 GB, and the collection's saved state lives there too.
 LIMIT = 90_000_000_000
 FILE_LISTS = {'procurement_documents', 'price_record_documents', 'contract_documents', 'amendment_documents'}
+DISCOVERY_ROUTES = FILE_LISTS | {'open_proposals', 'publications', 'updates', 'procurement', 'contract',
+                                 'contract_updates', 'procurement_contracts'}
 SOURCE = re.compile(r'/(?:api/pncp|pncp-api)/v1/orgaos/(\d{14})/(compras|contratos)/(\d+)/(\d+)'
                     r'(?:/(?:atas|termos)/\d+)?/arquivos(?:/\d+)?')
 
@@ -36,29 +40,38 @@ def instant(value):
 
 def discover(responses, pending):
     latest, deadlines, parents = {}, {}, {}
+    invalid = Counter()
     for row in responses:
-        if row['status'] not in (200, 204) or not row['body']:
-            continue
         route, seen = row['route'], str(row['seen_at'])
+        # A comparison may omit a body it already knows. That is not a bad response.
+        if row['status'] != 200 or row['body'] is None or route not in DISCOVERY_ROUTES:
+            continue
+        disposition, rows, _ = payload_rows(REGISTRY[route], 200, decode_payload(row['body']), paged=False)
+        if disposition not in {'ok', 'empty'}:
+            invalid[route] += 1
+            continue
         if route in FILE_LISTS:
             if row['url'] not in latest or latest[row['url']][0] <= seen:
-                latest[row['url']] = (seen, json.loads(row['body']))
+                latest[row['url']] = (seen, [item for _, item in rows])
             continue
-        if route not in {'open_proposals', 'publications', 'updates', 'procurement', 'contract',
-                         'contract_updates', 'procurement_contracts'}:
-            continue
-        body = json.loads(row['body'])
-        for item in body if isinstance(body, list) else body.get('data', [body]):
+        for _, item in rows:
             control = item.get('numeroControlePNCP')
-            if control and item.get('dataEncerramentoProposta') and (control not in deadlines or deadlines[control][0] <= seen):
-                deadlines[control] = (seen, item['dataEncerramentoProposta'])
-            if item.get('numeroControlePNCPCompra') and control:
-                parents[control] = item['numeroControlePNCPCompra']
+            if not isinstance(control, str) or not control:
+                continue
+            deadline, parent = item.get('dataEncerramentoProposta'), item.get('numeroControlePNCPCompra')
+            if isinstance(parent, str) and parent:
+                parents[control] = parent
+            if deadline and (control not in deadlines or deadlines[control][0] <= seen):
+                try:
+                    instant(deadline)
+                except (TypeError, ValueError):
+                    continue
+                deadlines[control] = (seen, deadline)
     for listing, (_, documents) in latest.items():
         active = set()
         for document in documents:
             url = document.get('url') or document.get('uri')
-            match = source(url) if url else None
+            match = source(url)
             if document.get('statusAtivo') is False or not match or not match.group().rsplit('/', 1)[-1].isdigit():
                 continue
             cnpj, kind, year, sequence = match.groups()
@@ -73,6 +86,7 @@ def discover(responses, pending):
         doc['control'] = parents.get(doc['control'], doc['control'])
         if doc['control'] in deadlines:
             doc['deadline'] = deadlines[doc['control']][1]
+    return dict(invalid)
 
 
 def atomic(path, data):
@@ -154,7 +168,7 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
     # A killed run leaves the file it was writing.
     for partial in pages.glob('*.tmp'):
         partial.unlink()
-    discover(responses, pending)
+    invalid = discover(responses, pending)
     for url in already_read(done, pending):
         del pending[url]
     atomic(statefile, encode(state))
@@ -167,6 +181,8 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
 
     jobs = read_again(receipts) | kept if reread else pending
     report = dict(read=0, pending=0, gaps=0)
+    if invalid:
+        report['invalid_responses'] = invalid
     # The budget is replaced from these, so they are what each file took on this machine.
     usage = dict(downloaded_bytes=0, download_seconds=0.0, read_seconds=0.0, peak_temporary_bytes=0,
                  pages=dict(native=0, image=0, unread=0))

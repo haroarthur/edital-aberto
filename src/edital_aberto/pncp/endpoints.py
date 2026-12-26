@@ -1,8 +1,11 @@
 """Public PNCP read contracts shared by the HTTP client and SQLite metadata."""
+import re
 from dataclasses import asdict, dataclass
 from string import Formatter
 from typing import Literal
 from urllib.parse import quote
+
+from .identifiers import read_json
 
 PNCP_ORIGIN = "https://www.pncp.gov.br"
 CONSULTATION = f"{PNCP_ORIGIN}/api/consulta"
@@ -118,8 +121,32 @@ DOMAINS = tuple(endpoint(name, "/" + path, "array", "domain_code", empty=(204,))
 ))
 
 
-def payload_rows(endpoint, status, payload):
-    """Return (state, rows with JSON Pointer locations, another page)."""
+def decode_payload(body):
+    try:
+        return read_json(body)
+    except (ValueError, TypeError, RecursionError):
+        return None
+
+
+# The address a listed file must give. No host it admits can make urlsplit raise.
+FILE_ADDRESS = r"^https://[A-Za-z0-9.-]+([/?#]|$)"
+# names_a_file again, for the queries that read recorded answers: the tables and the recovery of a lost state.
+NAMES_A_FILE_SQL = f"""CREATE TEMP MACRO names_a_file(file) AS
+    coalesce(regexp_matches(coalesce(nullif(file->>'url', ''), file->>'uri'), '{FILE_ADDRESS}'), false)
+    AND coalesce(json_type(file, '$.titulo'), 'NULL') IN ('VARCHAR', 'NULL')"""
+
+
+def names_a_file(row):
+    """A listed file gives its address and, when it has a title, a text one."""
+    url = row.get("url") or row.get("uri")
+    return isinstance(url, str) and bool(re.match(FILE_ADDRESS, url)) and isinstance(row.get("titulo"), str | None)
+
+
+def payload_rows(endpoint, status, payload, *, paged=True):
+    """Return (state, rows with JSON Pointer locations, another page).
+
+    A reader that does not follow the pages passes paged=False and does not need the count of those left.
+    """
     if status in endpoint.empty_statuses:
         return "empty", (), False
     if status == 404 and endpoint.not_found_message and isinstance(payload, dict):
@@ -141,11 +168,13 @@ def payload_rows(endpoint, status, payload):
         base, rows = "/data", payload["data"]
         if type(remaining := payload.get(endpoint.pagination.remaining_field)) is int:
             more = remaining > 0
-        elif rows:
+        elif rows and paged:
             return "invalid", (), False
     if rows is None:
         return "null", (), False
     if not isinstance(rows, list) or (more and not rows) or not all(isinstance(row, dict) for row in rows):
+        return "invalid", (), False
+    if endpoint.table == "document" and not all(map(names_a_file, rows)):
         return "invalid", (), False
     if endpoint.shape == "array" and endpoint.pagination:
         more = len(rows) >= endpoint.pagination.page_size

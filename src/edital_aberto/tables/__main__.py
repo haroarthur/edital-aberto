@@ -10,6 +10,7 @@ from uuid import uuid4
 import duckdb
 
 from edital_aberto.model import DAY_KINDS, OPEN_KINDS, shaped
+from edital_aberto.pncp.endpoints import NAMES_A_FILE_SQL
 from edital_aberto.tables.archive import (
     CATALOG,
     CURRENT_ROWS,
@@ -166,6 +167,7 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             FROM read_parquet(?) WHERE route = 'updates'""", [day, str(path)]).fetchone()[0]
         for name, value in dict(answers_file=str(path), first_day=first, day=day, next_day=day + timedelta(days=1)).items():
             db.execute(f'SET VARIABLE {name} = ?', [value])
+        db.execute(NAMES_A_FILE_SQL)
         db.execute(sql('answers.sql'))
 
         # Stage and bound contiguous month spans independently for OPEN_KINDS (by deadline part_date), event (by seen_at), and changes (by day).

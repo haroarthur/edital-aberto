@@ -535,3 +535,76 @@ def test_a_list_that_stays_on_a_page_fails_from_the_second_run(tmp_path, capture
     pncp.now = broken.now + timedelta(hours=1)
     machines.pncp = pncp
     assert machines.run() == 0
+
+
+def test_invalid_document_listing_does_not_block_daily_publication(tmp_path, captures, capsys):
+    pncp = source(captures)
+    url = 'https://pncp.gov.br/pncp-api/v1/orgaos/77778819000109/compras/2026/43/arquivos/1'
+    invalid = [b'<html>unavailable</html>', b'{"data": []}', b'[null]', b'[{}]', b'[{"url":"https://[broken"}]',
+               json.dumps([dict(url=url, titulo=1.5)]).encode()]
+    others = [row for row in open_rows(captures) if row['numeroControlePNCP'] != OPEN]
+    rows = [row_of(captures, OPEN), *others[:len(invalid) - 1]]
+    tenders = dict(zip((row['numeroControlePNCP'] for row in rows), invalid, strict=True))
+    pncp.show(OPEN_LIST, rows)
+    items = b'[{"numeroItem":1}]'
+    for tender, body in tenders.items():
+        pncp.history(tender, (4, 0, '2026-12-22T10:00:00'), (6, 0, '2026-12-22T10:00:00'))
+        pncp.answers[address(tender, 'arquivos')] = 200, body
+        pncp.answers[address(tender, 'itens?pagina=1&tamanhoPagina=500')] = 200, items
+    machines = Machines(tmp_path, pncp, documents=('--offline-files', str(tmp_path)))
+
+    for attempt, hour in enumerate((0, 2, 4, 9), 1):
+        pncp.now = NOW + timedelta(hours=hour)
+        assert machines.run() == 0
+        pending = machines.state('state.json')['pending']
+        assert {tender: pending[tender]['parts']['procurement_documents'][0] for tender in tenders} == dict.fromkeys(tenders, attempt)
+    discoveries = [entry['document_discovery'] for line in capsys.readouterr().out.splitlines()
+                   if 'document_discovery' in (entry := json.loads(line))]
+    assert discoveries[-1]['invalid_responses'] == {'procurement_documents': 4 * len(tenders)}
+    assert machines.catalog()['days'] == ['2026-12-22']
+    from edital_aberto.tables.archive import attach_lake
+    with duckdb.connect() as db:
+        attach_lake(db, machines.store / 'public', alias='lake', read_only=True)
+        gaps = dict(db.execute('SELECT control, has_gap FROM lake.records WHERE list_contains(?, control)', [list(tenders)]).fetchall())
+    assert gaps == dict.fromkeys(tenders, True)
+    first = str(machines.store / 'record/responses/2026/12/22.parquet')
+    for tender, body in tenders.items():
+        assert duckdb.execute('SELECT DISTINCT status, body FROM read_parquet(?) WHERE url LIKE ?',
+                              [first, '%' + address(tender, 'arquivos')]).fetchall() == [(200, body)]
+        assert duckdb.execute('SELECT body FROM read_parquet(?) WHERE url LIKE ?',
+                              [first, '%' + address(tender, 'itens?pagina=1&tamanhoPagina=500')]).fetchall() == [(items,)]
+
+    files = {tender: 'https://pncp.gov.br/pncp-api' + address(tender, 'arquivos/1').removeprefix('/api/pncp') for tender in tenders}
+    for tender, found in files.items():
+        listed_file = capture(dict(url=found, titulo='proposta.pdf'), 'procurement_documents')
+        pncp.answers[address(tender, 'arquivos')] = 200, listed_file['body'].encode()
+    pncp.now = NOW + timedelta(days=1)
+    assert machines.run() == 0
+    assert set(files.values()) <= set(machines.state('private/documents.json')['pending'])
+    assert not set(tenders) & set(machines.state('state.json')['pending'])
+    assert machines.catalog()['days'] == ['2026-12-22', '2026-12-23']
+
+
+def listing(*rows):
+    return json.dumps(dict(data=rows, totalRegistros=len(rows), totalPaginas=1, numeroPagina=1)).encode()
+
+
+@pytest.mark.parametrize('path, body, calls', [
+    ('/arquivos', b'[{"url":"https://pncp.gov.br/pncp-api/v1/orgaos/77778819000109/compras/2026/43/arquivos/1"}]', 12),
+    ('/arquivos', b'[null]', 11),
+    ('/arquivos', b'[{"url":"https://[broken"}]', 11),
+    ('/contratacoes/proposta', listing(None), 6),
+    ('/contratacoes/proposta', listing(dict(numeroControlePNCP=5)), 6),
+    ('/contratos/atualizacao', listing(None), 11),
+    ('/atas/atualizacao', listing(None), 11),
+])
+def test_startup_samples_only_what_it_can_read(path, body, calls, capsys):
+    def transport(url, params=None, **hooks):
+        if url.endswith(path):
+            return 200, {}, body
+        if url.endswith('/contratacoes/proposta'):
+            return 200, {}, listing(dict(numeroControlePNCP='77778819000109-1-000043/2026'))
+        return 204, {}, b''
+
+    daily.probe(transport, NOW.date())
+    assert len(capsys.readouterr().out.splitlines()) == calls

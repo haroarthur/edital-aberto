@@ -19,7 +19,7 @@ from . import collection_record as record
 from .collection_index import Index
 from .collection_recovery import recover
 from .collection_source import (ADDRESSES, BRAZIL, DELETION, HISTORIES, HISTORY_KIND, LIST_KINDS, PAGED, UPDATE_LISTS,
-                                anniversary, changes, dates, kind_of, list_page, open_filters, payload, request,
+                                anniversary, changes, dates, kind_of, list_page, open_filters, request,
                                 scope_of)
 from .pncp import client, endpoints as e
 
@@ -373,7 +373,7 @@ class Collector:
         for page in count(1):
             status, body = self.read(route, control, page, argument, retries=1 if failures else 3,
                                      gap=failures >= GAP_FAILURES)
-            disposition, received, more = e.payload_rows(e.REGISTRY[route], status, payload(body))
+            disposition, received, more = e.payload_rows(e.REGISTRY[route], status, e.decode_payload(body))
             if disposition not in {"ok", "empty"}:
                 return [] if status in NOT_SERVED else None
             received = [row for _, row in received]

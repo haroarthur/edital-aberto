@@ -653,8 +653,9 @@ def test_a_lost_state_comes_back_from_the_record_and_the_tables(tmp_path, captur
 
 def test_a_refused_answer_does_not_stop_the_recovery_and_is_asked_for_again(tmp_path, captures):
     """Review: one malformed answer, in a record that is never rewritten, made every recovery fail."""
-    tenders, half_read = open_rows(captures)[:5], open_rows(captures)[5:65]
-    undecoded, undated, uncategorized, no_items, no_files = controls = [row["numeroControlePNCP"] for row in tenders]
+    tenders, half_read = open_rows(captures)[:5] + open_rows(captures)[65:67], open_rows(captures)[5:65]
+    controls = [row["numeroControlePNCP"] for row in tenders]
+    undecoded, undated, uncategorized, no_items, no_files, no_address, no_object = controls
     pncp = Pncp(captures)
     at_rest(tmp_path, pncp)
     # DuckDB 1.5.0's try() ended the process that recovered a day with this many answers of other tenders.
@@ -670,10 +671,14 @@ def test_a_refused_answer_does_not_stop_the_recovery_and_is_asked_for_again(tmp_
     pncp.history(uncategorized, ("x", 0, "2026-12-22T10:00:00"))
     pncp.history(no_items, (4, 0, "2026-12-22T10:00:00"))
     pncp.history(no_files, (6, 0, "2026-12-22T10:00:00"))
+    pncp.history(no_address, (6, 0, "2026-12-22T10:00:00"))
+    pncp.history(no_object, (4, 0, "2026-12-22T10:00:00"))
     good = dict(pncp.answers), dict(pncp.lists)
     pncp.answers |= {address(undecoded, "historico?pagina=1&tamanhoPagina=500"): (200, b'[{"usuarioNome":"\xff"}]'),
                      address(no_items, "itens?pagina=1&tamanhoPagina=500"): (200, b'[{"descricao":"\xff"}]'),
-                     address(no_files, "arquivos"): (200, b"<html></html>")}
+                     address(no_files, "arquivos"): (200, b"<html></html>"),
+                     address(no_address, "arquivos"): (200, b"[{}]"),
+                     address(no_object, "itens?pagina=1&tamanhoPagina=500"): (200, b"[null]")}
     refused_lists = {"5": b'{"data":[{"objetoCompra":"\xff"}],"totalRegistros":1,"totalPaginas":1,"numeroPagina":1}',
                      "6": b'{"data":[],"totalRegistros":"0","totalPaginas":0,"numeroPagina":1}'}
     for mode, body in refused_lists.items():
@@ -682,7 +687,7 @@ def test_a_refused_answer_does_not_stop_the_recovery_and_is_asked_for_again(tmp_
     for mode, second in (("4", listed(half_read[50:], 60, 2, 50)), ("7", (204, b""))):
         pncp.lists[UPDATES, mode] = lambda page, size, second=second, looks=count(): (
             second if page == 2 else (500, b"") if next(looks) else listed(half_read[:size], 60, 1, size))
-    assert run(tmp_path, pncp)["backlog"]["0"]["failing"] == 4
+    assert run(tmp_path, pncp)["backlog"]["0"]["failing"] == 6
     build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
     (tmp_path / "state.json").unlink()
     pncp.answers, pncp.lists = good

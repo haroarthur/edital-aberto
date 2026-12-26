@@ -4,7 +4,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 from .pncp import endpoints as e
-from .pncp.identifiers import control_parts, linked_procurement, read_json
+from .pncp.identifiers import control_parts, linked_procurement
 
 
 BRAZIL = ZoneInfo("America/Sao_Paulo")
@@ -37,13 +37,6 @@ def local(value):
     return (moment.astimezone(BRAZIL).replace(tzinfo=None) if moment.tzinfo else moment).isoformat()
 
 
-def payload(body):
-    try:
-        return read_json(body)
-    except (ValueError, TypeError):
-        return None
-
-
 def kind_of(control):
     return "contrato" if control[14:17] == "-2-" else "ata" if control.count("-") == 3 else "compra"
 
@@ -71,7 +64,7 @@ def list_page(route, status, body, page):
     """
     if status == 204:
         return Page(0, 0 if page == 1 else None, {})
-    answer = payload(body) if status == 200 else None
+    answer = e.decode_payload(body) if status == 200 else None
     if not isinstance(answer, dict):
         return None
     pages, total, received = answer.get("totalPaginas"), answer.get("totalRegistros"), answer.get("data")

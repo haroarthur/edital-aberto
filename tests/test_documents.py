@@ -301,3 +301,24 @@ def test_unrelated_office_runtime_error_propagates(tmp_path, monkeypatch, extens
     with pytest.raises(RuntimeError) as raised:
         list(read(path, tmp_path / 'work', ocr=False))
     assert str(raised.value) == message
+
+
+def test_invalid_responses_do_not_replace_the_last_valid_file_listing(tmp_path):
+    url = 'https://pncp.gov.br/pncp-api/v1/orgaos/77778819000109/compras/2026/43/arquivos/1'
+    listing = capture(dict(url=url, titulo='proposta.pdf'), 'procurement_documents')
+    later = '2026-12-22T13:00:00Z'
+    invalid = dict(listing, body='{}', seen_at=later)
+    metadata = dict(listing, route='updates', body='{"data": [null]}')
+    deadline = '2026-12-23T15:00:00'
+    valid_metadata = dict(metadata, body=json.dumps(dict(data=[dict(numeroControlePNCP='77778819000109-1-000043/2026',
+                                                                    dataEncerramentoProposta=deadline)],
+                                                          totalRegistros=1, totalPaginas=1, numeroPagina=1)))
+    omitted = dict(metadata, body=None)
+    folder, private = tmp_path / 'documents', tmp_path / 'private'
+
+    report = run([listing, invalid, metadata, omitted, valid_metadata], folder, private, transport=None, seconds=0)
+    assert report['invalid_responses'] == {'procurement_documents': 1, 'updates': 1}
+    assert json.loads((private / 'documents.json').read_bytes())['pending'][url]['deadline'] == deadline
+
+    report = run([dict(invalid, body='[]')], folder, private, transport=None, seconds=0)
+    assert report['pending'] == 0 and 'invalid_responses' not in report
