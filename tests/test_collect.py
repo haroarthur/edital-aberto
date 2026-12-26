@@ -35,6 +35,7 @@ DELETED = "13099395000173-1-000112/2026"
 COMMITTED = "29406625000130-2-000136/2026"
 ORIGIN = "https://www.pncp.gov.br"
 SAMPLE = Path(__file__).parent / "fixtures/pncp/collection/december-22.json.gz"
+ATA_PAGE = Path(__file__).parent / "fixtures/pncp/live/ata-page.json"
 
 
 @pytest.fixture(scope="module")
@@ -710,6 +711,45 @@ def test_a_refused_answer_does_not_stop_the_recovery_and_is_asked_for_again(tmp_
         (mode, "20261222") for mode in ("4", "5", "6", "7")}
     assert {path for path in pncp.details() if path[1] == "historico"} == {
         tuple(asked(control, "historico")) for control in controls if control != uncategorized}
+
+
+def test_after_a_lost_state_an_answer_of_the_wrong_shape_or_record_is_asked_for_again(tmp_path, captures):
+    """specs/collection.md: an answer the collection refused does not count as read, and its part goes back to the queue."""
+    rows = open_rows(captures)[:4]
+    controls = [row["numeroControlePNCP"] for row in rows]
+    atas = [rows_of(captures, 152)[0] | dict(numeroControlePNCPAta=control + "-000001", numeroControlePNCPCompra=control)
+            for control in controls]
+    *refused_atas, read_ata = ata_controls = [row["numeroControlePNCPAta"] for row in atas]
+    enveloped = controls[3]
+    contract = rows_of(captures, 144)[0] | dict(numeroControlePncpCompra=enveloped)
+    committed = contract["numeroControlePNCP"]
+    pncp = Pncp(captures)
+    at_rest(tmp_path, pncp)
+    pncp.show(UPDATES, rows, mode=8)
+    pncp.show(ATA_UPDATES, atas)
+    pncp.show(CONTRACT_UPDATES, [contract])
+    pncp.history(enveloped, (4, 0, "2026-12-22T10:00:00"))
+    pncp.history(committed, (17, 0, "2026-12-22T10:00:00"))
+    for control in ata_controls:
+        pncp.history(control, (2, 0, "2026-12-22T10:00:00"))
+    # Refused: ata pages that name no ata, are empty or are a list; a bare list where PNCP sends a page object, and the
+    # reverse. The last ata's page is good.
+    page = json.loads(json.loads(ATA_PAGE.read_bytes())["page"]["body"])
+    pncp.answers |= {address(refused_atas[0]): (200, b"{}"),
+                     address(refused_atas[1]): (204, b""),
+                     address(refused_atas[2]): (200, b"[]"),
+                     address(read_ata): (200, json.dumps(page | dict(numeroControlePNCP=read_ata)).encode()),
+                     address(committed, "empenhos"): (200, b"[]"),
+                     address(enveloped, "itens?pagina=1&tamanhoPagina=500"): (200, b'{"data":[],"paginasRestantes":0}')}
+    backlog = run(tmp_path, pncp)["backlog"]
+    assert (backlog["0"]["failing"], backlog["2"]["failing"]) == (1, 4)
+    build(tmp_path / "public", [record.join_day(tmp_path, DAY)])
+    (tmp_path / "state.json").unlink()
+    pncp.calls.clear()
+    run(tmp_path, pncp)
+    refused = [*(asked(control, "") for control in refused_atas), asked(committed, "empenhos"), asked(enveloped, "itens")]
+    assert [part for part in refused if tuple(part) not in pncp.details()] == []
+    assert tuple(asked(read_ata, "")) not in pncp.details()
 
 
 # What changed and what left
