@@ -175,7 +175,7 @@ def test_a_file_longer_than_the_reading_time_neither_overruns_it_nor_holds_the_q
 
     def reading(responses):
         began = time.monotonic()
-        report = run(responses, folder, private, transport=transport, ocr=Stalled(), seconds=3)
+        report = run(responses, folder, private, transport=transport, ocr=Stalled(), seconds=1)
         assert time.monotonic() - began < 10
         return report['read'], report['pending']
 
