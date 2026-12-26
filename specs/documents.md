@@ -7,7 +7,7 @@ edital-aberto documents REGISTRO PRIVADO RESPOSTAS.parquet --offline-files COPIA
 edital-aberto documents REGISTRO PRIVADO --reread PAGINAS.parquet --offline-files COPIAS
 ```
 
-Instale `edital-aberto[documents]`, libarchive e Tesseract com português e OSD. Cada cópia de teste leva como nome o SHA-256 do endereço. `--pncp` substitui `--offline-files` quando o acesso está autorizado. `--seconds` limita o início de novas leituras sem interromper um arquivo em curso.
+Instale `edital-aberto[documents]`, libarchive e Tesseract com português e OSD. Cada cópia de teste leva como nome o SHA-256 do endereço. `--pncp` substitui `--offline-files` quando o acesso está autorizado. `--seconds` é o tempo da leitura: no fim dele, o arquivo em curso é interrompido e fica pendente, e a execução seguinte o lê primeiro. Se ele já teve a execução inteira e não coube, as páginas lidas são gravadas, o resto entra como `unread` com o motivo `TimeLimit` e o original é retido para uma releitura.
 
 ## Leitura e registro
 
