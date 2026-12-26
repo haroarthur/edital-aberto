@@ -389,8 +389,12 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
                 path.unlink(missing_ok=True)
         say(collected=report)
         # GitHub shows these on the run's page. The run still saves and publishes what it has.
-        problems = ["o PNCP não respondeu nenhuma chamada"] if report["silent"] else []
-        problems += [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
+        problems = [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
+        if report["silent"]:
+            if report["silent_before"]:
+                problems.append("o PNCP não respondeu nenhuma chamada nesta execução nem na anterior")
+            else:
+                print("::warning::o PNCP não respondeu nenhuma chamada", flush=True)
         for problem in problems:
             print(f"::error::{problem}", flush=True)
         if documents is not None:
