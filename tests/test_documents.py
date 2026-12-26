@@ -220,10 +220,11 @@ def readable_word():
     return data.getvalue()
 
 
-@pytest.mark.parametrize('extension', ['docx', 'xlsx'])
+@pytest.mark.parametrize('fixture', ['protected-member.docx', 'protected-member.xlsx',
+                                     'strong-zip-protected-member.xlsx'])
 @pytest.mark.parametrize('space_available', [True, False])
-def test_protected_office_member_does_not_stop_the_reader(tmp_path, extension, space_available):
-    protected = (FIXTURES / f'protected-member.{extension}').read_bytes()
+def test_protected_office_member_does_not_stop_the_reader(tmp_path, fixture, space_available):
+    protected = (FIXTURES / fixture).read_bytes()
     listing = 'https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos'
     locked_url, readable_url = f'{listing}/1', f'{listing}/2'
     files = {locked_url: protected, readable_url: readable_word()}

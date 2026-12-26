@@ -21,7 +21,7 @@ _ODF_TEXT = '{urn:oasis:names:tc:opendocument:xmlns:text:1.0}'
 
 def xml(package, name):
     member = package.getinfo(name)
-    if member.flag_bits & 1:
+    if member.flag_bits & 0x41:  # Criptografia ZIP tradicional ou forte.
         raise PasswordProtectedOfficeMember
     if member.file_size > 256 * 1024 * 1024:
         raise ValueError('XML acima do teto')
@@ -66,8 +66,11 @@ def read(path, format):
             frame = error.__traceback__
             while frame.tb_next is not None:
                 frame = frame.tb_next
-            if (frame.tb_frame.f_code is zipfile.ZipFile.open.__code__
-                    and str(error).endswith(' is encrypted, password required for extraction')):
+            message = str(error)
+            if frame.tb_frame.f_code is zipfile.ZipFile.open.__code__ and (
+                message.endswith(' is encrypted, password required for extraction')
+                or message == 'strong encryption (flag bit 6)'
+            ):
                 raise PasswordProtectedOfficeMember from error
             raise
     elif format == 'ole':
