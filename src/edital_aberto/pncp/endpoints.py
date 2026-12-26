@@ -4,6 +4,8 @@ from string import Formatter
 from typing import Literal
 from urllib.parse import quote
 
+from .identifiers import read_json
+
 PNCP_ORIGIN = "https://www.pncp.gov.br"
 CONSULTATION = f"{PNCP_ORIGIN}/api/consulta"
 PNCP = f"{PNCP_ORIGIN}/api/pncp"
@@ -116,6 +118,13 @@ DOMAINS = tuple(endpoint(name, "/" + path, "array", "domain_code", empty=(204,))
     ("party_types", "tipos-parte-envolvida"), ("result_statuses", "situacoes-compra-item-resultado"),
     ("plan_item_categories", "categoriaItemPcas"),
 ))
+
+
+def decode_payload(body):
+    try:
+        return read_json(body)
+    except (ValueError, TypeError, RecursionError):
+        return None
 
 
 def payload_rows(endpoint, status, payload):

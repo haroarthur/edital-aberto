@@ -19,7 +19,7 @@ import duckdb
 
 from .collect import collect
 from .collection_record import decode, join_day, record_files, record_path, repair_tail, unjoined
-from .collection_source import BRAZIL, dates, list_page, open_filters, payload, request
+from .collection_source import BRAZIL, dates, list_page, open_filters, request
 from .pncp import client, endpoints as e
 from .pncp.identifiers import canonical_json
 from .stores import open_stores
@@ -224,7 +224,7 @@ def ask(transport, route, control=None, page=1, argument=None):
         raise Refused(f"o PNCP recusou {route} com {status}")
     if status not in {200, 204, 404, 410, 422}:
         raise OSError(f"o PNCP não respondeu {route} ({status})")
-    return payload(body) if status == 200 else None
+    return e.decode_payload(body) if status == 200 else None
 
 
 def probe(transport, day):
@@ -335,7 +335,9 @@ def find_documents(work):
                 for route, url, seen_at, status, body in map(decode, lines):
                     yield dict(route=route, url=url, seen_at=seen_at, status=status, body=body)
 
-    documents(answers(), work / "documents", work / "private", transport=None, seconds=0)
+    report = documents(answers(), work / "documents", work / "private", transport=None, seconds=0)
+    if "invalid_responses" in report:
+        say(document_discovery=report)
 
 
 def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",)):

@@ -535,3 +535,39 @@ def test_a_list_that_stays_on_a_page_fails_from_the_second_run(tmp_path, capture
     pncp.now = broken.now + timedelta(hours=1)
     machines.pncp = pncp
     assert machines.run() == 0
+
+
+@pytest.mark.parametrize('invalid', [b'<html>unavailable</html>', b'{"data": []}', b'[null]'])
+def test_invalid_document_listing_does_not_block_daily_publication(tmp_path, captures, capsys, invalid):
+    pncp = source(captures)
+    pncp.history(OPEN, (4, 0, '2026-12-22T10:00:00'), (6, 0, '2026-12-22T10:00:00'))
+    listing, items = address(OPEN, 'arquivos'), address(OPEN, 'itens?pagina=1&tamanhoPagina=500')
+    pncp.answers[listing] = 200, invalid
+    pncp.answers[items] = 200, b'[{"numeroItem":1}]'
+    machines = Machines(tmp_path, pncp, documents=('--offline-files', str(tmp_path)))
+
+    for attempt, hour in enumerate((0, 2, 4, 9), 1):
+        pncp.now = NOW + timedelta(hours=hour)
+        assert machines.run() == 0
+        assert machines.state('state.json')['pending'][OPEN]['parts']['procurement_documents'][0] == attempt
+    discoveries = [entry['document_discovery'] for line in capsys.readouterr().out.splitlines()
+                   if 'document_discovery' in (entry := json.loads(line))]
+    assert discoveries[-1]['invalid_responses'] == {'procurement_documents': 4}
+    assert machines.catalog()['days'] == ['2026-12-22']
+    from edital_aberto.tables.archive import attach_lake
+    with duckdb.connect() as db:
+        attach_lake(db, machines.store / 'public', alias='lake', read_only=True)
+        assert db.execute('SELECT has_gap FROM lake.records WHERE control = ?', [OPEN]).fetchone() == (True,)
+    first = machines.store / 'record/responses/2026/12/22.parquet'
+    assert duckdb.execute('SELECT DISTINCT status, body FROM read_parquet(?) WHERE url LIKE ?',
+                          [str(first), '%' + listing]).fetchall() == [(200, invalid)]
+    assert duckdb.execute('SELECT body FROM read_parquet(?) WHERE url LIKE ?',
+                          [str(first), '%' + items]).fetchall() == [(pncp.answers[items][1],)]
+
+    url = 'https://pncp.gov.br/pncp-api/v1/orgaos/77778819000109/compras/2026/43/arquivos/1'
+    pncp.answers[listing] = 200, capture(dict(url=url, titulo='proposta.pdf'), 'procurement_documents')['body'].encode()
+    pncp.now = NOW + timedelta(days=1)
+    assert machines.run() == 0
+    assert url in machines.state('private/documents.json')['pending']
+    assert OPEN not in machines.state('state.json')['pending']
+    assert machines.catalog()['days'] == ['2026-12-22', '2026-12-23']
