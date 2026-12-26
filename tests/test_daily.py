@@ -537,9 +537,12 @@ def test_a_list_that_stays_on_a_page_fails_from_the_second_run(tmp_path, capture
     assert machines.run() == 0
 
 
-@pytest.mark.parametrize('invalid', [b'<html>unavailable</html>', b'{"data": []}', b'[null]'])
+@pytest.mark.parametrize('invalid', [b'<html>unavailable</html>', b'{"data": []}', b'[null]', b'[{}]',
+                                     b'[{"url":"https://[broken"}]',
+                                     b'[{"url":"https://pncp.gov.br/pncp-api/v1/orgaos/77778819000109/compras/2026/43/arquivos/1","titulo":1.5}]'])
 def test_invalid_document_listing_does_not_block_daily_publication(tmp_path, captures, capsys, invalid):
     pncp = source(captures)
+    pncp.show(OPEN_LIST, [row_of(captures, OPEN)])
     pncp.history(OPEN, (4, 0, '2026-12-22T10:00:00'), (6, 0, '2026-12-22T10:00:00'))
     listing, items = address(OPEN, 'arquivos'), address(OPEN, 'itens?pagina=1&tamanhoPagina=500')
     pncp.answers[listing] = 200, invalid
@@ -571,3 +574,28 @@ def test_invalid_document_listing_does_not_block_daily_publication(tmp_path, cap
     assert url in machines.state('private/documents.json')['pending']
     assert OPEN not in machines.state('state.json')['pending']
     assert machines.catalog()['days'] == ['2026-12-22', '2026-12-23']
+
+
+def listing(*rows):
+    return json.dumps(dict(data=rows, totalRegistros=len(rows), totalPaginas=1, numeroPagina=1)).encode()
+
+
+@pytest.mark.parametrize('path, body, calls', [
+    ('/arquivos', b'[{"url":"https://pncp.gov.br/pncp-api/v1/orgaos/77778819000109/compras/2026/43/arquivos/1"}]', 12),
+    ('/arquivos', b'[null]', 11),
+    ('/arquivos', b'[{"url":"https://[broken"}]', 11),
+    ('/contratacoes/proposta', listing(None), 6),
+    ('/contratacoes/proposta', listing(dict(numeroControlePNCP=5)), 6),
+    ('/contratos/atualizacao', listing(None), 11),
+    ('/atas/atualizacao', listing(None), 11),
+])
+def test_startup_samples_only_what_it_can_read(path, body, calls, capsys):
+    def transport(url, params=None, **hooks):
+        if url.endswith(path):
+            return 200, {}, body
+        if url.endswith('/contratacoes/proposta'):
+            return 200, {}, listing(dict(numeroControlePNCP='77778819000109-1-000043/2026'))
+        return 204, {}, b''
+
+    daily.probe(transport, NOW.date())
+    assert len(capsys.readouterr().out.splitlines()) == calls

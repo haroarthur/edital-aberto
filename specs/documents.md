@@ -2,7 +2,7 @@
 
 `documents` guarda texto citável por página de todo arquivo publicado, inclusive de licitantes (C2 e C5). Lê os Parquet de respostas do dia e continua os pendentes da área privada. Prioriza as abertas pelo prazo, depois as encerradas, por fim contratos, termos e atas. Não espera pelas tabelas.
 
-A descoberta ignora respostas HTTP 200 com corpo inválido ou fora do formato do endereço. O relatório `invalid_responses` conta essas respostas por rota. Uma lista inválida não substitui a última lista válida nem retira arquivos pendentes. A coleta mantém a resposta no registro e volta a pedir as partes que não conseguiu ler.
+A descoberta ignora respostas HTTP 200 com corpo inválido ou fora do formato do endereço. O relatório `invalid_responses` conta essas respostas por rota. Uma lista inválida não substitui a última lista válida nem retira arquivos pendentes. Numa lista de arquivos, cada linha precisa de um endereço `https` e, se tiver título, de um título em texto; senão a lista inteira é inválida também para a coleta, que a pede de novo, e para as tabelas, que a declaram como lacuna. A coleta mantém a resposta no registro e volta a pedir as partes que não conseguiu ler.
 
 ```sh
 edital-aberto documents REGISTRO PRIVADO RESPOSTAS.parquet --offline-files COPIAS

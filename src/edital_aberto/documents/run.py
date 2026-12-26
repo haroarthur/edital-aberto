@@ -46,7 +46,7 @@ def discover(responses, pending):
         # A comparison may omit a body it already knows. That is not a bad response.
         if row['status'] != 200 or row['body'] is None or route not in DISCOVERY_ROUTES:
             continue
-        disposition, rows, _ = payload_rows(REGISTRY[route], 200, decode_payload(row['body']))
+        disposition, rows, _ = payload_rows(REGISTRY[route], 200, decode_payload(row['body']), paged=False)
         if disposition not in {'ok', 'empty'}:
             invalid[route] += 1
             continue
@@ -71,7 +71,7 @@ def discover(responses, pending):
         active = set()
         for document in documents:
             url = document.get('url') or document.get('uri')
-            match = source(url) if isinstance(url, str) and url else None
+            match = source(url)
             if document.get('statusAtivo') is False or not match or not match.group().rsplit('/', 1)[-1].isdigit():
                 continue
             cnpj, kind, year, sequence = match.groups()
