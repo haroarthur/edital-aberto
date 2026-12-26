@@ -385,10 +385,10 @@ class Collector:
                 if status in (NOT_SERVED | {204}) and page != 1:
                     return None
                 if status == 200:
-                    end = e.party_page_end(answer, page)
-                    if end is None or last is not None and end != last:
+                    totals = e.party_page_totals(answer, page)
+                    if totals is None or last is not None and totals != last:
                         return None
-                    last = end
+                    last = totals
             disposition, received, more = e.payload_rows(e.REGISTRY[route], status, answer)
             if disposition not in {"ok", "empty"}:
                 return [] if status in NOT_SERVED else None

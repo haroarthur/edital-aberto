@@ -275,7 +275,7 @@ def test_a_question_does_not_hold_every_item_in_memory(food, monkeypatch):
 
 
 def test_current_rows_count_each_record_once(sergipe):
-    """specs/mcp.md: one row for each captured record; PNR-133 adds no invoices or parties to these older captures."""
+    """specs/mcp.md: one row for each captured record; these older captures hold no invoices or parties."""
     root, _ = sergipe
     with duckdb.connect() as db:
         load_extensions(db)
@@ -1197,6 +1197,8 @@ def test_every_field_pncp_sent_has_a_dictionary_row():
         for record in body.get('data', [body]) if isinstance(body, dict) else body:
             seen |= {(ROUTES[route], path) for path in paths(record)}
     assert len(seen) > 150 and not seen - known and all(row['meaning'] for row in FIELDS)
+    # An unquoted comma in a meaning cuts it and moves the rest into the source.
+    assert not any(None in row for row in FIELDS)
 
 
 def test_typed_columns_hold_every_value_pncp_sent(sergipe):

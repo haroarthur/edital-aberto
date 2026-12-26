@@ -31,7 +31,8 @@ def named(kind, record):
 
 def shaped(kind, source, extra=''):
     """SQL for the rows of one kind with the typed columns of its entity beside the whole record."""
-    fields = [row for row in FIELDS if row['entity'] == kind and row['column']]
+    # A column without a PNCP field is one the source rows already bring.
+    fields = [row for row in FIELDS if row['entity'] == kind and row['column'] and row['field']]
     paths, columns = [], []
     if kind == 'invoice':
         source = f"(SELECT *, try_cast(data->>'jsonResponseNFe' AS JSON) AS nfe FROM {source})"
@@ -75,5 +76,6 @@ def views():
                       i.url, i.seen_at, item.value::VARCHAR AS data, i.entity AS invoice_entity
                    FROM invoice i, LATERAL json_each(i.itensNotaFiscal) item
                    WHERE i.situacaoItensNotaFiscal = 'informados')"""
-    return (f'CREATE OR REPLACE TEMP VIEW invoice_item AS {shaped("invoice_item", products, extra=", invoice_entity")};\n'
+    rows = shaped('invoice_item', products, extra=', invoice_entity')
+    return (f'CREATE OR REPLACE TEMP VIEW invoice_item AS SELECT * EXCLUDE (kind) FROM ({rows});\n'
             + files(__package__).joinpath('views.sql').read_text(encoding='utf-8'))

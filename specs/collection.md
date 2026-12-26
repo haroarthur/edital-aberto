@@ -111,7 +111,7 @@ Um evento de exclusão também manda ler a parte: só a resposta nova do mesmo e
 
 Medido: em 22 de dezembro de 2026 mudaram 11.448 contratações, 11.008 contratos e 3.011 atas. No último ano o PNCP publicou 2.079.565 contratos, 5.697 por dia, e cerca de 1.445.000 contratações.
 
-Projetado para o acervo completo, em chamadas no dia médio: resultados de item, 22.400; arquivos, 17.900; contratos e atas, 13.400; históricos, 5.100; itens, 3.100; listas e comparações, 1.700. Total: 63.600, com base em 200 contratações, 20 contratos e 10 atas. Essa conta não tem as listas de arquivos das contratações e das atas, cerca de 4.800 por dia (projetado de 231 históricos de contratação e 10 de ata). A incerteza é grande: 22 de dezembro pediria 78.000, entre 60.000 e 101.000.
+Projetado para o acervo completo, em chamadas no dia médio: resultados de item, 22.400; arquivos, 17.900; contratos e atas, 13.400; históricos, 5.100; itens, 3.100; listas e comparações, 1.700. Total: 63.600, com base em 200 contratações, 20 contratos e 10 atas. Essa conta não tem as listas de arquivos das contratações e das atas, cerca de 4.800 por dia (projetado de 231 históricos de contratação e 10 de ata), nem as notas de contrato e os órgãos de ata, no máximo cerca de 3.300 por dia (projetado de 11.008 contratos e 3.011 atas mudados em 22 de dezembro). A incerteza é grande: 22 de dezembro pediria 78.000, entre 60.000 e 101.000.
 
 O orçamento por idade do acervo e tipo de dia, da chamada à recuperação, está em [architecture.md](architecture.md#orçamento).
 
