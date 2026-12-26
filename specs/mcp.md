@@ -89,6 +89,9 @@ O orçamento do acervo está em [arquitetura](architecture.md#orçamento). Cada 
 | `query` nacional, 120 dias | 365 dias (990,5 MB) | 376.032 | 40,58 MB | 383 | 8,56 s |
 | `search` nacional, 120 dias | 365 dias (990,5 MB) | 376.032 | 240,97 MB | 359 | 14,07 s |
 | `query` nacional, 365 dias | 365 dias (990,5 MB) | 1.144.275 | 45,90 MB | 418 | estourou 1 GB de memória |
+| `search` abertas nacional (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 5.373 | 16,74 MB | 156 | 9,30 s |
+| `query` nacional, 30 dias (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 87.937 | 32,45 MB | 290 | 8,27 s |
+| `search` nacional, 30 dias (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 87.937 | 79,68 MB | 338 | 11,90 s |
 
 O pacote `.mcpb` único tem cerca de 35 KB. Cada frase a seguir é uma execução nas máquinas do GitHub, sem Python no caminho: no Mac Intel baixou 38,5 MB (21,5 MiB de Python e 15,2 MiB de DuckDB), gravou 109 MB de Python e ambiente em disco, mais 91 MB de cache, e usou 129 MB de memória ao responder, em 4,8 s; no Mac Apple silicon baixou 37,2 MB (21,9 MiB e 13,6 MiB), gravou 106 MB de Python e ambiente, mais 83 MB de cache, e usou 138 MB de memória, em 1,7 s; no Windows baixou 35,4 MB (21,4 MiB de Python e 12,4 MiB de DuckDB), gravou 103 MB de Python e ambiente, mais 78 MB de cache, e usou 125 MB de memória, em 6,0 s. Na primeira consulta, o DuckDB baixa ainda as extensões `ducklake` e `httpfs` para a pasta de cache local.
 
