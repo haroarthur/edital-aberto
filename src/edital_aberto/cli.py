@@ -83,7 +83,7 @@ def main(argv=None):
             return 1
         if output["stop"] == "keyboard_interrupt":
             return 130
-    return 0
+    return int(bool(output.get('reader_failed')))
 
 
 if __name__ == "__main__":

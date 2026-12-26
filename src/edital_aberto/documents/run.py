@@ -212,7 +212,7 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
     # The budget is replaced from these, so they are what each file took on this machine.
     usage = dict(downloaded_bytes=0, download_seconds=0.0, read_seconds=0.0, peak_temporary_bytes=0,
                  pages=dict(native=0, image=0, unread=0))
-    finished = []
+    finished, errors, readable = [], Counter(), False
     for url in sorted(jobs, key=priority):
         if time.monotonic() >= deadline:
             break
@@ -227,7 +227,7 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                 receipt = json.loads(file.readline())
         else:
             original = stored if stored.is_file() else candidate
-            status, checksum, rows, cut = 200, None, [], False
+            status, checksum, rows, cut, error_name = 200, None, [], False, None
             try:
                 if not original.exists():
                     asked = time.monotonic()
@@ -257,6 +257,13 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                             with until(deadline):
                                 for row in read(original, Path(work), ocr):
                                     rows.append(row)
+                        except Exception as error:
+                            # No file may stop the queue, whatever it makes a reader raise. KeyboardInterrupt,
+                            # SystemExit and OutOfTime are not Exceptions.
+                            error_name = f'{type(error).__module__}.{type(error).__qualname__}'.removeprefix('builtins.')
+                            errors[error_name] += 1
+                            rows.append(dict(method='unread', error=error_name))
+                            print(f'::warning::a leitura de um arquivo falhou com {error_name}: {url}', flush=True)
                         finally:
                             usage['read_seconds'] += time.monotonic() - asked
                             # A package's files stay expanded until the whole of it is read.
@@ -271,6 +278,8 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                 break
             if cut:
                 rows.append(dict(method='unread', error='TimeLimit'))
+            if checksum:
+                readable = readable or not error_name or any(row['method'] != 'unread' for row in rows)
             for row in rows if checksum else ():
                 usage['pages'][row['method']] += 1
             weak = any(row['method'] != 'native' for row in rows)
@@ -300,5 +309,11 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
     with (done / f'{now:%Y-%m}.bin').open('ab') as file:
         file.write(b''.join(finished))
     report['pending'] = len(pending)
+    if errors:
+        report['read_errors'] = dict(errors)
+        # One bad file among others is a gap. When none could be read, suspect the reader.
+        if not readable:
+            report['reader_failed'] = True
+            print('::error::nenhum arquivo tentado nesta execução pôde ser lido', flush=True)
     report['usage'] = usage | spent(cpu) | dict(seconds=time.monotonic() - started)
     return report

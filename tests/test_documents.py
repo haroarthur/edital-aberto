@@ -2,6 +2,7 @@
 import io
 import json
 import re
+import struct
 import subprocess
 import time
 import zipfile
@@ -217,7 +218,6 @@ def test_retention_evicts_the_oldest_available_original(tmp_path):
 
 
 def test_broken_xls_is_marked_unread(tmp_path):
-    import struct
     from edital_aberto.documents.readers import read
 
     # Minimal BIFF8 Workbook stream: BOF (0x0809), SST (0x00FC) claiming 2 unique strings
@@ -369,3 +369,95 @@ def test_invalid_responses_do_not_replace_the_last_valid_file_listing(tmp_path):
 
     report = run([dict(invalid, body='[]')], folder, private, transport=None, seconds=0)
     assert report['pending'] == 0 and 'invalid_responses' not in report
+
+
+def damaged_workbook():
+    """The recorded budget workbook with the first bytes of one compressed sheet overwritten."""
+    path, _ = recorded_file('*Planilhas_orcamento.zip')
+    with zipfile.ZipFile(path) as package:
+        data = bytearray(package.read(next(name for name in package.namelist() if 'Planilha_Multipla' in name)))
+    with zipfile.ZipFile(io.BytesIO(data)) as workbook:
+        start = workbook.getinfo('xl/worksheets/sheet1.xml').header_offset
+    name_length, extra_length = struct.unpack_from('<HH', data, start + 26)
+    start += 30 + name_length + extra_length
+    data[start:start + 4] = b'\xff' * 4
+    return bytes(data)
+
+
+def documents_command(tmp_path, *contents):
+    """The real command over one listing of these files; calling it again is the next run."""
+    listing = 'https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos'
+    offline = tmp_path / 'offline'
+    offline.mkdir()
+    urls = [f'{listing}/{number}' for number in range(1, len(contents) + 1)]
+    for url, content in zip(urls, contents):
+        (offline / sha256(url.encode()).hexdigest()).write_bytes(content)
+    response = capture(dict(url=urls[0], titulo='anexo'), 'procurement_documents')
+    response['body'] = json.dumps([{'url': url} for url in urls])
+    responses = tmp_path / 'responses.parquet'
+    parquet.write_table(pa.Table.from_pylist([response]), responses)
+    args = ['documents', str(tmp_path / 'record'), str(tmp_path / 'private'), str(responses),
+            '--offline-files', str(offline)]
+    return urls, lambda: main(args)
+
+
+def test_a_file_that_breaks_the_reader_is_marked_and_the_next_ones_are_read(tmp_path, capsys):
+    """specs/documents.md: any error from one file marks only it, and the run goes on."""
+    first, _ = recorded_file('*1.DFD.pdf')
+    last, _ = recorded_file('*DELTA_COMERCIO001.pdf')
+    damaged = damaged_workbook()
+    urls, command = documents_command(tmp_path, first.read_bytes(), damaged, last.read_bytes())
+    assert command() == 0
+    *warnings, report = capsys.readouterr().out.splitlines()
+    assert warnings == [f'::warning::a leitura de um arquivo falhou com zlib.error: {urls[1]}']
+    report = json.loads(report)
+    assert report['read_errors'] == {'zlib.error': 1}
+    assert (report['read'], report['pending'], report['gaps']) == (3, 0, 1)
+    records = {receipt['url']: (receipt, rows) for receipt, *rows in published(tmp_path / 'record')}
+    assert sorted(records) == urls
+    receipt, rows = records[urls[1]]
+    assert receipt['retained'] and [(row['method'], row['error']) for row in rows] == [('unread', 'zlib.error')]
+    assert (tmp_path / 'private' / sha256(urls[1].encode()).hexdigest()).read_bytes() == damaged
+    for url in (urls[0], urls[2]):
+        assert {row['method'] for row in records[url][1]} == {'native'}
+
+
+@pytest.mark.parametrize('read_in_part', [False, True])
+def test_the_run_fails_only_when_no_file_in_it_could_be_read(tmp_path, capsys, read_in_part):
+    """specs/documents.md: an error with nothing read points at the reader; a package read up to the error does not."""
+    content = damaged_workbook()
+    if read_in_part:
+        pdf, _ = recorded_file('*1.DFD.pdf')
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w') as package:
+            package.write(pdf, 'DFD.pdf')
+            package.writestr('planilha.xlsx', content)
+        content = data.getvalue()
+    _, command = documents_command(tmp_path, content)
+    assert command() == (0 if read_in_part else 1)
+    assert ('::error::' in capsys.readouterr().out) is not read_in_part
+    [[_, *rows]] = published(tmp_path / 'record')
+    assert (rows[-1]['method'], rows[-1]['error']) == ('unread', 'zlib.error')
+    assert ('native' in {row['method'] for row in rows[:-1]}) is read_in_part
+    # The file is recorded, so the next run does not try it again.
+    assert command() == 0
+
+
+@pytest.mark.parametrize('interruption', [KeyboardInterrupt, SystemExit])
+def test_an_interrupted_reading_is_not_recorded_as_a_bad_file(tmp_path, interruption):
+    """specs/documents.md: an interruption is not an error of the file."""
+    path = next(FIXTURES.glob('*proposal-page-1.pdf'))
+    doc = dict(url='https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos/16',
+               titulo='proposta.pdf')
+
+    class Interrupted:
+        name = 'tesseract'
+
+        @property
+        def version(self):
+            raise interruption
+
+    with pytest.raises(interruption):
+        run([capture(doc, 'procurement_documents')], tmp_path / 'record', tmp_path / 'private', ocr=Interrupted(),
+            transport=lambda url: (200, {}, path.read_bytes()))
+    assert published(tmp_path / 'record') == []
