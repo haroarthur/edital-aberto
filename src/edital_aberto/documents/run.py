@@ -3,10 +3,12 @@ import os
 import re
 import resource
 import shutil
+import signal
 import sys
 import tempfile
 import time
 from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -143,6 +145,29 @@ def read_again(receipts):
     return jobs
 
 
+class OutOfTime(BaseException):
+    """Not an Exception, so that no reader takes it for a file it cannot read."""
+
+
+@contextmanager
+def until(deadline):
+    """Interrupt what runs inside, wherever it is, when the deadline arrives."""
+    if deadline == float('inf'):
+        yield
+        return
+
+    def expire(*_):
+        raise OutOfTime
+
+    previous = signal.signal(signal.SIGALRM, expire)
+    signal.setitimer(signal.ITIMER_REAL, max(deadline - time.monotonic(), .001))
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
 def spent(cpu):
     """What this process and the programs it ran, such as the OCR, have taken."""
     own, children = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -177,7 +202,8 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
     def priority(url):
         doc = jobs[url]
         end = instant(doc['deadline']) if doc.get('deadline') else now
-        return (2 if doc['deferred'] else 0 if end > now else 1, end, url)
+        # A file that ran out of time goes ahead of the others, or behind them when a whole run could not download it.
+        return (doc.get('turn', 0), 2 if doc['deferred'] else 0 if end > now else 1, end, url)
 
     jobs = read_again(receipts) | kept if reread else pending
     report = dict(read=0, pending=0, gaps=0)
@@ -201,32 +227,50 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                 receipt = json.loads(file.readline())
         else:
             original = stored if stored.is_file() else candidate
-            status = 200
-            if not original.exists():
-                asked = time.monotonic()
-                status, _, body = transport(url)
-                usage['download_seconds'] += time.monotonic() - asked
-                if status == 200:
-                    usage['downloaded_bytes'] += len(body)
-                    atomic(candidate, body)
-                elif status not in {404, 410, 422} or reread:
+            status, checksum, rows, cut = 200, None, [], False
+            try:
+                if not original.exists():
+                    asked = time.monotonic()
+                    with until(deadline):
+                        status, _, body = transport(url)
+                    usage['download_seconds'] += time.monotonic() - asked
+                    if status == 200:
+                        usage['downloaded_bytes'] += len(body)
+                        atomic(candidate, body)
+                    elif status not in {404, 410, 422} or reread:
+                        report['gaps'] += 1
+                        continue
+                checksum = hash_arquivo(original) if status == 200 else None
+                if reread and checksum != doc['sha256']:
+                    candidate.unlink(missing_ok=True)
                     report['gaps'] += 1
                     continue
-            checksum = hash_arquivo(original) if status == 200 else None
-            if reread and checksum != doc['sha256']:
+                size = original.stat().st_size if checksum else None
+                base = dict(url=url, control=doc['control'], title=doc['title'], at=now.isoformat(), attempt=attempt,
+                            sha256=checksum, size=size)
+                if not checksum:
+                    rows.append(dict(method='unread', error=f'HTTP {status}'))
+                else:
+                    with tempfile.TemporaryDirectory(dir=folder) as work:
+                        asked = time.monotonic()
+                        try:
+                            with until(deadline):
+                                for row in read(original, Path(work), ocr):
+                                    rows.append(row)
+                        finally:
+                            usage['read_seconds'] += time.monotonic() - asked
+                            # A package's files stay expanded until the whole of it is read.
+                            expanded = sum(path.stat().st_size for path in Path(work).rglob('*') if path.is_file())
+                            usage['peak_temporary_bytes'] = max(usage['peak_temporary_bytes'], size + expanded)
+            except OutOfTime:
+                cut = True
+            # A file started late gets a whole run next. One that had it keeps what was read, if it arrived at all.
+            if cut and (report['read'] or not checksum):
+                doc['turn'] = -1 if report['read'] or report['gaps'] else 1
                 candidate.unlink(missing_ok=True)
-                report['gaps'] += 1
-                continue
-            size = original.stat().st_size if checksum else None
-            base = dict(url=url, control=doc['control'], title=doc['title'], at=now.isoformat(), attempt=attempt,
-                        sha256=checksum, size=size)
-            with tempfile.TemporaryDirectory(dir=folder) as work:
-                asked = time.monotonic()
-                rows = list(read(original, Path(work), ocr)) if checksum else [dict(method='unread', error=f'HTTP {status}')]
-                usage['read_seconds'] += time.monotonic() - asked
-                # A package's files stay expanded until the whole of it is read.
-                expanded = sum(path.stat().st_size for path in Path(work).rglob('*') if path.is_file())
-                usage['peak_temporary_bytes'] = max(usage['peak_temporary_bytes'], (size or 0) + expanded)
+                break
+            if cut:
+                rows.append(dict(method='unread', error='TimeLimit'))
             for row in rows if checksum else ():
                 usage['pages'][row['method']] += 1
             weak = any(row['method'] != 'native' for row in rows)

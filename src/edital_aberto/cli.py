@@ -53,7 +53,7 @@ def main(argv=None):
     source.add_argument("--pncp", action="store_true", help="permitir chamadas ao PNCP")
     source.add_argument("--offline-files", type=Path, help="ler cópias locais, sem rede")
     docs.add_argument("--reread", action="store_true", help="acrescentar uma leitura dos arquivos fracos; os Parquet dados são então os de pages")
-    docs.add_argument("--seconds", type=int, help="tempo para iniciar leituras, em segundos")
+    docs.add_argument("--seconds", type=int, help="tempo da leitura, em segundos")
     collection = modes.add_parser("collect", help="coletar listas fechadas e alterações do PNCP")
     collection.add_argument("directory", type=Path, metavar="pasta")
     collection.add_argument("--day", type=date.fromisoformat, help="último dia fechado a coletar; na primeira execução, o início do acervo (padrão: ontem em Brasília)")

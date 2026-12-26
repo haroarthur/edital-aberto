@@ -148,6 +148,53 @@ def test_a_reading_says_what_it_took(tmp_path):
         assert usage[took] > 0, took
 
 
+class Stalled:
+    """A reading that outlasts its run, as a long scan does."""
+    name, version = 'tesseract', 'stalled'
+
+    def __call__(self, image):
+        time.sleep(30)
+        return ''
+
+
+@pytest.mark.parametrize('stalls', ['reading', 'download'])
+def test_a_file_longer_than_the_reading_time_neither_overruns_it_nor_holds_the_queue(tmp_path, stalls):
+    """specs/documents.md: the reading ends at its time. The cut file goes first once, then keeps what was read, or
+    waits behind the others when it could not even be downloaded."""
+    base = 'https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos'
+    native, scan = next(FIXTURES.glob('*1.DFD.pdf')), next(FIXTURES.glob('*proposal-page-1.pdf'))
+    files = {f'{base}/1': native, f'{base}/2': scan, f'{base}/0': native}
+    listings = {url: capture(dict(url=url, titulo=path.name), 'procurement_documents') | dict(url=f'{url}?lista')
+                for url, path in files.items()}
+    folder, private = tmp_path / 'record', tmp_path / 'private'
+
+    def transport(url):
+        if stalls == 'download' and url.endswith('/2'):
+            time.sleep(30)
+        return 200, {}, files[url].read_bytes()
+
+    def reading(responses):
+        began = time.monotonic()
+        report = run(responses, folder, private, transport=transport, ocr=Stalled(), seconds=1)
+        assert time.monotonic() - began < 10
+        return report['read'], report['pending']
+
+    assert reading([listings[f'{base}/1'], listings[f'{base}/2']]) == (1, 1)
+    assert [rows[0]['url'] for rows in published(folder)] == [f'{base}/1']
+    # A file that would sort ahead of the cut one arrives before the next run.
+    again = reading([listings[f'{base}/0']])
+    late = [rows for rows in published(folder) if rows[0]['url'] == f'{base}/2']
+    if stalls == 'download':
+        assert again == (0, 2) and not late
+        assert reading([]) == (1, 1)
+        assert {rows[0]['url'] for rows in published(folder)} == {f'{base}/0', f'{base}/1'}
+        return
+    assert again == (1, 1)
+    [[receipt, *rows]] = late
+    assert receipt['retained'] and [(row['method'], row['error']) for row in rows] == [('unread', 'TimeLimit')]
+    assert (private / sha256(f'{base}/2'.encode()).hexdigest()).read_bytes() == files[f'{base}/2'].read_bytes()
+
+
 def test_retention_evicts_the_oldest_available_original(tmp_path):
     first, removed = recorded_file('*edital76_2025.pdf')
     second, available = recorded_file('*DELTA_COMERCIO001.pdf')
