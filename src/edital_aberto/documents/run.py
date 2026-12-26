@@ -202,8 +202,8 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
     def priority(url):
         doc = jobs[url]
         end = instant(doc['deadline']) if doc.get('deadline') else now
-        # A file that the last run had no time to finish goes first, so that it gets a whole run.
-        return (not doc.get('interrupted'), 2 if doc['deferred'] else 0 if end > now else 1, end, url)
+        # A file that ran out of time goes ahead of the others, or behind them when a whole run could not download it.
+        return (doc.get('turn', 0), 2 if doc['deferred'] else 0 if end > now else 1, end, url)
 
     jobs = read_again(receipts) | kept if reread else pending
     report = dict(read=0, pending=0, gaps=0)
@@ -266,8 +266,7 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                 cut = True
             # A file started late gets a whole run next. One that had it keeps what was read, if it arrived at all.
             if cut and (report['read'] or not checksum):
-                if report['read']:
-                    doc['interrupted'] = True
+                doc['turn'] = -1 if report['read'] or report['gaps'] else 1
                 candidate.unlink(missing_ok=True)
                 break
             if cut:

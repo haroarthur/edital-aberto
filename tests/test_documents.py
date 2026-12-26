@@ -159,7 +159,8 @@ class Stalled:
 
 @pytest.mark.parametrize('stalls', ['reading', 'download'])
 def test_a_file_longer_than_the_reading_time_neither_overruns_it_nor_holds_the_queue(tmp_path, stalls):
-    """specs/documents.md: the reading ends at its time. The cut file goes first once, then keeps what was read."""
+    """specs/documents.md: the reading ends at its time. The cut file goes first once, then keeps what was read, or
+    waits behind the others when it could not even be downloaded."""
     base = 'https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos'
     native, scan = next(FIXTURES.glob('*1.DFD.pdf')), next(FIXTURES.glob('*proposal-page-1.pdf'))
     files = {f'{base}/1': native, f'{base}/2': scan, f'{base}/0': native}
@@ -185,6 +186,8 @@ def test_a_file_longer_than_the_reading_time_neither_overruns_it_nor_holds_the_q
     late = [rows for rows in published(folder) if rows[0]['url'] == f'{base}/2']
     if stalls == 'download':
         assert again == (0, 2) and not late
+        assert reading([]) == (1, 1)
+        assert {rows[0]['url'] for rows in published(folder)} == {f'{base}/0', f'{base}/1'}
         return
     assert again == (1, 1)
     [[receipt, *rows]] = late
