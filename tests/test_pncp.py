@@ -157,6 +157,8 @@ def test_client_stops_at_the_first_certificate_verification_failure(tmp_path, mo
     context = SSLContext(PROTOCOL_TLS_SERVER)
     context.load_cert_chain(certificate, key)
     monkeypatch.setenv("SSL_CERT_FILE", str(certificate))
+    # OpenSSL built by Nix reads this variable before SSL_CERT_FILE.
+    monkeypatch.delenv("NIX_SSL_CERT_FILE", raising=False)
     monkeypatch.setattr(client, "_NO_REDIRECT", build_opener(client.NoRedirect()))
     attempts = []
     with HTTPServer(("127.0.0.1", 0), BaseHTTPRequestHandler) as server:
