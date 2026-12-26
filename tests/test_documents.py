@@ -244,6 +244,7 @@ def readable_word():
                                      'strong-zip-protected-member.xlsx'])
 @pytest.mark.parametrize('space_available', [True, False])
 def test_protected_office_member_does_not_stop_the_reader(tmp_path, fixture, space_available):
+    """A password-protected part of an Office file makes that file unread, and the reader goes on to the next one."""
     protected = (FIXTURES / fixture).read_bytes()
     listing = 'https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos'
     locked_url, readable_url = f'{listing}/1', f'{listing}/2'
@@ -260,6 +261,7 @@ def test_protected_office_member_does_not_stop_the_reader(tmp_path, fixture, spa
     result = run([response], dest, private, transport=transport,
                  limit=len(protected) if space_available else len(protected) - 1)
     assert downloads == [locked_url, readable_url]
+    del result['usage']
     assert result == dict(read=2, pending=0, gaps=1)
     records = {receipt['url']: (receipt, page) for receipt, page in published(dest)}
     receipt, page = records[locked_url]
