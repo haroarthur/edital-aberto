@@ -66,7 +66,7 @@ Sem período, `search` e `query` leem só as abertas. Com `since`, e `until` se 
 - `search` põe em cada item encontrado até cinco vencedores, com preço unitário, unidade, quantidade, data e `tipo`. Para procurar por vencedor, use `query`.
 - O programa não soma nem tira média de preços. A descrição de `query` manda o assistente agrupar por `tipo` e `unidadeMedida`; o SQL que ele escreve não é conferido.
 
-**Limite.** Uma pergunta por período lê até 120 dias. Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional abaixo (limite de 1 GB de memória do leitor e 0,1 s por pedido HTTP): em um acervo de um ano com descrições e objetos recombinados, 120 dias respondem em 8,56 s (`query`) e 14,07 s (`search`), enquanto 365 dias estouram 1 GB de memória.
+**Limite.** Uma pergunta por período lê até 120 dias. Um período maior é recusado antes de ler os arquivos de dados, informando o `since` mais antigo que cabe. O limite vem das medições em escala nacional abaixo (limite de 1 GB de memória do leitor e 0,1 s por pedido HTTP): em um acervo de um ano com descrições e objetos recombinados, 120 dias respondem em 8,69 s (`query`) e 14,81 s (`search`), enquanto 365 dias estouram 1 GB de memória.
 
 ## Instalação
 
@@ -78,20 +78,20 @@ O orçamento do acervo está em [arquitetura](architecture.md#orçamento). Cada 
 
 | Pergunta | Acervo | Licitações | Baixa | Pedidos HTTP | Tempo (0,1 s/pedido) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `search` abertas nacional | 47 dias (126,2 MB) | 31.202 | 33,17 MB | 89 | 7,34 s |
-| `query` nacional, 30 dias | 47 dias (126,2 MB) | 93.516 | 13,02 MB | 115 | 5,08 s |
-| `search` nacional, 30 dias | 47 dias (126,2 MB) | 93.516 | 68,04 MB | 122 | 8,31 s |
-| `search` abertas (prazos reais, 41 meses futuros; texto repetido) | 2 dias nacionais (224,3 MB) | 22.558 | 14,77 MB | 417 | 10,61 s |
-| `search` abertas nacional | 365 dias (990,5 MB) | 31.250 | 34,12 MB | 103 | 7,67 s |
-| `query` nacional, 30 dias | 365 dias (990,5 MB) | 94.076 | 27,79 MB | 152 | 5,67 s |
-| `search` nacional, 30 dias | 365 dias (990,5 MB) | 94.076 | 84,04 MB | 156 | 9,29 s |
-| `query` nacional, 90 dias | 365 dias (990,5 MB) | 281.933 | 36,33 MB | 306 | 7,57 s |
-| `query` nacional, 120 dias | 365 dias (990,5 MB) | 376.032 | 40,58 MB | 383 | 8,56 s |
-| `search` nacional, 120 dias | 365 dias (990,5 MB) | 376.032 | 240,97 MB | 359 | 14,07 s |
-| `query` nacional, 365 dias | 365 dias (990,5 MB) | 1.144.275 | 45,90 MB | 418 | estourou 1 GB de memória |
-| `search` abertas nacional (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 5.373 | 16,74 MB | 156 | 9,45 s |
-| `query` nacional, 30 dias (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 87.937 | 32,47 MB | 293 | 8,26 s |
-| `search` nacional, 30 dias (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 87.937 | 79,82 MB | 342 | 11,70 s |
+| `search` abertas nacional | 47 dias (125,7 MB) | 31.202 | 33,33 MB | 92 | 7,31 s |
+| `query` nacional, 30 dias | 47 dias (125,7 MB) | 93.516 | 13,03 MB | 115 | 5,11 s |
+| `search` nacional, 30 dias | 47 dias (125,7 MB) | 93.516 | 68,21 MB | 126 | 8,48 s |
+| `search` abertas (prazos reais, 41 meses futuros; texto repetido) | 2 dias nacionais (184,2 MB) | 22.558 | 17,16 MB | 600 | 13,64 s |
+| `search` abertas nacional | 365 dias (983,0 MB) | 31.250 | 30,19 MB | 102 | 8,66 s |
+| `query` nacional, 30 dias | 365 dias (983,0 MB) | 94.076 | 27,92 MB | 152 | 6,06 s |
+| `search` nacional, 30 dias | 365 dias (983,0 MB) | 94.076 | 88,91 MB | 163 | 9,39 s |
+| `query` nacional, 90 dias | 365 dias (983,0 MB) | 281.933 | 36,51 MB | 305 | 7,70 s |
+| `query` nacional, 120 dias | 365 dias (983,0 MB) | 376.032 | 40,77 MB | 380 | 8,69 s |
+| `search` nacional, 120 dias | 365 dias (983,0 MB) | 376.032 | 247,66 MB | 369 | 14,81 s |
+| `query` nacional, 365 dias | 365 dias (983,0 MB) | 1.144.275 | 44,28 MB | 418 | estourou 1 GB de memória |
+| `search` abertas nacional (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 5.373 | 16,74 MB | 156 | 9,75 s |
+| `query` nacional, 30 dias (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 87.937 | 32,39 MB | 291 | 8,34 s |
+| `search` nacional, 30 dias (após 12 dias diários, regra de 10%) | 365 dias (2,74 GB, 178 arquivos / 59 exclusões) | 87.937 | 79,83 MB | 343 | 12,16 s |
 
 O pacote `.mcpb` único tem cerca de 35 KB. Cada frase a seguir é uma execução nas máquinas do GitHub, sem Python no caminho: no Mac Intel baixou 38,5 MB (21,5 MiB de Python e 15,2 MiB de DuckDB), gravou 109 MB de Python e ambiente em disco, mais 91 MB de cache, e usou 129 MB de memória ao responder, em 4,8 s; no Mac Apple silicon baixou 37,2 MB (21,9 MiB e 13,6 MiB), gravou 106 MB de Python e ambiente, mais 83 MB de cache, e usou 138 MB de memória, em 1,7 s; no Windows baixou 35,4 MB (21,4 MiB de Python e 12,4 MiB de DuckDB), gravou 103 MB de Python e ambiente, mais 78 MB de cache, e usou 125 MB de memória, em 6,0 s. Na primeira consulta, o DuckDB baixa ainda as extensões `ducklake` e `httpfs` para a pasta de cache local.
 
