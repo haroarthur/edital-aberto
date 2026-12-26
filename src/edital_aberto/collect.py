@@ -71,6 +71,7 @@ class Collector:
             self.state["intervals"] = {}
         self.intervals = self.state.setdefault("intervals", {})
         self.stopped_before = {key: scan.get("stopped") for key, scan in self.state["scans"].items()}
+        self.silent_before = self.state.get("silent", False)
 
     @cached_property
     def index(self):
@@ -496,6 +497,9 @@ class Collector:
                 self.log.flush()
                 os.fsync(self.log.fileno())
         size = Path(self.log.name).stat().st_size
+        # A run that made no call that counts keeps what the one before it found.
+        if self.answered or self.unanswered:
+            self.state["silent"] = not self.answered
         record.save_state(self.state_file, self.state)
         # Only now can a log enter the record, because the state has what it saw. The oldest goes first: a kill between
         # two of them then leaves only answers newer than any the next day of the record can already have.
@@ -518,7 +522,7 @@ class Collector:
                  and all(state["closed"].get(scope, "") >= day for scope in LINKED_SCOPES))
         return dict(
             day=day, ready_to_join=ready, stop=stopped, certificate=certificate, lists=state["lists"],
-            silent=self.unanswered and not self.answered, stuck=self.stuck,
+            silent=self.unanswered and not self.answered, silent_before=self.silent_before, stuck=self.stuck,
             linked_lists_waiting_for=waiting, comparisons=state["comparisons"], open=state["open"], month=state["month"],
             scans={key: dict(next_page=scan["page"], distinct=len(scan["seen"]), total=scan["total"])
                    for key, scan in state["scans"].items()},

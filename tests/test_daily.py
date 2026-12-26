@@ -498,9 +498,15 @@ def test_a_weak_reading_without_its_original_is_read_again_from_the_record(tmp_p
     assert report["read"] == 1 and len(list((folder / "pages").glob("*.jsonl"))) == 2
 
 
-def test_a_run_that_pncp_never_answers_fails(tmp_path, captures, capsys):
-    """Goal: a run in which PNCP answers nothing does not show as passed."""
+def test_only_the_second_run_in_a_row_that_pncp_never_answers_fails(tmp_path, captures, capsys):
+    """specs/collection.md: one run in which PNCP answers nothing warns, the next one in a row fails, and an answer
+    starts the count again."""
     pncp = source(captures)
+    pncp.history(OPEN, (6, 0, "2026-12-22T10:00:00"))
+    files = address(OPEN, "arquivos")
+    # One part is left to ask again, so the runs of the same day call PNCP without reading a list, which would also fail
+    # for staying on a page.
+    pncp.answers[files] = 500, b""
     machines = Machines(tmp_path, pncp)
     assert machines.run() == 0
 
@@ -508,10 +514,20 @@ def test_a_run_that_pncp_never_answers_fails(tmp_path, captures, capsys):
         hooks["on_attempt"](url, -1, {}, b"", None)
         return -1, {}, b""
 
-    silent.now = NOW + timedelta(days=1)
-    machines.pncp = silent
-    assert machines.run() == 1
-    assert "::error::o PNCP não respondeu nenhuma chamada" in capsys.readouterr().out
+    def scheduled(transport, moment):
+        transport.now = moment
+        machines.pncp = transport
+        capsys.readouterr()
+        code = machines.run()
+        return code, [line for line in capsys.readouterr().out.splitlines() if line.startswith("::")]
+
+    warned = 0, ["::warning::o PNCP não respondeu nenhuma chamada"]
+    assert scheduled(silent, NOW + timedelta(hours=2)) == warned
+    assert scheduled(silent, NOW + timedelta(hours=5)) == (
+        1, ["::error::o PNCP não respondeu nenhuma chamada nesta execução nem na anterior"])
+    pncp.answers[files] = 200, b"[]"
+    assert scheduled(pncp, NOW + timedelta(hours=10)) == (0, [])
+    assert scheduled(silent, NOW + timedelta(days=1)) == warned
 
 
 def test_a_list_that_stays_on_a_page_fails_from_the_second_run(tmp_path, captures, capsys):

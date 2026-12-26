@@ -152,7 +152,7 @@ Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve 
 | Duas execuções ao mesmo tempo | na mesma pasta, a segunda é recusada. Em máquinas diferentes, gastam chamadas repetidas, e uma resposta que entra no registro depois de uma mais nova faz as tabelas voltarem ao valor antigo. O projeto roda uma coleta por vez |
 | Dia que não cabe no tempo | abertas em dia; o resto espera e aparece como atraso |
 | Certificado inválido | para e avisa |
-| Nenhuma chamada da execução é respondida | a execução aparece como falha no GitHub. Vale como resposta um 200, 204, 404, 410 ou 422; as repetições de uma parte que já virou lacuna não contam |
+| Nenhuma chamada da execução é respondida | a execução passa com um aviso no GitHub e anota no estado que ficou sem resposta. Se a anterior que chamou o PNCP também ficou, aparece como falha. Vale como resposta um 200, 204, 404, 410 ou 422, e uma só recomeça a contagem; as repetições de uma parte que já virou lacuna não contam |
 | Uma lista para na mesma página em que uma execução anterior parou | a execução aparece como falha no GitHub e nomeia a lista e a página. O que ela leu é gravado e publicado como nas outras, e a seguinte continua |
 
 ## Aceite
