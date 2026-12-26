@@ -51,7 +51,7 @@ Com o ambiente ativo, o comando `openssl` disponível e Node.js 22 ou posterior:
 
 ```sh
 python -m pip install -e '.[test]'
-python -m pytest
+python -m pytest -n auto
 node --test tests/test_mcpb.mjs
 ```
 

@@ -10,6 +10,7 @@ O pacote Python instala suas dependências separadamente. A extensão MCP declar
 | [tzdata](https://pypi.org/project/tzdata/) | Fuso horário da coleta e do acervo | Apache-2.0 |
 | [Python](https://www.python.org/) | Runtime do pacote e da extensão | PSF |
 | [pytest](https://pypi.org/project/pytest/) | Executar testes | MIT |
+| [pytest-xdist](https://pypi.org/project/pytest-xdist/) e [execnet](https://pypi.org/project/execnet/) | Executar os testes em paralelo | MIT |
 | [OpenSSL](https://www.openssl.org/) | Gerar um certificado temporário para o teste TLS local | Apache-2.0 nas versões atuais |
 | [iniconfig](https://pypi.org/project/iniconfig/) e [pluggy](https://pypi.org/project/pluggy/) | Dependências do pytest | MIT |
 | [packaging](https://pypi.org/project/packaging/) | Dependência do pytest | Apache-2.0 ou BSD-2-Clause |

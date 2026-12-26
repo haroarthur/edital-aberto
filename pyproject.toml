@@ -15,7 +15,7 @@ dependencies = ["duckdb==1.5.6", "tzdata==2026.2"]
 [project.optional-dependencies]
 documents = ["pypdfium2>=5.16,<6", "Pillow>=11", "pyarrow>=20", "libarchive-c>=5.3", "defusedxml>=0.7", "openpyxl>=3.1", "xlrd>=2"]
 daily = ["edital-aberto[documents]", "huggingface_hub>=2.8,<3"]
-test = ["pytest>=8", "edital-aberto[documents]"]
+test = ["pytest>=8", "pytest-xdist>=3.8,<4", "edital-aberto[documents]"]
 
 [project.scripts]
 edital-aberto = "edital_aberto.cli:main"

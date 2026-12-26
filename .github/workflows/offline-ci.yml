@@ -34,5 +34,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libarchive13t64 tesseract-ocr-por tesseract-ocr-osd
       - name: Build and install the package with test dependencies
         run: python -m pip install '.[test]'
+      # Otherwise each parallel worker downloads them at the same time.
+      - name: Download the DuckDB extensions
+        run: python -c "import duckdb; from edital_aberto.tables.archive import load_extensions; load_extensions(duckdb.connect(), remote=True)"
       - name: Run pytest
-        run: python -m pytest
+        run: python -m pytest -n auto
