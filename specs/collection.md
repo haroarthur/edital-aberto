@@ -58,7 +58,7 @@ Sem o estado, o registro diz quais dias estão fechados e quais partes um histó
 
 O estado é gravado como um conjunto: cada arquivo leva o nome do seu conteúdo, e `manifest.json`, que os cita, vai por último. Uma gravação cortada deixa o conjunto anterior inteiro. Uma execução morta antes de gravar perde o que leu, e a seguinte pede de novo. Os originais retidos saem da máquina antes do estado que conta com eles, e os que deram lugar a outros só são apagados depois dele. Um estado mais antigo que o último dia do registro é descartado como um estado perdido, para que respostas antigas não entrem depois de dias mais novos.
 
-O fluxo reativa a si mesmo pela API do GitHub a cada execução, para que o agendamento não pare depois de 60 dias sem atividade no repositório. Que isso reinicie a contagem não foi verificado, e nenhuma dessas áreas foi usada com uma conta real.
+O fluxo reativa a si mesmo pela API do GitHub a cada execução, para que o agendamento não pare depois de 60 dias sem atividade no repositório. Que isso reinicie a contagem não foi verificado. A coleta roda com uma conta real desde 25 de dezembro de 2026 e guarda nela o estado; até o dia 26, nenhum dia tinha sido publicado no registro nem nas tabelas.
 
 ## O que uma lista prova
 
@@ -127,7 +127,7 @@ Cada rota tem um intervalo, escrito em `pncp/endpoints.py`, para o projeto intei
 
 Uma rajada de 365 chamadas em 77 segundos chegou a 4,7 por segundo e não serve de base.
 
-**Nenhum ritmo foi provado por horas, e nenhuma chamada foi medida dos computadores do GitHub.** Uma chamada a cada 1,1 s dá 65.500 em 20 horas: cobre qualquer dia até os três meses, deixa de cobrir um dia útil aos seis e ainda cobre o dia médio do acervo completo, sem folga. A primeira semana nacional mede o que se sustenta.
+**Nenhum ritmo foi provado por horas.** Dos computadores do GitHub, as primeiras 37 execuções que coletaram, em 25 e 26 de dezembro de 2026, fizeram 68.718 chamadas sem nenhuma recusa; em três delas o PNCP não respondeu. Uma chamada a cada 1,1 s dá 65.500 em 20 horas: cobre qualquer dia até os três meses, deixa de cobrir um dia útil aos seis e ainda cobre o dia médio do acervo completo, sem folga. A primeira semana nacional mede o que se sustenta.
 
 ## Como a fonte se comporta
 
