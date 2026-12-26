@@ -1012,8 +1012,8 @@ def test_mcpb_bundle_is_cross_platform_uv_and_runs_isolated(tmp_path, sergipe):
 def test_deadline_change_moves_tender_and_its_parts_to_new_month_partition(food, site):
     """When a tender's deadline moves to a later month, its purchase and previously read items move to the new partition and old months are skipped."""
     folder = food / 'published'
-    # Add two January tenders bracketing FOOD's control number with 15 items (> 10 inlining limit) so
-    # year=2027/month=1 has a Parquet file whose purchase min/max spans FOOD; only part_date can prune it.
+    # Add two January tenders bracketing FOOD's control number so year=2027/month=1 has a Parquet file
+    # whose purchase min/max spans FOOD; only part_date can prune it.
     jan_lo, jan_hi = '00000000000001-1-000001/2027', '99999999999999-1-000055/2027'
     jan_lo_url = ITEMS_URL.replace('00918900000112', '00000000000001')
     jan_hi_url = ITEMS_URL.replace('00918900000112', '99999999999999').replace('/2027/1/', '/2027/55/')
