@@ -81,7 +81,7 @@ O ritmo em uso está em `src/edital_aberto/pncp/endpoints.py`.
 | Contrato que some da lista | o endereço ainda responde, e o histórico não fala em exclusão | na comparação mensal |
 | Documento excluído | sai da lista, e o endereço responde 422; o histórico guarda título, data e motivo | quando o histórico muda |
 | Correção que não muda a data do registro | só a linha da lista muda | na comparação mensal |
-| Ata excluída, ou exclusão e correção sem data depois de um ano da publicação | nenhuma lista permite achar | não nota; é uma lacuna conhecida |
+| Ata excluída, ou exclusão e correção sem data depois de um ano da publicação | a ata só faltaria na lista por vigência, que a coleta não lê; no resto, nenhuma lista permite achar | não nota; é uma lacuna conhecida |
 
 Um número que nunca existiu responde 404. Um órgão novo em uma ata muda a data dela, e o histórico não diz por quê.
 

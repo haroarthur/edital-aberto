@@ -28,7 +28,7 @@ from .pncp.client import elapsed
 DAY = timedelta(days=1)
 INEXIGIBILIDADE = 9
 MODALITIES = tuple(mode for mode in range(1, 21) if mode != INEXIGIBILIDADE)
-PRICE_GAP = "O PNCP não oferece lista de atas por publicação. A lista por vigência não foi validada para detectar ausências."
+PRICE_GAP = "O PNCP não oferece lista de atas por publicação. A lista por vigência só mostraria uma exclusão pela falta, e a coleta não a lê."
 NOT_SERVED = {404, 410, 422}
 ANSWERED = {200, 204} | NOT_SERVED
 LINKED_SCOPES = "contract_updates:", "price_record_updates:"
