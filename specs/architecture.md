@@ -37,6 +37,8 @@ A coluna da direita é um dia médio com o acervo completo, daqui a cerca de doi
 | Chamadas ao PNCP | nenhum limite publicado | 63.600, ou 91.700 em um dia útil |
 | Espaço público do Hugging Face | nenhum número prometido | 57 a 66 GB por ano, sem as tabelas ainda não medidas |
 
+`python scripts/record_counts.py REGISTRO` repete do registro as contagens por dia. Tempo, processador, memória e disco estão nos logs das execuções.
+
 - Refazer todas as tabelas precisa caber na memória e no disco da máquina de coleta. Isso ainda não foi medido com anos de respostas reais.
 - Se faltar recurso, esperam primeiro os arquivos de contratos e atas. Depois encolhe a área de originais. O registro nunca encolhe.
 

@@ -1,9 +1,14 @@
 """The scheduled run of specs/collection.md, on answers recorded from PNCP, each run on a new machine."""
+import csv
+import io
 import json
 import shutil
+import subprocess
+import sys
 from datetime import date, timedelta
 from hashlib import sha256
 from itertools import count
+from pathlib import Path
 
 import duckdb
 import pytest
@@ -433,6 +438,38 @@ def scanned(tmp_path, captures):
     listing = json.loads(capture(dict(url=url, titulo="proposta.pdf"), "procurement_documents")["body"])
     pncp.answers[address(OPEN, "arquivos")] = 200, json.dumps(listing).encode()
     return Machines(tmp_path, pncp, documents=("--offline-files", str(offline))), {sha256(url.encode()).hexdigest(): scan}
+
+
+def test_the_record_alone_gives_the_counts_of_the_budget(tmp_path, captures):
+    """specs/architecture.md: one query over the record repeats the counts of the budget, among them the files removed."""
+    machines, original = scanned(tmp_path, captures)
+    [size] = map(len, original.values())
+    for moment in (NOW, NOW + timedelta(hours=1), NOW + timedelta(days=1)):
+        machines.pncp.now = moment
+        assert machines.run() == 0
+    # Two days later the tender's history cites its files again, and their list no longer names the one it had.
+    machines.pncp.history(OPEN, (6, 0, "2026-12-22T10:00:00"), (6, 0, "2026-12-24T23:00:00"))
+    machines.pncp.show(UPDATES, [row_of(captures, OPEN) | dict(dataAtualizacaoGlobal="2026-12-24T23:00:00")], mode=8)
+    machines.pncp.answers[address(OPEN, "arquivos")] = 200, b"[]"
+    for days in (2, 3):
+        machines.pncp.now = NOW + timedelta(days=days)
+        assert machines.run() == 0
+
+    script = Path(__file__).parents[1] / "scripts/record_counts.py"
+    printed = subprocess.run([sys.executable, str(script), str(machines.store / "record")],
+                             check=True, capture_output=True, text=True).stdout
+    counted = {(row["day"], row["measure"], row["route"]): float(row["value"])
+               for row in csv.DictReader(io.StringIO(printed))}
+    of = lambda measure, route="": {day: value for (day, name, of), value in counted.items()
+                                    if (name, of) == (measure, route)}
+    assert of("calls", "procurement_documents") == {"2026-12-22": 1, "2026-12-24": 1}
+    assert of("files") == {"2026-12-23": 1} and of("file_bytes") == of("weak_file_bytes") == {"2026-12-23": size}
+    assert of("pages_image") == {"2026-12-23": 1} and of("weak_file_share") == {"2026-12-23": 1}
+    assert of("private_area_days") == {"2026-12-23": pytest.approx(90_000_000_000 / size)}
+    assert of("removed_files") == {"2026-12-24": 1}
+    record = machines.files("record")
+    assert of("record_bytes")["2026-12-23"] == sum(len(record[f"{kind}/2026/12/23.parquet"])
+                                                   for kind in ("responses", "pages"))
 
 
 @pytest.mark.parametrize("dies_at", ["pages/", "edital.ducklake"])
