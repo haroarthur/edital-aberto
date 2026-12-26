@@ -417,6 +417,7 @@ invoice,jsonResponseNFe.notaFiscalDTO.dataEmissao,,JSON,Data de emissão no form
 invoice,jsonResponseNFe.notaFiscalDTO.numero,,JSON,Número da nota.,PNCP: instrumentocobranca
 invoice,jsonResponseNFe.notaFiscalDTO.serie,,JSON,Série da nota.,PNCP: instrumentocobranca
 invoice,situacaoItensNotaFiscal,situacaoItensNotaFiscal,VARCHAR,Informados quando a fonte traz uma lista válida com produtos; não informados nos demais casos.,projeto
+invoice_item,,invoice_entity,VARCHAR,A nota da linha: a entity dela em invoice.,projeto
 invoice_item,numeroProduto,numeroProduto,VARCHAR,"Número do produto na nota, não um item da contratação.","PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
 invoice_item,descricaoProdutoServico,descricaoProdutoServico,VARCHAR,Descrição do produto ou serviço na nota.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
 invoice_item,codigoNcmSh,codigoNcmSh,VARCHAR,Código fiscal NCM/SH.,"PNCP: instrumentocobranca, jsonResponseNFe.itensNotaFiscal"
@@ -445,7 +446,7 @@ price,,tipo,VARCHAR,"estimado (item), vencedor (resultado não cancelado), contr
 price,,registro,VARCHAR,"Entidade de onde o preço saiu: número do item, item/sequencial do resultado, controle do contrato ou linha da nota.",projeto
 price,,numeroItem,BIGINT,Item do preço estimado ou vencedor. Nulo no contratado e no cobrado: o PNCP não os liga a um item.,projeto
 price,,unidadeMedida,VARCHAR,"Unidade do item, como o órgão a escreveu. Nula no contratado: o contrato não a informa.",projeto
-price,,quantidade,DOUBLE,Quantidade estimada, homologada ou cobrada, conforme o tipo. Nula no contratado.,projeto
+price,,quantidade,DOUBLE,"Quantidade estimada, homologada ou cobrada, conforme o tipo. Nula no contratado.",projeto
 price,,valorUnitario,DOUBLE,Valor unitário em reais. Nulo no contratado.,projeto
 price,,valorTotal,DOUBLE,"Valor total em reais; no contratado, o valorGlobal como o PNCP o informa, sem somar termos.",projeto
 price,,valorInicial,DOUBLE,Valor inicial do contrato. Só no contratado.,projeto
@@ -453,7 +454,7 @@ price,,situacaoValor,VARCHAR,"informado, sigiloso, simbólico (contrato de até 
 price,,dataPreco,DATE,"Última atualização do item, data do resultado, assinatura do contrato ou emissão da nota.",projeto
 price,,governoRecebe,BOOLEAN,"Só no contratado: verdadeiro quando o contrato é de receita, em que o governo recebe em vez de pagar.",projeto
 price,,termos,JSON,"Termos aditivos e apostilamentos do contrato contratado, ao lado do valor e nunca somados a ele.",projeto
-price,,niFornecedor,VARCHAR,Fornecedor do resultado, contrato ou nota.,projeto
+price,,niFornecedor,VARCHAR,"Fornecedor do resultado, contrato ou nota.",projeto
 price,,url,VARCHAR,Endereço do PNCP de onde o registro foi lido.,projeto
 price,,seen_at,TIMESTAMPTZ,Quando o registro foi lido.,projeto
 price,,numeroProduto,VARCHAR,Número do produto na nota. Só no cobrado.,projeto

@@ -145,7 +145,8 @@ def names_a_file(row):
     return isinstance(url, str) and bool(re.match(FILE_ADDRESS, url)) and isinstance(row.get("titulo"), str | None)
 
 
-def party_page_end(answer, page):
+def party_page_totals(answer, page):
+    """The page and row totals a whole page reports, or None. Every page of one reading must report the same two."""
     if not isinstance(answer, dict) or answer.get("numeroPagina") != page:
         return None
     pages, remaining, total = (answer.get(key) for key in ("totalPaginas", "paginasRestantes", "totalRegistros"))
@@ -154,7 +155,7 @@ def party_page_end(answer, page):
             or pages != -(-total // size) or remaining != max(0, pages - page) or page > max(1, pages)
             or not isinstance(rows := answer.get("data"), list) or len(rows) != max(0, min(size, total - (page - 1) * size))):
         return None
-    return pages
+    return pages, total
 
 
 def payload_rows(endpoint, status, payload, *, paged=True):

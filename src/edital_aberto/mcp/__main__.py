@@ -39,7 +39,8 @@ TOOLS = {
                        '2 subcontratação de ME/EPP, 3 cota reservada para ME/EPP, 4 sem benefício, 5 não se aplica.'),
                    **PERIOD_ARGUMENTS, limit=LIMIT, offset=OFFSET), ['words']),
     'get_tender': ('Abre uma contratação do acervo, aberta ou encerrada, de qualquer estado: dados, itens, resultados, arquivos, contratos, '
-                   'atas, termos, empenhos, histórico e o que mudou, de quê para quê.', dict(
+                   'atas, termos, empenhos, notas fiscais com seus produtos, órgãos participantes das atas, histórico e o que mudou, '
+                   'de quê para quê.', dict(
                        control=CONTROL,
                        tabela=TEXT | dict(enum=[*ENTITIES, 'mudanca'], description='Traz só essa tabela. Sem ela, todas, nessa ordem.'),
                        offset=OFFSET), ['control']),

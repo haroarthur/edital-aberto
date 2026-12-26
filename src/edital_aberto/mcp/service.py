@@ -419,7 +419,7 @@ class Reader:
             one.execute(views().replace('c.url, c.seen_at', 'c.url, c.seen_at::VARCHAR'))
             return [dict(tabela=name, campo=json.loads(text), origem=url, visto_em=at)
                     for name, columns, order, source in (
-                        ('invoice_item', 'COLUMNS(* EXCLUDE (kind, data, invoice_entity))', 'entity', 'url, seen_at::VARCHAR'),
+                        ('invoice_item', 'COLUMNS(* EXCLUDE (data, invoice_entity))', 'entity', 'url, seen_at::VARCHAR'),
                         ('price', 'COLUMNS(*)', 'tipo, numeroItem, registro', 'url, seen_at'),
                         ('contract_item_deduced', 'COLUMNS(*)', 'contrato, numeroItemDeduzido', 'NULL, NULL'))
                     for text, url, at in one.execute(
