@@ -1,49 +1,63 @@
-# Tabelas e consulta local
+# Tabelas e consulta
 
-`tables` transforma o registro em um banco DuckLake: o catálogo `edital.ducklake` e arquivos Parquet em `data/`. O programa MCP o lê por HTTPS, sem conta nem chave, ou de uma cópia local. Não lê texto de documentos nem chama o PNCP.
+`tables` transforma o registro em um banco DuckLake. O programa MCP lê esse banco por HTTPS ou de uma cópia local e responde ao assistente. Ele ainda não lê o texto dos documentos.
 
-## Tabelas
+## Regras das tabelas
 
-Há uma tabela por entidade do [modelo](model.md) e mais quatro: `gap` (lacunas), `changes` (o que mudou, de quê para quê), `records` (uma linha por número de controle) e `archive` (os dias publicados).
-
-- Cada dia é mesclado por chave, depois do último publicado. A resposta mais nova de um endereço substitui a anterior, e o que saiu dela fica em `changes` como retirado.
-- As versões anteriores ficam por 7 dias, para não interromper sessões abertas.
+- Há uma tabela por [entidade](model.md#entidades). Outras quatro contam a história do acervo: `gap` (lacunas), `changes` (o que mudou), `records` (um resumo de cada registro) e `archive` (os dias publicados).
+- A resposta mais nova de um endereço substitui a anterior. O que mudou ou saiu fica em `changes`, com o valor antigo e o novo.
 - Uma repetição sem diferença não é mudança. O primeiro valor lido não prova qual era o anterior.
-- Um dia sem arquivo não é erro: as respostas dele estão no arquivo seguinte.
+- Cada dia entra inteiro ou não entra, sempre depois do último publicado.
+- A publicação de um dia não interrompe uma pergunta em curso.
 
-Só o PNCP tira um registro ou uma linha:
+### Quando algo sai
+
+A contratação excluída continua nas tabelas, com a marca de excluída. As outras linhas que saem ficam só em `changes`. Só uma resposta do PNCP faz algo sair:
 
 | O PNCP respondeu | O que sai |
 | --- | --- |
-| Histórico inteiro, com a exclusão do próprio registro no fim | o registro, na data do evento |
+| histórico inteiro que termina na exclusão do próprio registro | o registro, na data do evento |
 | 404, 410 ou 422 no endereço do registro | o registro, na hora da resposta |
-| O endereço responde, mas nenhuma lista o mostra | nada: `get_tender` avisa em `fora_das_listas` |
-| Lista de partes sem uma linha que tinha, ou 204, 404, 410 ou 422 nesse endereço | a linha, como retirada |
+| lista de partes sem uma linha que ela tinha, ou 204, 404, 410 ou 422 no endereço dessa lista | a linha |
+| o endereço do registro responde, mas nenhuma lista o mostra | nada; `get_tender` avisa em `fora_das_listas` |
+| qualquer outra coisa | nada; é uma falha e vira lacuna até o mesmo endereço responder |
 
-Qualquer outra resposta é falha: vira lacuna, até o mesmo endereço responder, e não apaga nada. Um registro excluído volta quando uma lista o mostra, salvo se o histórico ainda termina em exclusão.
+Um registro excluído volta quando uma lista o mostra de novo, a menos que o histórico ainda termine em exclusão.
 
-## Consulta
+## Regras da consulta
 
 | Ferramenta | Responde |
 | --- | --- |
 | `search` | contratações por palavras e filtros, e quem venceu cada item encontrado |
 | `get_tender` | uma contratação de qualquer estado e época, pelo número de controle |
 | `list_changes` | o que mudou desde uma data |
-| `query` | um `SELECT` sobre as tabelas do modelo, `price` e `contract_item_deduced` |
-| `fields` | os campos de uma entidade e o significado de cada um |
+| `query` | um `SELECT` sobre as tabelas do modelo |
+| `fields` | o significado de cada campo |
 
-- Aberta quer dizer divulgada e com prazo que não venceu na hora da pergunta, mesmo que as propostas ainda não tenham começado.
-- As palavras estão no objeto ou em um mesmo item que o objeto completa. O filtro de benefício vale para esse mesmo item.
-- Toda resposta diz os estados e os dias que cobriu, o atraso, as lacunas e quantos bytes baixou. Cada contratação traz número de controle, endereço no PNCP e última verificação.
-- O programa não soma nem tira média de preços. O SQL que o assistente escreve não é conferido.
-- O SQL alcança só o banco, em modo de leitura: arquivos, rede e extensões ficam fechados antes da primeira pergunta. Limites: 1 GB de memória, 20 segundos e 40.000 caracteres por resposta, que diz de onde continuar.
+### O que uma pergunta alcança
 
-## Período
+- Aberta é a contratação divulgada cujo prazo não venceu na hora da pergunta, mesmo que as propostas ainda não tenham começado.
+- Sem período, `search` e `query` leem só as abertas. Com `since` e `until`, leem toda contratação cujo prazo termina no período.
+- Excluídas não entram em `search` nem em `query`. `get_tender` ainda as abre.
+- As palavras procuradas estão todas no objeto, ou em um mesmo item junto com o objeto. O filtro de benefício vale para esse mesmo item.
+- Um período maior do que uma pergunta aguenta é recusado, com o `since` mais antigo que cabe.
 
-Sem período, `search` e `query` leem só as abertas. Com `since` e `until`, alcançam toda contratação cujo fim das propostas está no período. A resposta diz quantas não têm resultado, itens lidos ou têm lacuna. Contratações encerradas antes do início do acervo e as excluídas não entram.
+### O que uma resposta diz
 
-Uma pergunta lê até 120 dias. Um período maior é recusado com o `since` mais antigo que cabe. Em um ano nacional simulado, com 0,1 s por pedido HTTP, 120 dias responderam em até 15 segundos e 365 dias passaram de 1 GB de memória.
+- Os estados e os dias que cobriu, o atraso, as lacunas e quantos bytes baixou.
+- O número de controle, o endereço no PNCP e a última verificação de cada contratação.
+- De onde continuar, quando a resposta não coube inteira.
+- Em `query`, as linhas são as que o SQL pediu: a resposta só acrescenta os endereços e avisa se foi cortada.
 
-## Instalação
+### Limites
 
-Um só arquivo `.mcpb` serve para macOS, Windows e Linux, sem Python instalado. `python scripts/build_mcpb.py edital-aberto.mcpb` o gera. Quem instala informa o endereço do acervo e as siglas dos estados, ou `BR`.
+- O SQL do assistente só lê o banco. Arquivos, rede e extensões ficam fechados antes da primeira pergunta.
+- O programa não soma preços nem tira média, e não confere se o SQL do assistente faz isso.
+- Toda pergunta tem limite de memória e de tamanho da resposta. `query` tem também limite de tempo.
+
+## Escolhas atuais
+
+- Os limites estão em `src/edital_aberto/mcp/service.py`. O período vai até 120 dias porque, em um ano nacional simulado com 0,1 s por pedido HTTP, 120 dias responderam em até 15 segundos e 365 passaram de 1 GB de memória.
+- As versões anteriores do banco ficam por 7 dias, para as perguntas em curso.
+- Um arquivo do banco só é reescrito quando 10% das linhas dele foram excluídas. Sem esse limite, um dia chegou a 34 GB de disco temporário, mais do que a máquina gratuita tem.
+- O programa é um só arquivo `.mcpb` para macOS, Windows e Linux, sem Python instalado. `python scripts/build_mcpb.py edital-aberto.mcpb` o gera. Quem instala informa o endereço do acervo e as siglas dos estados, ou `BR`.

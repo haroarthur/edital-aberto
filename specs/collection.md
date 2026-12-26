@@ -1,101 +1,86 @@
-# Coleta e registro
+# Coleta
 
-A coleta traz o que o PNCP publicou ou mudou e declara o que não conseguiu trazer.
+A coleta lê o que o PNCP publicou ou mudou, guarda cada resposta como veio e declara o que não conseguiu ler.
 
-## Registro
+## Regras
 
-`responses/AAAA/MM/DD.parquet` tem uma linha por leitura: `route`, `url`, `seen_at` (UTC), `status` (nulo sem resposta) e `body`, como veio.
+### O que entra
 
-- Um arquivo publicado nunca é reescrito nem apagado.
-- Uma falha também é uma linha: é ela que declara a lacuna.
-- Uma página lida só para comparar, ou para saber quantas são, entra sem o corpo quando não traz nada a ler.
+- Entra a contratação cujo prazo de proposta termina depois da publicação dela e depois do início do acervo. Ela continua a ser lida depois de encerrar.
+- Contratos e atas entram só quando a contratação deles está no acervo.
+- Cada resposta que a coleta usa é uma linha do registro, com a rota, o endereço, a hora em UTC, o código HTTP e o corpo como veio. Uma falha também é uma linha, porque é ela que prova a lacuna.
+- Uma página sem novidade, ou que será lida de novo, entra sem o corpo.
 
-## O que a coleta faz
+### O que conta como completo
 
-1. Depois da meia-noite, lê as listas de atualização do dia que fechou: contratações, contratos e atas. São três porque a data da contratação não muda quando muda um contrato ou uma ata dela.
-2. Lê o histórico de cada registro que mudou e busca só as partes que ele cita.
-3. Segue a ordem: contratações abertas, pelo prazo mais próximo; encerradas; resultados, contratos e atas.
-4. Compara as listas com o acervo: as abertas toda semana; as contratações e os contratos do último ano todo mês.
-5. Grava as respostas, depois o estado, e sai quando o tempo acaba. A execução seguinte continua. Cada execução anota o que gastou, e é daí que sai o [orçamento](architecture.md#orçamento).
+- Uma lista é verificada quando os registros distintos lidos cobrem o total que o PNCP informa. Se uma nova volta não chega mais perto do total, a coleta segue e declara a diferença.
+- Uma lista que muda durante a leitura não perde registro. A de contratações abertas muda o dia todo, e ninguém é dado como ausente dela antes de uma segunda volta.
+- Uma página com menos linhas do que anuncia não vale e é lida de novo. Uma leitura pela metade não altera o que estava guardado.
+- Um dia fecha quando as listas dele foram lidas e as contratações abertas estão em dia. Quando uma parte de uma aberta falha, o dia espera por ela cerca de nove horas; depois, ela vira lacuna.
+- Faltar em uma lista não prova exclusão. O que prova está em [quando algo sai](mcp.md#quando-algo-sai).
+- Uma linha sem número de controle legível fica fora das tabelas e é declarada.
 
-Entra a contratação cujo prazo de proposta termina depois da publicação e do início do acervo. Ela é seguida depois de encerrar. Contratos e atas só entram com a contratação deles.
+### Quando algo falha
 
-O estado guarda só o que falta ler e o que as tabelas ainda não mostram. Perdido, ele se refaz do registro e das tabelas, sem chamar o PNCP. Se um dos dois não tem um dia que o outro tem, a coleta para e pede que seja completado.
+- Uma parte é uma lista de uma contratação, ata ou contrato: itens, resultados, arquivos, histórico. A que falha não para as outras e volta à fila, com espera cada vez maior.
+- Uma execução interrompida deixa inteiro o último estado gravado, e a seguinte continua dali.
+- Uma resposta antiga nunca entra no registro depois de uma mais nova. Por isso roda uma só coleta por vez em todo o projeto.
+- Sem o estado, a coleta o refaz do registro e das tabelas, sem chamar o PNCP. Se um dos dois não tem um dia que o outro tem, ela para e pede que o dia seja completado.
+- Quem lê durante uma publicação encontra sempre um acervo inteiro.
+- A execução aparece como falha no GitHub quando o PNCP não responde a duas execuções seguidas, quando uma lista para duas vezes na mesma página ou quando o certificado é inválido. O que foi lido é gravado.
 
-## Execução agendada
+### Respeito ao PNCP
 
-`.github/workflows/coleta.yml` roda `edital_aberto.daily` de hora em hora, uma execução por vez.
+- A coleta não passa do ritmo que cada rota aguentou sem recusa. Abrir outra conexão não aumenta esse ritmo.
+- Depois de um 429, a coleta espera 60 segundos e segue na metade do ritmo.
+- A execução agendada não chama o PNCP das 4h às 5h de Brasília, a hora de manutenção do PNCP (pedido de acesso à informação 18002.015781/2026-20).
+- Se o PNCP recusa a primeira execução com 401, 403 ou 429, nenhuma outra o chama até alguém apagar `refused.json` do estado.
 
-- Nenhuma chamada é feita das 4h às 5h de Brasília, a manutenção do PNCP (pedido de acesso à informação 18002.015781/2026-20).
-- Se o PNCP recusar a primeira execução com 401, 403 ou 429, nenhuma outra o chama até alguém apagar `refused.json` do estado.
-- Um dia fechado é publicado nesta ordem: registro, arquivos novos de `data/`, catálogo `edital.ducklake`, e só então a remoção dos arquivos que nenhuma versão retida cita. Cada passo pode ser repetido.
-- O estado é gravado como um conjunto: uma gravação cortada deixa o anterior inteiro. Um estado mais antigo que o registro é descartado.
+## Escolhas atuais
 
-| Área no Hugging Face | Guarda |
-| --- | --- |
-| `edital-aberto`, conjunto de dados público | `responses` e `pages` |
-| `edital-aberto-publico`, bucket público | as tabelas |
-| `edital-aberto-estado`, bucket privado | o estado |
-| `edital-aberto-originais`, bucket privado | os originais à espera de leitor melhor |
+A coleta usa uma conexão. A leitura de documentos roda ao lado, com outra e até uma chamada por segundo. A ordem da coleta é:
 
-## O que uma lista prova
+1. As listas do que mudou no dia que fechou: contratações, contratos e atas. São três porque a data da contratação não muda quando muda um contrato ou uma ata dela.
+2. As contratações abertas, pelo prazo mais próximo. De cada registro que mudou, lê o histórico e só as partes que ele cita.
+3. A comparação das listas com o acervo: as abertas toda semana; as contratações e os contratos do último ano todo mês.
+4. As contratações encerradas e, por último, resultados, contratos e atas.
 
-`traversed` diz que cada página trouxe as linhas que anuncia. `verified` diz que os registros distintos cobrem o total informado pelo PNCP.
+O fluxo `.github/workflows/coleta.yml` roda isso de hora em hora e guarda os arquivos em quatro áreas do Hugging Face:
 
-- Uma página com menos linhas do que anuncia não vale: a leitura recomeça dali.
-- Uma lista a que falta registro é relida até cobrir o total. Se uma volta não chega mais perto, a coleta segue e declara a diferença em `gaps.differences`.
-- A lista de abertas muda durante a leitura. Por isso ninguém é dado como ausente antes de uma segunda volta.
-- Uma linha sem número de controle legível fica fora das tabelas e é declarada. Um ano fora do padrão, como `20226`, é guardado como veio.
-
-## O que poderia escapar
-
-| Caso | Como se pega |
-| --- | --- |
-| Contratação excluída | A comparação nota a falta em até 7 dias, se aberta, ou cerca de 36. O histórico dá a data e o motivo |
-| Contrato que some da lista | Sem exclusão no histórico, o acervo escreve "fora da lista desde", nunca "excluído" |
-| Correção que não move a data | A comparação mensal confere a linha inteira |
-| Valor anterior à primeira leitura | Aparece como "mudou", sem valor antigo |
-| Ata excluída, e exclusão ou correção sem data depois de um ano da publicação | Não é procurada: é uma lacuna declarada |
-
-Cancelamento, erro ou falta em uma lista não provam exclusão.
-
-## Ritmo
-
-O intervalo de cada rota está em `pncp/endpoints.py` e vale para o projeto inteiro, com até quatro conexões. Um 429 pede 60 segundos de espera e corta o ritmo pela metade.
-
-| Rota | Ritmo | Por quê |
+| Área | Guarda | Acesso |
 | --- | --- | --- |
+| `edital-aberto` | o registro: `responses` e `pages` | público |
+| `edital-aberto-publico` | as tabelas | público |
+| `edital-aberto-estado` | o estado | privado |
+| `edital-aberto-originais` | os originais à espera de um leitor melhor | privado |
+
+## O que o PNCP faz
+
+### Ritmo testado
+
+O ritmo em uso está em `src/edital_aberto/pncp/endpoints.py`.
+
+| Rota | Ritmo testado | O que aconteceu |
+| --- | --- | --- |
+| Listas de contratações | uma chamada a cada 1,05 s | recusou depois de sete chamadas |
+| Listas de contratações | uma a cada 3,1 s | sem recusa |
+| Listas de contratos e de atas | uma a cada 1,05 s | sem recusa no que um dia pede |
 | Históricos, itens, resultados e arquivos | 2,8 por segundo | sem recusa em 49 minutos seguidos |
-| Listas de contratações | uma por 3,1 s | a uma por 1,05 s, o PNCP recusou depois de 7 chamadas |
-| Listas de contratos e de atas | uma por 1,05 s | sem recusa no que um dia pede |
 
-A coleta usa uma conexão. As primeiras 37 execuções no GitHub fizeram 68.718 chamadas sem recusa.
+### Exclusões e correções
 
-## Como a fonte se comporta
+| Caso | O que o PNCP mostra | Quando a coleta nota |
+| --- | --- | --- |
+| Contratação excluída | sai das listas, e o endereço responde 410; o histórico continua público, com data e motivo | em até 7 dias, se aberta; em até cerca de 36, nas outras |
+| Contrato que some da lista | o endereço ainda responde, e o histórico não fala em exclusão | na comparação mensal |
+| Documento excluído | sai da lista, e o endereço responde 422; o histórico guarda título, data e motivo | quando o histórico muda |
+| Correção que não muda a data do registro | só a linha da lista muda | na comparação mensal |
+| Ata excluída, ou exclusão e correção sem data depois de um ano da publicação | nenhuma lista permite achar | não nota; é uma lacuna conhecida |
 
-| Situação | O que o PNCP devolve |
-| --- | --- |
-| Contratação excluída | 410, fora das listas; o histórico continua público |
-| Número que nunca existiu | 404 |
-| Documento excluído | 422, fora da lista; o histórico guarda título, data e motivo |
-| Órgão novo em uma ata | a data muda, mas o histórico não diz por quê |
-| Histórico longo e empenhos | páginas; as outras partes vêm em listas simples |
-
-## Falhas
-
-| Acontece | A coleta |
-| --- | --- |
-| Queda, 429 ou 5xx | tenta de novo com espera crescente, registra a falha e segue. Uma contratação aberta segura o dia até a quarta falha, nove horas depois da primeira |
-| Execução morta | a seguinte parte do último estado inteiro, sem perder resposta nem pôr uma antiga depois de uma nova |
-| Duas execuções em máquinas diferentes | podem fazer as tabelas voltarem a um valor antigo; por isso o projeto roda uma por vez |
-| Dia que não cabe no tempo | abertas em dia; o resto aparece como atraso |
-| Certificado inválido | para e avisa |
-| Duas execuções seguidas sem nenhuma resposta do PNCP, ou lista parada na mesma página duas vezes | a execução aparece como falha no GitHub; o que foi lido é gravado |
+Um número que nunca existiu responde 404. Um órgão novo em uma ata muda a data dela, e o histórico não diz por quê.
 
 ## Aceite
 
-- Para um dia fechado, os totais do acervo são iguais aos das listas do PNCP, ou cada diferença está listada.
-- Uma lista que muda durante a leitura não perde registro.
+- Para um dia fechado, os registros lidos de cada lista cobrem o total do PNCP, ou a diferença está declarada.
 - Interrompida em qualquer ponto, a coleta retoma sem perder registro.
-- Uma leitura que falha ou vem pela metade não altera o que estava guardado nem vira exclusão.
 - Apagados as tabelas e o estado, o registro sozinho traz as mesmas respostas.

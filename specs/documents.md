@@ -1,16 +1,34 @@
 # Documentos
 
-`documents` guarda texto citável por página de todo arquivo publicado, inclusive de licitantes. Lê primeiro os das contratações abertas, pelo prazo; depois os das encerradas; por fim os de contratos, termos e atas. Precisa de libarchive e do Tesseract com português e OSD.
+`documents` transforma cada arquivo publicado, inclusive os de licitantes, em texto que se pode citar.
 
-- Reconhece o conteúdo, não a extensão. Abre ZIP, RAR e 7z aninhados, com limites de expansão, e nunca usa o nome de um membro como caminho no disco.
-- Usa o texto da página; sem texto, lê a imagem. Planilhas e documentos de escritório são citados por aba e linha, slide ou parágrafo, sem inventar página impressa.
-- Cada trecho em `pages` traz o endereço, a contratação, o SHA-256, a posição, o leitor com versão e o método: `native`, `image` ou `unread`, este com o motivo.
-- Um arquivo malformado, protegido por senha ou que quebra o leitor é `unread` com o motivo, guarda o que já foi lido dele, e a leitura segue. A execução só falha quando algum arquivo deu erro e nenhum dos tentados pôde ser lido, sinal de leitor quebrado.
-- Uma lista de arquivos inválida não substitui a última válida nem retira arquivos pendentes. Ela é pedida de novo e declarada como lacuna.
-- Quando o tempo da execução acaba, o arquivo em curso é interrompido e a seguinte o lê primeiro. Se ele não couber nem em uma execução inteira, as páginas lidas são gravadas, o resto entra como `unread` e o original é retido. Se nem o download couber, o arquivo continua pendente, atrás dos outros.
+## Regras
 
-## Originais
+### O que cada trecho traz
 
-Um arquivo lido por inteiro como texto é apagado. Com página lida de imagem ou não lida, o original vai para uma área privada de até 90 GB, dos 100 GB da conta gratuita. Para abrir espaço, sai o mais antigo que o PNCP confirma que ainda serve. Sem espaço, declara que não guardou o novo.
+- Cada trecho traz o endereço do arquivo, a contratação (ou o contrato, se ela ainda não é conhecida), o SHA-256 do arquivo, a posição, o leitor com a versão e o método de leitura.
+- O método é `native` (texto do próprio arquivo), `image` (lido de imagem) ou `unread` (não lido, com o motivo).
+- Um PDF é citado pela página. Planilhas e documentos de escritório são citados pelo `locator`: aba e linha, slide ou parágrafo. Neles, `page` é só a ordem do trecho.
+- Uma leitura nova só acrescenta: nunca apaga a anterior, e só vale para um arquivo com o mesmo SHA-256.
 
-`--reread` lê de novo os arquivos fracos com um leitor melhor. Só acrescenta páginas quando o SHA-256 é o mesmo, e nunca apaga a leitura anterior.
+### Arquivos com problema
+
+- O tipo do arquivo vem do conteúdo, não da extensão.
+- Um pacote compactado é aberto com limite de expansão. O nome de um arquivo de dentro dele nunca vira caminho no disco.
+- Um arquivo com defeito, com senha ou que quebra o leitor fica `unread`, conserva o que já foi lido dele e não para a fila.
+- A execução falha quando algum arquivo deu erro e nenhum dos tentados pôde ser lido, porque isso indica leitor quebrado.
+- Uma lista de arquivos inválida não substitui a última válida nem tira arquivos da fila. Ela é pedida de novo e declarada como lacuna.
+
+### Tempo e espaço
+
+- Um arquivo demorado não para a fila, e o que já foi lido dele não se perde.
+- O original de um arquivo lido inteiro como texto é apagado. O que tem página lida de imagem ou não lida espera um leitor melhor em uma área privada, dentro da cota gratuita.
+- Um original só dá lugar a outro se o PNCP confirma que ainda o serve. Quando falta espaço, o novo não é guardado, e isso é declarado.
+
+## Escolhas atuais
+
+- A ordem é: contratações abertas, pelo prazo; depois as encerradas; por fim, os arquivos de contratos, termos e atas.
+- O arquivo que o fim do tempo interrompe é o primeiro da execução seguinte. Se não couber nem em uma execução inteira, fica com as páginas lidas; se nem o download couber, vai para o fim da fila.
+- Uma página de PDF sem texto é lida como imagem pelo Tesseract, em português.
+- `--reread` lê de novo os arquivos guardados com um leitor melhor.
+- Para abrir espaço, sai primeiro o original mais antigo.

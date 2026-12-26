@@ -1,43 +1,47 @@
 # Modelo
 
-O que cada entidade do PNCP é no acervo, como se ligam e o que um preço quer dizer. Cada linha guarda o registro do PNCP inteiro em `data`; o modelo só dá nome a partes dele.
+O modelo diz o que cada dado do PNCP é no acervo, como os dados se ligam e o que um preço quer dizer.
 
-| Entidade | O que é | Pertence a |
+## Entidades
+
+| Tabela | O que é uma linha | Pertence a |
 | --- | --- | --- |
-| `purchase` | a contratação (o edital) | |
+| `purchase` | uma contratação (o edital) | |
 | `item` | um item, com o valor estimado | contratação |
 | `result` | quem venceu um item, e por quanto | item |
 | `price_record` | uma ata de registro de preço | contratação |
-| `contract` | um contrato ou empenho publicado como contrato | contratação |
+| `contract` | um contrato, ou um empenho publicado como contrato | contratação |
 | `amendment` | um termo de contrato | contrato |
 | `commitment` | um empenho | contrato |
 | `document` | um arquivo publicado, sem o texto | contratação, ata, contrato ou termo |
 | `event` | uma linha do histórico do PNCP | contratação, ata ou contrato |
 
-## Campos
+## Regras
 
-`src/edital_aberto/model/fields.csv` é a única definição das colunas: nome no PNCP, tipo, significado e página do manual de integração 2.6. Onde o manual não define, a linha diz isso e marca a leitura do projeto.
+### Campos
 
-- A coluna leva o nome do PNCP, com `_` no lugar do ponto. Uma lista fica em uma coluna `JSON`.
-- A lista de atas e o endereço da ata dão nomes diferentes aos mesmos dados. As colunas usam os do endereço.
-- Um campo novo já está em `data` e ganha coluna com uma linha no dicionário. Os dias antigos o recebem quando as tabelas são refeitas.
+- Cada linha guarda em `data` o registro do PNCP inteiro. As colunas só dão nome e tipo a partes dele.
+- `src/edital_aberto/model/fields.csv` é a única definição das colunas: nome no PNCP, tipo, significado e página do manual de integração 2.6.
+- Onde o manual não define um campo, o dicionário diz isso e marca o significado como leitura do projeto.
+- A coluna leva o nome do PNCP, com `_` no lugar do ponto. Quando a lista de atas e o endereço da ata dão nomes diferentes ao mesmo dado, vale o do endereço.
+- Um campo novo é uma linha no dicionário. A coluna aparece quando as tabelas são refeitas; até lá, o valor já está em `data`.
 
-## Ligações
+### Ligações
 
-O PNCP declara as ligações de contrato e ata com a contratação e, quando há, de contrato com ata. Ele não diz a que item um contrato se refere.
+- O PNCP declara a contratação de cada contrato e ata e, quando há, a ata de um contrato.
+- O PNCP não diz a que item um contrato se refere, e a tabela `contract` não finge que diz.
+- `contract_item_deduced` deduz essa ligação: une o contrato aos itens que o mesmo fornecedor venceu na contratação. Se o fornecedor tem mais de um contrato ali, cada um fica ligado a todos esses itens. Cada linha traz a regra em `regraDeducao`.
 
-`contract_item_deduced` deduz isso: liga o contrato aos itens que o fornecedor venceu na mesma contratação, com a regra em `regraDeducao`. Um fornecedor com mais de um contrato na contratação liga cada um a todos os itens que venceu. A tabela `contract` não tem coluna de item.
+### Preços
 
-## Preços
+`price` junta três tipos de preço. Ela nunca soma nem compara um tipo com outro.
 
-`price` junta os três preços sem somar nem comparar um com o outro.
-
-| `tipo` | De onde | Unidade e quantidade | `dataPreco` |
+| `tipo` | De onde vem | Unidade e quantidade | Data |
 | --- | --- | --- | --- |
-| `estimado` | item | do item | `dataAtualizacao` do item |
-| `vencedor` | resultado não cancelado | unidade do item, quantidade homologada | `dataResultado` |
-| `contratado` | contrato, `valorGlobal` | o PNCP não informa | `dataAssinatura` |
+| `estimado` | item | as do item | última atualização do item |
+| `vencedor` | resultado não cancelado | unidade do item e quantidade homologada | data do resultado |
+| `contratado` | valor global do contrato | o PNCP não informa | assinatura |
 
-- `situacaoValor` diz por que falta um número: `sigiloso`, `não informado` ou `simbólico` (contrato de até R$ 1).
-- Termos ficam em `termos` e nunca são somados ao contrato: o PNCP não diz se o valor global já os inclui.
+- Quando falta o número, `situacaoValor` diz por quê: `sigiloso`, `não informado` ou `simbólico` (contrato de até R$ 1).
+- Os termos aparecem ao lado do contrato e nunca são somados a ele, porque o PNCP não diz se o valor global já os inclui.
 - `governoRecebe` marca o contrato em que o governo recebe o dinheiro.

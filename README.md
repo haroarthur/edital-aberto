@@ -43,7 +43,7 @@ Em `lists` e `comparisons`, `traversed` diz se todas as páginas foram lidas e `
 
 ## Coleta agendada
 
-O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora e só começa quando o repositório tem a variável `HF_OWNER` e o segredo `HF_TOKEN`, de uma conta do Hugging Face. Sem a conta, o mesmo comando roda com uma pasta: `python -m edital_aberto.daily trabalho --store acervo`, depois de `python -m pip install '.[daily]'`. Ele faz chamadas reais ao PNCP. O que ele faz está em [coleta](specs/collection.md#execução-agendada).
+O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora e só começa quando o repositório tem a variável `HF_OWNER` e o segredo `HF_TOKEN`, de uma conta do Hugging Face. Sem a conta, o mesmo comando roda com uma pasta: `python -m edital_aberto.daily trabalho --store acervo`, depois de `python -m pip install '.[daily]'`. Ele faz chamadas reais ao PNCP. O que ele faz está em [coleta](specs/collection.md#escolhas-atuais).
 
 ## Contribuir
 
@@ -64,5 +64,5 @@ node tests/test_mcpb.mjs build/edital-aberto.mcpb build/fixture/derived/public
 ```
 
 - [Visão](VISION.md)
-- Especificações: [produto](specs/product.md), [arquitetura](specs/architecture.md), [coleta e registro](specs/collection.md), [documentos](specs/documents.md), [modelo](specs/model.md) e [consulta local por MCP](specs/mcp.md)
+- [Especificações](specs/README.md)
 - [Licença MIT do código](LICENSE), [dependências](DEPENDENCIES.md) e [termos e origem dos dados](DATA.md)

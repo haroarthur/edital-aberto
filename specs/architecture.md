@@ -1,63 +1,60 @@
 # Arquitetura
 
-O Edital Aberto lê o PNCP, guarda o que a fonte não devolve depois e deixa cada pessoa consultar o acervo no próprio computador.
+O Edital Aberto lê o PNCP, guarda o que a fonte pode não devolver depois e deixa cada pessoa consultar o acervo no próprio computador.
 
 ```
 PNCP ─┬─▶ collect ───▶ REGISTRO ───▶ tables ───▶ mcp ─▶ assistente
-      └─▶ documents ──▶    │                  no computador de quem lê
-                           └─▶ busca nos documentos (ainda não existe)
+      └─▶ documents ──────▲                no computador de quem lê
 ```
 
-## Três tipos de dado
+## Regras
 
-| | Registro | Derivados | Estado |
+- O registro só recebe arquivos novos. O que foi publicado nele nunca é reescrito nem apagado.
+- As tabelas e o estado se refazem do registro, sem chamar o PNCP, com o mesmo resultado do trabalho diário.
+- `collect`, `documents`, `tables` e `mcp` só se encontram nos arquivos: um programa lê o que o outro gravou e nunca o executa. Cada arquivo tem um só autor.
+- Na execução agendada, só `daily` chama os outros programas e conhece o lugar onde os arquivos ficam.
+- O projeto usa só recursos gratuitos e nenhum serviço que possa cobrar. Ele não depende do computador de quem mantém.
+- O servidor MCP só lê, e o projeto não paga modelo de IA. Assim o custo não cresce com o número de leitores.
+
+## Onde fica um dado novo
+
+Pergunte: **se ele for apagado hoje, dá para obtê-lo amanhã?**
+
+| Resposta | O dado é | Exemplos | Acesso |
 | --- | --- | --- | --- |
-| O que é | O que o PNCP respondeu e o texto lido dos documentos | Tabelas, mudanças e índice | O que falta ler e os originais à espera de leitor melhor |
-| Regra | Só recebe arquivos novos; o formato é estável | Refaz-se do registro com um comando | Sobrescrito a cada execução |
-| Se for perdido | Não volta | Refaz-se sem chamar o PNCP | Refaz-se do registro e das tabelas; os originais, com novas leituras, se o PNCP ainda os servir |
-| Acesso | Público | Público | Privado |
+| Não | registro | o que o PNCP respondeu; o texto das páginas, porque o original pode ser retirado | público |
+| Sim, a partir do registro | derivado | as tabelas e o que mudou | público |
+| Sim, do registro ou do PNCP, e só a próxima execução usa | estado | o que falta ler; os originais à espera de um leitor melhor, que saem só se o PNCP ainda os serve | privado |
 
-Para saber onde um dado novo fica, pergunte: **se for apagado hoje, dá para obtê-lo amanhã?** Se dá, não é registro. O texto das páginas é registro, porque o PNCP pode retirar o original.
+## Recursos
 
-## Partes
+A coluna da direita é um dia médio com o acervo completo, daqui a cerca de dois anos e meio. É projeção, salvo onde diz medido, e a primeira semana nacional vai substituí-la. Atualize-a quando uma medição ou um dado novo mudar a conta de forma visível.
 
-- `collect` ([coleta](collection.md)), `documents` ([documentos](documents.md)), `tables` e `mcp` ([tabelas e consulta](mcp.md)) só se encontram nos arquivos. Nenhuma chama outra, e cada arquivo tem um só autor.
-- `daily` as chama na ordem e leva os arquivos de uma máquina à seguinte. Só ele conhece onde são guardados.
-- Uma parte nova lê o registro e acrescenta os próprios derivados. A pasta, as tabelas e a especificação dela nascem no pull request que a constrói.
-- O trabalho diário segue o que mudou. Refazer tudo serve para recuperar, corrigir ou acrescentar uma coluna, e tem de dar as mesmas tabelas.
-- O repositório guarda código, especificações e testes com respostas reais do PNCP. Estudos e conjuntos de avaliação ficam fora.
-
-## Orçamento
-
-Só recursos gratuitos. Carga de um dia médio com o acervo completo, em cerca de dois anos e meio. É projetada, salvo onde diz medido; a primeira semana nacional substitui estes números.
-
-| Recurso | Oferece | O acervo completo pede |
+| Recurso gratuito | Oferece | O acervo pede |
 | --- | --- | --- |
 | Processador do GitHub | 80 horas por dia | 5 a 11 |
-| Memória e disco da máquina | 16 e 14 GB | até 7,1 e 6,2 GB nas tabelas (medido em um ano simulado) |
+| Memória e disco da máquina | 16 GB e 14 GB | até 7,1 GB e 6,2 GB nas tabelas (medido em um ano simulado) |
 | Chamadas ao PNCP | nenhum limite publicado | 63.600, ou 91.700 em um dia útil |
 | Espaço público do Hugging Face | nenhum número prometido | 57 a 66 GB por ano, sem as tabelas ainda não medidas |
 
-- Só as listas e as licitações abertas têm hora: cerca de 4 horas de chamadas em um dia útil. O resto espera na fila.
-- Uma conexão recupera um dia parado em cerca de dois dias, e uma semana, em cerca de 16.
-- O passo diário lê quase o banco inteiro e só reescreve um arquivo quando 10% das linhas dele foram excluídas. Sem esse limite, um dia chegou a 34 GB de disco temporário.
-- Refazer o banco tem de caber nas 6 horas de uma execução do GitHub. Ainda não foi medido com anos de respostas reais.
-- Se faltar recurso, esperam primeiro os arquivos de contratos e atas; depois encolhe a área de originais. O registro nunca encolhe.
+- Refazer todas as tabelas tem de caber em uma execução do GitHub, de 6 horas. Isso ainda não foi medido com anos de respostas reais.
+- Se faltar recurso, esperam primeiro os arquivos de contratos e atas. Depois encolhe a área de originais. O registro nunca encolhe.
 
 ## Prova em volume nacional
 
-A mudança que coleta, monta, lê ou consulta o volume do país roda antes, do começo ao fim e sem chamar o PNCP, com o primeiro dia nacional e um dia comum, montados com respostas gravadas, na memória e no disco da máquina gratuita. O pull request traz tempo, pico de memória, disco e volume baixado e publicado, e diz primeiro o que não rodou. Uma amostra menor serve para falhar antes, não para aprovar.
+Ela vale para a mudança que altera como o volume do país é coletado, montado, lido ou consultado. Uma amostra menor serve para achar o erro antes, não para aprovar.
 
-## Decisões
+1. Rode a mudança do começo ao fim com respostas gravadas, sem chamar o PNCP, na memória e no disco da máquina gratuita.
+2. Use dois dias: o primeiro dia nacional e um dia comum.
+3. No pull request, diga primeiro o que não rodou. Depois informe tempo, pico de memória, disco e volume baixado e publicado.
 
-| Decisão | Por quê | O que a faria mudar |
+## Escolhas atuais
+
+| Escolha | Por quê | O que a faria mudar |
 | --- | --- | --- |
-| Registro com a resposta como veio | Um campo ou uma rota nova não muda o formato | - |
-| Banco DuckLake lido com DuckDB, sem servidor | Formato aberto, com transações e versões, lido por HTTPS sem conta | Consultas lentas demais em escala nacional |
-| Hugging Face como host | Gratuito para dados públicos; mudar de host é copiar os arquivos e trocar o endereço | Um limite de espaço. A reserva é o Cloudflare R2, cerca de US$ 1 por mês após um ano |
-| Coleta pelo GitHub Actions, de hora em hora | Gratuito e com cada execução à vista; o mesmo comando roda em qualquer Linux | Uma restrição do GitHub |
-| MCP só leitura, sem modelo de IA do projeto | O custo não cresce com os leitores | - |
-| Busca por palavras, com formulações escritas pelo assistente | Em 1.336 editais, achou 86% das correspondências conhecidas com 5 formulações; a frase do usuário achou 45%. Ninguém conferiu o gabarito | A comparação das formas de levar os PDFs a tabelas, ou ganho de vetores provado em dados nacionais |
-| Nenhum serviço que possa cobrar | Custo zero é obrigatório | - |
+| Banco DuckLake lido com DuckDB, sem servidor | é aberto, tem transações e versões, e se lê por HTTPS sem conta | consultas lentas demais em escala nacional |
+| Hugging Face como host | é gratuito para dados públicos; mudar de host é copiar os arquivos e trocar o endereço | um limite de espaço. A reserva, o Cloudflare R2, custaria cerca de US$ 1 por mês após um ano e exigiria mudar a regra de custo zero |
+| Coleta pelo GitHub Actions, de hora em hora | é gratuito, e cada execução fica à vista; o mesmo comando roda em qualquer Linux | uma restrição do GitHub |
+| Busca por palavras, com várias formulações escritas pelo assistente | em 1.336 editais, cinco formulações acharam 86% das correspondências conhecidas, e a frase do usuário, 45%; ninguém conferiu o gabarito | ganho provado de outra forma de busca em dados nacionais |
 
-**Risco em aberto.** Os termos do GitHub restringem o Actions a desenvolver e testar o projeto do repositório. Se a coleta for barrada, o acervo continua legível e o comando recomeça em outra máquina a partir do registro.
+**Risco em aberto.** Os termos do GitHub restringem o Actions a desenvolver e testar o projeto do repositório. Se a coleta for barrada, o acervo continua legível, e o mesmo comando recomeça em outra máquina a partir do registro.
