@@ -1,7 +1,9 @@
 import json
 import os
 import re
+import resource
 import shutil
+import sys
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -127,8 +129,16 @@ def read_again(receipts):
     return jobs
 
 
+def spent(cpu):
+    """What this process and the programs it ran, such as the OCR, have taken."""
+    own, children = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
+    return dict(cpu_seconds=own.ru_utime + own.ru_stime + children.ru_utime + children.ru_stime - cpu,
+                peak_memory_bytes=max(own.ru_maxrss, children.ru_maxrss) * (1 if sys.platform == "darwin" else 1024))
+
+
 def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=LIMIT, seconds=None, receipts=()):
-    deadline = time.monotonic() + seconds if seconds is not None else float('inf')
+    started, cpu = time.monotonic(), spent(0)['cpu_seconds']
+    deadline = started + seconds if seconds is not None else float('inf')
     now = datetime.now(timezone.utc)
     if private.resolve().is_relative_to(folder.resolve()) or folder.resolve().is_relative_to(private.resolve()):
         raise ValueError('use pastas separadas para o registro e a área privada')
@@ -157,6 +167,9 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
 
     jobs = read_again(receipts) | kept if reread else pending
     report = dict(read=0, pending=0, gaps=0)
+    # The budget is replaced from these, so they are what each file took on this machine.
+    usage = dict(downloaded_bytes=0, download_seconds=0.0, read_seconds=0.0, peak_temporary_bytes=0,
+                 pages=dict(native=0, image=0, unread=0))
     finished = []
     for url in sorted(jobs, key=priority):
         if time.monotonic() >= deadline:
@@ -174,8 +187,11 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
             original = stored if stored.is_file() else candidate
             status = 200
             if not original.exists():
+                asked = time.monotonic()
                 status, _, body = transport(url)
+                usage['download_seconds'] += time.monotonic() - asked
                 if status == 200:
+                    usage['downloaded_bytes'] += len(body)
                     atomic(candidate, body)
                 elif status not in {404, 410, 422} or reread:
                     report['gaps'] += 1
@@ -189,7 +205,14 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
             base = dict(url=url, control=doc['control'], title=doc['title'], at=now.isoformat(), attempt=attempt,
                         sha256=checksum, size=size)
             with tempfile.TemporaryDirectory(dir=folder) as work:
+                asked = time.monotonic()
                 rows = list(read(original, Path(work), ocr)) if checksum else [dict(method='unread', error=f'HTTP {status}')]
+                usage['read_seconds'] += time.monotonic() - asked
+                # A package's files stay expanded until the whole of it is read.
+                expanded = sum(path.stat().st_size for path in Path(work).rglob('*') if path.is_file())
+                usage['peak_temporary_bytes'] = max(usage['peak_temporary_bytes'], (size or 0) + expanded)
+            for row in rows if checksum else ():
+                usage['pages'][row['method']] += 1
             weak = any(row['method'] != 'native' for row in rows)
             retained = stored.is_file() or url in kept
             if weak and checksum and not retained and evict(private, kept, size, transport, limit):
@@ -217,4 +240,5 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
     with (done / f'{now:%Y-%m}.bin').open('ab') as file:
         file.write(b''.join(finished))
     report['pending'] = len(pending)
+    report['usage'] = usage | spent(cpu) | dict(seconds=time.monotonic() - started)
     return report

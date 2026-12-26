@@ -95,6 +95,32 @@ def test_each_closed_day_enters_the_record_and_the_tables_once(tmp_path, capture
     assert machines.open_controls() == open_now
 
 
+def test_a_publication_says_what_history_it_moved_and_what_it_took(tmp_path, captures, capsys, monkeypatch):
+    """specs/collection.md: each publication notes what it brought, sent and took, and the budget comes from that."""
+    machines = Machines(tmp_path, source(captures))
+    assert machines.run() == 0
+    held = machines.files("public")
+    capsys.readouterr()
+    staged, publish = {}, daily.publish
+
+    def watched(public, out):
+        staged.update((path.relative_to(out).as_posix(), path.stat().st_size) for path in out.rglob("*") if path.is_file())
+        return publish(public, out)
+
+    monkeypatch.setattr(daily, "publish", watched)
+    machines.pncp.now = NOW + timedelta(days=1)
+    assert machines.run() == 0
+    [usage] = [json.loads(line)["usage"] for line in capsys.readouterr().out.splitlines()
+               if line.startswith('{"published":')]
+    after = machines.files("public")
+    sent = [name for name in after if name not in held or name in ("edital.ducklake", "fields.csv")]
+    assert usage["uploaded_bytes"] == sum(len(after[name]) for name in sent)
+    brought = sum(size for name, size in staged.items() if name.startswith("data/") and name in held)
+    assert usage["downloaded_bytes"] == brought > 0
+    for took in ("seconds", "publish_seconds", "cpu_seconds", "peak_memory_bytes"):
+        assert usage[took] > 0, took
+
+
 def test_switch_from_old_format_rebuilds_from_record_and_removes_legacy_files(tmp_path, captures):
     """If the hourly job published days in the old format before DuckLake lands, rebuild all record days and remove legacy files."""
     machines = Machines(tmp_path, source(captures))
