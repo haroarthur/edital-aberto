@@ -464,29 +464,37 @@ class Reader:
         coverage = self.coverage(states, desde=str(start), ate=str(end), dias_sem_dados=[day for day in asked if day not in published])
         if not published:
             return dict(resultados=[], total=0, proximo_offset=None, cobertura=coverage)
-        # Rank from narrow columns without materializing full data/previous JSON; fetch JSON only for the shown page.
-        self.db.execute("""CREATE OR REPLACE TEMP TABLE ranked AS
-            SELECT day::VARCHAR AS day, purchase, max(seen_at)::VARCHAR AS seen_at, histogram(kind) AS totals,
-                   bool_or(kind = 'purchase' AND previous IS NULL AND data IS NOT NULL) AS new,
-                   CASE WHEN bool_or(kind = 'event' AND (data->>'tipoLogManutencao') = '2' OR kind = 'purchase' AND previous IS NOT NULL
-                            AND ((data->>'situacaoCompraId') IS DISTINCT FROM (previous->>'situacaoCompraId')
-                              OR (data->>'dataEncerramentoProposta') IS DISTINCT FROM (previous->>'dataEncerramentoProposta'))) THEN 0
-                        WHEN new THEN 2 ELSE 1 END AS rank
-            FROM lake.changes
-            WHERE day >= $1 AND day <= $2 AND uf IN (SELECT unnest($3))
-            GROUP BY day, purchase""", [start, end, states])
+        # Rank one state at a time so Parquet row-group pruning on uf bounds concurrent data/previous decompression
+        # within DuckDB's 1 GB memory limit when scanning all states without a state filter.
+        self.db.execute(
+            'CREATE OR REPLACE TEMP TABLE ranked (day VARCHAR, uf VARCHAR, purchase VARCHAR, seen_at VARCHAR, '
+            'totals MAP(VARCHAR, UBIGINT), new BOOLEAN, rank INTEGER)'
+        )
+        for state in states:
+            self.db.execute("""INSERT INTO ranked
+                SELECT day::VARCHAR AS day, $3 AS uf, purchase, max(seen_at)::VARCHAR AS seen_at, histogram(kind) AS totals,
+                       bool_or(kind = 'purchase' AND previous IS NULL AND data IS NOT NULL) AS new,
+                       CASE WHEN bool_or(kind = 'event' AND (data->>'tipoLogManutencao') = '2' OR kind = 'purchase' AND previous IS NOT NULL
+                                AND ((data->>'situacaoCompraId') IS DISTINCT FROM (previous->>'situacaoCompraId')
+                                  OR (data->>'dataEncerramentoProposta') IS DISTINCT FROM (previous->>'dataEncerramentoProposta'))) THEN 0
+                            WHEN new THEN 2 ELSE 1 END AS rank
+                FROM lake.changes
+                WHERE day >= $1 AND day <= $2 AND uf = $3
+                GROUP BY day, purchase""", [start, end, state])
         total = self.db.execute('SELECT count(*) FROM ranked').fetchone()[0]
+        page_rows = self.db.execute("""SELECT day, uf, purchase, seen_at, totals FROM ranked
+            ORDER BY rank, day DESC, purchase LIMIT ? OFFSET ?""", [limit, offset]).fetchall()
         entries = {(day, control): dict(**head(control, seen_at), dia=day, mudancas_por_tabela=totals, primeiras_mudancas=[])
-                   for day, control, seen_at, totals in self.db.execute("""SELECT day, purchase, seen_at, totals FROM ranked
-                       ORDER BY rank, day DESC, purchase LIMIT ? OFFSET ?""", [limit, offset]).fetchall()}
+                   for day, _, control, seen_at, totals in page_rows}
         if entries:
+            shown_states = sorted({state for _, state, *_ in page_rows})
             for day, control, *row in self.db.execute("""SELECT r.day::VARCHAR, r.purchase, r.kind, r.entity, r.url, r.seen_at::VARCHAR, r.data, r.previous
                     FROM lake.changes r JOIN ranked k ON k.day = r.day::VARCHAR AND k.purchase = r.purchase
                     WHERE r.day >= $1 AND r.day <= $2 AND r.uf IN (SELECT unnest($3))
                       AND r.purchase IN (SELECT unnest($4)) AND (r.kind = 'purchase' OR NOT k.new)
                     QUALIFY row_number() OVER (PARTITION BY r.day, r.purchase ORDER BY r.kind <> 'purchase', r.kind <> 'event', r.kind, r.entity) <= 10
                     ORDER BY r.kind <> 'purchase', r.kind <> 'event', r.kind, r.entity""",
-                    [start, end, states, [control for _, control in entries]]).fetchall():
+                    [start, end, shown_states, [control for _, control in entries]]).fetchall():
                 if (day, control) in entries:
                     entries[day, control]['primeiras_mudancas'].append(change(*row))
         page, following = fit([*entries.values()], offset, total)

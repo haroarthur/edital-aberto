@@ -429,6 +429,35 @@ def test_changes_keep_the_limit_and_pages_cover_each_once(food):
     assert revoked['mudou'] == dict(situacaoCompraId=dict(antes=1, depois=2), situacaoCompraNome=dict(antes='Divulgada no PNCP', depois='Revogada'))
 
 
+def test_national_list_changes_stays_within_memory_limit(food, monkeypatch):
+    """PNR-147: list_changes without uf must not exhaust DuckDB memory when ranking lake.changes across all states."""
+    folder = food / 'published'
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=False)
+        db.execute('DELETE FROM lake.changes')
+        db.execute("""INSERT INTO lake.changes
+            SELECT DATE '2026-12-22' AS day,
+                   (['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT',
+                     'PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'])[1 + ((n // 10) % 27)] AS uf,
+                   CASE WHEN n % 10 = 0 THEN 'purchase' ELSE 'item' END AS kind,
+                   printf('00918900000112-1-%06d/2027', n // 10) AS purchase,
+                   (n % 10)::VARCHAR AS entity,
+                   'https://pncp.gov.br/test' AS url,
+                   TIMESTAMPTZ '2026-12-22 12:00:00-03' AS seen_at,
+                   '{"situacaoCompraId":1,"dataEncerramentoProposta":"2027-01-20T09:00:00","id":' || n::VARCHAR
+                       || ',"descricao":"' || repeat(md5(n::VARCHAR), 40) || '"}' AS data,
+                   NULL::VARCHAR AS previous
+            FROM range(0, 270000) t(n)
+            ORDER BY 2, 4, 7, 3, 5""")
+        db.execute('DETACH lake')
+    monkeypatch.setattr(service, 'SETTINGS', service.SETTINGS | dict(memory_limit='400MB', threads=8))
+    answer = reader(folder).ask('list_changes', dict(since='2026-12-22', limit=5))
+    assert answer['total'] == 27000
+    assert len(answer['resultados']) == 5
+    assert answer['resultados'][0]['mudancas_por_tabela']['item'] == 9
+
+
 def test_days_without_a_collection_do_not_count_towards_the_limit(sergipe, monkeypatch):
     """The limit is on state-days of collected days, and a day without a collection does not count."""
     monkeypatch.setattr(service, 'CHANGES_STATE_DAYS', 2 * 27)
