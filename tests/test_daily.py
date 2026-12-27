@@ -444,6 +444,12 @@ def test_the_record_alone_gives_the_counts_of_the_budget(tmp_path, captures):
     """specs/architecture.md: one query over the record repeats the counts of the budget, among them the files removed."""
     machines, original = scanned(tmp_path, captures)
     [size] = map(len, original.values())
+    text = (FIXTURES / "unused-encrypted-member.docx").read_bytes()
+    url = "https://pncp.gov.br/pncp-api/v1/orgaos/77778819000109/compras/2026/43/arquivos/2"
+    (tmp_path / "offline" / sha256(url.encode()).hexdigest()).write_bytes(text)
+    listing = address(OPEN, "arquivos")
+    added = json.loads(capture(dict(url=url, titulo="termo.docx"), "procurement_documents")["body"])
+    machines.pncp.answers[listing] = 200, json.dumps(json.loads(machines.pncp.answers[listing][1]) + added).encode()
     for moment in (NOW, NOW + timedelta(hours=1), NOW + timedelta(days=1)):
         machines.pncp.now = moment
         assert machines.run() == 0
@@ -463,10 +469,11 @@ def test_the_record_alone_gives_the_counts_of_the_budget(tmp_path, captures):
     of = lambda measure, route="": {day: value for (day, name, of), value in counted.items()
                                     if (name, of) == (measure, route)}
     assert of("calls", "procurement_documents") == {"2026-12-22": 1, "2026-12-24": 1}
-    assert of("files") == {"2026-12-23": 1} and of("file_bytes") == of("weak_file_bytes") == {"2026-12-23": size}
-    assert of("pages_image") == {"2026-12-23": 1} and of("weak_file_share") == {"2026-12-23": 1}
+    assert of("files") == {"2026-12-23": 2} and of("file_bytes") == {"2026-12-23": size + len(text)}
+    assert of("weak_file_bytes") == {"2026-12-23": size} and of("weak_file_share") == {"2026-12-23": .5}
+    assert of("pages_image") == of("excerpts_native") == {"2026-12-23": 1} and not of("pages_native")
     assert of("private_area_days") == {"2026-12-23": pytest.approx(90_000_000_000 / size)}
-    assert of("removed_files") == {"2026-12-24": 1}
+    assert of("removed_files") == {"2026-12-24": 2}
     record = machines.files("record")
     assert of("record_bytes")["2026-12-23"] == sum(len(record[f"{kind}/2026/12/23.parquet"])
                                                    for kind in ("responses", "pages"))

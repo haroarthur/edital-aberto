@@ -21,7 +21,7 @@ WITH answers AS (
 hours AS (
     SELECT day, route, count(*) AS calls FROM answers GROUP BY day, route, date_trunc('hour', seen_at)),
 pages AS (
-    SELECT {DAY} AS day, url, control, sha256, size, weak, method
+    SELECT {DAY} AS day, url, control, sha256, size, weak, method, locator
     FROM read_parquet($record || '/pages/*/*/*.parquet', filename=true)),
 files AS (
     SELECT day, url, control, any_value(size) AS size, bool_or(weak) AS weak
@@ -57,7 +57,9 @@ UNION ALL SELECT day, 'files', NULL, files FROM per_day
 UNION ALL SELECT day, 'file_bytes', NULL, bytes FROM per_day
 UNION ALL SELECT day, 'files_per_tender', NULL, files / tenders FROM per_day
 UNION ALL SELECT day, 'bytes_per_tender', NULL, bytes / tenders FROM per_day
-UNION ALL SELECT day, 'pages_' || method, NULL, count(*) FROM pages WHERE method IS NOT NULL GROUP BY day, method
+-- Only a PDF has pages. A locator cites a spreadsheet row or a piece of a text document.
+UNION ALL SELECT day, if(locator IS NULL, 'pages_', 'excerpts_') || method, NULL, count(*) FROM pages
+          WHERE method IS NOT NULL GROUP BY ALL
 UNION ALL SELECT day, 'weak_file_share', NULL, weak_files / files FROM per_day
 UNION ALL SELECT day, 'weak_file_bytes', NULL, weak_bytes FROM per_day
 UNION ALL SELECT day, 'private_area_days', NULL, $private_area / weak_bytes FROM per_day WHERE weak_bytes > 0
