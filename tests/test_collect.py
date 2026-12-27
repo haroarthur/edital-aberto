@@ -1,4 +1,5 @@
 """What the collector promises in specs/collection.md, on answers recorded from PNCP."""
+import base64
 import gzip
 import hashlib
 import json
@@ -1001,6 +1002,22 @@ def test_two_runs_do_not_share_a_folder(tmp_path, captures):
     pncp.stop = intrude
     assert run(tmp_path, pncp)["stop"] is None
     assert len(refused) == 2
+
+
+def test_a_day_joins_when_an_answer_is_longer_than_the_readers_default_line(tmp_path):
+    """Bug: an answer of over 20 MB, after other answers, stopped the join of the first public day and every later run."""
+    with (Path(__file__).parent / "fixtures/pncp/live/sergipe-five.jsonl").open(encoding="utf-8") as lines:
+        capture = next(found for line in lines if "resultados" in (found := json.loads(line).get("capture", {})).get("url", ""))
+    row = json.loads(base64.b64decode(capture["body"]))[0]
+    size = len(json.dumps(row))
+    small, large = (json.dumps([row] * (bytes_ // size)).encode() for bytes_ in (100_000, 21_000_000))
+    answers = [small] * 80 + [large]
+    (tmp_path / "staged").mkdir()
+    (tmp_path / "staged/a.jsonl").write_bytes(
+        b"".join(record.encode(("item_results", capture["url"], READ, 200, body)) for body in answers))
+    joined = record.join_day(tmp_path, DAY)
+    assert duckdb.execute("SELECT count(*), max(octet_length(body)) FROM read_parquet(?)",
+                          [str(joined)]).fetchone() == (81, len(large))
 
 
 def test_join_day_reports_a_damaged_log_without_a_traceback(tmp_path, capsys):

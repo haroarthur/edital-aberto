@@ -103,7 +103,7 @@ def join_day(root, day):
         try:
             with duckdb.connect(config={"threads": 2}) as db:
                 # DuckDB versions bind COPY's destination and its source query in different orders.
-                rows = db.read_json(logs, format="newline_delimited", columns=COLUMNS)
+                rows = db.read_json(logs, format="newline_delimited", columns=COLUMNS, maximum_object_size=1 << 28)
                 # The writer holds each group whole in memory, and DuckDB's default puts a full day, about
                 # 1.6 GB of bodies, in one. The file is no larger with small groups.
                 rows.project("route, url, seen_at, status, from_base64(body) AS body").write_parquet(
