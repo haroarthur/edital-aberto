@@ -1222,6 +1222,47 @@ def test_typed_columns_hold_every_value_pncp_sent(sergipe):
     assert checked > 1000 and not lost
 
 
+def test_reader_reuses_connection_and_skips_rereading_remote_catalog(food, site):
+    """PNR-147: repeated Reader.ask() calls reuse the DuckDB connection and do not re-read edital.ducklake."""
+    one = site.session('2026-12-23T09:00')
+    try:
+        first = one.ask('search', dict(words='patinho'))
+        assert first['total'] == 1
+        assert [p for p in site.asked if p == CATALOG]
+        assert first['cobertura']['baixado_bytes'] == site.bytes_served > 0
+
+        site.asked.clear()
+        site.bytes_served = 0
+        second = one.ask('search', dict(words='patinho'))
+        assert second['total'] == 1
+        assert not [p for p in site.asked if p == CATALOG]
+        assert second['cobertura']['baixado_bytes'] == site.bytes_served
+
+        # Mixing search and repeated get_tender on the same Reader reuses the connection without temp-view collisions.
+        assert one.ask('get_tender', dict(control=FOOD))['encontrada'] is True
+        assert one.ask('get_tender', dict(control=FOOD))['encontrada'] is True
+        assert not [p for p in site.asked if p == CATALOG]
+    finally:
+        one.close()
+
+
+def test_reader_refreshes_connection_when_remote_edition_changes(food, site):
+    """PNR-147: Reader.ask() reconnects when a new remote edition of edital.ducklake is published."""
+    one = site.session('2026-12-23T09:00')
+    try:
+        first = one.ask('search', dict(words='patinho'))
+        assert first['cobertura']['ultimo_dia'] == '2026-12-22'
+
+        # Publish a second day into the served folder so edital.ducklake changes on disk.
+        publish(food, '2026-12-23', listed())
+        site.asked.clear()
+        second = one.ask('search', dict(words='patinho'))
+        assert second['cobertura']['ultimo_dia'] == '2026-12-23'
+        assert [p for p in site.asked if p == CATALOG]
+    finally:
+        one.close()
+
+
 def paths(record, above=''):
     """Each field of a record by its path, with those of the objects and lists inside it."""
     if isinstance(record, list):

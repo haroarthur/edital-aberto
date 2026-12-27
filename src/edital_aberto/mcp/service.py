@@ -1,14 +1,18 @@
 """Answers about tenders, read straight from the published DuckLake database."""
 import json
 from datetime import date, datetime, timedelta
+from http.client import HTTPException
 from threading import Timer
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 import duckdb
 
 from edital_aberto.model import FIELDS, KINDS, OPEN_KINDS, named, views
 from edital_aberto.pncp.identifiers import CONTROL_PATTERNS, UFS, control_parts
-from edital_aberto.tables.archive import attach_lake, catalog_info, load_extensions, month_ranges_sql, parse_source
+from edital_aberto.tables.archive import CATALOG, attach_lake, catalog_info, load_extensions, month_ranges_sql, parse_source
 
 BRASILIA = ZoneInfo('America/Sao_Paulo')
 DERIVED = ('price', 'contract_item_deduced')
@@ -100,6 +104,44 @@ class Reader:
         self.now, self.allow_http = now, allow_http
         self.db = None
         self.catalog = None
+        self._edition = None
+
+    def close(self):
+        if self.db is not None:
+            self.db.close()
+            self.db = None
+        self.catalog = None
+        self._edition = None
+
+    def _edition_token(self):
+        """Lightweight fingerprint of the remote catalog so we reuse the connection until a new edition appears."""
+        if not self.remote:
+            return None
+        url = f'{self.source}/{CATALOG}'
+        try:
+            with urlopen(Request(url, method='HEAD'), timeout=30) as response:
+                scheme = urlsplit(response.url).scheme
+                if scheme != 'https' and not (self.allow_http and scheme == 'http'):
+                    raise ValueError('o acervo redirecionou para um endereço sem HTTPS')
+                token = (response.headers.get('ETag'), response.headers.get('Last-Modified'),
+                         response.headers.get('Content-Length'))
+                return token if any(token) else None
+        except (HTTPError, URLError, HTTPException):
+            return None
+
+    def _ensure_connected(self):
+        token = self._edition_token()
+        if self.db is not None and token is not None and token == self._edition:
+            return False
+        self.close()
+        db = self._connect()
+        self.db = db
+        self.catalog = catalog_info(db, 'lake')
+        if not self.catalog:
+            self.close()
+            raise FileNotFoundError('edital.ducklake sem metadados')
+        self._edition = token
+        return True
 
     def _connect(self):
         """Open a fresh read-only DuckDB connection attached to the DuckLake catalog, then lock external access."""
@@ -128,25 +170,21 @@ class Reader:
         if tool == 'fields':
             return self.fields(**arguments)
         for last_try in (False, True):
-            db = None
             try:
-                db = self._connect()
-                self.db = db
-                self.catalog = catalog_info(db, 'lake')
-                if not self.catalog:
-                    raise FileNotFoundError('edital.ducklake sem metadados')
-                db.execute('SET VARIABLE now = ?', [self.now().astimezone(BRASILIA).replace(tzinfo=None)])
+                reconnected = self._ensure_connected()
+                downloaded_before = 0 if reconnected else self._downloaded_bytes()
+                self.db.execute('SET VARIABLE now = ?', [self.now().astimezone(BRASILIA).replace(tzinfo=None)])
                 answer = getattr(self, tool)(**arguments)
                 if 'cobertura' in answer:
-                    answer['cobertura']['baixado_bytes'] = self._downloaded_bytes()
+                    answer['cobertura']['baixado_bytes'] = self._downloaded_bytes() - downloaded_before
                 return answer
             except (FileNotFoundError, duckdb.IOException, duckdb.HTTPException) as error:
+                self.close()
                 if last_try:
                     raise ValueError(f'não foi possível ler do acervo: {error}') from error
             finally:
-                if db is not None:
-                    db.close()
-                self.db = None
+                if not self.remote:
+                    self.close()
 
     def chosen(self, uf):
         if uf is None:
@@ -407,7 +445,7 @@ class Reader:
         with self.db.cursor() as one:
             one.execute('SET VARIABLE tender_control = ?', [control])
             for kind in ('item', 'result', 'contract', 'amendment'):
-                one.execute(f"CREATE TEMP VIEW {kind} AS SELECT * EXCLUDE (part_date) FROM lake.{kind} WHERE ({month_filter}) AND purchase = getvariable('tender_control')")
+                one.execute(f"CREATE OR REPLACE TEMP VIEW {kind} AS SELECT * EXCLUDE (part_date) FROM lake.{kind} WHERE ({month_filter}) AND purchase = getvariable('tender_control')")
             one.execute(views().replace('c.url, c.seen_at', 'c.url, c.seen_at::VARCHAR'))
             return [dict(tabela=name, campo=json.loads(text), origem=url, visto_em=at)
                     for name, order, source in (('price', 'tipo, numeroItem, registro', 'url, seen_at'),
