@@ -1263,6 +1263,35 @@ def test_reader_refreshes_connection_when_remote_edition_changes(food, site):
         one.close()
 
 
+def test_first_day_comes_from_snapshot_days_not_update_url_data_inicial(tmp_path):
+    """PNR-147: lake.archive.first_day and coverage primeiro_dia must match the first actual snapshot day, not dataInicial."""
+    url = re.sub(r'dataInicial=\d{8}', 'dataInicial=20261224', SAVED['updates']['_url'])
+    assert 'dataInicial=20261224' in url
+    folder = publish(tmp_path, '2026-12-26', ('updates', url, 200, SAVED['updates']['body']))
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        info = catalog_info(db, 'lake')
+    assert (info['first_day'], info['last_day'], info['days']) == ('2026-12-26', '2026-12-26', ['2026-12-26'])
+
+    one = reader(folder, at='2026-12-27T09:00')
+    period = one.ask('search', dict(words='alimentícios', since='2027-01-01', until='2027-01-31'))['cobertura']
+    assert period['primeiro_dia'] == '2026-12-26'
+    assert period['dias_lidos'] == dict(total=1, primeiro='2026-12-26', ultimo='2026-12-26')
+    assert period['primeiro_dia'] == period['dias_lidos']['primeiro']
+
+    changes = one.ask('list_changes', dict(since='2026-12-26'))['cobertura']
+    assert changes['primeiro_dia'] == '2026-12-26'
+
+    publish(tmp_path, '2026-12-27', ('updates', url, 200, SAVED['updates']['body']))
+    with duckdb.connect() as db:
+        load_extensions(db)
+        attach_lake(db, folder, alias='lake', read_only=True)
+        info2 = catalog_info(db, 'lake')
+    assert (info2['first_day'], info2['last_day'], info2['days']) == (
+        '2026-12-26', '2026-12-27', ['2026-12-26', '2026-12-27'])
+
+
 def paths(record, above=''):
     """Each field of a record by its path, with those of the objects and lists inside it."""
     if isinstance(record, list):

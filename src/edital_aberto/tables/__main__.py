@@ -163,8 +163,8 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
         if before['last_day'] and str(day) <= before['last_day']:
             raise ValueError('esse dia, ou um posterior, já está nas tabelas; para refazer, use um destino novo')
         db.execute(CURRENT_ROWS)
-        first = before['first_day'] or db.execute("""SELECT coalesce(min(strptime(regexp_extract(url, 'dataInicial=([0-9]{8})', 1), '%Y%m%d')::DATE), ?)::VARCHAR
-            FROM read_parquet(?) WHERE route = 'updates'""", [day, str(path)]).fetchone()[0]
+        days = [*before['days'], str(day)]
+        first = days[0]
         for name, value in dict(answers_file=str(path), first_day=first, day=day, next_day=day + timedelta(days=1)).items():
             db.execute(f'SET VARIABLE {name} = ?', [value])
         db.execute(NAMES_A_FILE_SQL)
@@ -243,7 +243,7 @@ def add_day(root, path, differences, *, published=None, compact=True, retention_
             build=before['build'] or uuid4().hex,
             first_day=first,
             last_day=str(day),
-            days=[*before['days'], str(day)],
+            days=days,
             gaps=list_gaps(db, before['gaps']),
             differences=kept_differences(before['differences'], differences, str(day)),
         )
