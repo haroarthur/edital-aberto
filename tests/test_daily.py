@@ -624,3 +624,23 @@ def test_startup_samples_only_what_it_can_read(path, body, calls, capsys):
 
     daily.probe(transport, NOW.date())
     assert len(capsys.readouterr().out.splitlines()) == calls
+
+
+def test_a_reader_still_in_its_budget_when_the_collection_ends_is_not_a_failure(monkeypatch):
+    """Coleta of Dec 28: the collection ended early, the reader was killed 10 minutes later and the run failed."""
+    import subprocess
+    import sys
+    import time
+    monkeypatch.setattr(daily, "READER_GRACE", 0.5)
+    reader = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(2)"])
+    assert daily.stop(reader, time.monotonic() + 30) == 0
+
+
+def test_a_reader_past_its_budget_and_grace_is_killed(monkeypatch):
+    import subprocess
+    import sys
+    import time
+    monkeypatch.setattr(daily, "READER_GRACE", 0.5)
+    reader = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    started = time.monotonic()
+    assert daily.stop(reader, started) != 0 and time.monotonic() - started < 10

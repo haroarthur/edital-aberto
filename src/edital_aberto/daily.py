@@ -41,6 +41,8 @@ PAGE_COLUMNS = dict(url="VARCHAR", control="VARCHAR", title="VARCHAR", at="TIMES
                     readers="STRUCT(reader VARCHAR, version VARCHAR)[]", member="VARCHAR", member_sha256="VARCHAR",
                     member_size="BIGINT", page="INTEGER", locator="VARCHAR", text="VARCHAR", method="VARCHAR",
                     reader="VARCHAR", version="VARCHAR", error="VARCHAR")
+# How long a document reader may go past its own budget before it is killed.
+READER_GRACE = 600
 # The list whose first reading is checked against a second one: the largest that the daily update lists have.
 SECOND_LIST = 6
 
@@ -296,10 +298,11 @@ def read_documents(work, seconds, source):
                              str(work / "private"), *source, "--seconds", str(seconds)])
 
 
-def stop(reader):
-    """The reader stops itself at its budget. One that does not must not hold the machine."""
+def stop(reader, deadline):
+    """The reader stops itself at its budget, which a collection that ends early leaves it to use. One that runs past it
+    must not hold the machine."""
     try:
-        return reader.wait(timeout=600)
+        return reader.wait(timeout=max(deadline - time.monotonic(), 0) + READER_GRACE)
     except subprocess.TimeoutExpired:
         reader.kill()
         return reader.wait()
@@ -341,7 +344,7 @@ def find_documents(work):
         say(document_discovery=report)
 
 
-def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",)):
+def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",), monthly=True):
     started = time.monotonic()
     now = now or (lambda: datetime.now(UTC))
     transport = transport or client.fetch
@@ -380,11 +383,11 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
             if recovery:
                 record.download(list(zip(keys, recovery)))
                 (work / JOINED).write_text(day_of(keys[-1]))
-            reader = read_documents(work, seconds, documents)
-            report = collect(work, day, seconds, transport=transport, now=now, published=address)
+            reader, deadline = read_documents(work, seconds, documents), time.monotonic() + seconds
+            report = collect(work, day, seconds, transport=transport, now=now, published=address, monthly=monthly)
         finally:
             if reader:
-                failed = stop(reader) != 0
+                failed = stop(reader, deadline) != 0
             for path in recovery:
                 path.unlink(missing_ok=True)
         say(collected=report)
@@ -424,12 +427,14 @@ def main(argv=None):
     parser.add_argument("--seconds", type=int, default=2700, help="tempo desta execução, em segundos")
     parser.add_argument("--offline-files", type=Path, help="ler os documentos de cópias locais")
     parser.add_argument("--rebuild", action="store_true", help="refazer as tabelas do registro inteiro e publicá-las")
+    parser.add_argument("--skip-monthly", action="store_true",
+                        help="deixar a comparação mensal das listas para uma execução que a tenha")
     args = parser.parse_args(argv)
     args.work = args.work.resolve()
     if args.rebuild:
         return rebuild(args.store, args.work)
     documents = ("--offline-files", str(args.offline_files)) if args.offline_files else ("--pncp",)
-    return run(args.store, args.work, seconds=args.seconds, documents=documents)
+    return run(args.store, args.work, seconds=args.seconds, documents=documents, monthly=not args.skip_monthly)
 
 
 if __name__ == "__main__":

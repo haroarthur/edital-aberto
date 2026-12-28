@@ -95,8 +95,9 @@ def day_of(moment):
 
 
 class Collector:
-    def __init__(self, root, day, seconds, transport, now, published):
+    def __init__(self, root, day, seconds, transport, now, published, monthly=True):
         self.root, self.day, self.transport, self.now = root, day, transport, now
+        self.with_monthly = monthly
         self.published = published
         self.started, self.cpu = time.monotonic(), time.process_time()
         self.limit = self.started + seconds
@@ -595,7 +596,8 @@ class Collector:
                 self.work(open_only=True)
                 self.weekly()
                 self.work(open_only=True)
-                self.monthly()
+                if self.with_monthly:
+                    self.monthly()
                 self.work()
             except TimeBudget:
                 stopped = "time_budget"
@@ -645,9 +647,11 @@ class Collector:
                        disk_bytes_free=shutil.disk_usage(self.root).free))
 
 
-def collect(root, day, seconds, *, transport=None, now=None, published=None):
+def collect(root, day, seconds, *, transport=None, now=None, published=None, monthly=True):
+    """Read up to `day`. Without `monthly`, the comparison of the lists by publication waits for a run that has it."""
     now = now or (lambda: datetime.now(UTC))
     if day >= now().astimezone(BRAZIL).date() or seconds <= 0:
         raise ValueError("use um dia fechado e um tempo positivo")
     with record.staging(root) as staged:
-        return Collector(root, day, seconds, transport or client.fetch, now, published or root / "public").run(staged)
+        return Collector(root, day, seconds, transport or client.fetch, now, published or root / "public",
+                         monthly).run(staged)

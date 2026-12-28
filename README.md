@@ -43,7 +43,28 @@ Em `lists` e `comparisons`, `traversed` diz se todas as páginas foram lidas e `
 
 ## Coleta agendada
 
-O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora e só começa quando o repositório tem a variável `HF_OWNER` e o segredo `HF_TOKEN`, de uma conta do Hugging Face. Sem a conta, o mesmo comando roda com uma pasta: `python -m edital_aberto.daily trabalho --store acervo`, depois de `python -m pip install '.[daily]'`. Ele faz chamadas reais ao PNCP. O que ele faz está em [coleta](specs/collection.md#escolhas-atuais).
+O fluxo `.github/workflows/coleta.yml` roda uma vez por dia, às 6h23 de Brasília, depois da manutenção do PNCP, e só começa quando o repositório tem a variável `HF_OWNER` e o segredo `HF_TOKEN`, de uma conta do Hugging Face. Ele lê o dia que fechou, por até 30 minutos, e o publica; a comparação mensal das listas fica para a coleta no seu computador. O GitHub pode atrasar ou pular uma execução, e a seguinte lê todos os dias desde o último fechado. Sem atividade no repositório por 60 dias, o GitHub desliga o agendamento, que volta pela aba Actions. Sem a conta, o mesmo comando roda com uma pasta: `python -m edital_aberto.daily trabalho --store acervo`, depois de `python -m pip install '.[daily]'`. Ele faz chamadas reais ao PNCP. O que ele faz está em [coleta](specs/collection.md#escolhas-atuais).
+
+## Coleta no seu computador
+
+A comparação mensal das listas e qualquer atraso maior rodam fora do GitHub, com o mesmo comando e o mesmo acervo do Hugging Face. Só uma coleta pode rodar por vez: antes de começar, confira na aba Actions que nenhuma execução da Coleta está em andamento.
+
+Com o ambiente de [Uso local](#uso-local) ativo, os leitores de documentos de [Contribuir](#contribuir) instalados e o mesmo token de escrita do segredo `HF_TOKEN`:
+
+```sh
+python -m pip install '.[daily]'
+export HF_TOKEN=seu_token
+while true; do
+  hora=$(TZ=America/Sao_Paulo date +%H)
+  if [ "$hora" -ge 4 ] && [ "$hora" -lt 9 ]; then sleep 600; continue; fi
+  trabalho=$(mktemp -d)
+  python -m edital_aberto.daily "$trabalho" --store "hf:CONTA" --seconds 3000
+  rm -rf "$trabalho"
+  sleep 60
+done
+```
+
+Troque `CONTA` pelo valor de `HF_OWNER`. Cada volta trabalha até 50 minutos e começa de uma pasta vazia, como no GitHub. Entre 4h e 9h de Brasília o laço espera: é a manutenção do PNCP e a hora da execução do GitHub. `Ctrl+C` para a coleta, que guarda o que já leu.
 
 ## Contribuir
 

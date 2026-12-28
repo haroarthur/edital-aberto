@@ -51,7 +51,7 @@ Uma janela menor lida até o fim fica guardada e não é lida de novo enquanto o
 
 Em cada tentativa de leitura dessa lista, `contract_page` registra as datas, a página pedida, o status HTTP ou o tipo de falha de transporte e os bytes recebidos. Se a resposta traz os campos de paginação ou uma lista de linhas, o relatório inclui a página informada, os totais e a quantidade de linhas, sem o conteúdo delas.
 
-O fluxo `.github/workflows/coleta.yml` roda isso de hora em hora e guarda os arquivos em quatro áreas do Hugging Face:
+O fluxo `.github/workflows/coleta.yml` roda isso uma vez por dia, sem a comparação mensal, que roda em outra máquina com o mesmo comando. As duas guardam os arquivos em quatro áreas do Hugging Face:
 
 | Área | Guarda | Acesso |
 | --- | --- | --- |

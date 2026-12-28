@@ -11,7 +11,7 @@ from edital_aberto.collection_index import Index
 from edital_aberto.pncp import client
 from edital_aberto.stores import open_stores
 
-from test_collect import CONTRACTS, DAY, EVE, NOW, OPEN, Pncp, address, captures, listed, recorded, row_of, rows_of, tables, told  # noqa: F401
+from test_collect import CONTRACTS, DAY, EVE, NOW, OPEN, PUBLICATIONS, Pncp, address, captures, listed, recorded, row_of, rows_of, tables, told  # noqa: F401
 from test_daily import Machines, no_waiting  # noqa: F401
 
 
@@ -220,6 +220,22 @@ def test_an_unsplit_contract_window_that_falls_short_declares_its_gap_and_advanc
     assert "missing" not in result["comparisons"]["contract_publications:"]
     missing_address = address(missing["numeroControlePNCP"]).split("/v1/")[1]
     assert not any(path.startswith(missing_address) for path, _ in pncp.calls)
+
+
+def test_a_collection_without_the_monthly_comparison_leaves_it_where_it_was(tmp_path, captures, no_waiting):
+    """README, Coleta agendada: the run on GitHub reads the day and leaves the monthly comparison to another machine."""
+    repeated = row_of(captures, 144) | {"numeroControlePncpCompra": OPEN, "dataPublicacaoPncp": f"{EVE}T10:00:00"}
+    state, parent = checkpoint(DAY, DAY, 2, None, None, {})
+    path = tmp_path / "state.json"
+    path.write_text(json.dumps(state))
+    tables(tmp_path, *told([row_of(captures, OPEN), repeated]), day=EVE)
+    pncp = Pncp(captures)
+    pncp.show(CONTRACTS, [repeated])
+
+    result = collect(tmp_path, DAY, 30, transport=pncp, now=lambda: NOW, monthly=False)
+
+    assert result["month"] == state["month"] and parent in json.loads(path.read_bytes())["scans"]
+    assert not {CONTRACTS, PUBLICATIONS} & set(pncp.paths())
 
 
 def test_time_budget_inside_the_first_working_child_clears_the_wide_page_alert(tmp_path, captures, no_waiting, capsys):
