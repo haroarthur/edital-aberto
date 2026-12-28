@@ -219,7 +219,7 @@ class Collector:
                 return rows, result
             if rows is not None:
                 cursor["short"] = True
-                return None, result
+                return rows, result
             if key not in self.stuck or not may_split or filters["dataInicial"] == filters["dataFinal"]:
                 return None, result
 
@@ -231,14 +231,16 @@ class Collector:
 
         # The old cursor stays intact during a trial split. Only the children's own coverage can finish it.
         found, results = {}, []
-        for half in halves:
-            child = windows[scan_key(route, half)]
-            rows, result = self.scan_contract_window(half, child, expected, may_split=recovering)
-            if rows is not None:
-                found.update(rows)
-            results.append(result)
-        if narrower_works():
-            self.stuck.pop(key, None)
+        try:
+            for half in halves:
+                child = windows[scan_key(route, half)]
+                rows, result = self.scan_contract_window(half, child, expected, may_split=recovering)
+                if result["verified"]:
+                    found.update(rows)
+                results.append(result)
+        finally:
+            if narrower_works():
+                self.stuck.pop(key, None)
         if all(result["verified"] for result in results):
             total = sum(result["total"] for result in results)
             cursor.update(seen=found, page=0, total=total)
@@ -404,6 +406,8 @@ class Collector:
         self.state["comparisons"][name] = result | {"filters": filters, "checked_at": seen}
         if rows is None:
             return False
+        if route == "contract_publications" and not result["verified"]:
+            return True
         now, history, missing = self.clock(), HISTORIES[LIST_KINDS[route]], 0
         for control, entry in expected.items():
             if control in rows or control in self.state["recent"] or route == "open_proposals" and entry.deadline <= now:

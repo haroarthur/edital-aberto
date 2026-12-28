@@ -6,12 +6,12 @@ from threading import Thread
 from urllib.parse import parse_qs, urlsplit
 
 from edital_aberto import daily
-from edital_aberto.collect import MODALITIES, collect, new_state
+from edital_aberto.collect import MODALITIES, TimeBudget, collect, new_state
 from edital_aberto.collection_index import Index
 from edital_aberto.pncp import client
 from edital_aberto.stores import open_stores
 
-from test_collect import DAY, EVE, OPEN, Pncp, address, captures, listed, recorded, row_of, rows_of, tables, told  # noqa: F401
+from test_collect import CONTRACTS, DAY, EVE, NOW, OPEN, Pncp, address, captures, listed, recorded, row_of, rows_of, tables, told  # noqa: F401
 from test_daily import Machines, no_waiting  # noqa: F401
 
 
@@ -199,3 +199,58 @@ def test_an_unresolved_single_day_keeps_the_parent_pending_without_blocking_publ
             assert report["scans"][child]["failed_page"] == 1
         if attempt == 2:
             assert actual == 1 and report["stuck"][child] == 1
+
+
+def test_an_unsplit_contract_window_that_falls_short_declares_its_gap_and_advances(tmp_path, captures, no_waiting):
+    """specs/collection.md: a traversal that gets no closer to the reported total declares the gap and moves on."""
+    repeated, missing = [row | {"numeroControlePncpCompra": OPEN, "dataPublicacaoPncp": f"{EVE}T10:00:00"}
+                         for row in rows_of(captures, 144)[:2]]
+    state, parent = checkpoint(DAY, DAY, 2, None, None, {})
+    path = tmp_path / "state.json"
+    path.write_text(json.dumps(state))
+    tables(tmp_path, *told([row_of(captures, OPEN), repeated, missing]), day=EVE)
+    pncp = Pncp(captures)
+    pncp.show(CONTRACTS, [repeated, repeated])
+
+    result = collect(tmp_path, DAY, 30, transport=pncp, now=lambda: NOW)
+
+    assert result["month"]["slice"] == 1 and parent not in json.loads(path.read_bytes())["scans"]
+    [gap] = result["gaps"]["differences"]
+    assert (gap["list"], gap["total"], gap["distinct"], gap["difference"], gap["verified"]) == ("contract_publications:", 2, 1, -1, False)
+    assert "missing" not in result["comparisons"]["contract_publications:"]
+    missing_address = address(missing["numeroControlePNCP"]).split("/v1/")[1]
+    assert not any(path.startswith(missing_address) for path, _ in pncp.calls)
+
+
+def test_time_budget_inside_the_first_working_child_clears_the_wide_page_alert(tmp_path, captures, no_waiting, capsys):
+    """Approved recovery: a narrower response is progress even when the run must stop before verifying it."""
+    row = rows_of(captures, 144)[0] | {"dataPublicacaoPncp": "2026-12-20T10:00:00"}
+    state, parent = checkpoint(DAY, DAY, 2, 1, 2, {}, stopped=True)
+    path = tmp_path / "state.json"
+    path.write_text(json.dumps(state))
+    wide, left, right = ("20261220", "20261221"), ("20261220", "20261220"), ("20261221", "20261221")
+    asked = []
+    pncp = Pncp(captures)
+
+    def contracts(url, params, *, on_attempt, **_):
+        window = params["dataInicial"], params["dataFinal"]
+        asked.append(window)
+        if window == left and asked.count(left) == 2:
+            raise TimeBudget
+        status, body = {wide: (200, b""), left: success, right: (204, b"")}[window]
+        on_attempt(client.request_url(url, params), status, {}, body, None)
+        return status, {}, body
+
+    success = listed([row, row], 2, 1, 500)
+    result = collect(tmp_path, DAY, 30, transport=serve(pncp, contracts), now=lambda: NOW)
+    with capsys.disabled():
+        print(json.dumps(dict(requested=asked, stop=result["stop"], scans=result["scans"], stuck=result["stuck"])))
+    assert result["stop"] == "time_budget" and asked == [wide, left, left]
+    assert parent in result["scans"] and parent not in result["stuck"]
+    assert result["scans"][scan_key(*left)]["distinct"] == 1
+
+    asked.clear()
+    success = listed([row], 1, 1, 500)
+    result = collect(tmp_path, DAY, 30, transport=serve(pncp, contracts), now=lambda: NOW)
+    assert asked == [left, right] and parent not in result["scans"]
+    assert result["comparisons"]["contract_publications:"]["verified"]
