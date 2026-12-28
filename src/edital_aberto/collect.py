@@ -73,10 +73,8 @@ def scan_progress(scans):
         summary = progress[key] = dict(next_page=cursor["page"], distinct=len(cursor["seen"]), total=cursor["total"])
         if key.startswith("contract_publications:") and "stopped" in cursor:
             summary["failed_page"] = cursor["stopped"]
-        if "verified" in cursor:
+        if (finished := cursor.get("finished")) and finished["verified"]:
             summary["verified"] = True
-        if "short" in cursor:
-            summary["short"] = True
         if windows := cursor.get("windows"):
             summary["children"] = list(windows)
     return progress
@@ -201,25 +199,24 @@ class Collector:
     def scan_contract_window(self, filters, cursor, expected, *, may_split=True):
         route = "contract_publications"
         key = scan_key(route, filters)
-        if "verified" in cursor:
-            return cursor["seen"], cursor["verified"]
+        if "finished" in cursor:
+            return cursor["seen"], cursor["finished"]
         windows = cursor.get("windows", {})
 
         def narrower_works():
             return any(child["at"] is not None for child in windows.values())
 
+        def finish(rows, result):
+            cursor.update(seen=rows, page=0, total=result["total"], finished=result)
+            cursor.pop("stopped", None)
+            cursor.pop("windows", None)
+            return rows, result
+
         recovering = narrower_works()
         if not recovering:
-            if cursor.pop("short", False):
-                # A traversal that fell short cannot contribute to the counts of a fresh traversal.
-                cursor.update(page=None, before=None, seen={}, unreadable=[])
             rows, result = self.scan_pages(route, filters, key, cursor, expected)
-            if result["verified"]:
-                cursor["verified"] = result
-                return rows, result
             if rows is not None:
-                cursor["short"] = True
-                return rows, result
+                return finish(rows, result)
             if key not in self.stuck or not may_split or filters["dataInicial"] == filters["dataFinal"]:
                 return None, result
 
@@ -230,26 +227,29 @@ class Collector:
             windows = cursor["windows"] = {scan_key(route, half): scan_cursor() for half in halves}
 
         # The old cursor stays intact during a trial split. Only the children's own coverage can finish it.
-        found, results = {}, []
+        found, results, pending = {}, [], False
         try:
             for half in halves:
                 child = windows[scan_key(route, half)]
                 rows, result = self.scan_contract_window(half, child, expected, may_split=recovering)
-                if result["verified"]:
+                if rows is None:
+                    pending = True
+                else:
                     found.update(rows)
                 results.append(result)
         finally:
             if narrower_works():
                 self.stuck.pop(key, None)
-        if all(result["verified"] for result in results):
-            total = sum(result["total"] for result in results)
-            cursor.update(seen=found, page=0, total=total)
-            cursor.pop("stopped", None)
-            cursor["verified"] = dict(total=total, distinct=len(found), difference=len(found) - total,
-                                      traversed=True, verified=True, error=None)
-            return found, cursor["verified"]
-        return None, dict(total=cursor["total"], distinct=len(cursor["seen"]), difference=None,
-                          traversed=False, verified=False, error="janelas de publicação incompletas")
+        if pending:
+            return None, dict(total=cursor["total"], distinct=len(cursor["seen"]), difference=None,
+                              traversed=False, verified=False, error="janelas de publicação incompletas")
+        unreadable = list(dict.fromkeys(number for result in results for number in result.get("unreadable", ())))
+        total = sum(result["total"] for result in results)
+        result = dict(total=total, distinct=len(found), difference=len(found) + len(unreadable) - total,
+                      traversed=True, verified=all(one["verified"] for one in results), error=None)
+        if unreadable:
+            result["unreadable"] = unreadable
+        return finish(found, result)
 
     def scan_pages(self, route, filters, key, cursor, expected):
         """Read a list from its last page to its first until its rows cover the last total PNCP reported.

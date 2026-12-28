@@ -254,3 +254,43 @@ def test_time_budget_inside_the_first_working_child_clears_the_wide_page_alert(t
     result = collect(tmp_path, DAY, 30, transport=serve(pncp, contracts), now=lambda: NOW)
     assert asked == [left, right] and parent not in result["scans"]
     assert result["comparisons"]["contract_publications:"]["verified"]
+
+
+def test_a_short_child_is_kept_until_its_sibling_finishes_and_the_gap_is_declared(tmp_path, captures, no_waiting):
+    """Captain's short-window choice: a finished short half is not reread, and the month advances once both are read."""
+    readable, sibling, absent = [row | {"numeroControlePncpCompra": OPEN, "dataPublicacaoPncp": day + "T10:00:00"}
+                                 for row, day in zip(rows_of(captures, 144)[:3], ("2026-12-20", "2026-12-21", "2026-12-20"), strict=True)]
+    unreadable = readable | {"numeroControlePNCP": "incompleto"}
+    state, parent = checkpoint(DAY, DAY, 2, 1, 4, {readable["numeroControlePNCP"]: ["", ""]}, stopped=True)
+    path = tmp_path / "state.json"
+    path.write_text(json.dumps(state))
+    tables(tmp_path, *told([row_of(captures, OPEN), readable, sibling, absent]), day=EVE)
+    wide, left, right = ("20261220", "20261221"), ("20261220", "20261220"), ("20261221", "20261221")
+    answers = {wide: (200, b""), left: listed([readable, readable, unreadable], 3, 1, 500), right: (200, b"")}
+    pncp = Pncp(captures)
+    asked = []
+
+    def contracts(url, params, *, on_attempt, **_):
+        window = params["dataInicial"], params["dataFinal"]
+        asked.append(window)
+        status, body = answers[window]
+        on_attempt(client.request_url(url, params), status, {}, body, None)
+        return status, {}, body
+
+    transport = serve(pncp, contracts)
+    first = collect(tmp_path, DAY, 30, transport=transport, now=lambda: NOW)
+    assert asked == [wide, left, left, right] and first["month"]["slice"] == 0
+    assert not first["comparisons"]["contract_publications:"]["traversed"]
+    assert parent in json.loads(path.read_bytes())["scans"]
+
+    asked.clear()
+    answers[right] = listed([sibling], 1, 1, 500)
+    second = collect(tmp_path, DAY, 30, transport=transport, now=lambda: NOW)
+    saved = json.loads(path.read_bytes())
+    assert asked == [right] and saved["month"]["slice"] == 1 and parent not in saved["scans"]
+    [gap] = second["gaps"]["differences"]
+    assert (gap["total"], gap["distinct"], gap["difference"], gap["traversed"], gap["verified"], gap["unreadable"]) == (
+        4, 2, -1, True, False, ["incompleto"])
+    assert "missing" not in second["comparisons"]["contract_publications:"]
+    absent_address = address(absent["numeroControlePNCP"]).split("/v1/")[1]
+    assert not any(request.startswith(absent_address) for request, _ in pncp.calls)
