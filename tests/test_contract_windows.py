@@ -99,7 +99,7 @@ def test_page_474_recovers_across_restarts_with_metadata_only_diagnostics(tmp_pa
                 requested.clear()
                 result = collect(tmp_path, day, 30, transport=serve(pncp, contracts), now=lambda: at)
                 saved = json.loads(path.read_bytes())
-                diagnostic_lines = capsys.readouterr().out.splitlines()
+                diagnostic_lines = capsys.readouterr().err.splitlines()
                 diagnostics = [json.loads(line)["contract_page"] for line in diagnostic_lines]
                 with capsys.disabled():
                     for line in diagnostic_lines:

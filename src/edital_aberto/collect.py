@@ -47,7 +47,7 @@ def scan_cursor():
 
 
 def contract_page_attempt(params, status, body, errors):
-    answer = e.decode_payload(body) if status == 200 else None
+    answer = e.decode_payload(body) if body else None
     answer = answer if isinstance(answer, dict) else {}
     facts = {key: answer[field] for key, field in (("reported_page", "numeroPagina"), ("pages", "totalPaginas"),
                                                    ("total", "totalRegistros")) if type(answer.get(field)) is int}
@@ -55,8 +55,10 @@ def contract_page_attempt(params, status, body, errors):
         facts["rows"] = len(rows)
     if errors:
         facts["transport"] = [error["type"] for error in errors]
+    # The collect CLI reserves stdout for a single JSON result.
     print(json.dumps({"contract_page": dict(start=params["dataInicial"], end=params["dataFinal"], page=params["pagina"],
-                                           status=status if status >= 0 else None, bytes=len(body)) | facts}), flush=True)
+                                           status=status if status >= 0 else None, bytes=len(body)) | facts}),
+          file=sys.stderr, flush=True)
 
 
 def scan_checkpoints(scans):
