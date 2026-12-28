@@ -226,7 +226,7 @@ class Collector:
         if not windows:
             windows = cursor["windows"] = {scan_key(route, half): scan_cursor() for half in halves}
 
-        # The old cursor stays intact during a trial split. Only the children's own coverage can finish it.
+        # The wide checkpoint stays as it was until every smaller window has been read to the end.
         found, results, pending = {}, [], False
         try:
             for half in halves:

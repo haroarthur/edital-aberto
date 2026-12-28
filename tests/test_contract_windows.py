@@ -1,4 +1,4 @@
-"""Approved Coleta recovery, with recorded PNCP rows and a disposable archive."""
+"""specs/collection.md: recovery when a contracts page fails, using recorded PNCP rows and a disposable archive."""
 import json
 from datetime import UTC, date, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -47,7 +47,7 @@ def serve(pncp, contracts):
 
 
 def test_page_474_recovers_across_restarts_with_metadata_only_diagnostics(tmp_path, captures, no_waiting, capsys):
-    """Approved page-474 recovery: parse real wire failures, then resume only the unfinished window."""
+    """specs/collection.md: a repeated empty contracts page splits into adjacent windows, and a restart reads only the unfinished one."""
     at = datetime(2026, 12, 28, 15, tzinfo=UTC)
     day = date(2026, 12, 27)
     first, second = [row | {"numeroControlePncpCompra": OPEN, "dataPublicacaoPncp": publication} for row, publication
@@ -139,7 +139,7 @@ def test_page_474_recovers_across_restarts_with_metadata_only_diagnostics(tmp_pa
 
 
 def test_an_unresolved_single_day_keeps_the_parent_pending_without_blocking_publication(tmp_path, captures, no_waiting, capsys):
-    """Approved page-474 recovery: a failing day cannot authorize absence or block the daily archive."""
+    """specs/collection.md: a day that still fails stays visible, does not authorize an absence, and does not block the daily archive."""
     contract = rows_of(captures, 144)[0] | {"numeroControlePncpCompra": OPEN, "dataPublicacaoPncp": f"{EVE}T10:00:00"}
     number = contract["numeroControlePNCP"]
     pncp = Pncp(captures)
@@ -223,7 +223,7 @@ def test_an_unsplit_contract_window_that_falls_short_declares_its_gap_and_advanc
 
 
 def test_time_budget_inside_the_first_working_child_clears_the_wide_page_alert(tmp_path, captures, no_waiting, capsys):
-    """Approved recovery: a narrower response is progress even when the run must stop before verifying it."""
+    """specs/collection.md: a narrower response clears the wide page alert even when the run stops before that window is finished."""
     row = rows_of(captures, 144)[0] | {"dataPublicacaoPncp": "2026-12-20T10:00:00"}
     state, parent = checkpoint(DAY, DAY, 2, 1, 2, {}, stopped=True)
     path = tmp_path / "state.json"
@@ -257,7 +257,7 @@ def test_time_budget_inside_the_first_working_child_clears_the_wide_page_alert(t
 
 
 def test_a_short_child_is_kept_until_its_sibling_finishes_and_the_gap_is_declared(tmp_path, captures, no_waiting):
-    """Captain's short-window choice: a finished short half is not reread, and the month advances once both are read."""
+    """specs/collection.md: a finished short half is not reread, and the month advances once both halves have been read to the end."""
     readable, sibling, absent = [row | {"numeroControlePncpCompra": OPEN, "dataPublicacaoPncp": day + "T10:00:00"}
                                  for row, day in zip(rows_of(captures, 144)[:3], ("2026-12-20", "2026-12-21", "2026-12-20"), strict=True)]
     unreadable = readable | {"numeroControlePNCP": "incompleto"}
