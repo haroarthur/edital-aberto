@@ -43,7 +43,15 @@ Em `lists` e `comparisons`, `traversed` diz se todas as páginas foram lidas e `
 
 ## Coleta agendada
 
-O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora e só começa quando o repositório tem a variável `HF_OWNER` e o segredo `HF_TOKEN`, de uma conta do Hugging Face. Sem a conta, o mesmo comando roda com uma pasta: `python -m edital_aberto.daily trabalho --store acervo`, depois de `python -m pip install '.[daily]'`. Ele faz chamadas reais ao PNCP. O que ele faz está em [coleta](specs/collection.md#escolhas-atuais).
+O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora. O job de coleta só inicia quando a variável `HF_OWNER` do repositório tem valor e usa o segredo `HF_TOKEN` para acessar o Hugging Face.
+
+O mesmo comando roda em macOS ou Linux com `python -m pip install '.[daily]'`, libarchive e Tesseract com português e OSD. Com `HF_TOKEN` fornecido pelo gerenciador de segredos, use uma pasta de trabalho vazia e a conta que guarda o acervo:
+
+```sh
+python -m edital_aberto.daily trabalho --store hf:CONTA
+```
+
+O comando restaura o último estado gravado e faz chamadas reais ao PNCP. Só uma execução pode escrever no mesmo acervo por vez, mesmo que as execuções estejam em máquinas diferentes. Para testar sem gravar no Hugging Face, use `--store acervo`; o comando ainda consulta o PNCP. Veja [o que a coleta faz](specs/collection.md#escolhas-atuais).
 
 ## Contribuir
 
