@@ -644,3 +644,11 @@ def test_a_reader_past_its_budget_and_grace_is_killed(monkeypatch):
     reader = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
     started = time.monotonic()
     assert daily.stop(reader, started) != 0 and time.monotonic() - started < 10
+
+
+@pytest.mark.parametrize("flags, monthly", [((), True), (("--skip-monthly",), False)])
+def test_the_run_on_github_can_leave_the_monthly_comparison_out(tmp_path, monkeypatch, flags, monthly):
+    asked = {}
+    monkeypatch.setattr(daily, "run", lambda where, work, **options: asked.update(options) or 0)
+    assert daily.main([str(tmp_path / "work"), "--store", str(tmp_path / "store"), *flags]) == 0
+    assert asked["monthly"] is monthly

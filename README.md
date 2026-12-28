@@ -47,16 +47,18 @@ O fluxo `.github/workflows/coleta.yml` roda uma vez por dia, às 6h23 de Brasíl
 
 ## Coleta no seu computador
 
-A comparação mensal das listas e qualquer atraso maior rodam fora do GitHub, com o mesmo comando e o mesmo acervo do Hugging Face. Só uma coleta pode rodar por vez: antes de começar, confira na aba Actions que nenhuma execução da Coleta está em andamento.
+A comparação mensal das listas e qualquer atraso maior rodam fora do GitHub, com o mesmo comando e o mesmo acervo do Hugging Face. A comparação avança uma fatia por dia em que roda e precisa de tantas fatias quanto o mês tem dias, então só acompanha o mês se a coleta no computador rodar quase todo dia. Só uma coleta pode rodar por vez em todo o projeto.
 
-Com o ambiente de [Uso local](#uso-local) ativo, os leitores de documentos de [Contribuir](#contribuir) instalados e o mesmo token de escrita do segredo `HF_TOKEN`:
+Com o ambiente de [Uso local](#uso-local) ativo dentro desta pasta, os leitores de documentos de [Contribuir](#contribuir) instalados, o [GitHub CLI](https://cli.github.com/) com login feito e o mesmo token de escrita do segredo `HF_TOKEN`:
 
 ```sh
 python -m pip install '.[daily]'
 export HF_TOKEN=seu_token
+trap 'rm -rf "$trabalho"; exit 130' INT
 while true; do
   hora=$(TZ=America/Sao_Paulo date +%H)
   if [ "$hora" -ge 4 ] && [ "$hora" -lt 9 ]; then sleep 600; continue; fi
+  if [ "$(gh run list -w coleta.yml -s in_progress --json databaseId --jq length)$(gh run list -w coleta.yml -s queued --json databaseId --jq length)" != 00 ]; then sleep 600; continue; fi
   trabalho=$(mktemp -d)
   python -m edital_aberto.daily "$trabalho" --store "hf:CONTA" --seconds 3000
   rm -rf "$trabalho"
@@ -64,7 +66,7 @@ while true; do
 done
 ```
 
-Troque `CONTA` pelo valor de `HF_OWNER`. Cada volta trabalha até 50 minutos e começa de uma pasta vazia, como no GitHub. Entre 4h e 9h de Brasília o laço espera: é a manutenção do PNCP e a hora da execução do GitHub. `Ctrl+C` para a coleta, que guarda o que já leu.
+Troque `CONTA` pelo valor de `HF_OWNER`. Cada volta trabalha até 50 minutos e começa de uma pasta vazia, como no GitHub. O laço espera entre 4h e 9h de Brasília, a manutenção do PNCP e a hora da execução do GitHub, e enquanto houver uma execução da Coleta em andamento ou na fila. `Ctrl+C` para o laço; a coleta em andamento guarda o que já leu.
 
 ## Contribuir
 

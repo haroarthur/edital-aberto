@@ -19,7 +19,7 @@ jobs:
     # Nothing calls PNCP until this repository variable names the Hugging Face account that keeps the archive.
     if: vars.HF_OWNER != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -38,7 +38,7 @@ jobs:
           path: ~/.cache/edital-aberto/extensions
           key: acervo-ext
           restore-keys: acervo-ext-
-      # The monthly comparison of the lists, and any catch-up, run on another machine (README, Coleta no seu computador).
+      # The monthly comparison of the lists runs on another machine (README, Coleta no seu computador).
       - name: Collect the day that closed, read and publish
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

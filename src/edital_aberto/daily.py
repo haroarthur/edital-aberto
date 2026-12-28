@@ -378,7 +378,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
             return 0
         # Without a state, the collection starts again from the record. The download is only for this run, never saved.
         recovery = [] if (work / "state.json").exists() else [work / key for key in keys]
-        reader = None
+        reader, report = None, None
         try:
             if recovery:
                 record.download(list(zip(keys, recovery)))
@@ -387,7 +387,8 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
             report = collect(work, day, seconds, transport=transport, now=now, published=address, monthly=monthly)
         finally:
             if reader:
-                failed = stop(reader, deadline) != 0
+                # A collection that raised leaves the reader no budget to finish.
+                failed = stop(reader, deadline if report is not None else time.monotonic()) != 0
             for path in recovery:
                 path.unlink(missing_ok=True)
         say(collected=report)
