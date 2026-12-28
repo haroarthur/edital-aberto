@@ -38,6 +38,48 @@ GAP_FAILURES = 4
 NEVER_FAILED = 0, None
 
 
+def scan_key(route, filters):
+    return f"{route}:{json.dumps(filters, sort_keys=True, separators=(',', ':'))}"
+
+
+def scan_cursor():
+    return dict(page=None, total=None, at=None, seen={}, before=None)
+
+
+def contract_page_attempt(params, status, body, errors):
+    answer = e.decode_payload(body) if status == 200 else None
+    answer = answer if isinstance(answer, dict) else {}
+    facts = {key: answer[field] for key, field in (("reported_page", "numeroPagina"), ("pages", "totalPaginas"),
+                                                   ("total", "totalRegistros")) if type(answer.get(field)) is int}
+    if isinstance(rows := answer.get("data"), list):
+        facts["rows"] = len(rows)
+    if errors:
+        facts["transport"] = [error["type"] for error in errors]
+    print(json.dumps({"contract_page": dict(start=params["dataInicial"], end=params["dataFinal"], page=params["pagina"],
+                                           status=status if status >= 0 else None, bytes=len(body)) | facts}), flush=True)
+
+
+def scan_checkpoints(scans):
+    for key, cursor in scans.items():
+        yield key, cursor
+        yield from scan_checkpoints(cursor.get("windows", {}))
+
+
+def scan_progress(scans):
+    progress = {}
+    for key, cursor in scan_checkpoints(scans):
+        summary = progress[key] = dict(next_page=cursor["page"], distinct=len(cursor["seen"]), total=cursor["total"])
+        if key.startswith("contract_publications:") and "stopped" in cursor:
+            summary["failed_page"] = cursor["stopped"]
+        if "verified" in cursor:
+            summary["verified"] = True
+        if "short" in cursor:
+            summary["short"] = True
+        if windows := cursor.get("windows"):
+            summary["children"] = list(windows)
+    return progress
+
+
 class TimeBudget(Exception):
     pass
 
@@ -70,7 +112,7 @@ class Collector:
         if self.refusal_until <= time.monotonic():
             self.state["intervals"] = {}
         self.intervals = self.state.setdefault("intervals", {})
-        self.stopped_before = {key: scan.get("stopped") for key, scan in self.state["scans"].items()}
+        self.stopped_before = {key: scan.get("stopped") for key, scan in scan_checkpoints(self.state["scans"])}
         self.silent_before = self.state.get("silent", False)
 
     @cached_property
@@ -111,6 +153,8 @@ class Collector:
         def observed(address, status, headers, body, error):
             stats["calls"] += 1
             stats["bytes"] += len(body)
+            if route == "contract_publications":
+                contract_page_attempt(params, status, body, error)
             if status in ANSWERED:
                 self.answered = True
             elif not gap:
@@ -141,6 +185,69 @@ class Collector:
         return {control: row | {"seen": seen, "digest": digests.get(control)} for control, row in rows.items()}
 
     def scan(self, route, filters, expected=None):
+        key = scan_key(route, filters)
+        scans = self.state["scans"]
+        cursor = scans.setdefault(key, scan_cursor())
+        if route == "contract_publications":
+            rows, result = self.scan_contract_window(filters, cursor, expected)
+        else:
+            rows, result = self.scan_pages(route, filters, key, cursor, expected)
+        if rows is not None:
+            del scans[key]
+        return rows, result
+
+    def scan_contract_window(self, filters, cursor, expected, *, may_split=True):
+        route = "contract_publications"
+        key = scan_key(route, filters)
+        if "verified" in cursor:
+            return cursor["seen"], cursor["verified"]
+        windows = cursor.get("windows", {})
+
+        def narrower_works():
+            return any(child["at"] is not None for child in windows.values())
+
+        recovering = narrower_works()
+        if not recovering:
+            if cursor.pop("short", False):
+                # A traversal that fell short cannot contribute to the counts of a fresh traversal.
+                cursor.update(page=None, before=None, seen={}, unreadable=[])
+            rows, result = self.scan_pages(route, filters, key, cursor, expected)
+            if result["verified"]:
+                cursor["verified"] = result
+                return rows, result
+            if rows is not None:
+                cursor["short"] = True
+                return None, result
+            if key not in self.stuck or not may_split or filters["dataInicial"] == filters["dataFinal"]:
+                return None, result
+
+        start, end = (date.fromisoformat(filters[field]) for field in ("dataInicial", "dataFinal"))
+        right = start + ((end - start).days + 1) // 2 * DAY
+        halves = (filters | dates(start, right - DAY), filters | dates(right, end))
+        if not windows:
+            windows = cursor["windows"] = {scan_key(route, half): scan_cursor() for half in halves}
+
+        # The old cursor stays intact during a trial split. Only the children's own coverage can finish it.
+        found, results = {}, []
+        for half in halves:
+            child = windows[scan_key(route, half)]
+            rows, result = self.scan_contract_window(half, child, expected, may_split=recovering)
+            if rows is not None:
+                found.update(rows)
+            results.append(result)
+        if narrower_works():
+            self.stuck.pop(key, None)
+        if all(result["verified"] for result in results):
+            total = sum(result["total"] for result in results)
+            cursor.update(seen=found, page=0, total=total)
+            cursor.pop("stopped", None)
+            cursor["verified"] = dict(total=total, distinct=len(found), difference=len(found) - total,
+                                      traversed=True, verified=True, error=None)
+            return found, cursor["verified"]
+        return None, dict(total=cursor["total"], distinct=len(cursor["seen"]), difference=None,
+                          traversed=False, verified=False, error="janelas de publicação incompletas")
+
+    def scan_pages(self, route, filters, key, cursor, expected):
         """Read a list from its last page to its first until its rows cover the last total PNCP reported.
 
         Rows that enter or leave move the others between pages. A pass that falls short is followed by another, which stops
@@ -156,8 +263,6 @@ class Collector:
         A row that could not be read counts as read, since another pass would not read it either. It is named in the
         result, which is then not verified.
         """
-        key = f"{route}:{json.dumps(filters, sort_keys=True, separators=(',', ':'))}"
-        cursor = self.state["scans"].setdefault(key, dict(page=None, total=None, at=None, seen={}, before=None))
         seen, unvisited, moving = cursor["seen"], {}, route == "open_proposals"
         unreadable = cursor.setdefault("unreadable", [])
 
@@ -195,9 +300,9 @@ class Collector:
 
         def stop(page):
             """One page that no run gets past is told apart from one that failed once."""
-            cursor["stopped"] = page
             if self.stopped_before.get(key) == page:
                 self.stuck[key] = page
+            cursor["stopped"] = page
             return None, result(error=f"página {page} incompleta")
 
         def passed():
@@ -224,7 +329,6 @@ class Collector:
                     cursor["page"] = 0 if cursor["before"] is not None and covered() >= 0 and not hidden() else page - 1
                 before, gap = cursor["before"], covered()
                 if gap >= 0 and (before is not None or not hidden()) or before is not None and gap <= before:
-                    del self.state["scans"][key]
                     return seen, result(traversed=True, verified=gap >= 0 and not unreadable)
                 cursor.update(page=None, before=gap)
         finally:
@@ -524,8 +628,7 @@ class Collector:
             day=day, ready_to_join=ready, stop=stopped, certificate=certificate, lists=state["lists"],
             silent=self.unanswered and not self.answered, silent_before=self.silent_before, stuck=self.stuck,
             linked_lists_waiting_for=waiting, comparisons=state["comparisons"], open=state["open"], month=state["month"],
-            scans={key: dict(next_page=scan["page"], distinct=len(scan["seen"]), total=scan["total"])
-                   for key, scan in state["scans"].items()},
+            scans=scan_progress(state["scans"]),
             backlog=backlog, awaiting_tables=len(state["recent"]),
             gaps=dict(price_record_publications=PRICE_GAP, differences=short, unread_events=sorted(map(list, self.unread), key=str)),
             usage=dict(routes=self.calls, refusals=sum(stats["refusals"] for stats in self.calls.values()),

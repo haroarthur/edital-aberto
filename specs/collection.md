@@ -45,6 +45,12 @@ A coleta usa uma conexão. A leitura de documentos roda ao lado, com outra e at�
 3. A comparação das listas com o acervo: as abertas toda semana; as contratações e os contratos do último ano todo mês.
 4. As contratações encerradas e, por último, resultados, contratos e atas.
 
+Na comparação mensal dos contratos, se a mesma página falha em duas execuções, a coleta tenta duas janelas de publicação menores. As datas são inclusivas: uma janela termina na véspera do início da outra. Se nenhuma responde com uma página válida, a coleta ainda tenta retomar a janela original na próxima execução. Quando uma janela menor responde, a coleta continua pelas janelas menores, cada uma com seu próprio ponto de retomada. Uma janela que continua falhando pode ser dividida de novo, até o limite de um dia.
+
+O estado mantém o ponto de retomada original até que todas as janelas menores comprovem sua cobertura. A comparação junta os contratos pelo número de controle PNCP; a soma dos totais informados pelas janelas pode incluir o mesmo contrato se o PNCP mudar sua data entre leituras. Uma janela incompleta não permite concluir que um contrato sumiu. Uma página que continua falhando fica visível no relatório, com as datas da janela; o fechamento e a publicação do dia não esperam pela comparação mensal.
+
+Em cada tentativa de leitura dessa lista, `contract_page` registra as datas, a página pedida, o status HTTP ou o tipo de falha de transporte e os bytes recebidos. Se a resposta traz os campos de paginação ou uma lista de linhas, o relatório inclui a página informada, os totais e a quantidade de linhas, sem o conteúdo delas.
+
 O fluxo `.github/workflows/coleta.yml` roda isso de hora em hora e guarda os arquivos em quatro áreas do Hugging Face:
 
 | Área | Guarda | Acesso |
