@@ -674,3 +674,6 @@ def test_main_no_documents_skips_document_queue(tmp_path, monkeypatch):
     monkeypatch.setattr(daily, "run", fake_run)
     assert daily.main([str(tmp_path), "--store", "hf:example", "--no-documents"]) == 0
     assert seen["documents"] is None
+    with pytest.raises(SystemExit) as rejected:
+        daily.main([str(tmp_path), "--store", "hf:example", "--no-documents", "--offline-files", str(tmp_path)])
+    assert rejected.value.code == 2

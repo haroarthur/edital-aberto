@@ -422,14 +422,15 @@ def main(argv=None):
     parser.add_argument("work", type=Path, help="pasta de trabalho, vazia a cada máquina nova")
     parser.add_argument("--store", required=True, help="hf:CONTA, ou uma pasta para rodar sem a conta")
     parser.add_argument("--seconds", type=int, default=2700, help="tempo desta execução, em segundos")
-    parser.add_argument("--offline-files", type=Path, help="ler os documentos de cópias locais")
-    parser.add_argument("--no-documents", action="store_true", help="não baixar nem ler documentos nesta execução")
+    docs = parser.add_mutually_exclusive_group()
+    docs.add_argument("--offline-files", type=Path, help="ler os documentos de cópias locais")
+    docs.add_argument("--no-documents", action="store_true", help="não baixar nem ler documentos nesta execução")
     parser.add_argument("--rebuild", action="store_true", help="refazer as tabelas do registro inteiro e publicá-las")
     args = parser.parse_args(argv)
     args.work = args.work.resolve()
     if args.rebuild:
         return rebuild(args.store, args.work)
-    documents = None if args.no_documents else (("--offline-files", str(args.offline_files)) if args.offline_files else ("--pncp",))
+    documents = None if args.no_documents else ("--offline-files", str(args.offline_files)) if args.offline_files else ("--pncp",)
     return run(args.store, args.work, seconds=args.seconds, documents=documents)
 
 
