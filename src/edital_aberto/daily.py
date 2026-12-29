@@ -5,19 +5,23 @@ that dies leaves the last saved state whole, so the next one goes on from there.
 """
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import shutil
+import socket
+import ssl
 import subprocess
 import sys
 import time
+import urllib.error
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import duckdb
 
-from .collect import GAP_FAILURES, collect
+from .collect import collect
 from .collection_record import decode, join_day, record_files, record_path, repair_tail, unjoined
 from .collection_source import BRAZIL, dates, list_page, open_filters, request
 from .pncp import client, endpoints as e
@@ -33,6 +37,9 @@ MAINTENANCE_HOUR = 4
 MARGIN = timedelta(minutes=5)
 # Long runs work in 45-minute turns so finished turns save, closed days publish early, and failed parts retry in-run.
 TURN = 2700
+# Collector.due retries failed parts on an hourly schedule; waiting an hour between non-budget turns matches it.
+RETRY_WAIT = 3600
+STORE_WAIT = 60
 MANIFEST, BLOBS, REFUSED = "manifest.json", "blobs/", "refused.json"
 # The last day this collection joined. A state that names an earlier day than the record's last is older than the archive.
 JOINED = "joined"
@@ -344,112 +351,134 @@ def find_documents(work):
         say(document_discovery=report)
 
 
-def next_retry(work):
-    """Earliest retry timestamp for any pending part that has failed fewer than GAP_FAILURES times."""
-    state_file = work / "state.json"
-    if not state_file.exists():
-        return None
-    pending = json.loads(state_file.read_bytes()).get("pending", {})
-    due = [datetime.fromisoformat(first) + timedelta(hours=failures ** 2)
-           for group in pending.values() for failures, first in group["parts"].values()
-           if 0 < failures < GAP_FAILURES and first]
-    return min(due) if due else None
+_TRANSIENT_NAMES = {"TransportError", "ConnectError", "ReadError", "WriteError", "RemoteProtocolError",
+                    "TimeoutException", "RequestException"}
+
+
+def transient_store_error(error):
+    """True for connection or 5xx/429 store failures that can clear after wake or a brief outage, never TLS or refusal."""
+    chain = list(client.error_chain(error))
+    if any(isinstance(item, (ssl.SSLError, Refused)) for item in chain):
+        return False
+    for item in chain:
+        if isinstance(item, (ConnectionError, TimeoutError, socket.gaierror, http.client.HTTPException, urllib.error.URLError)):
+            return True
+        if type(item).__name__ in _TRANSIENT_NAMES:
+            return True
+        status = getattr(getattr(item, "response", None), "status_code", None)
+        if isinstance(status, int) and (status == 429 or status >= 500):
+            return True
+    return False
 
 
 def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",)):
     started = elapsed()
     now = now or (lambda: datetime.now(UTC))
     transport = transport or client.fetch
-    record, public, address, state, originals = open_stores(where)
-    work.mkdir(parents=True, exist_ok=True)
-    if REFUSED in state.list(REFUSED):
-        say(stopped=f"o PNCP recusou as primeiras chamadas; apague {REFUSED} do estado para tentar de novo")
-        return 1
-    keys = open_work(record, state, work)
-    held = originals_kept(work)
     local = now().astimezone(BRAZIL)
     day = local.date() - timedelta(days=1)
     closing = local.replace(hour=MAINTENANCE_HOUR, minute=0, second=0, microsecond=0)
     closing += timedelta(days=1) if local >= closing else timedelta()
     maintenance = local.hour == MAINTENANCE_HOUR or closing - local < MARGIN
-    catalog = read_catalog(public, address)
-    if not (work / "state.json").exists() and not catalog and not keys and not maintenance:
-        try:
-            probe(transport, day)
-        except Refused as error:
-            (work / REFUSED).write_text(json.dumps(dict(at=now().isoformat(), reason=str(error))))
-            state.upload([(work / REFUSED, REFUSED)])
-            say(stopped=str(error))
-            return 1
+
+    def remaining():
+        return min(seconds - (elapsed() - started), (closing - now()).total_seconds())
+
+    ran = False
     failed = False
-    try:
-        finish_days(work, record, public, address)
-        ran = False
-        while True:
-            left = int(min(seconds - (elapsed() - started), (closing - now()).total_seconds()))
-            if not ran and (maintenance or left <= 0):
-                say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
-                return 0
-            if left <= 0:
-                break
-            ran = True
-            turn = min(left, TURN)
-            # Without a state, the collection starts again from the record. The download is only for this run, never saved.
-            recovery = [] if (work / "state.json").exists() else [work / key for key in keys]
-            reader = None
-            try:
-                if recovery:
-                    record.download(list(zip(keys, recovery)))
-                    (work / JOINED).write_text(day_of(keys[-1]))
-                reader = read_documents(work, turn, documents)
-                report = collect(work, day, turn, transport=transport, now=now, published=address)
-            finally:
-                if reader:
-                    failed = stop(reader) != 0
-                for path in recovery:
-                    path.unlink(missing_ok=True)
-            say(collected=report)
-            # GitHub shows these on the run's page. The run still saves and publishes what it has.
-            problems = [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
-            if report["silent"]:
-                if report["silent_before"]:
-                    problems.append("o PNCP não respondeu nenhuma chamada nesta execução nem na anterior")
-                else:
-                    print("::warning::o PNCP não respondeu nenhuma chamada", flush=True)
-            for problem in problems:
-                print(f"::error::{problem}", flush=True)
-            if documents is not None:
-                find_documents(work)
-            differences = work / "differences.json"
-            before = json.loads(differences.read_bytes()) if differences.exists() else None
-            differences.write_text(json.dumps(kept_differences(before, report["gaps"]["differences"], None)))
+    while True:
+        state = originals = held = None
+        store_failed = False
+        try:
+            record, public, address, state, originals = open_stores(where)
+            work.mkdir(parents=True, exist_ok=True)
+            if REFUSED in state.list(REFUSED):
+                say(stopped=f"o PNCP recusou as primeiras chamadas; apague {REFUSED} do estado para tentar de novo")
+                return 1
+            keys = open_work(record, state, work)
+            held = originals_kept(work)
             catalog = read_catalog(public, address)
-            if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
-                due = day.weekday() < 5 and not (work / "second_reading.json").exists()
-                # A second reading that no longer fits before the maintenance takes the day with it to a later run.
-                if not (due and (now() >= closing - MARGIN or second_reading(work, day, transport, now, closing))):
-                    join(work, day)
-                    # The joined file is saved before anything outside can see it, so a day is never joined twice.
-                    save(state, originals, work, held)
-                    finish_days(work, record, public, address)
-            failed = failed or bool(report["certificate"] or problems)
-            save(state, originals, work, held)
-            if report["certificate"] or report["silent"]:
-                break
-            if report["stop"] == "time_budget":
-                continue
-            retry_at = next_retry(work)
-            if retry_at is None:
-                break
-            wait = max(0.0, (retry_at - now()).total_seconds())
-            remaining = min(seconds - (elapsed() - started), (closing - now()).total_seconds())
-            if wait >= remaining or retry_at >= closing:
-                break
-            if wait > 0:
-                time.sleep(wait)
-    finally:
-        save(state, originals, work, held)
-    return int(failed)
+            if not (work / "state.json").exists() and not catalog and not keys and not maintenance:
+                try:
+                    probe(transport, day)
+                except Refused as error:
+                    (work / REFUSED).write_text(json.dumps(dict(at=now().isoformat(), reason=str(error))))
+                    state.upload([(work / REFUSED, REFUSED)])
+                    say(stopped=str(error))
+                    return 1
+            finish_days(work, record, public, address)
+            while True:
+                left = int(remaining())
+                if not ran and (maintenance or left <= 0):
+                    say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
+                    return 0
+                if left <= 0:
+                    return int(failed)
+                ran = True
+                turn = min(left, TURN)
+                # Without a state, the collection starts again from the record. The download is only for this run, never saved.
+                recovery = [] if (work / "state.json").exists() else [work / key for key in keys]
+                reader = None
+                reader_failed = False
+                try:
+                    if recovery:
+                        record.download(list(zip(keys, recovery)))
+                        (work / JOINED).write_text(day_of(keys[-1]))
+                    reader = read_documents(work, turn, documents)
+                    report = collect(work, day, turn, transport=transport, now=now, published=address)
+                finally:
+                    if reader:
+                        reader_failed = stop(reader) != 0
+                    for path in recovery:
+                        path.unlink(missing_ok=True)
+                say(collected=report)
+                # GitHub shows these on the run's page. The run still saves and publishes what it has.
+                problems = [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
+                if report["silent"]:
+                    if report["silent_before"]:
+                        problems.append("o PNCP não respondeu nenhuma chamada nesta execução nem na anterior")
+                    else:
+                        print("::warning::o PNCP não respondeu nenhuma chamada", flush=True)
+                for problem in problems:
+                    print(f"::error::{problem}", flush=True)
+                if documents is not None:
+                    find_documents(work)
+                differences = work / "differences.json"
+                before = json.loads(differences.read_bytes()) if differences.exists() else None
+                differences.write_text(json.dumps(kept_differences(before, report["gaps"]["differences"], None)))
+                catalog = read_catalog(public, address)
+                if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
+                    due = day.weekday() < 5 and not (work / "second_reading.json").exists()
+                    # A second reading that no longer fits before the maintenance takes the day with it to a later run.
+                    if not (due and (now() >= closing - MARGIN or second_reading(work, day, transport, now, closing))):
+                        join(work, day)
+                        # The joined file is saved before anything outside can see it, so a day is never joined twice.
+                        save(state, originals, work, held)
+                        finish_days(work, record, public, address)
+                failed = reader_failed or bool(report["certificate"] or problems)
+                save(state, originals, work, held)
+                if report["certificate"] or report["stop"] == "keyboard_interrupt":
+                    return int(failed)
+                if report["stop"] == "time_budget":
+                    continue
+                done = report["ready_to_join"] and all(level["count"] == level["gaps"] for level in report["backlog"].values())
+                if done:
+                    return int(failed)
+                if RETRY_WAIT >= remaining() or now() + timedelta(seconds=RETRY_WAIT) >= closing:
+                    return int(failed)
+                time.sleep(RETRY_WAIT)
+        except Exception as error:
+            if not transient_store_error(error):
+                raise
+            store_failed = True
+            say(store_error=f"{type(error).__name__}: {error}")
+            if remaining() <= STORE_WAIT or now() + timedelta(seconds=STORE_WAIT) >= closing:
+                raise
+            time.sleep(STORE_WAIT)
+            shutil.rmtree(work, ignore_errors=True)
+        finally:
+            if state is not None and not store_failed:
+                save(state, originals, work, held)
 
 
 def main(argv=None):
