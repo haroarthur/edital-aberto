@@ -53,20 +53,14 @@ python -m edital_aberto.daily trabalho --store hf:CONTA
 
 O comando restaura o último estado gravado e faz chamadas reais ao PNCP. Só uma execução pode escrever no mesmo acervo por vez, mesmo que as execuções estejam em máquinas diferentes. Para testar sem gravar no Hugging Face, use `--store acervo`; o comando ainda consulta o PNCP. Veja [o que a coleta faz](specs/collection.md#escolhas-atuais).
 
-Para agendar a coleta de hora em hora no macOS com `launchd`, guarde o token do Hugging Face em um arquivo legível só pelo seu usuário (`chmod 600`), gere o arquivo do agente e carregue-o na sessão atual:
+Para agendar a coleta de hora em hora no macOS com `launchd`, guarde o token do Hugging Face em um arquivo legível só pelo seu usuário (`chmod 600`), copie `examples/com.edital-aberto.collect.plist` para `~/Library/LaunchAgents/`, preencha `/caminho` e `CONTA` (remova `TESSDATA_PREFIX` se o Tesseract já encontrar os dados de português) e carregue o agente:
 
 ```sh
-python scripts/macos_schedule.py plist \
-  --python /caminho/venv/bin/python \
-  --store hf:CONTA \
-  --token-file /caminho/hf-token \
-  --lock-file /caminho/collect.lock \
-  --log-dir /caminho/logs \
-  --output ~/Library/LaunchAgents/com.edital-aberto.collect.plist
+mkdir -p /caminho/logs
 launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.edital-aberto.collect.plist
 ```
 
-O agente usa `StartCalendarInterval` no minuto 17, não roda ao ser carregado e mantém um bloqueio local em `--lock-file` para impedir duas execuções simultâneas na mesma máquina. Para conferir o estado, use `launchctl print "gui/$(id -u)/com.edital-aberto.collect"`; para remover, use `launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.edital-aberto.collect.plist`.
+O `launchd` executa o agente uma vez por vez no minuto 17; não rode o comando manual contra a mesma conta enquanto o agente estiver carregado, e use `launchctl kickstart "gui/$(id -u)/com.edital-aberto.collect"` se precisar disparar uma execução extra. Após atualizar o código, repita `python -m pip install '.[daily]'` com o Python do agente. Para conferir o estado, use `launchctl print "gui/$(id -u)/com.edital-aberto.collect"`; para remover, use `launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.edital-aberto.collect.plist`.
 
 ## Contribuir
 

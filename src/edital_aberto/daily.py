@@ -341,8 +341,16 @@ def find_documents(work):
         say(document_discovery=report)
 
 
+_CLOCK = getattr(time, "CLOCK_BOOTTIME", time.CLOCK_MONOTONIC)
+
+
+def elapsed():
+    """Monotonic clock that keeps counting while the machine sleeps."""
+    return time.clock_gettime(_CLOCK)
+
+
 def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",)):
-    started = time.monotonic()
+    started = elapsed()
     now = now or (lambda: datetime.now(UTC))
     transport = transport or client.fetch
     record, public, address, state, originals = open_stores(where)
@@ -369,7 +377,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
     failed = False
     try:
         finish_days(work, record, public, address)
-        seconds = int(min(seconds - (time.monotonic() - started), (closing - now()).total_seconds()))
+        seconds = int(min(seconds - (elapsed() - started), (closing - now()).total_seconds()))
         if maintenance or seconds <= 0:
             say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
             return 0

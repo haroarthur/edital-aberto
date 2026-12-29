@@ -624,3 +624,40 @@ def test_startup_samples_only_what_it_can_read(path, body, calls, capsys):
 
     daily.probe(transport, NOW.date())
     assert len(capsys.readouterr().out.splitlines()) == calls
+
+
+def test_sleep_past_maintenance_stops_further_calls(tmp_path, captures, monkeypatch):
+    """specs/collection.md: a sleep that carries the run past 4 AM Brasilia must not make further PNCP calls."""
+    import time as time_module
+    from datetime import datetime, timezone
+
+    # Start at 03:17 Brasilia (06:17 UTC), 43 minutes before the 04:00 Brasilia maintenance hour.
+    pncp = source(captures)
+    pncp.now = datetime(2026, 12, 23, 6, 17, tzinfo=timezone.utc)
+    machines = Machines(tmp_path, pncp)
+    # Seed state so probe does not run; this test observes the collection loop itself.
+    assert machines.run() == 0
+    pncp.now = datetime(2026, 12, 24, 6, 17, tzinfo=timezone.utc)
+
+    wall_clock = [1000.0]
+    uptime_clock = [500.0]
+    slept = False
+
+    monkeypatch.setattr(time_module, "monotonic", lambda: uptime_clock[0])
+    monkeypatch.setattr(time_module, "clock_gettime", lambda _cid: wall_clock[0])
+
+    def sleep_during_first_call(url, params=None, **hooks):
+        nonlocal slept
+        answer = pncp(url, params, **hooks)
+        if not slept:
+            slept = True
+            # Simulate 63 minutes of macOS sleep: monotonic pauses, wall/boottime and now advance to 04:20 BRT.
+            wall_clock[0] += 63 * 60
+            pncp.now += timedelta(minutes=63)
+        return answer
+
+    calls_before = len(pncp.calls)
+    work = tmp_path / "after-sleep"
+    daily.run(str(machines.store), work, transport=sleep_during_first_call, now=lambda: pncp.now, documents=None)
+    assert slept
+    assert len(pncp.calls) - calls_before == 1
