@@ -8,7 +8,7 @@
   <array>
     <string>/bin/sh</string>
     <string>-c</string>
-    <string>work=$(mktemp -d) &amp;&amp; trap 'rm -rf "$work"' EXIT &amp;&amp; "/caminho/venv/bin/python" -m edital_aberto.daily "$work" --store hf:CONTA --seconds 86400 --no-documents</string>
+    <string>work=$(mktemp -d) &amp;&amp; trap 'rm -rf "$work"' EXIT &amp;&amp; /usr/bin/caffeinate -i "/caminho/venv/bin/python" -m edital_aberto.daily "$work" --store hf:CONTA --seconds 86400 --no-documents</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>

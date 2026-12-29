@@ -677,3 +677,62 @@ def test_main_no_documents_skips_document_queue(tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as rejected:
         daily.main([str(tmp_path), "--store", "hf:example", "--no-documents", "--offline-files", str(tmp_path)])
     assert rejected.value.code == 2
+
+
+def test_long_daily_run_retries_failed_open_tender_and_publishes_same_run(tmp_path, captures, monkeypatch):
+    """A single daily run (seconds=86400) retries a failed open-tender part later in the same run and publishes."""
+    pncp = source(captures)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    # Fail the open tender's history on the first attempt, then answer normally on the retry an hour later.
+    target = address(OPEN, "historico")
+    attempts = [0]
+
+    def flaky(url, params=None, **hooks):
+        if target in url and attempts[0] < 1:
+            attempts[0] += 1
+            hooks["before_attempt"]()
+            hooks["on_attempt"](url, 503, {}, b"", None)
+            return 503, {}, b""
+        return pncp(url, params, **hooks)
+
+    def advance(wait_seconds):
+        pncp.now += timedelta(seconds=wait_seconds)
+
+    monkeypatch.setattr(daily.time, "sleep", advance)
+    work = tmp_path / "long-retry"
+    code = daily.run(str(machines.store), work, seconds=86400, transport=flaky, now=lambda: pncp.now, documents=None)
+    assert code == 0
+    assert attempts[0] >= 1
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_saves_finished_turns_before_interruption(tmp_path, captures, monkeypatch):
+    """When a multi-turn daily run is interrupted on a later turn, finished turns are already saved in the store."""
+    pncp = source(captures)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1)
+    before_manifest = (machines.store / "state/manifest.json").read_bytes()
+    turns = [0]
+    manifest_at_turn2_start = []
+    real_collect = daily.collect
+
+    def collect_two_turns(work, day, seconds, **kwargs):
+        turns[0] += 1
+        if turns[0] == 1:
+            return real_collect(work, day, 0.0001, **kwargs)
+        manifest_at_turn2_start.append((machines.store / "state/manifest.json").read_bytes())
+        raise SystemExit("simulated kill on turn 2")
+
+    monkeypatch.setattr(daily, "collect", collect_two_turns)
+    work = tmp_path / "interrupted-turn2"
+    with pytest.raises(SystemExit, match="simulated kill"):
+        daily.run(str(machines.store), work, seconds=86400, transport=pncp, now=lambda: pncp.now, documents=None)
+    assert turns[0] == 2
+    assert manifest_at_turn2_start[0] != before_manifest
