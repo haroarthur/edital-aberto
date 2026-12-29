@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from ..pncp.client import elapsed
 from ..pncp.endpoints import REGISTRY, decode_payload, payload_rows
 from .archives import hash_arquivo
 from .readers import Tesseract, read
@@ -166,14 +167,6 @@ def until(deadline):
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous)
-
-
-_CLOCK = getattr(time, 'CLOCK_BOOTTIME', time.CLOCK_MONOTONIC)
-
-
-def elapsed():
-    """Monotonic clock that keeps counting while the machine sleeps."""
-    return time.clock_gettime(_CLOCK)
 
 
 def spent(cpu):

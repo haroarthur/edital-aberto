@@ -8,6 +8,12 @@ import urllib.request
 from .endpoints import CONSULTATION, INTERVALS, PNCP
 
 _last = {}
+_CLOCK = getattr(time, "CLOCK_BOOTTIME", time.CLOCK_MONOTONIC)
+
+
+def elapsed():
+    """Monotonic clock that keeps counting while the machine sleeps."""
+    return time.clock_gettime(_CLOCK)
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

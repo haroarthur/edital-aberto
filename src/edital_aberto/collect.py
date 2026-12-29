@@ -22,6 +22,7 @@ from .collection_source import (ADDRESSES, BRAZIL, DELETION, HISTORIES, HISTORY_
                                 anniversary, changes, dates, kind_of, list_page, open_filters, request,
                                 scope_of)
 from .pncp import client, endpoints as e
+from .pncp.client import elapsed
 
 
 DAY = timedelta(days=1)
@@ -82,14 +83,6 @@ def scan_progress(scans):
 
 class TimeBudget(Exception):
     pass
-
-
-_CLOCK = getattr(time, "CLOCK_BOOTTIME", time.CLOCK_MONOTONIC)
-
-
-def elapsed():
-    """Monotonic clock that keeps counting while the machine sleeps."""
-    return time.clock_gettime(_CLOCK)
 
 
 def new_state(since):

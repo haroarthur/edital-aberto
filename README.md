@@ -56,7 +56,7 @@ O comando restaura o último estado gravado e faz chamadas reais ao PNCP. Só um
 Para agendar a coleta de hora em hora no macOS com `launchd`, guarde o token do Hugging Face em um arquivo legível só pelo seu usuário (`chmod 600`), copie `examples/com.edital-aberto.collect.plist` para `~/Library/LaunchAgents/`, preencha `/caminho` e `CONTA` (remova `TESSDATA_PREFIX` se o Tesseract já encontrar os dados de português) e carregue o agente:
 
 ```sh
-mkdir -p /caminho/logs
+mkdir -p "/caminho/logs"
 launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.edital-aberto.collect.plist
 ```
 
