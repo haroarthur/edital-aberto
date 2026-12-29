@@ -661,3 +661,16 @@ def test_sleep_past_maintenance_stops_further_calls(tmp_path, captures, monkeypa
     daily.run(str(machines.store), work, transport=sleep_during_first_call, now=lambda: pncp.now, documents=None)
     assert slept
     assert len(pncp.calls) - calls_before == 1
+
+
+def test_main_no_documents_skips_document_queue(tmp_path, monkeypatch):
+    """CLI --no-documents passes documents=None so national OCR/document reading stays paused."""
+    seen = {}
+
+    def fake_run(where, work, *, seconds, documents):
+        seen.update(where=where, work=work, seconds=seconds, documents=documents)
+        return 0
+
+    monkeypatch.setattr(daily, "run", fake_run)
+    assert daily.main([str(tmp_path), "--store", "hf:example", "--no-documents"]) == 0
+    assert seen["documents"] is None

@@ -8,10 +8,12 @@
   <array>
     <string>/bin/sh</string>
     <string>-c</string>
-    <string>work=$(mktemp -d) &amp;&amp; trap 'rm -rf "$work"' EXIT &amp;&amp; "/caminho/venv/bin/python" -m edital_aberto.daily "$work" --store hf:CONTA</string>
+    <string>work=$(mktemp -d) &amp;&amp; trap 'rm -rf "$work"' EXIT &amp;&amp; "/caminho/venv/bin/python" -m edital_aberto.daily "$work" --store hf:CONTA --no-documents</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>
+    <key>Hour</key>
+    <integer>6</integer>
     <key>Minute</key>
     <integer>17</integer>
   </dict>
