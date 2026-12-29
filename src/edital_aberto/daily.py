@@ -8,6 +8,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import shutil
 import socket
 import ssl
@@ -46,6 +47,7 @@ JOINED = "joined"
 COLLECTION = ("state.json", "differences.json", "second_reading.json", "staged", "responses", JOINED)
 # What the next run cannot get anywhere else.
 SAVED = (*COLLECTION, "documents/pages", "private/documents.json", "private/done")
+WORK_PATHS = (*SAVED, MANIFEST, "documents", "private")
 PAGE_COLUMNS = dict(url="VARCHAR", control="VARCHAR", title="VARCHAR", at="TIMESTAMPTZ", attempt="INTEGER",
                     sha256="VARCHAR", size="BIGINT", weak="BOOLEAN", retained="BOOLEAN", unread="INTEGER",
                     readers="STRUCT(reader VARCHAR, version VARCHAR)[]", member="VARCHAR", member_sha256="VARCHAR",
@@ -315,6 +317,13 @@ def stop(reader):
         return reader.wait()
 
 
+def clear_paths(work, names):
+    for name in names:
+        shutil.rmtree(work / name, ignore_errors=True)
+        if (work / name).is_file():
+            (work / name).unlink()
+
+
 def open_work(record, state, work):
     """Bring back the saved state and name the record's files. A state older than the archive would join answers older
     than days already recorded, so it is dropped as a lost one is."""
@@ -323,10 +332,7 @@ def open_work(record, state, work):
     joined = work / JOINED
     if restored and keys and day_of(keys[-1]) > (joined.read_text() if joined.exists() else ""):
         say(discarded="o estado gravado é mais antigo que o último dia do registro")
-        for name in COLLECTION:
-            shutil.rmtree(work / name, ignore_errors=True)
-            if (work / name).is_file():
-                (work / name).unlink()
+        clear_paths(work, COLLECTION)
     return keys
 
 
@@ -355,20 +361,114 @@ _TRANSIENT_NAMES = {"TransportError", "ConnectError", "ReadError", "WriteError",
                     "TimeoutException", "RequestException"}
 
 
-def transient_store_error(error):
-    """True for connection or 5xx/429 store failures that can clear after wake or a brief outage, never TLS or refusal."""
+def retry_delay(error):
+    """Seconds to wait before retrying a transient store, DuckDB or tables failure, or None to stop."""
     chain = list(client.error_chain(error))
-    if any(isinstance(item, (ssl.SSLError, Refused)) for item in chain):
-        return False
+    if any(isinstance(item, (ssl.SSLCertVerificationError, Refused)) for item in chain):
+        return None
     for item in chain:
-        if isinstance(item, (ConnectionError, TimeoutError, socket.gaierror, http.client.HTTPException, urllib.error.URLError)):
-            return True
+        if isinstance(item, subprocess.CalledProcessError):
+            return RETRY_WAIT
+        if isinstance(item, urllib.error.HTTPError):
+            return STORE_WAIT if item.code == 429 or item.code >= 500 else None
+        if isinstance(item, duckdb.HTTPException):
+            match = re.search(r"\bHTTP (\d{3})\b", str(item))
+            if match:
+                code = int(match.group(1))
+                return STORE_WAIT if code == 429 or code >= 500 else None
+            return STORE_WAIT
+        if isinstance(item, (duckdb.IOException, ConnectionError, TimeoutError, socket.gaierror,
+                             http.client.HTTPException, urllib.error.URLError)):
+            return STORE_WAIT
         if type(item).__name__ in _TRANSIENT_NAMES:
-            return True
+            return STORE_WAIT
         status = getattr(getattr(item, "response", None), "status_code", None)
         if isinstance(status, int) and (status == 429 or status >= 500):
-            return True
-    return False
+            return STORE_WAIT
+    return None
+
+
+def run_once(where, work, day, closing, maintenance, remaining, *, transport, now, documents):
+    record, public, address, state, originals = open_stores(where)
+    work.mkdir(parents=True, exist_ok=True)
+    if REFUSED in state.list(REFUSED):
+        say(stopped=f"o PNCP recusou as primeiras chamadas; apague {REFUSED} do estado para tentar de novo")
+        return 1
+    keys = open_work(record, state, work)
+    held = originals_kept(work)
+    catalog = read_catalog(public, address)
+    if not (work / "state.json").exists() and not catalog and not keys and not maintenance:
+        try:
+            probe(transport, day)
+        except Refused as error:
+            (work / REFUSED).write_text(json.dumps(dict(at=now().isoformat(), reason=str(error))))
+            state.upload([(work / REFUSED, REFUSED)])
+            say(stopped=str(error))
+            return 1
+    ran = False
+    failed = False
+    try:
+        finish_days(work, record, public, address)
+        while True:
+            left = int(remaining())
+            if not ran and (maintenance or left <= 0):
+                say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
+                return 0
+            if left <= 0:
+                return int(failed)
+            ran = True
+            turn = min(left, TURN)
+            # Without a state, the collection starts again from the record. The download is only for this run, never saved.
+            recovery = [] if (work / "state.json").exists() else [work / key for key in keys]
+            reader = None
+            reader_failed = False
+            try:
+                if recovery:
+                    record.download(list(zip(keys, recovery)))
+                    (work / JOINED).write_text(day_of(keys[-1]))
+                reader = read_documents(work, turn, documents)
+                report = collect(work, day, turn, transport=transport, now=now, published=address)
+            finally:
+                if reader:
+                    reader_failed = stop(reader) != 0
+                for path in recovery:
+                    path.unlink(missing_ok=True)
+            say(collected=report)
+            # GitHub shows these on the run's page. The run still saves and publishes what it has.
+            problems = [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
+            if report["silent"]:
+                if report["silent_before"]:
+                    problems.append("o PNCP não respondeu nenhuma chamada nesta execução nem na anterior")
+                else:
+                    print("::warning::o PNCP não respondeu nenhuma chamada", flush=True)
+            for problem in problems:
+                print(f"::error::{problem}", flush=True)
+            if documents is not None:
+                find_documents(work)
+            differences = work / "differences.json"
+            before = json.loads(differences.read_bytes()) if differences.exists() else None
+            differences.write_text(json.dumps(kept_differences(before, report["gaps"]["differences"], None)))
+            catalog = read_catalog(public, address)
+            if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
+                due = day.weekday() < 5 and not (work / "second_reading.json").exists()
+                # A second reading that no longer fits before the maintenance takes the day with it to a later run.
+                if not (due and (now() >= closing - MARGIN or second_reading(work, day, transport, now, closing))):
+                    join(work, day)
+                    # The joined file is saved before anything outside can see it, so a day is never joined twice.
+                    save(state, originals, work, held)
+                    finish_days(work, record, public, address)
+            failed = reader_failed or bool(report["certificate"] or problems)
+            save(state, originals, work, held)
+            if report["certificate"] or report["stop"] == "keyboard_interrupt":
+                return int(failed)
+            if report["stop"] == "time_budget":
+                continue
+            done = report["ready_to_join"] and all(level["count"] == level["gaps"] for level in report["backlog"].values())
+            if done or RETRY_WAIT >= remaining():
+                return int(failed)
+            time.sleep(RETRY_WAIT)
+    finally:
+        save(state, originals, work, held)
 
 
 def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",)):
@@ -384,103 +484,17 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
     def remaining():
         return min(seconds - (elapsed() - started), (closing - now()).total_seconds())
 
-    ran = False
-    failed = False
     while True:
-        state = originals = held = None
-        store_failed = False
-        reached_loop = False
         try:
-            record, public, address, state, originals = open_stores(where)
-            work.mkdir(parents=True, exist_ok=True)
-            if REFUSED in state.list(REFUSED):
-                say(stopped=f"o PNCP recusou as primeiras chamadas; apague {REFUSED} do estado para tentar de novo")
-                return 1
-            keys = open_work(record, state, work)
-            held = originals_kept(work)
-            catalog = read_catalog(public, address)
-            if not (work / "state.json").exists() and not catalog and not keys and not maintenance:
-                try:
-                    probe(transport, day)
-                except Refused as error:
-                    (work / REFUSED).write_text(json.dumps(dict(at=now().isoformat(), reason=str(error))))
-                    state.upload([(work / REFUSED, REFUSED)])
-                    say(stopped=str(error))
-                    return 1
-            reached_loop = True
-            finish_days(work, record, public, address)
-            while True:
-                left = int(remaining())
-                if not ran and (maintenance or left <= 0):
-                    say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
-                    return 0
-                if left <= 0:
-                    return int(failed)
-                ran = True
-                turn = min(left, TURN)
-                # Without a state, the collection starts again from the record. The download is only for this run, never saved.
-                recovery = [] if (work / "state.json").exists() else [work / key for key in keys]
-                reader = None
-                reader_failed = False
-                try:
-                    if recovery:
-                        record.download(list(zip(keys, recovery)))
-                        (work / JOINED).write_text(day_of(keys[-1]))
-                    reader = read_documents(work, turn, documents)
-                    report = collect(work, day, turn, transport=transport, now=now, published=address)
-                finally:
-                    if reader:
-                        reader_failed = stop(reader) != 0
-                    for path in recovery:
-                        path.unlink(missing_ok=True)
-                say(collected=report)
-                # GitHub shows these on the run's page. The run still saves and publishes what it has.
-                problems = [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
-                if report["silent"]:
-                    if report["silent_before"]:
-                        problems.append("o PNCP não respondeu nenhuma chamada nesta execução nem na anterior")
-                    else:
-                        print("::warning::o PNCP não respondeu nenhuma chamada", flush=True)
-                for problem in problems:
-                    print(f"::error::{problem}", flush=True)
-                if documents is not None:
-                    find_documents(work)
-                differences = work / "differences.json"
-                before = json.loads(differences.read_bytes()) if differences.exists() else None
-                differences.write_text(json.dumps(kept_differences(before, report["gaps"]["differences"], None)))
-                catalog = read_catalog(public, address)
-                if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
-                    due = day.weekday() < 5 and not (work / "second_reading.json").exists()
-                    # A second reading that no longer fits before the maintenance takes the day with it to a later run.
-                    if not (due and (now() >= closing - MARGIN or second_reading(work, day, transport, now, closing))):
-                        join(work, day)
-                        # The joined file is saved before anything outside can see it, so a day is never joined twice.
-                        save(state, originals, work, held)
-                        finish_days(work, record, public, address)
-                failed = reader_failed or bool(report["certificate"] or problems)
-                save(state, originals, work, held)
-                if report["certificate"] or report["stop"] == "keyboard_interrupt":
-                    return int(failed)
-                if report["stop"] == "time_budget":
-                    continue
-                done = report["ready_to_join"] and all(level["count"] == level["gaps"] for level in report["backlog"].values())
-                if done:
-                    return int(failed)
-                if RETRY_WAIT >= remaining() or now() + timedelta(seconds=RETRY_WAIT) >= closing:
-                    return int(failed)
-                time.sleep(RETRY_WAIT)
+            return run_once(where, work, day, closing, maintenance, remaining,
+                            transport=transport, now=now, documents=documents)
         except Exception as error:
-            if not transient_store_error(error):
+            delay = retry_delay(error)
+            if delay is None or delay >= remaining():
                 raise
-            store_failed = True
             say(store_error=f"{type(error).__name__}: {error}")
-            if remaining() <= STORE_WAIT or now() + timedelta(seconds=STORE_WAIT) >= closing:
-                raise
-            time.sleep(STORE_WAIT)
-            shutil.rmtree(work, ignore_errors=True)
-        finally:
-            if state is not None and reached_loop and not store_failed:
-                save(state, originals, work, held)
+            time.sleep(delay)
+            clear_paths(work, WORK_PATHS)
 
 
 def main(argv=None):

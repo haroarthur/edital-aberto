@@ -941,3 +941,127 @@ def test_long_daily_run_returns_zero_when_stuck_page_clears_in_later_turn(tmp_pa
                      now=lambda: pncp.now, documents=None)
     assert turn[0] == 3
     assert code == 0
+
+
+def test_store_retry_preserves_unrelated_files_in_work_folder(tmp_path, captures, monkeypatch):
+    """A store retry clears only collection paths and leaves unrelated files in the work folder untouched."""
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    work = tmp_path / "shared-work"
+    work.mkdir()
+    keep = work / "notes.txt"
+    keep.write_text("do not delete")
+
+    real_open = daily.open_stores
+    calls = [0]
+
+    def fail_once(where):
+        calls[0] += 1
+        if calls[0] == 1:
+            raise ConnectionError("wifi not ready")
+        return real_open(where)
+
+    monkeypatch.setattr(daily, "open_stores", fail_once)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    assert daily.run(str(machines.store), work, seconds=86400, transport=pncp, now=lambda: pncp.now, documents=None) == 0
+    assert keep.read_text() == "do not delete"
+
+
+def test_failed_save_after_finished_turn_retries_without_rereading(tmp_path, captures, monkeypatch):
+    """If save fails once after a finished turn, finally retries save and keeps that turn without re-reading PNCP."""
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    real_save = daily.save
+    save_calls = [0]
+
+    def fail_first_save(*args, **kwargs):
+        save_calls[0] += 1
+        if save_calls[0] == 1:
+            raise ConnectionError("transient save error")
+        return real_save(*args, **kwargs)
+
+    calls_before = len(pncp.calls)
+    monkeypatch.setattr(daily, "save", fail_first_save)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    assert daily.run(str(machines.store), tmp_path / "save-retry", seconds=86400, transport=pncp,
+                     now=lambda: pncp.now, documents=None) == 0
+    assert save_calls[0] >= 2
+    # updates:8 for 2026-12-23 was read only once, not re-read after the transient save failure.
+    updates8 = [q for path, q in pncp.calls[calls_before:]
+                if path == "contratacoes/atualizacao" and q.get("codigoModalidadeContratacao") == "8"]
+    assert len(updates8) == 1
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_recovers_from_duckdb_read_catalog_error(tmp_path, captures, monkeypatch):
+    """A transient DuckDB IOException in read_catalog retries in the same daily run and publishes."""
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    real_read_catalog = daily.read_catalog
+    calls = [0]
+
+    def flaky_catalog(*args, **kwargs):
+        calls[0] += 1
+        if calls[0] == 1:
+            raise duckdb.IOException("IO Error: Could not establish connection error for HTTP HEAD")
+        return real_read_catalog(*args, **kwargs)
+
+    monkeypatch.setattr(daily, "read_catalog", flaky_catalog)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    assert daily.run(str(machines.store), tmp_path / "duckdb-retry", seconds=86400, transport=pncp,
+                     now=lambda: pncp.now, documents=None) == 0
+    assert calls[0] >= 2
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_recovers_from_tables_process_error(tmp_path, captures, monkeypatch):
+    """A failed tables subprocess retries after RETRY_WAIT in the same daily run and publishes."""
+    import subprocess as sp
+
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    real_tables = daily.tables
+    calls = [0]
+    waits = []
+
+    def flaky_tables(*args, **kwargs):
+        calls[0] += 1
+        if calls[0] == 1:
+            raise sp.CalledProcessError(1, ["tables"])
+        return real_tables(*args, **kwargs)
+
+    def record_sleep(wait_seconds):
+        waits.append(wait_seconds)
+        pncp.now += timedelta(seconds=wait_seconds)
+
+    monkeypatch.setattr(daily, "tables", flaky_tables)
+    monkeypatch.setattr(daily.time, "sleep", record_sleep)
+    assert daily.run(str(machines.store), tmp_path / "tables-retry", seconds=86400, transport=pncp,
+                     now=lambda: pncp.now, documents=None) == 0
+    assert calls[0] >= 2
+    assert any(w >= daily.RETRY_WAIT for w in waits)
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
