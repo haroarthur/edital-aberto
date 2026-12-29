@@ -389,6 +389,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
     while True:
         state = originals = held = None
         store_failed = False
+        reached_loop = False
         try:
             record, public, address, state, originals = open_stores(where)
             work.mkdir(parents=True, exist_ok=True)
@@ -406,6 +407,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
                     state.upload([(work / REFUSED, REFUSED)])
                     say(stopped=str(error))
                     return 1
+            reached_loop = True
             finish_days(work, record, public, address)
             while True:
                 left = int(remaining())
@@ -477,7 +479,7 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
             time.sleep(STORE_WAIT)
             shutil.rmtree(work, ignore_errors=True)
         finally:
-            if state is not None and not store_failed:
+            if state is not None and reached_loop and not store_failed:
                 save(state, originals, work, held)
 
 
