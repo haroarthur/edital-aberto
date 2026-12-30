@@ -43,9 +43,7 @@ Em `lists` e `comparisons`, `traversed` diz se todas as páginas foram lidas e `
 
 ## Coleta agendada
 
-O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora. O job de coleta só inicia quando a variável `HF_OWNER` do repositório tem valor e usa o segredo `HF_TOKEN` para acessar o Hugging Face.
-
-O mesmo comando roda em macOS ou Linux com `python -m pip install '.[daily]'`, libarchive e Tesseract com português e OSD. Com `HF_TOKEN` fornecido pelo gerenciador de segredos, use uma pasta de trabalho vazia e a conta que guarda o acervo:
+A coleta agendada roda fora do GitHub Actions com `python -m edital_aberto.daily`, em macOS ou Linux, usando `python -m pip install '.[daily]'` (e libarchive e Tesseract com português e OSD quando a leitura de documentos estiver ativa). Com `HF_TOKEN` fornecido pelo gerenciador de segredos, use uma pasta de trabalho vazia e a conta que guarda o acervo:
 
 ```sh
 python -m edital_aberto.daily trabalho --store hf:CONTA

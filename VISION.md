@@ -47,7 +47,7 @@ Nenhum campo do PNCP é escondido ou filtrado por privacidade: o dado já é pú
 Quem lê não paga, não se cadastra e não pede chave.
 O acervo inteiro pode ser baixado e copiado em formato aberto, e quem tem a cópia não precisa do projeto para usá-la.
 O custo de manter o projeto fica o mais perto de zero que der e não cresce com o número de leitores, para que continuar aberto não dependa do bolso de ninguém.
-Também não depende do computador de quem mantém: coleta, tratamento e publicação rodam com o código e o estado da coleta à vista no repositório.
+O código, o registro e as tabelas ficam abertos para que coleta, tratamento e publicação possam rodar em qualquer máquina sem depender de um único computador.
 
 ## O acervo guarda os fatos, a inteligência trabalha sobre eles
 

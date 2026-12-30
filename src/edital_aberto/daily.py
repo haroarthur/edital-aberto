@@ -434,7 +434,7 @@ def run_once(where, work, day, closing, maintenance, remaining, *, transport, no
                 for path in recovery:
                     path.unlink(missing_ok=True)
             say(collected=report)
-            # GitHub shows these on the run's page. The run still saves and publishes what it has.
+            # Surface fatal collection problems on stdout while still saving and publishing what was read.
             problems = [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
             if report["silent"]:
                 if report["silent_before"]:

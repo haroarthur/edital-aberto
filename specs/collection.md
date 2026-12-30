@@ -27,7 +27,7 @@ A coleta lê o que o PNCP publicou ou mudou, guarda cada resposta como veio e de
 - Uma resposta antiga nunca entra no registro depois de uma mais nova. Por isso roda uma só coleta por vez em todo o projeto.
 - Sem o estado, a coleta o refaz do registro e das tabelas, sem chamar o PNCP. Se um dos dois não tem um dia que o outro tem, ela para e pede que o dia seja completado.
 - Quem lê durante uma publicação encontra sempre um acervo inteiro.
-- A execução aparece como falha no GitHub quando o PNCP não responde a duas execuções seguidas, quando uma lista para duas vezes na mesma página ou quando o certificado é inválido. Na comparação de contratos, uma página que parou deixa de causar falha assim que uma janela menor traz uma página válida. O que foi lido é gravado.
+- A execução termina com código de saída diferente de zero quando o PNCP não responde a duas execuções seguidas, quando uma lista para duas vezes na mesma página ou quando o certificado é inválido. Na comparação de contratos, uma página que parou deixa de causar falha assim que uma janela menor traz uma página válida. O que foi lido é gravado.
 
 ### Respeito ao PNCP
 
@@ -51,7 +51,7 @@ Uma janela menor lida até o fim fica guardada e não é lida de novo enquanto o
 
 Em cada tentativa de leitura dessa lista, `contract_page` registra as datas, a página pedida, o status HTTP ou o tipo de falha de transporte e os bytes recebidos. Se a resposta traz os campos de paginação ou uma lista de linhas, o relatório inclui a página informada, os totais e a quantidade de linhas, sem o conteúdo delas.
 
-O fluxo `.github/workflows/coleta.yml` roda isso de hora em hora e guarda os arquivos em quatro áreas do Hugging Face:
+O comando `python -m edital_aberto.daily` roda isso de forma agendada (uma vez por dia, fora do GitHub Actions) e guarda os arquivos em quatro áreas do Hugging Face:
 
 | Área | Guarda | Acesso |
 | --- | --- | --- |
