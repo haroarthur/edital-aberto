@@ -624,3 +624,444 @@ def test_startup_samples_only_what_it_can_read(path, body, calls, capsys):
 
     daily.probe(transport, NOW.date())
     assert len(capsys.readouterr().out.splitlines()) == calls
+
+
+def test_sleep_past_maintenance_stops_further_calls(tmp_path, captures, monkeypatch):
+    """specs/collection.md: a sleep that carries the run past 4 AM Brasilia must not make further PNCP calls."""
+    import time as time_module
+    from datetime import datetime, timezone
+
+    # Start at 03:17 Brasilia (06:17 UTC), 43 minutes before the 04:00 Brasilia maintenance hour.
+    pncp = source(captures)
+    pncp.now = datetime(2026, 12, 23, 6, 17, tzinfo=timezone.utc)
+    machines = Machines(tmp_path, pncp)
+    # Seed state so probe does not run; this test observes the collection loop itself.
+    assert machines.run() == 0
+    pncp.now = datetime(2026, 12, 24, 6, 17, tzinfo=timezone.utc)
+
+    wall_clock = [1000.0]
+    uptime_clock = [500.0]
+    slept = False
+
+    monkeypatch.setattr(time_module, "monotonic", lambda: uptime_clock[0])
+    monkeypatch.setattr(time_module, "clock_gettime", lambda _cid: wall_clock[0])
+
+    def sleep_during_first_call(url, params=None, **hooks):
+        nonlocal slept
+        answer = pncp(url, params, **hooks)
+        if not slept:
+            slept = True
+            # Simulate 63 minutes of macOS sleep: monotonic pauses, wall/boottime and now advance to 04:20 BRT.
+            wall_clock[0] += 63 * 60
+            pncp.now += timedelta(minutes=63)
+        return answer
+
+    calls_before = len(pncp.calls)
+    work = tmp_path / "after-sleep"
+    daily.run(str(machines.store), work, transport=sleep_during_first_call, now=lambda: pncp.now, documents=None)
+    assert slept
+    assert len(pncp.calls) - calls_before == 1
+
+
+def test_main_no_documents_skips_document_queue(tmp_path, monkeypatch):
+    """CLI --no-documents passes documents=None so national OCR/document reading stays paused."""
+    seen = {}
+
+    def fake_run(where, work, *, seconds, documents):
+        seen.update(where=where, work=work, seconds=seconds, documents=documents)
+        return 0
+
+    monkeypatch.setattr(daily, "run", fake_run)
+    assert daily.main([str(tmp_path), "--store", "hf:example", "--no-documents"]) == 0
+    assert seen["documents"] is None
+    with pytest.raises(SystemExit) as rejected:
+        daily.main([str(tmp_path), "--store", "hf:example", "--no-documents", "--offline-files", str(tmp_path)])
+    assert rejected.value.code == 2
+
+
+def test_long_daily_run_retries_failed_open_tender_and_publishes_same_run(tmp_path, captures, monkeypatch):
+    """A single daily run (seconds=86400) retries a failed open-tender part later in the same run and publishes."""
+    pncp = source(captures)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    # Fail the open tender's history on the first attempt, then answer normally on the retry an hour later.
+    target = address(OPEN, "historico")
+    attempts = [0]
+
+    def flaky(url, params=None, **hooks):
+        if target in url and attempts[0] < 1:
+            attempts[0] += 1
+            hooks["before_attempt"]()
+            hooks["on_attempt"](url, 503, {}, b"", None)
+            return 503, {}, b""
+        return pncp(url, params, **hooks)
+
+    def advance(wait_seconds):
+        pncp.now += timedelta(seconds=wait_seconds)
+
+    monkeypatch.setattr(daily.time, "sleep", advance)
+    work = tmp_path / "long-retry"
+    code = daily.run(str(machines.store), work, seconds=86400, transport=flaky, now=lambda: pncp.now, documents=None)
+    assert code == 0
+    assert attempts[0] >= 1
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_saves_finished_turns_before_interruption(tmp_path, captures, monkeypatch):
+    """When a multi-turn daily run is interrupted on a later turn, finished turns are already saved in the store."""
+    pncp = source(captures)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1)
+    before_manifest = (machines.store / "state/manifest.json").read_bytes()
+    turns = [0]
+    manifest_at_turn2_start = []
+    real_collect = daily.collect
+
+    def collect_two_turns(work, day, seconds, **kwargs):
+        turns[0] += 1
+        if turns[0] == 1:
+            return real_collect(work, day, 0.0001, **kwargs)
+        manifest_at_turn2_start.append((machines.store / "state/manifest.json").read_bytes())
+        raise SystemExit("simulated kill on turn 2")
+
+    monkeypatch.setattr(daily, "collect", collect_two_turns)
+    work = tmp_path / "interrupted-turn2"
+    with pytest.raises(SystemExit, match="simulated kill"):
+        daily.run(str(machines.store), work, seconds=86400, transport=pncp, now=lambda: pncp.now, documents=None)
+    assert turns[0] == 2
+    assert manifest_at_turn2_start[0] != before_manifest
+
+
+def test_long_daily_run_retries_part_failing_twice_then_answers(tmp_path, captures, monkeypatch):
+    """A part that fails twice (making the second turn silent) still retries and publishes in the same run."""
+    pncp = Pncp(captures, 69, 73)
+    pncp.show(OPEN_LIST, [row_of(captures, OPEN)])
+    pncp.show(UPDATES, [row_of(captures, OPEN)], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    # Mark monthly comparison done so turn 2 calls only the retrying part and becomes silent on its second 503.
+    work_seed = tmp_path / "seed-twice"
+    _, _, _, state_store, orig_store = daily.open_stores(str(machines.store))
+    daily.restore(state_store, work_seed)
+    st = json.loads((work_seed / "state.json").read_bytes())
+    st["month"]["done"] = True
+    (work_seed / "state.json").write_text(json.dumps(st))
+    daily.save(state_store, orig_store, work_seed, set())
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    target = address(OPEN, "historico")
+    succeed_after = pncp.now + timedelta(hours=2)
+    failed_times = []
+
+    def fail_twice(url, params=None, **hooks):
+        if target in url and pncp.now < succeed_after:
+            failed_times.append(pncp.now)
+            hooks["before_attempt"]()
+            hooks["on_attempt"](url, 503, {}, b"", None)
+            return 503, {}, b""
+        return pncp(url, params, **hooks)
+
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    code = daily.run(str(machines.store), tmp_path / "fail-twice", seconds=86400, transport=fail_twice,
+                     now=lambda: pncp.now, documents=None)
+    assert code == 0
+    assert len(set(failed_times)) >= 2
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_retries_failed_list_without_failed_parts(tmp_path, captures, monkeypatch):
+    """When a list fails on turn 1 with no failed part, a later turn retries it and publishes the day."""
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    succeed_after = pncp.now + timedelta(minutes=30)
+    failed_once = [False]
+
+    def fail_list_once(url, params=None, **hooks):
+        if "contratacoes/atualizacao" in url and (params or {}).get("codigoModalidadeContratacao") == 8 and pncp.now < succeed_after:
+            failed_once[0] = True
+            hooks["before_attempt"]()
+            hooks["on_attempt"](url, 503, {}, b"", None)
+            return 503, {}, b""
+        return pncp(url, params, **hooks)
+
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    code = daily.run(str(machines.store), tmp_path / "list-retry", seconds=86400, transport=fail_list_once,
+                     now=lambda: pncp.now, documents=None)
+    assert code == 0
+    assert failed_once[0]
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_recovers_after_silent_turn(tmp_path, captures, monkeypatch):
+    """One completely silent turn (PNCP outage) does not end the daily run; the next turn recovers and publishes."""
+    pncp = source(captures)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    outage_until = pncp.now + timedelta(minutes=30)
+
+    def outage_then_ok(url, params=None, **hooks):
+        if pncp.now < outage_until:
+            hooks["before_attempt"]()
+            hooks["on_attempt"](url, 503, {}, b"", None)
+            return 503, {}, b""
+        return pncp(url, params, **hooks)
+
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    code = daily.run(str(machines.store), tmp_path / "silent-turn", seconds=86400, transport=outage_then_ok,
+                     now=lambda: pncp.now, documents=None)
+    assert code == 0
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_waits_an_hour_for_previous_day_failed_part(tmp_path, captures, monkeypatch):
+    """A part that first failed the day before is not retried twice within the same hour."""
+    pncp = source(captures)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    # Inject a failed pending part whose first failure was 24 hours earlier.
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    target = address(OPEN, "historico")
+    call_times = []
+    waits = []
+
+    def always_fail_then_succeed(url, params=None, **hooks):
+        if target in url:
+            call_times.append(pncp.now)
+            if len(call_times) < 2:
+                hooks["before_attempt"]()
+                hooks["on_attempt"](url, 503, {}, b"", None)
+                return 503, {}, b""
+        return pncp(url, params, **hooks)
+
+    def record_sleep(wait_seconds):
+        waits.append(wait_seconds)
+        pncp.now += timedelta(seconds=wait_seconds)
+
+    monkeypatch.setattr(daily.time, "sleep", record_sleep)
+    # Seed a state where OPEN's history already failed once 24h ago so first + 1h is already in the past.
+    work_seed = tmp_path / "seed"
+    daily.restore(daily.open_stores(str(machines.store))[3], work_seed)
+    st = json.loads((work_seed / "state.json").read_bytes())
+    st["pending"][OPEN] = dict(
+        after=None, since="2026-12-22T10:00:00+00:00", deadline="2028-12-31T23:59:59",
+        parts={"procurement_history": [1, (pncp.now - timedelta(hours=24)).isoformat(timespec="seconds")]},
+    )
+    (work_seed / "state.json").write_text(json.dumps(st))
+    _, _, _, state_store, orig_store = daily.open_stores(str(machines.store))
+    daily.save(state_store, orig_store, work_seed, set())
+
+    code = daily.run(str(machines.store), tmp_path / "old-fail", seconds=86400, transport=always_fail_then_succeed,
+                     now=lambda: pncp.now, documents=None)
+    assert code == 0
+    assert len(call_times) >= 2
+    assert (call_times[1] - call_times[0]).total_seconds() >= 3600
+    assert all(w >= 3600 for w in waits)
+
+
+def test_long_daily_run_recovers_from_store_errors_at_start_and_save(tmp_path, captures, monkeypatch):
+    """Transient store connection errors at startup and during save retry until the limit and still publish."""
+    pncp = source(captures)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    real_open = daily.open_stores
+    real_save = daily.save
+    open_calls = [0]
+    save_calls = [0]
+
+    def flaky_open(where):
+        open_calls[0] += 1
+        if open_calls[0] == 1:
+            raise ConnectionError("network unreachable at wake")
+        return real_open(where)
+
+    def flaky_save(state, originals, work, held):
+        save_calls[0] += 1
+        if save_calls[0] == 1:
+            raise ConnectionError("transient store error on save")
+        return real_save(state, originals, work, held)
+
+    monkeypatch.setattr(daily, "open_stores", flaky_open)
+    monkeypatch.setattr(daily, "save", flaky_save)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    code = daily.run(str(machines.store), tmp_path / "store-retry", seconds=86400, transport=pncp,
+                     now=lambda: pncp.now, documents=None)
+    assert code == 0
+    assert open_calls[0] >= 2
+    assert save_calls[0] >= 2
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_returns_zero_when_stuck_page_clears_in_later_turn(tmp_path, captures, monkeypatch):
+    """A page stuck in early turns that succeeds in a later turn returns exit code 0 from the last turn."""
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    turn = [0]
+    real_collect = daily.collect
+
+    def stuck_then_clear(work, day, seconds, **kwargs):
+        turn[0] += 1
+        report = real_collect(work, day, seconds, **kwargs)
+        if turn[0] <= 2:
+            # Simulate a page stuck in turns 1 and 2 before clearing in turn 3.
+            report["stuck"] = {"updates:8": 1}
+            report["ready_to_join"] = False
+        return report
+
+    monkeypatch.setattr(daily, "collect", stuck_then_clear)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    code = daily.run(str(machines.store), tmp_path / "stuck-clears", seconds=86400, transport=pncp,
+                     now=lambda: pncp.now, documents=None)
+    assert turn[0] == 3
+    assert code == 0
+
+
+def test_store_retry_preserves_unrelated_files_in_work_folder(tmp_path, captures, monkeypatch):
+    """A store retry clears only collection paths and leaves unrelated files in the work folder untouched."""
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    work = tmp_path / "shared-work"
+    work.mkdir()
+    keep = work / "notes.txt"
+    keep.write_text("do not delete")
+
+    real_open = daily.open_stores
+    calls = [0]
+
+    def fail_once(where):
+        calls[0] += 1
+        if calls[0] == 1:
+            raise ConnectionError("wifi not ready")
+        return real_open(where)
+
+    monkeypatch.setattr(daily, "open_stores", fail_once)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    assert daily.run(str(machines.store), work, seconds=86400, transport=pncp, now=lambda: pncp.now, documents=None) == 0
+    assert keep.read_text() == "do not delete"
+
+
+def test_failed_save_after_finished_turn_retries_without_rereading(tmp_path, captures, monkeypatch):
+    """If save fails once after a finished turn, finally retries save and keeps that turn without re-reading PNCP."""
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    real_save = daily.save
+    save_calls = [0]
+
+    def fail_first_save(*args, **kwargs):
+        save_calls[0] += 1
+        if save_calls[0] == 1:
+            raise ConnectionError("transient save error")
+        return real_save(*args, **kwargs)
+
+    calls_before = len(pncp.calls)
+    monkeypatch.setattr(daily, "save", fail_first_save)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    assert daily.run(str(machines.store), tmp_path / "save-retry", seconds=86400, transport=pncp,
+                     now=lambda: pncp.now, documents=None) == 0
+    assert save_calls[0] >= 2
+    # updates:8 for 2026-12-23 was read only once, not re-read after the transient save failure.
+    updates8 = [q for path, q in pncp.calls[calls_before:]
+                if path == "contratacoes/atualizacao" and q.get("codigoModalidadeContratacao") == "8"]
+    assert len(updates8) == 1
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_recovers_from_duckdb_read_catalog_error(tmp_path, captures, monkeypatch):
+    """A transient DuckDB IOException in read_catalog retries in the same daily run and publishes."""
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    real_read_catalog = daily.read_catalog
+    calls = [0]
+
+    def flaky_catalog(*args, **kwargs):
+        calls[0] += 1
+        if calls[0] == 1:
+            raise duckdb.IOException("IO Error: Could not establish connection error for HTTP HEAD")
+        return real_read_catalog(*args, **kwargs)
+
+    monkeypatch.setattr(daily, "read_catalog", flaky_catalog)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: setattr(pncp, "now", pncp.now + timedelta(seconds=s)))
+    assert daily.run(str(machines.store), tmp_path / "duckdb-retry", seconds=86400, transport=pncp,
+                     now=lambda: pncp.now, documents=None) == 0
+    assert calls[0] >= 2
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]
+
+
+def test_long_daily_run_recovers_from_tables_process_error(tmp_path, captures, monkeypatch):
+    """A failed tables subprocess retries after RETRY_WAIT in the same daily run and publishes."""
+    import subprocess as sp
+
+    pncp = Pncp(captures, 69)
+    pncp.show(OPEN_LIST, [])
+    pncp.show(UPDATES, [], mode=8)
+    pncp.now = NOW
+    machines = Machines(tmp_path, pncp)
+    assert machines.run() == 0
+
+    pncp.now = NOW + timedelta(days=1, hours=3, minutes=17)
+    real_tables = daily.tables
+    calls = [0]
+    waits = []
+
+    def flaky_tables(*args, **kwargs):
+        calls[0] += 1
+        if calls[0] == 1:
+            raise sp.CalledProcessError(1, ["tables"])
+        return real_tables(*args, **kwargs)
+
+    def record_sleep(wait_seconds):
+        waits.append(wait_seconds)
+        pncp.now += timedelta(seconds=wait_seconds)
+
+    monkeypatch.setattr(daily, "tables", flaky_tables)
+    monkeypatch.setattr(daily.time, "sleep", record_sleep)
+    assert daily.run(str(machines.store), tmp_path / "tables-retry", seconds=86400, transport=pncp,
+                     now=lambda: pncp.now, documents=None) == 0
+    assert calls[0] >= 2
+    assert any(w >= daily.RETRY_WAIT for w in waits)
+    assert machines.catalog()["days"] == ["2026-12-22", "2026-12-23"]

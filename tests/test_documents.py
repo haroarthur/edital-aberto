@@ -199,6 +199,32 @@ def test_a_file_longer_than_the_reading_time_neither_overruns_it_nor_holds_the_q
     assert (private / sha256(f'{base}/2'.encode()).hexdigest()).read_bytes() == files[f'{base}/2'].read_bytes()
 
 
+def test_sleep_past_budget_stops_downloading_next_document(tmp_path, monkeypatch):
+    """specs/documents.md: a sleep that exhausts the time budget stops before downloading the next file."""
+    base = 'https://pncp.gov.br/pncp-api/v1/orgaos/07705817000104/compras/2026/123/arquivos'
+    native = next(FIXTURES.glob('*1.DFD.pdf'))
+    urls = [f'{base}/1', f'{base}/2']
+    listings = [capture(dict(url=url, titulo=native.name), 'procurement_documents') | dict(url=f'{url}?lista')
+                for url in urls]
+    folder, private = tmp_path / 'record', tmp_path / 'private'
+    wall_clock = [1000.0]
+    uptime_clock = [500.0]
+    requested = []
+
+    monkeypatch.setattr(time, 'monotonic', lambda: uptime_clock[0])
+    monkeypatch.setattr(time, 'clock_gettime', lambda _cid: wall_clock[0])
+
+    def transport(url):
+        requested.append(url)
+        # Simulate 63 minutes of macOS sleep during the first download: monotonic pauses, clock_gettime advances.
+        wall_clock[0] += 63 * 60
+        return 200, {}, native.read_bytes()
+
+    report = run(listings, folder, private, transport=transport, seconds=43 * 60)
+    assert requested == [f'{base}/1']
+    assert report['read'] == 1 and report['pending'] == 1
+
+
 def test_retention_evicts_the_oldest_available_original(tmp_path):
     first, removed = recorded_file('*edital76_2025.pdf')
     second, available = recorded_file('*DELTA_COMERCIO001.pdf')

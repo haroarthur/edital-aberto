@@ -6,7 +6,6 @@ import shutil
 import signal
 import sys
 import tempfile
-import time
 from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -15,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from ..pncp.client import elapsed
 from ..pncp.endpoints import REGISTRY, decode_payload, payload_rows
 from .archives import hash_arquivo
 from .readers import Tesseract, read
@@ -160,7 +160,7 @@ def until(deadline):
         raise OutOfTime
 
     previous = signal.signal(signal.SIGALRM, expire)
-    signal.setitimer(signal.ITIMER_REAL, max(deadline - time.monotonic(), .001))
+    signal.setitimer(signal.ITIMER_REAL, max(deadline - elapsed(), .001))
     try:
         yield
     finally:
@@ -176,7 +176,7 @@ def spent(cpu):
 
 
 def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=LIMIT, seconds=None, receipts=()):
-    started, cpu = time.monotonic(), spent(0)['cpu_seconds']
+    started, cpu = elapsed(), spent(0)['cpu_seconds']
     deadline = started + seconds if seconds is not None else float('inf')
     now = datetime.now(timezone.utc)
     if private.resolve().is_relative_to(folder.resolve()) or folder.resolve().is_relative_to(private.resolve()):
@@ -214,7 +214,7 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                  pages=dict(native=0, image=0, unread=0))
     finished, errors, readable = [], Counter(), False
     for url in sorted(jobs, key=priority):
-        if time.monotonic() >= deadline:
+        if elapsed() >= deadline:
             break
         doc = jobs[url]
         attempt = doc.get('attempt', 0) + 1 if reread else 0
@@ -230,10 +230,10 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
             status, checksum, rows, cut, error_name = 200, None, [], False, None
             try:
                 if not original.exists():
-                    asked = time.monotonic()
+                    asked = elapsed()
                     with until(deadline):
                         status, _, body = transport(url)
-                    usage['download_seconds'] += time.monotonic() - asked
+                    usage['download_seconds'] += elapsed() - asked
                     if status == 200:
                         usage['downloaded_bytes'] += len(body)
                         atomic(candidate, body)
@@ -252,7 +252,7 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                     rows.append(dict(method='unread', error=f'HTTP {status}'))
                 else:
                     with tempfile.TemporaryDirectory(dir=folder) as work:
-                        asked = time.monotonic()
+                        asked = elapsed()
                         try:
                             with until(deadline):
                                 for row in read(original, Path(work), ocr):
@@ -265,7 +265,7 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
                             rows.append(dict(method='unread', error=error_name))
                             print(f'::warning::a leitura de um arquivo falhou com {error_name}: {url}', flush=True)
                         finally:
-                            usage['read_seconds'] += time.monotonic() - asked
+                            usage['read_seconds'] += elapsed() - asked
                             # A package's files stay expanded until the whole of it is read.
                             expanded = sum(path.stat().st_size for path in Path(work).rglob('*') if path.is_file())
                             usage['peak_temporary_bytes'] = max(usage['peak_temporary_bytes'], size + expanded)
@@ -315,5 +315,5 @@ def run(responses, folder, private, *, transport, ocr=None, reread=False, limit=
         if not readable:
             report['reader_failed'] = True
             print('::error::nenhum arquivo tentado nesta execução pôde ser lido', flush=True)
-    report['usage'] = usage | spent(cpu) | dict(seconds=time.monotonic() - started)
+    report['usage'] = usage | spent(cpu) | dict(seconds=elapsed() - started)
     return report

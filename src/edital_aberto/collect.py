@@ -22,6 +22,7 @@ from .collection_source import (ADDRESSES, BRAZIL, DELETION, HISTORIES, HISTORY_
                                 anniversary, changes, dates, kind_of, list_page, open_filters, request,
                                 scope_of)
 from .pncp import client, endpoints as e
+from .pncp.client import elapsed
 
 
 DAY = timedelta(days=1)
@@ -98,7 +99,7 @@ class Collector:
     def __init__(self, root, day, seconds, transport, now, published):
         self.root, self.day, self.transport, self.now = root, day, transport, now
         self.published = published
-        self.started, self.cpu = time.monotonic(), time.process_time()
+        self.started, self.cpu = elapsed(), time.process_time()
         self.limit = self.started + seconds
         self.calls, self.next_call = {}, {}
         self.failed, self.unread, self.closing = set(), set(), {}
@@ -108,8 +109,8 @@ class Collector:
         self.state = new_state(day) if self.lost else json.loads(self.state_file.read_bytes())
         self.refusal_until = 0
         if until := self.state.get("refusal_until"):
-            self.refusal_until = time.monotonic() + (datetime.fromisoformat(until) - now()).total_seconds()
-        if self.refusal_until <= time.monotonic():
+            self.refusal_until = elapsed() + (datetime.fromisoformat(until) - now()).total_seconds()
+        if self.refusal_until <= elapsed():
             self.state["intervals"] = {}
         self.intervals = self.state.setdefault("intervals", {})
         self.stopped_before = {key: scan.get("stopped") for key, scan in scan_checkpoints(self.state["scans"])}
@@ -127,7 +128,7 @@ class Collector:
         return self.now().astimezone(BRAZIL).replace(tzinfo=None).isoformat()
 
     def remaining(self):
-        seconds = self.limit - time.monotonic()
+        seconds = self.limit - elapsed()
         if seconds <= 0:
             raise TimeBudget
         return seconds
@@ -145,10 +146,10 @@ class Collector:
         stats = self.calls.setdefault(route, dict(calls=0, refusals=0, bytes=0, seconds=0.0))
 
         def throttle():
-            wait = max(self.refusal_until, self.next_call.get(band, 0)) - time.monotonic()
+            wait = max(self.refusal_until, self.next_call.get(band, 0)) - elapsed()
             if wait > 0:
                 self.pause(wait)
-            self.next_call[band] = time.monotonic() + self.intervals.get(band, interval)
+            self.next_call[band] = elapsed() + self.intervals.get(band, interval)
 
         def observed(address, status, headers, body, error):
             stats["calls"] += 1
@@ -162,20 +163,20 @@ class Collector:
             if status == 429:
                 stats["refusals"] += 1
                 self.intervals[band] = min(60, self.intervals.get(band, interval) * 2)
-                self.refusal_until = time.monotonic() + 60
+                self.refusal_until = elapsed() + 60
                 self.state["refusal_until"] = (self.now().astimezone(UTC) + timedelta(seconds=60)).isoformat()
             seen = self.now().astimezone(UTC).isoformat(timespec="microseconds")
             kept = keep(status, body, seen)
             self.log.write(record.encode((route, address, seen, status if status >= 0 else None, body if kept else None)))
 
-        start = time.monotonic()
+        start = elapsed()
         try:
             status, _, body = self.transport(url, params, max_retries=retries, throttle=throttle, pause=self.pause,
                                               timeout=lambda: min(120, self.remaining()),
                                               before_attempt=self.remaining, on_attempt=observed)
             return status, body
         finally:
-            stats["seconds"] += time.monotonic() - start
+            stats["seconds"] += elapsed() - start
 
     # Lists
 
@@ -639,7 +640,7 @@ class Collector:
             gaps=dict(price_record_publications=PRICE_GAP, differences=short, unread_events=sorted(map(list, self.unread), key=str)),
             usage=dict(routes=self.calls, refusals=sum(stats["refusals"] for stats in self.calls.values()),
                        downloaded_gb=sum(stats["bytes"] for stats in self.calls.values()) / 1e9,
-                       seconds=time.monotonic() - self.started, cpu_seconds=time.process_time() - self.cpu,
+                       seconds=elapsed() - self.started, cpu_seconds=time.process_time() - self.cpu,
                        peak_memory_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024),
                        disk_bytes_written=written + self.state_file.stat().st_size,
                        disk_bytes_free=shutil.disk_usage(self.root).free))

@@ -5,12 +5,17 @@ that dies leaves the last saved state whole, so the next one goes on from there.
 """
 import argparse
 import hashlib
+import http.client
 import json
 import os
+import re
 import shutil
+import socket
+import ssl
 import subprocess
 import sys
 import time
+import urllib.error
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -21,6 +26,7 @@ from .collect import collect
 from .collection_record import decode, join_day, record_files, record_path, repair_tail, unjoined
 from .collection_source import BRAZIL, dates, list_page, open_filters, request
 from .pncp import client, endpoints as e
+from .pncp.client import elapsed
 from .pncp.identifiers import canonical_json
 from .stores import open_stores
 from .tables.__main__ import kept_differences
@@ -30,12 +36,18 @@ from .tables.archive import CATALOG, DATA_DIR, attach_lake, catalog_info, load_e
 MAINTENANCE_HOUR = 4
 # Closer to it than this, a run has no time left for calls to PNCP.
 MARGIN = timedelta(minutes=5)
+# Long runs work in 45-minute turns so finished turns save, closed days publish early, and failed parts retry in-run.
+TURN = 2700
+# Collector.due retries failed parts on an hourly schedule; waiting an hour between non-budget turns matches it.
+RETRY_WAIT = 3600
+STORE_WAIT = 60
 MANIFEST, BLOBS, REFUSED = "manifest.json", "blobs/", "refused.json"
 # The last day this collection joined. A state that names an earlier day than the record's last is older than the archive.
 JOINED = "joined"
 COLLECTION = ("state.json", "differences.json", "second_reading.json", "staged", "responses", JOINED)
 # What the next run cannot get anywhere else.
 SAVED = (*COLLECTION, "documents/pages", "private/documents.json", "private/done")
+WORK_PATHS = (*SAVED, MANIFEST, "documents", "private")
 PAGE_COLUMNS = dict(url="VARCHAR", control="VARCHAR", title="VARCHAR", at="TIMESTAMPTZ", attempt="INTEGER",
                     sha256="VARCHAR", size="BIGINT", weak="BOOLEAN", retained="BOOLEAN", unread="INTEGER",
                     readers="STRUCT(reader VARCHAR, version VARCHAR)[]", member="VARCHAR", member_sha256="VARCHAR",
@@ -305,6 +317,13 @@ def stop(reader):
         return reader.wait()
 
 
+def clear_paths(work, names):
+    for name in names:
+        shutil.rmtree(work / name, ignore_errors=True)
+        if (work / name).is_file():
+            (work / name).unlink()
+
+
 def open_work(record, state, work):
     """Bring back the saved state and name the record's files. A state older than the archive would join answers older
     than days already recorded, so it is dropped as a lost one is."""
@@ -313,10 +332,7 @@ def open_work(record, state, work):
     joined = work / JOINED
     if restored and keys and day_of(keys[-1]) > (joined.read_text() if joined.exists() else ""):
         say(discarded="o estado gravado é mais antigo que o último dia do registro")
-        for name in COLLECTION:
-            shutil.rmtree(work / name, ignore_errors=True)
-            if (work / name).is_file():
-                (work / name).unlink()
+        clear_paths(work, COLLECTION)
     return keys
 
 
@@ -341,10 +357,38 @@ def find_documents(work):
         say(document_discovery=report)
 
 
-def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",)):
-    started = time.monotonic()
-    now = now or (lambda: datetime.now(UTC))
-    transport = transport or client.fetch
+_TRANSIENT_NAMES = {"TransportError", "ConnectError", "ReadError", "WriteError", "RemoteProtocolError",
+                    "TimeoutException", "RequestException"}
+
+
+def retry_delay(error):
+    """Seconds to wait before retrying a transient store, DuckDB or tables failure, or None to stop."""
+    chain = list(client.error_chain(error))
+    if any(isinstance(item, (ssl.SSLCertVerificationError, Refused)) for item in chain):
+        return None
+    for item in chain:
+        if isinstance(item, subprocess.CalledProcessError):
+            return RETRY_WAIT
+        if isinstance(item, urllib.error.HTTPError):
+            return STORE_WAIT if item.code == 429 or item.code >= 500 else None
+        if isinstance(item, duckdb.HTTPException):
+            match = re.search(r"\bHTTP (\d{3})\b", str(item))
+            if match:
+                code = int(match.group(1))
+                return STORE_WAIT if code == 429 or code >= 500 else None
+            return STORE_WAIT
+        if isinstance(item, (duckdb.IOException, ConnectionError, TimeoutError, socket.gaierror,
+                             http.client.HTTPException, urllib.error.URLError)):
+            return STORE_WAIT
+        if type(item).__name__ in _TRANSIENT_NAMES:
+            return STORE_WAIT
+        status = getattr(getattr(item, "response", None), "status_code", None)
+        if isinstance(status, int) and (status == 429 or status >= 500):
+            return STORE_WAIT
+    return None
+
+
+def run_once(where, work, day, closing, maintenance, remaining, *, transport, now, documents):
     record, public, address, state, originals = open_stores(where)
     work.mkdir(parents=True, exist_ok=True)
     if REFUSED in state.list(REFUSED):
@@ -352,11 +396,6 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
         return 1
     keys = open_work(record, state, work)
     held = originals_kept(work)
-    local = now().astimezone(BRAZIL)
-    day = local.date() - timedelta(days=1)
-    closing = local.replace(hour=MAINTENANCE_HOUR, minute=0, second=0, microsecond=0)
-    closing += timedelta(days=1) if local >= closing else timedelta()
-    maintenance = local.hour == MAINTENANCE_HOUR or closing - local < MARGIN
     catalog = read_catalog(public, address)
     if not (work / "state.json").exists() and not catalog and not keys and not maintenance:
         try:
@@ -366,55 +405,96 @@ def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pn
             state.upload([(work / REFUSED, REFUSED)])
             say(stopped=str(error))
             return 1
+    ran = False
     failed = False
     try:
         finish_days(work, record, public, address)
-        seconds = int(min(seconds - (time.monotonic() - started), (closing - now()).total_seconds()))
-        if maintenance or seconds <= 0:
-            say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
-            return 0
-        # Without a state, the collection starts again from the record. The download is only for this run, never saved.
-        recovery = [] if (work / "state.json").exists() else [work / key for key in keys]
-        reader = None
-        try:
-            if recovery:
-                record.download(list(zip(keys, recovery)))
-                (work / JOINED).write_text(day_of(keys[-1]))
-            reader = read_documents(work, seconds, documents)
-            report = collect(work, day, seconds, transport=transport, now=now, published=address)
-        finally:
-            if reader:
-                failed = stop(reader) != 0
-            for path in recovery:
-                path.unlink(missing_ok=True)
-        say(collected=report)
-        # GitHub shows these on the run's page. The run still saves and publishes what it has.
-        problems = [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
-        if report["silent"]:
-            if report["silent_before"]:
-                problems.append("o PNCP não respondeu nenhuma chamada nesta execução nem na anterior")
-            else:
-                print("::warning::o PNCP não respondeu nenhuma chamada", flush=True)
-        for problem in problems:
-            print(f"::error::{problem}", flush=True)
-        if documents is not None:
-            find_documents(work)
-        differences = work / "differences.json"
-        before = json.loads(differences.read_bytes()) if differences.exists() else None
-        differences.write_text(json.dumps(kept_differences(before, report["gaps"]["differences"], None)))
-        catalog = read_catalog(public, address)
-        if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
-            due = day.weekday() < 5 and not (work / "second_reading.json").exists()
-            # A second reading that no longer fits before the maintenance takes the day with it to a later run.
-            if not (due and (now() >= closing - MARGIN or second_reading(work, day, transport, now, closing))):
-                join(work, day)
-                # The joined file is saved before anything outside can see it, so a day is never joined twice.
-                save(state, originals, work, held)
-                finish_days(work, record, public, address)
-        failed = failed or bool(report["certificate"] or problems)
+        while True:
+            left = int(remaining())
+            if not ran and (maintenance or left <= 0):
+                say(skipped="manutenção do PNCP" if maintenance else "sem tempo nesta execução")
+                return 0
+            if left <= 0:
+                return int(failed)
+            ran = True
+            turn = min(left, TURN)
+            # Without a state, the collection starts again from the record. The download is only for this run, never saved.
+            recovery = [] if (work / "state.json").exists() else [work / key for key in keys]
+            reader = None
+            reader_failed = False
+            try:
+                if recovery:
+                    record.download(list(zip(keys, recovery)))
+                    (work / JOINED).write_text(day_of(keys[-1]))
+                reader = read_documents(work, turn, documents)
+                report = collect(work, day, turn, transport=transport, now=now, published=address)
+            finally:
+                if reader:
+                    reader_failed = stop(reader) != 0
+                for path in recovery:
+                    path.unlink(missing_ok=True)
+            say(collected=report)
+            # Surface fatal collection problems on stdout while still saving and publishing what was read.
+            problems = [f"a lista {name} continua parada na página {page}" for name, page in report["stuck"].items()]
+            if report["silent"]:
+                if report["silent_before"]:
+                    problems.append("o PNCP não respondeu nenhuma chamada nesta execução nem na anterior")
+                else:
+                    print("::warning::o PNCP não respondeu nenhuma chamada", flush=True)
+            for problem in problems:
+                print(f"::error::{problem}", flush=True)
+            if documents is not None:
+                find_documents(work)
+            differences = work / "differences.json"
+            before = json.loads(differences.read_bytes()) if differences.exists() else None
+            differences.write_text(json.dumps(kept_differences(before, report["gaps"]["differences"], None)))
+            catalog = read_catalog(public, address)
+            if report["ready_to_join"] and (not catalog or catalog["last_day"] < report["day"]):
+                due = day.weekday() < 5 and not (work / "second_reading.json").exists()
+                # A second reading that no longer fits before the maintenance takes the day with it to a later run.
+                if not (due and (now() >= closing - MARGIN or second_reading(work, day, transport, now, closing))):
+                    join(work, day)
+                    # The joined file is saved before anything outside can see it, so a day is never joined twice.
+                    save(state, originals, work, held)
+                    finish_days(work, record, public, address)
+            failed = reader_failed or bool(report["certificate"] or problems)
+            save(state, originals, work, held)
+            if report["certificate"] or report["stop"] == "keyboard_interrupt":
+                return int(failed)
+            if report["stop"] == "time_budget":
+                continue
+            done = report["ready_to_join"] and all(level["count"] == level["gaps"] for level in report["backlog"].values())
+            if done or RETRY_WAIT >= remaining():
+                return int(failed)
+            time.sleep(RETRY_WAIT)
     finally:
         save(state, originals, work, held)
-    return int(failed)
+
+
+def run(where, work, *, seconds=2700, transport=None, now=None, documents=("--pncp",)):
+    started = elapsed()
+    now = now or (lambda: datetime.now(UTC))
+    transport = transport or client.fetch
+    local = now().astimezone(BRAZIL)
+    day = local.date() - timedelta(days=1)
+    closing = local.replace(hour=MAINTENANCE_HOUR, minute=0, second=0, microsecond=0)
+    closing += timedelta(days=1) if local >= closing else timedelta()
+    maintenance = local.hour == MAINTENANCE_HOUR or closing - local < MARGIN
+
+    def remaining():
+        return min(seconds - (elapsed() - started), (closing - now()).total_seconds())
+
+    while True:
+        try:
+            return run_once(where, work, day, closing, maintenance, remaining,
+                            transport=transport, now=now, documents=documents)
+        except Exception as error:
+            delay = retry_delay(error)
+            if delay is None or delay >= remaining():
+                raise
+            say(store_error=f"{type(error).__name__}: {error}")
+            time.sleep(delay)
+            clear_paths(work, WORK_PATHS)
 
 
 def main(argv=None):
@@ -422,13 +502,15 @@ def main(argv=None):
     parser.add_argument("work", type=Path, help="pasta de trabalho, vazia a cada máquina nova")
     parser.add_argument("--store", required=True, help="hf:CONTA, ou uma pasta para rodar sem a conta")
     parser.add_argument("--seconds", type=int, default=2700, help="tempo desta execução, em segundos")
-    parser.add_argument("--offline-files", type=Path, help="ler os documentos de cópias locais")
+    docs = parser.add_mutually_exclusive_group()
+    docs.add_argument("--offline-files", type=Path, help="ler os documentos de cópias locais")
+    docs.add_argument("--no-documents", action="store_true", help="não baixar nem ler documentos nesta execução")
     parser.add_argument("--rebuild", action="store_true", help="refazer as tabelas do registro inteiro e publicá-las")
     args = parser.parse_args(argv)
     args.work = args.work.resolve()
     if args.rebuild:
         return rebuild(args.store, args.work)
-    documents = ("--offline-files", str(args.offline_files)) if args.offline_files else ("--pncp",)
+    documents = None if args.no_documents else ("--offline-files", str(args.offline_files)) if args.offline_files else ("--pncp",)
     return run(args.store, args.work, seconds=args.seconds, documents=documents)
 
 

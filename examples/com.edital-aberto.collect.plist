@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.edital-aberto.collect</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>work=$(mktemp -d) &amp;&amp; trap 'rm -rf "$work"' EXIT &amp;&amp; /usr/bin/caffeinate -i "/caminho/venv/bin/python" -m edital_aberto.daily "$work" --store hf:CONTA --seconds 86400 --no-documents</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>6</integer>
+    <key>Minute</key>
+    <integer>17</integer>
+  </dict>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HF_TOKEN_PATH</key>
+    <string>/caminho/hf-token</string>
+    <key>SSL_CERT_FILE</key>
+    <string>/etc/ssl/cert.pem</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/caminho/logs/stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/caminho/logs/stderr.log</string>
+</dict>
+</plist>

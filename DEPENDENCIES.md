@@ -32,7 +32,7 @@ O extra `documents` acrescenta leitores instalados separadamente:
 | [openpyxl](https://pypi.org/project/openpyxl/) e [xlrd](https://pypi.org/project/xlrd/) | Ler XLSX e XLS | MIT e BSD-3-Clause |
 | [Tesseract](https://github.com/tesseract-ocr/tesseract) e [dados de idioma](https://github.com/tesseract-ocr/tessdata_fast) | OCR de páginas sem texto | Apache-2.0 |
 
-O extra `daily`, da execução de hora em hora, acrescenta:
+O extra `daily`, da coleta agendada, acrescenta:
 
 | Pacote | Uso | Licença da distribuição |
 | --- | --- | --- |

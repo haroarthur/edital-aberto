@@ -43,7 +43,22 @@ Em `lists` e `comparisons`, `traversed` diz se todas as páginas foram lidas e `
 
 ## Coleta agendada
 
-O fluxo `.github/workflows/coleta.yml` roda a coleta de hora em hora e só começa quando o repositório tem a variável `HF_OWNER` e o segredo `HF_TOKEN`, de uma conta do Hugging Face. Sem a conta, o mesmo comando roda com uma pasta: `python -m edital_aberto.daily trabalho --store acervo`, depois de `python -m pip install '.[daily]'`. Ele faz chamadas reais ao PNCP. O que ele faz está em [coleta](specs/collection.md#escolhas-atuais).
+A coleta agendada roda fora do GitHub Actions com `python -m edital_aberto.daily`, em macOS ou Linux, usando `python -m pip install '.[daily]'` (e libarchive e Tesseract com português e OSD quando a leitura de documentos estiver ativa). Com `HF_TOKEN` fornecido pelo gerenciador de segredos, use uma pasta de trabalho vazia e a conta que guarda o acervo:
+
+```sh
+python -m edital_aberto.daily trabalho --store hf:CONTA
+```
+
+O comando restaura o último estado gravado e faz chamadas reais ao PNCP. Só uma execução pode escrever no mesmo acervo por vez, mesmo que as execuções estejam em máquinas diferentes. Para testar sem gravar no Hugging Face, use `--store acervo`; o comando ainda consulta o PNCP. Veja [o que a coleta faz](specs/collection.md#escolhas-atuais).
+
+Para agendar a coleta uma vez por dia no macOS com `launchd`, guarde o token do Hugging Face em um arquivo legível só pelo seu usuário (`chmod 600`), copie `examples/com.edital-aberto.collect.plist` para `~/Library/LaunchAgents/`, preencha `/caminho` e `CONTA` e carregue o agente:
+
+```sh
+mkdir -p "/caminho/logs"
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.edital-aberto.collect.plist
+```
+
+O `launchd` executa o agente uma vez por dia às 6h17 sob `caffeinate -i` com `--seconds 86400 --no-documents` (trabalha em turnos de até 45 minutos, salvando o estado a cada turno e publicando o dia assim que fecha, até terminar ou chegar a manutenção das 4h de Brasília, cerca de 15 horas em um dia útil; fechar a tampa do Mac ainda pausa a execução). A leitura e o OCR nacional de documentos ficam pausados, e os editais abertos e os registros atualizam uma vez por dia. Os arquivos citados em dias coletados com `--no-documents` não entram na fila de leitura e a coleta agendada não volta a buscá-los sozinha; o registro guarda as listas de arquivos, e `edital-aberto documents` pode lê-los do registro para uma pasta local. Não rode o comando manual contra a mesma conta enquanto o agente estiver carregado, e use `launchctl kickstart "gui/$(id -u)/com.edital-aberto.collect"` se precisar disparar uma execução extra. Após atualizar o código, repita `python -m pip install '.[daily]'` com o Python do agente. Para conferir o estado, use `launchctl print "gui/$(id -u)/com.edital-aberto.collect"`; para remover, use `launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.edital-aberto.collect.plist`.
 
 ## Contribuir
 
